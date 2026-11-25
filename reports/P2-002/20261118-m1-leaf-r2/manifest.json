@@ -1,0 +1,270 @@
+{
+  "run_id": "20261118-m1-leaf-r2",
+  "profile": {
+    "name": "synthetic-host-leaf-tests",
+    "deployable": false
+  },
+  "status": "PASS",
+  "scope": [
+    "M1.S01 / T-AUDIO-02 synthetic adapter configuration",
+    "M1.S02 / T-AUDIO-01 and selected T-AUDIO-04 RTL boundaries",
+    "M1.S04 / T-AUDIO-01 and selected T-AUDIO-04 RTL boundaries",
+    "M2.S02 / T-PRE-01 numeric PCM normalization unit"
+  ],
+  "environment": {
+    "platform": "win32",
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "iverilog": "D:\\iverilog\\bin\\iverilog.EXE",
+    "vvp": "D:\\iverilog\\bin\\vvp.EXE",
+    "clang++": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe"
+  },
+  "sha256": {
+    "rtl_testbench": "8ba473e07a174b7c2b5cf8ad9a102f8b1d91345f005dd06db8d3f91a2705e900",
+    "i2s_rtl": "4339bb95f6879ae65cec52b35fbc6335208e0539dca27e9d24966fdf317b0f98",
+    "packetizer_rtl": "06b1afb260e5890bad9cdd9c9421dd3ea93b132428f2b79b26653cdfc3b62f83",
+    "pcm_test": "79e1f2702361b627ebb0aac2a3fedb97c1baab4f09193fd68c3d8fbf11ef9a44",
+    "pcm_header": "1b8ccfdc657775ffe20168910b3ef7f85a8204700e6b9c5472fcdb61c0c2a53e",
+    "pcm_source": "84dea331e4e2e1add249e6f6824b6704433e1e85c8c58e0943172186f5c70a08",
+    "profile_test": "343375f358a960a5bac6c81c187f608660aac9a0b97f98f6fa24da032d58c463",
+    "profile_header": "37bf3fdb91b43ba53c07f2bc9bd113d4ae2d2881b933da7d9653dbca2bfc0527",
+    "profile_source": "1b1cc281ff697ae0b961495c1b20bdfccd6c10cc94347da607f5ba863618802c"
+  },
+  "profile_sha256": "5d569444e91529a21793ee8d28537cad2f44fdda9e3ecea3891990e1a3cef946",
+  "steps": [
+    {
+      "label": "packetizer_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.EXE",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_pcm_packetizer",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\packetizer.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_audio_leaf.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\pcm_packetizer.sv"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:00.517497+00:00",
+      "finished_utc": "2026-11-18T11:20:00.629876+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "packetizer_compile.stdout.txt",
+      "stderr_file": "packetizer_compile.stderr.txt"
+    },
+    {
+      "label": "packetizer_simulation",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.EXE",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\packetizer.vvp"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:00.629876+00:00",
+      "finished_utc": "2026-11-18T11:20:00.663259+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "packetizer_simulation.stdout.txt",
+      "stderr_file": "packetizer_simulation.stderr.txt"
+    },
+    {
+      "label": "i2s_receiver_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.EXE",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_i2s_rx",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\i2s_receiver.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_audio_leaf.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\i2s_rx.sv"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:00.663259+00:00",
+      "finished_utc": "2026-11-18T11:20:00.778000+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "i2s_receiver_compile.stdout.txt",
+      "stderr_file": "i2s_receiver_compile.stderr.txt"
+    },
+    {
+      "label": "i2s_receiver_simulation",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.EXE",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\i2s_receiver.vvp"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:00.778000+00:00",
+      "finished_utc": "2026-11-18T11:20:00.813738+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "i2s_receiver_simulation.stdout.txt",
+      "stderr_file": "i2s_receiver_simulation.stderr.txt"
+    },
+    {
+      "label": "i2s_w32_falling_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.EXE",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_i2s_rx_w32_falling",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\i2s_w32_falling.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_audio_leaf.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\i2s_rx.sv"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:00.813738+00:00",
+      "finished_utc": "2026-11-18T11:20:00.923585+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "i2s_w32_falling_compile.stdout.txt",
+      "stderr_file": "i2s_w32_falling_compile.stderr.txt"
+    },
+    {
+      "label": "i2s_w32_falling_simulation",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.EXE",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\i2s_w32_falling.vvp"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:00.923585+00:00",
+      "finished_utc": "2026-11-18T11:20:00.957258+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "i2s_w32_falling_simulation.stdout.txt",
+      "stderr_file": "i2s_w32_falling_simulation.stderr.txt"
+    },
+    {
+      "label": "i2s_frame_errors_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.EXE",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_i2s_frame_errors",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\i2s_frame_errors.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_audio_leaf.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\i2s_rx.sv"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:00.958367+00:00",
+      "finished_utc": "2026-11-18T11:20:01.074521+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "i2s_frame_errors_compile.stdout.txt",
+      "stderr_file": "i2s_frame_errors_compile.stderr.txt"
+    },
+    {
+      "label": "i2s_frame_errors_simulation",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.EXE",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\i2s_frame_errors.vvp"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:01.074521+00:00",
+      "finished_utc": "2026-11-18T11:20:01.108950+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "i2s_frame_errors_simulation.stdout.txt",
+      "stderr_file": "i2s_frame_errors_simulation.stderr.txt"
+    },
+    {
+      "label": "normalizer_compile",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-static",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\include",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\preprocessing\\test_pcm_normalizer.cpp",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\pcm_normalizer.cc",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\test_pcm_normalizer.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:01.108950+00:00",
+      "finished_utc": "2026-11-18T11:20:01.895920+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "normalizer_compile.stdout.txt",
+      "stderr_file": "normalizer_compile.stderr.txt"
+    },
+    {
+      "label": "normalizer_test",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\test_pcm_normalizer.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:01.895920+00:00",
+      "finished_utc": "2026-11-18T11:20:02.717260+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "normalizer_test.stdout.txt",
+      "stderr_file": "normalizer_test.stderr.txt"
+    },
+    {
+      "label": "profile_compile",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-static",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\include",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\audio\\test_audio_profile_manager.cpp",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\audio_profile_manager.cc",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\test_audio_profile_manager.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:02.717260+00:00",
+      "finished_utc": "2026-11-18T11:20:04.232770+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "profile_compile.stdout.txt",
+      "stderr_file": "profile_compile.stderr.txt"
+    },
+    {
+      "label": "profile_test",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_leaf_20261118-m1-leaf-r2\\test_audio_profile_manager.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-18T11:20:04.232770+00:00",
+      "finished_utc": "2026-11-18T11:20:05.108738+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "profile_test.stdout.txt",
+      "stderr_file": "profile_test.stderr.txt"
+    }
+  ],
+  "started_utc": "2026-11-18T11:20:00.517497+00:00",
+  "finished_utc": "2026-11-18T11:20:05.119075+00:00",
+  "implementation_and_board_claim": "none"
+}

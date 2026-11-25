@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "profile_id": "navigator-xc7z020-8x8-axi-simple-reference-v1",
+  "scope": "offline_reference",
+  "deployable": false,
+  "layout_version": 1,
+  "tile": {
+    "rows": 8,
+    "cols": 8,
+    "k": 64,
+    "max_total_k": 4096,
+    "acc_bits": 32
+  },
+  "transport": {
+    "mode": "simple",
+    "axis_bytes": 8,
+    "btt_bits": 16,
+    "address_bits": 32,
+    "address_alignment_bytes": 8,
+    "packet_slot_alignment_bytes": 64,
+    "dre": false,
+    "micro_dma": false
+  },
+  "capacities": {
+    "max_tx_packet_bytes": 65535,
+    "max_rx_packet_bytes": 65535,
+    "max_work_count_per_job": 96,
+    "staging_budget_bytes": 4194304,
+    "m7_slice_operand_bytes": 1024,
+    "m7_output_tile_bytes": 256
+  },
+  "arithmetic": {
+    "a_dtype": "uint8",
+    "b_dtype": "int8",
+    "y_dtype": "int32",
+    "b_zero_point": 0
+  },
+  "param": {
+    "payload_bytes": 1,
+    "fields": [
+      {
+        "name": "za",
+        "dtype": "uint8",
+        "count": 1,
+        "byte_offset": 0,
+        "source": "runtime_tensor",
+        "range": [0, 255]
+      }
+    ]
+  }
+}

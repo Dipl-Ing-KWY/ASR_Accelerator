@@ -1,0 +1,856 @@
+{
+  "task_id": "P4-001",
+  "scope": "M8 array sizing exploration",
+  "deployable": false,
+  "date": "2026-11-23",
+  "part": "xc7z020clg400-2",
+  "requested_period_ns": 10,
+  "tools": [
+    "Vivado 2025.2",
+    "Vivado Simulator 2025.2",
+    "Icarus Verilog 12.0 devel"
+  ],
+  "submodule_ids": [
+    "M8.S01",
+    "M8.S02",
+    "M8.S03",
+    "M8.S04",
+    "M8.S05",
+    "M8.S06"
+  ],
+  "test_ids": [
+    "T-COMPUTE-01",
+    "T-COMPUTE-02",
+    "T-COMPUTE-03"
+  ],
+  "requirement_ids": [
+    "M00-IF-009",
+    "M08-NUM-002",
+    "M08-NUM-003",
+    "M08-NUM-005",
+    "M08-TM-001"
+  ],
+  "input_files": [
+    {
+      "path": "scripts/build/synth_m8_systolic.tcl",
+      "sha256": "c1c3ba2d31b4c737b1083a9b32934be619688c61738e7d49b541fa85e514eebd",
+      "bytes": 1080
+    },
+    {
+      "path": "scripts/model_preparation/compile_projection_work.py",
+      "sha256": "e385113c11c94dc5920336e8a3fbae598921d3a7f8e3de855ddd90007f53cdef",
+      "bytes": 4776
+    },
+    {
+      "path": "scripts/verification/run_m8_projection_replay.py",
+      "sha256": "ee6db579cbe80944d53d5c651f62338ec3098eafd14a80b76625f5476fb7179e",
+      "bytes": 10405
+    },
+    {
+      "path": "pl/tb/compute/tb_systolic.sv",
+      "sha256": "983421809503f91c07134ace54912f0a979a66a477f9231f0bdfa6c5da3ee56d",
+      "bytes": 12225
+    },
+    {
+      "path": "pl/tb/compute/tb_projection_replay.sv",
+      "sha256": "b4c564f9b24637c9d71afc23152574da9008d9542ddcdbaf4e433073d70684d3",
+      "bytes": 6947
+    },
+    {
+      "path": "pl/rtl/compute/compute_engine_top.sv",
+      "sha256": "8253f4f66b6daf9a9567e3a0e6f778fdbf3b8b95acaeb45fe80a7a1361d06848",
+      "bytes": 8353
+    },
+    {
+      "path": "pl/rtl/compute/systolic_array.sv",
+      "sha256": "902268f50c0f9d7c865948e94b722269dd4cb9b56190ad4ff77392be42827a17",
+      "bytes": 5645
+    },
+    {
+      "path": "configs/verification/m8_systolic_synthetic.json",
+      "sha256": "f70fab0bcc596ecf5b1fa5ef38b42be1eb2b19f2dd2555299cfbf2fcf9f0c392",
+      "bytes": 465
+    },
+    {
+      "path": "reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+      "sha256": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+      "bytes": 148936
+    },
+    {
+      "path": "reports/P1-005/20261123-dual-projection/contracts/out.json",
+      "sha256": "fb178ee145bf2c41f6c209b8bb1b0bf8c7e974dbd8abf2aa9b42f2ba6a80dd7a",
+      "bytes": 6630
+    },
+    {
+      "path": "reports/P1-005/20261123-dual-projection/contracts/ffn3.json",
+      "sha256": "77b46604816c991f2b17200b6a196bafbb57054742d4c3855c93bb51e744a08e",
+      "bytes": 6861
+    }
+  ],
+  "analytical_model": {
+    "path": "reports/P4-001/20261123-m8-array-sizing/analytical_model.json",
+    "sha256": "ed593d895c315b0d888dcda8e1dc36f6afebeefcd7309dae8c77d8b33c42d68c",
+    "bytes": 6775
+  },
+  "synthesis": [
+    {
+      "mode": "default",
+      "shape": "4x4",
+      "exit_code": 0,
+      "command": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "scripts/build/synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "4",
+        "4",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "lut": [
+        2490,
+        53200
+      ],
+      "ff": [
+        1221,
+        106400
+      ],
+      "dsp": [
+        0,
+        220
+      ],
+      "bram_tiles": [
+        0,
+        140
+      ],
+      "setup_wns_ns_at_10ns": 2.406,
+      "evidence": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_4x4/m8_utilization.rpt",
+          "sha256": "0cf29aff4704dbc078b64b22573a3ece184a914bdef0506e6e0a0880336a516a",
+          "bytes": 8140
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_4x4/m8_timing_summary.rpt",
+          "sha256": "8c70bc401ebc80e4c5d4be831a0747fc0b3b8f56f647096d44372225efa3867d",
+          "bytes": 38418
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_4x4/m8_timing_paths.rpt",
+          "sha256": "41e8889fd2f9c810d391b0709bf1c2a987292274dd23a8c3c669be229d6dce27",
+          "bytes": 35894
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_4x4/console.log",
+          "sha256": "0bec4b4987f9523535850775e9e64b3caa035d67bb64680b85a0d69edb644e27",
+          "bytes": 23013
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_4x4/exit.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "bytes": 3
+        }
+      ]
+    },
+    {
+      "mode": "default",
+      "shape": "8x4",
+      "exit_code": 0,
+      "command": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "scripts/build/synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "8",
+        "4",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "lut": [
+        4625,
+        53200
+      ],
+      "ff": [
+        2109,
+        106400
+      ],
+      "dsp": [
+        0,
+        220
+      ],
+      "bram_tiles": [
+        0,
+        140
+      ],
+      "setup_wns_ns_at_10ns": 2.482,
+      "evidence": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x4/m8_utilization.rpt",
+          "sha256": "b8f21fc3de5d976710000462e839efab39ed6631fc2c5b7faf0373cbaa5e3870",
+          "bytes": 8421
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x4/m8_timing_summary.rpt",
+          "sha256": "4a5b14ce75c66633108beb2dbb6b1857095fec94a09d16d3d6a2847616e7e441",
+          "bytes": 39839
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x4/m8_timing_paths.rpt",
+          "sha256": "7c6baae646d5dd850edcaba36bbe938ee0ef29284b3894bac8102d7e8c5792bc",
+          "bytes": 39139
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x4/console.log",
+          "sha256": "c712ff7bb5492005de4bb3e92be4776cf3639f62b08925d829eae74c0e98e4a3",
+          "bytes": 26351
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x4/exit.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "bytes": 3
+        }
+      ]
+    },
+    {
+      "mode": "default",
+      "shape": "8x8",
+      "exit_code": 0,
+      "command": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "scripts/build/synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "8",
+        "8",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "lut": [
+        9050,
+        53200
+      ],
+      "ff": [
+        3823,
+        106400
+      ],
+      "dsp": [
+        0,
+        220
+      ],
+      "bram_tiles": [
+        0,
+        140
+      ],
+      "setup_wns_ns_at_10ns": 2.397,
+      "evidence": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x8/m8_utilization.rpt",
+          "sha256": "afc3b610a98d0782093dd34936bc6e1496f162d87df1be7ca0ef51b5101a21e7",
+          "bytes": 8421
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x8/m8_timing_summary.rpt",
+          "sha256": "b15c399da150bab010671a0efe06bb0674cf219b4966b85385513f2e6d0afc55",
+          "bytes": 38653
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x8/m8_timing_paths.rpt",
+          "sha256": "7e917ff58afedd59e47b3cb3c31a2fb1697b3720ac78b7d9bdcd3ecb22a1870a",
+          "bytes": 36109
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x8/console.log",
+          "sha256": "aba6b172d39e29c5d6d23f7935dd3a31eeb96b8d02b1010d37e6e072302ce81c",
+          "bytes": 51332
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/default_8x8/exit.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "bytes": 3
+        }
+      ]
+    },
+    {
+      "mode": "dsp",
+      "shape": "8x8",
+      "exit_code": 0,
+      "command": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "dsp_probe/scripts/build/synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "8",
+        "8",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "lut": [
+        1464,
+        53200
+      ],
+      "ff": [
+        1206,
+        106400
+      ],
+      "dsp": [
+        64,
+        220
+      ],
+      "bram_tiles": [
+        0,
+        140
+      ],
+      "setup_wns_ns_at_10ns": 2.714,
+      "evidence": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_8x8/m8_utilization.rpt",
+          "sha256": "0e68bf636a2c2115682a78aaf4dfec2554b5459d424559d3fc65e4a2c1f7a276",
+          "bytes": 8555
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_8x8/m8_timing_summary.rpt",
+          "sha256": "5df183d5edd5aa0be1cb3278116888611cf24633052381edad99a4db023f876f",
+          "bytes": 35124
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_8x8/m8_timing_paths.rpt",
+          "sha256": "66f16d0a564667eebb5b6de45f2add5ee3b5c5464768bb69f48d22e8fb3d7e75",
+          "bytes": 32547
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_8x8/console.log",
+          "sha256": "d17c64ae4bcaf5b63b7178eccaf2a62f75c9606a6bd12babfcfbbc3d4612aa1b",
+          "bytes": 140177
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_8x8/exit.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "bytes": 3
+        }
+      ]
+    },
+    {
+      "mode": "dsp",
+      "shape": "16x4",
+      "exit_code": 0,
+      "command": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "dsp_probe/scripts/build/synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "16",
+        "4",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "lut": [
+        1610,
+        53200
+      ],
+      "ff": [
+        1199,
+        106400
+      ],
+      "dsp": [
+        64,
+        220
+      ],
+      "bram_tiles": [
+        0,
+        140
+      ],
+      "setup_wns_ns_at_10ns": 2.713,
+      "evidence": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x4/m8_utilization.rpt",
+          "sha256": "321f450a2de6792c44f615db41db8116801fbcc3fe9496a26d2ea82efaf06693",
+          "bytes": 8555
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x4/m8_timing_summary.rpt",
+          "sha256": "16a1ac827bf64069e7036dbbc344ef03f9e366f9314aa2116c67f8991147c4b7",
+          "bytes": 34634
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x4/m8_timing_paths.rpt",
+          "sha256": "26178faeb353bcd230c313ace72e5da5672791be93067cda878576161f9c0a41",
+          "bytes": 32547
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x4/console.log",
+          "sha256": "2c3ccf84075ffd44e40619256701f9d5c25ce421a29a95f17243e4200ea47f18",
+          "bytes": 141981
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x4/exit.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "bytes": 3
+        }
+      ]
+    },
+    {
+      "mode": "dsp",
+      "shape": "16x8",
+      "exit_code": 0,
+      "command": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "dsp_probe/scripts/build/synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "16",
+        "8",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "lut": [
+        2562,
+        53200
+      ],
+      "ff": [
+        2040,
+        106400
+      ],
+      "dsp": [
+        128,
+        220
+      ],
+      "bram_tiles": [
+        0,
+        140
+      ],
+      "setup_wns_ns_at_10ns": 2.032,
+      "evidence": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x8/m8_utilization.rpt",
+          "sha256": "4212401ebe1e6f8cd64f4312e3e70a4b001ea0c703734c098e6477f76b15836c",
+          "bytes": 8555
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x8/m8_timing_summary.rpt",
+          "sha256": "72d6a68c7facd89bd57d3e3de5ac9ba11f91b22300f9ba8c26bb01e071ea161f",
+          "bytes": 35684
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x8/m8_timing_paths.rpt",
+          "sha256": "f70065b63e7b5ac6635e2aeef308a3a7e449920fd0292b0b2b96ea11cd7dcd4d",
+          "bytes": 33257
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x8/console.log",
+          "sha256": "41a809937865b2855bcb37e796088e250e326382c7f972f2f38b08f62e44e184",
+          "bytes": 225442
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x8/exit.txt",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "bytes": 3
+        }
+      ],
+      "tool_diagnostics": [
+        "ERROR: [Common 17-1257] Failed to create directory 'C'."
+      ],
+      "checkpoint_recheck": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x8/checkpoint_recheck.tcl",
+          "sha256": "b0bde032b6c935a27588bd70f82f56817a6267d227e635bed88dd222e06084f2",
+          "bytes": 375
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_16x8/checkpoint_recheck.log",
+          "sha256": "d96f549d9914c0739d766c6957a9bc0899667cbf80d9887bfa8baab312d95ef0",
+          "bytes": 3000
+        }
+      ]
+    }
+  ],
+  "directed_synthetic": [
+    {
+      "size": "4x4",
+      "seed": 17,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/4x4-17.log",
+        "sha256": "11b4b1aecdcdfa518e73ad2e6d82414de0fde5ad62629a70442b1d70d6c28a79",
+        "bytes": 3680
+      }
+    },
+    {
+      "size": "4x4",
+      "seed": 73,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/4x4-73.log",
+        "sha256": "ddf565d5f8a6e39eb443fdec09d66dd390a61eef655c59de0d770c7165a1927e",
+        "bytes": 3680
+      }
+    },
+    {
+      "size": "4x4",
+      "seed": 341,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/4x4-341.log",
+        "sha256": "35e41ebc48a4fb376589d12c13d45fb14023d68ac1dc932e4cf0754129da2155",
+        "bytes": 3680
+      }
+    },
+    {
+      "size": "8x4",
+      "seed": 17,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/8x4-17.log",
+        "sha256": "146aeec582f1b53faf628895330967568699de906aabba8d797f504badc214d3",
+        "bytes": 3686
+      }
+    },
+    {
+      "size": "8x4",
+      "seed": 73,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/8x4-73.log",
+        "sha256": "4afdf2a269e9a798cd5898a455228f07b17d8659c016d1fb69eb8d0be32b659d",
+        "bytes": 3686
+      }
+    },
+    {
+      "size": "8x4",
+      "seed": 341,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/8x4-341.log",
+        "sha256": "b7202b74166a05f49b41fc339b8ea3746418dd31772bbebf76d38c35692cfb7a",
+        "bytes": 3686
+      }
+    },
+    {
+      "size": "8x8",
+      "seed": 17,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/8x8-17.log",
+        "sha256": "4012a29376ff3ecf2aa2aa6822e2c645ddc621e1c5e5d1f3461ad45402785464",
+        "bytes": 3701
+      }
+    },
+    {
+      "size": "8x8",
+      "seed": 73,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/8x8-73.log",
+        "sha256": "272043c32da5f1db296b0be0bf2109807e68ff7e80c6f3cb0205ae9c3566175b",
+        "bytes": 3701
+      }
+    },
+    {
+      "size": "8x8",
+      "seed": 341,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/8x8-341.log",
+        "sha256": "a94d186018700fc431a42e0104e46efdf88fa7723d42cfac028b6aa047ed552e",
+        "bytes": 3701
+      }
+    },
+    {
+      "size": "16x4",
+      "seed": 17,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/16x4-17.log",
+        "sha256": "bcdeef013528a6ff3e98839b897940361c914fb15a900ed8b6065f852472d04a",
+        "bytes": 3706
+      }
+    },
+    {
+      "size": "16x4",
+      "seed": 73,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/16x4-73.log",
+        "sha256": "afe2fb60c9719ce3c813c6048dc5735c6c443f358093078548e4bc5620afde3f",
+        "bytes": 3706
+      }
+    },
+    {
+      "size": "16x4",
+      "seed": 341,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/16x4-341.log",
+        "sha256": "aed9eb5b57052235e270a6254a7ff202e370cf35e88c75f46963da765d616cf7",
+        "bytes": 3706
+      }
+    },
+    {
+      "size": "16x8",
+      "seed": 17,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/16x8-17.log",
+        "sha256": "05c392f7f7bf471331cb378e034a6f7dad932d330664301477783263ddab546a",
+        "bytes": 3722
+      }
+    },
+    {
+      "size": "16x8",
+      "seed": 73,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/16x8-73.log",
+        "sha256": "f16b96b43fac54e05f3e2e93816ace85f0a397403405fe57b09fe4b1eca6b62d",
+        "bytes": 3722
+      }
+    },
+    {
+      "size": "16x8",
+      "seed": 341,
+      "exit_code": 0,
+      "result": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/sim/16x8-341.log",
+        "sha256": "917a11d395aa77baffd78efd4667879b86c9d5575c35131b9bc457717aacf29a",
+        "bytes": 3722
+      }
+    }
+  ],
+  "original_cpu_chunk_sample_rtl": [
+    {
+      "size": "8x4",
+      "exit_code": 0,
+      "elements": 288,
+      "data": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_8x4/simulation.log",
+          "sha256": "f75a06d0f05c2bdcdcc5744b5c24468a6344ac846d1d50f9f46ea281c4f61547",
+          "bytes": 582
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_8x4/result.json",
+          "sha256": "0083a580c8e16811edfeb589ca6f92759dc4e8df6f54de8cc53e9668bdf3913c",
+          "bytes": 3721
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_8x4/vectors.txt",
+          "sha256": "a123f833ff8ac392ded5229927b3283f3d392012215441d4bd3ad1395cbbb89e",
+          "bytes": 379767
+        }
+      ],
+      "profile": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/profile_8x4.json",
+        "sha256": "fa8e226a461c3f03ed07eca62bd0787a7350c78f88b52e3d80ac76f5f05f5c8b",
+        "bytes": 661
+      },
+      "table": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/logical_work_8x4.json",
+        "sha256": "f547693fae10ea3e5e51ff5f5848381d77680f1ae777295dcc9d9807da3de938",
+        "bytes": 63509
+      }
+    },
+    {
+      "size": "8x8",
+      "exit_code": 0,
+      "elements": 576,
+      "data": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_8x8/simulation.log",
+          "sha256": "0f1f6851803df115c5baed75ed93cb8e76a8bd11cee0024fe43d00af82bab3b7",
+          "bytes": 579
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_8x8/result.json",
+          "sha256": "0a027961703d02126ccb57a89eb06c0b4cd48b280cd4fa246457bba49dfc7797",
+          "bytes": 3721
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_8x8/vectors.txt",
+          "sha256": "19cd9da6376411595b284b896dcf39023b4ba93a62d912a6c0802154ebe38f40",
+          "bytes": 490828
+        }
+      ],
+      "profile": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/profile_8x8.json",
+        "sha256": "0fa32f4ff5b9346d0d6c20ea9bc84718c7f3a18410b278cf64958d5164485ecc",
+        "bytes": 661
+      },
+      "table": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/logical_work_8x8.json",
+        "sha256": "61dd1c89f674c4c78ac69cbbea9a0ef6cf6292a2bb6a16ec616cc604b9326715",
+        "bytes": 36453
+      }
+    },
+    {
+      "size": "16x4",
+      "exit_code": 0,
+      "elements": 576,
+      "data": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_16x4/simulation.log",
+          "sha256": "7bee54baba81fe930bb511e3bc2aa234f1ee4412e7ee80ced43b2732e8b24ee5",
+          "bytes": 579
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_16x4/result.json",
+          "sha256": "6c0ba11886ce04757f99447cb405a806d2a57d18f3aaeba543ee81008328d9ae",
+          "bytes": 3729
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_16x4/vectors.txt",
+          "sha256": "aa4bffa1c2b1d8ba6e2b5f930edea8d96fb6f57015218284fe60256b14463575",
+          "bytes": 617018
+        }
+      ],
+      "profile": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/profile_16x4.json",
+        "sha256": "9f397f042ea2e53dff19a49a54b10caa2520ac0f76dbdb2b18e7b939d155267f",
+        "bytes": 662
+      },
+      "table": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/logical_work_16x4.json",
+        "sha256": "8807be09fbd562f120fc4235ff6ad921702ba9530b587f9d2dd1653376b26f6a",
+        "bytes": 36655
+      }
+    },
+    {
+      "size": "16x8",
+      "exit_code": 0,
+      "elements": 1152,
+      "data": [
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_16x8/simulation.log",
+          "sha256": "ce17f6c51c158c5a7a298008fa58ee66976ae32557b5b0946735c880e92a98f2",
+          "bytes": 576
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_16x8/result.json",
+          "sha256": "4676fcffcce789c44bd53a667ace55086d950eb7c4619e3f332a3af5cd8ba0e3",
+          "bytes": 3730
+        },
+        {
+          "path": "reports/P4-001/20261123-m8-array-sizing/raw/real_16x8/vectors.txt",
+          "sha256": "d2f8cc9f6836bb9894d42356950aebaa5d495c4e47e05ab053128f986acc5d90",
+          "bytes": 729579
+        }
+      ],
+      "profile": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/profile_16x8.json",
+        "sha256": "ae63416888cae611959e35bf5c0c7e692e74ef32ece20afe3fc5c85a0e01f58a",
+        "bytes": 662
+      },
+      "table": {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/logical_work_16x8.json",
+        "sha256": "44f7978d5e3ff27a47e0d7e86083bb97cf9ca9f8a60d6c4f688af8db2492aeb0",
+        "bytes": 23123
+      }
+    }
+  ],
+  "dsp_8x8_functional_netlist_sample": {
+    "works": 9,
+    "elements": 576,
+    "exit_code": 0,
+    "evidence": [
+      {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/gate_dsp_8x8/simulation.log",
+        "sha256": "8bda1ba6ed4259dcc0686ca37e6d713ffd20bfda58f9bc4d08624e7b18293aed",
+        "bytes": 2301
+      },
+      {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/gate_dsp_8x8/export.tcl",
+        "sha256": "3296f7a9db6ae508ba8389a932e01f1e1c4455dbd6df347699ac0c9a84f970a9",
+        "bytes": 87
+      },
+      {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/gate_dsp_8x8/gate_tb.sv",
+        "sha256": "591c9e5a3d3fa4cd1fcde6479fb61c2b1e7665b55cc0c269b736f9cc3ae50fd0",
+        "bytes": 6893
+      },
+      {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/gate_dsp_8x8/compile.log",
+        "sha256": "97bd6c79a925d749b547844ec97d30f0700b573389e5c789398e7da710d66718",
+        "bytes": 649
+      },
+      {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/gate_dsp_8x8/elaborate.log",
+        "sha256": "7b2ea52a35119c30964ff6ca2bb8ba4ffb21e9542ed3124cc39ed7dc5d262181",
+        "bytes": 1866
+      },
+      {
+        "path": "reports/P4-001/20261123-m8-array-sizing/raw/gate_dsp_8x8/args.txt",
+        "sha256": "da4c224f5e91f8d68daaf48abd4b7e0ed200e9b6d936935ee81b9d262493bc9a",
+        "bytes": 173
+      }
+    ]
+  },
+  "no_stall_m8_8x8": {
+    "expected_and_observed_cycles": [
+      3104,
+      864,
+      3104,
+      864,
+      3104,
+      864,
+      3104,
+      864,
+      3104
+    ],
+    "exit_code": 0,
+    "evidence": {
+      "path": "reports/P4-001/20261123-m8-array-sizing/raw/no_stall_8x8.log",
+      "sha256": "5e4d0292a5fc7a73ecbd8b254504ef6e0f805b6b4138cd740883b405f717c3fe",
+      "bytes": 834
+    }
+  },
+  "scratch_sources": [
+    {
+      "path": "reports/P4-001/20261123-m8-array-sizing/raw/dsp_probe/pl/rtl/compute/systolic_array.sv",
+      "sha256": "a0a5190ecfb2b50491b040e49431556021b7634e1d68daa4af89d19f3686c70e",
+      "bytes": 5689
+    },
+    {
+      "path": "reports/P4-001/20261123-m8-array-sizing/raw/tb_projection_replay_wide.sv",
+      "sha256": "ef2ea6f74a10b7129ab32ac48c237045b57265f2796956a5a7926b53065f5173",
+      "bytes": 6994
+    },
+    {
+      "path": "reports/P4-001/20261123-m8-array-sizing/raw/tb_projection_replay_no_stall.sv",
+      "sha256": "992dbbc6c9f58114af6013a6cfd9bbd63006ddcb692da5d71173719a27a175bf",
+      "bytes": 7102
+    }
+  ],
+  "pending": [
+    "P3-001 actual DMA capability and latency",
+    "M7 storage/feed and M5 staging",
+    "system place and route and board performance"
+  ]
+}

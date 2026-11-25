@@ -1,0 +1,169 @@
+[
+  {
+    "case": "profile",
+    "profile_sha256": "5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919",
+    "steps": [
+      {
+        "command": [
+          "D:\\anaconda3\\python.exe",
+          "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_m6_control_profile.py",
+          "--profile",
+          "D:\\Github_Project\\ASR_Accelerator\\configs\\verification\\m6_control_synthetic.json",
+          "--output-dir",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\generated"
+        ],
+        "exit_code": 0,
+        "required_marker": null,
+        "output": ""
+      }
+    ]
+  },
+  {
+    "case": "s01",
+    "sources_sha256": {
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_axil_frontend.sv": "a1351c9717f3e185f57d3985a4a117e3a4ae85dc37c919c2613e995c38d02f48"
+    },
+    "steps": [
+      {
+        "command": [
+          "iverilog",
+          "-g2012",
+          "-s",
+          "tb_axil_frontend",
+          "-o",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\s01.vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_axil_frontend.sv"
+        ],
+        "exit_code": 0,
+        "required_marker": null,
+        "output": ""
+      },
+      {
+        "command": [
+          "vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\s01.vvp"
+        ],
+        "exit_code": 0,
+        "required_marker": "PASS S01:",
+        "output": "PASS S01: T-CTRL-01/03 AW/W ordering, no bypass, backpressure, reset\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_axil_frontend.sv:77: $finish called at 276000 (1ps)\n"
+      }
+    ]
+  },
+  {
+    "case": "s05",
+    "sources_sha256": {
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_event_irq.sv": "f174700b02e64ac1e022e48c030d6c8b5c12e80c0848311790bcb3b8e8269de5"
+    },
+    "steps": [
+      {
+        "command": [
+          "iverilog",
+          "-g2012",
+          "-s",
+          "tb_event_irq",
+          "-o",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\s05.vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_event_irq.sv"
+        ],
+        "exit_code": 0,
+        "required_marker": null,
+        "output": ""
+      },
+      {
+        "command": [
+          "vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\s05.vvp"
+        ],
+        "exit_code": 0,
+        "required_marker": "PASS S05:",
+        "output": "PASS S05: T-CTRL-02 sticky, set priority, mask, first fault, reset\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_event_irq.sv:32: $finish called at 106000 (1ps)\n"
+      }
+    ]
+  },
+  {
+    "case": "s06",
+    "sources_sha256": {
+      "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\generated\\m6_control_params_pkg.sv": "214fdeb75b67da034e0f8b214d19ff8024e2a35f67ed092e69e459ae65a1aa4f",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_control_counters.sv": "e0ecb4143e3cf75f1c8d48baeccdbf237e30f998090e7cebe265dfe591d53326"
+    },
+    "steps": [
+      {
+        "command": [
+          "iverilog",
+          "-g2012",
+          "-s",
+          "tb_control_counters",
+          "-o",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\s06.vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\generated\\m6_control_params_pkg.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_control_counters.sv"
+        ],
+        "exit_code": 0,
+        "required_marker": null,
+        "output": ""
+      },
+      {
+        "command": [
+          "vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\s06.vvp"
+        ],
+        "exit_code": 0,
+        "required_marker": "PASS S06:",
+        "output": "PASS S06: byte keep/fire scoreboard, elapsed, LO capture, reset\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_control_counters.sv:41: $finish called at 386000 (1ps)\n"
+      }
+    ]
+  },
+  {
+    "case": "integrated",
+    "sources_sha256": {
+      "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\generated\\m6_control_params_pkg.sv": "214fdeb75b67da034e0f8b214d19ff8024e2a35f67ed092e69e459ae65a1aa4f",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv": "a2d659282b2ba876bf4b8793686aeeb810692ed719e982ddd322e712d1ca9579",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv": "cb681bd8e4aafee7fd17283f6a272784ab999656ffce2910dfef3787583c7d03",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_control_top.sv": "e22fcf76a29782fc6e16ba8a03ce86c489f99abe1789332487d6a14ee2593513"
+    },
+    "steps": [
+      {
+        "command": [
+          "iverilog",
+          "-g2012",
+          "-s",
+          "tb_control_top",
+          "-o",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\integrated.vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\generated\\m6_control_params_pkg.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv",
+          "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_control_top.sv"
+        ],
+        "exit_code": 0,
+        "required_marker": null,
+        "output": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\n"
+      },
+      {
+        "command": [
+          "vvp",
+          "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m6-final\\integrated.vvp"
+        ],
+        "exit_code": 0,
+        "required_marker": "PASS T-CTRL integrated:",
+        "output": "PASS T-CTRL integrated: permissions, busy, tag, byte count, fault, abort, quiescence, IRQ, reset\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\control\\tb_control_top.sv:158: $finish called at 5130000 (1ps)\n"
+      }
+    ]
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "task": "P6-001",
+  "submodules": [
+    "M4.S04",
+    "M4.S05"
+  ],
+  "tests": [
+    "T-RUNTIME-03",
+    "P5-001a regression",
+    "offline full graph probe"
+  ],
+  "requirements": [
+    "M04-TM-004",
+    "M04-TM-005",
+    "M04-TM-006",
+    "M04-TM-007",
+    "M04-TM-201"
+  ],
+  "status": "PASS offline sub-item",
+  "deployable": false,
+  "snapshot": "SHA-256, workspace has no Git metadata",
+  "sources": {
+    "configs/model_preparation/fixed_projection_reference.json": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4",
+    "docs/AGENT_DEVELOPMENT_PLAN.md": "a93bf6fe05bbb2f716268324e8b2ca7be806f689e471e408d4e6f597e8eacb88",
+    "docs/spec/00_INTERFACE_CONTRACT.md": "fdd2bb210c6e7ee5cb9081c3e3dd59ecd789882e6e45bd4d9b6deef06523c936",
+    "docs/spec/implementation/04_ASR_RUNTIME_IMPL.md": "65b66315d55a833eb0e05882651fce243c8001c0f1bdc3f14a30c894bb9f4964",
+    "docs/spec/implementation/M4_FIXED_ORT_RUN_BINDING.md": "7ae1a417c2a8d76f3f3acf13b0364cba69e17c1de15ba167d740654f7f52c46d",
+    "docs/spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md": "05c58a5dcab15d71e97eca2751125b443c5e175ceb0ed75677cff5ea92a3796f",
+    "docs/spec/implementation/M4_RUN_CONTEXT_CANCEL.md": "447a316806986a44a00172d19b094499693e4606dbd2b045aea648ed73fc96b3",
+    "docs/verification/TEST_PLAN.md": "bb61f16b1d1fb408a23be22b3e1214af9a9e8f7a9ee6981834cfc36027d4be06",
+    "model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "ps/app/audio/wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+    "ps/app/audio/wave_queue.h": "95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4",
+    "ps/app/runtime/inference_worker.cc": "bc9fbc575e49ef20ece57f2e844f319d84995deba98e1a849d48b0d6ab31aeb8",
+    "ps/app/runtime/inference_worker.h": "50e8f3787d158057a66b78e9b7145b0a9ad3d80a1fb887a70d45427ff2607e43",
+    "ps/include/asr_fixed_projection_backend.h": "b399a5998ce32a7ed3a1db20a88be08f89885a97213bfd59c317978d9c573cc8",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "ps/ort_custom_op/fixed_projection_op.cc": "894b582770151e070edad44fc7a376c575fc2204384e0d1f0c1fecc037365408",
+    "ps/ort_custom_op/fixed_projection_op.h": "26c1552e7a7cd9cd13632b4ffa2679a699616b8da3d2077a7f1a5cd6a5cb24c9",
+    "ps/pl_hal/host_projection_backend.cc": "db2124c9a683befd7cff05353ec3f4506dd7b3ea01537406ee3e13dcc43d007e",
+    "ps/pl_hal/host_projection_backend.h": "860f680de5d93561458ec94ea7ef1e7436da0e3cbf66185df081a1001faeb906",
+    "ps/pl_hal/job_planner.cc": "73085eaf5efdb5a2ffd5a2b6e59f44660349e5bb4afc01d22861be8dd835b09d",
+    "ps/pl_hal/job_planner.h": "ae2d64c831ce8b8d5ab47417b2b21b527633d787f1b1f454b5078f3273a73567",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "ce43d294b9addf26197ba61e09886c2305ae474ff67e4f80650e51ccdceb35ec",
+    "scripts/verification/run_p5_001_fixed_projection_backend.py": "c964384557aac71bddfc73c009000de5633d5b31d43f474fc73a205fba4a8edf",
+    "tests/ps_only/runtime/custom_op/make_fixed_projection_backend_fixtures.py": "e2b3baa0b729d7ae581c57eace15b6fef9ea0a80ee6e234d82e9f8f410506174",
+    "tests/ps_only/runtime/custom_op/test_fixed_projection_backend.cc": "8c2aad5105e918ac9c3f07e62693a9000fec1e083af2ae86890d943f184b04b6"
+  },
+  "runtime": {
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+  },
+  "graph_probe_inputs": {
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "model.fixed_ref.onnx": "5bea0afe451e0fefdc177a59dce9eda462871d4691edbc62d8c628c6780e591b",
+    "0.wav": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+    "feature.bin": "c30505a019fb5a78bb4d846ef26e6ce0683b1bb9bdc41e7d26f84a365b1c9cdc",
+    "model.offline.onnx": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6"
+  },
+  "commands": [
+    {
+      "environment": "Windows LLVM-mingw 22.1.8, ORT 1.24.4",
+      "command": "scripts/verification/run_p5_001_fixed_projection_backend.py (step argv in evidence)",
+      "exit_code": 0,
+      "evidence": "raw/windows-results.json"
+    },
+    {
+      "environment": "PetaLinux GCC 13.4 ARMhf, QEMU Cortex-A9 / ORT 1.24.4",
+      "command": "build/arm/p5_001_fixed_projection_vm.ps1 -RunId m4-ort-run-binding-a902 -HostRun build/tests/m4_ort_binding_verify_02",
+      "exit_code": 0,
+      "evidence": "raw/ort-a9-run.log"
+    },
+    {
+      "environment": "Windows, ORT 1.24.4 direct full graph and three locked speech chunks, deployable=false",
+      "command": "reports\\P6-001\\20261125-m4-ort-run-binding\\raw\\replay_full_graph.ps1 -OutputDir build/tests/m4_full_graph_replay01 -GeneratedIncludes build/tests/m4_ort_binding_verify_02",
+      "exit_code": 0,
+      "evidence": "raw/probe-multi.log"
+    }
+  ],
+  "raw": {
+    "raw/initial-test-teardown-failure.json": "de82a84528a6c48943c362fb03f2324ec2be57c7517650a4c688ea3df75861ab",
+    "raw/ort-a9-run.log": "ad798a580fd7815577a9aa24fccc1e0f390fe18b4c866bd3d6be540996f96ff6",
+    "raw/p5_001_fixed_projection_vm.ps1": "8b5e6d793fd69ad9d9c23f210b85d5870496764f00e501d6b8c0ee8f72fabdf6",
+    "raw/prepare-multi.log": "eb1690c3c5ec87165e6a8d0bd4bc33783d1f266117b9a4ea8e7f8a676e1033c2",
+    "raw/prepare.py": "169a8ed918b6498dce3bb2482bb18cb2a188cc4dd42c67ac5b122194cc8f10ab",
+    "raw/probe-multi.log": "3d94de23f81eb394b9338dcc051cbfc9de4a699ebc4835fd6193baafcbc5ef9c",
+    "raw/probe.cc": "e1d8cf9e6c9fdf7638ff1ae5f36e279e0b03acea6a2f3921734eeb8eac0d1f0a",
+    "raw/replay_full_graph.ps1": "451306fa1c70106f4e59656197437c9c3cd642e28853716b7ce480d659a8a3cc",
+    "raw/windows-results.json": "02457f7b2de56b0aed385855b5cb5df1e8591fa9893012ae691742f1322f8e29",
+    "raw/windows-test.log": "5a382758b5140b2c6a3ea06e9410ef0c4a2ea7b24a63d954c3884aaa149f27b3"
+  },
+  "pending": [
+    "sherpa Decode backend integration and full-stream transcription",
+    "real M5/DMA waits, drain or isolation and physical board validation"
+  ]
+}

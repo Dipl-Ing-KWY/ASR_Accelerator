@@ -1,0 +1,9 @@
+xlnx,axi-dma-1.00.a
+40400000 10000
+asr,navigator-projection-replay-v1
+43c00000 10000 43c10000 10000
+34 0 34 1
+0 1f 4
+a8bd2ea0d8544926b361704385583845ec97adb1243b934918005d3cb1fe6c40  boot-system-top.dtb
+c31d0801a1eef7bfe753b7729e112b7f8f3f2af46e1f5c751cbf3f432d73f45c  merged.dtb
+697f77bdeb92537469cd45a55dc930efc74bc5d94db30e8a7579e354f93e9572  navigator-projection-replay.dtbo

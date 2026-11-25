@@ -1,0 +1,69 @@
+{
+  "task_id": "P3-003",
+  "run_id": "20261124-m6-control-synthetic",
+  "scope": "Independent directed verification and OOC synthesis of synthetic controller",
+  "status": "PASS",
+  "timing_10ns": "NOT_MET_OOC",
+  "deployable": false,
+  "submodules": [
+    "M6.S01",
+    "M6.S02",
+    "M6.S03",
+    "M6.S04",
+    "M6.S05",
+    "M6.S06"
+  ],
+  "test_ids": [
+    "T-CTRL-01 directed",
+    "T-CTRL-02 directed",
+    "T-CTRL-03 directed"
+  ],
+  "environment": {
+    "iverilog": "Icarus Verilog on Windows",
+    "slang": "9.1.0",
+    "vivado": "2025.2",
+    "device": "xc7z020clg400-2"
+  },
+  "synthesis": {
+    "checkpoint_sha256": "9512834bab1b18261c57f45d31dc73745bec9c400394b331d7eb197aa64408bf",
+    "command": "vivado -mode batch -source scripts/build/synth_m6_control.tcl -tclargs <m6_control_params_pkg.sv> xc7z020clg400-2 10",
+    "write_checkpoint": "PASS",
+    "vivado_process_exit_after_checkpoint": -1073741819,
+    "logic_luts": 751,
+    "flip_flops": 708,
+    "wns_ns": -0.017,
+    "whs_ns": 0.186,
+    "setup_failing_endpoints": 6
+  },
+  "source_sha256": {
+    "configs/verification/m6_control_synthetic.json": "5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919",
+    "docs/spec/implementation/M6_P3_003_CONTROL_PROFILE.md": "2a85e692ed03cffb924a92dea18328c43137d83704849c0ea40374598b1c52d5",
+    "scripts/model_preparation/generate_m6_control_profile.py": "e7ec677f4135f1a7da87ffbb3f6ba7be0f231eb2ee2435b19c5b21bb8740e175",
+    "scripts/build/synth_m6_control.tcl": "20559162a598d73f3aa23ab36896575ee8f62670d7307c72cf77eda6d1350b1d",
+    "scripts/verification/run_m6_control_tests.py": "29fbeedb125aae64e89333170481eef9b34b211ca90d57bfdaee7d51ef0f5e3b",
+    "pl/rtl/control/accelerator_control_top.sv": "1b8de32ce318441b1998e738904326bae3446d9a604241a4a06011ec2846f3f8",
+    "pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl/rtl/control/control_counters.sv": "d411d174df3a653454df29bc5337624eb81b6d98feef78385b63f958565b98ae",
+    "pl/rtl/control/event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "pl/rtl/control/register_file.sv": "368051609a2418b17395b76d10cb31f045286e19ddcccdcefbfa2cb43878ab22",
+    "pl/rtl/control/work_sequencer.sv": "fe0fd99da55c876504d6d79b8e0d74e3db300133d65a918611160e6e8bb8b0c8",
+    "pl/rtl/control/work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+    "pl/tb/control/tb_axil_frontend.sv": "a1351c9717f3e185f57d3985a4a117e3a4ae85dc37c919c2613e995c38d02f48",
+    "pl/tb/control/tb_control_counters.sv": "e0ecb4143e3cf75f1c8d48baeccdbf237e30f998090e7cebe265dfe591d53326",
+    "pl/tb/control/tb_control_top.sv": "34bd7f069149e5c5bc4354fce6dd72f964e8bcc93eb0993827fe81d248b940e6",
+    "pl/tb/control/tb_event_irq.sv": "f174700b02e64ac1e022e48c030d6c8b5c12e80c0848311790bcb3b8e8269de5"
+  },
+  "generated_sha256": {
+    "asr_m6_control_generated.h": "5040b95aec54eb1fd86448fae11aeae189774d0cb6ee20ec296bb68995ce7804",
+    "m6_control_params_pkg.sv": "214fdeb75b67da034e0f8b214d19ff8024e2a35f67ed092e69e459ae65a1aa4f"
+  },
+  "evidence_sha256": {
+    "raw/iverilog-results.json": "9b774f1cae6e34a2b694f2887bd2ea68f193b21239381f0a67f1adb01e8ca1c1",
+    "raw/m6_timing_summary.rpt": "88c9044288b2d5ec24bead805954caf3c344570533719525f64f8f37b2b6daae",
+    "raw/m6_utilization.rpt": "87c3528eccad0d229043e1a4384254b6f33c3d191f88bc366d719dcf5e0d7ca5",
+    "raw/slang.log": "7406f13399944de6222f7d974f60547ae857587a7ae08845e3cd31db6a3aebb2",
+    "raw/SOURCE_SHA256SUMS": "608ffe668c37c5a7ff044af994ebf5826774834f2bc70dc4689fae837236f39f",
+    "raw/vivado-trial-port-error.log": "31174d1d17cb120f721560a6d8c93ec0f72433b6ab40d225e4041cda4258ee71",
+    "raw/vivado.log": "a9c9a720030fd14e3a73a1251a5df621f45edb23ce24e89a924476d92f56d203"
+  }
+}

@@ -1,0 +1,47 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <1>;
+
+            joint_dma: dma@$DMA_UNIT {
+                compatible = "xlnx,axi-dma-1.00.a";
+                reg = <$DMA_BASE $WINDOW_BYTES>;
+                interrupt-parent = <&intc>;
+                clocks = <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>;
+                clock-names = "m_axi_mm2s_aclk", "m_axi_s2mm_aclk", "s_axi_lite_aclk";
+                #dma-cells = <1>;
+                xlnx,addrwidth = <32>;
+                xlnx,sg-length-width = <16>;
+
+                dma-channel-mm2s {
+                    compatible = "xlnx,axi-dma-mm2s-channel";
+                    interrupts = <0 $MM2S_SPI 4>;
+                    xlnx,datawidth = <64>;
+                    dma-channels = <1>;
+                };
+
+                dma-channel-s2mm {
+                    compatible = "xlnx,axi-dma-s2mm-channel";
+                    interrupts = <0 $S2MM_SPI 4>;
+                    xlnx,datawidth = <64>;
+                    dma-channels = <1>;
+                };
+            };
+
+            $CONSUMER@$M6_UNIT {
+                compatible = "$COMPATIBLE";
+                reg = <$M6_BASE $WINDOW_BYTES>, <$GPIO_BASE $WINDOW_BYTES>;
+                reg-names = "m6", "gpio";
+                interrupt-parent = <&intc>;
+                interrupts = <0 $M6_SPI 4>;
+                dmas = <&joint_dma 0>, <&joint_dma 1>;
+                dma-names = "mm2s", "s2mm";
+            };
+        };
+    };
+};

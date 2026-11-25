@@ -1,0 +1,56 @@
+# Generated workspaces; keep the directory scaffold and usage notes.
+/build/*
+!/build/README.md
+!/build/arm/
+!/build/host/
+!/build/pl/
+!/build/tests/
+/build/*/*
+!/build/*/.gitkeep
+/artifacts/*
+!/artifacts/README.md
+!/artifacts/bitstreams/
+!/artifacts/deploy/
+/artifacts/*/*
+!/artifacts/*/.gitkeep
+
+# Bulk model files and real-model reference tensors are reproducible inputs/outputs.
+# Source manifests, schemas and reviewed metadata under model/metadata remain visible.
+/model/original/*
+!/model/original/.gitkeep
+/model/prepared/*
+!/model/prepared/.gitkeep
+/model/golden/*
+!/model/golden/.gitkeep
+/third_party/src/*
+!/third_party/src/.gitkeep
+!/third_party/src/sherpa_resample_5572246/
+!/third_party/src/sherpa_resample_5572246/**
+
+# Preserve existing scratch work locally; track only its usage note.
+/work/*
+!/work/README.md
+
+# Keep reports and manifests visible; large raw traces use manifest references.
+/reports/**/raw/
+/configs/**/*.local.*
+
+# Local PetaLinux installer and Vivado scratch files at the project root.
+/petalinux-v*-installer.run
+/clockInfo.txt
+/compile_worker.log
+/dfx_runtime.txt
+/hs_err_pid*.dmp
+/hs_err_pid*.log
+/xvlog.pb
+
+# Local language/tool caches. Do not blanket-ignore JSON, binary fixtures or logs.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.Xil/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1 @@
+PASS M2.S06: exact field match, 11 field mismatches, positive dimensions/timing/rate, Hz/Nyquist range and required strings

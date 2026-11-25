@@ -1,0 +1,77 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-finite-cdc",
+  "status": "PASS corrected CDC structural and functional subset",
+  "deployable": false,
+  "requirements": [
+    "M01-TM-001",
+    "M01-IF-002",
+    "M00-IF-003"
+  ],
+  "modules": [
+    "M1.S03",
+    "M1.S05",
+    "M1.S06"
+  ],
+  "tests": [
+    "T-AUDIO-03",
+    "T-AUDIO-04"
+  ],
+  "source_sha256": {
+    "pl/rtl/audio/audio_finite_capture.sv": "76fecc3897874f72376ed66f450d24b15b7862943c71c8a898a4e180fb4ffbcd",
+    "pl/tb/audio/tb_audio_finite_capture.sv": "56b4cb1624bc15aae97b42508a3d2d7bcbdf61ff3c1b469bc88ced635c0e69f2",
+    "scripts/verification/run_audio_finite_capture_rtl.py": "3152ca1a737d08a1d3f1b752ea94ce899c42423d754b4425adb80ce57d699a67"
+  },
+  "raw": {
+    "raw/cdc.rpt": "d249374ee83338c26b33ca90b70287258962d31f9089dd3248c70fe68e6da23b",
+    "raw/compile_final_full.log": "edba17f933c0c850c641ca48af12ff1a5bf3d5d1baec108926503f4b38bbfde5",
+    "raw/compile_last_free.log": "edba17f933c0c850c641ca48af12ff1a5bf3d5d1baec108926503f4b38bbfde5",
+    "raw/compile_phase_11_7_3.log": "edba17f933c0c850c641ca48af12ff1a5bf3d5d1baec108926503f4b38bbfde5",
+    "raw/compile_phase_7_11_8.log": "edba17f933c0c850c641ca48af12ff1a5bf3d5d1baec108926503f4b38bbfde5",
+    "raw/compile.log": "edba17f933c0c850c641ca48af12ff1a5bf3d5d1baec108926503f4b38bbfde5",
+    "raw/functional-results.json": "04372f22e067d3600d95a7f60e41e612e698e9845833154657d0743066524543",
+    "raw/glbl.log": "e14c85b83e2cdfac98879370c0719a681b7284def44105bf4e0bc603f038796f",
+    "raw/input-hashes.json": "9e932866fa70a3a88e95eff3fa716d9edf24f568df8d4578bcd0406a2fc4bc92",
+    "raw/ooc-vivado.exit": "0065eb2859d3d8935a9b67baade22b7fec608935486ce046841c2b5ab8133241",
+    "raw/ooc-vivado.log": "f8e53bc3cb15e020109b7d4ed37b48369cde8ec2b2f620a88cc2cd1fa7196710",
+    "raw/simulation_final_full.log": "3536d577c45895ef0e3d698dfc0e9dbf6fa94c7fa9d80bd6077240018c3ab69f",
+    "raw/simulation_last_free.log": "ec51ae99a985268298e4fe87ae896e29fbf0e225502250caf02d976c1e6cdc6b",
+    "raw/simulation_phase_11_7_3.log": "57dce7ba2fdc1aed53739f9105eb484e63b03e978c09f0456d5ea6732475bd0b",
+    "raw/simulation_phase_7_11_8.log": "b3bf72dd69caa18cc8e1365aae79e2046cf477f0f3cfea1f46a0832014259377",
+    "raw/simulation.log": "d33d8b7f1d9b8434e760d46d60a76723d0e12b65f091dc79b7b0efe1658ab3d4",
+    "raw/timing.rpt": "cd201c436638029a39525872500cd3588a3c55da81e4ca9b7f6bf7bff90da473",
+    "raw/utilization.rpt": "dfbc22c1e87c6f646745c6e82611235d18cafa5b142b893fc301674f0aba02d7",
+    "raw/xelab.stdout.log": "fd35ae0a6b9c9c1dfbd227ca334809c3e73136f997b99807b9c319862a4ef221",
+    "raw/xsim.stdout.log": "ef640102b92dfc41e3ed778c0a5cfa6a04e35fa697c4a0966e3a27799e523072",
+    "raw/xvlog.stdout.log": "364afc4976fb25130092a0a5c5343a860dff7b744e90ff2c85183b9905663f60"
+  },
+  "observed": {
+    "cdc15_warnings": 355,
+    "previous_cdc10_critical": 2,
+    "previous_cdc1_critical": 10,
+    "cdc6_warnings": 1,
+    "cdc_critical": 0
+  },
+  "commands": [
+    {
+      "command": "python scripts/verification/run_audio_finite_capture_rtl.py --output-dir build/tests/p2_004_finite_cdc_verify_03",
+      "exit": 0,
+      "evidence": "raw/functional-results.json"
+    },
+    {
+      "command": "Vivado xvlog/xelab -L xpm/xsim using P2_FINITE_VENDOR_XPM",
+      "exit": 0,
+      "evidence": "raw/xsim.stdout.log"
+    },
+    {
+      "command": "Vivado synth_mic_finite_ooc.tcl followed by report_cdc and write_checkpoint",
+      "verdict": "checkpoint and reports finished before Windows process exit fault",
+      "exit": -1073741819,
+      "evidence": "raw/ooc-vivado.log"
+    }
+  ],
+  "not_run": [
+    "post-route bus skew and bounded bundle timing",
+    "board MIC and full capture path"
+  ]
+}

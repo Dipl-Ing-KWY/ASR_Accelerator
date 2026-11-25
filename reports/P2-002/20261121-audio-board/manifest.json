@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "date": "2026-11-21",
+  "task": "P2-002",
+  "deployable": false,
+  "test_ids": [
+    "T-AUDIO-01",
+    "T-AUDIO-03",
+    "T-AUDIO-04"
+  ],
+  "requirement_ids": [
+    "M01-IF-002",
+    "M01-TM-004",
+    "M01-TM-001"
+  ],
+  "submodule_ids": [
+    "M1.S02",
+    "M1.S03",
+    "M1.S04",
+    "M1.S05",
+    "M1.S06"
+  ],
+  "environment": "Windows, Vivado 2025.2, XC7Z020, Digilent JTAG, U18 50 MHz",
+  "input_profile": {
+    "msb_delay": 1,
+    "sample_clock_divider": 8,
+    "select_lrck": 0,
+    "test_samples": 16,
+    "fifo_depth": 16,
+    "sample_bits": 8,
+    "period_samples": 4,
+    "slot_edges": 16
+  },
+  "build_command": "vivado -mode batch -source scripts/build/build_audio_board_smoke.tcl -notrace -tclargs build/audio_board_smoke_20261121",
+  "probe_command": "vivado -mode batch -source scripts/verification/probe_board_smoke.tcl -notrace -tclargs audio build/audio_board_smoke_20261121",
+  "build_exit_code": 0,
+  "probe_exit_code": 0,
+  "passes": 3,
+  "runs": 3,
+  "signature": "4d315041",
+  "file_sha256": {
+    "pl/tb/audio/audio_board_smoke.sv": "5d198a08f19c5cc33603bb3cdaf21877596e9a4f1b9135d1deabfdf5c20907c2",
+    "pl/tb/audio/audio_board_smoke_top.sv": "35e48f91ab24c5e0e537fbcb2b6407ac06475a13226fdd3e6e3cc29a6509cd7f",
+    "pl/tb/audio/tb_audio_board_smoke.sv": "0398325a7509007010b1fba355e340b3e8fa4f30e735b3597ae0b0b2283fe753",
+    "scripts/build/build_audio_board_smoke.tcl": "f083205769be6950d67835fcf2dee05b84ec211044f4c550fce3f7274b5e7f18",
+    "reports/P2-002/20261121-audio-board/raw/audio_board_smoke.xdc": "2a2b65aeb764dba5d86efdc783a0018ec1d5442ca884402f1a864d6a028ddb28",
+    "reports/P2-002/20261121-audio-board/raw/probe_board_smoke.tcl": "2819ef04b626a958d9397b5f27e81f398fd8b8f46170b1e9ae7f6c3a32b83cee",
+    "reports/P2-002/20261121-audio-board/raw/xvlog.log": "4e4c2c53d19b4b35400e08862fea816dda4326a1003fa00b6c64786309e4d020",
+    "reports/P2-002/20261121-audio-board/raw/xelab.log": "dc7ef3697237fa0166b81167b1ad2b3bb98fabf2ff37e04e6a3aae2b58caa2c1",
+    "reports/P2-002/20261121-audio-board/raw/xsim.log": "35643575c2cc45a984aa10ab9b13123eb18908f3ce83debc05ff5e7dd0a91879",
+    "reports/P2-002/20261121-audio-board/raw/build.log": "4aceead27614bea91e5f0d9740d69c1314712e5a408817256468475f9f727f33",
+    "reports/P2-002/20261121-audio-board/raw/jtag.log": "f9655385cf84ad1abdcec316df48e34bbedcf1aa66116d10cc5a1a30fefd5993",
+    "build/audio_board_smoke_20261121/audio_board_smoke.bit": "c8330e206658e2af38621870a7d985d0fc8da086c33489d92db29a3751784cb3",
+    "build/audio_board_smoke_20261121/audio_board_smoke.ltx": "31666bc0c20eb561c6c6963d127214564d4c24ab2c5db34bcd31297e26980505",
+    "reports/P2-002/20261121-audio-board/raw/drc.rpt": "572e3d0441ac0d58e562bea8d07172b26115fddc6615f20e1bff71005aa1f18d",
+    "reports/P2-002/20261121-audio-board/raw/utilization.rpt": "0904c7d8575f2b9c86944ec372cc3164421dd79dd014abf5bdcc708bfd641524",
+    "reports/P2-002/20261121-audio-board/raw/timing_summary.rpt": "d6ccb084dec59b8218557425309712283a59e01511b318933043a58dee650f97",
+    "reports/P2-002/20261121-audio-board/raw/cdc.rpt": "cbca3083cc1d88c7929de75beb44d4cd65413ab724093d53bb213901c7a55149",
+    "pl/rtl/audio/audio_capture_top.sv": "09ae4f6a2bec057204ea14161b76d1d4afeeb930f6a6b53da228e3c6f3211ccb",
+    "pl/rtl/audio/audio_cdc_fifo.sv": "3698b49eeb4e9f459fca37d60d14860462e0c174b574d429e04346da05c6eec0",
+    "pl/rtl/audio/capture_lifecycle.sv": "d197558f771dd8a77630ca944c75243b66cf8b70c7466805cd2471d6c867c138",
+    "pl/rtl/audio/capture_status_snapshot.sv": "e29242330b4f1cadf7c44c6a7df5b82e2b9b91e43c5c04d11e7567d77f9449f6",
+    "pl/rtl/audio/i2s_rx.sv": "4339bb95f6879ae65cec52b35fbc6335208e0539dca27e9d24966fdf317b0f98",
+    "pl/rtl/audio/pcm_packetizer.sv": "06b1afb260e5890bad9cdd9c9421dd3ea93b132428f2b79b26653cdfc3b62f83"
+  }
+}

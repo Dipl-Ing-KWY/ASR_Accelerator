@@ -1,0 +1,211 @@
+{
+  "scope": "two real fixed projections, one invocation of each; V1 one packet per direction per output work",
+  "deployable": false,
+  "assumptions": [
+    "max_slice_k=64 and no partial edge tiles",
+    "fresh A/B sent for each work as in V1; counts exclude bus bursts and any further descriptor segmentation",
+    "raw payload omits alignment, PARAM, descriptor, CPU pack/copy, DDR traffic beyond listed packets",
+    "ideal M8 cycles include input/response handshakes, pipeline drain and one output word per cycle with no stalls; excludes M7 load and DMA host costs"
+  ],
+  "source": {
+    "reports\\P1-005\\20261123-dual-projection\\contracts\\out.json": "fb178ee145bf2c41f6c209b8bb1b0bf8c7e974dbd8abf2aa9b42f2ba6a80dd7a",
+    "reports\\P1-005\\20261123-dual-projection\\contracts\\ffn3.json": "77b46604816c991f2b17200b6a196bafbb57054742d4c3855c93bb51e744a08e"
+  },
+  "cases": {
+    "4x4": {
+      "rows": 4,
+      "cols": 4,
+      "pe_count": 16,
+      "raw_m7_operand_bytes_per_wave": 8,
+      "no_stall_commit_delay_cycles": 6,
+      "blocks": [
+        {
+          "node": "/out/MatMul_quant",
+          "M": 32,
+          "K": 2432,
+          "N": 192,
+          "works": 384,
+          "slice_count_per_work": 38,
+          "raw_tx_bytes_per_work": 19456,
+          "raw_rx_bytes_per_work": 64,
+          "raw_tx_bytes_all_works": 7471104,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 1056768
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "M": 32,
+          "K": 640,
+          "N": 192,
+          "works": 384,
+          "slice_count_per_work": 10,
+          "raw_tx_bytes_per_work": 5120,
+          "raw_rx_bytes_per_work": 64,
+          "raw_tx_bytes_all_works": 1966080,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 282624
+        }
+      ],
+      "works_both_ops": 768,
+      "raw_mm2s_bytes_both_ops": 9437184,
+      "raw_s2mm_bytes_both_ops": 49152,
+      "ideal_m8_cycles_both_ops": 1339392
+    },
+    "8x4": {
+      "rows": 8,
+      "cols": 4,
+      "pe_count": 32,
+      "raw_m7_operand_bytes_per_wave": 12,
+      "no_stall_commit_delay_cycles": 10,
+      "blocks": [
+        {
+          "node": "/out/MatMul_quant",
+          "M": 32,
+          "K": 2432,
+          "N": 192,
+          "works": 192,
+          "slice_count_per_work": 38,
+          "raw_tx_bytes_per_work": 29184,
+          "raw_rx_bytes_per_work": 128,
+          "raw_tx_bytes_all_works": 5603328,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 560640
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "M": 32,
+          "K": 640,
+          "N": 192,
+          "works": 192,
+          "slice_count_per_work": 10,
+          "raw_tx_bytes_per_work": 7680,
+          "raw_rx_bytes_per_work": 128,
+          "raw_tx_bytes_all_works": 1474560,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 152064
+        }
+      ],
+      "works_both_ops": 384,
+      "raw_mm2s_bytes_both_ops": 7077888,
+      "raw_s2mm_bytes_both_ops": 49152,
+      "ideal_m8_cycles_both_ops": 712704
+    },
+    "8x8": {
+      "rows": 8,
+      "cols": 8,
+      "pe_count": 64,
+      "raw_m7_operand_bytes_per_wave": 16,
+      "no_stall_commit_delay_cycles": 14,
+      "blocks": [
+        {
+          "node": "/out/MatMul_quant",
+          "M": 32,
+          "K": 2432,
+          "N": 192,
+          "works": 96,
+          "slice_count_per_work": 38,
+          "raw_tx_bytes_per_work": 38912,
+          "raw_rx_bytes_per_work": 256,
+          "raw_tx_bytes_all_works": 3735552,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 297984
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "M": 32,
+          "K": 640,
+          "N": 192,
+          "works": 96,
+          "slice_count_per_work": 10,
+          "raw_tx_bytes_per_work": 10240,
+          "raw_rx_bytes_per_work": 256,
+          "raw_tx_bytes_all_works": 983040,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 82944
+        }
+      ],
+      "works_both_ops": 192,
+      "raw_mm2s_bytes_both_ops": 4718592,
+      "raw_s2mm_bytes_both_ops": 49152,
+      "ideal_m8_cycles_both_ops": 380928
+    },
+    "16x4": {
+      "rows": 16,
+      "cols": 4,
+      "pe_count": 64,
+      "raw_m7_operand_bytes_per_wave": 20,
+      "no_stall_commit_delay_cycles": 18,
+      "blocks": [
+        {
+          "node": "/out/MatMul_quant",
+          "M": 32,
+          "K": 2432,
+          "N": 192,
+          "works": 96,
+          "slice_count_per_work": 38,
+          "raw_tx_bytes_per_work": 48640,
+          "raw_rx_bytes_per_work": 256,
+          "raw_tx_bytes_all_works": 4669440,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 312576
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "M": 32,
+          "K": 640,
+          "N": 192,
+          "works": 96,
+          "slice_count_per_work": 10,
+          "raw_tx_bytes_per_work": 12800,
+          "raw_rx_bytes_per_work": 256,
+          "raw_tx_bytes_all_works": 1228800,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 86784
+        }
+      ],
+      "works_both_ops": 192,
+      "raw_mm2s_bytes_both_ops": 5898240,
+      "raw_s2mm_bytes_both_ops": 49152,
+      "ideal_m8_cycles_both_ops": 399360
+    },
+    "16x8": {
+      "rows": 16,
+      "cols": 8,
+      "pe_count": 128,
+      "raw_m7_operand_bytes_per_wave": 24,
+      "no_stall_commit_delay_cycles": 22,
+      "blocks": [
+        {
+          "node": "/out/MatMul_quant",
+          "M": 32,
+          "K": 2432,
+          "N": 192,
+          "works": 48,
+          "slice_count_per_work": 38,
+          "raw_tx_bytes_per_work": 58368,
+          "raw_rx_bytes_per_work": 512,
+          "raw_tx_bytes_all_works": 2801664,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 166656
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "M": 32,
+          "K": 640,
+          "N": 192,
+          "works": 48,
+          "slice_count_per_work": 10,
+          "raw_tx_bytes_per_work": 15360,
+          "raw_rx_bytes_per_work": 512,
+          "raw_tx_bytes_all_works": 737280,
+          "raw_rx_bytes_all_works": 24576,
+          "ideal_core_cycles": 48384
+        }
+      ],
+      "works_both_ops": 96,
+      "raw_mm2s_bytes_both_ops": 3538944,
+      "raw_s2mm_bytes_both_ops": 49152,
+      "ideal_m8_cycles_both_ops": 215040
+    }
+  }
+}

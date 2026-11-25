@@ -1,0 +1,516 @@
+{
+  "schema": "m3-independent-host-verification-v1",
+  "requirement_ids": [
+    "P1-001",
+    "P1-002",
+    "M03-IF-001",
+    "M03-IF-002",
+    "M03-TM-001"
+  ],
+  "test_id": "T-MODEL-01",
+  "scope": "Independent host checks for source identity, original ONNX graph/runtime state IO, and sherpa streaming transcript.",
+  "acceptance_status": "FAIL",
+  "task_gate_status": "PARTIAL_NOT_COMPLETE",
+  "run_id": "20261118-m3-root-verification",
+  "report_dir": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-m3-root-verification",
+  "command_argv": [
+    "scripts/verification/run_m3_model_verification.py",
+    "--model-dir",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "--archive",
+    "build/host/m3_source_bootstrap/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "--manifest",
+    "model/metadata/model_source_manifest.json",
+    "--audio",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+    "--inspect-dir",
+    "reports/P1-002/20261118-m3-referee-inspect-final",
+    "--report-dir",
+    "reports/P1-002/20261118-m3-root-verification"
+  ],
+  "inputs": {
+    "model_dir": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "archive": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_source_bootstrap\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "source_manifest": "D:\\Github_Project\\ASR_Accelerator\\model\\metadata\\model_source_manifest.json",
+    "audio": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav",
+    "model_id": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01"
+  },
+  "environment": {
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_executable": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+    "numpy": "1.26.4",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.23.2",
+    "sherpa_onnx": "1.12.40",
+    "cpu_count": 16
+  },
+  "phases": {
+    "source_archive_and_model_hashes": {
+      "status": "PASS",
+      "metrics": {
+        "official_asset_id": "242594222",
+        "archive_bytes": 21264113,
+        "archive_sha256": "b3b309f7ce4a737195fcc6963ea19b0653a7d3401580af5ae0d3e284cbb71f0b",
+        "model_file_count": 6,
+        "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-m3-root-verification\\raw\\source_archive_and_model_hashes.json",
+        "sha256": "bc43b6989f5f4485f379491f056e72e8f17d808109f55a8f267ff3af0cdfcff0"
+      }
+    },
+    "source_manifest_hash_and_path_safety": {
+      "status": "PASS",
+      "metrics": {
+        "manifest_path": "D:\\Github_Project\\ASR_Accelerator\\model\\metadata\\model_source_manifest.json",
+        "manifest_sha256": "ee5e8621d8ac19deaab4b63d4106a3b88fd6a75eb841259344be6a33529efdec",
+        "source_lock_sha256": "6554ab0c4cc2810c8b5e129ee49fee84105cf36f9590c3088d763ee5afef021d",
+        "huggingface_revision": "763e4e5169ede1a08c65ee03b20ee6adb797ad0a",
+        "validated_file_count": 6,
+        "path_safety_negative_cases": {
+          "parent_traversal": "REJECTED_AS_EXPECTED",
+          "absolute_path": "REJECTED_AS_EXPECTED"
+        }
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-m3-root-verification\\raw\\source_manifest_hash_and_path_safety.json",
+        "sha256": "9065defe394d83b8f225491f256fdb492b777005af220da6574ed401d6fa4744"
+      }
+    },
+    "original_onnx_static_inventory": {
+      "status": "PASS",
+      "metrics": {
+        "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+        "ir_version": 7,
+        "opset_imports": {
+          "ai.onnx": 13
+        },
+        "node_count": 7996,
+        "initializer_count": 1077,
+        "input_shapes": {
+          "x": [
+            "N",
+            77,
+            80
+          ],
+          "cached_key_0": [
+            256,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_0": [
+            1,
+            "N",
+            256,
+            144
+          ],
+          "cached_val1_0": [
+            256,
+            "N",
+            48
+          ],
+          "cached_val2_0": [
+            256,
+            "N",
+            48
+          ],
+          "cached_conv1_0": [
+            "N",
+            192,
+            15
+          ],
+          "cached_conv2_0": [
+            "N",
+            192,
+            15
+          ],
+          "cached_key_1": [
+            256,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_1": [
+            1,
+            "N",
+            256,
+            144
+          ],
+          "cached_val1_1": [
+            256,
+            "N",
+            48
+          ],
+          "cached_val2_1": [
+            256,
+            "N",
+            48
+          ],
+          "cached_conv1_1": [
+            "N",
+            192,
+            15
+          ],
+          "cached_conv2_1": [
+            "N",
+            192,
+            15
+          ],
+          "cached_key_2": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_2": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_2": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_2": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_2": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_2": [
+            "N",
+            256,
+            15
+          ],
+          "cached_key_3": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_3": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_3": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_3": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_3": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_3": [
+            "N",
+            256,
+            15
+          ],
+          "cached_key_4": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_4": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_4": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_4": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_4": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_4": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_5": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_5": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_5": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_5": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_5": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_5": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_6": [
+            32,
+            "N",
+            256
+          ],
+          "cached_nonlin_attn_6": [
+            1,
+            "N",
+            32,
+            192
+          ],
+          "cached_val1_6": [
+            32,
+            "N",
+            96
+          ],
+          "cached_val2_6": [
+            32,
+            "N",
+            96
+          ],
+          "cached_conv1_6": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_6": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_7": [
+            32,
+            "N",
+            256
+          ],
+          "cached_nonlin_attn_7": [
+            1,
+            "N",
+            32,
+            192
+          ],
+          "cached_val1_7": [
+            32,
+            "N",
+            96
+          ],
+          "cached_val2_7": [
+            32,
+            "N",
+            96
+          ],
+          "cached_conv1_7": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_7": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_8": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_8": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_8": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_8": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_8": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_8": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_9": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_9": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_9": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_9": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_9": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_9": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_10": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_10": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_10": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_10": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_10": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_10": [
+            "N",
+            256,
+            15
+          ],
+          "cached_key_11": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_11": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_11": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_11": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_11": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_11": [
+            "N",
+            256,
+            15
+          ],
+          "embed_states": [
+            "N",
+            128,
+            3,
+            19
+          ],
+          "processed_lens": [
+            "N"
+          ]
+        },
+        "external_data_reference_count": 0,
+        "MatMulInteger": 218,
+        "DynamicQuantizeLinear": 200
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-m3-root-verification\\raw\\original_onnx_static_inventory.json",
+        "sha256": "a52dd1d99718a6b5b759ce28caf7f9aa619ca7498d46fe837610ee71aeb12075"
+      }
+    },
+    "source_tool_negative_cases": {
+      "status": "PASS",
+      "metrics": {
+        "cases": {
+          "path_traversal_source_lock": "REJECTED_AS_EXPECTED",
+          "corrupt_source_hash": "REJECTED_AS_EXPECTED",
+          "archive_path_traversal": "REJECTED_AS_EXPECTED",
+          "source_symlink": "NOT_RUN"
+        }
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-m3-root-verification\\raw\\source_tool_negative_cases.json",
+        "sha256": "a029f0ac713da45528ba2a13f7974056443327701e779b4e4da68ca5a04390c0"
+      }
+    },
+    "inspect_graph_artifact_contract": {
+      "status": "FAIL",
+      "error": "VerificationError: inspect_graph stable node list is incomplete"
+    }
+  },
+  "known_gaps": [
+    "Both deterministic synthetic feature tensors and real sherpa Fbank windows from the WAV are run through separate direct ORT state paths; internal sherpa state buffers remain private.",
+    "A nonempty sherpa transcript is a streaming smoke only; no reference transcript or CER/WER claim is included.",
+    "Fixed-optimization artifact checking is NOT_RUN unless --inspect-dir is supplied; per-node runtime samples remain separate evidence.",
+    "No ARM32, board, PL, Custom Op equivalence, or performance acceptance is claimed."
+  ],
+  "failure": "VerificationError: inspect_graph stable node list is incomplete",
+  "exit_code": 1
+}

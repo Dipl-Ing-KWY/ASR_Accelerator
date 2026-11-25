@@ -1,0 +1,17 @@
+PASS shape=1x1 words=1 pairs=1 bytes=4 stalls=1
+PASS shape=1x8 words=8 pairs=4 bytes=32 stalls=1
+PASS shape=2x3 words=6 pairs=3 bytes=24 stalls=1
+PASS shape=3x2 words=6 pairs=3 bytes=24 stalls=1
+PASS shape=3x3 words=9 pairs=5 bytes=36 stalls=2
+PASS shape=8x8 words=64 pairs=32 bytes=256 stalls=3
+PASS rejected_result mode=0
+PASS rejected_result mode=1
+PASS rejected_result mode=2
+PASS rejected_result mode=3
+PASS rejected_result mode=4
+PASS cancel_pending_write
+PASS cancel_pending_read
+PASS cancel_stalled_beat ready_on_cancel=0
+PASS cancel_stalled_beat ready_on_cancel=1
+PASS all checks=181 transactions=6 stalls=18 bad_cases=5 cancels=4
+pl/tb/dataflow/tb_m7_result_tx.sv:309: $finish called at 4636000 (1ps)

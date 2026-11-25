@@ -1,0 +1,8 @@
+	libsherpa-onnx-c-api.so => /tmp/asr-p1-004-20261122/bundle/libsherpa-onnx-c-api.so (0xb6c0a000)
+	libstdc++.so.6 => /tmp/p1-003.jBRYIh/runtime/libstdc++.so.6 (0xb6a78000)
+	libm.so.6 => /lib/libm.so.6 (0xb6a36000)
+	libgcc_s.so.1 => /tmp/p1-003.jBRYIh/runtime/libgcc_s.so.1 (0xb6a1c000)
+	libc.so.6 => /lib/libc.so.6 (0xb6911000)
+	libpthread.so.0 => /lib/libpthread.so.0 (0xb690e000)
+	libonnxruntime.so => /tmp/p1-003.jBRYIh/runtime/libonnxruntime.so (0xb5c30000)
+	/lib/ld-linux-armhf.so.3 (0xb6f58000)

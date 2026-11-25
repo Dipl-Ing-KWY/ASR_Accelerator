@@ -1,0 +1,12 @@
+0.wav: OK
+expected.stdout: OK
+expected.trace: OK
+model.int8.onnx: OK
+run.sh: OK
+runtime/libgcc_s.so.1: OK
+runtime/libonnxruntime.so: OK
+runtime/libsherpa-onnx-c-api.so: OK
+runtime/libstdc++.so.6: OK
+sherpa_probe.onnx: OK
+sherpa_probe_arm: OK
+tokens.txt: OK

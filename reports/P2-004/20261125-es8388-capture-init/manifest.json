@@ -1,0 +1,66 @@
+{
+  "task": "P2-004",
+  "run": "20261125-es8388-capture-init",
+  "status": "PASS in independent I2C functional regression and OOC synthesis",
+  "deployable": false,
+  "requirements": [
+    "M01-IF-001",
+    "M01-ERR-001"
+  ],
+  "modules": [
+    "M1.S01"
+  ],
+  "tests": [
+    "T-AUDIO-02",
+    "T-AUDIO-04"
+  ],
+  "environment": {
+    "part": "xc7z020clg400-2",
+    "tools": [
+      "Icarus",
+      "Vivado 2025.2"
+    ]
+  },
+  "source_sha256": {
+    "pl/rtl/audio/es8388_capture_init.sv": "b482508cde94b2d31ae32a4be3bf9f3044aa41395ac63830592a3cb45a4206b9",
+    "pl/tb/audio/tb_es8388_capture_init.sv": "e43180b36c1fd92a1a6792756d6178ce32e8a58815a4b9766975e65ef261d51d",
+    "scripts/verification/run_es8388_capture_init_rtl.py": "44c11ac849ab1af07c7b035bd7879b4fa72b3bfcc12756b8593897e0f9d3890c"
+  },
+  "raw": {
+    "raw/compile_collision_1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/compile_collision_2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/compile_collision_3.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/compile_deadline_tie.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/compile_deadline.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/functional-results.json": "94fff48e142e1cf2c1a3eb17239bad37f5cb03906e37612492403b90487cd484",
+    "raw/ooc-vivado.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/ooc-vivado.jou": "f40639e622687cb75729e5b9f1906047a65a35cb20cfc4fb6533cc45f39ab018",
+    "raw/ooc-vivado.log": "5cfdaa9cd5a29815304fdba544b4cd6778d5db5be7fe4f42f71f4c10ddf3ec23",
+    "raw/simulation_collision_1.log": "e8aa8a8b83e7cd26b20215630ff85516a0057feafd7b26cfdb18d9430d162e8c",
+    "raw/simulation_collision_2.log": "592b2d6f8d51180c41a8770455293c5ef983bd2ae4f016f839cd419251eb9ab2",
+    "raw/simulation_collision_3.log": "6e39409ecce0a64ed60bcee811fd214eacaa71951a3572170c6bfd0455f9bfb3",
+    "raw/simulation_deadline_tie.log": "72b5504900fcb57d218f8124e527314be4c0d3d1c73fdecda0298b3081386f29",
+    "raw/simulation_deadline.log": "6d2f0d9175a761f64b7d24fccc5b85652bba4f77aa64fe52336744a04eec4d43",
+    "raw/simulation.log": "928e9f448e1a64e7bdb3436d2c716ed4d9b9242aa21b002f319ebb5403083634",
+    "raw/synth_mic_codec_ooc.tcl": "bfad0ca87cd3d3561c3dc24df747f6bb989c476ea2ebdc37ae8788854c0704dc",
+    "raw/timing.rpt": "c2833319ea8a35717a0a9300552d20928e14170ff7a36fd78ddc68c39ceed164",
+    "raw/utilization.rpt": "70186440fd0eb4e0165c3a884b2cbc0175179a21b757c8d5525f054b78385562"
+  },
+  "commands": [
+    {
+      "evidence": "raw/functional-results.json",
+      "command": "python scripts/verification/run_es8388_capture_init_rtl.py --output-dir build/tests/p2_004_codec_referee_20261125",
+      "exit": 0
+    },
+    {
+      "evidence": "raw/ooc-vivado.log",
+      "command": "Vivado synth_mic_codec_ooc.tcl at 50MHz default clock",
+      "exit": 0
+    }
+  ],
+  "not_run": [
+    "physical ES8388 I2C initialization on current RTL",
+    "integrated board bitstream and real ADC data"
+  ]
+}

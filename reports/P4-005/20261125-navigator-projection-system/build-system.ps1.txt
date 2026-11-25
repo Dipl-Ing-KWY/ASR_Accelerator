@@ -1,0 +1,27 @@
+$ErrorActionPreference='Stop'
+$PSNativeCommandUseErrorActionPreference=$true
+$root=(Get-Location).Path
+$out="$root/build/board/p4_005_projection_20261125"
+$bundle="$root/model/prepared/20261123-navigator-8x8-reference"
+$bd="$root/reports/P3-004/20261124-navigator-m6-joint/raw/navigator_ps.bd"
+if ((Get-FileHash -LiteralPath $bd).Hash -ne 'FB28BC58B9240739569A9CD9CA4D06DD2BAA94163CA204A035FC580F55A398C0') { throw 'validated BD SHA-256 mismatch' }
+python scripts/model_preparation/generate_projection_control_profile.py --bundle $bundle --output "$out/control_profile.json"
+python scripts/model_preparation/generate_m6_control_profile.py --profile "$out/control_profile.json" --output-dir "$out/m6"
+python scripts/model_preparation/generate_navigator_m6_joint_config.py --projection-replay --output-dir "$out/board"
+$base='D:/vivado/2025.2/Vivado'
+$hosttree="$root/build/vivado25-host/2025.2/Vivado"
+$env:PATH="$base/lib/win64.o;$hosttree/bin/unwrapped/win64.o;$base/tps/win64;$env:PATH"
+$env:RDI_DATADIR="D:/vivado/2025.2/data;$base/data"
+$env:RDI_APPROOT=$base
+$env:HDI_APPROOT=$base
+$env:XILINX_VIVADO=$base
+$env:RDI_PLATFORM='win64'
+$env:RDI_OPT_EXT='.o'
+$env:TCL_LIBRARY="$base/tps/tcl/tcl8.6"
+$env:RT_LIBPATH="$base/scripts/rt/data"
+$env:SYNTH_COMMON=$env:RT_LIBPATH
+$env:RT_TCL_PATH="$base/scripts/rt/base_tcl/tcl"
+Set-Location $out
+$PSNativeCommandUseErrorActionPreference=$false
+& "$hosttree/bin/unwrapped/win64.o/vivado.exe" -mode batch -source "$root/reports/P4-005/20261125-projection-core-ooc/raw/native-env.tcl" -journal system.jou -log system.log -tclargs "$root/scripts/build/build_navigator_m6_joint_probe.tcl" "$out/hw" $bd "$out/m6/m6_control_params_pkg.sv" "$out/board/m6_joint_board.tcl" "$bundle/reference_constants.sv"
+exit $LASTEXITCODE

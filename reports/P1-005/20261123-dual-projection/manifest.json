@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "task_id": "P1-005",
+  "run_id": "20261123-dual-projection",
+  "date": "2026-11-23",
+  "scope": "host CPU reference and logical M8 simulation",
+  "deployable": false,
+  "status": "PASS",
+  "submodules": [
+    "M3.S03",
+    "M3.S04",
+    "M3.S05 logical table",
+    "M8.S01",
+    "M8.S02",
+    "M8.S03",
+    "M8.S04",
+    "M8.S05",
+    "M8.S06"
+  ],
+  "requirements": [
+    "M03-FR-002",
+    "M03-IF-002",
+    "M03-NUM-001",
+    "M03-TM-001",
+    "M08-NUM-002",
+    "M08-NUM-003",
+    "M08-NUM-005",
+    "M08-TM-001"
+  ],
+  "tests": [
+    "T-MODEL-02 host equivalence",
+    "T-COMPUTE-01 real operands",
+    "T-COMPUTE-02 logical handshakes",
+    "T-COMPUTE-03 existing synthetic cases"
+  ],
+  "environment": {
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.24.4",
+    "sherpa": "1.12.40",
+    "provider": "CPUExecutionProvider",
+    "optimization": "ORT_DISABLE_ALL",
+    "threads": 1,
+    "numpy": "1.26.4",
+    "xsim": "2025.2",
+    "iverilog": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)",
+    "clang": "llvm-mingw Clang 22.1.8"
+  },
+  "metrics": {
+    "paired_cpu_chunks": 21,
+    "integer_core_checks": 2,
+    "graph_outputs_per_chunk": 75,
+    "unique_rtl_works": 768,
+    "replay_works": 769,
+    "rtl_elements_checked": 12304,
+    "k_slice_responses": 18470,
+    "synthetic_rtl_variants": 13
+  },
+  "sources": [
+    {
+      "path": "configs/model_preparation/fixed_source.json",
+      "bytes": 4391,
+      "sha256": "469bafc981dd23f17d77aa4a9b844176ba9058a8376af8302e0e105c29132b3b"
+    },
+    {
+      "path": "configs/model_preparation/fixed_projection_reference.json",
+      "bytes": 341,
+      "sha256": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4"
+    },
+    {
+      "path": "configs/verification/m8_systolic_synthetic.json",
+      "bytes": 465,
+      "sha256": "f70fab0bcc596ecf5b1fa5ef38b42be1eb2b19f2dd2555299cfbf2fcf9f0c392"
+    },
+    {
+      "path": "scripts/model_preparation/fixed_projection_config.py",
+      "bytes": 1454,
+      "sha256": "f89bbda3c29a5f01ce9c9e4b202f860f6b00bcad5b15de9725d6a27488988004"
+    },
+    {
+      "path": "scripts/model_preparation/derive_numeric_contract.py",
+      "bytes": 9853,
+      "sha256": "0de922ccec333608e7d23d6839162e2b431265b5e9c6459821f5f9c7efd2ed79"
+    },
+    {
+      "path": "scripts/model_preparation/rewrite_fixed_subgraph.py",
+      "bytes": 6709,
+      "sha256": "63a6f43f1a200237b3e331d782236192cd1ce6946d4ae41977876a20cd80cd04"
+    },
+    {
+      "path": "scripts/model_preparation/compile_projection_work.py",
+      "bytes": 4776,
+      "sha256": "e385113c11c94dc5920336e8a3fbae598921d3a7f8e3de855ddd90007f53cdef"
+    },
+    {
+      "path": "scripts/model_preparation/trace_stream.py",
+      "bytes": 50425,
+      "sha256": "875a0b8027aeb6a261a1ec9a2cbe5fcfe710d90dd122838917a676188a3b6c55"
+    },
+    {
+      "path": "scripts/build/build_p1_005_reference.py",
+      "bytes": 2270,
+      "sha256": "d2d80ab4bff7f4bc93770f9c867870718f87425c627bcddcb7fd47a6659ef371"
+    },
+    {
+      "path": "ps/ort_custom_op/reference_kernel.cc",
+      "bytes": 4775,
+      "sha256": "a3bfa6f0b2fc8b2555b6f98b42852c693a87f3676a0512ca9dad13dc91d75a5a"
+    },
+    {
+      "path": "scripts/verification/run_p1_005_reference.py",
+      "bytes": 24776,
+      "sha256": "995d4ee851935a646df40f00e53f025c8ec18e06555e369b17149adfe5deee36"
+    },
+    {
+      "path": "scripts/verification/run_m8_projection_replay.py",
+      "bytes": 10405,
+      "sha256": "ee6db579cbe80944d53d5c651f62338ec3098eafd14a80b76625f5476fb7179e"
+    },
+    {
+      "path": "pl/tb/compute/tb_projection_replay.sv",
+      "bytes": 6947,
+      "sha256": "b4c564f9b24637c9d71afc23152574da9008d9542ddcdbaf4e433073d70684d3"
+    },
+    {
+      "path": "pl/rtl/compute/compute_engine_top.sv",
+      "bytes": 8353,
+      "sha256": "8253f4f66b6daf9a9567e3a0e6f778fdbf3b8b95acaeb45fe80a7a1361d06848"
+    },
+    {
+      "path": "pl/rtl/compute/systolic_array.sv",
+      "bytes": 5645,
+      "sha256": "902268f50c0f9d7c865948e94b722269dd4cb9b56190ad4ff77392be42827a17"
+    }
+  ],
+  "input_files": [
+    {
+      "path": "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+      "bytes": 26342340,
+      "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+    },
+    {
+      "path": "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+      "bytes": 13366,
+      "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd"
+    },
+    {
+      "path": "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+      "bytes": 179646,
+      "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250"
+    },
+    {
+      "path": "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/1.wav",
+      "bytes": 164976,
+      "sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d"
+    },
+    {
+      "path": "reports/P1-004/20261122-navigator-b1/profile/ort-intra2_2018-03-09_13-29-59.json",
+      "bytes": 22724814,
+      "sha256": "a0490fc241ebb6cfb1d7467fc4bb9e41bcfdef352e0baff370b14ff70a792144"
+    },
+    {
+      "path": "reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+      "bytes": 148936,
+      "sha256": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d"
+    },
+    {
+      "path": "reports/P1-005/20261123-dual-projection/raw/rtl_final/vectors.txt",
+      "bytes": 21574557,
+      "sha256": "c3f94328acdb35604facfdc0849450ef7f8a8fc890f2f698cfe414067f97b87e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "model/prepared/20261123-p1-005-dual-reference/arithmetic_record.json",
+      "bytes": 810,
+      "sha256": "1737c3c8699b08b58edb4b6e161067cc162c235f4f58336c919f5ec33da6914a"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-dual-reference/ffn3.json",
+      "bytes": 6861,
+      "sha256": "77b46604816c991f2b17200b6a196bafbb57054742d4c3855c93bb51e744a08e"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-dual-reference/fixed_projection_shapes.h",
+      "bytes": 372,
+      "sha256": "0f9ea063050322585695109ddc73c4ec7802c7feaed5d976b857627432fdea79"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-dual-reference/logical_work_table.json",
+      "bytes": 111910,
+      "sha256": "35d9ee5ad25085cef89844393c5cc95dce6267ec4866d028f9ac4e2551b05067"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-dual-reference/model.fixed_ref.onnx",
+      "bytes": 26342381,
+      "sha256": "5bea0afe451e0fefdc177a59dce9eda462871d4691edbc62d8c628c6780e591b"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-dual-reference/out.json",
+      "bytes": 6630,
+      "sha256": "fb178ee145bf2c41f6c209b8bb1b0bf8c7e974dbd8abf2aa9b42f2ba6a80dd7a"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-dual-reference/reference_kernel.dll",
+      "bytes": 540160,
+      "sha256": "e39fce6a419912fdc0e42d12945b0ced1667b38af35fba1b191f08293725acba"
+    }
+  ],
+  "execution": [
+    {
+      "argv": [
+        "scripts/verification/run_p1_005_reference.py",
+        "--dual",
+        "--original",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+        "--rewritten",
+        "build/host/p1_005_dual_release/model.fixed_ref.onnx",
+        "--dll",
+        "build/host/p1_005_dual_release/reference_kernel.dll",
+        "--audio",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+        "--tokens",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+        "--output-dir",
+        "reports/P1-005/20261123-dual-projection/raw/pc_0_final",
+        "--capture-first",
+        "reports/P1-005/20261123-dual-projection/raw/capture_final.npz"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-dual-projection/raw/pc_0_final/result.json",
+        "bytes": 164260,
+        "sha256": "f274362aad144adb0786ca409ae5ddb24483fbe651ab15ddd7c33763ece9b338"
+      }
+    },
+    {
+      "argv": [
+        "scripts/verification/run_p1_005_reference.py",
+        "--dual",
+        "--original",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+        "--rewritten",
+        "build/host/p1_005_dual_release/model.fixed_ref.onnx",
+        "--dll",
+        "build/host/p1_005_dual_release/reference_kernel.dll",
+        "--audio",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/1.wav",
+        "--tokens",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+        "--output-dir",
+        "reports/P1-005/20261123-dual-projection/raw/pc_1_final"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-dual-projection/raw/pc_1_final/result.json",
+        "bytes": 141981,
+        "sha256": "0bf5534d0ff60f58907e552e984889c8f6c96290f52f02efaa755d7bd99d48b3"
+      }
+    },
+    {
+      "argv": [
+        "scripts/verification/run_p1_005_reference.py",
+        "--original",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+        "--rewritten",
+        "build/host/p1_005_dual_release_legacy/model.fixed_ref.onnx",
+        "--dll",
+        "build/host/p1_005_dual_release/reference_kernel.dll",
+        "--audio",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+        "--tokens",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+        "--output-dir",
+        "reports/P1-005/20261123-dual-projection/raw/legacy_final"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-dual-projection/raw/legacy_final/result.json",
+        "bytes": 154134,
+        "sha256": "e04a95fae104eead8f007773817d90fd81f750c7e1a44ba26e4d9d88b7b5e5fa"
+      }
+    },
+    {
+      "case": "dual rewriter, DLL build, graph identity",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/rewrite.log",
+          "bytes": 176,
+          "sha256": "19aabad897a4364e9584826c8fba2e2ba0405fbc9c5392b9e323dcd88cb0c4b2"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/build.log",
+          "bytes": 537,
+          "sha256": "a0a7879a613453fb2f573aeae19e2142804bb8d1e7e28eeeda0cc0a0ae136798"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/review_graph.json",
+          "bytes": 321,
+          "sha256": "8fcc8a94c8398d3b5b36e7f7daa66d45a2d5ea7b299ddc908ddec394b1231a2e"
+        }
+      ]
+    },
+    {
+      "case": "logical projection Cfg and table",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "reports/P1-005/20261123-dual-projection/contracts/out.json",
+          "bytes": 6630,
+          "sha256": "fb178ee145bf2c41f6c209b8bb1b0bf8c7e974dbd8abf2aa9b42f2ba6a80dd7a"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/contracts/ffn3.json",
+          "bytes": 6861,
+          "sha256": "77b46604816c991f2b17200b6a196bafbb57054742d4c3855c93bb51e744a08e"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/logical_work_table.json",
+          "bytes": 111910,
+          "sha256": "35d9ee5ad25085cef89844393c5cc95dce6267ec4866d028f9ac4e2551b05067"
+        }
+      ]
+    },
+    {
+      "case": "XSim full replay",
+      "commands": {
+        "xvlog": [
+          "xvlog",
+          "-sv",
+          "pl/rtl/compute/systolic_array.sv",
+          "pl/rtl/compute/compute_engine_top.sv",
+          "pl/tb/compute/tb_projection_replay.sv"
+        ],
+        "xelab": [
+          "xelab",
+          "--timescale",
+          "1ns/1ps",
+          "tb_projection_replay",
+          "-s",
+          "dual_replay"
+        ],
+        "xsim": [
+          "xsim",
+          "--file",
+          "args.txt"
+        ]
+      },
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/xsim/args.txt",
+          "bytes": 184,
+          "sha256": "5c876952edfba19d193d31745be9feafd4a60f2a7c1880d88411c3c2a2922bd6"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/xsim/compile.log",
+          "bytes": 592,
+          "sha256": "2362fd58593316bf1f38d1539c32002121731442d284acbfcc741663d8146ad2"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/xsim/elaborate.log",
+          "bytes": 715,
+          "sha256": "8b1ef40489429c538bbabc768262c57fd6ef45aac448357db0b54f024ae1e907"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/xsim/simulation.log",
+          "bytes": 37195,
+          "sha256": "aab29d5764a8d7bf3cf86a70ba731356aa9d66b23abf2e734c8e5752c2499a21"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/xsim/result.json",
+          "bytes": 1121,
+          "sha256": "4c5bd4677b70e3eb767bb70ed07a98aef431694ddb2c60b0082424335c8678fd"
+        }
+      ]
+    },
+    {
+      "case": "Icarus representative replay and existing synthetic regression",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "build/tests/projection_replay_config/result.json",
+          "bytes": 3216,
+          "sha256": "226f6e166e6ef233dab65db82011eb97c061f4befd869a1bcfb79fb5fa2b845c"
+        },
+        {
+          "path": "build/tests/projection_replay_config/simulation.log",
+          "bytes": 557,
+          "sha256": "83ba5ba46df14cc01e509e6323e074978c9a9e7c6d2ed6a68ed015ab0fe634f1"
+        },
+        {
+          "path": "build/tests/m8_dual_synthetic_regression/manifest.json",
+          "bytes": 22998,
+          "sha256": "5e335b22e9616a2131af2880a08ccc65a53bfe6eadf933efd6f054b73472d2bb"
+        }
+      ]
+    },
+    {
+      "case": "duplicate contract, missing contract, K offset gap",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "evidence": [
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/reject_duplicate.log",
+          "bytes": 397,
+          "sha256": "666778ae1d993371ec33251f0e409430866df68425c57e6ff8af4d2a36351553"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/reject_incomplete.log",
+          "bytes": 617,
+          "sha256": "b3d1adad5452f568fe51eed88ccce9811dfe83a157d075b730db28d3a348a885"
+        },
+        {
+          "path": "reports/P1-005/20261123-dual-projection/raw/replay_reject_gap.log",
+          "bytes": 557,
+          "sha256": "292beae05eb6d743f5dd211f22268554cfad81fba600616075b124a800222c16"
+        }
+      ]
+    }
+  ],
+  "pending": [
+    "P3-001 DMA capability/capacity",
+    "P1-006 packet and deployment work tables",
+    "ARM32 dual op registration and actual DMA/PL integration and throughput",
+    "FP32 convolution quantization"
+  ]
+}

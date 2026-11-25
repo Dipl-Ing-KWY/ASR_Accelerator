@@ -1,0 +1,56 @@
+{
+  "task": "P6-001",
+  "submodule": "M4.S04",
+  "scope": "file input, no physical MIC or PL",
+  "status": "PASS offline file input sub-item",
+  "tests": [
+    "T-RUNTIME-02",
+    "T-RUNTIME-03"
+  ],
+  "requirements": [
+    "M04-TM-004",
+    "M04-TM-005",
+    "M04-TM-007",
+    "M04-TM-201",
+    "M04-TM-202"
+  ],
+  "sources": {
+    "ps\\app\\runtime\\inference_worker.cc": "9e28a2bcb36f035e1fdfb45ed8469777e45f005f2877f0deec3545a0c032a9a4",
+    "ps\\app\\audio\\wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+    "ps\\app\\runtime\\inference_worker.h": "931b21fa0565da73aa9fb8de38a8478e1e82705d21cc3432a7046fb2a0f878ff",
+    "ps\\app\\audio\\wave_queue.h": "95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4",
+    "ps\\include\\audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "tests\\ps_only\\runtime\\test_inference_worker.cc": "942fa6622827d2143fdd0e96e6ea445f0709baf237eab7fe7a779374adc32ddb",
+    "docs\\spec\\implementation\\M4_INFERENCE_WORKER_FILE.md": "7326b85e1f22998858de45e618a4f0c2ecf97860ec53f9a337a0ba4f1ded0a37",
+    "docs\\spec\\implementation\\04_ASR_RUNTIME_IMPL.md": "d07ca613f45e4038e21ef61f1510d83463e27d6d92d4ae12a9a109a69a4cc4cd",
+    "docs\\spec\\04_ASR_RUNTIME.md": "9b7e64415ff486824afb8e3cb1b635b13cd5fd78303fc2f43b3d712f881de731",
+    "scripts\\verification\\run_m4_inference_worker.py": "ac9294934d7a8f07d81058e3b3b77114173eebcd6b9f91a7f467a017908c5d03",
+    "tests\\ps_only\\preprocessing\\audio_test_support.h": "69c934f6123393ff50a34beee4c553a36e532c7373da843be9401f23d9fa1310"
+  },
+  "raw": {
+    "raw/m4_inference_worker_vm.ps1": "a439ee19dc6b2ddcd2299c398440c12161d02fea00aeaa9179031dfaaf977483",
+    "raw/mock.log": "38e3a10171dd91a210d81a86cb8faf77483400408601c1f690d979f086316a9d",
+    "raw/results.json": "5b2e79dbcaabbac753d5d7bd7e02dc53245fd0db846c32e2e31dc87d479d2b6a",
+    "raw/sherpa_sample_1.log": "89353754197ea52b027c42e4303950ca3a313c1eafcac546aca13488c5deb09c",
+    "raw/sherpa_sample_2.log": "aba3755382554bbc4f6b32a0d05cd33c0edc989003b7f370971bbde8ba4482f8",
+    "raw/vm-worker.log": "cb88564e319fd903c85ce68d7715e336fc2faa01c53c502bfe425e0e4d004b8c"
+  },
+  "commands": [
+    {
+      "exit_code": 0,
+      "environment": "Windows original Zipformer/Sherpa C API and independent mock",
+      "command": "raw/results.json -> steps",
+      "evidence": "raw/results.json"
+    },
+    {
+      "exit_code": 0,
+      "environment": "Ubuntu 22.04 GCC ASan/UBSan, PetaLinux ARM hardfloat on QEMU Cortex-A9",
+      "command": "build/arm/m4_inference_worker_vm.ps1 -RunId m4-file-worker-ps02",
+      "evidence": "raw/vm-worker.log"
+    }
+  ],
+  "pending": [
+    "board MIC and production audio feeder/worker integration",
+    "real PL notification, DMA drain or isolation and integrated result verification"
+  ]
+}

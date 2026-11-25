@@ -1,0 +1,40 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-ps-speech-smoke",
+  "status": "PASS synthetic finite PCM through original CPU_ONLY model",
+  "deployable": false,
+  "modules": [
+    "M2.S01",
+    "M2.S03",
+    "M2.S05",
+    "M4.S02"
+  ],
+  "tests": [
+    "T-PRE-01",
+    "T-PRE-02",
+    "T-E2E-01"
+  ],
+  "sources": {
+    "ps/app/audio/mic_finite_export.py": "49d3fbe013961078934fe9782acfeb17e3a5261271bf9cc7eb652c3552935fdb",
+    "ps/app/audio/mic_finite_replay.cc": "833b217d2855e6a711854a69453f65450a825746f755fed46357b13b02f135e6",
+    "scripts/build/build_mic_finite_replay.py": "d8f7a63607206469cdbe6db6e33442847a874c1fdf09cd4843d085e516ecd1d0",
+    "scripts/verification/run_m2_sherpa_pc_bridge.py": "9866b8fe5889bb126451a120f01462f15b9ee13f37bbb47cae40d62887e89dd0",
+    "configs/verification/p1_pc_baseline.json": "a629d4ad2c13b40b2ce89aedd06ccbcef7f04f467c1dcd328047cb635db4c8f2",
+    "configs/model_preparation/fixed_source.json": "469bafc981dd23f17d77aa4a9b844176ba9058a8376af8302e0e105c29132b3b"
+  },
+  "raw": {
+    "raw/results.json": "8e10224e7031387ec588795c10e0d79a2755b48ca256e7fe2feecac600f7fbbb",
+    "raw/run_speech_smoke.py": "1d69c196d7b79b8ee9ad61d9eef90e380ff5d875d6ef5f152e1942d817b98561",
+    "raw/sample-1-capture.json": "5671a8dce1d9a2968491cdc49b0b38c122466014ad73f38da1beb6b3fc28b973",
+    "raw/sample-2-capture.json": "557255a9658d675372c9f981abf6d6454934f1f05fa6c5c9eef09cccdca8e620"
+  },
+  "commands": [
+    {
+      "environment": "Windows x64, fixed sherpa-onnx 1.12.40, NumPy 1.26.4 and SciPy 1.15.3",
+      "command": "build/host/m3_pc_venv/Scripts/python.exe build/tests/p2_004_mic_recorded_speech_smoke.py --out build/tests/p2_004_mic_recorded_speech_run02 --replay build/host/p2_004_mic_replay_referee_windows/mic_finite_replay.exe",
+      "evidence": "raw/results.json",
+      "exit_code": 0,
+      "reproduce": "build/host/m3_pc_venv/Scripts/python.exe reports/P2-004/20261125-mic-ps-speech-smoke/raw/run_speech_smoke.py --out build/tests/p2_004_mic_recorded_speech_run03 --replay build/host/p2_004_mic_replay_referee_windows/mic_finite_replay.exe"
+    }
+  ]
+}

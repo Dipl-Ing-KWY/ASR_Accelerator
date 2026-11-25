@@ -1,0 +1,13 @@
+run_id=m3_trace_verify_20261120_tampered_both
+status=FAIL
+task_gate_status=PARTIAL_NOT_COMPLETE
+exit_code=1
+phase.source_archive_and_model_hashes=PASS
+phase.source_manifest_hash_and_path_safety=PASS
+phase.original_onnx_static_inventory=PASS
+phase.source_tool_negative_cases=PASS
+phase.inspect_graph_artifact_contract=PASS
+phase.onnxruntime_stream_state_updates=PASS
+phase.sherpa_real_wav_streaming_transcript=PASS
+phase.stream_trace_artifact_replay=FAIL
+failure=VerificationError: full_real_wav chunk 0 /Reshape_output_0_quantized bytes SHA256: expected '7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558', observed '0000000000000000000000000000000000000000000000000000000000000000'

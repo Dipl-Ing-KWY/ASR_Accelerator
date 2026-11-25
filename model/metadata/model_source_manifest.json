@@ -1,0 +1,149 @@
+{
+  "acquisition": {
+    "archive_validation": {
+      "actual_bytes": 21264113,
+      "actual_sha256": "b3b309f7ce4a737195fcc6963ea19b0653a7d3401580af5ae0d3e284cbb71f0b",
+      "expected_bytes": 21264113,
+      "expected_sha256": "b3b309f7ce4a737195fcc6963ea19b0653a7d3401580af5ae0d3e284cbb71f0b",
+      "status": "VERIFIED"
+    },
+    "hf_identity": {
+      "api_evidence_url": "https://huggingface.co/api/models/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01?blobs=true",
+      "api_response_evidence": {
+        "bytes": 1928,
+        "capture_path": "reports/P1-001/20261118-model-source/huggingface_model_api.json",
+        "sha256": "5b48a95081366112e2a05c4d95a024efc3a49b053f041fc91f878aefcbd865e5"
+      },
+      "identity_scope": "The six extracted source files below match the pinned Hugging Face revision by file SHA-256. This does not assert that the tar.bz2 container bytes equal a Hugging Face object.",
+      "identity_status": "VERIFIED_FILE_HASHES_ONLY",
+      "repository": "csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+      "revision": "763e4e5169ede1a08c65ee03b20ee6adb797ad0a",
+      "revision_status": "PINNED",
+      "verified_file_count": 6
+    },
+    "mode": "archive",
+    "official_release": {
+      "asset_id": 242594222,
+      "download_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+      "expected_bytes": 21264113,
+      "expected_sha256": "b3b309f7ce4a737195fcc6963ea19b0653a7d3401580af5ae0d3e284cbb71f0b",
+      "filename": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+      "repository": "k2-fsa/sherpa-onnx",
+      "tag": "asr-models"
+    },
+    "provided_input": "build/host/m3_source_bootstrap/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2"
+  },
+  "deployable": false,
+  "files": [
+    {
+      "classification": "tokenizer",
+      "expected_bytes": 255180,
+      "expected_sha256": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+      "hf_blob_id": "413e1696cb50b546df03e9f76f7a39755e5dba03",
+      "hf_sha256": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+      "installed_bytes": 255180,
+      "installed_sha256": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/bbpe.model",
+      "source_bytes": 255180,
+      "source_sha256": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "classification": "model",
+      "expected_bytes": 26342340,
+      "expected_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "hf_blob_id": "cfa9fc220735859db3992d9a0c11284e9a4ae8c6",
+      "hf_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "installed_bytes": 26342340,
+      "installed_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+      "source_bytes": 26342340,
+      "source_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "classification": "test_audio_license_unverified",
+      "expected_bytes": 179646,
+      "expected_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "hf_blob_id": "f6f2b4b96e3fd542e84e859478bb577f76c4e123",
+      "hf_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "installed_bytes": 179646,
+      "installed_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+      "source_bytes": 179646,
+      "source_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "classification": "test_audio_license_unverified",
+      "expected_bytes": 164976,
+      "expected_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "hf_blob_id": "a69fa095ddb4d35b2c98f102568da7736ae245b9",
+      "hf_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "installed_bytes": 164976,
+      "installed_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/1.wav",
+      "source_bytes": 164976,
+      "source_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "classification": "test_audio_license_unverified",
+      "expected_bytes": 72434,
+      "expected_sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde",
+      "hf_blob_id": "fe7d331c3b2edf306f48b7b9eaafe7cefc94f968",
+      "hf_sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde",
+      "installed_bytes": 72434,
+      "installed_sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde",
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/8k.wav",
+      "source_bytes": 72434,
+      "source_sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "classification": "tokens",
+      "expected_bytes": 13366,
+      "expected_sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "hf_blob_id": "cf0617eb6c2d38e5d865b39ec287f9ec18e7d960",
+      "hf_sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "installed_bytes": 13366,
+      "installed_sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+      "source_bytes": 13366,
+      "source_sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "model": {
+    "huggingface_catalog": {
+      "api_evidence_url": "https://huggingface.co/api/models/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01?blobs=true",
+      "api_response_evidence": {
+        "bytes": 1928,
+        "capture_path": "reports/P1-001/20261118-model-source/huggingface_model_api.json",
+        "sha256": "5b48a95081366112e2a05c4d95a024efc3a49b053f041fc91f878aefcbd865e5"
+      },
+      "identity_scope": "The six extracted source files below match the pinned Hugging Face revision by file SHA-256. This does not assert that the tar.bz2 container bytes equal a Hugging Face object.",
+      "identity_status": "VERIFIED_FILE_HASHES_ONLY",
+      "license_declaration": "Apache-2.0",
+      "license_evidence_url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+      "repository": "csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+      "revision": "763e4e5169ede1a08c65ee03b20ee6adb797ad0a",
+      "revision_status": "PINNED",
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+      "verified_file_count": 6
+    },
+    "license_notes": {
+      "checkpoint": "The Hugging Face model card declares Apache-2.0. The release archive itself contains no LICENSE file; this declaration is recorded as provenance, not as an archive-local license proof.",
+      "test_wavs": "License and speaker consent have not been independently established. Preserve hashes for provenance, but do not use these files as CER ground truth or redistribute them."
+    },
+    "model_id": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "model_version": "2025-04-01",
+    "original_dir": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01"
+  },
+  "schema_version": 1,
+  "source_lock": {
+    "path": "configs/model_preparation/fixed_source.json",
+    "sha256": "469bafc981dd23f17d77aa4a9b844176ba9058a8376af8302e0e105c29132b3b"
+  },
+  "verification_status": "SOURCE_FILES_VERIFIED"
+}

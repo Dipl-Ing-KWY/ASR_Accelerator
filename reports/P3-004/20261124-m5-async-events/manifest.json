@@ -1,0 +1,93 @@
+{
+  "task_id": "P3-004",
+  "run_id": "20261124-m5-async-events",
+  "date": "2026-11-24",
+  "status": "PASS_EVENT_REDUCTION_SUBSET",
+  "deployable": false,
+  "submodules": [
+    "M5.S06",
+    "M5.S07 fact interface"
+  ],
+  "test_ids": [
+    "T-DMA-04 event/deadline/close decision subset"
+  ],
+  "requirements": [
+    "M00-IF-015",
+    "M00-TM-003",
+    "M00-TM-008",
+    "M00-TM-201",
+    "M05-TM-005",
+    "M05-TM-006",
+    "M05-TM-007",
+    "M05-TM-008",
+    "M05-TM-009",
+    "M05-TM-201",
+    "M05-ERR-002",
+    "M05-ERR-201",
+    "M05-FR-003"
+  ],
+  "input": {
+    "profile": "m5-async-events-v1",
+    "fixture": "Hard-coded ordinal sequences and virtual monotonic ns in the independently hashed C test input.",
+    "spec": "docs/spec/implementation/M5_P3_004_ASYNC_EVENTS.md",
+    "spec_sha256": "46b0c4b86596e7d245f1714fe488ffc65c93fa39b3c343c9cd970740499f27a4"
+  },
+  "source_sha256": {
+    "ps/driver/asr_completion.h": "1964ebb42288fc5e2cc5760071d0cefe27b70f5f8b90ea38f4f45133db1abf1b",
+    "ps/driver/asr_completion.c": "6aa89c67945a2b11fe42c8c4581d5bd54e3d8f31639e82420ef865d07c73051b",
+    "tests/dma/mock/test_completion.c": "d0ce7f2cfd35f5485bf73aa77fa00dfcc9dbe958ef55ae92388337937b9b832d",
+    "scripts/verification/run_p3_004_completion_tests.py": "bebd8a8a60901ee7b5d3a40d963b4ed75f81589e53be2cab39b3687b517dcba0"
+  },
+  "evidence_sha256": {
+    "reports/P3-004/20261124-m5-async-events/raw/arm-kbuild.log": "4058ea238fc2de3ab0dbbafe46a7ea9f4d7b3ab449b1ca1fa1a93f8f6118aa72",
+    "reports/P3-004/20261124-m5-async-events/raw/armhf-board.log": "8e48aa4ac58a2108b346efd7601f2a27f8ac54e638bc887f0f7716708efb8782",
+    "reports/P3-004/20261124-m5-async-events/raw/linux-sanitized.log": "7fb17e4eb3b773049e6e99e049da97bc6ecbf38bb198ebdca87cfc1fe00d9b36",
+    "reports/P3-004/20261124-m5-async-events/raw/prior-submit-regression.json": "2c3782da7589845e0de2ad768dc14b6bc2ad3b0f40d840d51f54342244e65038",
+    "reports/P3-004/20261124-m5-async-events/raw/referee-proof.c": "a8de4844dc7e8d684bd958aceef80463ddeaf3333072ce0f8797597ab22871d7",
+    "reports/P3-004/20261124-m5-async-events/raw/referee-proof.log": "ece89cd3216bc76d7af01b285d4f54530e294498c2ba61c288a2f396b873ba84",
+    "reports/P3-004/20261124-m5-async-events/raw/windows-results.json": "4ab3f73e402f92d45ca6577e70f6adf3e43008beb170298d52e136bd7447ec14"
+  },
+  "platforms": [
+    "Windows x64 and LLVM-MinGW Clang 22.1.8",
+    "Ubuntu 22.04 VM x86_64 GCC 11.4.0 ASan and UBSan",
+    "Navigator XC7Z020 ARMv7 hard-float GCC 13.4.0, Linux 6.12.40-xilinx-g31626ef92ff1"
+  ],
+  "commands": [
+    {
+      "step": "independent Windows",
+      "command": "python scripts/verification/run_p3_004_completion_tests.py --cc <llvm-mingw-clang> --output-dir build/board/p3_004_async_20261124/referee-final",
+      "exit": 0,
+      "evidence": "raw/windows-results.json"
+    },
+    {
+      "step": "referee proof subsets",
+      "command": "clang -std=c11 -Wall -Wextra -Werror -pedantic -Ips/driver ps/driver/asr_completion.c <raw/referee-proof.c> -o <referee>; run referee",
+      "exit": 0,
+      "evidence": "raw/referee-proof.log"
+    },
+    {
+      "step": "Linux ASan/UBSan",
+      "command": "gcc -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Ips/driver ps/driver/asr_completion.c tests/dma/mock/test_completion.c -o test_completion_sanitized; ASAN_OPTIONS=detect_leaks=1 ./test_completion_sanitized",
+      "exit": 0,
+      "evidence": "raw/linux-sanitized.log"
+    },
+    {
+      "step": "target kernel object",
+      "command": "make -C <pinned-source> O=<prepared-object-tree> ARCH=arm CROSS_COMPILE=arm-amd-linux-gnueabi- M=<new-module-dir> W=1 asr_completion.o",
+      "exit": 0,
+      "evidence": "raw/arm-kbuild.log"
+    },
+    {
+      "step": "ARMhf user-space replay on clean board",
+      "command": "cross-build pinned BSP sysroot sources; verify SHA-256 on COM3; run /tmp/asr_completion_final",
+      "exit": 0,
+      "evidence": "raw/armhf-board.log"
+    }
+  ],
+  "not_run": [
+    "Linux executor/fd release/remove onsite",
+    "real delayed DMA callback and IRQ with held references",
+    "real stop worker and independent supervision integration",
+    "production UAPI/output/hardware validation"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "task_id": "P3-005",
+  "run_id": "20261124-audio-period-core",
+  "date": "2026-11-24",
+  "status": "PASS_AUDIO_PERIOD_CORE_ONLY",
+  "deployable": false,
+  "scope": "Portable M5.S08 period ownership with synthetic facts and virtual time",
+  "submodules": [
+    "M5.S08"
+  ],
+  "test_ids": [
+    "T-DMA-03 ownership core",
+    "T-DMA-04 sequence, lease and recovery core",
+    "T-AUDIO-04 epoch/discontinuity ownership core"
+  ],
+  "requirements": [
+    "M00-IF-003",
+    "M00-IF-015",
+    "M05-TM-004",
+    "M05-TM-009",
+    "M05-ERR-001",
+    "M05-ERR-002",
+    "M05-FR-003",
+    "M05-ERR-201",
+    "M01-TM-007"
+  ],
+  "input": {
+    "spec": "docs/spec/implementation/M5_P3_005_AUDIO_SG_PERIOD.md",
+    "sha256": "f029c24c3a95ab0e6f1a44baf395d99d91d467773e03ddd4e31b9d945061a644",
+    "test_input": "tests/dma/mock/test_audio_period.c",
+    "test_input_sha256": "3f3f1a748d006e7e23e424d0e073ff159aef51797d56ab040312e470aef94b6b"
+  },
+  "sources_sha256": {
+    "ps/driver/asr_audio_period.c": "1aac00d1cde5f0581e3f5c6d3eb0a4dc8d4dce99f8e547d8942d177b06ab744b",
+    "ps/driver/asr_audio_period.h": "2a898e77040a65c92cb440458aa1468d27e447c228dc538100f6a8b418b14a0d",
+    "tests/dma/mock/test_audio_period.c": "3f3f1a748d006e7e23e424d0e073ff159aef51797d56ab040312e470aef94b6b",
+    "scripts/verification/run_p3_005_audio_period_tests.py": "c0e72016f1b37395c116477453f3d922fca145e48f74c37d179795dc009d929b"
+  },
+  "evidence_sha256": {
+    "raw/arm-kbuild.log": "0c0823ad5c5940e8f11723ac827bf0cf38d6a23ccbcb0d20a2f8e3b27fd5f1b3",
+    "raw/armhf-board.log": "fea2e1d6a2d693df390130a7aaa0f1e4b3f0f83c645d958945fef9c4e58055a2",
+    "raw/linux-sanitized.log": "010d457b085480875ab5080b4ef01eebd4b39459c6f842ff432500fb892c36cd",
+    "raw/referee-proof.c": "2929424d58b00bf482f1672a2f20fac4116e1e97b09241d4052a17c90862c8b1",
+    "raw/referee-proof.log": "c17963b0378f355fa04cd9a5a6c52bee918288e990d6cdb89a2f3239e58f4b14",
+    "raw/windows-results.json": "e3b8f689e60ceaf2f60bae88f6cf6338155ee9819f18897b40a758e6242933e8"
+  },
+  "platforms": [
+    "Windows x64 LLVM-MinGW Clang 22.1.8",
+    "Ubuntu 22.04 x64 GCC 11.4 with ASan and UBSan",
+    "Navigator XC7Z020 ARMv7 hard-float and exact Linux 6.12 kernel headers"
+  ],
+  "commands": [
+    {
+      "name": "Windows independent test",
+      "command": "python scripts/verification/run_p3_005_audio_period_tests.py --cc <llvm-mingw-clang> --output-dir build/board/p3_005_audio_period_20261124/referee-v10",
+      "exit": 0,
+      "evidence": "raw/windows-results.json"
+    },
+    {
+      "name": "referee stop proof enum",
+      "command": "clang -std=c11 -pedantic -Wall -Wextra -Werror -Ips/driver ps/driver/asr_audio_period.c raw/referee-proof.c -o <new-exe>; run",
+      "exit": 0,
+      "evidence": "raw/referee-proof.log"
+    },
+    {
+      "name": "native asan/ubsan",
+      "command": "gcc -O1 -g -std=c11 -pedantic -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Ips/driver ps/driver/asr_audio_period.c tests/dma/mock/test_audio_period.c -o test_audio_period_sanitized; ASAN_OPTIONS=detect_leaks=1 ./test_audio_period_sanitized",
+      "exit": 0,
+      "evidence": "raw/linux-sanitized.log"
+    },
+    {
+      "name": "target Linux compile",
+      "command": "make -C <pinned-source> O=<prepared-object-dir> ARCH=arm CROSS_COMPILE=arm-amd-linux-gnueabi- M=<new-module-dir> W=1 asr_audio_period.o",
+      "exit": 0,
+      "evidence": "raw/arm-kbuild.log"
+    },
+    {
+      "name": "ARMhf userspace replay",
+      "command": "GCC 13.4 cortex-a9 via pinned PetaLinux sysroot; verify transfer over COM3; run /tmp/asr_audio_period_v10 on clean board",
+      "exit": 0,
+      "evidence": "raw/armhf-board.log"
+    }
+  ],
+  "not_run": [
+    "full u64 sequence or lease serial exhaustion through ordinary API",
+    "SG hardware callbacks/actual descriptor pipeline",
+    "DMA cache and reset behavior",
+    "physical MIC and concurrent accelerator"
+  ]
+}

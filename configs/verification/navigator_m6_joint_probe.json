@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "profile_id": "navigator-m6-joint-probe-v1",
+  "deployable": false,
+  "part": "xc7z020clg400-2",
+  "register_base": {"dma": "0x40400000", "m6": "0x43c00000", "gpio": "0x43c10000"},
+  "window_bytes": "0x10000",
+  "interrupt_spi": {"mm2s": 29, "s2mm": 30, "m6": 31},
+  "fclk_index": 15,
+  "gpio_reset": 0,
+  "gpio_status": 8,
+  "reset_bit": 1,
+  "fixture_id": "0xf6000400"
+}

@@ -1,0 +1,18 @@
+Logs and test files: /tmp/p1-003.hkAq2w
+expected.stdout: OK
+expected.trace: OK
+run.sh: OK
+sherpa_probe_arm: OK
+transcript=对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢
+decode_calls=9
+transcript=对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢
+decode_calls=9
+ASR_POC AddOne compute=1
+ASR_POC AddOne compute=2
+ASR_POC AddOne compute=3
+ASR_POC AddOne compute=4
+ASR_POC AddOne compute=5
+ASR_POC AddOne compute=6
+ASR_POC AddOne compute=7
+ASR_POC AddOne compute=8
+cmp: EOF on probe.trace after byte 200, line 8

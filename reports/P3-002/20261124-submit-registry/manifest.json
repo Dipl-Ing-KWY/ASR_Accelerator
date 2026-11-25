@@ -1,0 +1,110 @@
+{
+  "task_id": "P3-002",
+  "date": "2026-11-24",
+  "status": "PASS",
+  "task_status": "IN_PROGRESS",
+  "deployable": false,
+  "scope": "offline fixed-work submit preflight and managed-buffer lifetime",
+  "configuration": {
+    "profile": "configs/model_preparation/navigator_dma_8x8_reference.json",
+    "profile_sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "reference_manifest_sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "fixed_work_tables": {
+      "out": {
+        "count": 96,
+        "sha256": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488"
+      },
+      "ffn3": {
+        "count": 96,
+        "sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6"
+      }
+    },
+    "fixture_sha256": "a55d2d497ce1a4f98d05b0e93b86b860a9a5494ce8dd1a1167db2e84faee5673"
+  },
+  "requirement_ids": [
+    "M00-IF-007",
+    "M00-IF-008",
+    "M00-IF-010",
+    "M00-IF-011",
+    "M00-IF-013",
+    "M05-FR-002",
+    "M05-IF-002",
+    "M05-IF-201",
+    "M05-TM-005",
+    "M05-TM-008",
+    "M05-TM-009"
+  ],
+  "submodules": [
+    {
+      "id": "M5.S02",
+      "status": "PARTIAL",
+      "test_ids": [
+        "T-DMA-01"
+      ],
+      "scope": "fixed table identity, exact work comparison and checked submit validation"
+    },
+    {
+      "id": "M5.S03",
+      "status": "PARTIAL",
+      "test_ids": [
+        "T-DMA-02",
+        "T-DMA-04"
+      ],
+      "scope": "offline ownership, mapping refs, pins and deferred/isolated release"
+    },
+    {
+      "id": "M5.S04",
+      "status": "PARTIAL",
+      "test_ids": [
+        "T-DMA-01",
+        "T-DMA-02"
+      ],
+      "scope": "validated fixed-plan handoff only"
+    }
+  ],
+  "runs": {
+    "windows_gcc": "raw/gcc/result.json",
+    "windows_clang": "raw/clang/result.json",
+    "armhf": "raw/armhf/result.json",
+    "independent": "reports/P3-002/20261124-submit-verify-final-boundaries/result.json",
+    "reference_validation": {
+      "command": [
+        "build/host/m3_pc_venv/Scripts/python.exe",
+        "scripts/model_preparation/validate_bundle.py",
+        "model/prepared/20261123-navigator-8x8-reference"
+      ],
+      "result": "REFERENCE_READY navigator-xc7z020-8x8-axi-simple-reference-v1",
+      "exit_code": 0
+    }
+  },
+  "input_and_source_sha256": {
+    "configs/model_preparation/navigator_dma_8x8_reference.json": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "ps/driver/asr_submit_mock.h": "330c4b0784c75002637ab69491dad0eea70b758e76d58df93e31dfcc77634712",
+    "scripts/verification/run_p3_002_submit_mock.py": "3949f0908e6192ec63741371e09a765654576c4d4b2f8f137938610c4f4eef95",
+    "docs/spec/implementation/M5_P3_002_SUBMIT_MOCK.md": "3aa2fcea8d0922938b9614a75d42ccb1ffac109624cd16b713c3969daa0d0496",
+    "reports/P3-002/20261124-submit-verify-final-boundaries/result.json": "1f4116c116571b34bbc00839a5704ec954063671afcac8766d29a707c9240c9c",
+    "tests/dma/mock/test_submit_mock.c": "15fbfcfcfe880460980789f6a772bbdcf721245fc8d9c79dbe91b2a25d082bcf",
+    "ps/driver/asr_submit_mock.c": "822d15533ec77ca5044390654c9ad7e23afa17e012623b7c081b0fe1c3b8500f"
+  },
+  "evidence_sha256": {
+    "raw/armhf/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/armhf/compiler.log": "1357ffbec37942bcc66969fae4fe5efd1fe27ac2f6010fa4070ba9ab92d070bf",
+    "raw/armhf/readelf.log": "d4474145b1c258f11da58808d8b06eab18a5bae011af8b616917e4c77e939aab",
+    "raw/armhf/result.json": "a3733d948296bcf11ca9a3505770dab5f2790cf640df9352e29a1f4dac28a24f",
+    "raw/clang/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/clang/result.json": "67543287dab40c9276b626c1a50775e73379c0d2ee402c9f05a10d3cccb57b7c",
+    "raw/clang/test.log": "d016f5bd5d4b64ac18a8049ebd2151db52c2e42c4ad620027ded87cfae0b0383",
+    "raw/gcc/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/gcc/result.json": "35afa64632d7a90292a16145dbac3b79f911f3a24e564a8b923ce7f49f663253",
+    "raw/gcc/test.log": "d016f5bd5d4b64ac18a8049ebd2151db52c2e42c4ad620027ded87cfae0b0383",
+    "raw/native/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/native/result.json": "81ea2b58b908ae08afb79aa8e12c9fb417004b535850f68d78005b6367cb71c6",
+    "raw/native/test.log": "d016f5bd5d4b64ac18a8049ebd2151db52c2e42c4ad620027ded87cfae0b0383"
+  },
+  "pending": [
+    "Linux coherent allocation, VMA/file ownership, UAPI encoding and real HAL",
+    "concurrency and independent deadlines under actual kernel locks and timers",
+    "ARM target execution, real DMA loopback, completion and stop proof"
+  ]
+}

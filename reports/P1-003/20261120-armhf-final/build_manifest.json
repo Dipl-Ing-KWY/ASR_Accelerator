@@ -1,0 +1,89 @@
+{
+  "target": "linux-armhf",
+  "deployable": false,
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\gnu\\aarch32\\nt\\gcc-arm-linux-gnueabi\\bin\\arm-linux-gnueabihf-g++.exe",
+        "--version"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\patches\\sherpa-onnx-v1.12.40-zipformer2-ctc-custom-op.patch"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\tps\\win64\\cmake-3.24.2\\bin\\cmake.exe",
+        "-S",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+        "-B",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\obj",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=D:/vivado/2025.2/Vivado/bin/ninja.exe",
+        "-DCMAKE_C_COMPILER=D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++.exe",
+        "-DFETCHCONTENT_SOURCE_DIR_ONNXRUNTIME=D:/Github_Project/ASR_Accelerator/build/host/p1_arm_final/sdk/onnxruntime-linux-arm-1.24.4",
+        "-DASR_POC_CUSTOM_OP_DIR=D:/Github_Project/ASR_Accelerator/ps/ort_custom_op",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_SHARED_LIBS=ON",
+        "-DSHERPA_ONNX_USE_PRE_INSTALLED_ONNXRUNTIME_IF_AVAILABLE=OFF",
+        "-DSHERPA_ONNX_ENABLE_PORTAUDIO=OFF",
+        "-DSHERPA_ONNX_ENABLE_WEBSOCKET=OFF",
+        "-DSHERPA_ONNX_ENABLE_TTS=OFF",
+        "-DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=OFF",
+        "-DSHERPA_ONNX_ENABLE_BINARY=OFF",
+        "-DSHERPA_ONNX_BUILD_C_API_EXAMPLES=OFF",
+        "-DCMAKE_SYSTEM_NAME=Linux",
+        "-DCMAKE_SYSTEM_PROCESSOR=armv7l",
+        "-DCMAKE_SKIP_RPATH=ON",
+        "-DCMAKE_C_FLAGS=-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard",
+        "-DCMAKE_CXX_FLAGS=-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDI_NATIVE_FBANK=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDI_DECODER=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldi_decoder-src",
+        "-DFETCHCONTENT_SOURCE_DIR_EIGEN=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/eigen-src",
+        "-DFETCHCONTENT_SOURCE_DIR_JSON=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/json-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KISSFFT=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kissfft-src",
+        "-DFETCHCONTENT_SOURCE_DIR_OPENFST=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/openfst-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDIFST=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldifst-src",
+        "-DFETCHCONTENT_SOURCE_DIR_SIMPLE-SENTENCEPIECE=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/simple-sentencepiece-src"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\tps\\win64\\cmake-3.24.2\\bin\\cmake.exe",
+        "--build",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\obj",
+        "--parallel",
+        "6",
+        "--target",
+        "sherpa-onnx-c-api"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    }
+  ],
+  "source_lock_sha256": "8ffc825fe8a5bc6f1ebc4b68ed860f8b3a42dcc3472feb0e7df69ea2482f7d2e",
+  "source_sha256": {
+    "third_party\\patches\\sherpa-onnx-v1.12.40-zipformer2-ctc-custom-op.patch": "c09eb0dca43c1dbfcba13e2ad135e5ca3b558617a23e9a6914abb6890036f676",
+    "ps\\ort_custom_op\\pl_custom_op.cc": "19a6ff0da73dd976508aefd9786da4bdfa1b338997600146e0713064d696c317",
+    "ps\\ort_custom_op\\pl_custom_op.h": "a39a99ecb65fe83fbdd5064577fe7287f0fc380894877d0a18869a689a93ac7a",
+    "scripts\\build\\build_p1_003_sherpa.py": "149502931f54e2567bd98277c0b162ccdf9f5d30e3774e73407a2b1ba36695f8"
+  },
+  "artifacts": {
+    "libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+    "libsherpa-onnx-c-api.so": "f6e1a75b1dc135ad87ce121a5eca4ca4b21562a4b66a787f172fd648acd4c7b3"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "task_id": "P3-002",
+  "date": "2026-11-24",
+  "status": "PASS",
+  "task_status": "IN_PROGRESS",
+  "deployable": false,
+  "scope": "Linux staging ioctl ABI and coherent allocation/TX-mmap module build",
+  "submodules": [
+    {
+      "id": "M5.S01",
+      "status": "PARTIAL",
+      "scope": "DMAEngine channel and coherent-device selection"
+    },
+    {
+      "id": "M5.S02",
+      "status": "PARTIAL",
+      "scope": "QUERY, ALLOC, RELEASE draft ABI"
+    },
+    {
+      "id": "M5.S03",
+      "status": "PARTIAL",
+      "scope": "coherent allocation, TX mapping, and VMA/file reference paths"
+    }
+  ],
+  "test_ids": [
+    "T-DMA-01",
+    "T-DMA-02"
+  ],
+  "requirements": [
+    "M00-IF-010",
+    "M00-IF-012",
+    "M00-IF-013",
+    "M05-FR-001",
+    "M05-FR-002",
+    "M05-IF-001",
+    "M05-IF-002",
+    "M05-TM-005",
+    "M05-TM-009",
+    "M05-IF-201"
+  ],
+  "kernel": {
+    "release": "6.12.40-xilinx-g31626ef92ff1",
+    "git_revision": "31626ef92ff11f9d3dee01926720572666fcc65a",
+    "config_sha256": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+    "module_symvers_sha256": "5ecd00489905f2c56a59cfa9ed4ee1b97ee5928b157de9a6d3b9be1e45b4ee96",
+    "toolchain": "PetaLinux 2025.2 arm-amd-linux-gnueabi GCC 13.4.0",
+    "environment": "Ubuntu 22.04 x86_64 PetaLinux build VM"
+  },
+  "runs": {
+    "arm_kbuild": {
+      "exit_code": 0,
+      "evidence": "raw/linux-kbuild.log",
+      "binary": "build/arm/p3_002_linux_staging/asr_staging.ko",
+      "binary_sha256": "82003b9c5e0c7f7ae4cbf5baa7c3f242bbfe0b986efa7be5a0c887e5add82859"
+    },
+    "linux_x86_64_abi": {
+      "exit_code": 0,
+      "evidence": "raw/linux-kbuild.log"
+    },
+    "armhf_userspace": {
+      "compile_exit": 0,
+      "readelf_exit": 0,
+      "target_execution": "NOT_RUN",
+      "evidence": "raw/armhf-smoke.json"
+    },
+    "host_mock_regression": {
+      "exit_code": 0,
+      "evidence": "raw/mock-regression/result.json",
+      "profile_sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e"
+    },
+    "runtime_ioctl_and_mmap": {
+      "status": "NOT_RUN",
+      "reason": "matching staging DT/device binding and board execution pending"
+    }
+  },
+  "sources_sha256": {
+    "ps/driver/Makefile": "a2cfb544aaf821e37c6373837487c4a5bca362792dfee46492cd0b5afe66caec",
+    "ps/driver/asr_staging_internal.h": "0443d498b663dc50ea566a8f80d344b943b1a7146622153f7b4f0082d4c8b18d",
+    "ps/driver/asr_buffer.c": "40af21c64980b67d55eea8be0343b8584782ae473098901c1c12d36d40abca86",
+    "ps/driver/asr_uapi.c": "4266d70c15ec36c382c28172df2a4702c10aa28b8d28cb3a68fb9706bced7a39",
+    "ps/driver/asr_dma_provider.c": "bc5688a8cfb932138346049b9e326ddcdfbf1df861788528b1da1e75b224d001",
+    "ps/include/asr_uapi.h": "d6d34c7ab32255485674140af2958e845e6f0ab33f8a76dcbe916d8b32417829",
+    "scripts/build/build_p3_002_staging.sh": "4743ac8e251b1bd6d57f34ca43f7a082bfeed6f0fa6e4b51650a3949fb680bfe",
+    "tests/dma/board/p3_002_staging_smoke.c": "c9d64b707025ff33a32e55dcf503db10ee92cf2e87e383f18f333790adf08294",
+    "docs/spec/implementation/M5_P3_002_LINUX_STAGING.md": "0b44ed3baf3642560d812888aa21f189cbc79ed39a2a31ffb1ca99ed38a8e948"
+  },
+  "source_archive_sha256": "f24e06c477cb1093a939da341ac33623e5ae5327b67973c299ca9da5b0132255",
+  "evidence_sha256": {
+    "raw/armhf-smoke-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/armhf-smoke-elf.txt": "061345745a8d8689b9a78d36f19e29d1d74f8695226473f9e5676ed4462ee298",
+    "raw/armhf-smoke.json": "0606a27984b22dd5b9ede68bcf1733033d1a6e800a9b703dc303790e3233f256",
+    "raw/linux-kbuild.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/linux-kbuild.log": "0fa1d1d12a436d1a99856293945bc42d85fba4a2f8766dc6d32aec7ed05336ba",
+    "raw/mock-regression/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/mock-regression/result.json": "801ba2f81476261c9d48fb577bf98b76ea19b1b82f98b5a5bbb9e38a255f4ad2",
+    "raw/mock-regression/test.log": "d016f5bd5d4b64ac18a8049ebd2151db52c2e42c4ad620027ded87cfae0b0383"
+  },
+  "pending": [
+    "board coherent and VMA smoke",
+    "HAL and immutable fixed job handoff",
+    "DMA completion/recovery"
+  ]
+}

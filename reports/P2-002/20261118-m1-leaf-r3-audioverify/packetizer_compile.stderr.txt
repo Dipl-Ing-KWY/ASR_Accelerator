@@ -1,0 +1,2 @@
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\pcm_packetizer.sv:2: warning: timescale for pcm_packetizer inherited from another file.
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:1: ...: The inherited timescale is here.

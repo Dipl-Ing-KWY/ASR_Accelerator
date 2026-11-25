@@ -1,0 +1,60 @@
+{
+  "status": "FAIL",
+  "date": "2026-11-21",
+  "task": "P2-001",
+  "deployable": false,
+  "test_ids": [
+    "T-AUDIO-02",
+    "T-AUDIO-03"
+  ],
+  "requirement_ids": [
+    "M01-IF-001",
+    "M01-IF-002",
+    "M01-TM-004"
+  ],
+  "environment": "Windows, Vivado 2025.2, XC7Z020 via Digilent, ES8388 ADC",
+  "input_profile": {
+    "expected_min_pcm": 256,
+    "msb_delay": 1,
+    "sample_bits": 24,
+    "mic_input": "LIN1/RIN1 differential",
+    "fs_ratio": 256,
+    "r2b": "0x80",
+    "period_samples": 64,
+    "select_lrck": 0,
+    "slot_edges": 32,
+    "i2c_addr_7bit": "0x10"
+  },
+  "build_command": "vivado -mode batch -source scripts/build/build_es8388_board_smoke.tcl -notrace -tclargs build/es8388_board_smoke_20261121",
+  "probe_command": "vivado -mode batch -source scripts/verification/probe_board_smoke.tcl -notrace -tclargs es8388 build/es8388_board_smoke_20261121",
+  "build_exit_code": 0,
+  "probe_exit_code": 1,
+  "runs": 1,
+  "signature": "e5000000",
+  "sample_count": 0,
+  "file_sha256": {
+    "reports/P2-001/20261121-es8388-adc/raw/es8388_board_smoke.sv": "f7f4aa8482ada104ff3a5b22c53ce3f3c65d7928b2575cd95291c2560c73971e",
+    "reports/P2-001/20261121-es8388-adc/raw/es8388_board_smoke_top.sv": "14908117fd8950ef1096b03630913a4a215773a119242e2d0f5966f95d20c98d",
+    "reports/P2-001/20261121-es8388-adc/raw/es8388_board_smoke.xdc": "0dff02e9009f99a674f2378959c1bb8ef1b2633594003ef7f7464ed20f944ca2",
+    "reports/P2-001/20261121-es8388-adc/raw/build_es8388_board_smoke.tcl": "550b944c6fb1cb7a4cb9227e2fe3f2cd6e1f90853acd6976632073d9e5b71bf6",
+    "reports/P2-001/20261121-es8388-adc/raw/probe_board_smoke.tcl": "2819ef04b626a958d9397b5f27e81f398fd8b8f46170b1e9ae7f6c3a32b83cee",
+    "reports/P2-001/20261121-es8388-adc/raw/es8388_smoke_clock.xci": "9164454cc6d00f2e2fd746f6df80326cd75d0b4c95485e967fda5db61a4b3186",
+    "reports/P2-001/20261121-es8388-adc/raw/xvlog.log": "238e339ec81f7a7066a733931d3dcbe4a7f05ad5021c216f5eaa12d62541aa07",
+    "reports/P2-001/20261121-es8388-adc/raw/xelab.log": "61fb3e273710c262af7d394d6762fb5f7599505e6ef428791ba3b97e733c8a79",
+    "reports/P2-001/20261121-es8388-adc/raw/xsim.log": "30e55653aaf3f14d59e78a9d3fe3a42e5855fbf265996a09facff94f22e06b7c",
+    "reports/P2-001/20261121-es8388-adc/raw/build.log": "11d5113d17a3d8ff1ea584a30e778bcb4df80ae0a546040174a15e90af318019",
+    "reports/P2-001/20261121-es8388-adc/raw/jtag.log": "fd31a3344b477942626621d6707fd6bf2557cb00d5c10e618defba4990ef6eea",
+    "reports/P2-001/20261121-es8388-adc/raw/timing_summary.rpt": "ee094ed52397371642fd8cc246f460d43332b3cf710f33e4f336d672a300af7f",
+    "reports/P2-001/20261121-es8388-adc/raw/utilization.rpt": "412ed1485383e39dceec165a4ab0673f3b19b8abf9b86d37e28341a5b9d4f6eb",
+    "reports/P2-001/20261121-es8388-adc/raw/cdc.rpt": "424bb78fada6d47cec094fd053ca222f12497c9d0b912313dcc7ce23a99cc81f",
+    "reports/P2-001/20261121-es8388-adc/raw/drc.rpt": "fba8a7445cd4eea46bebcb80e1bef765f6f2963e92629e49834de0665670c039",
+    "build/es8388_board_smoke_20261121/es8388_board_smoke.bit": "5127e4497045a938e0c303563a02669c67e5dbcbd125b79b86b5fc016145f39c",
+    "build/es8388_board_smoke_20261121/es8388_board_smoke.ltx": "f3f48c19c9280ccd3cc7d7aacc0bf47fb40b4f04a7d2439d3d29b9ce7bc9086b",
+    "pl/rtl/audio/audio_capture_top.sv": "09ae4f6a2bec057204ea14161b76d1d4afeeb930f6a6b53da228e3c6f3211ccb",
+    "pl/rtl/audio/audio_cdc_fifo.sv": "3698b49eeb4e9f459fca37d60d14860462e0c174b574d429e04346da05c6eec0",
+    "pl/rtl/audio/capture_lifecycle.sv": "d197558f771dd8a77630ca944c75243b66cf8b70c7466805cd2471d6c867c138",
+    "pl/rtl/audio/capture_status_snapshot.sv": "e29242330b4f1cadf7c44c6a7df5b82e2b9b91e43c5c04d11e7567d77f9449f6",
+    "pl/rtl/audio/i2s_rx.sv": "4339bb95f6879ae65cec52b35fbc6335208e0539dca27e9d24966fdf317b0f98",
+    "pl/rtl/audio/pcm_packetizer.sv": "06b1afb260e5890bad9cdd9c9421dd3ea93b132428f2b79b26653cdfc3b62f83"
+  }
+}

@@ -1,0 +1,4 @@
+PASS 11 checksum entries and exact archive member bytes
+PASS live runner identity, XSA handoff, checkpoint and mismatched-header rejection
+PASS hardware and package source identity manifest written
+Package SHA-256 8eb4c717be13b15ebf1b95cf923fd06967811070449a44e1005ebb5763a31466

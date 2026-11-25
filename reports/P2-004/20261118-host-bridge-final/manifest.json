@@ -1,0 +1,197 @@
+{
+  "synthetic": true,
+  "deployable": false,
+  "status": "PASS",
+  "steps": [
+    {
+      "name": "vendor_check",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\build\\fetch_sherpa_resample.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/vendor_check.log"
+    },
+    {
+      "name": "compiler",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/compiler.log"
+    },
+    {
+      "name": "xpm_compile",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.bat",
+        "-sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\audio_capture_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\audio_cdc_fifo.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\capture_lifecycle.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\capture_status_snapshot.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\i2s_rx.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\pcm_packetizer.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_capture_pcm_trace.sv"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/xpm_compile.log"
+    },
+    {
+      "name": "glbl_compile",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.bat",
+        "D:\\vivado\\2025.2\\Vivado\\data\\verilog\\src\\glbl.v"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/glbl_compile.log"
+    },
+    {
+      "name": "elaborate",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.bat",
+        "-L",
+        "xpm",
+        "--timescale",
+        "1ns/1ps",
+        "tb_capture_pcm_trace",
+        "glbl",
+        "-s",
+        "tb_capture_pcm_trace"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/elaborate.log"
+    },
+    {
+      "name": "capture",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.bat",
+        "tb_capture_pcm_trace",
+        "-runall",
+        "-onerror",
+        "quit"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/capture.log"
+    },
+    {
+      "name": "frontend_compile",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-static",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\src\\sherpa_resample_5572246",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\audio_frontend.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\audio_epoch_coordinator.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\pcm_normalizer.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\period_ingest.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\stream_resampler.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\wave_queue.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\src\\sherpa_resample_5572246\\sherpa-onnx\\csrc\\resample.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\audio\\test_capture_frontend_bridge.cpp",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9\\capture_frontend_bridge.exe"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/frontend_compile.log"
+    },
+    {
+      "name": "bridge",
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9\\capture_frontend_bridge.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\audio_bridge_rgy89qo9\\axis_pcm32_words.hex"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "log": "raw/bridge.log"
+    }
+  ],
+  "source_sha256": {
+    "pl/rtl/audio/audio_capture_top.sv": "09ae4f6a2bec057204ea14161b76d1d4afeeb930f6a6b53da228e3c6f3211ccb",
+    "pl/rtl/audio/audio_cdc_fifo.sv": "3698b49eeb4e9f459fca37d60d14860462e0c174b574d429e04346da05c6eec0",
+    "pl/rtl/audio/capture_lifecycle.sv": "d197558f771dd8a77630ca944c75243b66cf8b70c7466805cd2471d6c867c138",
+    "pl/rtl/audio/capture_status_snapshot.sv": "e29242330b4f1cadf7c44c6a7df5b82e2b9b91e43c5c04d11e7567d77f9449f6",
+    "pl/rtl/audio/i2s_rx.sv": "4339bb95f6879ae65cec52b35fbc6335208e0539dca27e9d24966fdf317b0f98",
+    "pl/rtl/audio/pcm_packetizer.sv": "06b1afb260e5890bad9cdd9c9421dd3ea93b132428f2b79b26653cdfc3b62f83",
+    "pl/tb/audio/tb_capture_pcm_trace.sv": "ef33b537eca89ce90464112779ae893a8e1218471a40bf807c7881c442cf559d",
+    "ps/app/audio/audio_frontend.cc": "cf4650e7171356026ee05866b3353119e7c12af013109659ed3865a589639caa",
+    "ps/app/audio/audio_epoch_coordinator.cc": "c877735fd1a74272347f2151b524973aea2ca2fbb57ba38e729199803294c5a9",
+    "ps/app/audio/pcm_normalizer.cc": "84dea331e4e2e1add249e6f6824b6704433e1e85c8c58e0943172186f5c70a08",
+    "ps/app/audio/period_ingest.cc": "74520df2189e6c7bc55c38c5fa7f68ee4a84b5b85d0f5b8e892e715c0a202cdf",
+    "ps/app/audio/stream_resampler.cc": "31de53ccba3e7b8a3ffccf2f26110b101b10d68b4440db71a3aa73ef80a2cc7d",
+    "ps/app/audio/wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+    "ps/app/audio/audio_epoch_coordinator.h": "fd86bc6c6fd8f1b034b4c9f8ffe225af79bae53708888fe0bf9218a5d016bc90",
+    "ps/app/audio/audio_frontend.h": "578f68cb5422b6845026cd328b677cc2d734999a5cd0efea0bdf9aace2e6a07a",
+    "ps/app/audio/audio_profile_manager.h": "37bf3fdb91b43ba53c07f2bc9bd113d4ae2d2881b933da7d9653dbca2bfc0527",
+    "ps/app/audio/feature_contract.h": "069f561f1de1862c79aa2669629f6717590cf327b4ce34ef1446183e345ce6f6",
+    "ps/app/audio/pcm_normalizer.h": "1b8ccfdc657775ffe20168910b3ef7f85a8204700e6b9c5472fcdb61c0c2a53e",
+    "ps/app/audio/period_ingest.h": "8bb73a9d96a26718e3c37f859d5b8be9ab035a4f851097c7bef40646ac6fea77",
+    "ps/app/audio/stream_resampler.h": "f55a87395ab876b741a682c758ed554a409a76306e351efa58f8b45e9a9aa1b4",
+    "ps/app/audio/wave_queue.h": "95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.cc": "c9254951a732cd421f4bcb301598f744c811913b341812ea8d4a51405013209a",
+    "tests/audio/test_capture_frontend_bridge.cpp": "2d096933f6c11e0f1efce13b9dd519ae1ae08f9454b84193ef5c23d258dba35a",
+    "scripts/verification/run_capture_frontend_bridge.py": "9a254ab04c5a8ddf7c7b0472e052eb9a81c4f800a76b5b51a6c32d15ebb29801",
+    "docs/spec/implementation/AUDIO_IMPLEMENTATION_HANDOFF.md": "bf76c7cf240d3265a57fab1144667dd5ae10f0a5f74937754d64078956eaf2e0"
+  },
+  "trace_sha256": "ac5d22bec806e74e7e4816b2f42b9c07a117582efbb8178e1c76bc7c7d50681a",
+  "task_ids": [
+    "P2-002",
+    "P2-003",
+    "P2-004"
+  ],
+  "test_ids": [
+    "T-AUDIO-01",
+    "T-AUDIO-03",
+    "T-AUDIO-04",
+    "T-PRE-01",
+    "T-PRE-02",
+    "T-PRE-03"
+  ],
+  "board": {
+    "status": "NOT_RUN",
+    "reason": "Physical board unavailable; user deferred board acceptance."
+  },
+  "profile": {
+    "sample_bits": 8,
+    "slot_edges": 12,
+    "period_samples": 5,
+    "fifo_depth": 16,
+    "input_hz": 48000,
+    "output_hz": 16000,
+    "cutoff_hz": 7600,
+    "num_zeros": 6
+  },
+  "input_samples": 80,
+  "output_samples": 27,
+  "lease_releases": 16,
+  "max_absolute_error": 5.86583e-08,
+  "trace": "raw/axis_pcm32_words.hex",
+  "recheck_of": "../20261118-host-bridge/manifest.json"
+}

@@ -1,0 +1,83 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-ps-export",
+  "status": "PASS for offline PCM24/WAV and evidence validation",
+  "deployable": false,
+  "modules": [
+    "M1.S06",
+    "M2.S01"
+  ],
+  "tests": [
+    "T-AUDIO-02",
+    "T-PRE-01"
+  ],
+  "environment": {
+    "windows": "Python 3.11.5 Windows x64",
+    "ubuntu": "Python 3.10.12 Ubuntu 22.04 x86_64"
+  },
+  "sources": {
+    "ps/app/audio/mic_finite_export.py": "49d3fbe013961078934fe9782acfeb17e3a5261271bf9cc7eb652c3552935fdb",
+    "tests/audio/test_mic_finite_export.py": "6bea239cb593a91c3f677879f1d7090360fd6c0e3ad3abc2f452b79ad3b238ab"
+  },
+  "raw": {
+    "raw/ubuntu-export.log": "c6a56b9d89464f7584dda07a08a9314339b63b6183bd3a17a7a33b7057d9b3f0",
+    "raw/ubuntu-results.json": "e7325c8fb01f025dbc67a2129ecf135bb447b7207de0c09957fd13b414e9175d",
+    "raw/windows-results.json": "86623784b6d3df3ff2e3c669c3c416dbd9a5156406a2e84ee5b0394e01b2156a",
+    "raw/after-commit-interrupt.log": "870aa3ed49c9f4de39aac28b3fe66c789c45f15ccdd3d0a189e4d4948e4a327e",
+    "raw/p2_004_mic_export_vm.ps1": "940375156d0fcea1800583f9ec5351b859198d1cea9b1cde9a3dc5685d37b5fb",
+    "raw/ubuntu-final-results.json": "8eb8a3eba70e2703e831da005746a0a6438abe16f855383791eede131ce598c6",
+    "raw/ubuntu-final.log": "f9975d80533c8ecab6be6ae04b87cf7e8d7b66efbd4d4c96ee8a64c6f2d7a644",
+    "raw/windows-final-results.json": "a5d23676b9f9be63d6186e14b8eda075143197946107abf9dd7b2c42f06c3c88",
+    "raw/export-replay-integration.log": "785f49ff4ab8c05d9b1fb7af23f170a181b2ab6fd48a2df619bc53e2151e5ad4"
+  },
+  "profile": {
+    "failure_fixtures": 43,
+    "periods_long": 64,
+    "periods_short": 2,
+    "period_samples": 4096,
+    "id": "m1-m5-mic-finite-test-v1",
+    "valid_bits": 24,
+    "nominal_hz": 48000,
+    "readback_commit_fault_fixtures": 5
+  },
+  "commands": [
+    {
+      "evidence": "raw/windows-results.json",
+      "exit": 0,
+      "command": "python tests/audio/test_mic_finite_export.py --output-dir build/tests/p2_004_mic_export_referee_windows"
+    },
+    {
+      "evidence": "raw/ubuntu-export.log",
+      "exit": 0,
+      "command": "python3 tests/audio/test_mic_finite_export.py --output-dir run in Ubuntu guest using SHA-verified packaged source"
+    },
+    {
+      "command": "python tests/audio/test_mic_finite_export.py --output-dir build/tests/p2_004_mic_export_windows_accepted",
+      "evidence": "raw/windows-final-results.json",
+      "exit": 0
+    },
+    {
+      "command": "build/arm/p2_004_mic_export_vm.ps1 -RunId p2004-mic-export-ps03",
+      "evidence": "raw/ubuntu-final.log",
+      "exit": 0
+    },
+    {
+      "command": "inject interruption immediately after the atomic capture.json link; verify full files against JSON",
+      "evidence": "raw/after-commit-interrupt.log",
+      "exit": 0
+    },
+    {
+      "exit": 0,
+      "command": "export the short and long replay fixtures, read the published raw file and mode/epoch from capture.json, reprocess both with mic_finite_replay, and compare complete waveform hashes",
+      "evidence": "raw/export-replay-integration.log"
+    }
+  ],
+  "not_run": [
+    "actual MIC capture and real board evidence",
+    "ARM target Python execution"
+  ],
+  "initial_sources": {
+    "ps/app/audio/mic_finite_export.py": "ee8bf009c9813dab0c69b33b93d0e041e55dcc8728185afdacab821ab20c45eb",
+    "tests/audio/test_mic_finite_export.py": "fa77813597cca33b8c51a19ffd4f1095d1c23188f823fa61740892272f078a84"
+  }
+}

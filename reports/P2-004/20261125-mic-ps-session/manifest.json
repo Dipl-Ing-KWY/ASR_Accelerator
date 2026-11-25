@@ -1,0 +1,58 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-ps-session",
+  "status": "PASS portable capture session; NOT_RUN physical MIC/MMIO/DMA/IRQ",
+  "deployable": false,
+  "modules": [
+    "M1.S05",
+    "M1.S06",
+    "M5.S08"
+  ],
+  "requirements": [
+    "M00-ERR-003",
+    "M05-TM-004",
+    "M05-TM-009"
+  ],
+  "tests": [
+    "T-AUDIO-03",
+    "T-AUDIO-04",
+    "T-DMA-03",
+    "T-DMA-04"
+  ],
+  "inputs": {
+    "fixture_sha256": "0813f6a53b3005482deae045912310b3a2e3e773388fda7a90f1e93a8bbcc747",
+    "short_periods": 2,
+    "long_periods": 64,
+    "kind": "independent deterministic synthetic period and fact fixtures"
+  },
+  "sources": {
+    "ps/driver/asr_audio_period.c": "0ab797fd27194c5efc392edaf6e58ce0b3d142a6210cd651a8257763ccc728e1",
+    "ps/driver/asr_mic_finite_session.c": "acb44577008c37a0dc979c8426e403641f66d32d31a82f8894734779ade814d6",
+    "tests/dma/mock/test_mic_finite_session.c": "0813f6a53b3005482deae045912310b3a2e3e773388fda7a90f1e93a8bbcc747",
+    "ps/driver/asr_mic_finite_session.h": "fd792f0b242cc0be5e59aadb75efacdeec91906fb8be809fc44dd55538edb557",
+    "ps/driver/asr_audio_period.h": "2a898e77040a65c92cb440458aa1468d27e447c228dc538100f6a8b418b14a0d",
+    "scripts/verification/run_p2_004_mic_session_tests.py": "1b8e0a1e904b4455481bc37034f640b5a8ed60633bc71345472f82525fd5bbce"
+  },
+  "raw": {
+    "raw/independent-results.json": "16db62784b406c16fd669665f46ebd6376ed698aa4cad3d5c97d26a889cedf5f",
+    "raw/p2_004_mic_session_vm.ps1": "a60f1cb8ccecf82bfbd6387042927fe34640b9df591e2820acb60275da1caa87",
+    "raw/vm-session.log": "4c8349fe4a1f331885683e1baee7b15ce718af489f92c420f6d2d1937050a81f",
+    "raw/windows-compiler.txt": "9dc0cc120ea0541264d19961331564078e270930712a827ee43b4f857d37f1b8",
+    "raw/windows-input-hashes.json": "8bd173adc10a1c5f1a5fa9f5532f9926fd8e711507dc0ee94426003e4b9d7dd2",
+    "raw/windows-session.log": "a50fa7760e6f5dd2090d84a9086f0532e1dc480ad20e55b474581e8ebf519d59"
+  },
+  "commands": [
+    {
+      "exit_code": 0,
+      "evidence": "raw/windows-session.log",
+      "environment": "Windows x64, LLVM-MinGW Clang",
+      "command": "clang -std=c11 -pedantic -Wall -Wextra -Werror -Ips/driver ps/driver/asr_mic_finite_session.c ps/driver/asr_audio_period.c tests/dma/mock/test_mic_finite_session.c -o test_session.exe; run test_session.exe"
+    },
+    {
+      "exit_code": 0,
+      "evidence": "raw/vm-session.log",
+      "environment": "Ubuntu 22.04 GCC 11.4 with ASan/UBSan, PetaLinux GCC 13.4 ARM hardfloat under QEMU Cortex-A9, Linux 6.12.40 ARM Kbuild W=1",
+      "command": "raw/p2_004_mic_session_vm.ps1 -RunId p2004-mic-session-ps02"
+    }
+  ]
+}

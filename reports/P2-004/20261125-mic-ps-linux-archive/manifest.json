@@ -1,0 +1,53 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-ps-linux-archive",
+  "status": "PASS Ubuntu kernel VFS archive and ARM kernel cross-link; NOT_RUN physical MIC/DMA/IRQ",
+  "deployable": false,
+  "modules": [
+    "M1.S05",
+    "M1.S06",
+    "M5.S08"
+  ],
+  "tests": [
+    "T-AUDIO-02",
+    "T-AUDIO-04",
+    "T-DMA-04"
+  ],
+  "input_profile": {
+    "id": "m1-m5-mic-finite-test-v1",
+    "long_period_count": 64,
+    "short_period_count": 2,
+    "period_samples": 4096,
+    "source": "synthetic CPU bytes",
+    "bits": 24
+  },
+  "sources": {
+    "scripts/verification/run_p2_004_mic_archive.sh": "f376a8b1b66e0f6c32f5c3658040f6c4297141617c9c45c9df984e34731e71a4",
+    "ps/driver/asr_mic_archive.c": "5f15b6c5c6803fa5717f3ebf2f29c75e6fe5275e08be129a4db4fe5272ecc2b5",
+    "ps/driver/asr_mic_archive.h": "5be1f2405dea04d5550a8a5e317784872c154e52578258f76902e0560e43be78",
+    "ps/driver/asr_mic_finite_session.h": "fd792f0b242cc0be5e59aadb75efacdeec91906fb8be809fc44dd55538edb557",
+    "ps/driver/asr_audio_period.h": "2a898e77040a65c92cb440458aa1468d27e447c228dc538100f6a8b418b14a0d",
+    "tests/dma/mock/asr_mic_archive_fixture.c": "4e19ba63f847ac6954be71c16e1c27fb33c1de0fbc2ce3f5f8f9f0ec8a35c8e0",
+    "tests/dma/mock/test_mic_archive.py": "d33bd05cb78cd5260dd31887dcaf887c987a503435c55c3d17de28f9b7eec9ea"
+  },
+  "raw": {
+    "raw/p2_004_mic_archive_vm.ps1": "feb2bc02b506a54a668ad0d0c2112e2b8948093226d19668e0347c9199c253cf",
+    "raw/vm-archive.log": "83cc79e5fe9bbe6fb146f8566c98fe82073fa39613997f392857900a144b8856",
+    "raw/vm-archive-pipeline.log": "3fc4e01f1336c062d6c00d0b3d02cf8242d8ade9362dc28516703edc4409d55e",
+    "raw/p2_004_mic_archive_pipeline_vm.ps1": "58156486241faef38249ac08a6dc9c4f4c07e5ff7d6eabbd18b0dfcd319cd549"
+  },
+  "commands": [
+    {
+      "command": "build/arm/p2_004_mic_archive_vm.ps1 -RunId p2004-mic-archive-ps04",
+      "evidence": "raw/vm-archive.log",
+      "environment": "Local Ubuntu 22.04 Linux 5.15.0-203-generic x86_64 and target PetaLinux Linux 6.12.40-xilinx-g31626ef92ff1 ARMv7; Kbuild W=1",
+      "exit_code": 0
+    },
+    {
+      "environment": "Ubuntu 22.04 actual Linux fixture and Python exporter, QEMU Cortex-A9 Cortexv7 userspace replay",
+      "command": "build/arm/p2_004_mic_archive_pipeline_vm.ps1 -RunId p2004-mic-archive-pipe01",
+      "evidence": "raw/vm-archive-pipeline.log",
+      "exit_code": 0
+    }
+  ]
+}

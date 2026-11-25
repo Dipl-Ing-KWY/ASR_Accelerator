@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "task_id": "P3-001",
+  "scope": "offline DMA loopback configuration and implementation",
+  "status": "PASS_OFFLINE",
+  "date": "2026-11-23",
+  "deployable": false,
+  "submodule_ids": [
+    "M5.S01"
+  ],
+  "requirements": [
+    "M00-IF-001",
+    "M00-IF-009",
+    "M00-FR-005",
+    "M05-FR-001",
+    "M05-ERR-002"
+  ],
+  "tests": [
+    "T-ARCH-01 configuration evidence"
+  ],
+  "tools": [
+    "Vivado 2025.2",
+    "SDTGen 2025.2",
+    "Arm GCC device-tree preprocessing",
+    "dtc"
+  ],
+  "candidate": {
+    "mode": "simple",
+    "axis_bytes": 8,
+    "btt_bits": 16,
+    "address_bits": 32,
+    "address_alignment_bytes": 8,
+    "packet_slot_alignment_bytes": 64,
+    "dre": false,
+    "micro_dma": false,
+    "max_packet_bytes": 65535,
+    "device": "xc7z020clg400-2",
+    "clock_mhz": 100,
+    "control_port": "M_AXI_GP0",
+    "ddr_port": "S_AXI_HP0",
+    "axi_lite_base": "0x40400000",
+    "gic_spi": {
+      "mm2s": 29,
+      "s2mm": 30
+    },
+    "postroute_setup_wns_ns": 2.791
+  },
+  "sources": [
+    {
+      "path": "build/board/navigator_ps_xsa_sd_cd_20261121/project/navigator_ps.srcs/sources_1/bd/navigator_ps/navigator_ps.bd",
+      "sha256": "5d6fb34828863a7a62eb249ddd854c29198b1d802e05899d2b2a5bc0ea5e4ac5",
+      "bytes": 14811
+    },
+    {
+      "path": "artifacts/board/navigator_petalinux_20261122/image.ub",
+      "sha256": "7f3e5bc08706125bc3b694c82cc8305954d410ca24df62888e2b619e4521a13c",
+      "bytes": 20635675
+    },
+    {
+      "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+      "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+      "bytes": 1078
+    },
+    {
+      "path": "scripts/build/build_navigator_dma_probe.tcl",
+      "sha256": "5918dec19312c3b3ea0ee3ce31653b66d073fe6b3264af1d9bacacc633787a22",
+      "bytes": 5645
+    }
+  ],
+  "provider": {
+    "revision": "31626ef92ff11f9d3dee01926720572666fcc65a",
+    "sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+    "url": "https://github.com/Xilinx/linux-xlnx/blob/31626ef92ff11f9d3dee01926720572666fcc65a/drivers/dma/xilinx/xilinx_dma.c"
+  },
+  "commands": [
+    {
+      "operation": "BD/validate/export",
+      "argv": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "scripts/build/build_navigator_dma_probe.tcl",
+        "-tclargs",
+        "build\\board\\p3_001_navigator_dma_probe",
+        "build\\board\\navigator_ps_xsa_sd_cd_20261121\\project\\navigator_ps.srcs\\sources_1\\bd\\navigator_ps\\navigator_ps.bd",
+        "8",
+        "16",
+        "32",
+        "0"
+      ],
+      "exit_code": 0
+    },
+    {
+      "operation": "system device tree",
+      "argv": [
+        "sdtgen",
+        "-xsa",
+        "navigator_dma_probe.xsa",
+        "-dir",
+        "sdt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "operation": "SDT compilation",
+      "argv": [
+        "arm-linux-gnueabihf-gcc",
+        "-E",
+        "-P",
+        "-nostdinc",
+        "-undef",
+        "-D__DTS__",
+        "-x",
+        "assembler-with-cpp",
+        "-I",
+        "sdt",
+        "-I",
+        "sdt/include",
+        "sdt/system-top.dts",
+        "-o",
+        "sdt/system-top.pp.dts"
+      ],
+      "exit_code": 0
+    },
+    {
+      "operation": "DTB",
+      "argv": [
+        "dtc",
+        "-I",
+        "dts",
+        "-O",
+        "dtb",
+        "-i",
+        "sdt",
+        "-o",
+        "sdt/probe-dtc.dtb",
+        "sdt/system-top.pp.dts"
+      ],
+      "exit_code": 0
+    },
+    {
+      "operation": "routed probe bitstream",
+      "argv": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "implement_probe.tcl"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "evidence": [
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/navigator_ps.hwh",
+      "sha256": "ebca2ef35164a0d09d69e779c357e0beee7834a760355cbe051149b00d467956",
+      "bytes": 299933
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/vivado-bd.log",
+      "sha256": "e6cf2533dd8c6e383a961db08d194b21e12d9b4e90e363e61908fb2d40aa4be8",
+      "bytes": 15794
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/boot_image_identity.json",
+      "sha256": "f1419213fc32476caacb1fee554f1b6ea28bd23f838336a80781047e8c4573a8",
+      "bytes": 1168
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/boot-system-top.dts",
+      "sha256": "041dcf73ba7be3be4db9d73802964639a4447b1fe23dcb847d88e5481954cca1",
+      "bytes": 16081
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/ip_properties.txt",
+      "sha256": "3cfdd6e2bdc6adb15972fcf2acb5ab32357bc52b686bf38845531bd01a3ce96f",
+      "bytes": 36939
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/validated_dma_bd.tcl",
+      "sha256": "a5fe9f536dc1a72de9830bf9ea93ffb5f634fb5e9fea43a51df2edacacc971b2",
+      "bytes": 19241
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/navigator_dma_probe.xsa",
+      "sha256": "1d5c627481998385142ffb431c12938f7f3158dcfd681e6cfaf4489da9f0343c",
+      "bytes": 278331
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/pl.dtsi",
+      "sha256": "252a91fdd547b44b462a0abbf31f6e0cece0af67394f4c0319ed7884732b98e1",
+      "bytes": 2439
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/probe-sdt.dtb",
+      "sha256": "9fa1927042c7aac702733d9b69ad4705d26a113dc49b8f5f72caac545d174982",
+      "bytes": 61429
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/dtc.log",
+      "sha256": "fb4e5bd770e6d416ab1758f828d4f21a5f4f5c671e4ff15ec52312dda39a3af2",
+      "bytes": 1451
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/sdtgen.log",
+      "sha256": "0ce44e66cbda138878b9f7066742b253e440c0e70c809cd4d7e4a614af361cdc",
+      "bytes": 109
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/implement_probe.tcl",
+      "sha256": "a0018528a86aa6b11470ff99736f0ed3cd461d351c9e14d735eab653077d0824",
+      "bytes": 708
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/vivado-implementation.log",
+      "sha256": "22bcd4749c3d71182a247adf051642f9b352b72745729c2ebed0bd32e63a6abd",
+      "bytes": 78967
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/implemented_timing.rpt",
+      "sha256": "970eb02ed6b2855cfacfcdc1bffc52f7788855b215d1409152655c2683278456",
+      "bytes": 69156
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/implemented_utilization.rpt",
+      "sha256": "9caf0aabbd79a13c16afdf83368874632176ef5ccf7e067204a01db443e591af",
+      "bytes": 11849
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/impl-runme.log",
+      "sha256": "3fbefabd23743bae87df24e7c0247f1f2017e1f0cb189f8201398c5bc138869e",
+      "bytes": 50415
+    },
+    {
+      "path": "reports/P3-001/20261123-navigator-8x8-dma/raw/dma-synth-runme.log",
+      "sha256": "30b9a83515419333cd344a5563b72a9946ee12416435571975391fbb970c99bf",
+      "bytes": 121221
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "artifacts/bitstreams/20261123-navigator-dma-loopback/navigator_dma_loopback.bit",
+      "sha256": "b09e825f2e25daa8b8c5648299ff5f2de7685049b857130e1e188f5e8c6e85a2",
+      "bytes": 4045696
+    },
+    {
+      "path": "artifacts/bitstreams/20261123-navigator-dma-loopback/navigator_dma_probe.xsa",
+      "sha256": "17a999c243ae829896828bb027806908b370092ab863694dac2c0ed0bd23e35f",
+      "bytes": 386612
+    }
+  ],
+  "not_run": [
+    "board binding and mainline DMA provider PoC",
+    "RX armed, actual output length and stop proof",
+    "8x8 M7 physical feed and full system integration",
+    "CMA runtime capacity and loopback throughput"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "task_id": "P4-003",
+  "run_id": "20261123-m7-feed-8x8",
+  "date": "2026-11-23",
+  "status": "PASS",
+  "task_status": "IN_PROGRESS",
+  "scope": "8x8 M7 input subpath, local slice control and M8 integration simulation",
+  "deployable": false,
+  "profile": {
+    "id": "navigator-xc7z020-8x8-axi-simple-reference-v1",
+    "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+    "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "bundle_manifest_sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd"
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "iverilog": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)",
+    "vivado": "2025.2 win64 Build 6299465",
+    "part": "xc7z020clg400-2"
+  },
+  "test_ids": [
+    "T-DATA-01",
+    "T-DATA-02",
+    "T-DATA-03"
+  ],
+  "requirement_ids": [
+    "M00-IF-016",
+    "M00-TM-007",
+    "M07-FR-001",
+    "M07-FR-002",
+    "M07-FR-003",
+    "M07-IF-001",
+    "M07-IF-002",
+    "M07-IF-201",
+    "M07-NUM-001",
+    "M07-NUM-002",
+    "M07-ERR-001",
+    "M07-TM-001",
+    "M07-TM-002",
+    "M07-TM-003",
+    "M07-TM-004",
+    "M07-TM-005",
+    "M07-TM-006"
+  ],
+  "submodules": [
+    {
+      "id": "M7.S01",
+      "status": "PARTIAL",
+      "scope": "local slice control"
+    },
+    {
+      "id": "M7.S02",
+      "status": "PASS",
+      "scope": "8x8 input subpath, directed simulation"
+    },
+    {
+      "id": "M7.S03",
+      "status": "PASS",
+      "scope": "8x8 input subpath, directed simulation"
+    },
+    {
+      "id": "M7.S04",
+      "status": "PASS",
+      "scope": "8x8 input subpath, directed simulation"
+    },
+    {
+      "id": "M7.S05",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M7.S06",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "M7.S07",
+      "status": "PARTIAL",
+      "scope": "local input stop and read drain"
+    }
+  ],
+  "sources_sha256": {
+    "docs/spec/implementation/M7_8X8_PROJECTION_FEED.md": "b41a8c8e6355351cf7dbcfb2c97799b1dda49b4b494bb5a8dc0af629591e59f5",
+    "scripts/build/synth_m7_projection_feed.tcl": "3063bbc395f7ce96f6a09860a58152d15ee8b5aabc70b6c2294dad9a83d4c855",
+    "model/prepared/20261123-navigator-8x8-reference/reference_constants.sv": "03407234b1ed8da22723826155cc926580309c427a921d61863ec37f649c4936",
+    "pl/rtl/dataflow/tile_ram.sv": "c8563295ba36a9f67c57da36b2d76a2af11bb9d149edb5e2d79b454df9f4ee8d",
+    "pl/rtl/dataflow/operand_reader.sv": "0e8eaedb378bc189296766371c9e07e2acd692366f8f17edfe6a039576bbf47f",
+    "pl/rtl/dataflow/m7_projection_feed.sv": "4fc0c0c17b04c05b9e3b7ed68e085e67b300a94c68e953d2883bb1edd8b8af8f"
+  },
+  "commands": [
+    {
+      "argv": [
+        "build/host/m3_pc_venv/Scripts/python.exe",
+        "scripts/model_preparation/validate_bundle.py",
+        "model/prepared/20261123-navigator-8x8-reference"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "result": "REFERENCE_READY"
+    },
+    {
+      "argv": [
+        "build/host/m3_pc_venv/Scripts/python.exe",
+        "scripts/verification/run_m7_projection_feed.py",
+        "--output-dir",
+        "build/tests/p4_003_m7_feed_acceptance_final"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "evidence": "raw/simulation_manifest.json"
+    },
+    {
+      "argv": [
+        "build/host/m3_pc_venv/Scripts/python.exe",
+        "scripts/verification/run_m8_systolic_tests.py",
+        "--output-dir",
+        "build/tests/p4_003_m7_m8_regression"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "evidence": "raw/m8_regression.json"
+    },
+    {
+      "argv": [
+        "build/host/m3_pc_venv/Scripts/python.exe",
+        "scripts/verification/run_p1_006_reference.py",
+        "--bundle",
+        "model/prepared/20261123-navigator-8x8-reference",
+        "--output",
+        "build/tests/p4_003_reference_recheck/result.json"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "evidence": "raw/reference_recheck.json"
+    },
+    {
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-t",
+        "null",
+        "-s",
+        "m7_projection_feed",
+        "model/prepared/20261123-navigator-8x8-reference/reference_constants.sv",
+        "pl/rtl/dataflow/tile_ram.sv",
+        "pl/rtl/dataflow/operand_reader.sv",
+        "pl/rtl/dataflow/m7_projection_feed.sv"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "evidence": "raw/elaboration.log"
+    },
+    {
+      "argv": [
+        "vivado",
+        "-mode",
+        "batch",
+        "-source",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\build\\synth_m7_projection_feed.tcl",
+        "-tclargs",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv",
+        "xc7z020clg400-2",
+        "10"
+      ],
+      "cwd": "build/pl/p4_003_m7_projection_feed_ooc",
+      "exit_code": 0,
+      "evidence": "raw/vivado.log"
+    }
+  ],
+  "simulation": {
+    "real_works": 2,
+    "available_real_works": 192,
+    "synthetic_k": [
+      1,
+      63,
+      64,
+      65,
+      4096
+    ],
+    "seed": "deterministic arithmetic patterns and stalls",
+    "fixture_dir": "build/tests/p4_003_m7_feed_acceptance_final",
+    "input_bytes_per_load_cycle": 8,
+    "mac_bytes_per_feed_cycle": 16,
+    "first_mac_after_tile_handshake_cycles": 3
+  },
+  "out_of_context_synthesis": {
+    "clock_period_ns": 10,
+    "setup_wns_ns_estimate": 0.003,
+    "hold_whs_ns_estimate": 0.179,
+    "total_luts": 997,
+    "lutram": 444,
+    "ff": 748,
+    "ramb36e1": 1,
+    "dsp": 0,
+    "checkpoint": "build/pl/p4_003_m7_projection_feed_ooc/m7_synth.dcp",
+    "checkpoint_sha256": "f833c591374485911695e5ada6caec6aeec454ac36e0ac72400ea03325872dea"
+  },
+  "pending": [
+    "full-worksheet RTL replay",
+    "S05/S06 output and full work completion",
+    "integrated implementation timing",
+    "DMA and board acceptance"
+  ],
+  "evidence_sha256": {
+    "raw/elaboration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/independent_simulation_manifest.json": "46d41e177e420f77847c92251996f591a38f9e534fb36211771903a415eaeeb2",
+    "raw/m7_projection_feed.xdc": "9f77f09e40794271e628e6670b89a0de16133e802de3691146af8a2c2fd049fd",
+    "raw/m7_timing_summary.rpt": "610daa95f22d62e0f1207663fbe1af805b74b241d80ab8efed4cb9104ef9988b",
+    "raw/m7_utilization.rpt": "4057825128b942f5c954397e87dd61335cb1228366eb96d41c244228af0cc2e5",
+    "raw/m8_regression.json": "5c72bb1fe5eb09c2ba2bde25b8e691a053e8d01df835033fb715cbf019c5482c",
+    "raw/reference_recheck.json": "e354871a3fe37f68e276899604a70b4ca87a18cc077c05624fdd5be2af74e338",
+    "raw/simulation.log": "2abc52078d86feaf07c3f77ccc32b285cd76916b206dcbcb979e282c99d762b4",
+    "raw/simulation_manifest.json": "692bdbf2821d302b65e425ff2694c7d643be71f2420a735c4cd1348cf73c295a",
+    "raw/vivado.log": "899203d1ac9e12405398f1b1d2d187717d6ca0e93eb1683524d277ff1c1cd64c"
+  }
+}

@@ -1,0 +1,60 @@
+--- a/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc
++++ b/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc
+@@ -11,6 +11,8 @@
+ #include <algorithm>
+ #include <cassert>
+ #include <cmath>
++#include <cstdlib>
++#include <cstdio>
+ #include <memory>
+ #include <numeric>
+ #include <string>
+@@ -46,6 +48,7 @@
+ #ifdef ASR_POC_CUSTOM_OP
+     registration_ = std::make_unique<asr_poc::Registration>(sess_opts_);
+ #endif
++    ConfigureP1Profile();
+     sess_ = std::make_unique<Ort::Session>(
+         env_, SHERPA_ONNX_TO_ORT_PATH(config.zipformer2_ctc.model), sess_opts_);
+     Init(nullptr, 0);
+@@ -60,9 +63,32 @@
+ #ifdef ASR_POC_CUSTOM_OP
+     registration_ = std::make_unique<asr_poc::Registration>(sess_opts_);
+ #endif
++    ConfigureP1Profile();
+     {
+       auto buf = ReadFile(mgr, config.zipformer2_ctc.model);
+       Init(buf.data(), buf.size());
++    }
++  }
++
++  // P1-004 ARM baseline uses sequential ORT with one inter-op thread.
++  // Profiling is opt-in and must be collected in a separate process.
++  void ConfigureP1Profile() {
++    sess_opts_.SetInterOpNumThreads(1);
++    const char *prefix = std::getenv("ASR_ORT_PROFILE_PREFIX");
++    if (prefix && *prefix) {
++      sess_opts_.EnableProfiling(prefix);
++      profiling_ = true;
++    }
++  }
++
++  ~Impl() {
++    if (profiling_ && sess_) {
++      try {
++        auto path = sess_->EndProfilingAllocated(allocator_);
++        std::fprintf(stderr, "ASR_ORT_PROFILE_FILE=%s\n", path.get());
++      } catch (const std::exception &e) {
++        std::fprintf(stderr, "ASR_ORT_PROFILE_ERROR=%s\n", e.what());
++      }
+     }
+   }
+ 
+@@ -424,6 +450,7 @@
+   // Declared before options and session so it outlives both.
+   std::unique_ptr<asr_poc::Registration> registration_;
+ #endif
++  bool profiling_ = false;
+   Ort::SessionOptions sess_opts_;
+   Ort::AllocatorWithDefaultOptions allocator_;
+ 

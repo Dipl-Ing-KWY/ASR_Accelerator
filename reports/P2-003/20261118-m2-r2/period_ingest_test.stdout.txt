@@ -1,0 +1,1 @@
+PASS M2.S01: sequence/epoch/format checks, owned copy, release-once and failure atomicity

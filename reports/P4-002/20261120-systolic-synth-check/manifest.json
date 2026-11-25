@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "argv": [
+    "scripts/verification/run_m8_systolic_tests.py",
+    "--output-dir",
+    "reports/P4-002/20261120-systolic-synth-check",
+    "--synth-only"
+  ],
+  "environment": "Windows-10-10.0.26200-SP0",
+  "started_utc": "2026-11-20T15:53:40.753316+00:00",
+  "profile": {
+    "profile_id": "m8-os-systolic-synthetic-v1",
+    "deployable": false,
+    "arith_cfg": 0,
+    "raw_operand_bits": 8,
+    "centered_operand_bits": 9,
+    "acc_width": 32,
+    "max_slice_k": 64,
+    "max_total_k": 4096,
+    "shapes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "seeds": [
+      17,
+      73,
+      341
+    ],
+    "synthesis": {
+      "rows": 4,
+      "cols": 4,
+      "part": "xc7z020clg400-2",
+      "constraint_period_ns": 10
+    }
+  },
+  "profile_sha256": "8e762e3a145e15962de419b6aa58b5696f23d9e73b5b4f5e7168c9c5cce70906",
+  "deployable": false,
+  "submodule_ids": [
+    "M8.S01",
+    "M8.S02",
+    "M8.S03",
+    "M8.S04",
+    "M8.S05",
+    "M8.S06"
+  ],
+  "test_ids": [
+    "T-COMPUTE-01",
+    "T-COMPUTE-02",
+    "T-COMPUTE-03"
+  ],
+  "requirement_ids": [
+    "M00-IF-014",
+    "M08-NUM-002",
+    "M08-NUM-003",
+    "M08-NUM-005",
+    "M08-NUM-006",
+    "M08-TM-001",
+    "M08-TM-002",
+    "M08-TM-003",
+    "M08-ERR-001"
+  ],
+  "steps": [
+    {
+      "name": "vivado_version",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\vivado.bat",
+        "-version"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261120-systolic-synth-check\\raw",
+      "exit_code": 1,
+      "log": "raw/vivado_version.log",
+      "sha256": "2ddce7ec50256fe200f1e0ffea92b560b63204e13a7c7758c616b2547153be8b"
+    },
+    {
+      "name": "vivado_synthesis",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\vivado.bat",
+        "-mode",
+        "batch",
+        "-source",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\build\\synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "4",
+        "4",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261120-systolic-synth-check\\raw",
+      "exit_code": 0,
+      "log": "raw/vivado_synthesis.log",
+      "sha256": "3bf60dd5a406c83d8d60a30eb4ef06b5c7c1428a65b0630ebbb7316a17921c1a"
+    }
+  ],
+  "source_sha256": {
+    "pl/rtl/compute/compute_engine_top.sv": "dc82dd1dc946a29d69d83ca7487a95dc40460314d3890668903399922560e05a",
+    "pl/rtl/compute/systolic_array.sv": "1a4a9a9dc3ef146b8b0e99769928464a2c62bd375290997231fc26e8040c3aa6",
+    "pl/tb/compute/tb_systolic.sv": "c8c166e1d9c294ae9548c6ad8eda14b2e8d1c10c2f5cd16892fa27ee5f6aeb65",
+    "scripts/build/synth_m8_systolic.tcl": "c1c3ba2d31b4c737b1083a9b32934be619688c61738e7d49b541fa85e514eebd",
+    "scripts/verification/run_m8_systolic_tests.py": "3e426154c7d5d6216da255e9ab899e763480ec36da6d8d442e8af21e7dd6e9df"
+  },
+  "synthesis_reports": {
+    "m8_timing_paths.rpt": "74d0ab6695088df5c67087b930054388ebd0effd3c2aa129efdb9a330878fa40",
+    "m8_timing_summary.rpt": "e90437c958d07a465f186111a0e138d8cfdd32ce2e3959aea3edf4f40080feb0",
+    "m8_utilization.rpt": "b18f8b65387e9262e6dfcaf68c33fbc983f9d56a90737afb0c1a96bcf4f21fb4"
+  },
+  "finished_utc": "2026-11-20T15:58:07.413640+00:00"
+}

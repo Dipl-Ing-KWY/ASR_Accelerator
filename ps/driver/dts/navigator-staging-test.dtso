@@ -1,0 +1,52 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * P3-002 test only: P3-001 navigator DMA probe bitstream must already be
+ * programmed before this tree is activated. Based on the generated pl.dtsi
+ * in reports/P3-001/20261123-navigator-8x8-dma/raw/. The base tree must
+ * export clkc and intc, as does the audited boot-system-top.dts from that run.
+ * This does not load the FPGA or reserve CMA; availability must be measured.
+ */
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <1>;
+
+            accel_dma: dma@40400000 {
+                compatible = "xlnx,axi-dma-1.00.a";
+                reg = <0x40400000 0x10000>;
+                interrupt-parent = <&intc>;
+                clocks = <&clkc 15>, <&clkc 15>, <&clkc 15>;
+                clock-names = "m_axi_mm2s_aclk", "m_axi_s2mm_aclk",
+                              "s_axi_lite_aclk";
+                #dma-cells = <1>;
+                xlnx,addrwidth = <32>;
+                xlnx,sg-length-width = <16>;
+
+                dma-channel-mm2s {
+                    compatible = "xlnx,axi-dma-mm2s-channel";
+                    interrupts = <0 29 4>;
+                    xlnx,datawidth = <64>;
+                    dma-channels = <1>;
+                };
+                dma-channel-s2mm {
+                    compatible = "xlnx,axi-dma-s2mm-channel";
+                    interrupts = <0 30 4>;
+                    xlnx,datawidth = <64>;
+                    dma-channels = <1>;
+                };
+            };
+
+            asr-staging {
+                compatible = "asr,navigator-staging-v1";
+                dmas = <&accel_dma 0>, <&accel_dma 1>;
+                dma-names = "mm2s", "s2mm";
+                asr,pool-bytes = <8388608>;
+                asr,max-buffer-bytes = <4194304>;
+            };
+        };
+    };
+};

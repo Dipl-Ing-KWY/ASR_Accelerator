@@ -1,0 +1,87 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-ps-dispatch",
+  "status": "PASS portable plan/ARM/final capture dispatch; NOT_RUN Linux board platform executor and physical DMA/CSR",
+  "deployable": false,
+  "modules": [
+    "M1.S05",
+    "M1.S06",
+    "M5.S08"
+  ],
+  "tests": [
+    "T-AUDIO-04",
+    "T-DMA-03",
+    "T-DMA-04"
+  ],
+  "profile": {
+    "sha256": "4983ea673cdac97acf159d64f6ef8d963ea5829c19a8623675789e797e2462bb",
+    "input": "synthetic provider and CSR with actual period and session code",
+    "generated_header_sha256": "2841525314e4dff70734b4b2a24fe99c03570829d319891d5a47b94a511ff3c6",
+    "id": "m1-m5-mic-finite-test-v1"
+  },
+  "sources": {
+    "ps/driver/asr_mic_finite_dispatch.c": "ad98c21949995d371087d239d47de63fc5859cf40d99526dfd0518d73c95bd22",
+    "ps/driver/asr_mic_capture_facts.c": "ee112c52984230520f8c8ad8b520d60a4747f0e63b741f5f0906c1063a10e5e5",
+    "ps/driver/asr_mic_finite_session.c": "acb44577008c37a0dc979c8426e403641f66d32d31a82f8894734779ade814d6",
+    "ps/driver/asr_audio_period.c": "0ab797fd27194c5efc392edaf6e58ce0b3d142a6210cd651a8257763ccc728e1",
+    "tests/dma/mock/test_mic_finite_dispatch.c": "93ade37d0921dd83e24af4aca57919c5e8a03f591d872bcd2f8def3ab9f007a3",
+    "ps/driver/asr_mic_finite_dispatch.h": "ff4df294ba1fc0c4302604a822cf315dce5b6aaee2702e24cf41bd9d84bb921a",
+    "ps/driver/asr_mic_capture_facts.h": "afe08f5d2549a5470c2472380b58ad1336632ef390a627d948711eff05b147f1",
+    "ps/driver/asr_mic_finite_session.h": "fd792f0b242cc0be5e59aadb75efacdeec91906fb8be809fc44dd55538edb557",
+    "ps/driver/asr_audio_period.h": "2a898e77040a65c92cb440458aa1468d27e447c228dc538100f6a8b418b14a0d",
+    "configs/verification/mic_finite_board_test.json": "4983ea673cdac97acf159d64f6ef8d963ea5829c19a8623675789e797e2462bb",
+    "scripts/model_preparation/generate_mic_finite_board_profile.py": "21b50d797e044d7d4d62edbd14e9549a28614fa9ddbbbe214e0b9897995944fb",
+    "scripts/verification/run_p2_004_mic_dispatch.py": "2c063245c31252866c880f562ea4575f2ba53650a5a8f6ed4005d6e7a081cc94",
+    "scripts/verification/run_p2_004_mic_capture_facts.py": "8d598d986387871abfd51eacf0497f2660ce058ff1014ca3dfb98e97218a4278"
+  },
+  "raw": {
+    "raw/asr_mic_finite_board_generated.h": "2841525314e4dff70734b4b2a24fe99c03570829d319891d5a47b94a511ff3c6",
+    "raw/p2_004_mic_dispatch_vm.ps1": "b7103d57d23e8461a78377fc547ceff8ea2b003cbf481ab24e364bd6d10c7bae",
+    "raw/vm-dispatch.log": "88850c2cea26621f77bfaea5baeb4d9620b783539713b041d6c4c231f5eee487",
+    "raw/windows-results.json": "3e98f9e22c0330fbefdfd508be7d2dac5fd0e3404f694c6badff12fef28328e6",
+    "raw/windows-test.log": "dd6677c82cd5777ac41e669adc7f2d147e98ba36bb958419a53d463eada451c2",
+    "raw/windows-final-results.json": "c7778a958522f1b6151bf5e69d71a82c6f6df5d2d4bc143bc5e63efcf8f58772",
+    "raw/vm-final-dispatch.log": "2efd40f5447b233f0a365abf9d40adcd086ca5b7a21d45e1f7d8b5f20b7e3bf0"
+  },
+  "commands": [
+    {
+      "exit_code": 0,
+      "evidence": "raw/windows-results.json",
+      "command": "python scripts/verification/run_p2_004_mic_dispatch.py --output-dir build/tests/p2_004_mic_dispatch_referee_release --cc build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang.exe",
+      "environment": "Windows x64 Clang 22.1.8 strict C11"
+    },
+    {
+      "exit_code": 0,
+      "evidence": "raw/vm-dispatch.log",
+      "command": "build/arm/p2_004_mic_dispatch_vm.ps1 -RunId p2004-mic-dispatch-ps02",
+      "environment": "Ubuntu GCC 11.4 ASan/UBSan; QEMU Cortex-A9 PetaLinux GCC 13.4 ARMhf; Linux 6.12.40 ARM Kbuild W=1"
+    },
+    {
+      "command": "python scripts/verification/run_p2_004_mic_dispatch.py --output-dir build/tests/p2_004_mic_dispatch_referee_exact --cc build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang.exe",
+      "exit_code": 0,
+      "evidence": "raw/windows-final-results.json",
+      "environment": "Windows x64 Clang 22.1.8 strict C11"
+    },
+    {
+      "command": "build/arm/p2_004_mic_dispatch_vm.ps1 -RunId p2004-mic-dispatch-ps04",
+      "exit_code": 0,
+      "evidence": "raw/vm-final-dispatch.log",
+      "environment": "Ubuntu GCC 11.4 ASan/UBSan; QEMU Cortex-A9 ARMhf; Linux 6.12.40 ARM Kbuild W=1"
+    }
+  ],
+  "baseline_sources": {
+    "ps/driver/asr_mic_finite_dispatch.c": "d376912564c82f80ec73d996b98862d1d6db15943c4b4e66e17df75b8b517936",
+    "ps/driver/asr_mic_capture_facts.c": "ee112c52984230520f8c8ad8b520d60a4747f0e63b741f5f0906c1063a10e5e5",
+    "ps/driver/asr_mic_finite_session.c": "acb44577008c37a0dc979c8426e403641f66d32d31a82f8894734779ade814d6",
+    "ps/driver/asr_audio_period.c": "0ab797fd27194c5efc392edaf6e58ce0b3d142a6210cd651a8257763ccc728e1",
+    "tests/dma/mock/test_mic_finite_dispatch.c": "d427b5ffe13565b9761441df51ccbc2665ad96e76b64f6847aa6dab7f7a13183",
+    "ps/driver/asr_mic_finite_dispatch.h": "ff4df294ba1fc0c4302604a822cf315dce5b6aaee2702e24cf41bd9d84bb921a",
+    "ps/driver/asr_mic_capture_facts.h": "afe08f5d2549a5470c2472380b58ad1336632ef390a627d948711eff05b147f1",
+    "ps/driver/asr_mic_finite_session.h": "fd792f0b242cc0be5e59aadb75efacdeec91906fb8be809fc44dd55538edb557",
+    "ps/driver/asr_audio_period.h": "2a898e77040a65c92cb440458aa1468d27e447c228dc538100f6a8b418b14a0d",
+    "configs/verification/mic_finite_board_test.json": "4983ea673cdac97acf159d64f6ef8d963ea5829c19a8623675789e797e2462bb",
+    "scripts/model_preparation/generate_mic_finite_board_profile.py": "21b50d797e044d7d4d62edbd14e9549a28614fa9ddbbbe214e0b9897995944fb",
+    "scripts/verification/run_p2_004_mic_dispatch.py": "2c063245c31252866c880f562ea4575f2ba53650a5a8f6ed4005d6e7a081cc94",
+    "scripts/verification/run_p2_004_mic_capture_facts.py": "8d598d986387871abfd51eacf0497f2660ce058ff1014ca3dfb98e97218a4278"
+  }
+}

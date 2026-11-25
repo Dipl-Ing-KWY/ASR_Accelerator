@@ -1,0 +1,764 @@
+{
+  "source_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "batch": 1,
+  "tensors": 74,
+  "dtypes": {
+    "float32": 73,
+    "int64": 1
+  },
+  "payload_bytes": 2479624,
+  "measurement": "model input tensor payload; excludes runtime allocation overhead",
+  "states": [
+    {
+      "name": "cached_key_0",
+      "shape": [
+        256,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 131072
+    },
+    {
+      "name": "cached_nonlin_attn_0",
+      "shape": [
+        1,
+        1,
+        256,
+        144
+      ],
+      "dtype": "float32",
+      "bytes": 147456
+    },
+    {
+      "name": "cached_val1_0",
+      "shape": [
+        256,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_val2_0",
+      "shape": [
+        256,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_conv1_0",
+      "shape": [
+        1,
+        192,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 11520
+    },
+    {
+      "name": "cached_conv2_0",
+      "shape": [
+        1,
+        192,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 11520
+    },
+    {
+      "name": "cached_key_1",
+      "shape": [
+        256,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 131072
+    },
+    {
+      "name": "cached_nonlin_attn_1",
+      "shape": [
+        1,
+        1,
+        256,
+        144
+      ],
+      "dtype": "float32",
+      "bytes": 147456
+    },
+    {
+      "name": "cached_val1_1",
+      "shape": [
+        256,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_val2_1",
+      "shape": [
+        256,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_conv1_1",
+      "shape": [
+        1,
+        192,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 11520
+    },
+    {
+      "name": "cached_conv2_1",
+      "shape": [
+        1,
+        192,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 11520
+    },
+    {
+      "name": "cached_key_2",
+      "shape": [
+        128,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 65536
+    },
+    {
+      "name": "cached_nonlin_attn_2",
+      "shape": [
+        1,
+        1,
+        128,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 98304
+    },
+    {
+      "name": "cached_val1_2",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_val2_2",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_conv1_2",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "cached_conv2_2",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "cached_key_3",
+      "shape": [
+        128,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 65536
+    },
+    {
+      "name": "cached_nonlin_attn_3",
+      "shape": [
+        1,
+        1,
+        128,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 98304
+    },
+    {
+      "name": "cached_val1_3",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_val2_3",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_conv1_3",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "cached_conv2_3",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "cached_key_4",
+      "shape": [
+        64,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 32768
+    },
+    {
+      "name": "cached_nonlin_attn_4",
+      "shape": [
+        1,
+        1,
+        64,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_val1_4",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_val2_4",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_conv1_4",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_conv2_4",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_key_5",
+      "shape": [
+        64,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 32768
+    },
+    {
+      "name": "cached_nonlin_attn_5",
+      "shape": [
+        1,
+        1,
+        64,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_val1_5",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_val2_5",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_conv1_5",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_conv2_5",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_key_6",
+      "shape": [
+        32,
+        1,
+        256
+      ],
+      "dtype": "float32",
+      "bytes": 32768
+    },
+    {
+      "name": "cached_nonlin_attn_6",
+      "shape": [
+        1,
+        1,
+        32,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_val1_6",
+      "shape": [
+        32,
+        1,
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_val2_6",
+      "shape": [
+        32,
+        1,
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_conv1_6",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_conv2_6",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_key_7",
+      "shape": [
+        32,
+        1,
+        256
+      ],
+      "dtype": "float32",
+      "bytes": 32768
+    },
+    {
+      "name": "cached_nonlin_attn_7",
+      "shape": [
+        1,
+        1,
+        32,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_val1_7",
+      "shape": [
+        32,
+        1,
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_val2_7",
+      "shape": [
+        32,
+        1,
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_conv1_7",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_conv2_7",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_key_8",
+      "shape": [
+        64,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 32768
+    },
+    {
+      "name": "cached_nonlin_attn_8",
+      "shape": [
+        1,
+        1,
+        64,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_val1_8",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_val2_8",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_conv1_8",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_conv2_8",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_key_9",
+      "shape": [
+        64,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 32768
+    },
+    {
+      "name": "cached_nonlin_attn_9",
+      "shape": [
+        1,
+        1,
+        64,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 49152
+    },
+    {
+      "name": "cached_val1_9",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_val2_9",
+      "shape": [
+        64,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 12288
+    },
+    {
+      "name": "cached_conv1_9",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_conv2_9",
+      "shape": [
+        1,
+        256,
+        7
+      ],
+      "dtype": "float32",
+      "bytes": 7168
+    },
+    {
+      "name": "cached_key_10",
+      "shape": [
+        128,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 65536
+    },
+    {
+      "name": "cached_nonlin_attn_10",
+      "shape": [
+        1,
+        1,
+        128,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 98304
+    },
+    {
+      "name": "cached_val1_10",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_val2_10",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_conv1_10",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "cached_conv2_10",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "cached_key_11",
+      "shape": [
+        128,
+        1,
+        128
+      ],
+      "dtype": "float32",
+      "bytes": 65536
+    },
+    {
+      "name": "cached_nonlin_attn_11",
+      "shape": [
+        1,
+        1,
+        128,
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 98304
+    },
+    {
+      "name": "cached_val1_11",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_val2_11",
+      "shape": [
+        128,
+        1,
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 24576
+    },
+    {
+      "name": "cached_conv1_11",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "cached_conv2_11",
+      "shape": [
+        1,
+        256,
+        15
+      ],
+      "dtype": "float32",
+      "bytes": 15360
+    },
+    {
+      "name": "embed_states",
+      "shape": [
+        1,
+        128,
+        3,
+        19
+      ],
+      "dtype": "float32",
+      "bytes": 29184
+    },
+    {
+      "name": "processed_lens",
+      "shape": [
+        1
+      ],
+      "dtype": "int64",
+      "bytes": 8
+    }
+  ]
+}

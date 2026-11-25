@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "scope": "host_cpu_reference_only",
+  "deployable": false,
+  "source_model": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "opset": 13
+  },
+  "source_lock": {
+    "path": "configs/model_preparation/fixed_source.json",
+    "sha256": "469bafc981dd23f17d77aa4a9b844176ba9058a8376af8302e0e105c29132b3b"
+  },
+  "generator": {
+    "path": "scripts/model_preparation/derive_numeric_contract.py",
+    "sha256": "0de922ccec333608e7d23d6839162e2b431265b5e9c6459821f5f9c7efd2ed79"
+  },
+  "reference_config": {
+    "path": "configs/model_preparation/fixed_projection_reference.json",
+    "sha256": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4"
+  },
+  "profile": {
+    "source": {
+      "path": "reports/P1-004/20261122-navigator-b1/profile/ort-intra2_2018-03-09_13-29-59.json",
+      "sha256": "a0490fc241ebb6cfb1d7467fc4bb9e41bcfdef352e0baff370b14ff70a792144"
+    },
+    "scope": "observed optimized CPU kernel timing",
+    "node_kernel_total_us": 10657438,
+    "candidates": [
+      {
+        "node": "/out/MatMul_quant",
+        "original_op": "MatMulInteger",
+        "profiled_cpu_op": "DynamicQuantizeMatMul",
+        "profiled_input_shape": [
+          1,
+          32,
+          2432
+        ],
+        "original_weight_shape": [
+          2432,
+          192
+        ],
+        "profiled_output_shape": [
+          1,
+          32,
+          192
+        ],
+        "calls": 9,
+        "cpu_kernel_us": [
+          11513,
+          11395,
+          11355,
+          11356,
+          11345,
+          11348,
+          11444,
+          11349,
+          11387
+        ],
+        "cpu_kernel_total_us": 102492,
+        "macs_per_call": 14942208,
+        "weight_bytes": 466944
+      },
+      {
+        "node": "/feed_forward3/out_proj/MatMul_quant",
+        "original_op": "MatMulInteger",
+        "profiled_cpu_op": "DynamicQuantizeMatMul",
+        "profiled_input_shape": [
+          32,
+          1,
+          640
+        ],
+        "original_weight_shape": [
+          640,
+          192
+        ],
+        "profiled_output_shape": [
+          32,
+          1,
+          192
+        ],
+        "calls": 9,
+        "cpu_kernel_us": [
+          4540,
+          4228,
+          4194,
+          4249,
+          4293,
+          4195,
+          4187,
+          4280,
+          4342
+        ],
+        "cpu_kernel_total_us": 38508,
+        "macs_per_call": 3932160,
+        "weight_bytes": 122880
+      },
+      {
+        "node": "/pointwise_conv1/Conv",
+        "original_op": "Conv",
+        "profiled_cpu_op": "Conv",
+        "profiled_input_shape": [
+          1,
+          128,
+          32,
+          19
+        ],
+        "original_weight_shape": [
+          384,
+          128,
+          1,
+          1
+        ],
+        "profiled_output_shape": [
+          1,
+          384,
+          32,
+          19
+        ],
+        "calls": 9,
+        "cpu_kernel_us": [
+          47729,
+          47702,
+          47653,
+          47654,
+          47608,
+          47686,
+          47634,
+          47778,
+          47762
+        ],
+        "cpu_kernel_total_us": 429206,
+        "macs_per_call": 29884416,
+        "weight_bytes": 196608
+      }
+    ]
+  },
+  "boundary": {
+    "node": "/feed_forward3/out_proj/MatMul_quant",
+    "source_op": "ai.onnx::MatMulInteger",
+    "replacement": "asr.ref::FixedMatMulInteger",
+    "custom_domain_version": 1,
+    "inputs": [
+      {
+        "name": "/feed_forward3/out_proj/Sub_2_output_0_quantized",
+        "dtype": "uint8",
+        "shape": [
+          32,
+          1,
+          640
+        ],
+        "source": "runtime",
+        "layout": "row-major [...,K]"
+      },
+      {
+        "name": "onnx::MatMul_9247_quantized",
+        "dtype": "int8",
+        "shape": [
+          640,
+          192
+        ],
+        "source": "initializer",
+        "layout": "K,N"
+      },
+      {
+        "name": "/feed_forward3/out_proj/Sub_2_output_0_zero_point",
+        "dtype": "uint8",
+        "shape": [],
+        "source": "runtime",
+        "range": [
+          0,
+          255
+        ],
+        "axis": null
+      },
+      {
+        "name": "onnx::MatMul_9247_zero_point",
+        "dtype": "int8",
+        "shape": [],
+        "source": "initializer",
+        "value": 0,
+        "axis": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "/feed_forward3/out_proj/MatMul_output_0_output_quantized",
+        "dtype": "int32",
+        "shape": [
+          32,
+          1,
+          192
+        ],
+        "layout": "row-major [...,N]"
+      }
+    ]
+  },
+  "arithmetic": {
+    "equation": "Y[...,n] = sum_k((int(A[...,k]) - int(Za)) * int(B[k,n]))",
+    "weight_limits": {
+      "storage": [
+        -128,
+        127
+      ],
+      "observed": [
+        -127,
+        113
+      ]
+    },
+    "centered_a_range": [
+      -255,
+      255
+    ],
+    "centered_a_min_signed_bits": 9,
+    "centered_b_range": [
+      -128,
+      127
+    ],
+    "centered_b_min_signed_bits": 8,
+    "product_range": [
+      -32640,
+      32640
+    ],
+    "product_min_signed_bits": 16,
+    "accumulator_range": [
+      -20889600,
+      20889600
+    ],
+    "accumulator_min_signed_bits": 26,
+    "reference_accumulator_dtype": "int64",
+    "rounding": "none",
+    "saturation": "none"
+  },
+  "outside_integer_core": {
+    "preserved_nodes": [
+      "/feed_forward3/out_proj/Sub_2_output_0_QuantizeLinear",
+      "/feed_forward3/out_proj/MatMul_quant_scales_mul",
+      "/feed_forward3/out_proj/MatMul_output_0_output_quantized_cast",
+      "/feed_forward3/out_proj/MatMul_quant_output_scale_mul",
+      "/feed_forward3/out_proj/Add_1"
+    ],
+    "activation_quantizer": {
+      "scale": "/feed_forward3/out_proj/Sub_2_output_0_scale",
+      "dtype": "float32",
+      "shape": [],
+      "source": "runtime",
+      "axis": null
+    },
+    "weight_scale": {
+      "name": "onnx::MatMul_9247_scale",
+      "dtype": "float32",
+      "shape": [],
+      "source": "initializer",
+      "value": 0.0022613985929638147,
+      "axis": null
+    },
+    "bias": {
+      "name": "encoder.encoders.0.layers.0.feed_forward3.out_proj.bias",
+      "dtype": "float32",
+      "shape": [
+        192
+      ],
+      "source": "initializer",
+      "axis": -1
+    },
+    "postprocess": "cast_fp32(Y) * (activation_scale * weight_scale) + bias[N]"
+  },
+  "payload_estimate": {
+    "scope": "raw unpadded tensor payload, no descriptors or duplicated tiles",
+    "tensor_bytes": {
+      "A": 20480,
+      "B": 122880,
+      "A_zero_point": 1,
+      "B_zero_point": 1,
+      "Y": 24576
+    },
+    "per_invocation_all_bytes": 167938,
+    "per_invocation_if_weight_and_weight_zp_retained_bytes": 45057,
+    "work_count": "TBD P1-006",
+    "max_staging_bytes": "TBD P1-006"
+  }
+}

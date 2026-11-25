@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "tests/ps_only/runtime/custom_op/run_host_probe.ps1",
+    "-Python",
+    "build/host/m3_pc_venv/Scripts/python.exe",
+    "-Cxx",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+    "-OrtSdk",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\sdk\\onnxruntime-win-x64-MD-Release-1.24.4",
+    "-OutputDir",
+    "reports/P1-003/20261120-ort-direct-final/raw"
+  ],
+  "exit_code": null,
+  "files": [
+    {
+      "path": "tests/ps_only/runtime/custom_op/test_add_one.cc",
+      "sha256": "3282aef8f230fdade3cb2275c42823b9542307dda5ff5b61b3925b667eeb6a29"
+    },
+    {
+      "path": "ps/ort_custom_op/pl_custom_op.cc",
+      "sha256": "19a6ff0da73dd976508aefd9786da4bdfa1b338997600146e0713064d696c317"
+    }
+  ],
+  "test_id": "T-RUNTIME-01",
+  "deployable": false
+}

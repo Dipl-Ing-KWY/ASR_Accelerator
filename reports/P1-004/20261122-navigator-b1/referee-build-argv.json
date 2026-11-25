@@ -1,0 +1,18 @@
+[
+  "D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++.exe",
+  "-std=c++11",
+  "-O2",
+  "-Wall",
+  "-Wextra",
+  "-Wno-psabi",
+  "-mcpu=cortex-a9",
+  "-mfpu=neon",
+  "-mfloat-abi=hard",
+  "-Ibuild/host/p1_arm_final/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+  "scripts/benchmark/p1_004_cpu_runner.cpp",
+  "-Lbuild/host/p1_arm_final/runtime",
+  "-lsherpa-onnx-c-api",
+  "-Wl,-rpath-link,build/host/p1_arm_final/runtime",
+  "-o",
+  "build/tests/p1_004_referee/p1_004_cpu_runner"
+]

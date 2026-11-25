@@ -1,0 +1,101 @@
+[
+  {
+    "exit_code": 0,
+    "command": [
+      "D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe",
+      "-mcpu=cortex-a9",
+      "-mfpu=neon",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+      "tests/ps_only/runtime/custom_op/sherpa_probe.c",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\runtime/libsherpa-onnx-c-api.so",
+      "-Wl,-rpath-link,D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\runtime",
+      "-o",
+      "reports/P1-003/20261120-armhf-final/raw/sherpa_probe_arm"
+    ]
+  },
+  {
+    "exit_code": 0,
+    "command": [
+      "D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++.exe",
+      "-mcpu=cortex-a9",
+      "-mfpu=neon",
+      "-mfloat-abi=hard",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\sdk\\onnxruntime-linux-arm-1.24.4/include",
+      "-I",
+      "ps/ort_custom_op",
+      "tests/ps_only/runtime/custom_op/test_add_one.cc",
+      "ps/ort_custom_op/pl_custom_op.cc",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\runtime/libonnxruntime.so",
+      "-o",
+      "reports/P1-003/20261120-armhf-final/raw/test_add_one_arm"
+    ]
+  },
+  {
+    "command": [
+      "D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-readelf.exe",
+      "-W",
+      "-h",
+      "-A",
+      "-l",
+      "-d",
+      "-V",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\runtime/libsherpa-onnx-c-api.so"
+    ],
+    "exit_code": 0,
+    "sha256": "f6e1a75b1dc135ad87ce121a5eca4ca4b21562a4b66a787f172fd648acd4c7b3"
+  },
+  {
+    "command": [
+      "D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-readelf.exe",
+      "-W",
+      "-h",
+      "-A",
+      "-l",
+      "-d",
+      "-V",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_arm_final\\runtime/libonnxruntime.so"
+    ],
+    "exit_code": 0,
+    "sha256": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2"
+  },
+  {
+    "command": [
+      "D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-readelf.exe",
+      "-W",
+      "-h",
+      "-A",
+      "-l",
+      "-d",
+      "-V",
+      "reports/P1-003/20261120-armhf-final/raw/sherpa_probe_arm"
+    ],
+    "exit_code": 0,
+    "sha256": "dd054cddbf0dd57b12b8d570da978fdbc142dbc7862ba9626ec303ad009b9e98"
+  },
+  {
+    "command": [
+      "D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-readelf.exe",
+      "-W",
+      "-h",
+      "-A",
+      "-l",
+      "-d",
+      "-V",
+      "reports/P1-003/20261120-armhf-final/raw/test_add_one_arm"
+    ],
+    "exit_code": 0,
+    "sha256": "543114b79b34c0ffec8c33b5dc3046270ed043a8e28c6e605c973f8ae9b452d6"
+  }
+]

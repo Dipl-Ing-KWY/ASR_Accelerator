@@ -1,0 +1,5 @@
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\axis_tx_packer.sv:37: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\axis_tx_packer.sv:37: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+
+FATAL: D:\Github_Project\ASR_Accelerator\pl\tb\dataflow\tb_m7_projection_work.sv:149: watchdog
+       Time: 999995000  Scope: tb_m7_projection_work

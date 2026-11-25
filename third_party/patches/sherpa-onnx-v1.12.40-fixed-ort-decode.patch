@@ -1,0 +1,318 @@
+diff --git a/sherpa-onnx/csrc/online-recognizer.h b/sherpa-onnx/csrc/online-recognizer.h
+index d98c114..35b2314 100644
+--- a/sherpa-onnx/csrc/online-recognizer.h
++++ b/sherpa-onnx/csrc/online-recognizer.h
+@@ -211,6 +211,12 @@ class OnlineRecognizer {
+    */
+   void DecodeStreams(OnlineStream **ss, int32_t n) const;
+ 
++#ifdef ASR_FIXED_ORT_DECODE
++  // Fixed projection is intentionally limited to one streaming CTC stream.
++  void DecodeStreamWithContext(
++      OnlineStream *s, std::shared_ptr<asr::fixed::RunContext> context) const;
++#endif
++
+   OnlineRecognizerResult GetResult(OnlineStream *s) const;
+ 
+   // Return true if we detect an endpoint for this stream.
+diff --git a/sherpa-onnx/csrc/online-recognizer.cc b/sherpa-onnx/csrc/online-recognizer.cc
+index 5a69ae6..e76ddc7 100644
+--- a/sherpa-onnx/csrc/online-recognizer.cc
++++ b/sherpa-onnx/csrc/online-recognizer.cc
+@@ -251,6 +251,13 @@ void OnlineRecognizer::DecodeStreams(OnlineStream **ss, int32_t n) const {
+   impl_->DecodeStreams(ss, n);
+ }
+ 
++#ifdef ASR_FIXED_ORT_DECODE
++void OnlineRecognizer::DecodeStreamWithContext(
++    OnlineStream *s, std::shared_ptr<asr::fixed::RunContext> context) const {
++  impl_->DecodeStreamWithContext(s, std::move(context));
++}
++#endif
++
+ OnlineRecognizerResult OnlineRecognizer::GetResult(OnlineStream *s) const {
+   return impl_->GetResult(s);
+ }
+diff --git a/sherpa-onnx/csrc/online-recognizer-impl.h b/sherpa-onnx/csrc/online-recognizer-impl.h
+index 9c2b4b7..03cc908 100644
+--- a/sherpa-onnx/csrc/online-recognizer-impl.h
++++ b/sherpa-onnx/csrc/online-recognizer-impl.h
+@@ -8,6 +8,10 @@
+ #include <memory>
+ #include <string>
+ #include <vector>
++#ifdef ASR_FIXED_ORT_DECODE
++#include <stdexcept>
++#include "asr_fixed_projection_backend.h"
++#endif
+ 
+ #include "kaldifst/csrc/text-normalizer.h"
+ #include "sherpa-onnx/csrc/homophone-replacer.h"
+@@ -51,6 +55,13 @@ class OnlineRecognizerImpl {
+ 
+   virtual void DecodeStreams(OnlineStream **ss, int32_t n) const = 0;
+ 
++#ifdef ASR_FIXED_ORT_DECODE
++  virtual void DecodeStreamWithContext(
++      OnlineStream *, std::shared_ptr<asr::fixed::RunContext>) const {
++    throw std::runtime_error("asr.fixed/unsupported-decode-mode");
++  }
++#endif
++
+   virtual OnlineRecognizerResult GetResult(OnlineStream *s) const = 0;
+ 
+   virtual bool IsEndpoint(OnlineStream *s) const = 0;
+diff --git a/sherpa-onnx/csrc/online-recognizer-ctc-impl.h b/sherpa-onnx/csrc/online-recognizer-ctc-impl.h
+index 093cc95..34d5dae 100644
+--- a/sherpa-onnx/csrc/online-recognizer-ctc-impl.h
++++ b/sherpa-onnx/csrc/online-recognizer-ctc-impl.h
+@@ -10,6 +10,9 @@
+ #include <ios>
+ #include <memory>
+ #include <sstream>
++#ifdef ASR_FIXED_ORT_DECODE
++#include <stdexcept>
++#endif
+ #include <string>
+ #include <utility>
+ #include <vector>
+@@ -117,6 +120,10 @@ class OnlineRecognizerCtcImpl : public OnlineRecognizerImpl {
+   }
+ 
+   void DecodeStreams(OnlineStream **ss, int32_t n) const override {
++#ifdef ASR_FIXED_ORT_DECODE
++    if (config_.model_config.fixed_backend)
++      throw std::runtime_error("asr.fixed/context-required");
++#endif
+     if (n == 1 || !model_->SupportBatchProcessing()) {
+       for (int32_t i = 0; i != n; ++i) {
+         DecodeStream(ss[i]);
+@@ -188,6 +195,16 @@ class OnlineRecognizerCtcImpl : public OnlineRecognizerImpl {
+     }
+   }
+ 
++#ifdef ASR_FIXED_ORT_DECODE
++  void DecodeStreamWithContext(
++      OnlineStream *s, std::shared_ptr<asr::fixed::RunContext> context) const override {
++    if (!context) throw std::runtime_error("asr.fixed/null-context");
++    if (s == nullptr || model_->ChunkLength() <= 0 || model_->ChunkShift() <= 0)
++      throw std::runtime_error("asr.fixed/invalid-stream");
++    DecodeStreamWithContextImpl(s, std::move(context));
++  }
++#endif
++
+   OnlineRecognizerResult GetResult(OnlineStream *s) const override {
+     OnlineCtcDecoderResult decoder_result = s->GetCtcResult();
+ 
+@@ -306,7 +323,16 @@ class OnlineRecognizerCtcImpl : public OnlineRecognizerImpl {
+     }
+   }
+ 
++#ifdef ASR_FIXED_ORT_DECODE
+   void DecodeStream(OnlineStream *s) const {
++    DecodeStreamImpl(s, std::shared_ptr<asr::fixed::RunContext>());
++  }
++
++  void DecodeStreamImpl(
++      OnlineStream *s, std::shared_ptr<asr::fixed::RunContext> context) const {
++#else
++  void DecodeStream(OnlineStream *s) const {
++#endif
+     int32_t chunk_length = model_->ChunkLength();
+     int32_t chunk_shift = model_->ChunkShift();
+ 
+@@ -330,7 +356,14 @@ class OnlineRecognizerCtcImpl : public OnlineRecognizerImpl {
+     Ort::Value x =
+         Ort::Value::CreateTensor(memory_info, frames.data(), frames.size(),
+                                  x_shape.data(), x_shape.size());
++#ifdef ASR_FIXED_ORT_DECODE
++    auto state = std::move(s->GetStates());
++    auto out = context
++        ? model_->ForwardWithContext(std::move(x), std::move(state), context)
++        : model_->Forward(std::move(x), std::move(state));
++#else
+     auto out = model_->Forward(std::move(x), std::move(s->GetStates()));
++#endif
+     int32_t num_states = static_cast<int32_t>(out.size()) - 1;
+ 
+     std::vector<Ort::Value> states;
+@@ -351,6 +384,17 @@ class OnlineRecognizerCtcImpl : public OnlineRecognizerImpl {
+     s->SetCtcResult(results[0]);
+   }
+ 
++#ifdef ASR_FIXED_ORT_DECODE
++  void DecodeStreamWithContextImpl(
++      OnlineStream *s, std::shared_ptr<asr::fixed::RunContext> context) const {
++    if (config_.decoding_method != "greedy_search")
++      throw std::runtime_error("asr.fixed/unsupported-decoding-method");
++    if (config_.feat_config.is_whisper)
++      throw std::runtime_error("asr.fixed/unsupported-feature-mode");
++    DecodeStreamImpl(s, std::move(context));
++  }
++#endif
++
+  private:
+   OnlineRecognizerConfig config_;
+   std::unique_ptr<OnlineCtcModel> model_;
+diff --git a/sherpa-onnx/csrc/online-ctc-model.h b/sherpa-onnx/csrc/online-ctc-model.h
+index 6886a3c..1ad7264 100644
+--- a/sherpa-onnx/csrc/online-ctc-model.h
++++ b/sherpa-onnx/csrc/online-ctc-model.h
+@@ -7,6 +7,10 @@
+ #include <memory>
+ #include <utility>
+ #include <vector>
++#ifdef ASR_FIXED_ORT_DECODE
++#include <stdexcept>
++#include "asr_fixed_projection_backend.h"
++#endif
+ 
+ #include "onnxruntime_cxx_api.h"  // NOLINT
+ #include "sherpa-onnx/csrc/online-model-config.h"
+@@ -58,6 +62,13 @@ class OnlineCtcModel {
+    */
+   virtual std::vector<Ort::Value> Forward(
+       Ort::Value x, std::vector<Ort::Value> states) const = 0;
++#ifdef ASR_FIXED_ORT_DECODE
++  virtual std::vector<Ort::Value> ForwardWithContext(
++      Ort::Value, std::vector<Ort::Value>,
++      std::shared_ptr<asr::fixed::RunContext>) const {
++    throw std::runtime_error("asr.fixed/unsupported-ctc-model");
++  }
++#endif
+ 
+   /** Return the vocabulary size of the model
+    */
+diff --git a/sherpa-onnx/csrc/online-model-config.h b/sherpa-onnx/csrc/online-model-config.h
+index d82559a..3bbca1b 100644
+--- a/sherpa-onnx/csrc/online-model-config.h
++++ b/sherpa-onnx/csrc/online-model-config.h
+@@ -5,6 +5,10 @@
+ #define SHERPA_ONNX_CSRC_ONLINE_MODEL_CONFIG_H_
+ 
+ #include <string>
++#ifdef ASR_FIXED_ORT_DECODE
++#include <memory>
++#include "asr_fixed_projection_backend.h"
++#endif
+ 
+ #include "sherpa-onnx/csrc/online-nemo-ctc-model-config.h"
+ #include "sherpa-onnx/csrc/online-paraformer-model-config.h"
+@@ -17,6 +21,9 @@
+ namespace sherpa_onnx {
+ 
+ struct OnlineModelConfig {
++#ifdef ASR_FIXED_ORT_DECODE
++  std::shared_ptr<asr::fixed::Backend> fixed_backend;
++#endif
+   OnlineTransducerModelConfig transducer;
+   OnlineParaformerModelConfig paraformer;
+   OnlineWenetCtcModelConfig wenet_ctc;
+diff --git a/sherpa-onnx/csrc/online-zipformer2-ctc-model.h b/sherpa-onnx/csrc/online-zipformer2-ctc-model.h
+index 3cbd4cc..688c068 100644
+--- a/sherpa-onnx/csrc/online-zipformer2-ctc-model.h
++++ b/sherpa-onnx/csrc/online-zipformer2-ctc-model.h
+@@ -47,6 +47,11 @@ class OnlineZipformer2CtcModel : public OnlineCtcModel {
+    */
+   std::vector<Ort::Value> Forward(
+       Ort::Value x, std::vector<Ort::Value> states) const override;
++#ifdef ASR_FIXED_ORT_DECODE
++  std::vector<Ort::Value> ForwardWithContext(
++      Ort::Value x, std::vector<Ort::Value> states,
++      std::shared_ptr<asr::fixed::RunContext> context) const override;
++#endif
+ 
+   /** Return the vocabulary size of the model
+    */
+diff --git a/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc b/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc
+index c1907fe..15aae6c 100644
+--- a/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc
++++ b/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc
+@@ -29,6 +29,10 @@
+ #include "sherpa-onnx/csrc/session.h"
+ #include "sherpa-onnx/csrc/text-utils.h"
+ #include "sherpa-onnx/csrc/unbind.h"
++#ifdef ASR_FIXED_ORT_DECODE
++#include "fixed_projection_op.h"
++#include <stdexcept>
++#endif
+ 
+ namespace sherpa_onnx {
+ 
+@@ -39,6 +43,11 @@ class OnlineZipformer2CtcModel::Impl {
+         env_(ORT_LOGGING_LEVEL_ERROR),
+         sess_opts_(GetSessionOptions(config)),
+         allocator_{} {
++#ifdef ASR_FIXED_ORT_DECODE
++    if (config_.fixed_backend)
++      registration_ = std::make_unique<asr::fixed::Registration>(
++          sess_opts_, config_.fixed_backend);
++#endif
+     sess_ = std::make_unique<Ort::Session>(
+         env_, SHERPA_ONNX_TO_ORT_PATH(config.zipformer2_ctc.model), sess_opts_);
+     Init(nullptr, 0);
+@@ -50,6 +59,11 @@ class OnlineZipformer2CtcModel::Impl {
+         env_(ORT_LOGGING_LEVEL_ERROR),
+         sess_opts_(GetSessionOptions(config)),
+         allocator_{} {
++#ifdef ASR_FIXED_ORT_DECODE
++    if (config_.fixed_backend)
++      registration_ = std::make_unique<asr::fixed::Registration>(
++          sess_opts_, config_.fixed_backend);
++#endif
+     {
+       auto buf = ReadFile(mgr, config.zipformer2_ctc.model);
+       Init(buf.data(), buf.size());
+@@ -70,6 +84,25 @@ class OnlineZipformer2CtcModel::Impl {
+                       output_names_ptr_.data(), output_names_ptr_.size());
+   }
+ 
++#ifdef ASR_FIXED_ORT_DECODE
++  std::vector<Ort::Value> ForwardWithContext(
++      Ort::Value features, std::vector<Ort::Value> states,
++      std::shared_ptr<asr::fixed::RunContext> context) {
++    if (!registration_ || !context)
++      throw std::runtime_error("asr.fixed/missing-registration-or-context");
++    std::vector<Ort::Value> inputs;
++    inputs.reserve(1 + states.size());
++    inputs.push_back(std::move(features));
++    for (auto &value : states) inputs.push_back(std::move(value));
++    std::vector<Ort::Value> outputs;
++    registration_->run_with_context(std::move(context), [&] {
++      outputs = sess_->Run({}, input_names_ptr_.data(), inputs.data(), inputs.size(),
++                           output_names_ptr_.data(), output_names_ptr_.size());
++    });
++    return outputs;
++  }
++#endif
++
+   int32_t VocabSize() const { return vocab_size_; }
+ 
+   int32_t ChunkLength() const { return T_; }
+@@ -410,6 +443,10 @@ class OnlineZipformer2CtcModel::Impl {
+  private:
+   OnlineModelConfig config_;
+   Ort::Env env_;
++#ifdef ASR_FIXED_ORT_DECODE
++  // Registration must outlive the options and the session using them.
++  std::unique_ptr<asr::fixed::Registration> registration_;
++#endif
+   Ort::SessionOptions sess_opts_;
+   Ort::AllocatorWithDefaultOptions allocator_;
+ 
+@@ -456,6 +493,15 @@ std::vector<Ort::Value> OnlineZipformer2CtcModel::Forward(
+   return impl_->Forward(std::move(x), std::move(states));
+ }
+ 
++#ifdef ASR_FIXED_ORT_DECODE
++std::vector<Ort::Value> OnlineZipformer2CtcModel::ForwardWithContext(
++    Ort::Value x, std::vector<Ort::Value> states,
++    std::shared_ptr<asr::fixed::RunContext> context) const {
++  return impl_->ForwardWithContext(std::move(x), std::move(states),
++                                   std::move(context));
++}
++#endif
++
+ int32_t OnlineZipformer2CtcModel::VocabSize() const {
+   return impl_->VocabSize();
+ }

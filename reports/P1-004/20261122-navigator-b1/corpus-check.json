@@ -1,0 +1,62 @@
+{
+  "samples": 1683520,
+  "audio_seconds": 105.22,
+  "utterances": [
+    {
+      "id": "10026684690566417990.wav",
+      "samples": 166080,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    },
+    {
+      "id": "10040380210557600780.wav",
+      "samples": 132480,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    },
+    {
+      "id": "10048525650290665384.wav",
+      "samples": 221760,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    },
+    {
+      "id": "10053956375630517392.wav",
+      "samples": 246720,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    },
+    {
+      "id": "10056338555786085046.wav",
+      "samples": 206400,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    },
+    {
+      "id": "10073099671796350432.wav",
+      "samples": 219840,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    },
+    {
+      "id": "10081186303620187437.wav",
+      "samples": 242880,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    },
+    {
+      "id": "10104380129516909856.wav",
+      "samples": 247360,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "encoding": "WAV IEEE float32"
+    }
+  ]
+}

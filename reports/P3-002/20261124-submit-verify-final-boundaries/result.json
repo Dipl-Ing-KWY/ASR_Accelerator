@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "generated_fixtures": [
+    "build\\tests\\p3_002_verify_final_boundaries\\fixtures.h"
+  ],
+  "scope": "offline C11 mock; no ioctl, DMA, or board",
+  "command": [
+    "scripts/verification/run_p3_002_submit_mock.py",
+    "--output-dir",
+    "reports/P3-002/20261124-submit-verify-final-boundaries",
+    "--build-dir",
+    "build/tests/p3_002_verify_final_boundaries"
+  ],
+  "compile_command": [
+    "gcc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator\\ps\\driver",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p3_002_verify_final_boundaries",
+    "D:\\Github_Project\\ASR_Accelerator\\tests\\dma\\mock\\test_submit_mock.c",
+    "D:\\Github_Project\\ASR_Accelerator\\ps\\driver\\asr_submit_mock.c",
+    "-o",
+    "build\\tests\\p3_002_verify_final_boundaries\\test_submit_mock.exe"
+  ],
+  "compile_exit": 0,
+  "test_exit": 0,
+  "compiler": "gcc (MinGW.org GCC-6.3.0-1) 6.3.0",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "manifest_sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+  "profile_sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+  "schedules_sha256": {
+    "out": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+    "ffn3": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6"
+  },
+  "fixture_sha256": "a55d2d497ce1a4f98d05b0e93b86b860a9a5494ce8dd1a1167db2e84faee5673",
+  "sources_sha256": {
+    "tests\\dma\\mock\\test_submit_mock.c": "15fbfcfcfe880460980789f6a772bbdcf721245fc8d9c79dbe91b2a25d082bcf",
+    "ps\\driver\\asr_submit_mock.c": "822d15533ec77ca5044390654c9ad7e23afa17e012623b7c081b0fe1c3b8500f"
+  },
+  "api_header_sha256": "330c4b0784c75002637ab69491dad0eea70b758e76d58df93e31dfcc77634712",
+  "runner_sha256": "3949f0908e6192ec63741371e09a765654576c4d4b2f8f137938610c4f4eef95"
+}

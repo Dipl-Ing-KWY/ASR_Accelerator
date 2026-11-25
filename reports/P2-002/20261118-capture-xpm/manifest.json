@@ -1,0 +1,113 @@
+{
+  "run_id": "20261118-capture-xpm",
+  "task_ids": [
+    "P2-001",
+    "P2-002"
+  ],
+  "synthetic": true,
+  "deployable": false,
+  "tool_versions": {
+    "vivado": "2025.2 Build 6299465",
+    "iverilog": "12.0 devel",
+    "clang++": "22.1.8 x86_64-w64-windows-gnu"
+  },
+  "requirements": [
+    "M01-IF-001",
+    "M01-IF-002",
+    "M01-IF-201",
+    "M01-TM-001",
+    "M01-TM-002",
+    "M01-TM-003",
+    "M01-TM-004",
+    "M01-TM-005",
+    "M01-TM-006",
+    "M01-TM-007",
+    "M01-ERR-001",
+    "M01-ERR-002",
+    "M01-ERR-201"
+  ],
+  "submodule_ids": [
+    "M1.S01",
+    "M1.S02",
+    "M1.S03",
+    "M1.S04",
+    "M1.S05",
+    "M1.S06"
+  ],
+  "test_ids": [
+    "T-ARCH-01",
+    "T-AUDIO-01",
+    "T-AUDIO-03",
+    "T-AUDIO-04"
+  ],
+  "source_sha256": {
+    "pl/rtl/audio/audio_capture_top.sv": "09ae4f6a2bec057204ea14161b76d1d4afeeb930f6a6b53da228e3c6f3211ccb",
+    "pl/rtl/audio/audio_cdc_fifo.sv": "3698b49eeb4e9f459fca37d60d14860462e0c174b574d429e04346da05c6eec0",
+    "pl/rtl/audio/capture_lifecycle.sv": "d197558f771dd8a77630ca944c75243b66cf8b70c7466805cd2471d6c867c138",
+    "pl/rtl/audio/capture_status_snapshot.sv": "e29242330b4f1cadf7c44c6a7df5b82e2b9b91e43c5c04d11e7567d77f9449f6",
+    "pl/rtl/audio/i2s_rx.sv": "4339bb95f6879ae65cec52b35fbc6335208e0539dca27e9d24966fdf317b0f98",
+    "pl/rtl/audio/pcm_packetizer.sv": "06b1afb260e5890bad9cdd9c9421dd3ea93b132428f2b79b26653cdfc3b62f83",
+    "pl/tb/audio/tb_audio_cdc_fifo_xpm.sv": "7004620f936c215ddb8b79e879dadb603c6c2e081a5966a1917a5000b9158ed6",
+    "pl/tb/audio/tb_audio_leaf.sv": "8ba473e07a174b7c2b5cf8ad9a102f8b1d91345f005dd06db8d3f91a2705e900",
+    "ps/app/audio/audio_profile_manager.h": "37bf3fdb91b43ba53c07f2bc9bd113d4ae2d2881b933da7d9653dbca2bfc0527",
+    "ps/app/audio/audio_profile_manager.cc": "1b1cc281ff697ae0b961495c1b20bdfccd6c10cc94347da607f5ba863618802c",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "tests/audio/test_audio_profile_manager.cpp": "343375f358a960a5bac6c81c187f608660aac9a0b97f98f6fa24da032d58c463",
+    "scripts/build/synth_audio_capture.tcl": "64ac4c23faf88c849e813de2cb99d16ad2d8f78883876be3236b4396c15321c4",
+    "docs/spec/implementation/AUDIO_IMPLEMENTATION_HANDOFF.md": "09f96d4c5d759635e24c1383375bdd021d5a86495bfbc29916c9972c513f8014",
+    "reports/P2-002/20261118-capture-xpm/raw/tb_capture_root.sv": "f335211466b369ccaf759bf2d28fe60a96e09fb62ad22f7be11c409d6bdf1478",
+    "reports/P2-002/20261118-capture-xpm/raw/tb_capture_overflow_review.sv": "3a65cc6b0d5ae9213c6cdb4565a9092356874c0941f7d7a36a91059e204bbb21"
+  },
+  "results": [
+    {
+      "name": "profile_manager_mock",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "raw/profile_manager.log",
+      "command": "clang++ -std=c++11 -Wall -Wextra -Werror -pedantic -static -I ps/include -I ps/app/audio ps/app/audio/audio_profile_manager.cc tests/audio/test_audio_profile_manager.cpp -o profile.exe; ./profile.exe"
+    },
+    {
+      "name": "fifo_vendor_xsim",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "raw/cdc_fifo_xsim.log",
+      "command": "xvlog -sv <audio_cdc_fifo.sv> <tb_audio_cdc_fifo_xpm.sv>; xvlog <Vivado>/data/verilog/src/glbl.v; xelab -L xpm --timescale 1ns/1ps tb_audio_cdc_fifo_xpm glbl -s fifo_acceptance; xsim fifo_acceptance -runall -onerror quit"
+    },
+    {
+      "name": "full_capture_vendor_xsim",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "raw/capture_xsim.log",
+      "command": "xvlog -sv <pl/rtl/audio/*.sv> <raw/tb_capture_root.sv>; xvlog <Vivado>/data/verilog/src/glbl.v; xelab -L xpm --timescale 1ns/1ps tb_capture_root glbl -s refined_capture_sim; xsim refined_capture_sim -runall -onerror quit"
+    },
+    {
+      "name": "replay_leaf_regression",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "raw/leaves_manifest.json",
+      "command": "python scripts/verification/run_audio_leaf_tests.py --run-id host-audio-leaf-20261118"
+    },
+    {
+      "name": "top_out_of_context_synth",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "raw/audio_capture_synth.log",
+      "command": "vivado -mode batch -nojournal -log audio_capture_synth.log -source <absolute project path>/scripts/build/synth_audio_capture.tcl",
+      "part": "xc7z020clg400-2",
+      "cdc_critical": 0,
+      "cdc_15": 225
+    },
+    {
+      "name": "top_overflow_snapshot_reset",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "raw/overflow_sim.log",
+      "command": "xvlog -sv <pl/rtl/audio/*.sv> <raw/tb_capture_overflow_review.sv>; xvlog <Vivado>/data/verilog/src/glbl.v; xelab -L xpm --timescale 1ns/1ps tb_capture_overflow_review glbl -s overflow_capture_sim; xsim overflow_capture_sim -runall -onerror quit"
+    },
+    {
+      "name": "physical_board_ARM32_P2_004_G1",
+      "status": "NOT_RUN",
+      "reason": "Board unavailable at user request; hardware adapter, board clocks and Board DMA/SG are required."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+
+PASS tag=1 K=2432 output_bytes=256 cycles=5117 input_beats=4865 mac_beats=2432 overlap=2368
+PASS tag=2 K=640 output_bytes=256 cycles=1533 input_beats=1281 mac_beats=640 overlap=576
+PASS tag=3 K=65 output_bytes=8 cycles=291 input_beats=257 mac_beats=65 overlap=64
+PASS tag=4 K=1 output_bytes=60 cycles=197 input_beats=129 mac_beats=1 overlap=0
+PASS tag=5 K=63 output_bytes=28 cycles=239 input_beats=129 mac_beats=63 overlap=0
+PASS tag=6 K=64 output_bytes=64 cycles=261 input_beats=129 mac_beats=64 overlap=0
+PASS tag=7 K=4096 output_bytes=224 cycles=8425 input_beats=8193 mac_beats=4096 overlap=4032
+PASS tag=10 K=1 output_bytes=60 cycles=197 input_beats=129 mac_beats=1 overlap=0
+PASS M7 projection work
+D:\Github_Project\ASR_Accelerator\pl\tb\dataflow\tb_m7_projection_work.sv:157: $finish called at 164620000 (1ps)

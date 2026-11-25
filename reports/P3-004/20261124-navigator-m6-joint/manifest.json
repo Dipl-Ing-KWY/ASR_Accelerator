@@ -1,0 +1,201 @@
+{
+  "task": "P3-004",
+  "run": "JOINT20261124FINAL",
+  "date": "2026-11-24",
+  "status": "PASS_SYNTHETIC_JOINT_PROBE",
+  "deployable": false,
+  "environment": {
+    "target": "Navigator XC7Z020, 1 GiB DDR3, ARMv7",
+    "kernel": "6.12.40-xilinx-g31626ef92ff1",
+    "serial": "COM3/ttyPS0",
+    "vivado": "2025.2 Windows",
+    "bootgen": "v2025.1-Merged from PetaLinux 2025.2",
+    "provider": {
+      "kind": "Xilinx AXI DMA Simple",
+      "xilinx_dma_c_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b"
+    }
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "M00-TM-002",
+        "M00-TM-003",
+        "M05-TM-001",
+        "M05-TM-002",
+        "M05-TM-006",
+        "M06-TM-201"
+      ],
+      "submodules": [
+        "M5.S01",
+        "M5.S03",
+        "M5.S05",
+        "M6.S01-S04",
+        "M6.S06"
+      ],
+      "tests": [
+        "T-DMA-01",
+        "T-INTEG-01"
+      ],
+      "scope": "RX armed, M6 START, actual RX length, payload and guards"
+    },
+    {
+      "requirements": [
+        "M05-TM-007",
+        "M06-ERR-001",
+        "M06-ERR-003"
+      ],
+      "submodules": [
+        "M5.S06",
+        "M6.S04",
+        "M6.S05"
+      ],
+      "tests": [
+        "T-DMA-04",
+        "T-INTEG-01"
+      ],
+      "scope": "TX and RX callbacks plus independent M6 IRQ, observed PL-TX-RX order"
+    },
+    {
+      "requirements": [
+        "M00-ERR-001",
+        "M05-TM-008",
+        "M05-TM-009",
+        "M05-ERR-002"
+      ],
+      "submodules": [
+        "M5.S03",
+        "M5.S07"
+      ],
+      "tests": [
+        "T-DMA-02",
+        "T-DMA-04"
+      ],
+      "scope": "Missing TX timeout, abort, stop and reset, new epoch retry and final drain"
+    }
+  ],
+  "profile_sha256": {
+    "configs/verification/m6_control_synthetic.json": "5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919",
+    "configs/verification/navigator_m6_joint_probe.json": "77b253ead37c8d7f18253c2bad1d5f6310e2241f6e6a44564aa4d041f350cc9e"
+  },
+  "sources_sha256": {
+    "docs/spec/implementation/M5_P3_004_M6_JOINT_PROBE.md": "4d0d1f58b938f86cde37160b32284b0a9e7ccb218e83a64006cd7fffd3f24868",
+    "pl/rtl/control/accelerator_control_top.sv": "1b8de32ce318441b1998e738904326bae3446d9a604241a4a06011ec2846f3f8",
+    "pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl/rtl/control/control_counters.sv": "d411d174df3a653454df29bc5337624eb81b6d98feef78385b63f958565b98ae",
+    "pl/rtl/control/event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "pl/rtl/control/register_file.sv": "368051609a2418b17395b76d10cb31f045286e19ddcccdcefbfa2cb43878ab22",
+    "pl/rtl/control/work_sequencer.sv": "fe0fd99da55c876504d6d79b8e0d74e3db300133d65a918611160e6e8bb8b0c8",
+    "pl/rtl/control/work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+    "pl/rtl/integration/m6_joint_axis_stub.sv": "c6d992c9828524678182a3bd61a1950050fcd87e628b9db1f9d82c2cd79d838a",
+    "pl/rtl/integration/navigator_m6_joint_probe.v": "8bf027b79400e1203f2c4612467ca0a9e6a56403557cbb4cd7a5d050629b8f21",
+    "pl/rtl/integration/navigator_m6_joint_top.v": "0c5f032cc0f1b604ecd82798112a063064c8361b5deca0bddccabd1a64b183d7",
+    "pl/tb/integration/tb_m6_joint_axis_stub.sv": "33daf8d0f5404038fa0c681c2282f95a8cb14aae40297d88a10d5a69fed5f025",
+    "pl/tb/integration/tb_navigator_m6_joint_probe.sv": "03294d7b9cf1f1cc4534dbf297efeeef9cc97ae7bfbcd892c6ac4ae02857f7de",
+    "ps/driver/asr_m6_joint_probe.c": "a29f95446ac635fdaad6a0e7abfedb6840f522fcbec51943174b0a0fd311f4d7",
+    "ps/driver/dts/navigator-m6-joint-test.dtso.in": "665250606f3741eb091d06d0506e784d820e66ffe16ab2eedba09f3e86048fc0",
+    "scripts/build/build_navigator_m6_joint_probe.tcl": "2258956c87d7591b2ad279e906cae07635be375c3e8e512760db4597e4efa0c1",
+    "scripts/build/build_p3_004_m6_joint_probe.sh": "fe30e9e7adbb3286dfc1ec75bf3d6bfe6a41cb71912f41ef7d0abbfa508b0bd8",
+    "scripts/model_preparation/generate_m6_control_profile.py": "e7ec677f4135f1a7da87ffbb3f6ba7be0f231eb2ee2435b19c5b21bb8740e175",
+    "scripts/model_preparation/generate_navigator_m6_joint_config.py": "52c5ad50e2c6b1577faf198a007b8c7a340dc5fc524108ee00ef15c4222572e8",
+    "scripts/verification/run_m6_joint_probe_rtl.py": "d64960ceb48221f5e82d1edf637b280539c21c73b23292dc90f299dd8c593fcb",
+    "tests/dma/board/run_p3_004_m6_joint_probe.sh": "d10f3155172b53d3ed56f679b6ce32d89909ccbf32982a9807cbe4e96470d37c"
+  },
+  "artifact_sha256": {
+    "artifacts/board/20261124-p3-004-navigator-m6-joint/navigator_m6_joint_probe.bit": "6c5f50b9939438264e641eeb4889ca1aaa2c547b07741dff6b905b6e4151360d",
+    "artifacts/board/20261124-p3-004-navigator-m6-joint/p3-004-m6-joint.tgz": "8bd6b837022a9464cb1eac3bb5e17902a8bfaa25b61ecec413e75c3b83f8cfde"
+  },
+  "archive_member_sha256": {
+    "asr-p3004-m6-joint.bin": "7c723f297795abe41db75a01a55db9a3420a387a510cecced33862a90d1b149f",
+    "navigator-m6-joint-test.dtbo": "80a6db1959974f8cb7645db5d323b3fd8c4b5165bf826fa2559cf189ef35438d",
+    "asr_m6_joint_probe.ko": "877de73fcfe1675c09f4ddbe2177f06f8fa2bddc4f28b1fd6f3324fe9d80cc6c",
+    "run_p3_004_m6_joint_probe.sh": "d10f3155172b53d3ed56f679b6ce32d89909ccbf32982a9807cbe4e96470d37c"
+  },
+  "evidence_sha256": {
+    "reports/P3-004/20261124-navigator-m6-joint/raw/board-preflight.log": "29e7b322db4b5400f1bc1cb3cca57911024d42d67f194d4465d6c0a3f6976782",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/build_joint_kernel.ps1": "c303c0a323eda23a6600533858aeb73199b9aba011852702ec4ffcccda448b55",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/compile_order.txt": "a25f31d730bf31324fbd05623775257d7dd381b302eed9875b65b452ad0e323f",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/hw4-vivado.log": "ce99f06abc766cbfee65246981efdbbbb1f5fdfa38c18552c07656597364bd8e",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/implementation.exit": "f6f06a36d539935c49ac755a6a6c40e1ed7d0d03e8c6c3a2404b880f9f74b965",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/implemented_timing.rpt": "0083b5f085ac16b92a355c2e42beda6744a252c5bbd7fe45c815f275289da940",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/implemented_utilization.rpt": "7a6073999f0cecb08ad9356581603013d95334ee2212d8ef1ff921e0618a491a",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124FINAL-clean.log": "24eed3c2e19d46d8fceb0a0aff32bf3ce3f22767dbe46c893b14797884b49151",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124FINAL-provider.log": "c47806cb74202f1edf158b166b4fca7f0b4c960a53e3e08862b2af04f6897566",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124FINAL-reboot.log": "5b67fce4d23ff28c56e152763da3a2b25f0c1a916066cd6a41ebd416b60ef9c0",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124FINAL-target.log": "5ad8356b7561113da475a3ef2feb55b79f4c6e59f3e0dad8e41e18dd3ad401fa",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124FINAL-upload.log": "ce0340db577a749dad8ba8020459474c85dc89fab1d3089eff93f960b9ce408c",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124V4-cleanup.log": "cd308473ade0207321effe1f19b7caccaba0d5415b69bbc688c5a3f4ee3d5d3c",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124V4-target.log": "5ee9fbdadf385fc9ca9dd9e5f9e41a1ab50853758635d81c97ae8dcb1f43f80d",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124V4LF-confirm-boot.log": "001b56fc7a134f9bddbadff9415421e3927e3068ba4088a925a8e9ed8057d635",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/JOINT20261124V4LF-target.log": "11d59de3a363bd086bc6b3c8d056f3a1e0091d4d3deef468ed80607ec7afd410",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/layout-validation.log": "bfbc5bf944c83018950ca6096f23a9203cd48f722c1f3364b0dc9365c4f39348",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/m6-joint-package-hw4-v4-bootgen.log": "59b6a1588a42d8f9918678033e7841e86adc064a1aa62199340c9c6d10738072",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/m6-joint-v4-kbuild.log": "fc5f222a2c931fb299cff313b912b93b6a3e3f20d6f2b576852e55d80732e8be",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/m6_joint_board.tcl": "e8decf990e6e7e4924ba7157aee17268966d68f3cab7ca8731787b26b1282baa",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/navigator-m6-joint-test.dtso": "14e1c4618a5f05f75149fe05352fc8fd43f1413c92be466504077f612c04b15a",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/navigator_ps.bd": "fb28bc58b9240739569a9cd9ca4d06dd2baa94163ca204a035fc580f55a398c0",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/package-SHA256SUMS": "879fc67c1abd94ed1deecd1e658a06ba6a4588c323f3a3cfe889bfab617247c2",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/route_status.rpt": "1f59236c28799a669d97c648ff3c46c01e1a5298704e09c4fbdf9c6b97a390f6",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/rtl-referee-results.json": "d99eb4841d0f38976ab3386c5305e764b2467193d694abd2678d64dd597e64eb",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/run_joint_board.ps1": "b889b00b139e46764fcee9fceeb25a6bd8352ada57f54f056bac30dd2869b0c4",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/runner-markers-negative.log": "41c4b289d4dd8ff5a1d21289cd09f9ef6d8d1d630a9b0e9710eaada4ed644916",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/runner-raw-negative.log": "9cf465fcb0c04d5cad6be92d1c693073b766219bf1f666e032f2d91ce49a73eb",
+    "reports/P3-004/20261124-navigator-m6-joint/raw/validated_joint_bd.tcl": "acc2a29bebff9e4444f192cc1898e209f1796dd232944f8a3dde86c713481410"
+  },
+  "timing": {
+    "clk_fpga_0_mhz": 100,
+    "setup_wns_ns": 0.273,
+    "hold_whs_ns": 0.021,
+    "routing_errors": 0
+  },
+  "steps": [
+    {
+      "name": "Icarus RTL tests",
+      "command": "python scripts/verification/run_m6_joint_probe_rtl.py --output-dir build/board/p3_004_m6_joint_20261124/wrapper-referee",
+      "exit_code": 0,
+      "evidence": "raw/rtl-referee-results.json"
+    },
+    {
+      "name": "target overlay and generated header checks",
+      "command": "dtc -@ -I dts -O dtb; fdtoverlay against boot FIT system.dtb; gcc C11 pedantic header compile",
+      "exit_code": 0,
+      "evidence": "raw/layout-validation.log"
+    },
+    {
+      "name": "Vivado implementation",
+      "command": "vivado -mode batch -source scripts/build/build_navigator_m6_joint_probe.tcl -tclargs <new-output> <raw/navigator_ps.bd> <generated-m6-package.sv> <generated-board.tcl>",
+      "exit_code": -1073741819,
+      "evidence": "raw/hw4-vivado.log",
+      "result": "implementation and bitstream PASS marker before Windows teardown exception"
+    },
+    {
+      "name": "ARM32 kernel module",
+      "command": "CROSS_COMPILE=<arm-target-prefix> bash scripts/build/build_p3_004_m6_joint_probe.sh <exact-kernel-source> <prepared-kernel-output> <generated-headers> <new-output>",
+      "exit_code": 0,
+      "evidence": "raw/m6-joint-v4-kbuild.log"
+    },
+    {
+      "name": "Bootgen FPGA Manager image",
+      "command": "bootgen -image joint.bif -arch zynq -process_bitstream bin",
+      "exit_code": 0,
+      "evidence": "raw/m6-joint-package-hw4-v4-bootgen.log"
+    },
+    {
+      "name": "board upload, DT and independently checked probe",
+      "command": "run_joint_board.ps1 -Hardware hw4 -Kernel v4 -Suffix -lf -RunId JOINT20261124FINAL (see summary for target commands)",
+      "exit_code": 0,
+      "evidence": "raw/JOINT20261124FINAL-target.log"
+    },
+    {
+      "name": "reboot cleanup",
+      "command": "sync, reboot; verify no firmware file, overlay, provider or test module on next clean PetaLinux boot",
+      "exit_code": 0,
+      "evidence": "raw/JOINT20261124FINAL-clean.log"
+    }
+  ],
+  "not_run": [
+    "other five event orderings on hardware",
+    "live close/remove and late IRQ/callback",
+    "timeouts with permanently blocked provider",
+    "real compute payloads and full P3-004/P3-006 gates"
+  ]
+}

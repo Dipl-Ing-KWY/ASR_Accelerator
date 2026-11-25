@@ -1,0 +1,64 @@
+
+****** Xilinx Vitis Development Environment
+****** Vitis v2025.2 (64-bit)
+****** SW Build 6295257 on 2025-11-13-08:29:30
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Vitis Server started on port '10237'.
+Vitis Server for Embedded Edition. Only embedded component related functions are supported.
+Platform navigator_linux creation started.
+SDT generated successfully.
+Domain linux_cortexa9 added successfully.
+Platform creation finished successfully.
+Platform Quick Build initiated.
+Initiating build for the navigator_linux component.
+Generating Export directory
+Generated platform metadata for creating application(s) based on platform navigator_linux.
+Initiating build for the navigator_linux component.
+Generating Boot ELFs
+Generating Export directory
+[WARNING] The platform does not include essential boot components (u-boot.elf, bl31.elf, system.dtb, boot.src). While these files are no longer mandatory during platform creation, they must be specified using the V++ option when packaging your application into SD_CARD.IMG. Otherwise, SD_CARD.IMG cannot be generated.
+Invalid Boot Component Directory.
+Invalid Bif File ''.
+Invalid Boot scr file 'D:\Github_Project\ASR_Accelerator\build\vitis\navigator\navigator_linux\export\navigator_linux\sw\linux_cortexa9\image\boot.scr'.
+Invalid DTB file ''.
+Platform Build Finished successfully.
+Initiating build for the uart_hello component.
+Command: cmd.exe /C set CC= && set CXX= && cmake -G "Unix Makefiles" ../ -DCMAKE_TOOLCHAIN_FILE=D:/vivado/2025.2/Vitis/vitis-server/scripts/cmake\zynq.toolchain -DVITIS_PLATFORM_PATH=D:\Github_Project\ASR_Accelerator\build\vitis\navigator\navigator_linux\export\navigator_linux\navigator_linux.xpfm
+-- The C compiler identification is GNU 13.4.0
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: D:/vivado/2025.2/Vitis/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: D:/vivado/2025.2/Vitis/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build
+Command: cmd.exe /C set CC= && set CXX= && cmake --build ./ --target all --verbose
+D:/vivado/2025.2/tps/win64/cmake-3.24.2/bin/cmake.exe -SD:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello -BD:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build --check-build-system CMakeFiles/Makefile.cmake 0
+D:/vivado/2025.2/tps/win64/cmake-3.24.2/bin/cmake.exe -E cmake_progress_start D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build/CMakeFiles D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build//CMakeFiles/progress.marks
+D:/vivado/2025.2/Vitis/gnuwin/bin/make.exe  -f CMakeFiles/Makefile2 all
+make.exe[1]: Entering directory 'D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build'
+D:/vivado/2025.2/Vitis/gnuwin/bin/make.exe  -f CMakeFiles/uart_hello.elf.dir/build.make CMakeFiles/uart_hello.elf.dir/depend
+make.exe[2]: Entering directory 'D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build'
+D:/vivado/2025.2/tps/win64/cmake-3.24.2/bin/cmake.exe -E cmake_depends "Unix Makefiles" D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build/CMakeFiles/uart_hello.elf.dir/DependInfo.cmake --color=
+make.exe[2]: Leaving directory 'D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build'
+D:/vivado/2025.2/Vitis/gnuwin/bin/make.exe  -f CMakeFiles/uart_hello.elf.dir/build.make CMakeFiles/uart_hello.elf.dir/build
+make.exe[2]: Entering directory 'D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build'
+[ 50%] Building C object CMakeFiles/uart_hello.elf.dir/src/helloworld.c.obj
+D:/vivado/2025.2/Vitis/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe -DVITIS_MAJOR_VERSION="" -DVITIS_MINOR_VERSION="" -DVITIS_VERSION=""  -g -Wall -Wextra -O0 -g3 -MD -MT CMakeFiles/uart_hello.elf.dir/src/helloworld.c.obj -MF CMakeFiles/uart_hello.elf.dir/src/helloworld.c.obj.d -o CMakeFiles/uart_hello.elf.dir/src/helloworld.c.obj -c D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/src/helloworld.c
+[100%] Linking C executable uart_hello.elf
+D:/vivado/2025.2/Vitis/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe "CMakeFiles/uart_hello.elf.dir/src/helloworld.c.obj"  -o uart_hello.elf 
+make.exe[2]: Leaving directory 'D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build'
+[100%] Built target uart_hello.elf
+make.exe[1]: Leaving directory 'D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build'
+D:/vivado/2025.2/tps/win64/cmake-3.24.2/bin/cmake.exe -E cmake_progress_start D:/Github_Project/ASR_Accelerator/build/vitis/navigator/uart_hello/build/CMakeFiles 0
+Build Finished successfully
+Shutting down Vitis server running on port '10237'

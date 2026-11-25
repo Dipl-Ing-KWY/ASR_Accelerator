@@ -1,0 +1,11 @@
+
+PASS tag=1 K=2432 output_bytes=256 cycles=8278
+PASS tag=2 K=640 output_bytes=256 cycles=2406
+PASS tag=3 K=65 output_bytes=8 cycles=378
+PASS tag=4 K=1 output_bytes=60 cycles=232
+PASS tag=5 K=63 output_bytes=28 cycles=251
+PASS tag=6 K=64 output_bytes=64 cycles=295
+PASS tag=7 K=4096 output_bytes=224 cycles=13705
+PASS tag=10 K=1 output_bytes=60 cycles=231
+PASS M7 projection work
+D:\Github_Project\ASR_Accelerator\pl\tb\dataflow\tb_m7_projection_work.sv:145: $finish called at 259780000 (1ps)

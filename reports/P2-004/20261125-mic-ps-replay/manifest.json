@@ -1,0 +1,126 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-ps-replay",
+  "status": "PASS for Linux/Windows/ARM32 emulator replay of synthetic input",
+  "deployable": false,
+  "requirements": [
+    "M02-FR-001",
+    "M02-NUM-001",
+    "M02-NUM-002",
+    "M02-TM-002",
+    "M02-TM-003",
+    "M02-TM-004"
+  ],
+  "modules": [
+    "M2.S01",
+    "M2.S02",
+    "M2.S03",
+    "M2.S04",
+    "M2.S05"
+  ],
+  "tests": [
+    "T-PRE-01",
+    "T-PRE-02",
+    "T-PRE-03"
+  ],
+  "sources": {
+    "ps/app/audio/mic_finite_replay.cc": "833b217d2855e6a711854a69453f65450a825746f755fed46357b13b02f135e6",
+    "ps/app/audio/audio_frontend.cc": "cf4650e7171356026ee05866b3353119e7c12af013109659ed3865a589639caa",
+    "ps/app/audio/audio_epoch_coordinator.cc": "c877735fd1a74272347f2151b524973aea2ca2fbb57ba38e729199803294c5a9",
+    "ps/app/audio/period_ingest.cc": "74520df2189e6c7bc55c38c5fa7f68ee4a84b5b85d0f5b8e892e715c0a202cdf",
+    "ps/app/audio/pcm_normalizer.cc": "84dea331e4e2e1add249e6f6824b6704433e1e85c8c58e0943172186f5c70a08",
+    "ps/app/audio/stream_resampler.cc": "31de53ccba3e7b8a3ffccf2f26110b101b10d68b4440db71a3aa73ef80a2cc7d",
+    "ps/app/audio/wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "scripts/build/build_mic_finite_replay.py": "d8f7a63607206469cdbe6db6e33442847a874c1fdf09cd4843d085e516ecd1d0",
+    "tests/audio/test_mic_finite_replay.py": "37da58bcef46a7062603d7fc9ac60e2eb23e5229647ce33be71dcb1c64ef78be",
+    "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.cc": "c9254951a732cd421f4bcb301598f744c811913b341812ea8d4a51405013209a",
+    "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.h": "d1bf5b45c49aaedcb76dcf395e2b53fe3fa81a40acaea15002a8d3e0feef98f9"
+  },
+  "raw": {
+    "raw/arm-qemu-results.json": "8d2d3a77d1a57333281ecaeb8dd5e08122ff3913387dcb0cc61505d45ed6a3cf",
+    "raw/p2_004_mic_replay_vm.ps1": "21e15ff3291ac2b578fe0b66973412028ca3eb7a77382afb8b2bdc42e164f839",
+    "raw/platform-compare.log": "ce8ebbe2867ecbeb1fc80145d3165eec5cc6d230b428f22ccfa6038e853022b4",
+    "raw/qemu-replay": "ca79f0818b0a6d811b408c1b10a20aad6822b18a4df03ce35fdbd9694bf32bca",
+    "raw/ubuntu-results.json": "7c7eb18dffbda575a1842da82eba213ebab566eb8b1bbcc284c2c46e8d295e52",
+    "raw/vm-replay.log": "482f2cb7772a600b91ae5acaeb4baf062ac5d6fe955dd86e48912f519a46a0d9",
+    "raw/windows-replay.log": "e813f7f2f9a5f0980fadedd95e7d406f9e1b01f6a828ee63138ebcf3682c6bba",
+    "raw/windows-results.json": "1f369af7e4bbbb3d0f7ab9bf2aa690e5e21fe8095ccd8f776f44df3f72d81242",
+    "raw/arm-qemu-final-results.json": "e3460204123c94734458bd16e64dcc145c89f1f08557bc8d65e00d49c3f52592",
+    "raw/p2_004_mic_replay_vm-final.ps1": "172fd8ea446a1cc5985bb0d27334f369b2ad2a85ed4853dd060fb5c8f0de8f7a",
+    "raw/platform-compare-final.log": "4e9c201d9e451f80dffdeae74f956bec580fc85a243696e74ae9852547a640f1",
+    "raw/ubuntu-final-results.json": "c727ad70f649a1360a9524c8e51f1684482dc1a9532b046f5b50e926c7a45884",
+    "raw/vm-replay-final.log": "bbc7da9dd6d195433924fafb7202310654a30bcb183d331246da37d9c2aed021",
+    "raw/windows-concurrent.log": "5a01aaf1f7adbd4fae0b272010ab15c6064e2f1dbd8e1c51b76a26e01f39afa9",
+    "raw/windows-final-results.json": "d9657af62a6e26f24d3181d9ccad5d515f872fb4453e65bdb581b5d19cc5be09"
+  },
+  "profile": {
+    "valid_bits": 24,
+    "resampler_revision": "5572246253d4ac994250d2e6686c9ffdbd72207a",
+    "periods_short": 2,
+    "num_zeros": 6,
+    "output_hz": 16000,
+    "periods_long": 64,
+    "cutoff_hz": 7600,
+    "period_samples": 4096,
+    "source_hz": 48000
+  },
+  "environment": {
+    "windows": "Clang 22.1.8 LLVM-MinGW, C++11 static",
+    "ubuntu": "Ubuntu 22.04 x86_64 GCC 11.4.0",
+    "qemu_package_sha256": "2d22939f98f2ee8b84c5cc53b01082a4a937cfc7b4a8aa432788b9eaf4a14a41",
+    "arm": "PetaLinux Cortex-A9 hard-float GCC 13.4.0",
+    "emulator": "QEMU user static 6.2.0 Cortex-A9"
+  },
+  "binary_sha256": {
+    "windows": "530ed46ad5650b022cb6bc2b12bc49c92ddbfd1940d92cbb377fde4c0e787448",
+    "ubuntu": "75bd2d421ebbef8cac9c97b0bbf04ec1bb813d96175445deda674a7051b45d79",
+    "arm": "7eefeb9cc886a6d222b3a7268a1905e21bad13f33322ecc90d5501562901e449"
+  },
+  "commands": [
+    {
+      "exit": 0,
+      "command": "python scripts/build/build_mic_finite_replay.py --cxx <LLVM-MinGW clang++.exe> --flag=-static --output-dir build/host/p2_004_mic_replay_referee_windows"
+    },
+    {
+      "command": "python tests/audio/test_mic_finite_replay.py --binary build/host/p2_004_mic_replay_referee_windows/mic_finite_replay.exe --output-dir build/tests/p2_004_mic_replay_referee_windows",
+      "evidence": "raw/windows-results.json",
+      "exit": 0
+    },
+    {
+      "command": "build/arm/p2_004_mic_replay_vm.ps1 -RunId p2004-mic-replay-ps01",
+      "evidence": "raw/vm-replay.log",
+      "exit": 0
+    },
+    {
+      "command": "compare full input/output hashes of Windows, Ubuntu and QEMU",
+      "evidence": "raw/platform-compare.log",
+      "exit": 0
+    },
+    {
+      "evidence": "raw/vm-replay-final.log",
+      "command": "build/arm/p2_004_mic_replay_vm.ps1 -RunId p2004-mic-replay-ps02 with exact final test source",
+      "exit": 0
+    },
+    {
+      "evidence": "raw/platform-compare-final.log",
+      "command": "same-source Windows, Ubuntu, and QEMU full byte-output hash comparison",
+      "exit": 0
+    },
+    {
+      "evidence": "raw/windows-concurrent.log",
+      "command": "two concurrent Windows short publishers targeting the same fresh file",
+      "exit": 0
+    }
+  ],
+  "not_run": [
+    "physical ARM target execution after board disconnect",
+    "real MIC input",
+    "production inference"
+  ],
+  "initial_test_source_sha256": {
+    "windows": "700bc4619a26f98178c4ecd289d92f87a95a505af8ebe17903f838f280af855c",
+    "ubuntu_and_qemu": "1ccd80b5690de73ed5f4c64f6518d3a153421804f664d1a0f964258050e99c1e"
+  },
+  "final_arm_binary_sha256": "2cb61337abf10694bc9039c0ddf117ff8e7ae107fe3b7e90d230baa4d2fe6260"
+}

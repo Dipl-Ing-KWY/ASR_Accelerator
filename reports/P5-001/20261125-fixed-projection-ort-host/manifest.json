@@ -1,0 +1,86 @@
+{
+  "task": "P5-001",
+  "subtask": "P5-001a",
+  "run": "20261125-fixed-projection-ort-host",
+  "status": "PASS true ORT CPU EP with explicit offline host backend; NOT_RUN real Linux DMA and production HYBRID",
+  "deployable": false,
+  "modules": [
+    "M4.S05",
+    "M5.S04",
+    "M3.S05"
+  ],
+  "requirements": [
+    "M04-IF-002",
+    "M04-IF-003",
+    "M04-TM-001",
+    "M04-TM-006",
+    "M04-TM-201",
+    "M04-ERR-201"
+  ],
+  "tests": [
+    "T-RUNTIME-01",
+    "T-RUNTIME-02",
+    "T-RUNTIME-03"
+  ],
+  "sources": {
+    "ps/ort_custom_op/fixed_projection_op.cc": "6c5d4451c8c409c2054a84a052ee54fdb059b39b506641704373560f3befdc12",
+    "ps/pl_hal/job_planner.cc": "73085eaf5efdb5a2ffd5a2b6e59f44660349e5bb4afc01d22861be8dd835b09d",
+    "ps/pl_hal/host_projection_backend.cc": "db2124c9a683befd7cff05353ec3f4506dd7b3ea01537406ee3e13dcc43d007e",
+    "tests/ps_only/runtime/custom_op/test_fixed_projection_backend.cc": "938e85702b04c9777ca30bd333c04eccfdfd87940616f82ac5e977d7a2d62e7f",
+    "tests/ps_only/runtime/custom_op/make_fixed_projection_backend_fixtures.py": "e2b3baa0b729d7ae581c57eace15b6fef9ea0a80ee6e234d82e9f8f410506174",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "ce43d294b9addf26197ba61e09886c2305ae474ff67e4f80650e51ccdceb35ec",
+    "configs/model_preparation/fixed_projection_reference.json": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4",
+    "model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "ps/include/asr_fixed_projection_backend.h": "95c6a5ec13c66341f77a18b6f0312946ff8a5e2960366b186a7eb89e0618a556",
+    "ps/ort_custom_op/fixed_projection_op.h": "72bdad9bcb860b40ab7ab65c80385adceee7a0554141c8ddd40c4e0cca91a8ce",
+    "ps/pl_hal/job_planner.h": "ae2d64c831ce8b8d5ab47417b2b21b527633d787f1b1f454b5078f3273a73567",
+    "ps/pl_hal/host_projection_backend.h": "860f680de5d93561458ec94ea7ef1e7436da0e3cbf66185df081a1001faeb906",
+    "scripts/verification/run_p5_001_fixed_projection_backend.py": "f4785d1467cac7d96fa45ccbb2b7217dc3b74121f4c34ef1e78d873a9d2ac99d"
+  },
+  "generated": {
+    "hal_projection_tables.inc": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27",
+    "host_projection_codec.inc": "d823664d6631202cffd9ea34bba2009288a7dccce10ac9507aadea3621184bec",
+    "fixed_projection_op_shapes.inc": "7f88e0f3c0fc2e91e2020ea7c39a51e38d259156410652a31c3100e4be8c4668"
+  },
+  "fixture_sha256": {
+    "bad_dtype.onnx": "5897b84c4d5d298e133c3a80561ae0013d2ffae51a50b2d15c95a7f9e442fe5e",
+    "dual.onnx": "e4f66ddffdd61bc02f457ee9a8766214a14c79d9406695338acede545fe46757",
+    "ffn3_a.bin": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "ffn3_b.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "ffn3_tiles.bin": "9a96ab8a4236ac3002c2a1d634aa04033c87155fb4f93a23c6539ca2a31a10a8",
+    "ffn3_tx.bin": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+    "ffn3_y.bin": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+    "ffn3_za.bin": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+    "fixture_manifest.json": "a5204ebd9650514ef4b115ff6f537beeab3dbbeda2ecb8a7480c9ef189166f3f",
+    "out_a.bin": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+    "out_b.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "out_tiles.bin": "74ffbe2058793f58a94945067f27293c6e947b313875cc80114b9fb924e472e8",
+    "out_tx.bin": "7faca77e7cb3ae8b83b173efa925e85d5a375dbe58f5931505dff2a9e9763d4a",
+    "out_y.bin": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+    "out_za.bin": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+    "single.onnx": "94486654c1048edf10d1aba41f502733bca9b5cf42339ea83d5c0038fada10d0"
+  },
+  "raw": {
+    "raw/fixture-manifest.json": "a5204ebd9650514ef4b115ff6f537beeab3dbbeda2ecb8a7480c9ef189166f3f",
+    "raw/hal-regression.log": "584159377b54fb3e020c7d4a3c42bcb4812ae026d88aa4b8859fe845b88b6338",
+    "raw/independent-results.json": "2cb4a8f011aa651f85bf3a3589aac3186303c38f6eed1646e4e2727a4659d8b7",
+    "raw/ort-a9-run.log": "b05897722cdb735e3505cd1a95ad2cab393a157d1e4a9a6bdc2e232980a2e5f9",
+    "raw/p5_001_fixed_projection_vm.ps1": "1242c1ddcea50cd14fb713af717a1c64272e7e67682fea0be1d00efa1d403d35",
+    "raw/windows-ort.log": "d83fe2fd8a0d733b379da74e92c7c6b5e0d53358a90033e8c8a66d39d2617725",
+    "raw/windows-results.json": "f2fd04b5bc9578fd3505916aaf141db74e7b372d660740af44f9a676b415fd05"
+  },
+  "commands": [
+    {
+      "command": "build/host/m3_pc_venv/Scripts/python.exe scripts/verification/run_p5_001_fixed_projection_backend.py --output-dir build/tests/p5_001_fixed_backend_referee_final --cxx build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe --ort-sdk build/host/p1_003_downloads/onnxruntime-win-x64-MD-Release-1.24.4",
+      "exit_code": 0,
+      "evidence": "raw/windows-results.json",
+      "environment": "Windows x64 Clang 22.1.8 with ORT 1.24.4 CPU EP"
+    },
+    {
+      "command": "build/arm/p5_001_fixed_projection_vm.ps1 -RunId p5001-fixed-backend-ps02 -HostRun build/tests/p5_001_independent_verify_03",
+      "exit_code": 0,
+      "evidence": "raw/ort-a9-run.log",
+      "environment": "Ubuntu 22.04, PetaLinux GCC 13.4 ARM hardfloat, QEMU Cortex-A9 Linux user mode, target ORT 1.24.4 CPU EP"
+    }
+  ]
+}

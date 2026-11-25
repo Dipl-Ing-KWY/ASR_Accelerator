@@ -1,0 +1,102 @@
+{
+  "target": "windows-x64",
+  "deployable": false,
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "--version"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\patches\\sherpa-onnx-v1.12.40-zipformer2-ctc-custom-op.patch"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\patches\\sherpa-onnx-v1.12.40-mingw.patch"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\tps\\win64\\cmake-3.24.2\\bin\\cmake.exe",
+        "-S",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+        "-B",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\obj",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=D:/vivado/2025.2/Vivado/bin/ninja.exe",
+        "-DCMAKE_C_COMPILER=D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang.exe",
+        "-DCMAKE_CXX_COMPILER=D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+        "-DFETCHCONTENT_SOURCE_DIR_ONNXRUNTIME=D:/Github_Project/ASR_Accelerator/build/host/p1_win_final/sdk/onnxruntime-win-x64-MD-Release-1.24.4",
+        "-DASR_POC_CUSTOM_OP_DIR=D:/Github_Project/ASR_Accelerator/ps/ort_custom_op",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_SHARED_LIBS=ON",
+        "-DSHERPA_ONNX_USE_PRE_INSTALLED_ONNXRUNTIME_IF_AVAILABLE=OFF",
+        "-DSHERPA_ONNX_ENABLE_PORTAUDIO=OFF",
+        "-DSHERPA_ONNX_ENABLE_WEBSOCKET=OFF",
+        "-DSHERPA_ONNX_ENABLE_TTS=OFF",
+        "-DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=OFF",
+        "-DSHERPA_ONNX_ENABLE_BINARY=OFF",
+        "-DSHERPA_ONNX_BUILD_C_API_EXAMPLES=OFF",
+        "-DCMAKE_VS_PLATFORM_NAME=x64",
+        "-DSHERPA_ONNX_USE_STATIC_CRT=OFF",
+        "-DCMAKE_CXX_FLAGS=-D_USE_MATH_DEFINES -fsized-deallocation",
+        "-DFETCHCONTENT_SOURCE_DIR_SIMPLE-SENTENCEPIECE=D:/Github_Project/ASR_Accelerator/build/host/p1_win_final/sbpe/simple-sentencepiece-0.7",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDIFST=D:/Github_Project/ASR_Accelerator/build/host/p1_win_final/kaldifst/kaldifst-1.8.0",
+        "-DFETCHCONTENT_SOURCE_DIR_OPENFST=D:/Github_Project/ASR_Accelerator/build/host/p1_win_final/openfst/openfst-1.8.5-2026-04-11",
+        "-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG",
+        "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDI_NATIVE_FBANK=D:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/kaldi_native_fbank-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDI_DECODER=D:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/kaldi_decoder-src",
+        "-DFETCHCONTENT_SOURCE_DIR_EIGEN=D:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/eigen-src",
+        "-DFETCHCONTENT_SOURCE_DIR_JSON=D:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/json-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KISSFFT=D:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/kissfft-src"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\tps\\win64\\cmake-3.24.2\\bin\\cmake.exe",
+        "--build",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\obj",
+        "--parallel",
+        "8",
+        "--target",
+        "sherpa-onnx-c-api"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    }
+  ],
+  "source_lock_sha256": "8ffc825fe8a5bc6f1ebc4b68ed860f8b3a42dcc3472feb0e7df69ea2482f7d2e",
+  "source_sha256": {
+    "third_party\\patches\\sherpa-onnx-v1.12.40-zipformer2-ctc-custom-op.patch": "c09eb0dca43c1dbfcba13e2ad135e5ca3b558617a23e9a6914abb6890036f676",
+    "ps\\ort_custom_op\\pl_custom_op.cc": "19a6ff0da73dd976508aefd9786da4bdfa1b338997600146e0713064d696c317",
+    "ps\\ort_custom_op\\pl_custom_op.h": "a39a99ecb65fe83fbdd5064577fe7287f0fc380894877d0a18869a689a93ac7a",
+    "scripts\\build\\build_p1_003_sherpa.py": "de5caa4d4280721ac782320e2acca5667fc25665f567a27c1b1a6c1128b762a0",
+    "third_party/patches/sherpa-onnx-v1.12.40-mingw.patch": "3b00117a0510c27f0acd2f704b01721434bb0c64ca55ff449e2395f0082bab87"
+  },
+  "artifacts": {
+    "libsherpa-onnx-c-api.dll": "3dda073e597c5b753116e85d64a5152529c53e324b4bc56099e2b1266e8aa99c",
+    "libsherpa-onnx-c-api.dll.a": "77a7f8ae68359227468be5a3657f5f710b3017546008cd99336db4ff2c1d1cb9",
+    "onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+  }
+}

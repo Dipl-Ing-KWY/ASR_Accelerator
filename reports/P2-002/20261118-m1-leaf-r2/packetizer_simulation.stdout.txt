@@ -1,0 +1,5 @@
+PASS packetizer coordinated reset clears pending beat
+PASS packetizer P=1 single-sample packet
+PASS packetizer P=5 stalled beat, admission gate, ordering, keep and TLAST
+PASS packetizer aggregate scoreboard accepted 6 beats
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:213: $finish called at 210000 (1ps)

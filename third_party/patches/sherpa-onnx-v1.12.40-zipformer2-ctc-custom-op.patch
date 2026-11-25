@@ -1,0 +1,60 @@
+--- a/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc
++++ b/sherpa-onnx/csrc/online-zipformer2-ctc-model.cc
+@@ -3,6 +3,10 @@
+ // Copyright (c)  2023  Xiaomi Corporation
+ 
+ #include "sherpa-onnx/csrc/online-zipformer2-ctc-model.h"
++
++#ifdef ASR_POC_CUSTOM_OP
++#include "pl_custom_op.h"
++#endif
+ 
+ #include <algorithm>
+ #include <cassert>
+@@ -39,6 +43,9 @@
+         env_(ORT_LOGGING_LEVEL_ERROR),
+         sess_opts_(GetSessionOptions(config)),
+         allocator_{} {
++#ifdef ASR_POC_CUSTOM_OP
++    registration_ = std::make_unique<asr_poc::Registration>(sess_opts_);
++#endif
+     sess_ = std::make_unique<Ort::Session>(
+         env_, SHERPA_ONNX_TO_ORT_PATH(config.zipformer2_ctc.model), sess_opts_);
+     Init(nullptr, 0);
+@@ -50,6 +57,9 @@
+         env_(ORT_LOGGING_LEVEL_ERROR),
+         sess_opts_(GetSessionOptions(config)),
+         allocator_{} {
++#ifdef ASR_POC_CUSTOM_OP
++    registration_ = std::make_unique<asr_poc::Registration>(sess_opts_);
++#endif
+     {
+       auto buf = ReadFile(mgr, config.zipformer2_ctc.model);
+       Init(buf.data(), buf.size());
+@@ -410,6 +420,10 @@
+  private:
+   OnlineModelConfig config_;
+   Ort::Env env_;
++#ifdef ASR_POC_CUSTOM_OP
++  // Declared before options and session so it outlives both.
++  std::unique_ptr<asr_poc::Registration> registration_;
++#endif
+   Ort::SessionOptions sess_opts_;
+   Ort::AllocatorWithDefaultOptions allocator_;
+ 
+--- a/sherpa-onnx/csrc/CMakeLists.txt
++++ b/sherpa-onnx/csrc/CMakeLists.txt
+@@ -342,6 +342,13 @@
+ # Always static build
+ add_library(sherpa-onnx-core STATIC ${sources})
+ 
++# Optional P1-003 custom-op probe supplied by the ASR project.
++if(ASR_POC_CUSTOM_OP_DIR)
++  target_sources(sherpa-onnx-core PRIVATE "${ASR_POC_CUSTOM_OP_DIR}/pl_custom_op.cc")
++  target_include_directories(sherpa-onnx-core PRIVATE "${ASR_POC_CUSTOM_OP_DIR}")
++  target_compile_definitions(sherpa-onnx-core PRIVATE ASR_POC_CUSTOM_OP)
++endif()
++
+ 
+ if(WIN32 AND SHERPA_ONNX_LINK_D3D)
+     target_link_libraries(sherpa-onnx-core dxguid.lib d3d12.lib dxgi.lib dxcore.lib)

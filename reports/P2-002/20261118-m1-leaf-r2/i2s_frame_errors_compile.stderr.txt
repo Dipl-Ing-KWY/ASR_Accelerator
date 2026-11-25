@@ -1,0 +1,6 @@
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:3: warning: timescale for i2s_rx inherited from another file.
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:1: ...: The inherited timescale is here.
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).

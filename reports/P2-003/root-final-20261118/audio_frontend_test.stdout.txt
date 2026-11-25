@@ -1,0 +1,2 @@
+PASS M2 AudioFrontend: 97 PCM32LE samples in 5 unequal periods, continuous block indexes, one EOF, double sinc max_abs_error=1.19209e-07
+PASS M2 AudioFrontend: retry, stale failure identity, full-epoch reset and deadline-to-ABORT

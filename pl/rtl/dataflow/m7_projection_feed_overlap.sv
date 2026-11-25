@@ -1,0 +1,252 @@
+`default_nettype none
+// Experimental two-bank feeder. Input loading and one-slice compute overlap.
+module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
+    input wire logic clk_compute, rst_compute, cancel,
+    input wire logic work_valid, output logic work_ready,
+    input wire logic [31:0] work_tag, work_m0, work_n0,
+    input wire logic [15:0] work_m_valid, work_n_valid, work_k_total,
+    input wire logic s_axis_tvalid, input wire logic [63:0] s_axis_tdata,
+    input wire logic [7:0] s_axis_tkeep, input wire logic s_axis_tlast,
+    output logic s_axis_tready,
+    output logic tile_req_valid, input wire logic tile_req_ready,
+    output logic [31:0] tile_req_tag, output logic [15:0] tile_req_slice_id,
+    output logic tile_req_first_k, tile_req_last_k,
+    output logic [15:0] tile_req_m_valid, tile_req_n_valid, tile_req_k_valid,
+    output logic [31:0] tile_req_k0, tile_req_batch, tile_req_m0, tile_req_n0, tile_req_arith_cfg,
+    output logic tile_req_a_signed, tile_req_b_signed, output logic [7:0] tile_req_za, tile_req_zb,
+    output logic mac_valid, input wire logic mac_ready,
+    output logic [31:0] mac_tag, output logic [15:0] mac_slice_id, mac_q,
+    output logic [63:0] mac_a, mac_b,
+    input wire logic slice_rsp_valid, input wire logic [31:0] slice_rsp_tag,
+    input wire logic [15:0] slice_rsp_slice_id, input wire logic slice_rsp_last_k,
+    output logic slice_rsp_ready,
+    output logic feed_done_valid, output logic [31:0] feed_done_tag,
+    input wire logic feed_done_ready, output logic fault, quiescent
+);
+    import p1006_reference_constants::*;
+    localparam logic [15:0] SLICE_K = 16'(TILE_K);
+    localparam logic [15:0] TWO_SLICES_K = SLICE_K + SLICE_K;
+    localparam logic [1:0] SLOT_FREE = 2'd0, SLOT_FILL = 2'd1,
+                           SLOT_READY = 2'd2, SLOT_COMPUTE = 2'd3;
+    typedef enum logic [2:0] {F_IDLE, F_PARAM, F_A, F_B, F_DONE, F_STOP} fill_state_t;
+    typedef enum logic [2:0] {C_IDLE, C_ISSUE, C_FEED, C_WAIT_RSP, C_DONE, C_STOP} compute_state_t;
+
+    fill_state_t fill_state;
+    compute_state_t compute_state;
+    logic [1:0] slot0_q, slot1_q;
+    logic [31:0] tag_q, m0_q, n0_q, compute_k0_q;
+    logic [15:0] mv_q, nv_q, fill_remaining_k_q, compute_remaining_k_q;
+    logic [15:0] fill_slice_q, compute_slice_q;
+    logic [7:0] za_q;
+    logic fill_last_q, compute_last_q;
+    logic [5:0] word_q;
+    logic [15:0] kv;
+    logic reset_done, active, axis_fire, bad_axis, bad_work, bad_rsp, rsp_error_fire;
+    logic stop_event, reader_drained, reader_last_fire;
+    logic wr_a, wr_b, reader_rd_en;
+    logic [5:0] rd_q;
+    logic [511:0] rd_a_words;
+    logic [63:0] rd_b_word;
+    logic compute_bank, fill_bank, fill_bank_available;
+
+    assign active = reset_done && !rst_compute && !cancel && !fault &&
+                    fill_state != F_STOP && compute_state != C_STOP;
+    assign bad_work = work_m_valid == 0 || work_m_valid > TILE_M ||
+        work_n_valid == 0 || work_n_valid > TILE_N || work_k_total == 0 || work_k_total > MAX_TOTAL_K;
+    assign work_ready = active && fill_state == F_IDLE && compute_state == C_IDLE;
+    assign fill_bank = fill_slice_q[0];
+    assign compute_bank = compute_slice_q[0];
+    assign fill_bank_available = fill_bank ? (slot1_q == SLOT_FREE || slot1_q == SLOT_FILL) :
+                                                    (slot0_q == SLOT_FREE || slot0_q == SLOT_FILL);
+    assign s_axis_tready = reset_done && !rst_compute &&
+        (cancel || fill_state == F_STOP || compute_state == C_STOP || fault ||
+         (active && (fill_state == F_PARAM || ((fill_state == F_A || fill_state == F_B) && fill_bank_available))));
+    assign axis_fire = s_axis_tvalid && s_axis_tready && active;
+    assign bad_axis = s_axis_tkeep != {AXIS_BYTES{1'b1}} ||
+        (s_axis_tlast != (fill_state == F_B && word_q == TILE_K-1 && fill_last_q)) ||
+        (fill_state == F_PARAM && s_axis_tdata[63:8] != 0);
+    assign wr_a = axis_fire && fill_state == F_A && !bad_axis && !rsp_error_fire;
+    assign wr_b = axis_fire && fill_state == F_B && !bad_axis && !rsp_error_fire;
+    assign tile_req_valid = active && compute_state == C_ISSUE &&
+        !(axis_fire && bad_axis) &&
+        (compute_bank ? slot1_q == SLOT_READY : slot0_q == SLOT_READY);
+    assign tile_req_tag = tag_q;
+    assign tile_req_slice_id = compute_slice_q;
+    assign tile_req_first_k = compute_slice_q == 0;
+    assign tile_req_last_k = compute_last_q;
+    assign tile_req_m_valid = mv_q;
+    assign tile_req_n_valid = nv_q;
+    assign tile_req_k_valid = compute_last_q ? compute_remaining_k_q : SLICE_K;
+    assign tile_req_k0 = compute_k0_q;
+    assign tile_req_batch = 0;
+    assign tile_req_m0 = m0_q;
+    assign tile_req_n0 = n0_q;
+    assign tile_req_arith_cfg = 0;
+    assign tile_req_a_signed = 0;
+    assign tile_req_b_signed = 1;
+    assign tile_req_za = za_q;
+    assign tile_req_zb = 0;
+    assign kv = tile_req_k_valid;
+    assign mac_tag = tag_q;
+    assign mac_slice_id = compute_slice_q;
+    assign slice_rsp_ready = active && compute_state == C_WAIT_RSP && !(axis_fire && bad_axis);
+    assign bad_rsp = slice_rsp_tag != tag_q || slice_rsp_slice_id != compute_slice_q || slice_rsp_last_k != compute_last_q;
+    assign rsp_error_fire = slice_rsp_valid && slice_rsp_ready && bad_rsp;
+    assign feed_done_valid = active && compute_state == C_DONE;
+    assign feed_done_tag = tag_q;
+    assign quiescent = reset_done && !rst_compute &&
+        ((fill_state == F_IDLE && compute_state == C_IDLE) ||
+         ((fill_state == F_STOP || compute_state == C_STOP) && reader_drained));
+    assign stop_event = cancel || fill_state == F_STOP || compute_state == C_STOP ||
+        (fill_state == F_IDLE && compute_state == C_IDLE && work_valid && work_ready && bad_work) ||
+        (axis_fire && bad_axis) || rsp_error_fire;
+
+    m7_overlap_tile_ram storage (.clk(clk_compute), .wr_a(wr_a), .wr_b(wr_b),
+        .wr_bank(fill_bank), .wr_index(word_q), .wr_data(s_axis_tdata),
+        .rd_en(reader_rd_en), .rd_bank(compute_bank), .rd_q(rd_q),
+        .rd_a_words(rd_a_words), .rd_b_word(rd_b_word));
+    operand_reader reader (.clk(clk_compute), .rst(rst_compute),
+        .start(tile_req_valid && tile_req_ready), .enable(active && compute_state == C_FEED),
+        .stop(stop_event), .k_valid(kv), .m_valid(mv_q), .n_valid(nv_q),
+        .rd_en(reader_rd_en), .rd_q(rd_q), .rd_a_words(rd_a_words), .rd_b_word(rd_b_word),
+        .mac_valid(mac_valid), .mac_ready(mac_ready), .mac_q(mac_q), .mac_a(mac_a), .mac_b(mac_b),
+        .last_fire(reader_last_fire), .drained(reader_drained));
+
+    always_ff @(posedge clk_compute) begin
+        if (rst_compute) reset_done <= 0;
+        else reset_done <= 1;
+    end
+
+    always_ff @(posedge clk_compute) begin
+        if (rst_compute) begin
+            fill_state <= F_IDLE;
+            compute_state <= C_IDLE;
+            slot0_q <= SLOT_FREE;
+            slot1_q <= SLOT_FREE;
+            fault <= 0;
+            tag_q <= 0;
+            m0_q <= 0;
+            n0_q <= 0;
+            compute_k0_q <= 0;
+            mv_q <= 0;
+            nv_q <= 0;
+            fill_remaining_k_q <= 0;
+            compute_remaining_k_q <= 0;
+            fill_slice_q <= 0;
+            compute_slice_q <= 0;
+            za_q <= 0;
+            fill_last_q <= 0;
+            compute_last_q <= 0;
+            word_q <= 0;
+        end else if (stop_event) begin
+            fill_state <= F_STOP;
+            compute_state <= C_STOP;
+            slot0_q <= SLOT_FREE;
+            slot1_q <= SLOT_FREE;
+            if (!cancel && fill_state != F_STOP && compute_state != C_STOP) fault <= 1;
+        end else begin
+            if (wr_a && (fill_bank ? slot1_q == SLOT_FREE : slot0_q == SLOT_FREE)) begin
+                if (fill_bank) slot1_q <= SLOT_FILL;
+                else slot0_q <= SLOT_FILL;
+            end
+            case (fill_state)
+                F_IDLE: if (work_valid && work_ready) begin
+                    tag_q <= work_tag;
+                    m0_q <= work_m0;
+                    n0_q <= work_n0;
+                    mv_q <= work_m_valid;
+                    nv_q <= work_n_valid;
+                    fill_remaining_k_q <= work_k_total;
+                    compute_remaining_k_q <= work_k_total;
+                    fill_slice_q <= 0;
+                    compute_slice_q <= 0;
+                    compute_k0_q <= 0;
+                    fill_last_q <= work_k_total <= SLICE_K;
+                    compute_last_q <= work_k_total <= SLICE_K;
+                    word_q <= 0;
+                    fill_state <= F_PARAM;
+                    compute_state <= C_ISSUE;
+                end
+                F_PARAM: if (axis_fire) begin
+                    za_q <= s_axis_tdata[7:0];
+                    word_q <= 0;
+                    fill_state <= F_A;
+                end
+                F_A: if (axis_fire) begin
+                    if (word_q == TILE_K-1) begin
+                        word_q <= 0;
+                        fill_state <= F_B;
+                    end else word_q <= word_q + 1'b1;
+                end
+                F_B: if (axis_fire) begin
+                    if (word_q == TILE_K-1) begin
+                        word_q <= 0;
+                        if (fill_bank) slot1_q <= SLOT_READY;
+                        else slot0_q <= SLOT_READY;
+                        if (fill_last_q) fill_state <= F_DONE;
+                        else begin
+                            fill_remaining_k_q <= fill_remaining_k_q - SLICE_K;
+                            fill_last_q <= fill_remaining_k_q <= TWO_SLICES_K;
+                            fill_slice_q <= fill_slice_q + 1'b1;
+                            fill_state <= F_A;
+                        end
+                    end else word_q <= word_q + 1'b1;
+                end
+                default: ;
+            endcase
+            case (compute_state)
+                C_ISSUE: if (tile_req_valid && tile_req_ready) begin
+                    if (compute_bank) slot1_q <= SLOT_COMPUTE;
+                    else slot0_q <= SLOT_COMPUTE;
+                    compute_state <= C_FEED;
+                end
+                C_FEED: if (reader_last_fire) compute_state <= C_WAIT_RSP;
+                C_WAIT_RSP: if (slice_rsp_valid && slice_rsp_ready) begin
+                    if (compute_bank) slot1_q <= SLOT_FREE;
+                    else slot0_q <= SLOT_FREE;
+                    if (compute_last_q) compute_state <= C_DONE;
+                    else begin
+                        compute_remaining_k_q <= compute_remaining_k_q - SLICE_K;
+                        compute_last_q <= compute_remaining_k_q <= TWO_SLICES_K;
+                        compute_k0_q <= compute_k0_q + {16'b0, SLICE_K};
+                        compute_slice_q <= compute_slice_q + 1'b1;
+                        compute_state <= C_ISSUE;
+                    end
+                end
+                C_DONE: if (feed_done_valid && feed_done_ready) begin
+                    fill_state <= F_IDLE;
+                    compute_state <= C_IDLE;
+                end
+                default: ;
+            endcase
+        end
+    end
+endmodule
+
+// Each A row and the B array has two pages. The page bit is the address MSB,
+// preserving the original in-page mapping while allowing opposite-page R/W.
+module m7_overlap_tile_ram (
+    input wire logic clk, wr_a, wr_b, wr_bank,
+    input wire logic [5:0] wr_index,
+    input wire logic [63:0] wr_data,
+    input wire logic rd_en, rd_bank,
+    input wire logic [5:0] rd_q,
+    output logic [511:0] rd_a_words,
+    output logic [63:0] rd_b_word
+);
+    import p1006_reference_constants::*;
+    genvar g;
+    generate for (g=0; g<TILE_M; g=g+1) begin: rows
+        (* ram_style = "distributed" *) logic [63:0] mem [0:15];
+        always_ff @(posedge clk) begin
+            if (wr_a && wr_index[5:3] == g) mem[{wr_bank, wr_index[2:0]}] <= wr_data;
+            if (rd_en) rd_a_words[g*64 +: 64] <= mem[{rd_bank, rd_q[5:3]}];
+        end
+    end endgenerate
+    (* ram_style = "block" *) logic [63:0] b_mem [0:127];
+    always_ff @(posedge clk) begin
+        if (wr_b) b_mem[{wr_bank, wr_index}] <= wr_data;
+        if (rd_en) rd_b_word <= b_mem[{rd_bank, rd_q}];
+    end
+endmodule
+`default_nettype wire

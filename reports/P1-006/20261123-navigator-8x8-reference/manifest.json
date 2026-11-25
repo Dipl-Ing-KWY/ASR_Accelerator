@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "task_id": "P1-006",
+  "scope": "host pack/work/Golden reference",
+  "date": "2026-11-23",
+  "state": "REFERENCE_READY",
+  "status": "PASS_OFFLINE",
+  "deployable": false,
+  "requirements": [
+    "M00-IF-006",
+    "M00-IF-009",
+    "M00-FR-005",
+    "M03-FR-003",
+    "M03-IF-003",
+    "M03-IF-004",
+    "M03-IF-006",
+    "M03-IF-007"
+  ],
+  "submodules": [
+    "M3.S05",
+    "M3.S06",
+    "M3.S07"
+  ],
+  "tests": [
+    "T-MODEL-02",
+    "T-MODEL-03",
+    "T-DATA-01 reference",
+    "T-COMPUTE-01 M8 BFM"
+  ],
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "simulation": "Icarus Verilog 12.0"
+  },
+  "profile": {
+    "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+    "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e"
+  },
+  "source_model": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+  },
+  "capture": {
+    "path": "reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+    "sha256": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d"
+  },
+  "source_files": [
+    {
+      "path": "scripts/model_preparation/compile_work_schedule.py",
+      "sha256": "59c46bf2ba0e854b32ffcc6e1f4e2a5bc6d868454a7ba9da95c82f16369d70c3",
+      "bytes": 8762
+    },
+    {
+      "path": "scripts/model_preparation/reference_pack.py",
+      "sha256": "77da612c2562144d4afd959e63ed6df521a86a82d623bbcd8fcfe72b11cbeec5",
+      "bytes": 1831
+    },
+    {
+      "path": "scripts/model_preparation/validate_bundle.py",
+      "sha256": "e998e059c496c23d4c6b84348c5aa0b0e5046964d9b524836af4f71f3b9b6a39",
+      "bytes": 7458
+    },
+    {
+      "path": "scripts/model_preparation/publish_bundle.py",
+      "sha256": "440510c91692b54a621c66d88f02ed1f162f412e4f874d320e2762f92797e68a",
+      "bytes": 8275
+    },
+    {
+      "path": "scripts/verification/run_p1_006_reference.py",
+      "sha256": "fc36094e973ec977dd5d17dc7d615f60a0fa0dd110c68d2e4dfe9242c35fc985",
+      "bytes": 19623
+    },
+    {
+      "path": "pl/tb/compute/tb_projection_replay.sv",
+      "sha256": "2a4f9f1b9856ec542f7659be1fc546276b5194cf97cd33e013c186c19f4069e5",
+      "bytes": 6991
+    }
+  ],
+  "bundle_manifest": {
+    "path": "model/prepared/20261123-navigator-8x8-reference/manifest.json",
+    "sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "bytes": 4433
+  },
+  "repeat_build_identity": {
+    "status": "PASS",
+    "independent_bundle_manifest_sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd"
+  },
+  "commands": [
+    {
+      "argv": [
+        "scripts/model_preparation/publish_bundle.py",
+        "--contract",
+        "reports/P1-005/20261123-dual-projection/contracts/out.json",
+        "--contract",
+        "reports/P1-005/20261123-dual-projection/contracts/ffn3.json",
+        "--capture",
+        "reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+        "--output-dir",
+        "build/host/p1_006_8x8_verified"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-006/20261123-navigator-8x8-reference/raw/publish.log",
+        "sha256": "8eeda34e602b56187732b48834c62f5de2ee2b74c4ed2fc3faac47fc5d494fdb",
+        "bytes": 66
+      }
+    },
+    {
+      "argv": [
+        "scripts/model_preparation/validate_bundle.py",
+        "build/host/p1_006_8x8_verified"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-006/20261123-navigator-8x8-reference/raw/validate.log",
+        "sha256": "0032853588d26cadcd5780b5d763e6b7ef1030ee7b828e8e5fffa91ec88bd31a",
+        "bytes": 63
+      }
+    },
+    {
+      "argv": [
+        "scripts/verification/run_p1_006_reference.py",
+        "--bundle",
+        "build/host/p1_006_8x8_verified",
+        "--output",
+        "reports/P1-006/20261123-navigator-8x8-reference/raw/oracle/result.json"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-006/20261123-navigator-8x8-reference/raw/oracle/result.json",
+        "sha256": "f2a9962aff54857c1f21b8cf2952e94c535e2094edaa0e2cf942c1c6b5b80ca7",
+        "bytes": 3312
+      }
+    }
+  ],
+  "other_evidence": [
+    {
+      "path": "reports/P1-006/20261123-navigator-8x8-reference/raw/m7_address_model.json",
+      "sha256": "b7fc1cb26c02354d7ed80ce689893252e08ee78332466b57bc3a1ebb14ba4366",
+      "bytes": 784
+    },
+    {
+      "path": "reports/P1-006/20261123-navigator-8x8-reference/raw/oracle/replay/simulation.log",
+      "sha256": "461ce6707b94e66cc08a58454a86aff835ce11fb076ea9d4e7db1070f5b70277",
+      "bytes": 554
+    },
+    {
+      "path": "reports/P1-006/20261123-navigator-8x8-reference/raw/oracle/replay/vectors.txt",
+      "sha256": "a8653655e6f088b25ac40ed4ff895d72a989b872731f43754244800f03f41cb4",
+      "bytes": 521938
+    },
+    {
+      "path": "reports/P1-006/20261123-navigator-8x8-reference/raw/m8_4x4_existing_regression.json",
+      "sha256": "07ee0260b6829c69ffe3e27ab749c828e0cc4738d7c60385dd939b0bee90d724",
+      "bytes": 3258
+    }
+  ],
+  "not_run": [
+    "board DMA provider loopback and DMA timings",
+    "M7 parallel reader RTL and whole 8x8 placement/routing",
+    "production ROM/ABI and board release checks"
+  ]
+}

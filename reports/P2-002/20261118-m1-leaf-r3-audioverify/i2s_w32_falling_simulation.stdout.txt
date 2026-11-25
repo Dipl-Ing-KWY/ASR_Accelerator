@@ -1,0 +1,2 @@
+PASS I2S falling-edge W=32 selected-channel extrema and delay
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:400: $finish called at 1150000 (1ps)

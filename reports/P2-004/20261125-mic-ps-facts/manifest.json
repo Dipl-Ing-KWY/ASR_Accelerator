@@ -1,0 +1,72 @@
+{
+  "task": "P2-004",
+  "run": "20261125-mic-ps-facts",
+  "status": "PASS portable read-only CSR / DMA stop evidence; NOT_RUN physical MMIO/clock/IRQ/DMA",
+  "deployable": false,
+  "modules": [
+    "M1.S05",
+    "M1.S06",
+    "M5.S08"
+  ],
+  "tests": [
+    "T-AUDIO-04",
+    "T-DMA-04"
+  ],
+  "profile": {
+    "sha256": "c538f12bd6bdd5dff2c25e9c554c701acc53fb0e644c9785dcb2aa5f8bd3dcd7",
+    "input": "synthetic 48-register CSR and typed stop diagnostics",
+    "id": "m1-m5-mic-finite-test-v1",
+    "generated_header_sha256": "1c83dc917cbdd57eb38002424c6df9c442dd74d8007677eab8d31e5b1a03564b"
+  },
+  "sources": {
+    "ps/driver/asr_mic_capture_facts.c": "55dfd0d2405434283da000e7d1496a129796f571835844466b51b6902d87ee0b",
+    "tests/dma/mock/test_mic_capture_facts.c": "bca1f5e27c6f4012f055183ce5c75e0c69283621b6f12168a7e7f643b93442e0",
+    "ps/driver/asr_mic_capture_facts.h": "c7d04873e611c55835ee5f294004edf6ae1fd0ba49e6ab4cf1f46d596fb3a4ef",
+    "ps/driver/asr_mic_finite_session.h": "fd792f0b242cc0be5e59aadb75efacdeec91906fb8be809fc44dd55538edb557",
+    "ps/driver/asr_audio_period.h": "2a898e77040a65c92cb440458aa1468d27e447c228dc538100f6a8b418b14a0d",
+    "configs/verification/mic_finite_board_test.json": "c538f12bd6bdd5dff2c25e9c554c701acc53fb0e644c9785dcb2aa5f8bd3dcd7",
+    "scripts/model_preparation/generate_mic_finite_board_profile.py": "b7d1999b68632517add30661f333d3ca10fbc0b125e6c2705b9ae28797d526e3",
+    "scripts/verification/run_p2_004_mic_capture_facts.py": "8d598d986387871abfd51eacf0497f2660ce058ff1014ca3dfb98e97218a4278"
+  },
+  "raw": {
+    "raw/asr_mic_finite_board_generated.h": "1c83dc917cbdd57eb38002424c6df9c442dd74d8007677eab8d31e5b1a03564b",
+    "raw/p2_004_mic_capture_facts_vm.ps1": "6a2166a659a9f63c9c44cf071cab12b8e65f71fc561340b4de923c6d85599c20",
+    "raw/vm-facts.log": "482b2dd0c5501ff360168d8f54bce3807d9cfa59fa379cb40c53db4d03983424",
+    "raw/windows-results.json": "583820437564f7e67d551043fe6309c8f07ce3fe6be884992e32a10c228f7b90",
+    "raw/windows-test.log": "b90c25101b9281384d598935357564eef374c95faff17dcb251d872d095de9c8",
+    "raw/windows-budget-profile-results.json": "485ced75ff7f5c4e83989227056cb34ee9cf9a6f3e617ecce25aee5ef9010142",
+    "raw/vm-budget-profile.log": "797f8a71f3ffd555f30e41c1e353ce4204adc22527aed9972769e379a03e5bbe",
+    "raw/windows-shared-prefix-results.json": "f2391a6cbc9bff356744bcacfca9c22ade1d7c018224b612f09be0b49c136357",
+    "raw/vm-shared-prefix.log": "a267753093a494583152809c9b27a5b1c5b84911ec6bdf2951550db73552c08c"
+  },
+  "commands": [
+    {
+      "evidence": "raw/windows-results.json",
+      "environment": "Windows x64 Clang 22.1.8 strict C11",
+      "exit_code": 0,
+      "command": "python scripts/verification/run_p2_004_mic_capture_facts.py --output-dir build/tests/p2_004_mic_facts_referee_release --cc build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang.exe"
+    },
+    {
+      "evidence": "raw/vm-facts.log",
+      "environment": "Ubuntu 22.04 GCC 11.4 ASan/UBSan, QEMU Cortex-A9 PetaLinux GCC 13.4 ARMhf, target Linux 6.12.40 ARM W=1 Kbuild",
+      "exit_code": 0,
+      "command": "build/arm/p2_004_mic_capture_facts_vm.ps1 -RunId p2004-mic-facts-ps02"
+    }
+  ],
+  "budget_profile_rerun": {
+    "exit_code": 0,
+    "vm_and_target": "raw/vm-budget-profile.log",
+    "vm_command": "build/arm/p2_004_mic_capture_facts_vm.ps1 -RunId p2004-mic-facts-ps03",
+    "generated_header_sha256": "3e2c69a811329196b3d9d82e51ed55caa5054aa7a0780b775c232b3997e2e0e4",
+    "profile_sha256": "627e1ea5dbfacae2b10d05c003464c955a3a63ced2c5cf05ef063febc713566d",
+    "windows": "raw/windows-budget-profile-results.json"
+  },
+  "current_shared_prefix_rerun": {
+    "exit_code": 0,
+    "generated_header_sha256": "2841525314e4dff70734b4b2a24fe99c03570829d319891d5a47b94a511ff3c6",
+    "profile_sha256": "4983ea673cdac97acf159d64f6ef8d963ea5829c19a8623675789e797e2462bb",
+    "vm_and_target": "raw/vm-shared-prefix.log",
+    "vm_command": "build/arm/p2_004_mic_capture_facts_vm.ps1 -RunId p2004-mic-facts-ps04",
+    "windows": "raw/windows-shared-prefix-results.json"
+  }
+}

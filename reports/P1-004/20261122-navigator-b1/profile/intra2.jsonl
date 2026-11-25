@@ -1,0 +1,11 @@
+{"type":"utterance","repeat":1,"id":"0.wav","samples":89784,"sample_rate_hz":16000,"service_ns":12930093495,"decode_calls":9,"transcript":"对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":1,"begin_ns":3326827113592,"end_ns":3328323340069,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":2,"begin_ns":3328340995850,"end_ns":3329739183309,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":3,"begin_ns":3329754661810,"end_ns":3331165389786,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":4,"begin_ns":3331183353036,"end_ns":3332584886504,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":5,"begin_ns":3332600402378,"end_ns":3334019081026,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":6,"begin_ns":3334034711326,"end_ns":3335437167882,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":7,"begin_ns":3335455239312,"end_ns":3336858074246,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":8,"begin_ns":3336873733118,"end_ns":3338276187298,"phase":"input"}
+{"type":"chunk","repeat":1,"id":"0.wav","ordinal":9,"begin_ns":3338301283672,"end_ns":3339735551323,"phase":"flush"}
+{"type":"meta","intra_op":2,"inter_op":1,"sample_rate_hz":16000,"repeats":1,"warmups":0,"init_ns":16557983156,"peak_rss_kib":112772,"os_threads":2}

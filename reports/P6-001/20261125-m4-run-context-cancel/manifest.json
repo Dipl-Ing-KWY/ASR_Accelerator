@@ -1,0 +1,123 @@
+{
+  "task": "P6-001",
+  "submodules": [
+    "M4.S04",
+    "M4.S05"
+  ],
+  "scope": "PS offline worker cancellation seam",
+  "status": "PASS offline sub-item",
+  "snapshot": "SHA-256; no Git metadata in workspace",
+  "requirements": [
+    "M04-TM-004",
+    "M04-TM-005",
+    "M04-TM-006",
+    "M04-TM-007",
+    "M04-TM-201"
+  ],
+  "tests": [
+    "T-RUNTIME-03",
+    "T-RUNTIME-02 regression",
+    "P5-001a regression"
+  ],
+  "sources": {
+    "configs/model_preparation/fixed_projection_reference.json": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4",
+    "docs/spec/00_INTERFACE_CONTRACT.md": "fdd2bb210c6e7ee5cb9081c3e3dd59ecd789882e6e45bd4d9b6deef06523c936",
+    "docs/spec/04_ASR_RUNTIME.md": "9b7e64415ff486824afb8e3cb1b635b13cd5fd78303fc2f43b3d712f881de731",
+    "docs/spec/implementation/04_ASR_RUNTIME_IMPL.md": "224cbc3a3ce65c75c1ca1872452419b3dd3723082113cc8b41da7906e517d6d0",
+    "docs/spec/implementation/M4_INFERENCE_WORKER_FILE.md": "7326b85e1f22998858de45e618a4f0c2ecf97860ec53f9a337a0ba4f1ded0a37",
+    "docs/spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md": "05c58a5dcab15d71e97eca2751125b443c5e175ceb0ed75677cff5ea92a3796f",
+    "docs/spec/implementation/M4_RUN_CONTEXT_CANCEL.md": "19a2784104e708069e47f57a4b0c1d7d6015c3d983e32ef3a8f2cd9d1527cf7e",
+    "docs/verification/TEST_PLAN.md": "14d3328c7590ac346b3c51ee098f37fe15298383c4565f8c37eaa2782aa92606",
+    "model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "ps/app/audio/wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+    "ps/app/audio/wave_queue.h": "95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4",
+    "ps/app/runtime/inference_worker.cc": "bc9fbc575e49ef20ece57f2e844f319d84995deba98e1a849d48b0d6ab31aeb8",
+    "ps/app/runtime/inference_worker.h": "50e8f3787d158057a66b78e9b7145b0a9ad3d80a1fb887a70d45427ff2607e43",
+    "ps/include/asr_fixed_projection_backend.h": "b399a5998ce32a7ed3a1db20a88be08f89885a97213bfd59c317978d9c573cc8",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "ps/ort_custom_op/fixed_projection_op.cc": "45f86061b36c50f50919dd0fbc3c9010316423e7cd87561848a17033dd95d16b",
+    "ps/ort_custom_op/fixed_projection_op.h": "72bdad9bcb860b40ab7ab65c80385adceee7a0554141c8ddd40c4e0cca91a8ce",
+    "ps/pl_hal/host_projection_backend.cc": "db2124c9a683befd7cff05353ec3f4506dd7b3ea01537406ee3e13dcc43d007e",
+    "ps/pl_hal/host_projection_backend.h": "860f680de5d93561458ec94ea7ef1e7436da0e3cbf66185df081a1001faeb906",
+    "ps/pl_hal/job_planner.cc": "73085eaf5efdb5a2ffd5a2b6e59f44660349e5bb4afc01d22861be8dd835b09d",
+    "ps/pl_hal/job_planner.h": "ae2d64c831ce8b8d5ab47417b2b21b527633d787f1b1f454b5078f3273a73567",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "ce43d294b9addf26197ba61e09886c2305ae474ff67e4f80650e51ccdceb35ec",
+    "scripts/verification/run_m4_inference_worker.py": "738eb66761f3924a5a00857861b960912557dbc9c1978bafdf4f312b5b369d93",
+    "scripts/verification/run_p5_001_fixed_projection_backend.py": "f4785d1467cac7d96fa45ccbb2b7217dc3b74121f4c34ef1e78d873a9d2ac99d",
+    "tests/ps_only/preprocessing/audio_test_support.h": "69c934f6123393ff50a34beee4c553a36e532c7373da843be9401f23d9fa1310",
+    "tests/ps_only/runtime/custom_op/make_fixed_projection_backend_fixtures.py": "e2b3baa0b729d7ae581c57eace15b6fef9ea0a80ee6e234d82e9f8f410506174",
+    "tests/ps_only/runtime/custom_op/test_fixed_projection_backend.cc": "938e85702b04c9777ca30bd333c04eccfdfd87940616f82ac5e977d7a2d62e7f",
+    "tests/ps_only/runtime/test_inference_worker.cc": "3fcaf4551fcf760e3d1c2d34c9ad044b30589f6e9ede318418d9f3c24c93ff5b"
+  },
+  "sherpa_inputs": {
+    "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "D:\\Github_Project\\ASR_Accelerator\\reports\\P2-004\\20261125-mic-ps-speech-smoke\\raw\\results.json": "8e10224e7031387ec588795c10e0d79a2755b48ca256e7fe2feecac600f7fbbb",
+    "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\runtime\\test_inference_worker_sherpa.cc": "46ba7e024b85b9953fc546fee7f77333aa1078d316f1b4d10b9da0466aebdd39",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\sherpa-onnx-v1.12.40-win-x64-shared-MD-Release-no-tts-lib\\lib\\sherpa-onnx-c-api.dll": "cb73b137e5eb02cc85b73b785fbf894341ddb2abc59b123668aa2607c99979dd",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\sherpa-onnx-v1.12.40-win-x64-shared-MD-Release-no-tts-lib\\lib\\onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\sherpa-onnx-v1.12.40-win-x64-shared-MD-Release-no-tts-lib\\lib\\onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2\\sherpa-onnx\\c-api\\c-api.h": "437b1279047877167d8fadc74a60d47f3df514d703fdac1c1b6851da9bc2fdb4",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p2_004_mic_recorded_speech_run02\\sample-1\\replay.f32le": "01ff703d9fe09d439ec8959ffbdc5e70d254ba89c5f2a3815e31a7dca8d24ec9",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p2_004_mic_recorded_speech_run02\\sample-2\\replay.f32le": "2213a81bca13e45c8a46890cdbb2f51b17aa4ceff0794cf8d221238056c29fe3"
+  },
+  "ort_runtime": {
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+  },
+  "commands": [
+    {
+      "environment": "Windows Clang 22.1.8 with original Zipformer Sherpa C API and independent mock",
+      "command": "scripts/verification/run_m4_inference_worker.py (step argv in evidence)",
+      "evidence": "raw/m4-windows-results.json",
+      "exit_code": 0,
+      "expected": "PASS"
+    },
+    {
+      "environment": "Ubuntu GCC 11.4 ASan/UBSan, PetaLinux GCC 13.4 ARMhf on QEMU Cortex-A9",
+      "command": "build/arm/m4_inference_worker_vm.ps1 -RunId m4-run-wake-ps01",
+      "evidence": "raw/m4-vm-worker.log",
+      "exit_code": 0,
+      "expected": "PASS"
+    },
+    {
+      "environment": "Windows ONNX Runtime 1.24.4 and synthetic host projection backend",
+      "command": "scripts/verification/run_p5_001_fixed_projection_backend.py (step argv in evidence)",
+      "evidence": "raw/p5-windows-results.json",
+      "exit_code": 0,
+      "expected": "PASS"
+    },
+    {
+      "environment": "ONNX Runtime 1.24.4 ARMhf on QEMU Cortex-A9 and synthetic host projection backend",
+      "command": "build/arm/p5_001_fixed_projection_vm.ps1 -RunId m4-run-wake-p5-arm01 -HostRun build/tests/m4_run_wake_p5_windows",
+      "evidence": "raw/p5-ort-a9-run.log",
+      "exit_code": 0,
+      "expected": "PASS"
+    },
+    {
+      "environment": "Windows Clang 22.1.8, build-only mutation",
+      "command": "raw/missing-notify.json -> compile, execute",
+      "evidence": "raw/missing-notify.json",
+      "exit_code": 1,
+      "expected": "assertion failure"
+    }
+  ],
+  "raw": {
+    "raw/m4-vm-worker.log": "2d543a0f9c70179e5c8607a3635c3f7e9a331f2fbe27b088d8507e91022b6c29",
+    "raw/m4-windows-mock.log": "38e3a10171dd91a210d81a86cb8faf77483400408601c1f690d979f086316a9d",
+    "raw/m4-windows-results.json": "e2a3c968200d90cd8f9b3e7036d8493b248d32a46b90731a4244308708bdd7eb",
+    "raw/m4_inference_worker_vm.ps1": "7c16309f86343b80360bd9fe0441d70e62535d7f8d0213b51cf0030d93f6ecf0",
+    "raw/missing-notify.json": "d5ff2a35f3b7b32ab23ac5f18d26deabd68b5e994531bab3f61c06660c1169b3",
+    "raw/p5-ort-a9-run.log": "1de66a1e7ce270bd25a632557bf14adaac868b530466a317518f087d86741540",
+    "raw/p5-windows-results.json": "a3715647bb9d0320ba9fde93453eb25b5d671a1aac55370142cea0d2846ff560",
+    "raw/p5-windows-test.log": "194556651aa6dc970be6382d22fdfa2a373f999645bcc14912e08625b1f1e438",
+    "raw/p5_001_fixed_projection_vm.ps1": "1242c1ddcea50cd14fb713af717a1c64272e7e67682fea0be1d00efa1d403d35",
+    "raw/sherpa_sample_1.log": "89353754197ea52b027c42e4303950ca3a313c1eafcac546aca13488c5deb09c",
+    "raw/sherpa_sample_2.log": "aba3755382554bbc4f6b32a0d05cd33c0edc989003b7f370971bbde8ba4482f8"
+  },
+  "pending": [
+    "production worker-to-fixed-projection ORT Run binding",
+    "real M5/DMA wait cancellation and safe drain/isolation",
+    "physical microphone and end-to-end deployment"
+  ]
+}

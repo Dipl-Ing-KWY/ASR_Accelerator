@@ -1,0 +1,354 @@
+{
+  "status": "PASS",
+  "argv": [
+    "scripts/verification/run_m2_sherpa_pc_bridge.py",
+    "--model-dir",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "--fleurs-dir",
+    "build/host/m3_source_bootstrap/fleurs-fetch-check",
+    "--output-dir",
+    "reports/P1-002/20261118-pc-asr-baseline",
+    "--cxx",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe"
+  ],
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "started_utc": "2026-11-18T21:32:29.986857+00:00",
+  "cwd": "D:\\Github_Project\\ASR_Accelerator",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "machine": "AMD64",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "sherpa_onnx": "1.12.40",
+  "profile": {
+    "scope": "Windows x64 PC, original graph, deployable=false",
+    "sherpa_version": "1.12.40",
+    "decode_method": "greedy_search",
+    "threads": 1,
+    "endpoint_detection": false,
+    "waveform_chunk_ms": 100,
+    "tail_padding_ms": 660,
+    "m2_bridge_max_abs_error": 2e-06,
+    "feature_config": {
+      "sample_rate_hz": 16000,
+      "mel_bins": 80,
+      "frame_length_ms": 25,
+      "frame_shift_ms": 10,
+      "dither": 0,
+      "low_frequency_hz": 20,
+      "high_frequency_hz": 7600,
+      "snip_edges": false,
+      "window_type": "povey",
+      "tail_policy": "660ms_zero_then_input_finished",
+      "implementation_id": "sherpa-onnx-1.12.40-online-fbank"
+    },
+    "fleurs": {
+      "dataset": "google/fleurs",
+      "license": "CC-BY-4.0",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "locale": "cmn_hans_cn",
+      "split": "test",
+      "tsv_sha256": "5734461648f816181d7dab5fc79204b18c4b9bc2cd5138225b25c72d18385d21",
+      "archive_prefix_bytes": 8388608,
+      "archive_prefix_sha256": "24d913e71f8c291c48dfbd2353f543d4f15c867fcf1c671012e989cd19713741",
+      "samples": {
+        "10026684690566417990.wav": "a72c0b59fdba80850552af7991de07f9f4940846d2d70f0890eeb153c40f164b",
+        "10040380210557600780.wav": "b39d2c84aefada280b73a9ab439726d370d45e5a75bd05f0a90153288ea4561b",
+        "10048525650290665384.wav": "aeb95366f4907daf8797d66797c87f6e002f10704e78e87a0c4b4521756a1616",
+        "10053956375630517392.wav": "d1274fd5e5ce0029473faa0df42bd714094428b853029d6f6c64ffd3f36a8afe",
+        "10056338555786085046.wav": "7cc0e10d7c4ad3297d1803ac968c996a747117edd75a6cec59e485a93bbe0fe9",
+        "10073099671796350432.wav": "e07c342ae53173bec1c3d5f534073fa6368713f76e7b5ab9497b015b1020167f",
+        "10081186303620187437.wav": "379999ca5e729d35f81b0d62087e78f23481e0eb47bf8aca2c66208e90a072ce",
+        "10104380129516909856.wav": "cd509460412479ebc989b962938881b47aad636eca388e890e3fd219e999b60d"
+      }
+    }
+  },
+  "test_ids": [
+    "T-MODEL-01",
+    "T-PRE-01",
+    "T-PRE-02"
+  ],
+  "requirement_ids": [
+    "M03-IF-001",
+    "M03-FR-001",
+    "M02-IF-001",
+    "M02-IF-002",
+    "M02-NUM-001",
+    "M02-TM-003",
+    "M02-TM-005"
+  ],
+  "submodule_ids": [
+    "M3.S01",
+    "M3.S02",
+    "M2.S01",
+    "M2.S02",
+    "M2.S03",
+    "M2.S04",
+    "M2.S05",
+    "M2.S06"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\build\\fetch_sherpa_resample.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-static",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\src\\sherpa_resample_5572246",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\audio_frontend.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\audio_epoch_coordinator.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\pcm_normalizer.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\period_ingest.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\stream_resampler.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\wave_queue.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\feature_contract.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\src\\sherpa_resample_5572246\\sherpa-onnx\\csrc\\resample.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\audio\\m2_sherpa_waveform.cpp",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-pc-asr-baseline\\raw\\m2_sherpa_waveform.exe"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-pc-asr-baseline\\raw\\m2_sherpa_waveform.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-pc-asr-baseline\\raw\\input.pcm32le",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-pc-asr-baseline\\raw\\frontend.f32le",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-pc-asr-baseline\\raw\\feature_manifest.txt",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-pc-asr-baseline\\raw\\feature_effective.txt"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "model_source": {
+    "model_id": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "lock_sha256": "6554ab0c4cc2810c8b5e129ee49fee84105cf36f9590c3088d763ee5afef021d",
+    "files": {
+      "bbpe.model": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+      "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "test_wavs/0.wav": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "test_wavs/1.wav": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "test_wavs/8k.wav": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde"
+    }
+  },
+  "onnx_feature_input": [
+    "N",
+    77,
+    80
+  ],
+  "sha256": {
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "p1_pc_baseline.json": "6cb60f3aeffa94c721765e6ae396c40c16ab8b51d83aa918af19696cda41310d"
+  },
+  "effective_feature_config": {
+    "sample_rate_hz": 16000,
+    "mel_bins": 80,
+    "frame_length_ms": 25,
+    "frame_shift_ms": 10,
+    "dither": 0.0,
+    "low_frequency_hz": 20.0,
+    "high_frequency_hz": 7600.0,
+    "snip_edges": false,
+    "window_type": "povey",
+    "tail_policy": "660ms_zero_then_input_finished",
+    "implementation_id": "sherpa-onnx-1.12.40-online-fbank"
+  },
+  "source_sha256": {
+    "ps/app/audio/audio_frontend.cc": "cf4650e7171356026ee05866b3353119e7c12af013109659ed3865a589639caa",
+    "ps/app/audio/audio_epoch_coordinator.cc": "c877735fd1a74272347f2151b524973aea2ca2fbb57ba38e729199803294c5a9",
+    "ps/app/audio/pcm_normalizer.cc": "84dea331e4e2e1add249e6f6824b6704433e1e85c8c58e0943172186f5c70a08",
+    "ps/app/audio/period_ingest.cc": "74520df2189e6c7bc55c38c5fa7f68ee4a84b5b85d0f5b8e892e715c0a202cdf",
+    "ps/app/audio/stream_resampler.cc": "31de53ccba3e7b8a3ffccf2f26110b101b10d68b4440db71a3aa73ef80a2cc7d",
+    "ps/app/audio/wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+    "ps/app/audio/feature_contract.cc": "c66325d9f9c543640373320226f9970560d087dc791552fd2e1eb2536009966a",
+    "ps/app/audio/audio_epoch_coordinator.h": "fd86bc6c6fd8f1b034b4c9f8ffe225af79bae53708888fe0bf9218a5d016bc90",
+    "ps/app/audio/audio_frontend.h": "578f68cb5422b6845026cd328b677cc2d734999a5cd0efea0bdf9aace2e6a07a",
+    "ps/app/audio/audio_profile_manager.h": "37bf3fdb91b43ba53c07f2bc9bd113d4ae2d2881b933da7d9653dbca2bfc0527",
+    "ps/app/audio/feature_contract.h": "069f561f1de1862c79aa2669629f6717590cf327b4ce34ef1446183e345ce6f6",
+    "ps/app/audio/pcm_normalizer.h": "1b8ccfdc657775ffe20168910b3ef7f85a8204700e6b9c5472fcdb61c0c2a53e",
+    "ps/app/audio/period_ingest.h": "8bb73a9d96a26718e3c37f859d5b8be9ab035a4f851097c7bef40646ac6fea77",
+    "ps/app/audio/stream_resampler.h": "f55a87395ab876b741a682c758ed554a409a76306e351efa58f8b45e9a9aa1b4",
+    "ps/app/audio/wave_queue.h": "95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "tests/audio/m2_sherpa_waveform.cpp": "97d7658de486d2708b4862e98e948b2952604e86ecbc4bec5eac6d3d9d966ac5",
+    "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.cc": "c9254951a732cd421f4bcb301598f744c811913b341812ea8d4a51405013209a",
+    "scripts/verification/run_m2_sherpa_pc_bridge.py": "79a99d92f96966f133cce96eb9289dd2d6f066df226f2eadf97580cda1104f05"
+  },
+  "demo": {
+    "0.wav": {
+      "text": "对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢",
+      "decode_steps": 9,
+      "seconds": 0.2878513999967254,
+      "audio_seconds": 5.6115,
+      "tail_padding_samples": 10560,
+      "sample_rate": 16000,
+      "samples": 89784,
+      "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250"
+    },
+    "1.wav": {
+      "text": "重点呢想谈三个问题首先呢就是这一轮全球金融动荡的表现",
+      "decode_steps": 8,
+      "seconds": 0.26334729999507545,
+      "audio_seconds": 5.1530625,
+      "tail_padding_samples": 10560,
+      "sample_rate": 16000,
+      "samples": 82449,
+      "sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d"
+    },
+    "8k.wav": {
+      "text": "深入的分析这一次全球金融动荡背后的根源",
+      "decode_steps": 7,
+      "seconds": 0.21957819999806816,
+      "audio_seconds": 4.524375,
+      "tail_padding_samples": 5280,
+      "sample_rate": 8000,
+      "samples": 36195,
+      "sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde"
+    }
+  },
+  "m2_bridge": {
+    "text": "深入的分析这一次全球金融动荡背后的根源",
+    "decode_steps": 7,
+    "seconds": 0.230223799997475,
+    "audio_seconds": 4.524375,
+    "tail_padding_samples": 10560,
+    "source_samples": 36195,
+    "model_samples": 72390,
+    "waveform_sha256": "2bc2cab628a7adc757f19d73e2f63cd631004be18989aff9deceb7dc754205e8",
+    "max_abs_error": 1.122310601675558e-07,
+    "max_abs_error_limit": 2e-06
+  },
+  "fleurs": {
+    "examples": [
+      {
+        "text": "这并不是告别这是一个篇章的结束也是新篇章的开始",
+        "decode_steps": 17,
+        "seconds": 0.5364793999979156,
+        "audio_seconds": 10.38,
+        "tail_padding_samples": 10560,
+        "name": "10026684690566417990.wav",
+        "utterance_id": "1906",
+        "reference": "这 并 不 是 告 别 这 是 一 个 篇 章 的 结 束 也 是 新 篇 章 的 开 始",
+        "reference_chars": 23,
+        "edits": 0
+      },
+      {
+        "text": "盖甲等元素属于金属银合金等元素当然也是金属",
+        "decode_steps": 13,
+        "seconds": 0.33837380000477424,
+        "audio_seconds": 8.28,
+        "tail_padding_samples": 10560,
+        "name": "10040380210557600780.wav",
+        "utterance_id": "2006",
+        "reference": "钙 钾 等 元 素 属 于 金 属 银 和 金 等 元 素 当 然 也 是 金 属",
+        "reference_chars": 21,
+        "edits": 3
+      },
+      {
+        "text": "敲下垂直净空十五米但项目于二零一一年八月完工但直到二零一七年三月才开始通车",
+        "decode_steps": 22,
+        "seconds": 0.5508981999955722,
+        "audio_seconds": 13.86,
+        "tail_padding_samples": 10560,
+        "name": "10048525650290665384.wav",
+        "utterance_id": "1883",
+        "reference": "桥 下 垂 直 净 空 15 米 该 项 目 于 2011 年 8 月 完 工 但 直 到 2017 年 3 月 才 开 始 通 车",
+        "reference_chars": 37,
+        "edits": 14
+      },
+      {
+        "text": "适当使用博客可以使学生变得更善于分析和进行思辨通过积极回忆网络材料学生们可以在他人的文章的上下文语金中找到自己的立场并能够针对特定问题提出自己的观点二零零二",
+        "decode_steps": 24,
+        "seconds": 0.7313223000019207,
+        "audio_seconds": 15.42,
+        "tail_padding_samples": 10560,
+        "name": "10053956375630517392.wav",
+        "utterance_id": "1852",
+        "reference": "适 当 使 用 博 客 可 以 使 学 生 变 得 更 善 于 分 析 和 进 行 思 辨 通 过 积 极 回 应 网 络 材 料 学 生 们 可 以 在 他 人 文 章 的 上 下 文 语 境 中 找 到 自 己 的 立 场 并 能 够 针 对 特 定 问 题 提 出 自 己 的 观 点 oravec 2002",
+        "reference_chars": 83,
+        "edits": 13
+      },
+      {
+        "text": "科学家们可以得出结论暗物指对其他暗物指的影响方式与普通物质相同",
+        "decode_steps": 20,
+        "seconds": 0.604402700002538,
+        "audio_seconds": 12.9,
+        "tail_padding_samples": 10560,
+        "name": "10056338555786085046.wav",
+        "utterance_id": "1734",
+        "reference": "科 学 家 们 可 以 得 出 结 论 暗 物 质 对 其 他 暗 物 质 的 影 响 方 式 与 普 通 物 质 相 同",
+        "reference_chars": 31,
+        "edits": 2
+      },
+      {
+        "text": "大多数现在科研望远镜都是巨型设施位于大<unk> 大起条件优量的偏远地区",
+        "decode_steps": 22,
+        "seconds": 0.6582368000017595,
+        "audio_seconds": 13.74,
+        "tail_padding_samples": 10560,
+        "name": "10073099671796350432.wav",
+        "utterance_id": "1890",
+        "reference": "大 多 数 现 代 科 研 望 远 镜 都 是 巨 型 设 施 位 于 大 气 条 件 优 良 的 偏 远 地 区",
+        "reference_chars": 29,
+        "edits": 9
+      },
+      {
+        "text": "一九六三年大建成后季节性洪水被控制住了沉积物不再冲散到河流里",
+        "decode_steps": 24,
+        "seconds": 0.6422005999993416,
+        "audio_seconds": 15.18,
+        "tail_padding_samples": 10560,
+        "name": "10081186303620187437.wav",
+        "utterance_id": "1721",
+        "reference": "1963 年 大 坝 建 成 后 季 节 性 洪 水 被 控 制 住 了 沉 积 物 不 再 冲 散 到 河 流 里",
+        "reference_chars": 31,
+        "edits": 5
+      },
+      {
+        "text": "他的城下额上布满了七十多颗提万里的牙齿上额上还有一排这意味着任何与他相遇的东西都无路可逃",
+        "decode_steps": 24,
+        "seconds": 0.5811984000029042,
+        "audio_seconds": 15.46,
+        "tail_padding_samples": 10560,
+        "name": "10104380129516909856.wav",
+        "utterance_id": "1869",
+        "reference": "它 的 长 下 颚 上 布 满 了 70 多 颗 剃 刀 般 锋 利 的 牙 齿 上 颚 上 还 有 一 排 这 意 味 着 任 何 与 它 相 遇 的 东 西 都 无 路 可 逃",
+        "reference_chars": 46,
+        "edits": 12
+      }
+    ],
+    "reference_chars": 301,
+    "edits": 58,
+    "cer": 0.19269102990033224,
+    "audio_seconds": 105.22,
+    "seconds": 4.643112200006726,
+    "rtf": 0.044127658239942275
+  },
+  "finished_utc": "2026-11-18T21:32:43.760797+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,6 @@
+Tool: Icarus Verilog iverilog.exe (D:\iverilog\bin\iverilog.exe)
+Command: iverilog -g2012 -s m7_projection_feed_overlap -o build/pl/m7_projection_feed_overlap.vvp model/prepared/20261123-navigator-8x8-reference/reference_constants.sv pl/rtl/dataflow/operand_reader.sv pl/rtl/dataflow/m7_projection_feed_overlap.sv
+RTL_SHA256=5bf6f923914800d3d33cf44f93d3070d2c5e74d241331f4a23eb50c8dc92a6ee
+SPEC_SHA256=910074899f82d5c4b11f0b15d1fc09c67bfb07338deb73ed0dda940df01431f5
+Compiler output:
+EXIT_CODE=0

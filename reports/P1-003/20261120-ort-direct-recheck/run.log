@@ -1,0 +1,4 @@
+deployable=false sha256=ae4908b7f699fbbd9e6bbdc566fd35c92fdeb6a64c1db63c2cb0b6c987f922aa path=D:\Github_Project\ASR_Accelerator\reports\P1-003\20261120-ort-direct-recheck\raw\add_one.onnx
+unregistered: expected session failure: Load model from D:\Github_Project\ASR_Accelerator\reports\P1-003\20261120-ort-direct-recheck\raw/add_one.onnx failed:Fatal error: asr.poc:AddOne(-1) is not a registered function/op
+registered: PASS, 2 runs and 8 values; compute count=2
+PASS: non-deployable host ORT test (not sherpa/ARM32 acceptance)

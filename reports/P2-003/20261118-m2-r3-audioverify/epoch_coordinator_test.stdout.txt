@@ -1,0 +1,1 @@
+PASS M2.S05: ACK/stop both orders, stale identity rejection, READY gate/retry, duplicate reset, EOF/reset priority

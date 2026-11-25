@@ -1,0 +1,412 @@
+{
+  "1": {
+    "trace": "ort-intra1_2018-03-09_13-29-26.json",
+    "providers": {
+      "CPUExecutionProvider": 34074
+    },
+    "unique_nodes": 3786,
+    "calls": 34074,
+    "duration_us": 12916718,
+    "sample_count": 89784,
+    "top_ops": [
+      [
+        "Conv",
+        {
+          "calls": 486,
+          "duration_us": 3763021
+        }
+      ],
+      [
+        "DynamicQuantizeMatMul",
+        {
+          "calls": 1638,
+          "duration_us": 3035477
+        }
+      ],
+      [
+        "Log",
+        {
+          "calls": 576,
+          "duration_us": 1179597
+        }
+      ],
+      [
+        "Sub",
+        {
+          "calls": 2520,
+          "duration_us": 578664
+        }
+      ],
+      [
+        "Add",
+        {
+          "calls": 3492,
+          "duration_us": 498859
+        }
+      ],
+      [
+        "Slice",
+        {
+          "calls": 2646,
+          "duration_us": 437736
+        }
+      ],
+      [
+        "Exp",
+        {
+          "calls": 576,
+          "duration_us": 415130
+        }
+      ]
+    ],
+    "top_nodes": [
+      {
+        "name": "/pointwise_conv1/Conv",
+        "node_index": "65",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 812135,
+        "mean_duration_us": 90237.22222222222,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              128,
+              32,
+              19
+            ]
+          },
+          {
+            "float": [
+              384,
+              128,
+              1,
+              1
+            ]
+          },
+          {
+            "float": [
+              384
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/pointwise_conv2/Conv",
+        "node_index": "84",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 802319,
+        "mean_duration_us": 89146.55555555556,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              384,
+              32,
+              19
+            ]
+          },
+          {
+            "float": [
+              128,
+              384,
+              1,
+              1
+            ]
+          },
+          {
+            "float": [
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/Conv",
+        "node_index": "63",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 713185,
+        "mean_duration_us": 79242.77777777778,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              128,
+              38,
+              19
+            ]
+          },
+          {
+            "float": [
+              128,
+              1,
+              7,
+              7
+            ]
+          },
+          {
+            "float": [
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/conv/conv.7/Conv",
+        "node_index": "47",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 668381,
+        "mean_duration_us": 74264.55555555556,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              32,
+              37,
+              39
+            ]
+          },
+          {
+            "float": [
+              128,
+              32,
+              3,
+              3
+            ]
+          },
+          {
+            "float": [
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/activation/Log",
+        "node_index": "80",
+        "op_name": "Log",
+        "calls": 9,
+        "duration_us": 324312,
+        "mean_duration_us": 36034.666666666664,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              384,
+              32,
+              19
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2": {
+    "trace": "ort-intra2_2018-03-09_13-29-59.json",
+    "providers": {
+      "CPUExecutionProvider": 34074
+    },
+    "unique_nodes": 3786,
+    "calls": 34074,
+    "duration_us": 10657438,
+    "sample_count": 89784,
+    "top_ops": [
+      [
+        "DynamicQuantizeMatMul",
+        {
+          "calls": 1638,
+          "duration_us": 2197195
+        }
+      ],
+      [
+        "Conv",
+        {
+          "calls": 486,
+          "duration_us": 1984869
+        }
+      ],
+      [
+        "Log",
+        {
+          "calls": 576,
+          "duration_us": 829614
+        }
+      ],
+      [
+        "Sub",
+        {
+          "calls": 2520,
+          "duration_us": 621407
+        }
+      ],
+      [
+        "Add",
+        {
+          "calls": 3492,
+          "duration_us": 614738
+        }
+      ],
+      [
+        "Slice",
+        {
+          "calls": 2646,
+          "duration_us": 544391
+        }
+      ],
+      [
+        "Mul",
+        {
+          "calls": 2691,
+          "duration_us": 401085
+        }
+      ]
+    ],
+    "top_nodes": [
+      {
+        "name": "/pointwise_conv1/Conv",
+        "node_index": "65",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 429206,
+        "mean_duration_us": 47689.555555555555,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              128,
+              32,
+              19
+            ]
+          },
+          {
+            "float": [
+              384,
+              128,
+              1,
+              1
+            ]
+          },
+          {
+            "float": [
+              384
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/pointwise_conv2/Conv",
+        "node_index": "84",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 409292,
+        "mean_duration_us": 45476.88888888889,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              384,
+              32,
+              19
+            ]
+          },
+          {
+            "float": [
+              128,
+              384,
+              1,
+              1
+            ]
+          },
+          {
+            "float": [
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/Conv",
+        "node_index": "63",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 362468,
+        "mean_duration_us": 40274.22222222222,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              128,
+              38,
+              19
+            ]
+          },
+          {
+            "float": [
+              128,
+              1,
+              7,
+              7
+            ]
+          },
+          {
+            "float": [
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/conv/conv.7/Conv",
+        "node_index": "47",
+        "op_name": "Conv",
+        "calls": 9,
+        "duration_us": 339020,
+        "mean_duration_us": 37668.88888888889,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              32,
+              37,
+              39
+            ]
+          },
+          {
+            "float": [
+              128,
+              32,
+              3,
+              3
+            ]
+          },
+          {
+            "float": [
+              128
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/activation/Log",
+        "node_index": "80",
+        "op_name": "Log",
+        "calls": 9,
+        "duration_us": 163982,
+        "mean_duration_us": 18220.222222222223,
+        "input_type_shape": [
+          {
+            "float": [
+              1,
+              384,
+              32,
+              19
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

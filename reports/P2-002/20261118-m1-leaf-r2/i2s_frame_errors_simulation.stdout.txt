@@ -1,0 +1,3 @@
+PASS I2S early LRCK frame error after already completed sample
+PASS I2S late LRCK frame error after already completed sample
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:485: $finish called at 176000 (1ps)

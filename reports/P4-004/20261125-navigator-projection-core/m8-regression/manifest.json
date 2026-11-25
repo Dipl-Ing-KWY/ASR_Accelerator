@@ -1,0 +1,572 @@
+{
+  "status": "PASS",
+  "argv": [
+    "scripts/verification/run_m8_systolic_tests.py",
+    "--output-dir",
+    "reports/P4-004/20261125-navigator-projection-core/m8-regression"
+  ],
+  "environment": "Windows-10-10.0.26200-SP0",
+  "started_utc": "2026-11-25T11:44:59.173358+00:00",
+  "profile": {
+    "profile_id": "m8-os-systolic-synthetic-v1",
+    "deployable": false,
+    "arith_cfg": 0,
+    "raw_operand_bits": 8,
+    "centered_operand_bits": 9,
+    "acc_width": 32,
+    "max_slice_k": 64,
+    "max_total_k": 4096,
+    "shapes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "seeds": [
+      17,
+      73,
+      341
+    ],
+    "budget_check": {
+      "rows": 2,
+      "cols": 3,
+      "max_slice_k": 8,
+      "max_total_k": 8,
+      "seed": 17
+    },
+    "synthesis": {
+      "rows": 4,
+      "cols": 4,
+      "part": "xc7z020clg400-2",
+      "constraint_period_ns": 10
+    }
+  },
+  "profile_sha256": "f70fab0bcc596ecf5b1fa5ef38b42be1eb2b19f2dd2555299cfbf2fcf9f0c392",
+  "deployable": false,
+  "submodule_ids": [
+    "M8.S01",
+    "M8.S02",
+    "M8.S03",
+    "M8.S04",
+    "M8.S05",
+    "M8.S06"
+  ],
+  "test_ids": [
+    "T-COMPUTE-01",
+    "T-COMPUTE-02",
+    "T-COMPUTE-03"
+  ],
+  "requirement_ids": [
+    "M00-IF-014",
+    "M08-NUM-002",
+    "M08-NUM-003",
+    "M08-NUM-005",
+    "M08-NUM-006",
+    "M08-TM-001",
+    "M08-TM-002",
+    "M08-TM-003",
+    "M08-ERR-001"
+  ],
+  "steps": [
+    {
+      "name": "iverilog_version",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-V"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/iverilog_version.log",
+      "sha256": "afe39246ebea2fc44b4de97450548f6e0b4281f87666efc2d35d2cf11968b282"
+    },
+    {
+      "name": "m8_1x1_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=1",
+        "-Ptb_systolic.N_COLS=1",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_1x1_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_1x1_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_1x1_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_17.log",
+      "sha256": "8107695d5cdd175628d70a7a1dc8c411700dc46ef6ea944b7f6a886adedf8184"
+    },
+    {
+      "name": "m8_1x1_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=1",
+        "-Ptb_systolic.N_COLS=1",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_1x1_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_1x1_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_1x1_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_73.log",
+      "sha256": "038e1aba90bb8c7981871b299a8ce8dc84c137e6d69d313f51e72965a729c503"
+    },
+    {
+      "name": "m8_1x1_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=1",
+        "-Ptb_systolic.N_COLS=1",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_1x1_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_1x1_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_1x1_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_341.log",
+      "sha256": "2d9fce26c45b080bafaed6233424b3655eafec576af1a1156a828227a5603fea"
+    },
+    {
+      "name": "m8_2x2_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=2",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x2_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x2_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x2_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_17.log",
+      "sha256": "2cc4aad41a4fd905e6cae54d182e6c015d02b0f45a2651e2e3a2d5bb565a4f2a"
+    },
+    {
+      "name": "m8_2x2_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=2",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x2_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x2_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x2_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_73.log",
+      "sha256": "b5268b1a137c9693728b6e721f8aa8ecebd96cba5b7a455667c4d3a42abdfad2"
+    },
+    {
+      "name": "m8_2x2_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=2",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x2_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x2_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x2_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_341.log",
+      "sha256": "6f6dca3fdbb6b518c41dab4d942c931497b40e45b75dd000e6ef476f61254778"
+    },
+    {
+      "name": "m8_2x3_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x3_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x3_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x3_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_17.log",
+      "sha256": "c7fb3e04daa71bee693e1aed2b27b19025d1ea3086d4fe1452bbae14ce3d9e2b"
+    },
+    {
+      "name": "m8_2x3_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x3_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x3_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x3_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_73.log",
+      "sha256": "9aa5fd118a5416067acd183190c5c50b9e5fd6d5fe55bdabba207a5c79acf0a6"
+    },
+    {
+      "name": "m8_2x3_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x3_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x3_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_2x3_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_341.log",
+      "sha256": "d6f799091a9254f55afe27aaa7750279d66d9f0ab9f29553bc564a9c95d4270f"
+    },
+    {
+      "name": "m8_4x4_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=4",
+        "-Ptb_systolic.N_COLS=4",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_4x4_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_4x4_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_4x4_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_17.log",
+      "sha256": "4263e0ac940c1627b385c5f754953527d3ebcc8ba143fc8cfe09764715bb1461"
+    },
+    {
+      "name": "m8_4x4_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=4",
+        "-Ptb_systolic.N_COLS=4",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_4x4_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_4x4_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_4x4_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_73.log",
+      "sha256": "75f94658f964f291699a10f48ef7328b9376b9e08e09a8e1e8a07d18998190f0"
+    },
+    {
+      "name": "m8_4x4_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=4",
+        "-Ptb_systolic.N_COLS=4",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_4x4_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_4x4_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_4x4_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_341.log",
+      "sha256": "e59f8c9f1a68c0b1283f31a98b0e833ded0414427cb7986d59a85de56c9e4557"
+    },
+    {
+      "name": "m8_total_k_budget_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=8",
+        "-Ptb_systolic.MAX_TOTAL_K=8",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_total_k_budget.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_total_k_budget_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_total_k_budget",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw\\m8_total_k_budget.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\m8-regression\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_total_k_budget.log",
+      "sha256": "0625b88b98d43bb272c1608b39e353ce7418cce9bc83b82c4faefa366a1c0afb"
+    }
+  ],
+  "source_sha256": {
+    "pl/rtl/compute/compute_engine_top.sv": "b21c09bc1218de6ee18335a9600b860d6e2afb4ad5a7b48ba7a0546d4eb5ee4f",
+    "pl/rtl/compute/systolic_array.sv": "281b0ff7932bce3e3472dbb7997bf846ac0bf0c4960c29fec670c6a21ddab5ec",
+    "pl/tb/compute/tb_systolic.sv": "983421809503f91c07134ace54912f0a979a66a477f9231f0bdfa6c5da3ee56d",
+    "scripts/build/synth_m8_systolic.tcl": "c1c3ba2d31b4c737b1083a9b32934be619688c61738e7d49b541fa85e514eebd",
+    "scripts/verification/run_m8_systolic_tests.py": "f3dceb3a86645151ff8e3ae5a0ba6d065133103c92f57e0d24cb829cead50176"
+  },
+  "simulation_variants": 13,
+  "finished_utc": "2026-11-25T11:45:01.410966+00:00"
+}

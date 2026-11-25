@@ -1,0 +1,118 @@
+// Generated from m6_control_synthetic.json, SHA-256 5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919.
+package m6_control_params_pkg;
+    localparam logic [31:0] IP_ID = 32'h4d365359;
+    localparam logic [31:0] ABI_VERSION = 32'h80000001;
+    localparam logic [31:0] BUILD_ID = 32'hf6000001;
+    localparam logic [31:0] CONFIG_ID = 32'hf6000301;
+    localparam logic [31:0] COUNT_MAX = 32'hffffffff;
+    localparam logic [31:0] STREAM_KEEP_WIDTH = 32'h00000008;
+    localparam logic [31:0] L_VALIDATE = 32'h00000002;
+    localparam logic [31:0] MAX_IN_PACKET_BYTES = 32'h00000015;
+    localparam logic [31:0] MAX_OUT_PACKET_BYTES = 32'h0000000d;
+    localparam logic [31:0] CMD_START = 32'h00000001;
+    localparam logic [31:0] CMD_ABORT = 32'h00000002;
+    localparam logic [31:0] STATUS_BUSY = 32'h00000001;
+    localparam logic [31:0] STATUS_DONE = 32'h00000002;
+    localparam logic [31:0] STATUS_ERROR = 32'h00000004;
+    localparam logic [31:0] STATUS_ABORTED = 32'h00000008;
+    localparam logic [31:0] IRQ_DONE = 32'h00000001;
+    localparam logic [31:0] IRQ_ERROR = 32'h00000002;
+    localparam logic [31:0] IRQ_ABORTED = 32'h00000004;
+    localparam logic [31:0] ERR_NONE = 32'h00000000;
+    localparam logic [31:0] ERR_SELECTION = 32'h00000001;
+    localparam logic [31:0] ERR_EXPECT_IN = 32'h00000002;
+    localparam logic [31:0] ERR_EXPECT_OUT = 32'h00000003;
+    localparam logic [31:0] ERR_RSP_TAG = 32'h00000004;
+    localparam logic [31:0] ERR_RSP_IN = 32'h00000005;
+    localparam logic [31:0] ERR_RSP_OUT = 32'h00000006;
+    localparam logic [31:0] ERR_IN_OVERFLOW = 32'h00000007;
+    localparam logic [31:0] ERR_OUT_OVERFLOW = 32'h00000008;
+    localparam logic [31:0] ERR_CYCLE_OVERFLOW = 32'h00000009;
+    localparam logic [31:0] ERR_M7_UNKNOWN = 32'h0000000a;
+    localparam logic [31:0] ERR_UNEXPECTED_RSP = 32'h0000000b;
+    localparam logic [31:0] ERR_M7_INPUT = 32'h00000100;
+    localparam logic [31:0] ERR_M7_COMPUTE = 32'h00000200;
+    localparam logic [31:0] ERR_M7_OUTPUT = 32'h00000300;
+    localparam logic [31:0] REG_IP_ID = 32'h00000000;
+    localparam logic [31:0] MASK_IP_ID = 32'hffffffff;
+    localparam logic [31:0] RESET_IP_ID = 32'h4d365359;
+    localparam logic [31:0] REG_ABI_VERSION = 32'h00000004;
+    localparam logic [31:0] MASK_ABI_VERSION = 32'hffffffff;
+    localparam logic [31:0] RESET_ABI_VERSION = 32'h80000001;
+    localparam logic [31:0] REG_BUILD_ID = 32'h00000008;
+    localparam logic [31:0] MASK_BUILD_ID = 32'hffffffff;
+    localparam logic [31:0] RESET_BUILD_ID = 32'hf6000001;
+    localparam logic [31:0] REG_CONFIG_ID = 32'h0000000c;
+    localparam logic [31:0] MASK_CONFIG_ID = 32'hffffffff;
+    localparam logic [31:0] RESET_CONFIG_ID = 32'hf6000301;
+    localparam logic [31:0] REG_COMMAND = 32'h00000010;
+    localparam logic [31:0] MASK_COMMAND = 32'h00000003;
+    localparam logic [31:0] RESET_COMMAND = 32'h00000000;
+    localparam logic [31:0] REG_STATUS = 32'h00000014;
+    localparam logic [31:0] MASK_STATUS = 32'h0000000f;
+    localparam logic [31:0] RESET_STATUS = 32'h00000000;
+    localparam logic [31:0] REG_IRQ_STATUS = 32'h00000018;
+    localparam logic [31:0] MASK_IRQ_STATUS = 32'h00000007;
+    localparam logic [31:0] RESET_IRQ_STATUS = 32'h00000000;
+    localparam logic [31:0] REG_IRQ_ENABLE = 32'h0000001c;
+    localparam logic [31:0] MASK_IRQ_ENABLE = 32'h00000007;
+    localparam logic [31:0] RESET_IRQ_ENABLE = 32'h00000000;
+    localparam logic [31:0] REG_BLOCK_ID = 32'h00000020;
+    localparam logic [31:0] MASK_BLOCK_ID = 32'hffffffff;
+    localparam logic [31:0] RESET_BLOCK_ID = 32'h00000000;
+    localparam logic [31:0] REG_SHAPE_ID = 32'h00000024;
+    localparam logic [31:0] MASK_SHAPE_ID = 32'hffffffff;
+    localparam logic [31:0] RESET_SHAPE_ID = 32'h00000000;
+    localparam logic [31:0] REG_WORK_ID = 32'h00000028;
+    localparam logic [31:0] MASK_WORK_ID = 32'hffffffff;
+    localparam logic [31:0] RESET_WORK_ID = 32'h00000000;
+    localparam logic [31:0] REG_HOST_TAG = 32'h0000002c;
+    localparam logic [31:0] MASK_HOST_TAG = 32'hffffffff;
+    localparam logic [31:0] RESET_HOST_TAG = 32'h00000000;
+    localparam logic [31:0] REG_EXPECT_IN_BYTES = 32'h00000030;
+    localparam logic [31:0] MASK_EXPECT_IN_BYTES = 32'hffffffff;
+    localparam logic [31:0] RESET_EXPECT_IN_BYTES = 32'h00000000;
+    localparam logic [31:0] REG_EXPECT_OUT_BYTES = 32'h00000034;
+    localparam logic [31:0] MASK_EXPECT_OUT_BYTES = 32'hffffffff;
+    localparam logic [31:0] RESET_EXPECT_OUT_BYTES = 32'h00000000;
+    localparam logic [31:0] REG_ACTIVE_TAG = 32'h00000038;
+    localparam logic [31:0] MASK_ACTIVE_TAG = 32'hffffffff;
+    localparam logic [31:0] RESET_ACTIVE_TAG = 32'h00000000;
+    localparam logic [31:0] REG_IN_BYTES_ACCEPTED = 32'h0000003c;
+    localparam logic [31:0] MASK_IN_BYTES_ACCEPTED = 32'hffffffff;
+    localparam logic [31:0] RESET_IN_BYTES_ACCEPTED = 32'h00000000;
+    localparam logic [31:0] REG_OUT_BYTES_ACCEPTED = 32'h00000040;
+    localparam logic [31:0] MASK_OUT_BYTES_ACCEPTED = 32'hffffffff;
+    localparam logic [31:0] RESET_OUT_BYTES_ACCEPTED = 32'h00000000;
+    localparam logic [31:0] REG_ERROR_CODE = 32'h00000044;
+    localparam logic [31:0] MASK_ERROR_CODE = 32'hffffffff;
+    localparam logic [31:0] RESET_ERROR_CODE = 32'h00000000;
+    localparam logic [31:0] REG_ELAPSED_CYCLES_LO = 32'h00000048;
+    localparam logic [31:0] MASK_ELAPSED_CYCLES_LO = 32'hffffffff;
+    localparam logic [31:0] RESET_ELAPSED_CYCLES_LO = 32'h00000000;
+    localparam logic [31:0] REG_ELAPSED_CYCLES_HI = 32'h0000004c;
+    localparam logic [31:0] MASK_ELAPSED_CYCLES_HI = 32'hffffffff;
+    localparam logic [31:0] RESET_ELAPSED_CYCLES_HI = 32'h00000000;
+    localparam logic [31:0] WORK_SYNTH_FULL_BLOCK_ID = 32'hf6000001;
+    localparam logic [31:0] WORK_SYNTH_FULL_SHAPE_ID = 32'hf6000011;
+    localparam logic [31:0] WORK_SYNTH_FULL_WORK_ID = 32'hf6000101;
+    localparam logic [31:0] WORK_SYNTH_FULL_EXPECT_IN_BYTES = 32'h00000010;
+    localparam logic [31:0] WORK_SYNTH_FULL_EXPECT_OUT_BYTES = 32'h00000008;
+    localparam logic [31:0] WORK_SYNTH_TAIL_BLOCK_ID = 32'hf6000001;
+    localparam logic [31:0] WORK_SYNTH_TAIL_SHAPE_ID = 32'hf6000011;
+    localparam logic [31:0] WORK_SYNTH_TAIL_WORK_ID = 32'hf6000102;
+    localparam logic [31:0] WORK_SYNTH_TAIL_EXPECT_IN_BYTES = 32'h00000015;
+    localparam logic [31:0] WORK_SYNTH_TAIL_EXPECT_OUT_BYTES = 32'h0000000d;
+
+    function automatic logic [64:0] lookup_work(
+        input logic [31:0] block_id, shape_id, work_id
+    );
+        case ({block_id, shape_id, work_id})
+            {WORK_SYNTH_FULL_BLOCK_ID, WORK_SYNTH_FULL_SHAPE_ID, WORK_SYNTH_FULL_WORK_ID}:
+                lookup_work = {1'b1, WORK_SYNTH_FULL_EXPECT_IN_BYTES, WORK_SYNTH_FULL_EXPECT_OUT_BYTES};
+            {WORK_SYNTH_TAIL_BLOCK_ID, WORK_SYNTH_TAIL_SHAPE_ID, WORK_SYNTH_TAIL_WORK_ID}:
+                lookup_work = {1'b1, WORK_SYNTH_TAIL_EXPECT_IN_BYTES, WORK_SYNTH_TAIL_EXPECT_OUT_BYTES};
+            default: lookup_work = '0;
+        endcase
+    endfunction
+endpackage

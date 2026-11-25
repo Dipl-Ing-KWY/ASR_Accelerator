@@ -1,0 +1,271 @@
+{
+  "environment": {
+    "onnx_version": "1.20.1",
+    "onnxruntime_version": "1.23.2",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "provider": "CPUExecutionProvider",
+    "python_version": "3.11.5"
+  },
+  "optimization_config": {
+    "graph_optimization_level": "EXTENDED",
+    "inter_op_num_threads": 1,
+    "intra_op_num_threads": 1,
+    "ort_version": "1.23.2",
+    "provider_requested": "CPUExecutionProvider",
+    "providers_used": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "optimized_graph": {
+    "difference_vs_original_node_count": -4210,
+    "external_data": {
+      "all_external_data_verified": true,
+      "external_initializer_count": 0,
+      "references": []
+    },
+    "node_correspondence": {
+      "artifact": {
+        "bytes": 856770,
+        "path": "reports/P1-002/20261120-m3-graph/raw/ort_node_correspondence.json",
+        "sha256": "1ffe9fb511aa4c686a4235ea54dc1c32e8258a25d3fca4c63a19e7b999d4a7e9"
+      },
+      "scope": "Original output producers identified from shared tensor names. Fusion membership is unverified.",
+      "status_counts": {
+        "SHARED_OUTPUT_ANCHOR": 2254,
+        "UNCHANGED_NODE_FIELDS": 1508,
+        "UNRESOLVED": 24
+      }
+    },
+    "node_count": 3786,
+    "node_inventory_artifact": {
+      "bytes": 1604752,
+      "path": "reports/P1-002/20261120-m3-graph/raw/ort_optimized_nodes.json",
+      "sha256": "675eee523524f3b57fb98d46108b6349df324c1293a3e0b0afa9d1b6b94072c0"
+    },
+    "operator_counts": [
+      {
+        "count": 4,
+        "domain": "ai.onnx",
+        "op_type": "Abs",
+        "opset": 13
+      },
+      {
+        "count": 388,
+        "domain": "ai.onnx",
+        "op_type": "Add",
+        "opset": 13
+      },
+      {
+        "count": 264,
+        "domain": "ai.onnx",
+        "op_type": "Concat",
+        "opset": 13
+      },
+      {
+        "count": 6,
+        "domain": "ai.onnx",
+        "op_type": "ConstantOfShape",
+        "opset": 13
+      },
+      {
+        "count": 54,
+        "domain": "ai.onnx",
+        "op_type": "Conv",
+        "opset": 13
+      },
+      {
+        "count": 42,
+        "domain": "ai.onnx",
+        "op_type": "Div",
+        "opset": 13
+      },
+      {
+        "count": 18,
+        "domain": "ai.onnx",
+        "op_type": "DynamicQuantizeLinear",
+        "opset": 13
+      },
+      {
+        "count": 66,
+        "domain": "ai.onnx",
+        "op_type": "Equal",
+        "opset": 13
+      },
+      {
+        "count": 64,
+        "domain": "ai.onnx",
+        "op_type": "Exp",
+        "opset": 13
+      },
+      {
+        "count": 30,
+        "domain": "ai.onnx",
+        "op_type": "Expand",
+        "opset": 13
+      },
+      {
+        "count": 361,
+        "domain": "ai.onnx",
+        "op_type": "Gather",
+        "opset": 13
+      },
+      {
+        "count": 12,
+        "domain": "ai.onnx",
+        "op_type": "GatherElements",
+        "opset": 13
+      },
+      {
+        "count": 1,
+        "domain": "ai.onnx",
+        "op_type": "LessOrEqual",
+        "opset": 13
+      },
+      {
+        "count": 64,
+        "domain": "ai.onnx",
+        "op_type": "Log",
+        "opset": 13
+      },
+      {
+        "count": 1,
+        "domain": "ai.onnx",
+        "op_type": "LogSoftmax",
+        "opset": 13
+      },
+      {
+        "count": 60,
+        "domain": "ai.onnx",
+        "op_type": "MatMul",
+        "opset": 13
+      },
+      {
+        "count": 4,
+        "domain": "ai.onnx",
+        "op_type": "Max",
+        "opset": 13
+      },
+      {
+        "count": 299,
+        "domain": "ai.onnx",
+        "op_type": "Mul",
+        "opset": 13
+      },
+      {
+        "count": 24,
+        "domain": "ai.onnx",
+        "op_type": "Neg",
+        "opset": 13
+      },
+      {
+        "count": 26,
+        "domain": "ai.onnx",
+        "op_type": "Pow",
+        "opset": 13
+      },
+      {
+        "count": 24,
+        "domain": "ai.onnx",
+        "op_type": "Range",
+        "opset": 13
+      },
+      {
+        "count": 13,
+        "domain": "ai.onnx",
+        "op_type": "ReduceMean",
+        "opset": 13
+      },
+      {
+        "count": 6,
+        "domain": "ai.onnx",
+        "op_type": "ReduceSum",
+        "opset": 13
+      },
+      {
+        "count": 174,
+        "domain": "ai.onnx",
+        "op_type": "Reshape",
+        "opset": 13
+      },
+      {
+        "count": 226,
+        "domain": "ai.onnx",
+        "op_type": "Shape",
+        "opset": 13
+      },
+      {
+        "count": 24,
+        "domain": "ai.onnx",
+        "op_type": "Sigmoid",
+        "opset": 13
+      },
+      {
+        "count": 294,
+        "domain": "ai.onnx",
+        "op_type": "Slice",
+        "opset": 13
+      },
+      {
+        "count": 12,
+        "domain": "ai.onnx",
+        "op_type": "Softmax",
+        "opset": 13
+      },
+      {
+        "count": 280,
+        "domain": "ai.onnx",
+        "op_type": "Sub",
+        "opset": 13
+      },
+      {
+        "count": 12,
+        "domain": "ai.onnx",
+        "op_type": "Tanh",
+        "opset": 13
+      },
+      {
+        "count": 12,
+        "domain": "ai.onnx",
+        "op_type": "Tile",
+        "opset": 13
+      },
+      {
+        "count": 171,
+        "domain": "ai.onnx",
+        "op_type": "Transpose",
+        "opset": 13
+      },
+      {
+        "count": 430,
+        "domain": "ai.onnx",
+        "op_type": "Unsqueeze",
+        "opset": 13
+      },
+      {
+        "count": 102,
+        "domain": "ai.onnx",
+        "op_type": "Where",
+        "opset": 13
+      },
+      {
+        "count": 182,
+        "domain": "com.microsoft",
+        "op_type": "DynamicQuantizeMatMul",
+        "opset": 1
+      },
+      {
+        "count": 36,
+        "domain": "com.microsoft",
+        "op_type": "MatMulIntegerToFloat",
+        "opset": 1
+      }
+    ]
+  },
+  "optimized_model": {
+    "bytes": 25908604,
+    "path": "reports/P1-002/20261120-m3-graph/raw/ort_optimized_model.onnx",
+    "sha256": "e2943ad70c9fc7cfce7c2d0859c30ba1f4118b845e654ada3ce964db443e1fe3"
+  },
+  "schema_version": 1,
+  "source_model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+}

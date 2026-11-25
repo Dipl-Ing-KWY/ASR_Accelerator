@@ -1,0 +1,89 @@
+{
+  "task": "P2-004",
+  "run": "20261124-mic-finite-datapath",
+  "status": "Functional PASS, OOC synthesis PASS, CDC closure OPEN",
+  "deployable": false,
+  "requirements": [
+    "M01-TM-001",
+    "M01-IF-002",
+    "M00-IF-003"
+  ],
+  "modules": [
+    "M1.S02",
+    "M1.S03",
+    "M1.S04",
+    "M1.S05",
+    "M1.S06"
+  ],
+  "tests": [
+    "T-AUDIO-02",
+    "T-AUDIO-03",
+    "T-AUDIO-04"
+  ],
+  "source_sha256": {
+    "pl/tb/audio/tb_audio_finite_capture.sv": "248050fad0ad60c96321f9cb8fc71507a2505047bf0e97acdfea749cb0d265c0",
+    "pl/rtl/audio/pcm_packetizer.sv": "06b1afb260e5890bad9cdd9c9421dd3ea93b132428f2b79b26653cdfc3b62f83",
+    "pl/rtl/audio/i2s_rx.sv": "4339bb95f6879ae65cec52b35fbc6335208e0539dca27e9d24966fdf317b0f98",
+    "pl/rtl/audio/audio_finite_capture.sv": "a0eb63e596812b3eedba4157143beb3c7e96b763ea216d8dc848b76fbaf8e24f",
+    "pl/rtl/audio/audio_cdc_fifo.sv": "3698b49eeb4e9f459fca37d60d14860462e0c174b574d429e04346da05c6eec0"
+  },
+  "raw": {
+    "raw/cdc.rpt": "1efbbd18161a98f94c3a2e087770d1051ca1f86870d6a8c46c4762e1c153e0b5",
+    "raw/compile_final_full.log": "65bbb11ec1faf101267451c43f670c8913e4f85b411bf2068d4efea228379bff",
+    "raw/compile_last_free.log": "65bbb11ec1faf101267451c43f670c8913e4f85b411bf2068d4efea228379bff",
+    "raw/compile.log": "65bbb11ec1faf101267451c43f670c8913e4f85b411bf2068d4efea228379bff",
+    "raw/functional-results.json": "c264bbb0446fee223f6a476c4e0e20569575c6845c71eaebf27f6e4ba11242f1",
+    "raw/glbl.log": "e14c85b83e2cdfac98879370c0719a681b7284def44105bf4e0bc603f038796f",
+    "raw/input-hashes.json": "44a20176f50fd72237a58de58ae1a33894585a6a2bbbacbd6ee445d2377c3f58",
+    "raw/ooc-vivado.exit": "0065eb2859d3d8935a9b67baade22b7fec608935486ce046841c2b5ab8133241",
+    "raw/ooc-vivado.jou": "05ad5109a334da71422d09caff9fd6ee389449bc679f1b8d52addefb01ee9756",
+    "raw/ooc-vivado.log": "a6c0bff0a87f7003cdd66c3d666437a5480cf5af92c0e78c6ba6b453c5f0a10b",
+    "raw/run_mic_finite_xpm.ps1": "c3f1877e43a6ed0428abff9122738ad07191d721391424669bcd2b7518937de5",
+    "raw/simulation_final_full.log": "1c71510d421e0307275ab1afa5b1add734322ad989418be129845a4cce5e3c66",
+    "raw/simulation_last_free.log": "d1d6715ff321b20ead26a38f6ddd8d7f1cfce7f51f5f6fc730c82ead4c0bdb89",
+    "raw/simulation.log": "8554f907b950bdb24c0dd18a28ba5eac68e0b92c1df2b779fe4d87d896b1c7f3",
+    "raw/synth_mic_finite_ooc.tcl": "8ee8cba396ab12f76535fe157d7290e980c5a0b28227b596ffdf8234fc8e013e",
+    "raw/timing.rpt": "361fa858e0d17b2ca0b57a2abfff3dbb609d11cd4047aa4155179495f7b1d8fe",
+    "raw/utilization.rpt": "528ed68cbfb7650270b5fad5087624d8bce5db9abaadc988d862cac627406bd8",
+    "raw/xelab.stdout.log": "fd35ae0a6b9c9c1dfbd227ca334809c3e73136f997b99807b9c319862a4ef221",
+    "raw/xsim.stdout.log": "4cfbdc56b60595fdbe5ae7fc893e4aa5ba545a5c4c10539dc8db5a95e7b21a07",
+    "raw/xvlog.stdout.log": "364afc4976fb25130092a0a5c5343a860dff7b744e90ff2c85183b9905663f60"
+  },
+  "parameters": {
+    "test": {
+      "fifo_depth": 16,
+      "period_samples": 4,
+      "periods_main": 2
+    },
+    "OOC": {
+      "fifo_depth": 512,
+      "max_periods": 64,
+      "period_samples": 4096,
+      "fclk_constraint_ns": 10,
+      "bclk_constraint_ns": 300
+    }
+  },
+  "commands": [
+    {
+      "exit": 0,
+      "command": "python scripts/verification/run_audio_finite_capture_rtl.py --output-dir build/tests/p2_004_finite_verify_07",
+      "evidence": "raw/functional-results.json"
+    },
+    {
+      "exit": 0,
+      "command": "Vivado 2025.2 xvlog and xelab -L xpm, then xsim finite_xpm -runall",
+      "evidence": "raw/xsim.stdout.log"
+    },
+    {
+      "exit": -1073741819,
+      "verdict": "synthesis, reports and checkpoint completed before known Windows exit fault",
+      "command": "Vivado 2025.2 synth_mic_finite_ooc.tcl, xc7z020clg400-2",
+      "evidence": "raw/ooc-vivado.log"
+    }
+  ],
+  "evidence_open": [
+    "CDC critical paths and bounded constraints",
+    "full hardware integration and post-route timing",
+    "real MIC SG DMA, capture clocks, WAV and ARM replay of that capture"
+  ]
+}

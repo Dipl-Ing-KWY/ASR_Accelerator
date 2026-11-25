@@ -1,0 +1,104 @@
+pl\rtl\dataflow\m7_projection_feed.sv:43:57: warning: comparison of differently signed types ('logic[15:0]' and 'int') [-Wsign-compare]
+    assign bad_work = work_m_valid == 0 || work_m_valid > TILE_M ||
+                                           ~~~~~~~~~~~~ ^ ~~~~~~
+pl\rtl\dataflow\m7_projection_feed.sv:44:43: warning: comparison of differently signed types ('logic[15:0]' and 'int') [-Wsign-compare]
+        work_n_valid == 0 || work_n_valid > TILE_N || work_k_total == 0 || work_k_total > MAX_TOTAL_K;
+                             ~~~~~~~~~~~~ ^ ~~~~~~
+pl\rtl\dataflow\m7_projection_feed.sv:44:89: warning: comparison of differently signed types ('logic[15:0]' and 'integer') [-Wsign-compare]
+        work_n_valid == 0 || work_n_valid > TILE_N || work_k_total == 0 || work_k_total > MAX_TOTAL_K;
+                                                                           ~~~~~~~~~~~~ ^ ~~~~~~~~~~~
+pl\rtl\dataflow\m7_projection_feed.sv:51:53: warning: comparison of differently signed types ('logic[5:0]' and 'int') [-Wsign-compare]
+        (s_axis_tlast != (state == LOAD_B && word_q == TILE_K-1 && last_slice)) ||
+                                             ~~~~~~ ^~ ~~~~~~~~
+pl\rtl\dataflow\m7_projection_feed.sv:135:32: warning: comparison of differently signed types ('logic[5:0]' and 'int') [-Wsign-compare]
+                    if (word_q == TILE_K-1) begin
+                        ~~~~~~ ^~ ~~~~~~~~
+pl\rtl\dataflow\m7_projection_feed.sv:143:32: warning: comparison of differently signed types ('logic[5:0]' and 'int') [-Wsign-compare]
+                    if (word_q == TILE_K-1) begin
+                        ~~~~~~ ^~ ~~~~~~~~
+pl\rtl\dataflow\operand_reader.sv:32:28: warning: arithmetic between operands of different types ('logic[2:0]' and 'logic') [-Warith-op-mismatch]
+        ({1'b0,fifo_count} + rd_pending - pop < 2);
+         ~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~
+pl\rtl\dataflow\operand_reader.sv:32:41: warning: arithmetic between operands of different types ('logic[2:0]' and 'logic') [-Warith-op-mismatch]
+        ({1'b0,fifo_count} + rd_pending - pop < 2);
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~
+pl\rtl\dataflow\operand_reader.sv:40:19: warning: comparison of differently signed types ('integer' and 'logic[15:0]') [-Wsign-compare]
+            if (i < m_valid)
+                ~ ^ ~~~~~~~
+pl\rtl\dataflow\operand_reader.sv:41:52: warning: implicit conversion changes signedness from 'integer' to 'logic[31:0]' [-Wsign-conversion]
+                assembled_a[i*8 +: 8] = rd_a_words[i*64 + pending_q[2:0]*8 +: 8];
+                                                   ^    ~
+pl\rtl\dataflow\operand_reader.sv:41:57: warning: arithmetic between operands of different types ('integer' and 'logic[31:0]') [-Warith-op-mismatch]
+                assembled_a[i*8 +: 8] = rd_a_words[i*64 + pending_q[2:0]*8 +: 8];
+                                                   ~~~~ ^ ~~~~~~~~~~~~~~~~
+pl\rtl\dataflow\operand_reader.sv:41:73: warning: arithmetic between operands of different types ('logic[2:0]' and 'int') [-Warith-op-mismatch]
+                assembled_a[i*8 +: 8] = rd_a_words[i*64 + pending_q[2:0]*8 +: 8];
+                                                          ~~~~~~~~~~~~~~^~
+pl\rtl\dataflow\operand_reader.sv:44:19: warning: comparison of differently signed types ('integer' and 'logic[15:0]') [-Wsign-compare]
+            if (i < n_valid)
+                ~ ^ ~~~~~~~
+pl\rtl\compute\compute_engine_top.sv:55:34: warning: implicit conversion changes signedness from 'logic signed[8:0]' to 'logic[8:0]' [-Wsign-conversion]
+            a_center[j*9 +: 9] = decode8(mac_a[j*8 +: 8], as_q) - decode8(za_q, as_q);
+                               ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+pl\rtl\compute\compute_engine_top.sv:56:30: warning: comparison of differently signed types ('integer' and 'logic[15:0]') [-Wsign-compare]
+            row_mask[j] = (j < mv_q);
+                           ~ ^ ~~~~
+pl\rtl\compute\compute_engine_top.sv:59:34: warning: implicit conversion changes signedness from 'logic signed[8:0]' to 'logic[8:0]' [-Wsign-conversion]
+            b_center[j*9 +: 9] = decode8(mac_b[j*8 +: 8], bs_q) - decode8(zb_q, bs_q);
+                               ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+pl\rtl\compute\compute_engine_top.sv:60:30: warning: comparison of differently signed types ('integer' and 'logic[15:0]') [-Wsign-compare]
+            col_mask[j] = (j < nv_q);
+                           ~ ^ ~~~~
+pl\rtl\compute\compute_engine_top.sv:67:65: warning: comparison of differently signed types ('logic[15:0]' and 'integer') [-Wsign-compare]
+    assign bad_tile = tile_req_m_valid == 0 || tile_req_m_valid > M_ROWS ||
+                                               ~~~~~~~~~~~~~~~~ ^ ~~~~~~
+pl\rtl\compute\compute_engine_top.sv:68:51: warning: comparison of differently signed types ('logic[15:0]' and 'integer') [-Wsign-compare]
+        tile_req_n_valid == 0 || tile_req_n_valid > N_COLS ||
+                                 ~~~~~~~~~~~~~~~~ ^ ~~~~~~
+pl\rtl\compute\compute_engine_top.sv:69:51: warning: comparison of differently signed types ('logic[15:0]' and 'integer') [-Wsign-compare]
+        tile_req_k_valid == 0 || tile_req_k_valid > MAX_SLICE_K ||
+                                 ~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~
+pl\rtl\compute\compute_engine_top.sv:70:57: warning: comparison of differently signed types ('logic[32:0]' and 'integer') [-Wsign-compare]
+        ({1'b0,tile_req_k0} + {17'b0,tile_req_k_valid}) > MAX_TOTAL_K || tile_req_arith_cfg != 0 ||
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ^ ~~~~~~~~~~~
+pl\rtl\compute\compute_engine_top.sv:96:52: warning: arithmetic between operands of different types ('logic[15:0]' and 'integer') [-Warith-op-mismatch]
+    assign result_value = $signed(acc_values[(row_q*N_COLS+col_q)*ACC_WIDTH +: ACC_WIDTH]);
+                                              ~~~~~^~~~~~~
+pl\rtl\compute\compute_engine_top.sv:96:66: warning: arithmetic between operands of different types ('logic[31:0]' and 'integer') [-Warith-op-mismatch]
+    assign result_value = $signed(acc_values[(row_q*N_COLS+col_q)*ACC_WIDTH +: ACC_WIDTH]);
+                                              ~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+pl\rtl\compute\compute_engine_top.sv:125:46: warning: arithmetic between operands of different types ('logic[31:0]' and 'logic[15:0]') [-Warith-op-mismatch]
+                    total_k_q <= tile_req_k0 + tile_req_k_valid;
+                                 ~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~
+pl\rtl\compute\systolic_array.sv:45:32: warning: implicit conversion changes signedness from 'logic signed[8:0]' to 'logic[8:0]' [-Wsign-conversion]
+            assign skew_a[0] = $signed(in_a[m*9 +: 9]);
+                             ~ ^~~~~~~~~~~~~~~~~~~~~~~
+pl\rtl\compute\systolic_array.sv:50:36: warning: implicit conversion changes signedness from 'logic signed[8:0]' to 'logic[8:0]' [-Wsign-conversion]
+                assign skew_a[d] = a_q;
+                                 ~ ^~~
+pl\rtl\compute\systolic_array.sv:59:32: warning: implicit conversion changes signedness from 'logic[8:0]' to 'logic signed[8:0]' [-Wsign-conversion]
+                        a_q <= skew_a[d-1];
+                            ~~ ^~~~~~~~~~~
+pl\rtl\compute\systolic_array.sv:69:35: warning: implicit conversion changes signedness from 'logic[8:0]' to 'logic signed[8:0]' [-Wsign-conversion]
+                    assign a_in = skew_a[m];
+                                ~ ^~~~~~~~~
+pl\rtl\compute\systolic_array.sv:76:35: warning: implicit conversion changes signedness from 'logic[8:0]' to 'logic signed[8:0]' [-Wsign-conversion]
+                    assign b_in = b_edge[n];
+                                ~ ^~~~~~~~~
+pl\rtl\compute\systolic_array.sv:83:76: warning: implicit conversion changes signedness from 'logic signed[31:0]' to 'logic[31:0]' [-Wsign-conversion]
+                assign accumulators[(m*N_COLS+n)*ACC_WIDTH +: ACC_WIDTH] = acc[m][n];
+                                                                         ~ ^~~~~~~~~
+pl\rtl\compute\systolic_array.sv:103:52: warning: arithmetic between operands of different types ('logic signed[31:0]' and 'logic signed[17:0]') [-Warith-op-mismatch]
+                            acc[m][n] <= acc[m][n] + $signed(product);
+                                         ~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~
+pl\rtl\compute\systolic_array.sv:113:32: warning: implicit conversion changes signedness from 'logic signed[8:0]' to 'logic[8:0]' [-Wsign-conversion]
+            assign skew_b[0] = $signed(in_b[n*9 +: 9]);
+                             ~ ^~~~~~~~~~~~~~~~~~~~~~~
+pl\rtl\compute\systolic_array.sv:118:36: warning: implicit conversion changes signedness from 'logic signed[8:0]' to 'logic[8:0]' [-Wsign-conversion]
+                assign skew_b[d] = b_q;
+                                 ~ ^~~
+pl\rtl\compute\systolic_array.sv:127:32: warning: implicit conversion changes signedness from 'logic[8:0]' to 'logic signed[8:0]' [-Wsign-conversion]
+                        b_q <= skew_b[d-1];
+                            ~~ ^~~~~~~~~~~
+
+Slang elaboration: 0 errors, 34 warnings

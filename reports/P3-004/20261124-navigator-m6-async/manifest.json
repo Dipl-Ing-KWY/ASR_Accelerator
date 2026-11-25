@@ -1,0 +1,168 @@
+{
+  "task_id": "P3-004",
+  "run_id": "ASYNC20261124FINAL",
+  "date": "2026-11-24",
+  "status": "PASS_CONTROLLED_ASYNC_BOARD_SUBSET",
+  "deployable": false,
+  "profile": "m5-m6-async-board-v1",
+  "profile_spec_sha256": "ab1a641ca4496181d994d61c8b7d62283d57f8da763f255a5e3f237a0436c143",
+  "submodules": [
+    "M5.S05",
+    "M5.S06",
+    "M5.S07",
+    "M6.S01-S06 synthetic control"
+  ],
+  "test_ids": [
+    "T-DMA-01 joint transport subset",
+    "T-DMA-02 arm/close/stop ownership subset",
+    "T-DMA-04 controlled live callback/close/recovery subset",
+    "T-INTEG-01 synthetic stub subset"
+  ],
+  "requirements": [
+    "M00-IF-015",
+    "M00-ERR-001",
+    "M00-TM-003",
+    "M00-TM-008",
+    "M00-TM-201",
+    "M05-TM-007",
+    "M05-TM-008",
+    "M05-TM-009",
+    "M05-TM-201",
+    "M05-ERR-002",
+    "M05-ERR-201"
+  ],
+  "target": {
+    "board": "Navigator XC7Z020",
+    "kernel": "6.12.40-xilinx-g31626ef92ff1",
+    "arch": "ARMv7 hard-float",
+    "serial": "COM3 / ttyPS0",
+    "provider": "xilinx-vdma, Simple AXI DMA",
+    "provider_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+    "log_buf_shift": 14
+  },
+  "source_sha256": {
+    "docs/spec/implementation/M5_P3_004_M6_ASYNC_BOARD.md": "ab1a641ca4496181d994d61c8b7d62283d57f8da763f255a5e3f237a0436c143",
+    "ps/driver/asr_completion.c": "6aa89c67945a2b11fe42c8c4581d5bd54e3d8f31639e82420ef865d07c73051b",
+    "ps/driver/asr_completion.h": "1964ebb42288fc5e2cc5760071d0cefe27b70f5f8b90ea38f4f45133db1abf1b",
+    "ps/driver/asr_m6_async_probe.c": "cb8ff79566c5e150efd15cb6e0a8a556ef77a3cf1afabd472d88872d9333bb4d",
+    "ps/driver/asr_m6_async_test.h": "1ce125ad8fa9ae0d345d4ae961f12a87df7f73481341cfd71d83c70972e70f19",
+    "scripts/build/build_p3_004_m6_async_probe.sh": "2edf051f08be7ea6ce59aa2cda48f73b7eec86bd9823479ac5b996f45a087582",
+    "tests/dma/board/p3_004_m6_async_smoke.c": "23d9b771a4869d705a54e4272483667df51b3c0b9aecbc170c4587a6533562f0",
+    "tests/dma/board/run_p3_004_m6_async_probe.sh": "7732290ee5a4df882deca8f5b2ad1a1a031e551b48fb1e212070d177151a75b9"
+  },
+  "package_sha256": {
+    "artifacts/board/20261124-p3-004-navigator-m6-async/p3-004-m6-async.tgz": "ce7dcc664f50eaacb795d09efd8156f473f6dd92e23a194e637886990835452b"
+  },
+  "members_sha256": {
+    "asr-p3004-m6-joint.bin": "7c723f297795abe41db75a01a55db9a3420a387a510cecced33862a90d1b149f",
+    "navigator-m6-joint-test.dtbo": "80a6db1959974f8cb7645db5d323b3fd8c4b5165bf826fa2559cf189ef35438d",
+    "asr_m6_async_probe.ko": "cfcb41c432ce952846407730bcf59c2a33b0ac553305bef03c84d5c3a38d1d67",
+    "p3_004_m6_async_smoke": "ee140d191a77a755a4d04567c3e6819553f63616c2d37251da2119dd728af66d",
+    "run_p3_004_m6_async_probe.sh": "7732290ee5a4df882deca8f5b2ad1a1a031e551b48fb1e212070d177151a75b9",
+    "load_verified_fixture.sh": "98c4e4d3c3c8452081649776f67c767b0132691160aa2b8f49b1706892bdac50"
+  },
+  "trace_counts": {
+    "ARM": 10,
+    "CALLBACK": 14,
+    "CLEANUP": 7,
+    "CONFIG": 10,
+    "DELIVER": 3,
+    "DT": 3,
+    "FREE": 7,
+    "IRQ": 7,
+    "ISSUE": 17,
+    "JOB": 7,
+    "OFFLINE": 1,
+    "PERMIT": 52,
+    "REACQUIRE": 6,
+    "READY": 7,
+    "RELEASE": 7,
+    "RESET": 7,
+    "RESET_STATE": 8,
+    "START": 8,
+    "STOP": 7,
+    "STOP_OWNER": 7,
+    "WORK": 10
+  },
+  "commands": [
+    {
+      "name": "ABI x64 and ARMhf static assertions",
+      "command": "gcc and pinned ARM GCC -std=c11 -pedantic -Wall -Wextra -Werror -c raw/abi_layout.c with asr_m6_async_test.h",
+      "exit": 0,
+      "evidence": "raw/abi-layout.log"
+    },
+    {
+      "name": "kernel and independent smoke cross-build",
+      "command": "build_async_in_guest.ps1 -Flavor boardcand3 (build_p3_004_m6_async_probe.sh against exact prepared Kbuild W=1; ARMhf GCC 13.4 from pinned PetaLinux sysroot)",
+      "exit": 0,
+      "evidence": "raw/arm-build.log"
+    },
+    {
+      "name": "initial no-job on-board preflight",
+      "command": "run_async_target.ps1 -Flavor boardcand3 -RunId ASYNC20261124C3 -ReuseFirmware",
+      "exit": 1,
+      "evidence": "raw/ASYNC20261124C3-target.log",
+      "disposition": "BusyBox missing timeout. No JOB or ISSUE. Normal unload after READY/refcnt 0 proof."
+    },
+    {
+      "name": "initial run after POSIX watchdog",
+      "command": "run_async_target.ps1 -Flavor boardcand4 -RunId ASYNC20261124C4 -ReuseFirmware",
+      "exit": 1,
+      "evidence": "raw/ASYNC20261124C4-target.log",
+      "disposition": "All smoke markers passed. dmesg ring overwrote first jobs. Independent final stop, release and zero refs observed before normal unload."
+    },
+    {
+      "name": "live kernel-record capture on board",
+      "command": "run_async_target.ps1 -Flavor boardcand5 -RunId ASYNC20261124C5 -ReuseFirmware",
+      "exit": 0,
+      "evidence": "raw/ASYNC20261124C5-target.log"
+    },
+    {
+      "name": "clean boot full package replay",
+      "command": "run_async_target.ps1 -Flavor boardcand5 -RunId ASYNC20261124FINAL",
+      "exit": 0,
+      "evidence": "raw/ASYNC20261124FINAL-target.log"
+    },
+    {
+      "name": "clean board after normal unload and reboot",
+      "command": "sync; reboot; verify root ttyPS0 and removal of temporary firmware, overlay, module, node and provider",
+      "exit": 0,
+      "evidence": "raw/ASYNC20261124FINAL-clean.log"
+    }
+  ],
+  "evidence_sha256": {
+    "raw/abi-layout.log": "48b3dea624ef6b9f483cc550157e929866533c5f4363c83940a6e26ab5d8bf95",
+    "raw/abi_layout.c": "7c88ec6649eca8730fed895daae829953d6508dda08e8b6f450978ecbb3a321e",
+    "raw/arm-build.log": "5474b21957382186d60ef35f3c47927ec5a7f986635944251261cea93720359f",
+    "raw/async-fixture-preflight-bind.log": "2dd9b3368c1a806399da9922b51f913e08476949193e9d3a6c0bd7012ef00e93",
+    "raw/ASYNC20261124C3-nojob-cleanup.log": "ebc3df609752f91012c8c0b153331d7f19893c849b306f729b30cdf83fbbe5fb",
+    "raw/ASYNC20261124C3-target.log": "784ffb01d2d020e13544dba7cfe93cad9c99561194426b451f32d41538bf6708",
+    "raw/ASYNC20261124C4-clean-raw.log": "41876db314596f8ad1dd5a127dd9e195785871d217f5fb95f992175bad0fb1c1",
+    "raw/ASYNC20261124C4-fulltrace-target.log": "d2be4e59ab81428f2609b14ba29c15e2e0d2b186cc3a567f5e88fb00f54974d4",
+    "raw/ASYNC20261124C4-stop-proof-kmsg-preflight.log": "9778a07adc97a003ca8b2eaed7f318ad19aa0ad68be5872d40933eb763c55738",
+    "raw/ASYNC20261124C4-target.log": "353953d1c4d65f38562d337d1d56aa52930c2c0fb96751ade263b62f3a63bef3",
+    "raw/ASYNC20261124C5-target.log": "53d6bc83c922c9175b7940b32693fef162ddbd26b92add505c1d20daf82e8ab5",
+    "raw/ASYNC20261124FINAL-clean.log": "eb19e53de7bbed8adc514d252cf50755e0e88686ef96f861b1ea68ee0b79cf2a",
+    "raw/ASYNC20261124FINAL-fixture.log": "504e091e8971c38f195ef2acb0f5473286946efc42a451b01a20df6aa3285b4a",
+    "raw/ASYNC20261124FINAL-preflight-1.log": "a3f9d12e642172669cc747610cd4a6da411bd214078babab10011f99f683ed33",
+    "raw/ASYNC20261124FINAL-reboot.log": "c7fc1ef854249ed63e14cf06d6a07a1c3415318b0291ff68cd8933ff9699da16",
+    "raw/ASYNC20261124FINAL-target.log": "d2e9c98e73a679ee6842e641d94c2e9537ac8f259b7c50f9d61df25db8f58f97",
+    "raw/ASYNC20261124FINAL-upload.log": "5de31c987ab88f27747476b84a278d182ccf837cc5763f7f35482fcd9c94d2aa",
+    "raw/build_async_in_guest.ps1": "885514c0f6ef5b6b161baf58bb3b4bafcf5646bf2001236933b71f0b1046f4e0",
+    "raw/kernel-prerequisites.log": "eae9d45e40686ba7287feb9cb6bbddc659a357c9f39ad29821a51649bd8f1dcb",
+    "raw/kmsg-oracle-negative.log": "2bbc3efd4e139b0963c207e3676a069eec72f5c02893efec9ff97fb60bcbf521",
+    "raw/marker-oracle-negative.log": "c542e74676432b2da954d760d3a9f70ab75b8559d432037559d31e91310817ce",
+    "raw/package-SHA256SUMS": "ce18a57e3398101f436c7cd68ff5cb9557f712e06314c03081faed84ad733540",
+    "raw/package_async_fixture.ps1": "2b1d19cb71217493f0044c39a35d4619ca8cc1bf9afd91102ae9282228e0f486",
+    "raw/raw-oracle-negative.log": "bc62e940e665b4089337ec97b8cb043ffa2792ed227d16114a653f484069edac",
+    "raw/run_async_target.ps1": "4e20db421fe97f3beea702092a9d16880d077e94bd258b2a2f0932bb2ce0326a"
+  },
+  "not_run": [
+    "production fixed-work executor and UAPI",
+    "active TX/output-backpressure close",
+    "physical callback after synchronize return",
+    "permanently blocked provider operation",
+    "active unbind/remove",
+    "real compute or concurrent Audio SG"
+  ]
+}

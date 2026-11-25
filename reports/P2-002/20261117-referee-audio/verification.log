@@ -1,0 +1,59 @@
+[packetizer_compile] exit 0
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\pcm_packetizer.sv:2: warning: timescale for pcm_packetizer inherited from another file.
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:1: ...: The inherited timescale is here.
+
+[packetizer_simulation] exit 0
+PASS packetizer coordinated reset clears pending beat
+PASS packetizer P=1 single-sample packet
+PASS packetizer P=5 stalled beat, admission gate, ordering, keep and TLAST
+PASS packetizer aggregate scoreboard accepted 6 beats
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:213: $finish called at 210000 (1ps)
+
+[i2s_receiver_compile] exit 0
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:3: warning: timescale for i2s_rx inherited from another file.
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:1: ...: The inherited timescale is here.
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+
+[i2s_receiver_simulation] exit 0
+PASS I2S W=8 channel selection, sign extension, padding, FIFO drop-new and source index
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:312: $finish called at 665000 (1ps)
+
+[i2s_w32_falling_compile] exit 0
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:3: warning: timescale for i2s_rx inherited from another file.
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:1: ...: The inherited timescale is here.
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+
+[i2s_w32_falling_simulation] exit 0
+PASS I2S falling-edge W=32 selected-channel extrema and delay
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:400: $finish called at 1150000 (1ps)
+
+[i2s_frame_errors_compile] exit 0
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:3: warning: timescale for i2s_rx inherited from another file.
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:1: ...: The inherited timescale is here.
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\audio\i2s_rx.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+
+[i2s_frame_errors_simulation] exit 0
+PASS I2S early LRCK frame error after already completed sample
+PASS I2S late LRCK frame error after already completed sample
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_audio_leaf.sv:485: $finish called at 176000 (1ps)
+
+[normalizer_compile] exit 0
+
+[normalizer_test] exit 0
+PASS pcm_normalizer W=1..32 extrema, unaligned LE, sign extension, empty input, capacity, and error atomicity
+
+[Referee reproduction: first edge on original packetizer] exit 1
+FATAL: build/tests/audio_referee/check_reset_release.sv:20: first non-reset edge wrongly accepted FIFO sample
+       Time: 15000  Scope: check_reset_release
+
+[Referee reproduction: same first-edge test on final packetizer] exit 0
+PASS reset-release handshake guard
+build/tests/audio_referee/check_reset_release.sv:24: $finish called at 25000 (1ps)
+
+[Referee reproduction: I2S old overflow guard restored in isolated copy] exit 1
+FATAL: pl/tb/audio/tb_audio_leaf.sv:302: expected two accepted selected-channel samples, got 1
+       Time: 665000  Scope: tb_i2s_rx

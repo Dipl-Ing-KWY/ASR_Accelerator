@@ -1,0 +1,611 @@
+{
+  "status": "PASS",
+  "argv": [
+    "scripts/verification/run_m8_systolic_tests.py",
+    "--output-dir",
+    "reports/P4-002/20261121-systolic-icarus-synth",
+    "--synth"
+  ],
+  "environment": "Windows-10-10.0.26200-SP0",
+  "started_utc": "2026-11-21T15:12:31.713196+00:00",
+  "profile": {
+    "profile_id": "m8-os-systolic-synthetic-v1",
+    "deployable": false,
+    "arith_cfg": 0,
+    "raw_operand_bits": 8,
+    "centered_operand_bits": 9,
+    "acc_width": 32,
+    "max_slice_k": 64,
+    "max_total_k": 4096,
+    "shapes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "seeds": [
+      17,
+      73,
+      341
+    ],
+    "budget_check": {
+      "rows": 2,
+      "cols": 3,
+      "max_slice_k": 8,
+      "max_total_k": 8,
+      "seed": 17
+    },
+    "synthesis": {
+      "rows": 4,
+      "cols": 4,
+      "part": "xc7z020clg400-2",
+      "constraint_period_ns": 10
+    }
+  },
+  "profile_sha256": "f70fab0bcc596ecf5b1fa5ef38b42be1eb2b19f2dd2555299cfbf2fcf9f0c392",
+  "deployable": false,
+  "submodule_ids": [
+    "M8.S01",
+    "M8.S02",
+    "M8.S03",
+    "M8.S04",
+    "M8.S05",
+    "M8.S06"
+  ],
+  "test_ids": [
+    "T-COMPUTE-01",
+    "T-COMPUTE-02",
+    "T-COMPUTE-03"
+  ],
+  "requirement_ids": [
+    "M00-IF-014",
+    "M08-NUM-002",
+    "M08-NUM-003",
+    "M08-NUM-005",
+    "M08-NUM-006",
+    "M08-TM-001",
+    "M08-TM-002",
+    "M08-TM-003",
+    "M08-ERR-001"
+  ],
+  "steps": [
+    {
+      "name": "iverilog_version",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-V"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/iverilog_version.log",
+      "sha256": "afe39246ebea2fc44b4de97450548f6e0b4281f87666efc2d35d2cf11968b282"
+    },
+    {
+      "name": "m8_1x1_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=1",
+        "-Ptb_systolic.N_COLS=1",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_1x1_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_1x1_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_1x1_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_17.log",
+      "sha256": "5d2c929a858d4367b31f4661ecc91ab05a30618f67b48c5f2ac5b5fb7e915b66"
+    },
+    {
+      "name": "m8_1x1_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=1",
+        "-Ptb_systolic.N_COLS=1",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_1x1_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_1x1_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_1x1_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_73.log",
+      "sha256": "69aae9cb77821a1598a1ee676c845ad78347d222517d5203563665f94d7270da"
+    },
+    {
+      "name": "m8_1x1_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=1",
+        "-Ptb_systolic.N_COLS=1",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_1x1_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_1x1_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_1x1_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_1x1_seed_341.log",
+      "sha256": "42d54201db0951545d6a5d1592bef932f535bf678d0948089e63c18f861e11c2"
+    },
+    {
+      "name": "m8_2x2_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=2",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x2_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x2_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x2_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_17.log",
+      "sha256": "067a6d3979aa1a8a7dbfd5763a3fcb11e53736008a192227e4516cf774f6f6f4"
+    },
+    {
+      "name": "m8_2x2_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=2",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x2_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x2_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x2_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_73.log",
+      "sha256": "97466d7f588296043e5da332b3af0df582b50491cf7689ad12da3ebd38d731a4"
+    },
+    {
+      "name": "m8_2x2_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=2",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x2_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x2_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x2_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x2_seed_341.log",
+      "sha256": "c4b01ce713512082e2af70538e0ba5a59576bab652ede09bf4f62ff9f9131dbb"
+    },
+    {
+      "name": "m8_2x3_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x3_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x3_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x3_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_17.log",
+      "sha256": "c430601604d597bf2953a4db9617a7f81edb208072c3b249a14d2af306ccce21"
+    },
+    {
+      "name": "m8_2x3_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x3_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x3_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x3_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_73.log",
+      "sha256": "99d1537cc3d9769480af93c2095a763547cbb8c0e78b81538ea2282e0f4e17b6"
+    },
+    {
+      "name": "m8_2x3_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x3_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_2x3_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_2x3_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_2x3_seed_341.log",
+      "sha256": "25bc3e0f29ad89d9b918d409a6b13b9aff0f8e41542c84446b37890625e1302e"
+    },
+    {
+      "name": "m8_4x4_seed_17_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=4",
+        "-Ptb_systolic.N_COLS=4",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_4x4_seed_17.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_17_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_4x4_seed_17",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_4x4_seed_17.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_17.log",
+      "sha256": "b9c0300188127883917d470847a588e9a7a123cb0ec6d6a0e05f8e9c52775ac3"
+    },
+    {
+      "name": "m8_4x4_seed_73_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=4",
+        "-Ptb_systolic.N_COLS=4",
+        "-Ptb_systolic.TEST_SEED=73",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_4x4_seed_73.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_73_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_4x4_seed_73",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_4x4_seed_73.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_73.log",
+      "sha256": "7dd4ac80a527ffe9b395c1369cda0f16029d3f16e4198c356d4e8a20d729ef5a"
+    },
+    {
+      "name": "m8_4x4_seed_341_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=64",
+        "-Ptb_systolic.MAX_TOTAL_K=4096",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=4",
+        "-Ptb_systolic.N_COLS=4",
+        "-Ptb_systolic.TEST_SEED=341",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_4x4_seed_341.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_341_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_4x4_seed_341",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_4x4_seed_341.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_4x4_seed_341.log",
+      "sha256": "424ece5e8b5bc4a2ba0b115a788420129300d870317ca9a4b4d9b13ab574f0aa"
+    },
+    {
+      "name": "m8_total_k_budget_compile",
+      "command": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_systolic",
+        "-Ptb_systolic.MAX_SLICE_K=8",
+        "-Ptb_systolic.MAX_TOTAL_K=8",
+        "-Ptb_systolic.ACC_WIDTH=32",
+        "-Ptb_systolic.M_ROWS=2",
+        "-Ptb_systolic.N_COLS=3",
+        "-Ptb_systolic.TEST_SEED=17",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_total_k_budget.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_total_k_budget_compile.log",
+      "sha256": "b0237d85ee58f33b0aaf36d41a1ce04557367a9f242b794cb28b64589edd6782"
+    },
+    {
+      "name": "m8_total_k_budget",
+      "command": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw\\m8_total_k_budget.vvp"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/m8_total_k_budget.log",
+      "sha256": "beab6b67c2b73579f55495a159461263c202c081a35140c2c560156df53d8fa3"
+    },
+    {
+      "name": "vivado_version",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\vivado.bat",
+        "-version"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 1,
+      "log": "raw/vivado_version.log",
+      "sha256": "2ddce7ec50256fe200f1e0ffea92b560b63204e13a7c7758c616b2547153be8b"
+    },
+    {
+      "name": "vivado_synthesis",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\vivado.bat",
+        "-mode",
+        "batch",
+        "-source",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\build\\synth_m8_systolic.tcl",
+        "-tclargs",
+        "xc7z020clg400-2",
+        "4",
+        "4",
+        "64",
+        "4096",
+        "32",
+        "10"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261121-systolic-icarus-synth\\raw",
+      "exit_code": 0,
+      "log": "raw/vivado_synthesis.log",
+      "sha256": "36f431c5d3189c7318f7044416bcfbb1b5968b47a9ab667301761c4efe773a9d"
+    }
+  ],
+  "source_sha256": {
+    "pl/rtl/compute/compute_engine_top.sv": "8253f4f66b6daf9a9567e3a0e6f778fdbf3b8b95acaeb45fe80a7a1361d06848",
+    "pl/rtl/compute/systolic_array.sv": "902268f50c0f9d7c865948e94b722269dd4cb9b56190ad4ff77392be42827a17",
+    "pl/tb/compute/tb_systolic.sv": "30a356f262fe33db251d25b05a5a62e0b05b709e2ccbd74aacd4deb6fe59fc0c",
+    "scripts/build/synth_m8_systolic.tcl": "c1c3ba2d31b4c737b1083a9b32934be619688c61738e7d49b541fa85e514eebd",
+    "scripts/verification/run_m8_systolic_tests.py": "f3dceb3a86645151ff8e3ae5a0ba6d065133103c92f57e0d24cb829cead50176"
+  },
+  "simulation_variants": 13,
+  "synthesis_reports": {
+    "m8_timing_paths.rpt": "264435c2ef707ea45518100e6547e1686f6bc0bf5ad5aa1ebe19bad0dbf90ef7",
+    "m8_timing_summary.rpt": "3ade8c3f28779aa0e02eee4f1d5b5401d03e9c8d44b3d129627392ec2b9abb97",
+    "m8_utilization.rpt": "31781c1c975f7b33dc87999ee2c3a39098a016cc815ccb300e5e40fa794df7d0"
+  },
+  "finished_utc": "2026-11-21T15:14:27.757514+00:00"
+}

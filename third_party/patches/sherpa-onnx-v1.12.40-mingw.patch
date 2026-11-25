@@ -1,0 +1,11 @@
+--- a/sherpa-onnx/csrc/parse-options.h
++++ b/sherpa-onnx/csrc/parse-options.h
+@@ -25,7 +25,7 @@ class ParseOptions {
+         argc_(0),
+         argv_(nullptr),
+         prefix_(""),
+         other_parser_(nullptr) {
+-#if !defined(_MSC_VER) && !defined(__CYGWIN__)
++#if !defined(_WIN32) && !defined(__CYGWIN__)
+     // This is just a convenient place to set the stderr to line
+     // buffering mode, since it's called at program start.

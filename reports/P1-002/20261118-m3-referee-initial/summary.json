@@ -1,0 +1,114 @@
+{
+  "schema": "m3-independent-host-verification-v1",
+  "requirement_ids": [
+    "P1-001",
+    "P1-002",
+    "M03-IF-001",
+    "M03-IF-002",
+    "M03-TM-001"
+  ],
+  "test_id": "T-MODEL-01",
+  "scope": "Independent host checks for source identity, original ONNX graph/runtime state IO, and sherpa streaming transcript.",
+  "acceptance_status": "FAIL",
+  "task_gate_status": "PARTIAL_NOT_COMPLETE",
+  "run_id": "20261118-m3-referee-initial",
+  "report_dir": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261118-m3-referee-initial",
+  "command_argv": [
+    "scripts/verification/run_m3_model_verification.py",
+    "--model-dir",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "--archive",
+    "build/host/m3_source_bootstrap/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "--manifest",
+    "model/metadata/model_source_manifest.json",
+    "--audio",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+    "--report-dir",
+    "reports/P1-002/20261118-m3-referee-initial"
+  ],
+  "inputs": {
+    "model_dir": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "archive": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_source_bootstrap\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "source_manifest": "D:\\Github_Project\\ASR_Accelerator\\model\\metadata\\model_source_manifest.json",
+    "audio": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav",
+    "model_id": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01"
+  },
+  "environment": {
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_executable": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+    "numpy": "1.26.4",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.23.2",
+    "sherpa_onnx": "1.12.40",
+    "cpu_count": 16
+  },
+  "phases": {
+    "source_archive_and_model_hashes": {
+      "status": "PASS",
+      "source": {
+        "official_repository": "k2-fsa/sherpa-onnx",
+        "release_asset_id": "242594222",
+        "archive": {
+          "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_source_bootstrap\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+          "bytes": 21264113,
+          "sha256": "b3b309f7ce4a737195fcc6963ea19b0653a7d3401580af5ae0d3e284cbb71f0b"
+        }
+      },
+      "model_tree": {
+        "root": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+        "file_count": 6,
+        "files": [
+          {
+            "path": "bbpe.model",
+            "bytes": 255180,
+            "sha256": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82"
+          },
+          {
+            "path": "model.int8.onnx",
+            "bytes": 26342340,
+            "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+          },
+          {
+            "path": "test_wavs\\0.wav",
+            "bytes": 179646,
+            "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250"
+          },
+          {
+            "path": "test_wavs\\1.wav",
+            "bytes": 164976,
+            "sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d"
+          },
+          {
+            "path": "test_wavs\\8k.wav",
+            "bytes": 72434,
+            "sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde"
+          },
+          {
+            "path": "tokens.txt",
+            "bytes": 13366,
+            "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd"
+          }
+        ]
+      },
+      "pinned_onnx": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "bytes": 26342340,
+        "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+      }
+    },
+    "source_manifest_hash_and_path_safety": {
+      "status": "FAIL",
+      "error": "TypeError: verify_source_manifest() missing 1 required positional argument: 'archive_path'"
+    }
+  },
+  "known_gaps": [
+    "This independent run does not replace the implementation's inspect_graph/trace_stream outputs.",
+    "The ORT first/middle/final state exercise uses deterministic synthetic features; it is not a trace of the WAV's sherpa Fbank tensors.",
+    "A nonempty sherpa transcript is a streaming smoke only; no reference transcript or CER/WER claim is included.",
+    "Fixed-optimization execution-graph inventory and per-node runtime samples remain separate P1-002 evidence.",
+    "No ARM32, board, PL, Custom Op equivalence, or performance acceptance is claimed."
+  ],
+  "failure": "TypeError: verify_source_manifest() missing 1 required positional argument: 'archive_path'",
+  "exit_code": 1
+}

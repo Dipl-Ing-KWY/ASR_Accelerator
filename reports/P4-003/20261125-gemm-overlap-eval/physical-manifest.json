@@ -1,0 +1,106 @@
+{
+  "tool": "Vivado 2025.2",
+  "part": "xc7z020clg400-2",
+  "scope": "m7_projection_work out-of-context",
+  "clock_period_ns": 10,
+  "deployable": false,
+  "tcl_entry": "scripts/build/implement_projection_ooc.tcl",
+  "local_native_wrapper": "reports/P4-005/20261125-projection-core-ooc/raw/native-env.tcl",
+  "rerun": "vivado -mode batch -source <absolute path to scripts/build/implement_projection_ooc.tcl> -tclargs <absolute reference_constants.sv> xc7z020clg400-2 10 [--overlap-load]",
+  "inputs_sha256": {
+    "scripts/build/implement_projection_ooc.tcl": "a9c9c9b1133f41f3f5732d70155b55db49f3c663d187d4dc9fd88a52472f00a0",
+    "model/prepared/20261123-navigator-8x8-reference/reference_constants.sv": "03407234b1ed8da22723826155cc926580309c427a921d61863ec37f649c4936",
+    "reports/P4-005/20261125-projection-core-ooc/raw/native-env.tcl": "607540e87e98fbc9821b328160cb69294aa79c946475cc3b04bc39ecb3f83acb",
+    "pl/rtl/dataflow/tile_ram.sv": "c8563295ba36a9f67c57da36b2d76a2af11bb9d149edb5e2d79b454df9f4ee8d",
+    "pl/rtl/dataflow/operand_reader.sv": "0e8eaedb378bc189296766371c9e07e2acd692366f8f17edfe6a039576bbf47f",
+    "pl/rtl/dataflow/m7_projection_feed.sv": "86ab60eecd38f7ba72e917d40a4ab07f31696587d96959bb4bcebad70bef70ad",
+    "pl/rtl/dataflow/result_store.sv": "af70aaa1cd5e7f9b457d6ed0bf12ae3211f2fdd0173b5fda09f4d3e718643585",
+    "pl/rtl/dataflow/axis_tx_packer.sv": "b3c76bd2133d3b9e50e8d3039083951f8281d7c97624cf70ed3c5d763c509f1c",
+    "pl/rtl/dataflow/m7_projection_work.sv": "f096a6d0cf3eaf1890fb0c38abaf7dd445b8ae5e8992a2dc72a3f36a6162f4d4",
+    "pl/rtl/dataflow/m7_projection_feed_overlap.sv": "2f4935975ed70e4b60ebd68187f5a1b083ece2421c00f014fef77e314481f47f",
+    "pl/rtl/compute/systolic_array.sv": "281b0ff7932bce3e3472dbb7997bf846ac0bf0c4960c29fec670c6a21ddab5ec",
+    "pl/rtl/compute/compute_engine_top.sv": "b21c09bc1218de6ee18335a9600b860d6e2afb4ad5a7b48ba7a0546d4eb5ee4f",
+    "docs/spec/implementation/M7_8X8_OVERLAP_CANDIDATE.md": "f9eb63d6583dfce291082320a01717af37711052f1eaf1d01864a6308b850cfb"
+  },
+  "cases": {
+    "serial": {
+      "flow_args": [
+        "model/prepared/20261123-navigator-8x8-reference/reference_constants.sv",
+        "xc7z020clg400-2",
+        "10"
+      ],
+      "launcher_exit_code": -1073741819,
+      "launcher_completed_flow": true,
+      "reread_agreement": true,
+      "routed_metrics": {
+        "luts": 2273,
+        "logic_luts": 1785,
+        "lutram_luts": 444,
+        "srls": 44,
+        "ff": 2016,
+        "ramb36": 1,
+        "ramb18": 2,
+        "dsp48e1": 64,
+        "wns_ns": 0.724,
+        "tns_ns": 0.0,
+        "whs_ns": 0.063,
+        "ths_ns": 0.0
+      },
+      "evidence_sha256": {
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/serial/projection_ooc.xdc": "9f77f09e40794271e628e6670b89a0de16133e802de3691146af8a2c2fd049fd",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/serial/route_status.rpt": "3c95c993002bf1aa61054ed82bd41b35417cd12aabd32471b46cfe99633c4f12",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/serial/routed_timing.rpt": "aa1be2299e0441c4b5b53fddd4527e6be155648e13e66f3c2f774593c0dfc466",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/serial/routed_utilization.rpt": "46cef12acf0c32278fd10d0a25ec6137b53a4ef95400e972be47826c6eda84ec",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/serial/synthesis_utilization.rpt": "ab85a42301bb90d2e189ab15d32c59f680d4dcffea7993ec89d19faa6b323533",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/serial/vivado.log": "d7dd6cad7678770f14949c99250ecf408d06439ba53d558f2bc53a41d9a841c3",
+        "build/pl/gemm-overlap-20261125/serial/projection_routed.dcp": "e219364bc74fa5efb446a65321fe9dc3272718a13edaea9f312a2db5f6ae7b1d"
+      }
+    },
+    "overlap-final": {
+      "flow_args": [
+        "model/prepared/20261123-navigator-8x8-reference/reference_constants.sv",
+        "xc7z020clg400-2",
+        "10",
+        "--overlap-load"
+      ],
+      "launcher_exit_code": -1073741819,
+      "launcher_completed_flow": true,
+      "reread_agreement": true,
+      "routed_metrics": {
+        "luts": 2314,
+        "logic_luts": 1826,
+        "lutram_luts": 444,
+        "srls": 44,
+        "ff": 2042,
+        "ramb36": 1,
+        "ramb18": 2,
+        "dsp48e1": 64,
+        "wns_ns": 0.668,
+        "tns_ns": 0.0,
+        "whs_ns": 0.085,
+        "ths_ns": 0.0
+      },
+      "evidence_sha256": {
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/overlap-final/projection_ooc.xdc": "9f77f09e40794271e628e6670b89a0de16133e802de3691146af8a2c2fd049fd",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/overlap-final/route_status.rpt": "913bef58177dd4244608d79c32d9ac6888365ca59cd870e25f940231c6a59bed",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/overlap-final/routed_timing.rpt": "c906f0959d025b4de6bc66f0248f07cf971538d8f9f30004e2d50833aeb77e47",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/overlap-final/routed_utilization.rpt": "0f14d2270779d305e0dd96db1a523840ebaf1ca0a12d2cf4624aa48119814545",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/overlap-final/synthesis_utilization.rpt": "938461033719d044591317f4452dc9160c2a6f8cc43faa89dd4c4a55d2efe1de",
+        "reports/P4-003/20261125-gemm-overlap-eval/raw/overlap-final/vivado.log": "ca655fb1c4e753eba2837daf90a4203796bcd8116855b16b852b1b53a775436f",
+        "build/pl/gemm-overlap-20261125/overlap-final/projection_routed.dcp": "ed0348ec85d2b3e19bf41d49a70d87aa8f728078fad6a1372857501452e7c811"
+      }
+    }
+  },
+  "recheck_sha256": {
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/overlap-final_route_status.rpt": "913bef58177dd4244608d79c32d9ac6888365ca59cd870e25f940231c6a59bed",
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/overlap-final_timing.rpt": "51d72d8a04820dd4eb50fb3319b0a7785cbb80a2a540e233c1935f0f44654b64",
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/overlap-final_utilization.rpt": "680b6b4ed4b815badddb06839f19052c51b30d99e6d371b84c285865369bdf4f",
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/recheck.log": "124334d1d3d2b78897155305e35b5271ae7a5bac85f734ebe31fe9bc52e41ad2",
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/recheck_projection_routed.tcl": "68e7491fae281ae058f81ebfd7f2dbef5123ff9175b874d7ccf4daf72328e184",
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/serial_route_status.rpt": "3c95c993002bf1aa61054ed82bd41b35417cd12aabd32471b46cfe99633c4f12",
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/serial_timing.rpt": "31bd956533e165542dd8482391ae78dcc41641bb0e7296b1740945ae1f29bfa7",
+    "reports/P4-003/20261125-gemm-overlap-eval/raw/recheck/serial_utilization.rpt": "4ba4dd426381da1e9dfdfc08cc44cd95e5d34c1f7f1b7f6bfbdd88ed725916e9"
+  },
+  "recheck_launcher_exit_code": -1073741819,
+  "recheck_reports_complete": true
+}

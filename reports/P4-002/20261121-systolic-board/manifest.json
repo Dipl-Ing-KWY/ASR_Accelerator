@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "date": "2026-11-21",
+  "task": "P4-002",
+  "deployable": false,
+  "test_ids": [
+    "T-COMPUTE-01",
+    "T-COMPUTE-02",
+    "T-COMPUTE-03"
+  ],
+  "requirement_ids": [
+    "M00-IF-014",
+    "M08-NUM-002",
+    "M08-NUM-003",
+    "M08-NUM-005",
+    "M08-NUM-006",
+    "M08-TM-001",
+    "M08-TM-002",
+    "M08-TM-003"
+  ],
+  "submodule_ids": [
+    "M8.S01",
+    "M8.S02",
+    "M8.S03",
+    "M8.S04",
+    "M8.S05",
+    "M8.S06"
+  ],
+  "environment": "Windows, Vivado 2025.2, XC7Z020, Digilent JTAG, U18 50 MHz",
+  "build_command": "vivado -mode batch -source scripts/build/build_m8_board_smoke.tcl -notrace -tclargs build/m8_board_smoke_20261121",
+  "probe_command": "vivado -mode batch -source scripts/verification/probe_board_smoke.tcl -notrace -tclargs m8 build/m8_board_smoke_20261121",
+  "build_exit_code": 0,
+  "probe_exit_code": 0,
+  "passes": 3,
+  "runs": 3,
+  "signature": "4d385041",
+  "file_sha256": {
+    "pl/rtl/compute/compute_engine_top.sv": "8253f4f66b6daf9a9567e3a0e6f778fdbf3b8b95acaeb45fe80a7a1361d06848",
+    "pl/rtl/compute/systolic_array.sv": "902268f50c0f9d7c865948e94b722269dd4cb9b56190ad4ff77392be42827a17",
+    "pl/tb/compute/m8_board_smoke.sv": "6dfb0eeb69a64b914c04c17788e574029d58823f70043030c3265abc1b89c18a",
+    "pl/tb/compute/m8_board_smoke_top.sv": "742bbb05b12de21fc974de48d18576e8cea23d0f122b74db7a1c86ad882fa2bc",
+    "pl/constraints/m8_board_smoke.xdc": "00194cf67f1b55240a3d616e2705d5bbec45e3510e9d8a4cd3414924685afd29",
+    "scripts/build/build_m8_board_smoke.tcl": "5286437c99440fe6e9f8640afbd95ef64faff185f434db4dca3ce5d69fbbdd63",
+    "configs/verification/m8_systolic_synthetic.json": "f70fab0bcc596ecf5b1fa5ef38b42be1eb2b19f2dd2555299cfbf2fcf9f0c392",
+    "reports/P4-002/20261121-systolic-board/raw/probe_board_smoke.tcl": "8d462e83e527544b1968996fe30c510594c7e63beec393913212043aeb0bcf67",
+    "reports/P4-002/20261121-systolic-board/raw/build.log": "796687cf6b73fd5998121b2771c822e2e9c0d03adda0c331f6ff035e1e30588a",
+    "reports/P4-002/20261121-systolic-board/raw/jtag.log": "155ee74d71ea3a74845c852270fbf2d23cc12a2f49907905886a7ab853f6ec4e",
+    "reports/P4-002/20261121-systolic-board/raw/timing_summary.rpt": "7ee075fcabf449143a24a165c76e2040500b598f60bdbd0a2cbcfd55d56741ba",
+    "reports/P4-002/20261121-systolic-board/raw/utilization.rpt": "d11ea598abeefd36a5a9980211fb108e49dcae545af00cde523138f4e38cf756",
+    "reports/P4-002/20261121-systolic-board/raw/drc.rpt": "607eae25709cfd20ea142de05b4128338218b47a6ee44ae7d96cc3e4926a9535",
+    "build/m8_board_smoke_20261121/m8_board_smoke.bit": "c52415311170cb2ae33cbadc0352284f32af1a58af385d820185ccfa4dc29132",
+    "build/m8_board_smoke_20261121/m8_board_smoke.ltx": "31666bc0c20eb561c6c6963d127214564d4c24ab2c5db34bcd31297e26980505"
+  }
+}

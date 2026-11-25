@@ -1,0 +1,140 @@
+{
+  "status": "FAIL",
+  "deployable": false,
+  "test_id": "T-RUNTIME-01",
+  "submodule_ids": [
+    "M4.S02",
+    "M4.S05"
+  ],
+  "requirement_ids": [
+    "M04-IF-001",
+    "M04-IF-002",
+    "M04-TM-001"
+  ],
+  "argv": [
+    "tests/ps_only/runtime/custom_op/run_sherpa_session_smoke.py",
+    "--runner",
+    "build/host/p1_win_final/smoke/sherpa_probe.exe",
+    "--model-dir",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "--golden",
+    "reports/P1-002/20261120-m3-referee-trace-final/trace_stream.json",
+    "--unpatched-runner",
+    "build/tests/p1_003_sherpa_unpatched_20261120/sherpa_probe.exe",
+    "--output-dir",
+    "reports/P1-003/20261120-sherpa-session"
+  ],
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "inputs": {
+    "model.int8.onnx": {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+      "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+    },
+    "tokens.txt": {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\tokens.txt",
+      "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd"
+    },
+    "test_wavs/0.wav": {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav",
+      "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250"
+    }
+  },
+  "steps": {
+    "generate_probe": {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\runtime\\custom_op\\make_sherpa_probe.py",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-003\\20261120-sherpa-session\\raw\\sherpa_probe.onnx"
+      ],
+      "exit_code": 0
+    },
+    "original": {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\sherpa_probe.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\tokens.txt",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav"
+      ],
+      "exit_code": 0,
+      "transcript": "对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢",
+      "decode_calls": 9,
+      "add_one_calls": []
+    },
+    "custom_graph": {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\sherpa_probe.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-003\\20261120-sherpa-session\\raw\\sherpa_probe.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\tokens.txt",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav"
+      ],
+      "exit_code": 0,
+      "transcript": "对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢",
+      "decode_calls": 9,
+      "add_one_calls": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "missing_registration": {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p1_003_sherpa_unpatched_20261120\\sherpa_probe.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-003\\20261120-sherpa-session\\raw\\sherpa_probe.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\tokens.txt",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav"
+      ],
+      "exit_code": 3765269347
+    }
+  },
+  "golden": {
+    "path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-002\\20261120-m3-referee-trace-final\\trace_stream.json",
+    "sha256": "3a0302a1be783c92d497168157e9a1236be2c69acf233864ba64f37dcb19a822"
+  },
+  "runner_files": [
+    {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\sherpa_probe.exe",
+      "sha256": "2e863501af43e9c64860001d8cc3cf41669a41ff8cdadd06031fa415200bc49e"
+    },
+    {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\libc++.dll",
+      "sha256": "952b41b1370ddb5e7299cc9fcefce2ad8c2021409948b057ec4d903c03760b6c"
+    },
+    {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\libsherpa-onnx-c-api.dll",
+      "sha256": "3dda073e597c5b753116e85d64a5152529c53e324b4bc56099e2b1266e8aa99c"
+    },
+    {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\libunwind.dll",
+      "sha256": "8d9f60801f50c0a6cb7beb7fd2e121f98bf39ebe40e6c7e07a8a39fccb817c03"
+    },
+    {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\libwinpthread-1.dll",
+      "sha256": "849d176464140e0705bd4fdec6974a1d6efeba20efebc13a364c58b7bf0ba594"
+    },
+    {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\onnxruntime.dll",
+      "sha256": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50"
+    },
+    {
+      "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_win_final\\smoke\\onnxruntime_providers_shared.dll",
+      "sha256": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+    }
+  ],
+  "unpatched_runner": {
+    "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p1_003_sherpa_unpatched_20261120\\sherpa_probe.exe",
+    "sha256": "f0df5ae6e053ad068cd1b8bfe4937ad9611ff044c799b25a6020804b0ab23ede"
+  },
+  "probe": {
+    "path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-003\\20261120-sherpa-session\\raw\\sherpa_probe.onnx",
+    "sha256": "5e9f98cc8f2aa923ad8cb129111af5550e406aec09c7fcbc12db2056e8faaaa7"
+  },
+  "error": "the unpatched session did not identify the missing AddOne registration",
+  "exit_code": 1
+}

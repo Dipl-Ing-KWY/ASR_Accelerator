@@ -1,0 +1,105 @@
+{
+  "profile_sha256": "5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919",
+  "sources_sha256": {
+    "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_m6_control_profile.py": "cf4d3f89d021bec5b94045bd53021613405fa2babc5d28c66cf641a96f7c0b65",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\m6_joint_axis_stub.sv": "c6d992c9828524678182a3bd61a1950050fcd87e628b9db1f9d82c2cd79d838a",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_m6_joint_axis_stub.sv": "33daf8d0f5404038fa0c681c2282f95a8cb14aae40297d88a10d5a69fed5f025",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\navigator_m6_joint_probe.v": "8bf027b79400e1203f2c4612467ca0a9e6a56403557cbb4cd7a5d050629b8f21",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_navigator_m6_joint_probe.sv": "03294d7b9cf1f1cc4534dbf297efeeef9cc97ae7bfbcd892c6ac4ae02857f7de",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv": "a2d659282b2ba876bf4b8793686aeeb810692ed719e982ddd322e712d1ca9579",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv": "d411d174df3a653454df29bc5337624eb81b6d98feef78385b63f958565b98ae",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv": "cb681bd8e4aafee7fd17283f6a272784ab999656ffce2910dfef3787583c7d03",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862"
+  },
+  "steps": [
+    {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_m6_control_profile.py",
+        "--profile",
+        "D:\\Github_Project\\ASR_Accelerator\\configs\\verification\\m6_control_synthetic.json",
+        "--output-dir",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\stub-regression\\generated"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "required_markers": []
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_m6_joint_axis_stub",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\stub-regression\\joint.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\stub-regression\\generated\\m6_control_params_pkg.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\m6_joint_axis_stub.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_m6_joint_axis_stub.sv"
+      ],
+      "exit_code": 0,
+      "output": "",
+      "required_markers": []
+    },
+    {
+      "command": [
+        "vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\stub-regression\\joint.vvp"
+      ],
+      "exit_code": 0,
+      "output": "PASS JOINT full payload, stall, monitor and response\nPASS JOINT tail keep and payload\nPASS JOINT cancel held output\nPASS JOINT receive cancel and drop\nPASS JOINT reset stalled output\nPASS JOINT malformed TLAST fault\nPASS JOINT final framing errors\nPASS JOINT reset retry\nPASS JOINT ALL\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_m6_joint_axis_stub.sv:127: $finish called at 1336000 (1ps)\n",
+      "required_markers": [
+        "PASS JOINT full payload",
+        "PASS JOINT tail keep",
+        "PASS JOINT cancel held output",
+        "PASS JOINT receive cancel and drop",
+        "PASS JOINT reset stalled output",
+        "PASS JOINT malformed TLAST fault",
+        "PASS JOINT final framing errors",
+        "PASS JOINT reset retry",
+        "PASS JOINT ALL"
+      ]
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_navigator_m6_joint_probe",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\stub-regression\\wrapper.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\stub-regression\\generated\\m6_control_params_pkg.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\m6_joint_axis_stub.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\navigator_m6_joint_probe.v",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_navigator_m6_joint_probe.sv"
+      ],
+      "exit_code": 0,
+      "output": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\n",
+      "required_markers": []
+    },
+    {
+      "command": [
+        "vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-004\\20261125-navigator-projection-core\\stub-regression\\wrapper.vvp"
+      ],
+      "exit_code": 0,
+      "output": "PASS WRAPPER physical AXIL and tail IRQ\nPASS WRAPPER reset feedback and clean registers\nPASS WRAPPER ALL\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_navigator_m6_joint_probe.sv:96: $finish called at 1030000 (1ps)\n",
+      "required_markers": [
+        "PASS WRAPPER physical AXIL and tail IRQ",
+        "PASS WRAPPER reset feedback and clean registers",
+        "PASS WRAPPER ALL"
+      ]
+    }
+  ],
+  "generated_package_sha256": "214fdeb75b67da034e0f8b214d19ff8024e2a35f67ed092e69e459ae65a1aa4f"
+}

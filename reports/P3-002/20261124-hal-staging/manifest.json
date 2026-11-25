@@ -1,0 +1,127 @@
+{
+  "task_id": "P3-002",
+  "date": "2026-11-24",
+  "status": "PASS",
+  "task_status": "IN_PROGRESS",
+  "scope": "M5.S04 fixed projection planning and Linux staging client",
+  "deployable": false,
+  "requirements": [
+    "M00-IF-006",
+    "M00-IF-007",
+    "M00-IF-008",
+    "M00-IF-009",
+    "M00-IF-012",
+    "M00-IF-013",
+    "M05-FR-002",
+    "M05-IF-002",
+    "M05-IF-201",
+    "M05-TM-009"
+  ],
+  "test_ids": [
+    "T-MODEL-02",
+    "T-DMA-01",
+    "T-DMA-02"
+  ],
+  "profile": {
+    "file": "configs/model_preparation/navigator_dma_8x8_reference.json",
+    "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "bundle_manifest_sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "projections": {
+      "out": {
+        "schedule_sha256": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+        "work_count": 96,
+        "copy_rows": 768,
+        "slot_bytes": 3741696
+      },
+      "ffn3": {
+        "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+        "work_count": 96,
+        "copy_rows": 768,
+        "slot_bytes": 989184
+      }
+    }
+  },
+  "generated_table": {
+    "path": "build/arm/p3_002_hal_20261124/hal_projection_tables.inc",
+    "sha256": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27"
+  },
+  "sources_sha256": {
+    "ps/pl_hal/Makefile": "add1cc53110f23b7858e289bf3cd37478bf15031cd7d5aaa1e0e3dc4018e0fb0",
+    "ps/pl_hal/job_planner.cc": "feed80286244c0207807bd242181d47be314a7346b5ccee929e48f8899abf47b",
+    "ps/pl_hal/job_planner.h": "2fdf8688c238c4fec327f36f90110cd32a8f08dd2deef7fa72a75843b931b9f5",
+    "ps/pl_hal/linux_staging.cc": "a89dc4ecb34fd74cef4aa5f47bede25f29d1593a6464586a2bfcac897aa89a8c",
+    "ps/pl_hal/linux_staging.h": "8509b7468e7863e54794ac2702b17f7202f13e95f3165e951b5169809fce7d18",
+    "ps/include/asr_uapi.h": "d6d34c7ab32255485674140af2958e845e6f0ab33f8a76dcbe916d8b32417829",
+    "tests/dma/mock/test_hal_job_planner.cc": "2a45e4ebace4956b39729979e2781362d1e3308d00e2feeaf2985d7804d71dca",
+    "docs/spec/implementation/M5_P3_002_HAL_STAGING.md": "84c4417aa00cfa1cb26ac6a4ed7cc4b71b2205541b5387719a02f374a00c3f38",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "e343b98fb9358802f471a9b5867be0c05b618c8cd39ae7636847d4f1fae9edce",
+    "scripts/verification/run_p3_002_hal.py": "7b0f23286205508be84f1fc369fae430217d36b290db239dd226d40aa44906bf",
+    "tests/dma/mock/test_hal_linux_staging.cc": "e239403a90960ef5a9cc156f2a0a7e19bb27b0fbcd06d58ecd7412c89e70b2ce"
+  },
+  "runs": {
+    "fixed_projection_host": {
+      "exit_code": 0,
+      "environment": "Windows x64 Clang 22.1.8",
+      "evidence": "raw/planner-referee/result.json"
+    },
+    "generation_rejects_altered_inputs": {
+      "evidence": "raw/generator-negative.json"
+    },
+    "linux_build": {
+      "exit_code": 0,
+      "environment": "Ubuntu 22.04 x86_64 GCC 11.4.0",
+      "evidence": "raw/linux-build.log"
+    },
+    "linux_fake_and_sanitizers": {
+      "exit_code": 0,
+      "evidence": "raw/linux-staging-final.log"
+    },
+    "arm_cross": {
+      "exit_code": 0,
+      "environment": "Cortex-A9 Linux armhf GCC 13.4.0",
+      "library": "build/arm/p3_002_hal_20261124/libasr_hal.a",
+      "library_sha256": "36ca6352baf555a77b6e67dcb2518d6d6ae9fa809d50849bb3d8522670fb9764",
+      "linked_smoke": "build/arm/p3_002_hal_20261124/test_hal_linux_staging_armhf_final",
+      "linked_smoke_sha256": "967d73b2f7e5e853de8fdc1c531dac0c495d4f66b310ea716cda5c35d39361ca",
+      "evidence": "raw/arm-staging-fake-final-build.json",
+      "runtime": "NOT_RUN"
+    },
+    "board_staging": {
+      "status": "NOT_RUN",
+      "reason": "staging node/binding and physical board execution pending"
+    }
+  },
+  "evidence_sha256": {
+    "raw/arm-build.json": "8b97312cb7a34e2039750a3d8a577a6ca24d99b62d3dc27d0f2d737750da7112",
+    "raw/arm-elf.txt": "f8935f5e3cbb4a13b704edf55ef21c7756671fc6aefa6a59636f374f360189e1",
+    "raw/arm-job_planner.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/arm-linux_staging.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/arm-staging-fake-build.json": "92844b6fb6b465054b457ee0870742ab942115f25ebecc7e43b53f5811e8f18a",
+    "raw/arm-staging-fake-build.log": "a9b86af254670178f7ea4083d01b9dc46fe8febf2a3ce63da7c050ca77d3693f",
+    "raw/arm-staging-fake-elf.txt": "e9064a61d127b7f25e215301ac3154b29be1c4f4156011dccfe4ed4acedaac78",
+    "raw/arm-staging-fake-final-build.json": "df3744025c46b963cd8d81e2f36aba0b1bfaf380add98a437a94b0840e587161",
+    "raw/arm-staging-fake-final-build.log": "94e9eb8f3a63ebcaa281478994f1361fce5e77d82e206637eb52616237a6deb4",
+    "raw/arm-staging-fake-final-elf.txt": "b9ca8ceb95a177820394927911beb2585ce61525f7de8ebd58d7b5439d836c2f",
+    "raw/generator-negative.json": "4a22c6d958a632d933732d971262d2ad2a46e2bab3132e77b00bf7a5de7c1b04",
+    "raw/linux-build.log": "299dd7fc87138a52e6dd1c3ba1114f10d0553ea9114c5bd8fbe39ba4214fd431",
+    "raw/linux-staging-fake.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/linux-staging-fake.log": "6e466314cd66e3e325af4dea9e6672ce7c6d5bae48bf562b9d89964fe17c0eb2",
+    "raw/linux-staging-final.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/linux-staging-final.log": "f1fc263c37985ba8ec0f235d2cc846d2303e5f83440539f21ac2ca1327fec272",
+    "raw/linux-staging-sanitized.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/linux-staging-sanitized.log": "03d3e9ea40ae8fc56e9a79c69c31219da638a64ab038360fac205e22341b3704",
+    "raw/planner/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner/generate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner/result.json": "7e985077456fe114aedd67ff3409728b6c46ae4ddf24d96533b20bdd3da234a6",
+    "raw/planner/test.log": "045989298d3a1dd02a23c3de6c2694597c94226beb9277777d681b8f85647a01",
+    "raw/planner-referee/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner-referee/generate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner-referee/result.json": "7d80d617b8465ee63bd8d229bcbd40326f241e87a74a5a9b8b9262f77f4234fb",
+    "raw/planner-referee/test.log": "045989298d3a1dd02a23c3de6c2694597c94226beb9277777d681b8f85647a01"
+  },
+  "pending": [
+    "kernel-enforced immutable TX and fixed submit",
+    "actual device IO and DMA execution",
+    "Custom Op integration"
+  ]
+}

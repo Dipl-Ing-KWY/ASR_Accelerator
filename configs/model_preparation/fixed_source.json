@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "model_id": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+  "model_version": "2025-04-01",
+  "official_release": {
+    "repository": "k2-fsa/sherpa-onnx",
+    "tag": "asr-models",
+    "asset_id": 242594222,
+    "filename": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "download_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "archive_bytes": 21264113,
+    "archive_sha256": "b3b309f7ce4a737195fcc6963ea19b0653a7d3401580af5ae0d3e284cbb71f0b",
+    "archive_root": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01"
+  },
+  "huggingface_catalog": {
+    "repository": "csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "api_evidence_url": "https://huggingface.co/api/models/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01?blobs=true",
+    "revision": "763e4e5169ede1a08c65ee03b20ee6adb797ad0a",
+    "revision_status": "PINNED",
+    "identity_status": "VERIFIED_FILE_HASHES_ONLY",
+    "identity_scope": "The six extracted source files below match the pinned Hugging Face revision by file SHA-256. This does not assert that the tar.bz2 container bytes equal a Hugging Face object.",
+    "verified_file_count": 6,
+    "api_response_evidence": {
+      "capture_path": "reports/P1-001/20261118-model-source/huggingface_model_api.json",
+      "bytes": 1928,
+      "sha256": "5b48a95081366112e2a05c4d95a024efc3a49b053f041fc91f878aefcbd865e5"
+    },
+    "license_declaration": "Apache-2.0",
+    "license_evidence_url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01"
+  },
+  "license_notes": {
+    "checkpoint": "The Hugging Face model card declares Apache-2.0. The release archive itself contains no LICENSE file; this declaration is recorded as provenance, not as an archive-local license proof.",
+    "test_wavs": "License and speaker consent have not been independently established. Preserve hashes for provenance, but do not use these files as CER ground truth or redistribute them."
+  },
+  "expected_files": [
+    {
+      "path": "bbpe.model",
+      "bytes": 255180,
+      "sha256": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+      "hf_sha256": "503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+      "hf_blob_id": "413e1696cb50b546df03e9f76f7a39755e5dba03",
+      "classification": "tokenizer"
+    },
+    {
+      "path": "model.int8.onnx",
+      "bytes": 26342340,
+      "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "hf_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "hf_blob_id": "cfa9fc220735859db3992d9a0c11284e9a4ae8c6",
+      "classification": "model"
+    },
+    {
+      "path": "tokens.txt",
+      "bytes": 13366,
+      "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "hf_sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "hf_blob_id": "cf0617eb6c2d38e5d865b39ec287f9ec18e7d960",
+      "classification": "tokens"
+    },
+    {
+      "path": "test_wavs/0.wav",
+      "bytes": 179646,
+      "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "hf_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "hf_blob_id": "f6f2b4b96e3fd542e84e859478bb577f76c4e123",
+      "classification": "test_audio_license_unverified"
+    },
+    {
+      "path": "test_wavs/1.wav",
+      "bytes": 164976,
+      "sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "hf_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "hf_blob_id": "a69fa095ddb4d35b2c98f102568da7736ae245b9",
+      "classification": "test_audio_license_unverified"
+    },
+    {
+      "path": "test_wavs/8k.wav",
+      "bytes": 72434,
+      "sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde",
+      "hf_sha256": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde",
+      "hf_blob_id": "fe7d331c3b2edf306f48b7b9eaafe7cefc94f968",
+      "classification": "test_audio_license_unverified"
+    }
+  ]
+}

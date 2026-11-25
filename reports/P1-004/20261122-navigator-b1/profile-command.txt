@@ -1,0 +1,1 @@
+set +e; sh /tmp/asr-p1-004-20261122/bundle/run.sh /tmp/p1-003.jBRYIh /tmp/asr-p1-004-20261122/profile profile 1; result=$?; tar -czf /tmp/asr-p1-004-20261122/profile.tar.gz -C /tmp/asr-p1-004-20261122 profile || exit; wc -c /tmp/asr-p1-004-20261122/profile.tar.gz; exit "$result"

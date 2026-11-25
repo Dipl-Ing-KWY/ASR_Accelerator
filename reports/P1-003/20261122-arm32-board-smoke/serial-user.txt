@@ -1,0 +1,27 @@
+Logs and test files: /tmp/p1-003.jBRYIh
+0.wav: OK
+expected.stdout: OK
+expected.trace: OK
+model.int8.onnx: OK
+run.sh: OK
+runtime/libgcc_s.so.1: OK
+runtime/libonnxruntime.so: OK
+runtime/libsherpa-onnx-c-api.so: OK
+runtime/libstdc++.so.6: OK
+sherpa_probe.onnx: OK
+sherpa_probe_arm: OK
+tokens.txt: OK
+transcript=对我做了介绍那么我想说的是呢大家如��对我的研究感兴趣呢
+decode_calls=9
+transcript=对我���了介绍那么我想说的是呢大家如果对我的研究��兴趣呢
+decode_calls=9
+ASR_POC AddOne compute=1
+ASR_POC AddOne compute=2
+ASR_POC AddOne compute=3
+ASR_POC AddOne compute=4
+ASR_POC AddOne compute=5
+ASR_POC AddOne compute=6
+ASR_POC AddOne compute=7
+ASR_POC AddOne compute=8
+ASR_POC AddOne compute=9
+PASS: P1-003 ARM32 original and Custom Op probe

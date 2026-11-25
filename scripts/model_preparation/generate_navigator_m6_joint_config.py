@@ -1,0 +1,65 @@
+"""Generate the Navigator joint-probe BD, DT and kernel constants."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from string import Template
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PROFILE = ROOT / "configs/verification/navigator_m6_joint_probe.json"
+OVERLAY = ROOT / "ps/driver/dts/navigator-m6-joint-test.dtso.in"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--projection-replay", action="store_true")
+    args = parser.parse_args()
+    source = PROFILE.read_bytes()
+    profile = json.loads(source)
+    if profile["deployable"] is not False:
+        raise ValueError("expected a test-only joint profile")
+    if args.projection_replay:
+        profile["fixture_id"] = "0xf6000500"
+
+    bases = {f"{name.upper()}_BASE": int(value, 0) for name, value in profile["register_base"].items()}
+    window = int(profile["window_bytes"], 0)
+    if window != 0x10000 or any(base % window for base in bases.values()) or len(set(bases.values())) != 3:
+        raise ValueError("expected separate aligned 64 KiB windows")
+    fields = dict(bases, WINDOW_BYTES=window, FIXTURE_ID=int(profile["fixture_id"], 0))
+    fields.update({f"{name.upper()}_SPI": irq for name, irq in profile["interrupt_spi"].items()})
+    fields.update({name.upper(): profile[name] for name in ("fclk_index", "gpio_reset", "gpio_status", "reset_bit")})
+    if fields["RESET_BIT"] != 1 or fields["FIXTURE_ID"] & fields["RESET_BIT"]:
+        raise ValueError("fixture identity must leave bit 0 for reset feedback")
+
+    args.output_dir.mkdir(parents=True)
+    banner = f"Generated from {PROFILE.name}, SHA-256 {hashlib.sha256(source).hexdigest()}."
+    tcl = [f"# {banner}", f"set part {{{profile['part']}}}",
+           f"set projection_replay {int(args.projection_replay)}"]
+    header = [f"/* {banner} */", "#ifndef ASR_M6_JOINT_BOARD_GENERATED_H", "#define ASR_M6_JOINT_BOARD_GENERATED_H"]
+    for name, value in fields.items():
+        if type(value) is not int or not 0 <= value <= 0xFFFFFFFF:
+            raise ValueError(f"invalid 32-bit fixture constant {name}")
+        tcl.append(f"set {name.lower()} 0x{value:08x}")
+        header.append(f"#define ASR_M6_JOINT_{name} 0x{value:08x}u")
+    header.append("#endif")
+    dts_values = {name: hex(value) for name, value in fields.items()}
+    dts_values.update(DMA_UNIT=f"{bases['DMA_BASE']:x}", M6_UNIT=f"{bases['M6_BASE']:x}",
+                      CONSUMER="asr-projection-replay" if args.projection_replay else "asr-m6-joint",
+                      COMPATIBLE=("asr,navigator-projection-replay-v1" if args.projection_replay
+                                  else "asr,navigator-m6-joint-v1"))
+    overlay_filename = ('navigator-projection-replay.dtso' if args.projection_replay
+                        else 'navigator-m6-joint-test.dtso')
+    overlay = Template(OVERLAY.read_text(encoding="ascii")).substitute(dts_values)
+    for filename, content in (
+        ("m6_joint_board.tcl", "\n".join(tcl)),
+        ("asr_m6_joint_board_generated.h", "\n".join(header)),
+        (overlay_filename, f"/* {banner} */\n{overlay.rstrip()}"),
+    ):
+        (args.output_dir / filename).write_text(content + "\n", encoding="ascii", newline="\n")
+
+
+if __name__ == "__main__":
+    main()

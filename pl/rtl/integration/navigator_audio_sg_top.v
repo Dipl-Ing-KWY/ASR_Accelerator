@@ -1,0 +1,81 @@
+`default_nettype none
+
+module navigator_audio_sg_top #(
+    parameter [31:0] AXIL_BASE_ADDR = 32'h0,
+    parameter [31:0] FIXTURE_ID = 32'h0
+) (
+    inout wire [14:0] DDR_addr,
+    inout wire [2:0]  DDR_ba,
+    inout wire        DDR_cas_n, DDR_ck_n, DDR_ck_p, DDR_cke, DDR_cs_n,
+    inout wire [3:0]  DDR_dm,
+    inout wire [31:0] DDR_dq,
+    inout wire [3:0]  DDR_dqs_n, DDR_dqs_p,
+    inout wire        DDR_odt, DDR_ras_n, DDR_reset_n, DDR_we_n,
+    inout wire        FIXED_IO_ddr_vrn, FIXED_IO_ddr_vrp,
+    inout wire [53:0] FIXED_IO_mio,
+    inout wire        FIXED_IO_ps_clk, FIXED_IO_ps_porb, FIXED_IO_ps_srstb
+);
+    wire clk_compute, rst_compute, local_reset, irq;
+    wire [31:0] probe_status;
+    wire audio_clk, audio_rst;
+    wire [31:0] audio_control, audio_status, audio_data;
+    wire [3:0] audio_keep;
+    wire audio_valid, audio_ready, audio_last;
+
+    wire [31:0] awaddr, wdata, araddr, rdata;
+    wire [2:0] awprot, arprot;
+    wire [3:0] wstrb;
+    wire [1:0] bresp, rresp;
+    wire awvalid, awready, wvalid, wready, bvalid, bready;
+    wire arvalid, arready, rvalid, rready;
+
+    wire [63:0] in_data, out_data;
+    wire [7:0] in_keep, out_keep;
+    wire in_valid, in_ready, in_last, out_valid, out_ready, out_last;
+
+    navigator_ps ps_bd (
+        .DDR_addr(DDR_addr), .DDR_ba(DDR_ba), .DDR_cas_n(DDR_cas_n),
+        .DDR_ck_n(DDR_ck_n), .DDR_ck_p(DDR_ck_p), .DDR_cke(DDR_cke), .DDR_cs_n(DDR_cs_n),
+        .DDR_dm(DDR_dm), .DDR_dq(DDR_dq), .DDR_dqs_n(DDR_dqs_n), .DDR_dqs_p(DDR_dqs_p),
+        .DDR_odt(DDR_odt), .DDR_ras_n(DDR_ras_n), .DDR_reset_n(DDR_reset_n), .DDR_we_n(DDR_we_n),
+        .FIXED_IO_ddr_vrn(FIXED_IO_ddr_vrn), .FIXED_IO_ddr_vrp(FIXED_IO_ddr_vrp),
+        .FIXED_IO_mio(FIXED_IO_mio), .FIXED_IO_ps_clk(FIXED_IO_ps_clk),
+        .FIXED_IO_ps_porb(FIXED_IO_ps_porb), .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb),
+        .audio_clk(audio_clk), .audio_rst(audio_rst),
+        .audio_gpio_control(audio_control), .audio_gpio_status(audio_status),
+        .AUDIO_AXIS_tdata(audio_data), .AUDIO_AXIS_tkeep(audio_keep),
+        .AUDIO_AXIS_tlast(audio_last), .AUDIO_AXIS_tvalid(audio_valid), .AUDIO_AXIS_tready(audio_ready),
+        .joint_clk(clk_compute), .joint_rst(rst_compute), .joint_gpio_reset(local_reset),
+        .joint_gpio_status(probe_status), .joint_irq(irq),
+        .M6_AXI_awaddr(awaddr), .M6_AXI_awprot(awprot), .M6_AXI_awvalid(awvalid), .M6_AXI_awready(awready),
+        .M6_AXI_wdata(wdata), .M6_AXI_wstrb(wstrb), .M6_AXI_wvalid(wvalid), .M6_AXI_wready(wready),
+        .M6_AXI_bresp(bresp), .M6_AXI_bvalid(bvalid), .M6_AXI_bready(bready),
+        .M6_AXI_araddr(araddr), .M6_AXI_arprot(arprot), .M6_AXI_arvalid(arvalid), .M6_AXI_arready(arready),
+        .M6_AXI_rdata(rdata), .M6_AXI_rresp(rresp), .M6_AXI_rvalid(rvalid), .M6_AXI_rready(rready),
+        .M6_IN_AXIS_tdata(in_data), .M6_IN_AXIS_tkeep(in_keep), .M6_IN_AXIS_tlast(in_last),
+        .M6_IN_AXIS_tvalid(in_valid), .M6_IN_AXIS_tready(in_ready),
+        .M6_OUT_AXIS_tdata(out_data), .M6_OUT_AXIS_tkeep(out_keep), .M6_OUT_AXIS_tlast(out_last),
+        .M6_OUT_AXIS_tvalid(out_valid), .M6_OUT_AXIS_tready(out_ready)
+    );
+
+    navigator_m6_joint_probe #(.AXIL_BASE_ADDR(AXIL_BASE_ADDR), .FIXTURE_ID(FIXTURE_ID)) fixture (
+        .clk_compute(clk_compute), .rst_compute(rst_compute), .local_reset(local_reset),
+        .probe_status(probe_status), .irq(irq),
+        .s_axi_awaddr(awaddr), .s_axi_awprot(awprot), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
+        .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
+        .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
+        .s_axi_araddr(araddr), .s_axi_arprot(arprot), .s_axi_arvalid(arvalid), .s_axi_arready(arready),
+        .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready),
+        .s_axis_tdata(in_data), .s_axis_tkeep(in_keep), .s_axis_tlast(in_last),
+        .s_axis_tvalid(in_valid), .s_axis_tready(in_ready),
+        .m_axis_tdata(out_data), .m_axis_tkeep(out_keep), .m_axis_tlast(out_last),
+        .m_axis_tvalid(out_valid), .m_axis_tready(out_ready)
+    );
+    audio_sg_synthetic_source audio_source (
+        .clk_audio(audio_clk), .rst_audio(audio_rst), .probe_control(audio_control),
+        .probe_status(audio_status), .m_axis_tdata(audio_data), .m_axis_tkeep(audio_keep),
+        .m_axis_tlast(audio_last), .m_axis_tvalid(audio_valid), .m_axis_tready(audio_ready)
+    );
+endmodule
+
+`default_nettype wire

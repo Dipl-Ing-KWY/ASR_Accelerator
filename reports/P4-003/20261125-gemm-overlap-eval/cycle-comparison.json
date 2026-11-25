@@ -1,0 +1,98 @@
+{
+  "mode": "steady AXIS sink and contiguous source",
+  "candidate_rtl_sha256": "2f4935975ed70e4b60ebd68187f5a1b083ece2421c00f014fef77e314481f47f",
+  "fixture_hashes": {
+    "packet.hex": "0c86bc35795520a37fcd54b7cb1006d14394137bac39642dc85ed713ef4390e2",
+    "gold.hex": "5a3c7ae72c60fb5842442c83edb7f37eef087dfe92477f8adab064cdce0c25fb"
+  },
+  "results": [
+    {
+      "tag": 1,
+      "k": 2432,
+      "serial_cycles": 8151,
+      "overlap_cycles": 5117,
+      "reduction_percent": 37.222,
+      "input_beats": 4865,
+      "mac_beats": 2432,
+      "same_edge_input_and_mac": 2368,
+      "minimum_ingress_fraction": 0.9508
+    },
+    {
+      "tag": 2,
+      "k": 640,
+      "serial_cycles": 2271,
+      "overlap_cycles": 1533,
+      "reduction_percent": 32.497,
+      "input_beats": 1281,
+      "mac_beats": 640,
+      "same_edge_input_and_mac": 576,
+      "minimum_ingress_fraction": 0.8356
+    },
+    {
+      "tag": 3,
+      "k": 65,
+      "serial_cycles": 373,
+      "overlap_cycles": 291,
+      "reduction_percent": 21.984,
+      "input_beats": 257,
+      "mac_beats": 65,
+      "same_edge_input_and_mac": 64,
+      "minimum_ingress_fraction": 0.8832
+    },
+    {
+      "tag": 4,
+      "k": 1,
+      "serial_cycles": 197,
+      "overlap_cycles": 197,
+      "reduction_percent": 0.0,
+      "input_beats": 129,
+      "mac_beats": 1,
+      "same_edge_input_and_mac": 0,
+      "minimum_ingress_fraction": 0.6548
+    },
+    {
+      "tag": 5,
+      "k": 63,
+      "serial_cycles": 239,
+      "overlap_cycles": 239,
+      "reduction_percent": 0.0,
+      "input_beats": 129,
+      "mac_beats": 63,
+      "same_edge_input_and_mac": 0,
+      "minimum_ingress_fraction": 0.5397
+    },
+    {
+      "tag": 6,
+      "k": 64,
+      "serial_cycles": 261,
+      "overlap_cycles": 261,
+      "reduction_percent": 0.0,
+      "input_beats": 129,
+      "mac_beats": 64,
+      "same_edge_input_and_mac": 0,
+      "minimum_ingress_fraction": 0.4943
+    },
+    {
+      "tag": 7,
+      "k": 4096,
+      "serial_cycles": 13591,
+      "overlap_cycles": 8425,
+      "reduction_percent": 38.01,
+      "input_beats": 8193,
+      "mac_beats": 4096,
+      "same_edge_input_and_mac": 4032,
+      "minimum_ingress_fraction": 0.9725
+    },
+    {
+      "tag": 10,
+      "k": 1,
+      "serial_cycles": 197,
+      "overlap_cycles": 197,
+      "reduction_percent": 0.0,
+      "input_beats": 129,
+      "mac_beats": 1,
+      "same_edge_input_and_mac": 0,
+      "minimum_ingress_fraction": 0.6548
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+PASS 192 schedule rows, fixed projection selectors, lengths and geometry
+PASS accepted RTL manifests match live input and recorded output SHA-256
+Missing local link targets: 0

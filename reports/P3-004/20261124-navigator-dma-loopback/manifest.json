@@ -1,0 +1,99 @@
+{
+  "task_id": "P3-004",
+  "status": "PASS",
+  "task_status": "IN_PROGRESS",
+  "run_id": "LOOP20261124FINAL",
+  "date": "2026-11-24",
+  "scope": "Simple AXI DMA physical transport, RX-only timeout stop and retry",
+  "deployable": false,
+  "submodules": [
+    "M5.S01",
+    "M5.S03",
+    "M5.S05 transport",
+    "M5.S06 transport callbacks",
+    "M5.S07 transport stop"
+  ],
+  "test_ids": [
+    "T-DMA-01 transport",
+    "T-DMA-02 RX-only stop and retry"
+  ],
+  "requirements": [
+    "M00-IF-012",
+    "M05-FR-001",
+    "M05-IF-001",
+    "M05-TM-001",
+    "M05-TM-002",
+    "M05-TM-006",
+    "M05-TM-009",
+    "M05-ERR-002"
+  ],
+  "environment": {
+    "board": "Navigator XC7Z020",
+    "architecture": "armv7l",
+    "kernel": "6.12.40-xilinx-g31626ef92ff1",
+    "kernel_commit": "31626ef92ff11f9d3dee01926720572666fcc65a",
+    "provider_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+    "kernel_config_sha256": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+    "module_symvers_sha256": "5ecd00489905f2c56a59cfa9ed4ee1b97ee5928b157de9a6d3b9be1e45b4ee96",
+    "toolchain": "PetaLinux arm-amd-linux-gnueabi GCC 13.4.0",
+    "console": "COM3 / 115200 / ttyPS0"
+  },
+  "commands": {
+    "build": "CROSS_COMPILE=arm-amd-linux-gnueabi- bash scripts/build/build_p3_004_dma_loopback.sh <kernel-source> <prepared-kernel-output> <new-output>",
+    "verify_bundle": "sha256sum -c SHA256SUMS",
+    "firmware": "cp navigator_dma_loopback.bit.bin /lib/firmware/asr-p3004-loopback.bin; echo 0 > /sys/class/fpga_manager/fpga0/flags; echo asr-p3004-loopback.bin > /sys/class/fpga_manager/fpga0/firmware",
+    "overlay": "mkdir /sys/kernel/config/device-tree/overlays/asr-p3004-loopback; cat navigator-staging-test.dtbo > /sys/kernel/config/device-tree/overlays/asr-p3004-loopback/dtbo",
+    "target": "sh run_p3_004_dma_loopback.sh ./asr_dma_loopback.ko LOOP20261124FINAL --run-dma"
+  },
+  "results": {
+    "build_w1_exit": 0,
+    "runner_exit": 0,
+    "hardware_rx_lengths": [
+      8,
+      13,
+      256,
+      4096,
+      256
+    ],
+    "rx_only_timeout_ms_setting": 50,
+    "dual_stop": true,
+    "unload": true,
+    "clean_reboot": true
+  },
+  "input_sha256": {
+    "ps/driver/asr_dma_loopback.c": "2a65b774577bc4bee02fa52da14e9dd4d5da2914e2a7daa144b70594c8c95583",
+    "scripts/build/build_p3_004_dma_loopback.sh": "a183da4f3ac6331881e7e110db82830baab1df4ebf01a28540ab011ffc5f564b",
+    "tests/dma/board/run_p3_004_dma_loopback.sh": "9c7cdc9839cbffd9ba816c7d9dfb556d8c3c7e51c5ebd2c7d104800a1c46832f",
+    "docs/spec/implementation/M5_P3_004_DMA_LOOPBACK.md": "2b3713b5bdc909fc369ec75cd471ec26542f38344c4c0dae358174ea6aa1b84d",
+    "configs/model_preparation/navigator_dma_8x8_reference.json": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e"
+  },
+  "artifact": {
+    "path": "artifacts/board/20261124-p3-004-navigator-dma-loopback/p3-004-dma-loopback.tgz",
+    "sha256": "549e81ec3d946af6ad356650fe5f7d01517cd919f1757a6af48cc1b784a5c1e6",
+    "payload_sha256": {
+      "asr_dma_loopback.ko": "7650ed3e81793dd9ca4032a44cf56dace24bbbf0341678355fb30e4ed9a39be9",
+      "run_p3_004_dma_loopback.sh": "9c7cdc9839cbffd9ba816c7d9dfb556d8c3c7e51c5ebd2c7d104800a1c46832f",
+      "navigator_dma_loopback.bit.bin": "3d60751b1e50838a014a28bf1dcbe478db16ad5e04bdf02ba3ff0285b8a316c4",
+      "navigator-staging-test.dtbo": "457b7d0235ea7197b641355b356264c88050bbe4e81ac055b1e5c4db676fe64c"
+    }
+  },
+  "evidence_sha256": {
+    "raw/fpga-provider.log": "4b08bb3f039ecbff104da6a91f2479d276f51d3fb38cd7fba45987b0829e9f46",
+    "raw/p3-002-mock-linux.log": "342e77eae873b715ecc86769dcd44eaba854e6371171bbb77e20eefb208f56e8",
+    "raw/p3004-transport-v4-build.log": "b5eebf34d3847fd55aef12641d5181b6f05c3faab7bba5fadaa793976bd7c039",
+    "raw/reference-kernel.log": "f956b9e87d85324312176114811b9c76e354993269f1adeea2f7b06aa802b16d",
+    "raw/runner-fake.log": "edd58337472260d10256591279e7a90eca452eb5cf63d45c5ed23d024a6e5161",
+    "raw/transport-final-clean.log": "e4a219896f5698f4866fff70c74153a0d8f49d09d76356b90933f7cbb7cd9202",
+    "raw/transport-final-provider.log": "3fcc9a2959a2c31854ad58b639e8e643c1ed8a2bc6f01f41a589bb4ad7120a38",
+    "raw/transport-final-reboot-request.log": "82e250a63f794771fd9e3e9f63269fe2047dfe45df7e2a06274e435f47edd22e",
+    "raw/transport-final-target.log": "1973b2b70bda24b89de92f4870c838220d483dbba4c13820732903e1112839c9",
+    "raw/transport-final-upload.log": "081dac92d525a71af4ef2fd299e53466861ca544e56887636a0bc472efea7d72",
+    "raw/transport-interim-clean.log": "cd5c63c4f52efd10b3b7aaa05c27758e9b68dc1c47f34337d07042f7583039b4",
+    "raw/transport-v2-dt-diagnosis.log": "56e6989af07df80a8ff67908b44fed01a72cef2bbced9b7c7a4671b711ab5aed",
+    "raw/transport-v2-optin-negative.log": "cf2e8011a9fe1f4f14a98d60190371ffc2ab3c92be766137095c3116aa674333",
+    "raw/transport-v2-target.log": "57a5e14acc0b093d74da8be23eb0acccb2d2e73103e422ec18e992f04c91779c",
+    "raw/transport-v3-duplicate-id.log": "b3b9145be88466b832321d43c3c0231d235385255659c6c351d7957aef5bae7c",
+    "raw/transport-v3-repeat.log": "283f8c2bf93feec03d5ed880425cd5106c6e750c004a96e2a6ccd0fb4dac3660",
+    "raw/transport-v3-target.log": "847224f11949d6997d551b8027dbf85edd0c10711237174811201d265c236464"
+  }
+}

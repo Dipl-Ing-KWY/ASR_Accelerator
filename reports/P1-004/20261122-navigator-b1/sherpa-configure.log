@@ -1,0 +1,174 @@
+-- CMake version: 3.24.2
+-- The C compiler identification is GNU 13.4.0
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- CMAKE_BUILD_TYPE: Release
+-- CMAKE_INSTALL_PREFIX: C:/Program Files (x86)/sherpa-onnx
+-- BUILD_SHARED_LIBS ON
+-- SHERPA_ONNX_ENABLE_PYTHON OFF
+-- SHERPA_ONNX_ENABLE_TESTS OFF
+-- SHERPA_ONNX_ENABLE_CHECK OFF
+-- SHERPA_ONNX_ENABLE_PORTAUDIO OFF
+-- SHERPA_ONNX_ENABLE_JNI OFF
+-- SHERPA_ONNX_ENABLE_C_API ON
+-- SHERPA_ONNX_ENABLE_WEBSOCKET OFF
+-- SHERPA_ONNX_ENABLE_GPU OFF
+-- SHERPA_ONNX_ENABLE_WASM OFF
+-- SHERPA_ONNX_ENABLE_WASM_SPEAKER_DIARIZATION OFF
+-- SHERPA_ONNX_ENABLE_WASM_TTS OFF
+-- SHERPA_ONNX_ENABLE_WASM_ASR OFF
+-- SHERPA_ONNX_ENABLE_WASM_KWS OFF
+-- SHERPA_ONNX_ENABLE_WASM_VAD OFF
+-- SHERPA_ONNX_ENABLE_WASM_VAD_ASR OFF
+-- SHERPA_ONNX_ENABLE_WASM_NODEJS OFF
+-- SHERPA_ONNX_ENABLE_WASM_SPEECH_ENHANCEMENT OFF
+-- SHERPA_ONNX_ENABLE_BINARY OFF
+-- SHERPA_ONNX_ENABLE_TTS OFF
+-- SHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION OFF
+-- SHERPA_ONNX_LINK_LIBSTDCPP_STATICALLY ON
+-- SHERPA_ONNX_USE_PRE_INSTALLED_ONNXRUNTIME_IF_AVAILABLE OFF
+-- SHERPA_ONNX_ENABLE_SANITIZER: OFF
+-- SHERPA_ONNX_BUILD_C_API_EXAMPLES: OFF
+-- SHERPA_ONNX_ENABLE_RKNN: OFF
+-- SHERPA_ONNX_ENABLE_AXERA: OFF
+-- SHERPA_ONNX_ENABLE_AXCL: OFF
+-- SHERPA_ONNX_ENABLE_ASCEND_NPU: OFF
+-- SHERPA_ONNX_ENABLE_QNN: OFF
+-- SHERPA_ONNX_ENABLE_SPACEMIT: OFF
+-- SHERPA_ONNX_LINK_D3D: OFF
+-- SHERPA_ONNX_USE_STATIC_CRT: ON
+-- IPO is not available
+-- TTS is disabled
+-- speaker diarization is disabled
+-- DirectML is disabled
+-- C++ Standard version: 17
+-- Looking for C++ include alsa/asoundlib.h
+-- Looking for C++ include alsa/asoundlib.h - not found
+CMake Warning at CMakeLists.txt:469 (message):
+  Could not find alsa/asoundlib.h !
+
+  We won't build sherpa-onnx-alsa
+
+  To fix that, please do:
+
+    (1) sudo apt-get install alsa-utils libasound2-dev pkg-config
+    (2) rm -rf build
+    (3) re-try
+    
+
+
+-- Looking for C++ include cxxabi.h
+-- Looking for C++ include cxxabi.h - found
+-- Looking for C++ include execinfo.h
+-- Looking for C++ include execinfo.h - found
+-- CMAKE_SOURCE_DIR: D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/src
+-- CMAKE_BINARY_DIR: D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj
+-- PROJECT_SOURCE_DIR: D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/src
+-- PROJECT_BINARY_DIR: D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj
+-- CMake version: 3.24.2
+-- CMAKE_SYSTEM: Linux
+-- CMAKE_SYSTEM_NAME: Linux
+-- CMAKE_SYSTEM_VERSION: 
+-- CMAKE_SYSTEM_PROCESSOR: armv7l
+-- sherpa-onnx git sha1: 
+-- sherpa-onnx git date: 
+-- OS used to build sherpa-onnx: 
+-- C++ compiler: D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++.exe
+-- C++ compiler ID: GNU
+-- C++ compiler version: 13.4.0
+-- C compiler: D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe
+-- C compiler ID: GNU
+-- C compiler version: 13.4.0
+-- Downloading kaldi-native-fbank from https://github.com/csukuangfj/kaldi-native-fbank/archive/refs/tags/v1.22.3.tar.gz
+-- kaldi-native-fbank is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src
+-- kaldi-native-fbank's binary dir is D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj/_deps/kaldi_native_fbank-build
+-- CMAKE_BUILD_TYPE: Release
+-- CMAKE_EXPORT_COMPILE_COMMANDS: 
+-- BUILD_SHARED_LIBS: OFF
+-- KALDI_NATIVE_FBANK_BUILD_TESTS: OFF
+-- KALDI_NATIVE_FBANK_BUILD_PYTHON: OFF
+-- KALDI_NATIVE_FBANK_ENABLE_CHECK: OFF
+-- KALDI_NATIVE_FBANK_ENABLE_CHECK: OFF
+-- CMAKE_CXX_FLAGS: -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard
+-- CMAKE_INSTALL_PREFIX: C:/Program Files (x86)/sherpa-onnx
+-- Looking for C++ include cxxabi.h
+-- Looking for C++ include cxxabi.h - found
+-- Looking for C++ include execinfo.h
+-- Looking for C++ include execinfo.h - found
+-- Downloading kissfft from https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+-- kissfft is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kissfft-src
+-- kissfft's binary dir is D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj/_deps/kissfft-build
+-- Building KissFFT with datatype: float
+-- Building static library
+-- PKGINCLUDEDIR is /kissfft
+-- Disable building Python
+-- Downloading kaldi-decoder from https://github.com/k2-fsa/kaldi-decoder/archive/refs/tags/v0.3.0.tar.gz
+-- kaldi-decoder is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldi_decoder-src
+-- kaldi-decoder's binary dir is D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj/_deps/kaldi_decoder-build
+-- CMAKE_BUILD_TYPE: Release
+-- Downloading kaldifst from https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.8.0.tar.gz
+-- kaldifst is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldifst-src
+-- kaldifst's binary dir is D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj/_deps/kaldifst-build
+-- CMAKE_BUILD_TYPE: Release
+-- CMAKE_BUILD_TYPE: Release
+-- CMAKE_INSTALL_PREFIX: C:/Program Files (x86)/sherpa-onnx
+-- C++ Standard version: 17
+-- CMAKE_CXX_FLAGS: -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard
+-- Downloading openfst from https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-04-11.tar.gz
+-- openfst is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/openfst-src
+-- BUILD_SHARED_LIBS: OFF
+-- BUILD_TESTING: OFF
+-- HAVE_BIN: OFF
+-- HAVE_SCRIPT: OFF
+-- HAVE_COMPACT: OFF
+-- HAVE_COMPRESS: OFF
+-- HAVE_CONST: OFF
+-- HAVE_FAR: ON
+-- HAVE_FSTS: OFF
+-- HAVE_GRM: OFF
+-- HAVE_LINEAR: OFF
+-- HAVE_LOOKAHEAD: OFF
+-- HAVE_MPDT: OFF
+-- HAVE_NGRAM: OFF
+-- HAVE_PDT: OFF
+-- HAVE_SPECIAL: OFF
+-- OPENFST_USE_ABSL: OFF
+-- Downloading eigen from https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz
+-- eigen is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/eigen-src
+-- eigen's binary dir is D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj/_deps/eigen-build
+-- 
+-- Configured Eigen 5.0.1-dev
+-- 
+-- Downloading pre-compiled onnxruntime
+-- CMAKE_SYSTEM_NAME: Linux
+-- CMAKE_SYSTEM_PROCESSOR: armv7l
+-- CMAKE_SYSTEM_NAME: Linux
+-- CMAKE_SYSTEM_PROCESSOR: armv7l
+-- Downloading onnxruntime from https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.24.4/onnxruntime-linux-arm-1.24.4.zip
+-- onnxruntime is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm_final/sdk/onnxruntime-linux-arm-1.24.4
+-- location_onnxruntime: D:/Github_Project/ASR_Accelerator/build/host/p1_arm_final/sdk/onnxruntime-linux-arm-1.24.4/lib/libonnxruntime.so
+-- onnxruntime lib files: D:/Github_Project/ASR_Accelerator/build/host/p1_arm_final/sdk/onnxruntime-linux-arm-1.24.4/lib/libonnxruntime.so
+-- Downloading simple-sentencepiece https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz
+-- simple-sentencepiece is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/simple-sentencepiece-src
+-- Performing Test SBPE_COMPILER_SUPPORTS_CXX14
+-- Performing Test SBPE_COMPILER_SUPPORTS_CXX14 - Success
+-- C++ Standard version: 17
+-- ONNXRUNTIME_DIR: D:/Github_Project/ASR_Accelerator/build/host/p1_arm_final/sdk/onnxruntime-linux-arm-1.24.4
+-- Downloading json from https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz
+-- json is downloaded to D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/json-src
+-- json's binary dir is D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj/_deps/json-build
+-- Using the multi-header code from D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/json-src/include/
+-- CMAKE_CXX_FLAGS: -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard
+-- CMAKE_CXX_FLAGS: -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard
+-- Configuring done
+-- Generating done
+-- Build files have been written to: D:/Github_Project/ASR_Accelerator/build/host/p1_004_impl/build/obj

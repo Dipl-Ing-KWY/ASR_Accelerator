@@ -1,0 +1,58 @@
+{
+  "status": "FAIL",
+  "scope": "host fixed-job preparation; board, ioctl and DMA NOT_RUN",
+  "command": [
+    "scripts/verification/run_p3_002_hal.py",
+    "--cxx",
+    "build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+    "--build-dir",
+    "build/tests/p3hal_independent_20261124",
+    "--output-dir",
+    "reports/P3-002/hal_independent_20261124"
+  ],
+  "generator_command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+    "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+    "--bundle",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+    "--output",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p3hal_independent_20261124\\hal_projection_tables.inc"
+  ],
+  "generator_exit": 0,
+  "compile_command": [
+    "build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p3hal_independent_20261124",
+    "D:\\Github_Project\\ASR_Accelerator\\tests\\dma\\mock\\test_hal_job_planner.cc",
+    "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal\\job_planner.cc",
+    "-o",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\p3hal_independent_20261124\\test_hal.exe"
+  ],
+  "compile_exit": 0,
+  "test_exit": 3221225781,
+  "compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "manifest_sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+  "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "capture_sha256": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+  "profile_sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+  "schedule_sha256": {
+    "out": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+    "ffn3": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6"
+  },
+  "source_sha256": {
+    "tests\\dma\\mock\\test_hal_job_planner.cc": "ceec80f8eb6aed1b19ed6e8f30a13434af28a4f910f3da7e023318428a28522e",
+    "ps\\pl_hal\\job_planner.cc": "98983f50b719b63f71b696f143a7d81b47f0ed8ae3e5a6592571704ca07d5fa5"
+  },
+  "header_sha256": "2fdf8688c238c4fec327f36f90110cd32a8f08dd2deef7fa72a75843b931b9f5",
+  "runner_sha256": "4d1c8da8b6bf62e413f45f86c4db9fcf8880a9b5da6a0f6279a477a867a250cb",
+  "fixture_sha256": "db6a1897476a7dab4e081cfb25e5a00b4a10d85cfb4596b35d6cef471ca737c1"
+}

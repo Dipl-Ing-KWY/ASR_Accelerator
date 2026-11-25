@@ -1,0 +1,3 @@
+213f256e8100b44a07e191898b6db00f7fddb28654740609e76b9b12c3aa500b  .\scripts\benchmark\p1_004_cpu_runner.cpp
+fcb7468043a4a661fd549bee5d7b56487c995ed92c30faebb40f4072ba71042d  .\third_party\patches\p1_004_sherpa_arm_profile.patch
+6459af39f5c2c2941d36e467c546d5c8088079a9ada1d62f2e8faf0b03066f86  .\build\tests\p1_004_referee\p1_004_cpu_runner

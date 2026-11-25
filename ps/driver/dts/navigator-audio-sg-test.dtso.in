@@ -1,0 +1,40 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <1>;
+            audio_sg_dma: dma@$DMA_UNIT {
+                compatible = "xlnx,axi-dma-1.00.a";
+                reg = <$DMA_BASE $WINDOW_BYTES>;
+                interrupt-parent = <&intc>;
+                clocks = <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>;
+                clock-names = "m_axi_sg_aclk", "m_axi_s2mm_aclk", "s_axi_lite_aclk";
+                #dma-cells = <1>;
+                xlnx,addrwidth = <32>;
+                xlnx,sg-length-width = <16>;
+                xlnx,include-sg;
+                dma-channel-s2mm {
+                    compatible = "xlnx,axi-dma-s2mm-channel";
+                    interrupts = <0 $AUDIO_SPI 4>;
+                    xlnx,datawidth = <32>;
+                    dma-channels = <1>;
+                };
+            };
+            asr-audio-sg@$GPIO_UNIT {
+                compatible = "asr,navigator-audio-sg-test-v1";
+                firmware-name = "$FIRMWARE_NAME";
+                asr,build-id = <$BUILD_ID>;
+                asr,profile-id = "$PROFILE_ID";
+                asr,profile-sha256 = "$PROFILE_SHA256";
+                reg = <$GPIO_BASE $WINDOW_BYTES>;
+                reg-names = "fixture";
+                dmas = <&audio_sg_dma 1>;
+                dma-names = "s2mm";
+            };
+        };
+    };
+};

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "blocks": [
+    {
+      "node": "/out/MatMul_quant",
+      "a_shape": [1, 32, 2432],
+      "b_shape": [2432, 192],
+      "y_shape": [1, 32, 192]
+    },
+    {
+      "node": "/feed_forward3/out_proj/MatMul_quant",
+      "a_shape": [32, 1, 640],
+      "b_shape": [640, 192],
+      "y_shape": [32, 1, 192]
+    }
+  ]
+}

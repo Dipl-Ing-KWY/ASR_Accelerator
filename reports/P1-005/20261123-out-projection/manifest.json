@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "task_id": "P1-005",
+  "run_id": "20261123-out-projection",
+  "date": "2026-11-23",
+  "status": "PASS",
+  "scope": "host_cpu_reference_only",
+  "deployable": false,
+  "submodules": [
+    "M3.S03",
+    "M3.S04"
+  ],
+  "requirements": [
+    "M03-FR-002",
+    "M03-IF-002",
+    "M03-NUM-001",
+    "M03-TM-001"
+  ],
+  "tests": [
+    {
+      "id": "T-MODEL-02",
+      "scope": "original/rewritten CPU equivalence and state"
+    },
+    {
+      "id": "T-COMPUTE-01",
+      "scope": "CPU integer oracle and range proof"
+    },
+    {
+      "id": "T-E2E-01",
+      "scope": "PC paired feature-to-text comparison"
+    }
+  ],
+  "environment": {
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.24.4",
+    "sherpa": "1.12.40",
+    "provider": "CPUExecutionProvider",
+    "optimization": "ORT_DISABLE_ALL",
+    "threads": 1,
+    "numpy": "1.26.4",
+    "compiler": "llvm-mingw Clang 22.1.8",
+    "ort_sdk": "onnxruntime-win-x64-MD-Release-1.24.4"
+  },
+  "inputs": [
+    {
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+      "bytes": 26342340,
+      "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+    },
+    {
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+      "bytes": 13366,
+      "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd"
+    },
+    {
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+      "bytes": 179646,
+      "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250"
+    },
+    {
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/1.wav",
+      "bytes": 164976,
+      "sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d"
+    },
+    {
+      "path": "reports/P1-004/20261122-navigator-b1/profile/ort-intra2_2018-03-09_13-29-59.json",
+      "bytes": 22724814,
+      "sha256": "a0490fc241ebb6cfb1d7467fc4bb9e41bcfdef352e0baff370b14ff70a792144"
+    },
+    {
+      "path": "reports/P1-005/20261123-out-projection/numeric_contract.json",
+      "bytes": 6435,
+      "sha256": "31f3f28ff07866d54d2f82ea3f9a17177d97ad97339cacf943cb980e28e13067"
+    }
+  ],
+  "sources": [
+    {
+      "path": "configs/model_preparation/fixed_source.json",
+      "bytes": 4391,
+      "sha256": "469bafc981dd23f17d77aa4a9b844176ba9058a8376af8302e0e105c29132b3b"
+    },
+    {
+      "path": "scripts/model_preparation/derive_numeric_contract.py",
+      "bytes": 8779,
+      "sha256": "215aab4c72a68c7b783ed31e3e950ca57361ed17c7e4dc81ba5bf4f8db7d66de"
+    },
+    {
+      "path": "scripts/model_preparation/rewrite_fixed_subgraph.py",
+      "bytes": 4725,
+      "sha256": "98078789e3a6822380a7cdf79ee051fcbf148c149154806afb3c2ea4285a6fd3"
+    },
+    {
+      "path": "scripts/model_preparation/trace_stream.py",
+      "bytes": 50425,
+      "sha256": "875a0b8027aeb6a261a1ec9a2cbe5fcfe710d90dd122838917a676188a3b6c55"
+    },
+    {
+      "path": "scripts/build/build_p1_005_reference.py",
+      "bytes": 1198,
+      "sha256": "1ef50f8198bc19ded780ad8e05e2e419a07739cd7f6a63ddbc2016fcdcaadc57"
+    },
+    {
+      "path": "ps/ort_custom_op/reference_kernel.cc",
+      "bytes": 4200,
+      "sha256": "527479899347db344caf96c10d219a3a5d6e644881ee5ff2dd67302878572468"
+    },
+    {
+      "path": "scripts/verification/run_p1_005_reference.py",
+      "bytes": 21377,
+      "sha256": "2760c408105434028321ed12bb317300edee68ff1682b4c7d562d65556634300"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "model/prepared/20261123-p1-005-reference/arithmetic_record.json",
+      "bytes": 492,
+      "sha256": "f1dde8062201bcd23cf67a221c033470759bd6935f1ba8f1c871dce69e99b8b0"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-reference/model.fixed_ref.onnx",
+      "bytes": 26342367,
+      "sha256": "d9227460875ccd4df37a78a3834bcdcb45ec8dc343ec367530e925f6d9b3be5c"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-reference/numeric_contract.json",
+      "bytes": 6435,
+      "sha256": "31f3f28ff07866d54d2f82ea3f9a17177d97ad97339cacf943cb980e28e13067"
+    },
+    {
+      "path": "model/prepared/20261123-p1-005-reference/reference_kernel.dll",
+      "bytes": 539648,
+      "sha256": "3081ce5dda25c924de89214820e817763459ddbe7120305ffd68964387d8e258"
+    }
+  ],
+  "execution": [
+    {
+      "command": [
+        "scripts/model_preparation/derive_numeric_contract.py",
+        "--model",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+        "--arm-profile",
+        "reports/P1-004/20261122-navigator-b1/profile/ort-intra2_2018-03-09_13-29-59.json",
+        "--output",
+        "reports/P1-005/20261123-out-projection/numeric_contract.json"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-out-projection/numeric_contract.json",
+        "bytes": 6435,
+        "sha256": "31f3f28ff07866d54d2f82ea3f9a17177d97ad97339cacf943cb980e28e13067"
+      }
+    },
+    {
+      "command": [
+        "scripts/model_preparation/rewrite_fixed_subgraph.py",
+        "--model",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+        "--contract",
+        "reports/P1-005/20261123-out-projection/numeric_contract.json",
+        "--output-dir",
+        "build/host/p1_005_release"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-out-projection/raw/rewrite.log",
+        "bytes": 166,
+        "sha256": "5dcacf19fe53d6a19ca34cd064118dcac80c925967ef697fc506ece2f6d0033e"
+      }
+    },
+    {
+      "command": [
+        "scripts/build/build_p1_005_reference.py",
+        "--output-dir",
+        "build/host/p1_005_release"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-out-projection/raw/build.log",
+        "bytes": 459,
+        "sha256": "6a89fe878cb596574eacf0c014429e41aeead081bd9c226fc9e6d1a3352ad431"
+      }
+    },
+    {
+      "command": [
+        "scripts/verification/run_p1_005_reference.py",
+        "--original",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+        "--rewritten",
+        "build/host/p1_005_release/model.fixed_ref.onnx",
+        "--dll",
+        "build/host/p1_005_release/reference_kernel.dll",
+        "--audio",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+        "--tokens",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+        "--output-dir",
+        "reports/P1-005/20261123-out-projection/raw/pc_0"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-out-projection/raw/pc_0/result.json",
+        "bytes": 154079,
+        "sha256": "666c36461ab231b6e2eb78c1a97cbf816627233b37ee81e7f7cbf8c9727c57bf"
+      }
+    },
+    {
+      "command": [
+        "scripts/verification/run_p1_005_reference.py",
+        "--original",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+        "--rewritten",
+        "build/host/p1_005_release/model.fixed_ref.onnx",
+        "--dll",
+        "build/host/p1_005_release/reference_kernel.dll",
+        "--audio",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/1.wav",
+        "--tokens",
+        "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+        "--output-dir",
+        "reports/P1-005/20261123-out-projection/raw/pc_1"
+      ],
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-out-projection/raw/pc_1/result.json",
+        "bytes": 132679,
+        "sha256": "a96197b8aa87267eafa81f484ea424fefbf2e2c2adeeb0bd056076c57c7198df"
+      }
+    },
+    {
+      "case": "rewrite wrong contract input shape with no generated model",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "evidence": {
+        "path": "reports/P1-005/20261123-out-projection/raw/rejected_contract.log",
+        "bytes": 440,
+        "sha256": "541e2bc4f9d35ecca0afe276fa74860b27520d591df1381db4f47a5fa533323d"
+      }
+    },
+    {
+      "case": "check ONNX and compare whole model after reversing the replacement",
+      "exit_code": 0,
+      "evidence": {
+        "path": "reports/P1-005/20261123-out-projection/raw/reverted_graph_check.json",
+        "bytes": 135,
+        "sha256": "452ebe9a12b7af3bcaac711b3a0dc6cd08c5cbaf35b55c5987e8c6503df49159"
+      }
+    }
+  ],
+  "metrics": {
+    "waves": 2,
+    "paired_graph_steps": 21,
+    "outputs_per_step": 75,
+    "integer_core_exact": true,
+    "optimized_pair_bitwise_equal": true
+  },
+  "not_run": [
+    {
+      "scope": "ARM32 fixed reference and actual PL/DMA",
+      "reason": "host reference phase; board currently unavailable"
+    },
+    {
+      "scope": "fixed pack/work and production profile capacity",
+      "reason": "P1-006 depends on P3-001"
+    },
+    {
+      "scope": "full runtime reset and CER/performance acceptance",
+      "reason": "out of P1-005 CPU equivalence scope"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "status": "FAIL",
+  "argv": [
+    "scripts/verification/run_m8_systolic_tests.py",
+    "--output-dir",
+    "reports/P4-002/20261120-systolic-xsim-final",
+    "--simulator",
+    "xsim"
+  ],
+  "environment": "Windows-10-10.0.26200-SP0",
+  "started_utc": "2026-11-20T15:55:12.331520+00:00",
+  "profile": {
+    "profile_id": "m8-os-systolic-synthetic-v1",
+    "deployable": false,
+    "arith_cfg": 0,
+    "raw_operand_bits": 8,
+    "centered_operand_bits": 9,
+    "acc_width": 32,
+    "max_slice_k": 64,
+    "max_total_k": 4096,
+    "shapes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "seeds": [
+      17,
+      73,
+      341
+    ],
+    "budget_check": {
+      "rows": 2,
+      "cols": 3,
+      "max_slice_k": 8,
+      "max_total_k": 8,
+      "seed": 17
+    },
+    "synthesis": {
+      "rows": 4,
+      "cols": 4,
+      "part": "xc7z020clg400-2",
+      "constraint_period_ns": 10
+    }
+  },
+  "profile_sha256": "f70fab0bcc596ecf5b1fa5ef38b42be1eb2b19f2dd2555299cfbf2fcf9f0c392",
+  "deployable": false,
+  "submodule_ids": [
+    "M8.S01",
+    "M8.S02",
+    "M8.S03",
+    "M8.S04",
+    "M8.S05",
+    "M8.S06"
+  ],
+  "test_ids": [
+    "T-COMPUTE-01",
+    "T-COMPUTE-02",
+    "T-COMPUTE-03"
+  ],
+  "requirement_ids": [
+    "M00-IF-014",
+    "M08-NUM-002",
+    "M08-NUM-003",
+    "M08-NUM-005",
+    "M08-NUM-006",
+    "M08-TM-001",
+    "M08-TM-002",
+    "M08-TM-003",
+    "M08-ERR-001"
+  ],
+  "steps": [
+    {
+      "name": "xsim_version",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.bat",
+        "--version"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261120-systolic-xsim-final\\raw",
+      "exit_code": 0,
+      "log": "raw/xsim_version.log",
+      "sha256": "0a3fa8afa4bd5fa9010f57dff70a600f640baea087d1c7e6452950457d9cc94f"
+    },
+    {
+      "name": "xvlog",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.bat",
+        "-sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_systolic.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261120-systolic-xsim-final\\raw\\variant_tops.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261120-systolic-xsim-final\\raw",
+      "exit_code": 0,
+      "log": "raw/xvlog.log",
+      "sha256": "77a03cfa9aefd5d229fdcfbce6cdfa177a5331613207c125dde7e3256dea68b5"
+    },
+    {
+      "name": "m8_1x1_seed_17_elaborate",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.bat",
+        "m8_1x1_seed_17",
+        "-s",
+        "m8_1x1_seed_17"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261120-systolic-xsim-final\\raw",
+      "exit_code": 1,
+      "log": "raw/m8_1x1_seed_17_elaborate.log",
+      "sha256": "8090e4d29ca413e0c41cc082bdf4daf6160920150f0238734115c38f5f6222fc"
+    }
+  ],
+  "source_sha256": {
+    "pl/rtl/compute/compute_engine_top.sv": "8253f4f66b6daf9a9567e3a0e6f778fdbf3b8b95acaeb45fe80a7a1361d06848",
+    "pl/rtl/compute/systolic_array.sv": "902268f50c0f9d7c865948e94b722269dd4cb9b56190ad4ff77392be42827a17",
+    "pl/tb/compute/tb_systolic.sv": "30a356f262fe33db251d25b05a5a62e0b05b709e2ccbd74aacd4deb6fe59fc0c",
+    "scripts/build/synth_m8_systolic.tcl": "c1c3ba2d31b4c737b1083a9b32934be619688c61738e7d49b541fa85e514eebd",
+    "scripts/verification/run_m8_systolic_tests.py": "874658323e67c340e4edb4a170bb34e7caf44002b7574d4323b370454fba4c03"
+  },
+  "xsim_tops_sha256": "6c753017a64da6928891b97b9b127a8f9472a564a3394f0f10e427e5121a75da",
+  "error": "m8_1x1_seed_17_elaborate failed: D:\\Github_Project\\ASR_Accelerator\\reports\\P4-002\\20261120-systolic-xsim-final\\raw\\m8_1x1_seed_17_elaborate.log",
+  "finished_utc": "2026-11-20T15:55:17.476253+00:00"
+}

@@ -1,0 +1,1 @@
+PASS pcm_normalizer W=1..32 extrema, unaligned LE, sign extension, empty input, capacity, and error atomicity

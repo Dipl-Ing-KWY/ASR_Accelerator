@@ -1,0 +1,38 @@
+{
+  "task_id": "P3-005",
+  "run_id": "20261124-audio-sg-provider-audit",
+  "date": "2026-11-24",
+  "scope": "TBD-04 and M5.S01/S08 offline candidate only",
+  "test_ids": [
+    "T-ARCH-01 offline SG subset"
+  ],
+  "requirements": [
+    "M05-FR-001",
+    "M05-TM-004",
+    "M05-TM-009",
+    "M05-ERR-001",
+    "M05-ERR-002"
+  ],
+  "status": "PASS_IP_CAPABILITY_ONLY",
+  "deployable": false,
+  "environment": "Vivado 2025.2 Windows and exact XC7Z020 pinned PetaLinux provider source",
+  "device": "xc7z020clg400-2",
+  "command": "vivado -mode batch -source raw/check_audio_sg_ip.tcl (use isolated scratch working directory)",
+  "exit_code": 0,
+  "provider_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+  "kernel_config_sha256": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+  "evidence_sha256": {
+    "raw/audio_sg_capability.bd": "1214800590f9e92d35f5b93f674d2df18ba56002fe260c8b65a8f5a3db6cf29b",
+    "raw/check_audio_sg_ip.tcl": "da36ef886cc6ee8ba64bd0cdebe2714459bc4722420c18da2de65ccf777919c9",
+    "raw/provider-lines.txt": "d0aebecce41e1f97b016a7426e4a01f6398b2a4598f0ed82f1d169c8eb65988d",
+    "raw/provider-sha256.txt": "0ee0bf4550f6f23850d960199351458a55ca9699f22e087cb84f64d329e09c36",
+    "raw/vivado.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/vivado.log": "10ed75da7c246268efb344a06db5ee656553cd74707464e70d48e4ce8f77a31d"
+  },
+  "not_run": [
+    "full BD route and timing",
+    "DT merge with S2MM phased SG provider",
+    "on-board SG ownership and payload",
+    "real MIC"
+  ]
+}

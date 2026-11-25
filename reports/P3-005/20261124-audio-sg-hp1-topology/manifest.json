@@ -1,0 +1,40 @@
+{
+  "task_id": "P3-005",
+  "run_id": "20261124-audio-sg-hp1-topology",
+  "date": "2026-11-24",
+  "status": "PASS_BD_TOPOLOGY_ONLY",
+  "deployable": false,
+  "requirements": [
+    "M05-FR-001",
+    "M05-TM-004",
+    "M05-TM-009",
+    "M05-ERR-001"
+  ],
+  "test_ids": [
+    "T-ARCH-01 topology candidate"
+  ],
+  "command": "vivado -mode batch -source raw/check_audio_hp1_topology.tcl -tclargs raw/navigator_ps.bd <new-output>",
+  "vivado_exit": 0,
+  "tool": "Vivado 2025.2",
+  "qualification": {
+    "audio": "S2MM SG dedicated DMA via HP1 for descriptors and payload",
+    "control": "GP0 slot M03 at 0x40410000 64KiB",
+    "irq": "IRQ_F2P[3] GIC 64 DT SPI 32",
+    "accelerator_base": "existing HP0 pair in hw4",
+    "width": "32-bit stream, explicit 64-bit S2MM AXI MM, propagation warning recorded"
+  },
+  "evidence_sha256": {
+    "raw/check_audio_hp1_topology.tcl": "26a725b979fb66fd57272fe7775982c5425cc55083bb8fdf2ca26fecf654c8ab",
+    "raw/hp1-topology01.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/hp1-topology01.log": "b2e367f1bd855ecc592f4659dfbb8dbc20204741bf12da5271b4855e64efdc2f",
+    "raw/navigator_ps.bd": "8058c1c4a021cfacf4dbc7c2c224b928d7e1246216b94abdb497cf5e0851ff0d",
+    "raw/validated_audio_sg_bd.tcl": "f74058b2bc92037c57931185e1c03dfe1cb8b565e5ba28286c0628afe96f4f9b"
+  },
+  "not_run": [
+    "complete source/wrapper implementation",
+    "runtime device tree",
+    "routing and timing",
+    "board reset isolation and actual DDR writes",
+    "MIC"
+  ]
+}

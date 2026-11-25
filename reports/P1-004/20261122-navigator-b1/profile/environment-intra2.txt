@@ -1,0 +1,68 @@
+Fri Mar  9 13:30:30 UTC 2018
+Linux navigator-linux 6.12.40-xilinx-g31626ef92ff1 #1 SMP PREEMPT Fri Nov  7 15:28:23 UTC 2025 armv7l GNU/Linux
+processor	: 0
+model name	: ARMv7 Processor rev 0 (v7l)
+BogoMIPS	: 333.33
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x3
+CPU part	: 0xc09
+CPU revision	: 0
+
+processor	: 1
+model name	: ARMv7 Processor rev 0 (v7l)
+BogoMIPS	: 333.33
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpd32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x3
+CPU part	: 0xc09
+CPU revision	: 0
+
+Hardware	: Xilinx Zynq Platform
+Revision	: 0003
+Serial		: 0000000000000000
+MemTotal:        1028268 kB
+MemFree:          671980 kB
+MemAvailable:     726280 kB
+Buffers:             128 kB
+Cached:           311828 kB
+SwapCached:            0 kB
+Active:           188672 kB
+Inactive:          94164 kB
+Active(anon):     188544 kB
+Inactive(anon):    21908 kB
+Active(file):        128 kB
+Inactive(file):    72256 kB
+Unevictable:       32940 kB
+Mlocked:               0 kB
+HighTotal:        262144 kB
+HighFree:            520 kB
+LowTotal:         766124 kB
+LowFree:          671460 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:          3900 kB
+Mapped:             4732 kB
+Shmem:            206632 kB
+KReclaimable:       2316 kB
+Slab:               6892 kB
+SReclaimable:       2316 kB
+SUnreclaim:         4576 kB
+KernelStack:         520 kB
+PageTables:          188 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      514132 kB
+Committed_AS:     222756 kB
+VmallocTotal:     245760 kB
+VmallocUsed:         936 kB
+VmallocChunk:          0 kB
+Percpu:              128 kB
+CmaTotal:          16384 kB
+CmaFree:               0 kB

@@ -1,0 +1,36 @@
+{
+  "sherpa_commit": "d795ccd164bd2360ffda6c3431b1316e2c898be2",
+  "ort_commit": "2d924974ef147392ced8409d36bd6d2e7fcc8a74",
+  "ort_version": "1.24.4",
+  "ort_api_version": 24,
+  "sherpa": {
+    "file": "sherpa-source-d795ccd164bd2360ffda6c3431b1316e2c898be2.tar.gz",
+    "url": "https://codeload.github.com/k2-fsa/sherpa-onnx/tar.gz/d795ccd164bd2360ffda6c3431b1316e2c898be2",
+    "sha256": "0a8b66618c337116154fc1d5b0e8edda13e262c93d4fe5ffdccc55d866b7f0f8"
+  },
+  "windows-x64": {
+    "file": "onnxruntime-win-x64-MD-Release-1.24.4.tar.bz2",
+    "url": "https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.24.4/onnxruntime-win-x64-MD-Release-1.24.4.tar.bz2",
+    "sha256": "4e7a8342a3de35b3ab7c034ef18ca3e5b3dcff9b4bcd8188e12ac30b30f3adca"
+  },
+  "linux-armhf": {
+    "file": "onnxruntime-linux-arm-1.24.4.zip",
+    "url": "https://github.com/csukuangfj/onnxruntime-libs/releases/download/v1.24.4/onnxruntime-linux-arm-1.24.4.zip",
+    "sha256": "60ea23faa2ae4b153e3c471142f0fc666a52342dea2cc5df8b4cbb3ce776e82b"
+  },
+  "simple_sentencepiece": {
+    "file": "simple-sentencepiece-0.7.tar.gz",
+    "url": "https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz",
+    "sha256": "1748a822060a35baa9f6609f84efc8eb54dc0e74b9ece3d82367b7119fdc75af"
+  },
+  "kaldifst": {
+    "file": "kaldifst-1.8.0.tar.gz",
+    "url": "https://github.com/k2-fsa/kaldifst/archive/refs/tags/v1.8.0.tar.gz",
+    "sha256": "3f247b7e5a2409071202f5e2bc6200060f66728c0a3443c03923ad2723e040b3"
+  },
+  "openfst": {
+    "file": "openfst-1.8.5-2026-04-11.tar.gz",
+    "url": "https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-04-11.tar.gz",
+    "sha256": "57fbc4b950ae81b1a0e1e298af15652da968a6723a592b7874e9b4027a80a5b4"
+  }
+}

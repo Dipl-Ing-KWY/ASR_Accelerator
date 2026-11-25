@@ -1,0 +1,7 @@
+run_id=20261118-m3-referee-initial
+status=FAIL
+task_gate_status=PARTIAL_NOT_COMPLETE
+exit_code=1
+phase.source_archive_and_model_hashes=PASS
+phase.source_manifest_hash_and_path_safety=FAIL
+failure=TypeError: verify_source_manifest() missing 1 required positional argument: 'archive_path'

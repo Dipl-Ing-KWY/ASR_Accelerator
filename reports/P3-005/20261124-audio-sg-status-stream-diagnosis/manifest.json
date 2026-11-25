@@ -1,0 +1,67 @@
+{
+  "task": "P3-005",
+  "run_id": "AUDSG20261124C1",
+  "status": "FAIL: actual first batch timed out, module/pool correctly quarantined",
+  "reqs": [
+    "M05-TM-004",
+    "M05-TM-009",
+    "M05-ERR-001",
+    "M00-ERR-003"
+  ],
+  "modules": [
+    "M5.S01",
+    "M5.S08"
+  ],
+  "tests": [
+    "T-DMA-03",
+    "T-DMA-04"
+  ],
+  "hardware": "Navigator XC7Z020",
+  "kernel": "6.12.40-xilinx-g31626ef92ff1",
+  "profile_sha256": "59bb5bfbcb857182ac3a58d7999b7ef87fd4f3fbf4739be0961bcb59dcadfdbc",
+  "module_source_sha256": "ce6262207bde0fdc72e243e2ef21abc3483c177d872b983d14f010500b62039c",
+  "provider_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+  "vivado": "2025.2",
+  "raw": {
+    "raw/descriptor-read.log": "80b616b537295d93a5744605c8a358097bcec1af6d29893a7b16b60c8f9e3863",
+    "raw/hw2-input-hashes.json": "a2bafc595d9b24d4e4ae4987cddc1008e14c3dcba99237b461e5991716a5c5e5",
+    "raw/ip-settings.log": "c318549d63d1610506e58a7c55d6eade5d0bb27ead95c24539ffe511f515571e",
+    "raw/mmio.log": "91bdea9d2d7f8833fb1e160fc3a29fda42c26759434390386d87ed486e6b8203",
+    "raw/package.log": "8d973c8750058680c6e492fcfbc2bc80f0e5541b01882ba7d29ef79bb07c55ef",
+    "raw/payload-check.log": "66a3acfcbd1e97106dcd887b249c863fb4197a92c2ac9e39be712d91cf5b1bfb",
+    "raw/payload-read.log": "43f3a3bb00973a4e6a948f2ac6080f0457b92074f596224e765deb4ee74f5408",
+    "raw/post.log": "1c4007ed9510e0a5b861a44c8bcbf896e0e350364c7c3d64548c823b47f08415",
+    "raw/provider.log": "2ae4610071e4e6c8c5731effddbd512ccacfae04f96cfc02b53f7877681a0917",
+    "raw/reboot.log": "d50b40f148722bc4f80aad6fd0f4d0bbc9dab3b65d26e4cbed34afc6e7cc66ce",
+    "raw/target.log": "9b8d673b3d26096af370aa41727237690016b94acffb739ba2febd1d30d6e571",
+    "raw/clean-boot.log": "bcea803180c42b06495695187a091698b59999abee55409312cff0a10580bff1"
+  },
+  "commands": [
+    {
+      "exit": 1,
+      "evidence": "raw/target.log",
+      "command": "run_audio_sg_board.ps1 -Bundle p3005-audio-sg-board01 -RunId AUDSG20261124C1"
+    },
+    {
+      "exit": 0,
+      "evidence": "raw/mmio.log",
+      "command": "read-only devmem for GPIO STATUS and S2MM CR/SR/CURDESC/TAILDESC"
+    },
+    {
+      "exit": 0,
+      "evidence": "raw/payload-read.log",
+      "command": "read-only devmem for all 128 PCM words and both descriptor status words"
+    },
+    {
+      "exit": 0,
+      "evidence": "raw/reboot.log",
+      "command": "sync; scheduled normal reboot via serial; no module removal"
+    },
+    {
+      "exit": 0,
+      "evidence": "raw/clean-boot.log",
+      "command": "p1_004_board_uart.ps1 -Action Run, verify restarted ttyPS0 and no temporary module/firmware/overlay/provider"
+    }
+  ],
+  "fixed_hardware_build_pending": "hw3"
+}

@@ -1,0 +1,14 @@
+{
+  "profile_id": "m8-os-systolic-synthetic-v1",
+  "deployable": false,
+  "arith_cfg": 0,
+  "raw_operand_bits": 8,
+  "centered_operand_bits": 9,
+  "acc_width": 32,
+  "max_slice_k": 64,
+  "max_total_k": 4096,
+  "shapes": [[1, 1], [2, 2], [2, 3], [4, 4]],
+  "seeds": [17, 73, 341],
+  "budget_check": {"rows": 2, "cols": 3, "max_slice_k": 8, "max_total_k": 8, "seed": 17},
+  "synthesis": {"rows": 4, "cols": 4, "part": "xc7z020clg400-2", "constraint_period_ns": 10}
+}

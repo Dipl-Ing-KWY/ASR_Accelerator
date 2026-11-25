@@ -1,0 +1,688 @@
+{
+  "schema": "m3-independent-host-verification-v1",
+  "requirement_ids": [
+    "P1-001",
+    "P1-002",
+    "M03-IF-001",
+    "M03-IF-002",
+    "M03-TM-001"
+  ],
+  "test_id": "T-MODEL-01",
+  "scope": "Independent host checks for source identity, original ONNX graph, sherpa streaming, and optional trace artifact replay.",
+  "acceptance_status": "FAIL",
+  "task_gate_status": "PARTIAL_NOT_COMPLETE",
+  "run_id": "m3_trace_verify_20261120_tampered_both",
+  "report_dir": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both",
+  "command_argv": [
+    "scripts/verification/run_m3_model_verification.py",
+    "--model-dir",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "--archive",
+    "build/host/m3_source_bootstrap/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "--manifest",
+    "model/metadata/model_source_manifest.json",
+    "--audio",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+    "--inspect-dir",
+    "reports/P1-002/20261120-m3-graph-recheck",
+    "--trace-dir",
+    "build/tests/m3_tampered_both_trace_20261120",
+    "--report-dir",
+    "build/tests/m3_trace_verify_20261120_tampered_both"
+  ],
+  "inputs": {
+    "model_dir": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01",
+    "archive": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_source_bootstrap\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01.tar.bz2",
+    "source_manifest": "D:\\Github_Project\\ASR_Accelerator\\model\\metadata\\model_source_manifest.json",
+    "audio": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav",
+    "trace_dir": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_tampered_both_trace_20261120",
+    "model_id": "sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01"
+  },
+  "environment": {
+    "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_executable": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+    "numpy": "1.26.4",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.23.2",
+    "sherpa_onnx": "1.12.40",
+    "cpu_count": 16
+  },
+  "phases": {
+    "source_archive_and_model_hashes": {
+      "status": "PASS",
+      "metrics": {
+        "official_asset_id": "242594222",
+        "archive_bytes": 21264113,
+        "archive_sha256": "b3b309f7ce4a737195fcc6963ea19b0653a7d3401580af5ae0d3e284cbb71f0b",
+        "model_file_count": 6,
+        "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both\\raw\\source_archive_and_model_hashes.json",
+        "sha256": "bc43b6989f5f4485f379491f056e72e8f17d808109f55a8f267ff3af0cdfcff0"
+      }
+    },
+    "source_manifest_hash_and_path_safety": {
+      "status": "PASS",
+      "metrics": {
+        "manifest_path": "D:\\Github_Project\\ASR_Accelerator\\model\\metadata\\model_source_manifest.json",
+        "manifest_sha256": "70577f3bb2060b6c87e4ec059fa8e7abb3ca6705ae18d72b2b9d81eb2cad8acf",
+        "source_lock_sha256": "469bafc981dd23f17d77aa4a9b844176ba9058a8376af8302e0e105c29132b3b",
+        "huggingface_revision": "763e4e5169ede1a08c65ee03b20ee6adb797ad0a",
+        "validated_file_count": 6,
+        "path_safety_negative_cases": {
+          "parent_traversal": "REJECTED_AS_EXPECTED",
+          "absolute_path": "REJECTED_AS_EXPECTED"
+        }
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both\\raw\\source_manifest_hash_and_path_safety.json",
+        "sha256": "50aee1f8cc2cd2700d0480bd465acd56decb1b8f2c56dd79e875e6041a68e19a"
+      }
+    },
+    "original_onnx_static_inventory": {
+      "status": "PASS",
+      "metrics": {
+        "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+        "ir_version": 7,
+        "opset_imports": {
+          "ai.onnx": 13
+        },
+        "node_count": 7996,
+        "initializer_count": 1077,
+        "input_shapes": {
+          "x": [
+            "N",
+            77,
+            80
+          ],
+          "cached_key_0": [
+            256,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_0": [
+            1,
+            "N",
+            256,
+            144
+          ],
+          "cached_val1_0": [
+            256,
+            "N",
+            48
+          ],
+          "cached_val2_0": [
+            256,
+            "N",
+            48
+          ],
+          "cached_conv1_0": [
+            "N",
+            192,
+            15
+          ],
+          "cached_conv2_0": [
+            "N",
+            192,
+            15
+          ],
+          "cached_key_1": [
+            256,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_1": [
+            1,
+            "N",
+            256,
+            144
+          ],
+          "cached_val1_1": [
+            256,
+            "N",
+            48
+          ],
+          "cached_val2_1": [
+            256,
+            "N",
+            48
+          ],
+          "cached_conv1_1": [
+            "N",
+            192,
+            15
+          ],
+          "cached_conv2_1": [
+            "N",
+            192,
+            15
+          ],
+          "cached_key_2": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_2": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_2": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_2": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_2": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_2": [
+            "N",
+            256,
+            15
+          ],
+          "cached_key_3": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_3": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_3": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_3": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_3": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_3": [
+            "N",
+            256,
+            15
+          ],
+          "cached_key_4": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_4": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_4": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_4": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_4": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_4": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_5": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_5": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_5": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_5": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_5": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_5": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_6": [
+            32,
+            "N",
+            256
+          ],
+          "cached_nonlin_attn_6": [
+            1,
+            "N",
+            32,
+            192
+          ],
+          "cached_val1_6": [
+            32,
+            "N",
+            96
+          ],
+          "cached_val2_6": [
+            32,
+            "N",
+            96
+          ],
+          "cached_conv1_6": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_6": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_7": [
+            32,
+            "N",
+            256
+          ],
+          "cached_nonlin_attn_7": [
+            1,
+            "N",
+            32,
+            192
+          ],
+          "cached_val1_7": [
+            32,
+            "N",
+            96
+          ],
+          "cached_val2_7": [
+            32,
+            "N",
+            96
+          ],
+          "cached_conv1_7": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_7": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_8": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_8": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_8": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_8": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_8": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_8": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_9": [
+            64,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_9": [
+            1,
+            "N",
+            64,
+            192
+          ],
+          "cached_val1_9": [
+            64,
+            "N",
+            48
+          ],
+          "cached_val2_9": [
+            64,
+            "N",
+            48
+          ],
+          "cached_conv1_9": [
+            "N",
+            256,
+            7
+          ],
+          "cached_conv2_9": [
+            "N",
+            256,
+            7
+          ],
+          "cached_key_10": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_10": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_10": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_10": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_10": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_10": [
+            "N",
+            256,
+            15
+          ],
+          "cached_key_11": [
+            128,
+            "N",
+            128
+          ],
+          "cached_nonlin_attn_11": [
+            1,
+            "N",
+            128,
+            192
+          ],
+          "cached_val1_11": [
+            128,
+            "N",
+            48
+          ],
+          "cached_val2_11": [
+            128,
+            "N",
+            48
+          ],
+          "cached_conv1_11": [
+            "N",
+            256,
+            15
+          ],
+          "cached_conv2_11": [
+            "N",
+            256,
+            15
+          ],
+          "embed_states": [
+            "N",
+            128,
+            3,
+            19
+          ],
+          "processed_lens": [
+            "N"
+          ]
+        },
+        "external_data_reference_count": 0,
+        "MatMulInteger": 218,
+        "DynamicQuantizeLinear": 200
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both\\raw\\original_onnx_static_inventory.json",
+        "sha256": "a52dd1d99718a6b5b759ce28caf7f9aa619ca7498d46fe837610ee71aeb12075"
+      }
+    },
+    "source_tool_negative_cases": {
+      "status": "PASS",
+      "metrics": {
+        "cases": {
+          "path_traversal_source_lock": "REJECTED_AS_EXPECTED",
+          "corrupt_source_hash": "REJECTED_AS_EXPECTED",
+          "archive_path_traversal": "REJECTED_AS_EXPECTED",
+          "source_symlink": "NOT_RUN"
+        }
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both\\raw\\source_tool_negative_cases.json",
+        "sha256": "0eb228b26a93ed86a1b64ca43651f71bcb780c8cc124a71f1e6a86cf2b3287ad"
+      }
+    },
+    "inspect_graph_artifact_contract": {
+      "status": "PASS",
+      "metrics": {
+        "operator_inventory_sha256": "ac3c5506625f5e753559d9c062483a05f666a0c8eb32614f49094d98257fd68c",
+        "tensor_contracts_sha256": "dfa07a6d3f90d1870d0bfeba329b86f5a41f41f3f4df00a9a66e2a30814fc594",
+        "optimized_operator_inventory_sha256": "bc2045bcd63d0888774e053ce82c05744cf3884f145ce519f36e10eb78f7c33e",
+        "original_graph_node_count": 7996,
+        "original_initializer_count": 1077,
+        "original_tensor_count": 9548,
+        "original_quantization_site_counts": {
+          "DynamicQuantizeLinear": 200,
+          "MatMulInteger": 218
+        },
+        "optimized_graph_optimization_level": "EXTENDED",
+        "optimized_graph_node_count": 3786,
+        "optimized_node_correspondence": {
+          "classification_status": "VERIFIED",
+          "status_counts": {
+            "SHARED_OUTPUT_ANCHOR": 2254,
+            "UNCHANGED_NODE_FIELDS": 1508,
+            "UNRESOLVED": 24
+          },
+          "fusion_lineage_status": "NOT_VERIFIED"
+        },
+        "optimized_model_bytes": 25908604,
+        "optimized_model_sha256": "e2943ad70c9fc7cfce7c2d0859c30ba1f4118b845e654ada3ce964db443e1fe3",
+        "ort_version": "1.23.2",
+        "provider": "CPUExecutionProvider",
+        "hardware_selection_status": "NOT_PERFORMED"
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both\\raw\\inspect_graph_artifact_contract.json",
+        "sha256": "dd1f86ddf011fe459ac27e454e8ef6cd957c07364263a5a3aeac1fe15ec78748"
+      }
+    },
+    "onnxruntime_stream_state_updates": {
+      "status": "PASS",
+      "metrics": {
+        "provider": "CPUExecutionProvider",
+        "intra_op_threads": 1,
+        "graph_optimization_level": "ORT_DISABLE_ALL",
+        "chunk_count": 3,
+        "state_count": 74,
+        "chunk_input_shape": [
+          1,
+          77,
+          80
+        ],
+        "log_probs_shapes": [
+          [
+            1,
+            16,
+            1000
+          ],
+          [
+            1,
+            16,
+            1000
+          ],
+          [
+            1,
+            16,
+            1000
+          ]
+        ],
+        "state_updates_per_chunk": [
+          74,
+          74,
+          74
+        ],
+        "processed_lens_after": [
+          [
+            32
+          ],
+          [
+            64
+          ],
+          [
+            96
+          ]
+        ],
+        "limitations": [
+          "ORT state trace uses deterministic synthetic 77x80 feature tensors to exercise the real pinned ONNX graph.",
+          "These ORT feature tensors are not asserted to match sherpa's Fbank output and are not a model Golden.",
+          "PC runtime duration is diagnostic only and is not an ARM32 or performance acceptance result."
+        ]
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both\\raw\\onnxruntime_stream_state_updates.json",
+        "sha256": "b5af6ebbf7c46734c5fcae3a544ef6116ff0fb2841a6b45d72542bb6febaee5c"
+      }
+    },
+    "sherpa_real_wav_streaming_transcript": {
+      "status": "PASS",
+      "metrics": {
+        "audio_path": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav",
+        "audio_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+        "real_duration_seconds": 5.6115,
+        "real_sample_count": 89784,
+        "waveform_chunk_ms": 100,
+        "synthetic_tail_seconds": 0.66,
+        "fbank_window_shape": [
+          1,
+          77,
+          80
+        ],
+        "fbank_chunk_shift_frames": 64,
+        "ort_feature_window_count": 9,
+        "processed_frame_offsets": [
+          0,
+          64,
+          128,
+          192,
+          256,
+          320,
+          384,
+          448,
+          512
+        ],
+        "state_count": 74,
+        "state_updates_per_window": [
+          74,
+          74,
+          74,
+          74,
+          74,
+          74,
+          74,
+          74,
+          74
+        ],
+        "processed_lens_after": [
+          [
+            32
+          ],
+          [
+            64
+          ],
+          [
+            96
+          ],
+          [
+            128
+          ],
+          [
+            160
+          ],
+          [
+            192
+          ],
+          [
+            224
+          ],
+          [
+            256
+          ],
+          [
+            288
+          ]
+        ],
+        "direct_ort_ctc_matches_sherpa_tokens": true,
+        "transcript": "对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢",
+        "transcript_use": "functional streaming smoke only; no reference text was supplied, so no CER/WER claim is made"
+      },
+      "raw_evidence": {
+        "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\m3_trace_verify_20261120_tampered_both\\raw\\sherpa_real_wav_streaming_transcript.json",
+        "sha256": "105d93d7e98a857de7498b2299c9b0dc33f5b2a073e8a1c1230bbcf7b8e5f6b4"
+      }
+    },
+    "stream_trace_artifact_replay": {
+      "status": "FAIL",
+      "error": "VerificationError: full_real_wav chunk 0 /Reshape_output_0_quantized bytes SHA256: expected '7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558', observed '0000000000000000000000000000000000000000000000000000000000000000'"
+    }
+  },
+  "known_gaps": [
+    "Both deterministic synthetic feature tensors and real sherpa Fbank windows from the WAV are run through separate direct ORT state paths; internal sherpa state buffers remain private.",
+    "A nonempty sherpa transcript is a streaming smoke only; no reference transcript or CER/WER claim is included.",
+    "Fixed-optimization artifact checking requires --inspect-dir. Instrumented graph and activation replay requires --trace-dir.",
+    "No ARM32, board, PL, Custom Op equivalence, or performance acceptance is claimed."
+  ],
+  "failure": "VerificationError: full_real_wav chunk 0 /Reshape_output_0_quantized bytes SHA256: expected '7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558', observed '0000000000000000000000000000000000000000000000000000000000000000'",
+  "exit_code": 1
+}

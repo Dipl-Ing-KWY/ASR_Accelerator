@@ -1,0 +1,286 @@
+# 项目目录与模块开发位置
+
+> v1.1 · 2026-11-18 · 音频采集和前处理的本机实现与验证入口已建立。
+
+导航：[项目入口](../README.md) · [开发计划](AGENT_DEVELOPMENT_PLAN.md) · [子模块实现规格](spec/implementation/00_IMPLEMENTATION_INDEX.md) · [需求追踪](verification/REQUIREMENTS_TRACEABILITY.md)
+
+## 1. 目录权威与边界
+
+本文负责目录、文件归属和产物流向；公共接口与模块规格继续负责行为、时序和验收，不在目录说明中重定义。沿用原计划 `ps/`、`pl/`、`model/`、`scripts/` 名称，为既有 53 个 S 单元分配开发位置，未增加功能模块或 P 任务。
+
+以下树中的目录已在项目原位创建。第 3～4 节列出源码和配置的归属。M1/M2 的本机实施和复跑状态见 [项目入口](../README.md)。`.gitkeep` 为目录占位，首次填充目录时可移除。
+
+## 2. 已建立的层次
+
+```text
+ASR_Accelerator/
+├── README.md / AGENTS.md / .gitignore
+├── OVERALL_DESIGN.md                    历史原文，保留
+├── docs/
+│   ├── OVERALL_DESIGN.md                当前总体设计入口
+│   ├── AGENT_DEVELOPMENT_PLAN.md
+│   ├── PROJECT_STRUCTURE.md             本文：目录与文件归属
+│   ├── spec/implementation/             公共/父规格及 53 个子模块规划
+│   ├── verification/                    测试、指标、追踪及审查
+│   └── decisions/                       ADR 与 TBD
+├── ps/
+│   ├── include/                         共享头、UAPI、受控生成头
+│   ├── app/
+│   │   ├── audio/                       M1.S01 + M2
+│   │   └── runtime/                     M4；应用入口位于 app 根部
+│   ├── ort_custom_op/                   M3 Reference + M4 包装
+│   ├── pl_hal/                          M5 用户态接口/规划
+│   └── driver/dts/                      M5 内核驱动；dts 为设备树
+├── pl/
+│   ├── rtl/
+│   │   ├── common/                      共享类型、生成 package/ROM
+│   │   ├── audio/                       M1
+│   │   ├── control/                     M6
+│   │   ├── dataflow/                    M7
+│   │   ├── compute/                     M8
+│   │   └── top/                         自定义 PL 系统连接/包装
+│   ├── bd/                              PS/IP/AXI/时钟复位的重建配置
+│   ├── ip/                              可复现 IP 源配置
+│   ├── constraints/{board,timing}/
+│   └── tb/
+│       ├── common/{bfm,scoreboard}/
+│       └── {audio,control,dataflow,compute,integration}/
+├── scripts/{model_preparation,build,verification,benchmark}/
+├── tests/
+│   ├── common/                          软件测试辅助与 mock
+│   ├── golden/                          小型合成输入与预期值
+│   ├── ps_only/{model_preparation,preprocessing,runtime,custom_op}/
+│   ├── audio/
+│   ├── dma/{mock,board}/
+│   └── end_to_end/
+├── model/
+│   ├── {original,prepared,golden}/      模型与大数据，按版本/run 隔离
+│   └── metadata/schemas/                元数据及版本化 schema
+├── configs/{board,model_preparation,runtime,toolchains,verification}/
+├── third_party/{src,licenses,patches}/
+├── reports/                             后续按 <task_id>/<run_id> 写入
+├── build/{host,arm,pl,tests}/            构建输出
+├── artifacts/{bitstreams,deploy}/       核验后交付包
+└── work/                                保留的编辑记录/临时工作
+```
+
+`{a,b}` 表示多个已建子目录，`<...>` 表示未来实际标识，未创建带尖括号的目录。`driver/dts` 的父目录 `driver` 放驱动 C 源码，`metadata/schemas` 的父目录 `metadata` 放受控元数据。
+
+## 3. 53 个子模块的源码归属
+
+以下路径均相对项目根目录。只链接已存在的实现规格，不把尚未存在的源文件做成链接。每模块的验证目录供其 S 子项使用；具体 test ID、输入、步骤和 oracle 仍以实现规格与 TEST_PLAN 为准。内部辅助头跟随所属源码，跨模块公共类型按第 4 节管理。
+
+### 3.1 M1 — 音频采集
+
+[实现规格](spec/implementation/01_AUDIO_CAPTURE_IMPL.md) · 任务：P2-001/002/004。验证开发位置：`pl/tb/audio/`、`tests/audio/`。
+
+| 子模块 | 源码位置 | 文件责任 |
+|---|---|---|
+| M1.S01 | `ps/app/audio/audio_profile_manager.cc` | Codec 与板级音频配置 |
+| M1.S02 | `pl/rtl/audio/i2s_rx.sv` | I²S 串行接收 |
+| M1.S03 | `pl/rtl/audio/audio_cdc_fifo.sv` | 音频跨时钟 FIFO |
+| M1.S04 | `pl/rtl/audio/pcm_packetizer.sv` | PCM period 打包 |
+| M1.S05 | `pl/rtl/audio/capture_lifecycle.sv` | 采集启动、停止与故障 |
+| M1.S06 | `pl/rtl/audio/capture_status_snapshot.sv` | 一致状态快照 |
+
+### 3.2 M2 — 音频前处理
+
+[实现规格](spec/implementation/02_AUDIO_PREPROCESSING_IMPL.md) · 任务：P2-003；P6-001 集成。验证开发位置：`tests/ps_only/preprocessing/`、`tests/audio/`。
+
+| 子模块 | 源码位置 | 文件责任 |
+|---|---|---|
+| M2.S01 | `ps/app/audio/period_ingest.cc` | period lease 与连续性检查 |
+| M2.S02 | `ps/app/audio/pcm_normalizer.cc` | PCM 解码与归一化 |
+| M2.S03 | `ps/app/audio/stream_resampler.cc` | 连续重采样 |
+| M2.S04 | `ps/app/audio/wave_queue.cc` | 有界 WaveBlock 队列 |
+| M2.S05 | `ps/app/audio/audio_epoch_coordinator.cc` | epoch、EOF 与 RESET 协调 |
+| M2.S06 | `ps/app/audio/feature_contract.cc` | 特征配置校验 |
+
+P2-004 的离线 PCM 重放入口为 `ps/app/audio/mic_finite_replay.cc`，使用 `scripts/build/build_mic_finite_replay.py` 构建。`ps/app/audio/mic_finite_export.py` 校验并发布 PCM24 WAV 和归档 JSON。独立测试在 `tests/audio/`，配套输入、日志和报告按运行保存。[PS 工具合同](spec/implementation/M1_M5_P2_004_MIC_BOARD.md#7-本地读取wav与arm32输入)
+
+M1 的采集顶层位于 `pl/rtl/audio/audio_capture_top.sv`。M2 的组合入口位于 `ps/app/audio/audio_frontend.cc`，共享音频类型位于 `ps/include/audio_types.h`。合成 PCM 整链测试由 `scripts/verification/run_capture_frontend_bridge.py` 驱动。真实原模型的 host 桥接实现在 `tests/audio/m2_sherpa_waveform.cpp`，由 `scripts/verification/run_m2_sherpa_pc_bridge.py` 调度。
+
+### 3.3 M3 — 模型准备
+
+[实现规格](spec/implementation/03_MODEL_PREPARATION_IMPL.md) · 任务：P1-001/002/005/006。验证开发位置：`tests/ps_only/model_preparation/`、`tests/ps_only/custom_op/`。
+
+| 子模块 | 源码位置 | 文件责任 |
+|---|---|---|
+| M3.S01 | `scripts/model_preparation/freeze_sources.py` | 来源、revision 与 hash |
+| M3.S02 | `scripts/model_preparation/inspect_graph.py`；`scripts/model_preparation/trace_stream.py` | 真实图和流式状态分析 |
+| M3.S03 | `scripts/model_preparation/derive_numeric_contract.py` | 数值与位宽合同 |
+| M3.S04 | `scripts/model_preparation/rewrite_fixed_subgraph.py`；`ps/ort_custom_op/reference_kernel.cc` | 离线改图与 CPU Reference |
+| M3.S05 | `scripts/model_preparation/compile_work_schedule.py`；`scripts/model_preparation/compile_projection_work.py` | 固定 work、copy plan 与 ROM 表；双投影的 M8 仿真逻辑表 |
+| M3.S06 | `scripts/model_preparation/reference_pack.py` | 字节布局及 pack/unpack oracle |
+| M3.S07 | `scripts/model_preparation/validate_bundle.py`；`scripts/model_preparation/publish_bundle.py` | 联合校验、同源生成与发布 |
+
+### 3.4 M4 — ASR 运行时
+
+[实现规格](spec/implementation/04_ASR_RUNTIME_IMPL.md) · 任务：P1-003/004/005；P5；P6。验证开发位置：`tests/ps_only/runtime/`、`tests/ps_only/custom_op/`、`tests/end_to_end/`。P1-003 最小注册验证使用 `tests/ps_only/runtime/custom_op/`；固定依赖与跨编译入口见[复跑说明](verification/P1_003_RUNTIME_SMOKE.md)。
+
+| 子模块 | 源码目标（尚未实现） | 文件责任 |
+|---|---|---|
+| M4.S01 | `ps/app/runtime/bundle_loader.py`（Windows 离线启动）、规划的 `bundle_loader.cc`（目标原生部署） | 部署包与模式校验。[离线启动合同](spec/implementation/M4_P5_002_OFFLINE_STARTUP.md) |
+| M4.S02 | `ps/app/runtime/sherpa_adapter.cc` 与相邻私有头 | sherpa 会话和 stream 适配。[固定投影 Decode 合同](spec/implementation/M4_SHERPA_FIXED_DECODE.md) |
+| M4.S03 | `ps/app/runtime/audio_worker.cc` | Audio Worker 调用 M2 |
+| M4.S04 | `ps/app/runtime/inference_worker.cc` 与相邻私有头 | 唯一 stream 所有者。[文件输入合同](spec/implementation/M4_INFERENCE_WORKER_FILE.md) · [复跑入口](../scripts/verification/run_m4_inference_worker.py) |
+| M4.S05 | `ps/ort_custom_op/pl_custom_op.cc` | ORT Custom Op 包装；现有 `asr.poc::AddOne` 用于 P1-003 注册验证 |
+| M4.S06 | `ps/app/runtime/sherpa_file_main.cc`（离线流式入口）、规划的 `result_publisher.cc`（通用结果发布） | 带身份的结果发布。[管道流式合同](spec/implementation/M4_STDIN_STREAMING.md) |
+| M4.S07 | `ps/app/runtime/runtime_supervisor.cc` | 运行、停止与恢复协调 |
+
+P5-001a 的固定投影入口位于 `ps/ort_custom_op/fixed_projection_op.h/.cc`，共享 C++ 接口位于 `ps/include/asr_fixed_projection_backend.h`。M5 侧的显式主机后端位于 `ps/pl_hal/host_projection_backend.h/.cc`。独立夹具、真实 ORT 测试与 worker 到 ORT 的绑定测试位于 `tests/ps_only/runtime/custom_op/`，统一复跑入口为 `scripts/verification/run_p5_001_fixed_projection_backend.py`。[离线后端合同](spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md) · [ORT Run 绑定](spec/implementation/M4_FIXED_ORT_RUN_BINDING.md)
+
+### 3.5 M5 — 共享内存与 DMA
+
+[实现规格](spec/implementation/05_SHARED_MEMORY_DMA_IMPL.md) · 任务：P3-001/002/004/005/006；P5-001。验证开发位置：`tests/dma/mock/`、`tests/dma/board/`、`tests/audio/`。
+
+`scripts/build/build_navigator_dma_probe.tcl` 在已验证的领航者 PS BD 副本上生成 P3-001 回环探针。离线 pack 配置位于 `configs/model_preparation/navigator_dma_8x8_reference.json`，数据包的独立验收入口为 `scripts/verification/run_p1_006_reference.py`。[DMA 探针证据](../reports/P3-001/20261123-navigator-8x8-dma/summary.md)
+
+P3-002 的内部参考实现位于 `ps/driver/asr_submit_mock.c` 和相邻私有头，覆盖 S02 固定表预检、S03 Buffer 生命周期及 S04 的提交交接面。正式内核、UAPI 和 HAL 文件仍按下表落位。[主机参考合同](spec/implementation/M5_P3_002_SUBMIT_MOCK.md) · [独立测试](../tests/dma/mock/test_submit_mock.c) · [复跑入口](../scripts/verification/run_p3_002_submit_mock.py)
+
+Linux staging 驱动通过 `ps/driver/Makefile` 构建。内核私有类型在 `asr_staging_internal.h`，用户 smoke 在 `tests/dma/board/p3_002_staging_smoke.c`。[Linux staging 合同](spec/implementation/M5_P3_002_LINUX_STAGING.md) · [构建入口](../scripts/build/build_p3_002_staging.sh)
+
+领航者 P3-002 板测通过 `ps/driver/dts/navigator-staging-test.dtso` 描述回环测试用的 DMA provider 与 staging 设备。已加载对应回环 bitstream、完成 provider 绑定后，由 `tests/dma/board/run_p3_002_target.sh` 核对身份并运行两个板级 smoke。[临时设备树](../ps/driver/dts/navigator-staging-test.dtso) · [板测入口](../tests/dma/board/run_p3_002_target.sh)
+
+P3-004 的物理回环探针位于 `ps/driver/asr_dma_loopback.c`，经 `scripts/build/build_p3_004_dma_loopback.sh` 独立交叉构建。目标板通过 `tests/dma/board/run_p3_004_dma_loopback.sh` 校验测试硬件、模块结果和寄存器记录。[回环探针规格](spec/implementation/M5_P3_004_DMA_LOOPBACK.md)
+
+P3-004 的联合探针位于 `ps/driver/asr_m6_joint_probe.c`。`pl/rtl/integration/` 包含 `navigator_m6_joint_top.v`、`navigator_m6_joint_probe.v` 和 `m6_joint_axis_stub.sv`，由 `scripts/build/build_navigator_m6_joint_probe.tcl` 接入领航者测试 BD。`scripts/model_preparation/generate_navigator_m6_joint_config.py` 从 `configs/verification/navigator_m6_joint_probe.json` 和 `ps/driver/dts/navigator-m6-joint-test.dtso.in` 生成设备树和映射常量。独立验证入口分别是 `scripts/verification/run_m6_joint_probe_rtl.py` 和 `tests/dma/board/run_p3_004_m6_joint_probe.sh`。[联合探针规格](spec/implementation/M5_P3_004_M6_JOINT_PROBE.md) · [实板证据](../reports/P3-004/20261124-navigator-m6-joint/summary.md)
+
+P3-004 的异步联合探针复用同一硬件和 `asr_completion.c`。`ps/driver/asr_m6_async_probe.c` 提供测试文件设备，`ps/driver/asr_m6_async_test.h` 保存测试接口。构建入口为 `scripts/build/build_p3_004_m6_async_probe.sh`。`tests/dma/board/p3_004_m6_async_smoke.c` 和 `run_p3_004_m6_async_probe.sh` 核对文件关闭、完成事件、恢复及原始轨迹。[异步板测合同](spec/implementation/M5_P3_004_M6_ASYNC_BOARD.md) · [实板验收](../reports/P3-004/20261124-navigator-m6-async/summary.md)
+
+| 子模块 | 源码或规划目标 | 文件责任 |
+|---|---|---|
+| M5.S01 | `ps/driver/asr_dma_provider.c` | DMA provider 适配。已有通道与分配设备选择 |
+| M5.S02 | `ps/driver/asr_uapi.c`、`ps/driver/asr_fixed_submit.c`、`ps/include/asr_uapi.h` | 用户接口、可信固定表、快照提交和回执 |
+| M5.S03 | `ps/driver/asr_buffer.c` | Buffer、handle 与 lease。已有 coherent allocation、TX 映射和 VMA 引用 |
+| M5.S04 | `ps/pl_hal/job_planner.cc`、`ps/pl_hal/linux_staging.cc` | 固定 job 预检、拷贝计划、Linux staging 与显式固定提交 |
+| M5.S05 | `ps/driver/asr_job_executor.c` | 顺序 work 执行及结果组装 |
+| M5.S06 | `ps/driver/asr_completion.c`、`ps/driver/asr_completion.h` | 联合完成、期限和唯一终态。使用 [T-DMA-04 测试](../tests/dma/mock/test_completion.c) 和[复跑入口](../scripts/verification/run_p3_004_completion_tests.py) |
+| M5.S07 | `ps/driver/asr_recovery.c` | 期限、停 DMA 与隔离恢复 |
+| M5.S08 | `ps/driver/asr_audio_period.c`、`ps/driver/asr_audio_period.h` | 音频 period 的顺序、所有权和停止证明。使用 [独立测试](../tests/dma/mock/test_audio_period.c) 和[复跑入口](../scripts/verification/run_p3_005_audio_period_tests.py) |
+
+P3-005 合成板测使用 `ps/driver/asr_audio_sg_probe.c`、`pl/rtl/integration/audio_sg_synthetic_source.sv` 和 `pl/rtl/integration/navigator_audio_sg_top.v`。`configs/verification/audio_sg_board_synthetic.json` 经 `scripts/model_preparation/generate_audio_sg_board_profile.py` 生成各语言配置和设备树。构建入口在 `scripts/build/`，板上执行器、独立 AWK 检查及宿主解析回归在 `tests/dma/board/`。[合成 SG 板级合同](spec/implementation/M5_P3_005_AUDIO_SG_BOARD.md)
+
+P2-004 的有限采集控制使用 `ps/driver/asr_mic_finite_session.c/.h`，复用 M5.S08 的 period 状态。`tests/dma/mock/test_mic_finite_session.c` 构造采集和清理证据，复跑入口为 `scripts/verification/run_p2_004_mic_session_tests.py`。[采集控制合同](spec/implementation/M1_M5_P2_004_MIC_BOARD.md#62-asr_mic_finite_session精确内部api)
+
+`ps/driver/asr_mic_archive.c/.h` 管理有限录音的只读 CPU 归档。独立 VFS 夹具和测试位于 `tests/dma/mock/`，构建和执行入口为 `scripts/verification/run_p2_004_mic_archive.sh`。[内核归档验收](../reports/P2-004/20261125-mic-ps-linux-archive/summary.md)
+
+`ps/driver/asr_mic_capture_facts.c/.h` 读取并解码有限采集快照和 S2MM 停止证据。`configs/verification/mic_finite_board_test.json` 经 `scripts/model_preparation/generate_mic_finite_board_profile.py` 生成 PS 头。独立测试与复跑入口分别为 `tests/dma/mock/test_mic_capture_facts.c` 和 `scripts/verification/run_p2_004_mic_capture_facts.py`。[证据解码验收](../reports/P2-004/20261125-mic-ps-facts/summary.md)
+
+`ps/driver/asr_mic_finite_dispatch.c/.h` 将有限模式参数、ARM 证据和最终快照绑定到既有 period/session 状态。独立模拟执行位于 `tests/dma/mock/test_mic_finite_dispatch.c`，复跑入口为 `scripts/verification/run_p2_004_mic_dispatch.py`。[执行次序验收](../reports/P2-004/20261125-mic-ps-dispatch/summary.md)
+
+HAL 使用 `ps/pl_hal/Makefile` 生成用户态静态库。构建时从发布包生成 HAL 和内核两张表，分别为 `hal_projection_tables.inc` 与 `asr_kernel_projection_tables.inc`，保存在 `build/`。[固定提交合同](spec/implementation/M5_P3_002_FIXED_SUBMIT.md) · [同源表生成器](../scripts/model_preparation/generate_hal_projection_tables.py)
+
+### 3.6 M6 — 加速器控制
+
+[实现规格](spec/implementation/06_ACCELERATOR_CONTROL_IMPL.md) · 任务：P3-003；P4-004。验证开发位置：`pl/tb/control/`、`pl/tb/integration/`。
+
+| 子模块 | 合成配置源码 | 文件责任 |
+|---|---|---|
+| M6.S01 | `pl/rtl/control/axil_frontend.sv` | AXI-Lite 通道与提交 |
+| M6.S02 | `pl/rtl/control/register_file.sv` | 寄存器、快照与命令 |
+| M6.S03 | `pl/rtl/control/work_validator.sv` | 固定 work 校验 |
+| M6.S04 | `pl/rtl/control/work_sequencer.sv` | 本地工作状态机 |
+| M6.S05 | `pl/rtl/control/event_irq.sv` | 事件、首错与 IRQ |
+| M6.S06 | `pl/rtl/control/control_counters.sv` | 字节与周期计数 |
+
+### 3.7 M7 — 数据流与缓冲
+
+[实现规格](spec/implementation/07_DATAFLOW_BUFFER_IMPL.md) · [8×8 供数合同](spec/implementation/M7_8X8_PROJECTION_FEED.md) · P4-001/003/004。验证开发位置为 `pl/tb/dataflow/`、`pl/tb/integration/`。
+
+| 子模块 | 源码或规划目标 | 文件责任 |
+|---|---|---|
+| M7.S01 | `pl/rtl/dataflow/m7_projection_work.sv`、`m7_projection_feed.sv` | 8×8 工作响应、末片门控与本地分片调度 |
+| M7.S02 | `pl/rtl/dataflow/m7_projection_feed.sv` | 8×8 包解析与段校验。串行参考 parser 规划为 `axis_ingress_parser.sv` |
+| M7.S03 | `pl/rtl/dataflow/tile_ram.sv` | Tile 存储与读写提交 |
+| M7.S04 | `pl/rtl/dataflow/operand_reader.sv` | A/B 配对供数 |
+| M7.S05 | `pl/rtl/dataflow/result_store.sv` | 结果检查和存储 |
+| M7.S06 | `pl/rtl/dataflow/axis_tx_packer.sv` | 输出打包与背压保持 |
+| M7.S07 | `pl/rtl/dataflow/m7_projection_work.sv` | 8×8 首错、取消与静止屏障 |
+
+8×8 供数的联合仿真入口为 [runner](../scripts/verification/run_m7_projection_feed.py)，测试顶层位于 [pl/tb/dataflow](../pl/tb/dataflow/tb_m7_projection_feed.sv)，独立综合入口位于 [scripts/build](../scripts/build/synth_m7_projection_feed.tcl)。
+
+同一 runner 以 `--work-output` 执行 M7/M8 回放，以 `--joint-control` 执行 [Navigator 投影核心](../pl/rtl/integration/navigator_projection_core.sv) 的 M6/M7/M8 联合仿真。单独的结果叶子 bench 位于 [pl/tb/dataflow](../pl/tb/dataflow/tb_m7_result_tx.sv)，完整核心 OOC 入口位于 [scripts/build](../scripts/build/implement_projection_ooc.tcl)。[结果输出规格](spec/implementation/M7_8X8_RESULT_TX.md) · [集成规格](spec/implementation/M6_P4_004_PROJECTION_CORE.md)
+
+P4-005 系统壳复用 `navigator_m6_joint_top.v` 与 `navigator_m6_joint_probe.v` 的物理接口，`PROJECTION_REPLAY=1` 接入真实投影核心。构建入口为 [Navigator BD Tcl](../scripts/build/build_navigator_m6_joint_probe.tcl)，`--board-wrapper` 回归覆盖物理地址与局部复位。ARM32 模块位于 [asr_projection_replay.c](../ps/driver/asr_projection_replay.c)，目标验收入口位于 [run_p4_005_projection_replay.sh](../tests/dma/board/run_p4_005_projection_replay.sh)。[系统回放合同](spec/implementation/M5_P4_005_NAVIGATOR_PROJECTION_REPLAY.md)
+
+8×8 双缓冲候选的装载调度与分页 RAM 位于 [m7_projection_feed_overlap.sv](../pl/rtl/dataflow/m7_projection_feed_overlap.sv)。M7/M8 回放用 `--work-output --overlap-load` 选择，独立协议验证位于 [tb_m7_overlap_protocol.sv](../pl/tb/dataflow/tb_m7_overlap_protocol.sv)。[核心 OOC 入口](../scripts/build/implement_projection_ooc.tcl) 同样接受 `--overlap-load`。默认 V1 及 Navigator 板级配置使用串行装载。[候选合同](spec/implementation/M7_8X8_OVERLAP_CANDIDATE.md) · [对照结果](../reports/P4-003/20261125-gemm-overlap-eval/summary.md)
+
+### 3.8 M8 — 计算引擎
+
+[实现规格](spec/implementation/08_COMPUTE_ENGINE_IMPL.md) · 任务：P4-001/002。验证开发位置：`pl/tb/compute/`、`pl/tb/integration/`。
+
+输出驻留原型由 `pl/rtl/compute/compute_engine_top.sv` 负责分片上下文、输入校验和结果响应，`pl/rtl/compute/systolic_array.sv` 负责错拍、PE 乘加和提交。独立验证位于 `pl/tb/compute/tb_systolic.sv`，复跑入口为 `scripts/verification/run_m8_systolic_tests.py`。[原型规格](spec/implementation/M8_SYSTOLIC_PROTOTYPE.md)
+
+JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/compute/`，板测约束在 `pl/constraints/`，构建与采集入口分别在 `scripts/build/`、`scripts/verification/`。[JTAG 复跑与适用范围](verification/PL_BOARD_SMOKE.md)
+
+| 子模块 | 折叠参考方案的源码目标 | 文件责任 |
+|---|---|---|
+| M8.S01 | `pl/rtl/compute/compute_context.sv` | 分片上下文与参数快照 |
+| M8.S02 | `pl/rtl/compute/operand_latch.sv` | 操作数锁存与扩展 |
+| M8.S03 | `pl/rtl/compute/folded_scheduler.sv` | 输出折叠调度 |
+| M8.S04 | `pl/rtl/compute/mac_lanes_accumulator.sv` | 乘加通道与累加提交 |
+| M8.S05 | `pl/rtl/compute/result_finalizer.sv` | 最终 bias、requant 或 cast |
+| M8.S06 | `pl/rtl/compute/compute_response.sv` | 结果、响应和取消汇总 |
+
+## 4. 公共文件与集成所有权
+
+| 交付位置（尚未实现） | 唯一维护责任 | 约束 |
+|---|---|---|
+| `ps/include/asr_uapi.h` | M5.S02；集成任务审核兼容性 | 不复制一套用户态/内核态结构；范围、对齐、版本有测试 |
+| `ps/include/asr_contract_generated.h` | M3.S07 同源生成 | 与 SV package、工作表、测试常量绑定同一 schema/profile/hash |
+| `pl/rtl/common/asr_contract_pkg.sv` | M3.S07 生成；M6/M7/M8 消费 | packed 类型来自合同，不手抄宽度/ID |
+| `pl/rtl/common/` 的 work ROM 数据/封装 | M3.S05/S07 生成表；M6.S03 消费 | 来源与发布 hash 明确；不写入 DDR 地址或用户指针 |
+| `model/metadata/schemas/` | M3 维护 schema；接口相关修改联合 M5/M6 | schema 版本与消费者同步；不制造第二套部署 profile |
+| `model/metadata/implementation_profile.json` 等交接元数据 | M3.S07 汇总；M1/M2/M5/M6/M7/M8 提供各自证据 | 真部署拒绝 TBD；生成头/SV/work 在同一清单内校验 |
+| `pl/rtl/audio/audio_capture_top.sv` | M1 集成（P2） | 连接 M1 叶子、域及接口 |
+| `pl/rtl/control/accelerator_control_top.sv` | M6 集成 | 连接 M6，不接管 DMA 编程 |
+| `pl/rtl/dataflow/dataflow_top.sv` | M7 集成 | 连接 M7 和公共 M6/M8 通道 |
+| `pl/rtl/compute/compute_engine_top.sv` | M8 集成 | 连接 M8 叶子和公共通道，当前接入脉动阵列原型 |
+| `pl/rtl/top/`、`pl/bd/`、`pl/ip/` | P3/P4 系统集成 | 自定义连接、厂商 IP 源配置、HP/GP/时钟复位的职责分开 |
+| `pl/constraints/board/`、`pl/constraints/timing/` | 板级/时序集成 | 来源、器件/板 revision、约束理由可追溯，实际值待核对 |
+| `ps/driver/dts/` | M5 与板级集成 | Linux 硬件描述，与 BD 地址/中断/IP 身份匹配 |
+| `configs/` | 对应配置责任方；集成任务协调组合 | 板级身份/工具链/运行/验证输入，不复制接口常量 |
+| `configs/model_preparation/fixed_source.json` | M3.S01 | 固定原模型发行资产、来源身份和文件 SHA-256 |
+| `configs/verification/p1_pc_baseline.json` | P1 主机验证 | 原模型的 PC 波形/尾处理与 FLEURS 小样本清单 |
+| `scripts/build/requirements-m3-pc-win64.txt` | P0-003 / P1 | Windows x64 PC 参考的 Python 依赖锁 |
+| 各源码目录的构建描述及 `scripts/build/` 调度入口 | 对应模块；P0-003/P1/P4 集成 | 真代码出现后建立，输出到 `build/` |
+
+共享目录不表示共享同一文件所有权：M1.S01 与 M2 分别维护 `ps/app/audio/` 内各自文件；M3 负责 `reference_kernel.cc` 的数学，M4 负责 `pl_custom_op.cc` 的 ORT 调用与生命周期。跨模块改动先同步合同与引用，不另外复制一个“修正版”。
+
+生成文件策略：生成器和 schema 是源；构建时先生成到独立工作区。经检查的头、package、ROM 可在以上规定位置发布为受控快照，记录来源/hash 并统一更新；不能在并行构建时悄悄改写共享快照。大型生成权重/模型留 `model/prepared/`，构建按 manifest 引用。
+
+## 5. 测试、配置与产物流向
+
+| 内容 | 唯一放置规则 | 详情 |
+|---|---|---|
+| 软件/驱动/系统测试 | `tests/`，不放产品源码；按模块表映射 | [测试目录](../tests/README.md) |
+| RTL 激励、checker、断言、仿真顶层 | `pl/tb/`；公共 BFM/scoreboard 只维护一份 | [RTL 验证目录](../pl/tb/README.md) |
+| 统一执行入口 | `scripts/verification/`、`scripts/benchmark/`；算法/用例本身仍在所属目录 | [脚本目录](../scripts/README.md) |
+| 小型合成 Golden | `tests/golden/`，保留生成依据和预期值 | 与真实模型大 Golden 分开 |
+| 真实模型、转换结果和真实 Golden | `model/original/`、`model/prepared/`、`model/golden/`；显式版本/run 输出 | [模型目录](../model/README.md) |
+| 人工维护配置 | `configs/`；板级 XDC 和设备树留所属源码区 | [配置目录](../configs/README.md) |
+| 外部源码及许可/补丁 | `third_party/`；清单固定版本和来源 | [依赖目录](../third_party/README.md) |
+| 可再生成工作库/数据库/中间文件 | `build/<host或arm或pl或tests>/<配置或build_id>/` | [构建工作区](../build/README.md) |
+| 核验后的 bitstream / 组合部署包 | `artifacts/bitstreams/<build_id>/`、`artifacts/deploy/<bundle_id>/` | [产物目录](../artifacts/README.md) |
+| 可复现的运行证据 | `reports/<task_id>/<run_id>/`；引用确切输入/产物/profile/hash | [报告规则](../reports/README.md) |
+| 临时文档编辑与一次性检查 | `work/`；正式依赖和工具不能仅留这里 | [工作记录](../work/README.md) |
+
+流向为：受控源码/配置 → 构建工作区 → 校验 → 版本化模型/交付包；每一步执行证据写独立 run。包的发布状态与测试结果分开，放入某个目录不会自动产生 PASS。相对数据路径以 manifest 所声明根目录解析，不能依赖开发机当前目录。
+
+## 6. 版本控制与现有文件处理
+
+根目录 `.gitignore` 保留源码、规格、schema、小型固定测试数据、许可证、补丁、报告摘要和 manifest。`build/`、`artifacts/` 的生成内容、模型大文件、第三方下载副本、`reports/**/raw/` 和 `work/` 临时内容默认忽略，对应 README 和目录占位按规则保留。
+
+不使用全局 `*.json`、`*.bin`、`*.log` 忽略，以免隐藏 ABI 元数据、小型 Golden 或关键证据。被忽略的数据也必须有来源/hash 和持久保存位置，不意味着允许删除。没有下载许可证或已选定依赖版本时只登记待办，不生成假的 dependency lock。
+
+已有目录内容未迁移或删除：根目录总体设计原文保留，`docs/` 继续维护规范，`work/` 继续保存历史编辑文件。当前仅调整开发计划/实现入口的目录导航，并在 docs 总体设计末尾追加本次目录说明；其余模块规格不因目录创建改变行为。
+
+## 7. 后续开发领取与状态
+
+1. 从 P 任务和 S ID 选择工作项，读取父规格、实现规格、相关 requirement/test 与 TBD。
+2. 在第 3～4 节的所属目录添加真实源文件及必要私有头；同步实现规格中任何经过论证的路径变更。
+3. 将对应测试放入模块表指定目录，引用公共 oracle/固定输入，建立有明确环境及退出码的运行入口。
+4. 在 `reports/<task_id>/<run_id>/` 留存实际证据，交付源码/profile/工具/输入的身份；按任务完成判据报告。
+
+P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P0-001 环境/工具链/资料审计、依赖版本清单和 P0-003 可执行入口仍待完成；P0-002 整项及 G0～G5 不因此通过。本次没有源码/模型/驱动/RTL 实现、综合或板测，所有相关性能/资源实测值保持 TBD。

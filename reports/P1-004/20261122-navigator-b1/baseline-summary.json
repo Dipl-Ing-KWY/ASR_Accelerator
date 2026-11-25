@@ -1,0 +1,114 @@
+{
+  "status": "validated_exploratory",
+  "runs": {
+    "1": {
+      "input_sha256": "64f7f32c464368c21ebb361329d22e72edbb22c0d29baef12b326cec8f6795c4",
+      "meta": {
+        "type": "meta",
+        "intra_op": 1,
+        "inter_op": 1,
+        "sample_rate_hz": 16000,
+        "repeats": 2,
+        "warmups": 1,
+        "init_ns": 16110341092,
+        "peak_rss_kib": 83708,
+        "os_threads": 1
+      },
+      "utterance_count": 16,
+      "samples": 3367040,
+      "service_ns": 430461623237,
+      "rtf_offline": 2.045531378240829,
+      "utterance_rtf": {
+        "n": 16,
+        "mean": 2.0480348120172325,
+        "max": 2.1227831927745666,
+        "p50": 2.0430573351778656,
+        "p95": 2.1226627167630054,
+        "p99": 2.1227590975722546,
+        "quantile_method": "linear interpolation at (n-1)*p",
+        "tail_note": "exploratory; tail quantiles may be unstable"
+      },
+      "decode_interval_ns": {
+        "n": 332,
+        "mean": 1279680273.7259035,
+        "max": 1281060283,
+        "p50": 1279687369.0,
+        "p95": 1280497499.2,
+        "p99": 1280884275.57,
+        "quantile_method": "linear interpolation at (n-1)*p",
+        "tail_note": "exploratory; tail quantiles may be unstable"
+      }
+    },
+    "2": {
+      "input_sha256": "374b35c59e4b4bb036e4531c415373bccc72dfa1a93c54ed77c41b9cbc20e0b4",
+      "meta": {
+        "type": "meta",
+        "intra_op": 2,
+        "inter_op": 1,
+        "sample_rate_hz": 16000,
+        "repeats": 2,
+        "warmups": 1,
+        "init_ns": 16559600228,
+        "peak_rss_kib": 84508,
+        "os_threads": 2
+      },
+      "utterance_count": 16,
+      "samples": 3367040,
+      "service_ns": 296735851308,
+      "rtf_offline": 1.410073423816765,
+      "utterance_rtf": {
+        "n": 16,
+        "mean": 1.4117909365472703,
+        "max": 1.463009493159923,
+        "p50": 1.408399577530742,
+        "p95": 1.4627843206165703,
+        "p99": 1.4629644586512525,
+        "quantile_method": "linear interpolation at (n-1)*p",
+        "tail_note": "exploratory; tail quantiles may be unstable"
+      },
+      "decode_interval_ns": {
+        "n": 332,
+        "mean": 876885668.4698795,
+        "max": 878601050,
+        "p50": 876856716.0,
+        "p95": 877885089.6,
+        "p99": 878396855.04,
+        "quantile_method": "linear interpolation at (n-1)*p",
+        "tail_note": "exploratory; tail quantiles may be unstable"
+      }
+    }
+  },
+  "paired_transcript_mismatches": [],
+  "limitations": [
+    "JSONL cannot establish input/model hash, audio format, runtime configuration, stream ownership, or service boundary; retain independent evidence.",
+    "No performance or CER acceptance threshold is applied."
+  ],
+  "pc_comparison": {
+    "1": {
+      "reference_sha256": "9862eca70b8eeecfa5f7696a3e7accd8e84d217d2ea181b5436527253d3fb2cb",
+      "matched": 16,
+      "unmatched": [],
+      "text_mismatches": [],
+      "empty_references": 0,
+      "reference_chars": 602,
+      "substitutions": 84,
+      "deletions": 18,
+      "insertions": 14,
+      "cer": 0.19269102990033224,
+      "cer_normalization": "NFKC, casefold, remove Unicode whitespace and punctuation"
+    },
+    "2": {
+      "reference_sha256": "9862eca70b8eeecfa5f7696a3e7accd8e84d217d2ea181b5436527253d3fb2cb",
+      "matched": 16,
+      "unmatched": [],
+      "text_mismatches": [],
+      "empty_references": 0,
+      "reference_chars": 602,
+      "substitutions": 84,
+      "deletions": 18,
+      "insertions": 14,
+      "cer": 0.19269102990033224,
+      "cer_normalization": "NFKC, casefold, remove Unicode whitespace and punctuation"
+    }
+  }
+}

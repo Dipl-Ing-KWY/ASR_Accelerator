@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "tools": {
+    "iverilog": {
+      "command": [
+        "iverilog",
+        "-V"
+      ],
+      "exit_code": 0,
+      "output": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 2000-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Preprocessor version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 1999-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Parser/Elaborator version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 1998-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\n FLAGS DLL vvp.tgt\nvvp.tgt: Icarus Verilog VVP Code Generator 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 2001-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
+    },
+    "vvp": {
+      "command": [
+        "vvp",
+        "-V"
+      ],
+      "exit_code": 0,
+      "output": "Icarus Verilog runtime version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 2001-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
+    }
+  },
+  "inputs": {
+    "model\\prepared\\20261123-navigator-8x8-reference\\manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "configs\\model_preparation\\navigator_dma_8x8_reference.json": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "model\\prepared\\20261123-navigator-8x8-reference\\out\\schedule.json": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+    "model\\prepared\\20261123-navigator-8x8-reference\\out\\input_packets.bin": "7faca77e7cb3ae8b83b173efa925e85d5a375dbe58f5931505dff2a9e9763d4a",
+    "model\\prepared\\20261123-navigator-8x8-reference\\out\\output_packets.bin": "74ffbe2058793f58a94945067f27293c6e947b313875cc80114b9fb924e472e8",
+    "model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\schedule.json": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+    "model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\input_packets.bin": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+    "model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\output_packets.bin": "9a96ab8a4236ac3002c2a1d634aa04033c87155fb4f93a23c6539ca2a31a10a8",
+    "model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv": "03407234b1ed8da22723826155cc926580309c427a921d61863ec37f649c4936",
+    "pl\\tb\\dataflow\\tb_m7_projection_feed.sv": "fe341256ded8446da2377beadb7437bb9d74359bd649a55f3e6070a75e8b695e",
+    "pl\\rtl\\dataflow\\m7_projection_feed.sv": "86ab60eecd38f7ba72e917d40a4ab07f31696587d96959bb4bcebad70bef70ad",
+    "pl\\rtl\\dataflow\\tile_ram.sv": "c8563295ba36a9f67c57da36b2d76a2af11bb9d149edb5e2d79b454df9f4ee8d",
+    "pl\\rtl\\dataflow\\operand_reader.sv": "0e8eaedb378bc189296766371c9e07e2acd692366f8f17edfe6a039576bbf47f",
+    "pl\\rtl\\compute\\compute_engine_top.sv": "b21c09bc1218de6ee18335a9600b860d6e2afb4ad5a7b48ba7a0546d4eb5ee4f",
+    "pl\\rtl\\compute\\systolic_array.sv": "281b0ff7932bce3e3472dbb7997bf846ac0bf0c4960c29fec670c6a21ddab5ec",
+    "scripts\\verification\\run_m7_projection_feed.py": "fd73891a22751d6fee5835e6b59099b2e4b33e6484409f27bd92f2cbd82559c7"
+  },
+  "outputs": {
+    "packet.hex": "0c86bc35795520a37fcd54b7cb1006d14394137bac39642dc85ed713ef4390e2",
+    "gold.hex": "5a3c7ae72c60fb5842442c83edb7f37eef087dfe92477f8adab064cdce0c25fb",
+    "simulation.log": "2abc52078d86feaf07c3f77ccc32b285cd76916b206dcbcb979e282c99d762b4",
+    "simulation.vvp": "5271e317678e9d3741307351a990b0e3d2933df62d0cc3666ec1040cbc69eb7d"
+  },
+  "runs": [
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb_m7_projection_feed",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-003\\20261125-m7-result-tx\\slice-feed\\simulation.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\dataflow\\tb_m7_projection_feed.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-003\\20261125-m7-result-tx\\slice-feed\\simulation.vvp",
+        "+packet=D:\\Github_Project\\ASR_Accelerator\\reports\\P4-003\\20261125-m7-result-tx\\slice-feed\\packet.hex",
+        "+gold=D:\\Github_Project\\ASR_Accelerator\\reports\\P4-003\\20261125-m7-result-tx\\slice-feed\\gold.hex"
+      ],
+      "exit_code": 0,
+      "output": "PASS job=0 K=2432 vectors=2432 results=64\nPASS job=1 K=640 vectors=640 results=64\nPASS job=2 K=65 vectors=65 results=2\nPASS job=3 K=1 vectors=1 results=15\nPASS job=4 K=63 vectors=63 results=7\nPASS job=5 K=64 vectors=64 results=16\nPASS job=6 K=4096 vectors=4096 results=56\nPASS malformed descriptor, keep, TLAST, PARAM, response and cancel cases\nPASS AXIS valid bubbles, early response and adjacent MAC/response\nPASS WAIT_RSP and DONE cancel/reset\nPASS job=2 K=65 vectors=65 results=2\nPASS M7 projection feed\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\dataflow\\tb_m7_projection_feed.sv:254: $finish called at 308320000 (1ps)\n"
+    }
+  ],
+  "coverage": {
+    "test_ids": [
+      "T-DATA-01",
+      "T-DATA-02",
+      "T-DATA-03"
+    ],
+    "units": [
+      "M7.S02",
+      "M7.S03",
+      "M7.S04"
+    ],
+    "requirements": [
+      "M07-FR-001",
+      "M07-FR-002",
+      "M07-FR-003",
+      "M07-TM-001",
+      "M07-TM-002",
+      "M07-TM-003",
+      "M07-TM-004",
+      "M07-ERR-001"
+    ],
+    "seed": "deterministic arithmetic patterns, no random seed"
+  },
+  "limitations": [
+    "Representative real works only; response stub exercises K=1 only",
+    "Internal read-credit occupancy is not directly measured",
+    "Reset in all load/feed subphases and exhaustive protocol combinations not covered",
+    "No DMA, board or physical implementation validation"
+  ]
+}

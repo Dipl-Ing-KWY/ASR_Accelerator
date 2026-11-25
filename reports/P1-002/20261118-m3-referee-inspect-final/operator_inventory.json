@@ -1,0 +1,5162 @@
+{
+  "analysis_status": "STATIC_GRAPH_INVENTORY_COMPLETE",
+  "environment": {
+    "onnx_version": "1.20.1",
+    "onnxruntime_version": "1.23.2",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "provider": "CPUExecutionProvider",
+    "python_version": "3.11.5"
+  },
+  "hardware_candidate_selection": "NOT_PERFORMED",
+  "original_graph": {
+    "bytes": 26342340,
+    "checker_status": "SUCCEEDED",
+    "external_data": {
+      "all_external_data_verified": true,
+      "external_initializer_count": 0,
+      "references": []
+    },
+    "graph_inputs": [
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 77
+          },
+          {
+            "source": "dim_value",
+            "value": 80
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "x",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 144
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_0",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 144
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_1",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_2",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_3",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_4",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_5",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_6",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_7",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 32
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_8",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_9",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 64
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 7
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_10",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_key_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_nonlin_attn_11",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val1_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_val2_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv1_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_value",
+            "value": 15
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "cached_conv2_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_value",
+            "value": 3
+          },
+          {
+            "source": "dim_value",
+            "value": 19
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "embed_states",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          }
+        ],
+        "dtype": 7,
+        "dtype_name": "INT64",
+        "kind": "tensor",
+        "name": "processed_lens",
+        "rank": 1
+      }
+    ],
+    "graph_outputs": [
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "LogSoftmaxlog_probs_dim_1"
+          },
+          {
+            "source": "dim_value",
+            "value": 1000
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "log_probs",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_0_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_0_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 144
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_0",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_0_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_0_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_0_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_0_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_0",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_1_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_1_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 144
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_1",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_1_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_1_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_1_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_1_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_1",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_2_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_2_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_2",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_2_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_2_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_2_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_2_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_2",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_3_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_3_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_3",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_3_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_3_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_3_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_3_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_3",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_4_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_4_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_4",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_4_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_4_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_4_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_4_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_4",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_5_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_5_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_5",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_5_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_5_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_5_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_5_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_5",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_6_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_6_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_6",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_6_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_6_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_6_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_6_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_6",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_7_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_7_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_7",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_7_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_7_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 96
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_7_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_7_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_7",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_8_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_8_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_8",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_8_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_8_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_8_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_8_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_8",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_9_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_9_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_9",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_9_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_9_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_9_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_9_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_9",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_10_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_10_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_10",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_10_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_10_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_10_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_10_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_10",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_key_11_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_key_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_value",
+            "value": 1
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_nonlin_attn_11_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 192
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_nonlin_attn_11",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val1_11_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val1_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_val2_11_dim_0"
+          },
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 48
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_val2_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv1_11_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv1_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 256
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_cached_conv2_11_dim_2"
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_cached_conv2_11",
+        "rank": 3
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          },
+          {
+            "source": "dim_value",
+            "value": 128
+          },
+          {
+            "source": "dim_param",
+            "symbol": "Slicenew_embed_states_dim_2"
+          },
+          {
+            "source": "dim_value",
+            "value": 19
+          }
+        ],
+        "dtype": 1,
+        "dtype_name": "FLOAT",
+        "kind": "tensor",
+        "name": "new_embed_states",
+        "rank": 4
+      },
+      {
+        "dims": [
+          {
+            "source": "dim_param",
+            "symbol": "N"
+          }
+        ],
+        "dtype": 7,
+        "dtype_name": "INT64",
+        "kind": "tensor",
+        "name": "new_processed_lens",
+        "rank": 1
+      }
+    ],
+    "initializer_count": 1077,
+    "initializer_dtype_counts": {
+      "FLOAT": 641,
+      "INT8": 436
+    },
+    "ir_version": 7,
+    "metadata_props": {
+      "T": "77",
+      "cnn_module_kernels": "31,31,15,15,15,31",
+      "comment": "streaming ctc zipformer2",
+      "decode_chunk_len": "64",
+      "encoder_dims": "192,256,256,256,256,256",
+      "left_context_len": "256,128,64,32,64,128",
+      "model_author": "k2-fsa",
+      "model_type": "zipformer2",
+      "num_encoder_layers": "2,2,2,2,2,2",
+      "num_heads": "4,4,4,8,4,4",
+      "onnx.infer": "onnxruntime.quant",
+      "query_head_dims": "32,32,32,32,32,32",
+      "value_head_dims": "12,12,12,12,12,12",
+      "version": "1"
+    },
+    "node_count": 7996,
+    "opset_imports": [
+      {
+        "domain": "ai.onnx",
+        "version": 13
+      }
+    ],
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a"
+  },
+  "original_nodes_artifact": {
+    "bytes": 3956721,
+    "path": "reports/P1-002/20261118-m3-referee-inspect-final/raw/original_nodes.json",
+    "sha256": "9537d91d3e78867a0063c6a3241aac7fee7469e49bfb7fe16dfabc9a4db9b410"
+  },
+  "original_operator_counts": [
+    {
+      "count": 4,
+      "domain": "ai.onnx",
+      "op_type": "Abs",
+      "opset": 13
+    },
+    {
+      "count": 594,
+      "domain": "ai.onnx",
+      "op_type": "Add",
+      "opset": 13
+    },
+    {
+      "count": 350,
+      "domain": "ai.onnx",
+      "op_type": "Cast",
+      "opset": 13
+    },
+    {
+      "count": 288,
+      "domain": "ai.onnx",
+      "op_type": "Concat",
+      "opset": 13
+    },
+    {
+      "count": 2667,
+      "domain": "ai.onnx",
+      "op_type": "Constant",
+      "opset": 13
+    },
+    {
+      "count": 24,
+      "domain": "ai.onnx",
+      "op_type": "ConstantOfShape",
+      "opset": 13
+    },
+    {
+      "count": 54,
+      "domain": "ai.onnx",
+      "op_type": "Conv",
+      "opset": 13
+    },
+    {
+      "count": 42,
+      "domain": "ai.onnx",
+      "op_type": "Div",
+      "opset": 13
+    },
+    {
+      "count": 200,
+      "domain": "ai.onnx",
+      "op_type": "DynamicQuantizeLinear",
+      "opset": 13
+    },
+    {
+      "count": 66,
+      "domain": "ai.onnx",
+      "op_type": "Equal",
+      "opset": 13
+    },
+    {
+      "count": 77,
+      "domain": "ai.onnx",
+      "op_type": "Exp",
+      "opset": 13
+    },
+    {
+      "count": 42,
+      "domain": "ai.onnx",
+      "op_type": "Expand",
+      "opset": 13
+    },
+    {
+      "count": 337,
+      "domain": "ai.onnx",
+      "op_type": "Gather",
+      "opset": 13
+    },
+    {
+      "count": 12,
+      "domain": "ai.onnx",
+      "op_type": "GatherElements",
+      "opset": 13
+    },
+    {
+      "count": 1,
+      "domain": "ai.onnx",
+      "op_type": "LessOrEqual",
+      "opset": 13
+    },
+    {
+      "count": 64,
+      "domain": "ai.onnx",
+      "op_type": "Log",
+      "opset": 13
+    },
+    {
+      "count": 1,
+      "domain": "ai.onnx",
+      "op_type": "LogSoftmax",
+      "opset": 13
+    },
+    {
+      "count": 60,
+      "domain": "ai.onnx",
+      "op_type": "MatMul",
+      "opset": 13
+    },
+    {
+      "count": 218,
+      "domain": "ai.onnx",
+      "op_type": "MatMulInteger",
+      "opset": 13
+    },
+    {
+      "count": 4,
+      "domain": "ai.onnx",
+      "op_type": "Max",
+      "opset": 13
+    },
+    {
+      "count": 777,
+      "domain": "ai.onnx",
+      "op_type": "Mul",
+      "opset": 13
+    },
+    {
+      "count": 24,
+      "domain": "ai.onnx",
+      "op_type": "Neg",
+      "opset": 13
+    },
+    {
+      "count": 26,
+      "domain": "ai.onnx",
+      "op_type": "Pow",
+      "opset": 13
+    },
+    {
+      "count": 24,
+      "domain": "ai.onnx",
+      "op_type": "Range",
+      "opset": 13
+    },
+    {
+      "count": 13,
+      "domain": "ai.onnx",
+      "op_type": "ReduceMean",
+      "opset": 13
+    },
+    {
+      "count": 6,
+      "domain": "ai.onnx",
+      "op_type": "ReduceSum",
+      "opset": 13
+    },
+    {
+      "count": 174,
+      "domain": "ai.onnx",
+      "op_type": "Reshape",
+      "opset": 13
+    },
+    {
+      "count": 379,
+      "domain": "ai.onnx",
+      "op_type": "Shape",
+      "opset": 13
+    },
+    {
+      "count": 24,
+      "domain": "ai.onnx",
+      "op_type": "Sigmoid",
+      "opset": 13
+    },
+    {
+      "count": 294,
+      "domain": "ai.onnx",
+      "op_type": "Slice",
+      "opset": 13
+    },
+    {
+      "count": 12,
+      "domain": "ai.onnx",
+      "op_type": "Softmax",
+      "opset": 13
+    },
+    {
+      "count": 280,
+      "domain": "ai.onnx",
+      "op_type": "Sub",
+      "opset": 13
+    },
+    {
+      "count": 12,
+      "domain": "ai.onnx",
+      "op_type": "Tanh",
+      "opset": 13
+    },
+    {
+      "count": 12,
+      "domain": "ai.onnx",
+      "op_type": "Tile",
+      "opset": 13
+    },
+    {
+      "count": 171,
+      "domain": "ai.onnx",
+      "op_type": "Transpose",
+      "opset": 13
+    },
+    {
+      "count": 561,
+      "domain": "ai.onnx",
+      "op_type": "Unsqueeze",
+      "opset": 13
+    },
+    {
+      "count": 102,
+      "domain": "ai.onnx",
+      "op_type": "Where",
+      "opset": 13
+    }
+  ],
+  "ort_optimized_execution_graph": {
+    "elapsed_session_init_seconds": 1.7195001000000047,
+    "graph_optimization_level": "EXTENDED",
+    "inter_op_num_threads": 1,
+    "intra_op_num_threads": 1,
+    "optimized_graph": {
+      "difference_vs_original_node_count": -4210,
+      "external_data": {
+        "all_external_data_verified": true,
+        "external_initializer_count": 0,
+        "references": []
+      },
+      "node_count": 3786,
+      "node_inventory_artifact": {
+        "bytes": 1604752,
+        "path": "reports/P1-002/20261118-m3-referee-inspect-final/raw/ort_optimized_nodes.json",
+        "sha256": "675eee523524f3b57fb98d46108b6349df324c1293a3e0b0afa9d1b6b94072c0"
+      },
+      "operator_counts": [
+        {
+          "count": 4,
+          "domain": "ai.onnx",
+          "op_type": "Abs",
+          "opset": 13
+        },
+        {
+          "count": 388,
+          "domain": "ai.onnx",
+          "op_type": "Add",
+          "opset": 13
+        },
+        {
+          "count": 264,
+          "domain": "ai.onnx",
+          "op_type": "Concat",
+          "opset": 13
+        },
+        {
+          "count": 6,
+          "domain": "ai.onnx",
+          "op_type": "ConstantOfShape",
+          "opset": 13
+        },
+        {
+          "count": 54,
+          "domain": "ai.onnx",
+          "op_type": "Conv",
+          "opset": 13
+        },
+        {
+          "count": 42,
+          "domain": "ai.onnx",
+          "op_type": "Div",
+          "opset": 13
+        },
+        {
+          "count": 18,
+          "domain": "ai.onnx",
+          "op_type": "DynamicQuantizeLinear",
+          "opset": 13
+        },
+        {
+          "count": 66,
+          "domain": "ai.onnx",
+          "op_type": "Equal",
+          "opset": 13
+        },
+        {
+          "count": 64,
+          "domain": "ai.onnx",
+          "op_type": "Exp",
+          "opset": 13
+        },
+        {
+          "count": 30,
+          "domain": "ai.onnx",
+          "op_type": "Expand",
+          "opset": 13
+        },
+        {
+          "count": 361,
+          "domain": "ai.onnx",
+          "op_type": "Gather",
+          "opset": 13
+        },
+        {
+          "count": 12,
+          "domain": "ai.onnx",
+          "op_type": "GatherElements",
+          "opset": 13
+        },
+        {
+          "count": 1,
+          "domain": "ai.onnx",
+          "op_type": "LessOrEqual",
+          "opset": 13
+        },
+        {
+          "count": 64,
+          "domain": "ai.onnx",
+          "op_type": "Log",
+          "opset": 13
+        },
+        {
+          "count": 1,
+          "domain": "ai.onnx",
+          "op_type": "LogSoftmax",
+          "opset": 13
+        },
+        {
+          "count": 60,
+          "domain": "ai.onnx",
+          "op_type": "MatMul",
+          "opset": 13
+        },
+        {
+          "count": 4,
+          "domain": "ai.onnx",
+          "op_type": "Max",
+          "opset": 13
+        },
+        {
+          "count": 299,
+          "domain": "ai.onnx",
+          "op_type": "Mul",
+          "opset": 13
+        },
+        {
+          "count": 24,
+          "domain": "ai.onnx",
+          "op_type": "Neg",
+          "opset": 13
+        },
+        {
+          "count": 26,
+          "domain": "ai.onnx",
+          "op_type": "Pow",
+          "opset": 13
+        },
+        {
+          "count": 24,
+          "domain": "ai.onnx",
+          "op_type": "Range",
+          "opset": 13
+        },
+        {
+          "count": 13,
+          "domain": "ai.onnx",
+          "op_type": "ReduceMean",
+          "opset": 13
+        },
+        {
+          "count": 6,
+          "domain": "ai.onnx",
+          "op_type": "ReduceSum",
+          "opset": 13
+        },
+        {
+          "count": 174,
+          "domain": "ai.onnx",
+          "op_type": "Reshape",
+          "opset": 13
+        },
+        {
+          "count": 226,
+          "domain": "ai.onnx",
+          "op_type": "Shape",
+          "opset": 13
+        },
+        {
+          "count": 24,
+          "domain": "ai.onnx",
+          "op_type": "Sigmoid",
+          "opset": 13
+        },
+        {
+          "count": 294,
+          "domain": "ai.onnx",
+          "op_type": "Slice",
+          "opset": 13
+        },
+        {
+          "count": 12,
+          "domain": "ai.onnx",
+          "op_type": "Softmax",
+          "opset": 13
+        },
+        {
+          "count": 280,
+          "domain": "ai.onnx",
+          "op_type": "Sub",
+          "opset": 13
+        },
+        {
+          "count": 12,
+          "domain": "ai.onnx",
+          "op_type": "Tanh",
+          "opset": 13
+        },
+        {
+          "count": 12,
+          "domain": "ai.onnx",
+          "op_type": "Tile",
+          "opset": 13
+        },
+        {
+          "count": 171,
+          "domain": "ai.onnx",
+          "op_type": "Transpose",
+          "opset": 13
+        },
+        {
+          "count": 430,
+          "domain": "ai.onnx",
+          "op_type": "Unsqueeze",
+          "opset": 13
+        },
+        {
+          "count": 102,
+          "domain": "ai.onnx",
+          "op_type": "Where",
+          "opset": 13
+        },
+        {
+          "count": 182,
+          "domain": "com.microsoft",
+          "op_type": "DynamicQuantizeMatMul",
+          "opset": 1
+        },
+        {
+          "count": 36,
+          "domain": "com.microsoft",
+          "op_type": "MatMulIntegerToFloat",
+          "opset": 1
+        }
+      ]
+    },
+    "optimized_model": {
+      "bytes": 25908604,
+      "path": "reports/P1-002/20261118-m3-referee-inspect-final/raw/ort_optimized_model.onnx",
+      "sha256": "e2943ad70c9fc7cfce7c2d0859c30ba1f4118b845e654ada3ce964db443e1fe3"
+    },
+    "ort_version": "1.23.2",
+    "provider_requested": "CPUExecutionProvider",
+    "providers_used": [
+      "CPUExecutionProvider"
+    ],
+    "runtime_inputs": [
+      {
+        "name": "x",
+        "shape": [
+          "N",
+          77,
+          80
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_0",
+        "shape": [
+          256,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_0",
+        "shape": [
+          1,
+          "N",
+          256,
+          144
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_0",
+        "shape": [
+          256,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_0",
+        "shape": [
+          256,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_0",
+        "shape": [
+          "N",
+          192,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_0",
+        "shape": [
+          "N",
+          192,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_1",
+        "shape": [
+          256,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_1",
+        "shape": [
+          1,
+          "N",
+          256,
+          144
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_1",
+        "shape": [
+          256,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_1",
+        "shape": [
+          256,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_1",
+        "shape": [
+          "N",
+          192,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_1",
+        "shape": [
+          "N",
+          192,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_2",
+        "shape": [
+          128,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_2",
+        "shape": [
+          1,
+          "N",
+          128,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_2",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_2",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_2",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_2",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_3",
+        "shape": [
+          128,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_3",
+        "shape": [
+          1,
+          "N",
+          128,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_3",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_3",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_3",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_3",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_4",
+        "shape": [
+          64,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_4",
+        "shape": [
+          1,
+          "N",
+          64,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_4",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_4",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_4",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_4",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_5",
+        "shape": [
+          64,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_5",
+        "shape": [
+          1,
+          "N",
+          64,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_5",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_5",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_5",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_5",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_6",
+        "shape": [
+          32,
+          "N",
+          256
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_6",
+        "shape": [
+          1,
+          "N",
+          32,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_6",
+        "shape": [
+          32,
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_6",
+        "shape": [
+          32,
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_6",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_6",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_7",
+        "shape": [
+          32,
+          "N",
+          256
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_7",
+        "shape": [
+          1,
+          "N",
+          32,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_7",
+        "shape": [
+          32,
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_7",
+        "shape": [
+          32,
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_7",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_7",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_8",
+        "shape": [
+          64,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_8",
+        "shape": [
+          1,
+          "N",
+          64,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_8",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_8",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_8",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_8",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_9",
+        "shape": [
+          64,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_9",
+        "shape": [
+          1,
+          "N",
+          64,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_9",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_9",
+        "shape": [
+          64,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_9",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_9",
+        "shape": [
+          "N",
+          256,
+          7
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_10",
+        "shape": [
+          128,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_10",
+        "shape": [
+          1,
+          "N",
+          128,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_10",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_10",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_10",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_10",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_key_11",
+        "shape": [
+          128,
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_nonlin_attn_11",
+        "shape": [
+          1,
+          "N",
+          128,
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val1_11",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_val2_11",
+        "shape": [
+          128,
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv1_11",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "cached_conv2_11",
+        "shape": [
+          "N",
+          256,
+          15
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "embed_states",
+        "shape": [
+          "N",
+          128,
+          3,
+          19
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "processed_lens",
+        "shape": [
+          "N"
+        ],
+        "type": "tensor(int64)"
+      }
+    ],
+    "runtime_outputs": [
+      {
+        "name": "log_probs",
+        "shape": [
+          "N",
+          "LogSoftmaxlog_probs_dim_1",
+          1000
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_0",
+        "shape": [
+          "Slicenew_cached_key_0_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_0",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_0_dim_2",
+          144
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_0",
+        "shape": [
+          "Slicenew_cached_val1_0_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_0",
+        "shape": [
+          "Slicenew_cached_val2_0_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_0",
+        "shape": [
+          "N",
+          192,
+          "Slicenew_cached_conv1_0_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_0",
+        "shape": [
+          "N",
+          192,
+          "Slicenew_cached_conv2_0_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_1",
+        "shape": [
+          "Slicenew_cached_key_1_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_1",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_1_dim_2",
+          144
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_1",
+        "shape": [
+          "Slicenew_cached_val1_1_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_1",
+        "shape": [
+          "Slicenew_cached_val2_1_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_1",
+        "shape": [
+          "N",
+          192,
+          "Slicenew_cached_conv1_1_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_1",
+        "shape": [
+          "N",
+          192,
+          "Slicenew_cached_conv2_1_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_2",
+        "shape": [
+          "Slicenew_cached_key_2_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_2",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_2_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_2",
+        "shape": [
+          "Slicenew_cached_val1_2_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_2",
+        "shape": [
+          "Slicenew_cached_val2_2_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_2",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_2_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_2",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_2_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_3",
+        "shape": [
+          "Slicenew_cached_key_3_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_3",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_3_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_3",
+        "shape": [
+          "Slicenew_cached_val1_3_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_3",
+        "shape": [
+          "Slicenew_cached_val2_3_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_3",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_3_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_3",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_3_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_4",
+        "shape": [
+          "Slicenew_cached_key_4_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_4",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_4_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_4",
+        "shape": [
+          "Slicenew_cached_val1_4_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_4",
+        "shape": [
+          "Slicenew_cached_val2_4_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_4",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_4_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_4",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_4_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_5",
+        "shape": [
+          "Slicenew_cached_key_5_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_5",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_5_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_5",
+        "shape": [
+          "Slicenew_cached_val1_5_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_5",
+        "shape": [
+          "Slicenew_cached_val2_5_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_5",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_5_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_5",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_5_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_6",
+        "shape": [
+          "Slicenew_cached_key_6_dim_0",
+          "N",
+          256
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_6",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_6_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_6",
+        "shape": [
+          "Slicenew_cached_val1_6_dim_0",
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_6",
+        "shape": [
+          "Slicenew_cached_val2_6_dim_0",
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_6",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_6_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_6",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_6_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_7",
+        "shape": [
+          "Slicenew_cached_key_7_dim_0",
+          "N",
+          256
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_7",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_7_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_7",
+        "shape": [
+          "Slicenew_cached_val1_7_dim_0",
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_7",
+        "shape": [
+          "Slicenew_cached_val2_7_dim_0",
+          "N",
+          96
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_7",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_7_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_7",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_7_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_8",
+        "shape": [
+          "Slicenew_cached_key_8_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_8",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_8_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_8",
+        "shape": [
+          "Slicenew_cached_val1_8_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_8",
+        "shape": [
+          "Slicenew_cached_val2_8_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_8",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_8_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_8",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_8_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_9",
+        "shape": [
+          "Slicenew_cached_key_9_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_9",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_9_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_9",
+        "shape": [
+          "Slicenew_cached_val1_9_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_9",
+        "shape": [
+          "Slicenew_cached_val2_9_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_9",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_9_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_9",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_9_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_10",
+        "shape": [
+          "Slicenew_cached_key_10_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_10",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_10_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_10",
+        "shape": [
+          "Slicenew_cached_val1_10_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_10",
+        "shape": [
+          "Slicenew_cached_val2_10_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_10",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_10_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_10",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_10_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_key_11",
+        "shape": [
+          "Slicenew_cached_key_11_dim_0",
+          "N",
+          128
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_nonlin_attn_11",
+        "shape": [
+          1,
+          "N",
+          "Slicenew_cached_nonlin_attn_11_dim_2",
+          192
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val1_11",
+        "shape": [
+          "Slicenew_cached_val1_11_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_val2_11",
+        "shape": [
+          "Slicenew_cached_val2_11_dim_0",
+          "N",
+          48
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv1_11",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv1_11_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_cached_conv2_11",
+        "shape": [
+          "N",
+          256,
+          "Slicenew_cached_conv2_11_dim_2"
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_embed_states",
+        "shape": [
+          "N",
+          128,
+          "Slicenew_embed_states_dim_2",
+          19
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "new_processed_lens",
+        "shape": [
+          "N"
+        ],
+        "type": "tensor(int64)"
+      }
+    ],
+    "status": "SUCCEEDED"
+  },
+  "quantization_op_counts": {
+    "DynamicQuantizeLinear": 200,
+    "MatMulInteger": 218
+  },
+  "schema_version": 1,
+  "source": {
+    "model_path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "source_manifest": {
+      "manifest_verification_status": "SOURCE_FILES_VERIFIED",
+      "model_path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+      "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "path": "model/metadata/model_source_manifest.json"
+    }
+  }
+}

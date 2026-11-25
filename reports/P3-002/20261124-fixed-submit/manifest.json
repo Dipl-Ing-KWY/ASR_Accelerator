@@ -1,0 +1,135 @@
+{
+  "task_id": "P3-002",
+  "status": "PASS",
+  "task_status": "IN_PROGRESS",
+  "date": "2026-11-24",
+  "deployable": false,
+  "scope": "kernel fixed staging acceptance only; DMA execution absent",
+  "submodules": [
+    "M5.S02",
+    "M5.S03",
+    "M5.S04"
+  ],
+  "test_ids": [
+    "T-DMA-01",
+    "T-DMA-02",
+    "T-DMA-04"
+  ],
+  "requirements": [
+    "M00-IF-007",
+    "M00-IF-010",
+    "M00-IF-012",
+    "M00-IF-013",
+    "M05-FR-002",
+    "M05-IF-002",
+    "M05-TM-005",
+    "M05-TM-009",
+    "M05-IF-201"
+  ],
+  "profile": {
+    "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+    "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "bundle_manifest_sha256": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "projections": {
+      "out": {
+        "work_count": 96,
+        "schedule_sha256": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+        "coherent_peak_bytes_at_4k_pages": 7516160
+      },
+      "ffn3": {
+        "work_count": 96,
+        "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+        "coherent_peak_bytes_at_4k_pages": 2011136
+      }
+    }
+  },
+  "kernel": {
+    "release": "6.12.40-xilinx-g31626ef92ff1",
+    "git_revision": "31626ef92ff11f9d3dee01926720572666fcc65a",
+    "config_sha256": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+    "symvers_sha256": "5ecd00489905f2c56a59cfa9ed4ee1b97ee5928b157de9a6d3b9be1e45b4ee96",
+    "module": "build/arm/p3_002_fixed_submit/final/asr_staging.ko",
+    "module_sha256": "3a6c8109407561a6f48a6942696b8195db0833d28b896cb054942ad45d6223fd"
+  },
+  "generated_sha256": {
+    "build/arm/p3_002_fixed_submit/final/asr_kernel_projection_tables.inc": "9da5463dc1267cdb420299994c91ce6f91386046badb44c575d1f06ed301efec",
+    "build/arm/p3_002_fixed_submit/final/hal_projection_tables.inc": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27"
+  },
+  "sources_sha256": {
+    "ps/driver/Makefile": "d3e546f1e08da48f7040f16e87d31c77794bc5e7c583f1daf65c951c23f5c458",
+    "ps/driver/asr_uapi.c": "c2c932bf69f56cb224f820a461f661293c9fc7d858d8d923ff9750ed2d86ade5",
+    "ps/driver/asr_buffer.c": "230bacd0d8b55a6eacd25b58ebf313460f09cd28b2f388aa8a253e4b5beeb674",
+    "ps/driver/asr_dma_provider.c": "bc5688a8cfb932138346049b9e326ddcdfbf1df861788528b1da1e75b224d001",
+    "ps/driver/asr_staging_internal.h": "e947846b32d5f1b5399c4b63995b350aa7da34b878b82db12c262fc2401341c8",
+    "ps/driver/asr_fixed_submit.c": "ed1698b5c1b303cdf855a49f1aa402b1f0d6db17278bdf30eab4c7b0bb59c76f",
+    "ps/include/asr_uapi.h": "db8ca73524118c882bda656c10bb2c73ed1a48bd2e8589b9012c4e4a5a3b9f22",
+    "scripts/build/build_p3_002_staging.sh": "a3ef27f94d6bcff968995b6da3ec12217effa7aff55bf71ed6fb7791f696c747",
+    "scripts/verification/run_p3_002_fixed_submit_core.sh": "65def12d48887da122d80d3c22fc1e58f2c1c912f300ac5edb1ea70b7d08c914",
+    "tests/dma/mock/test_fixed_submit_core.c": "7a770b2cb210c6e0607caa1297e582933739527ca40de686c5243474452f7981",
+    "tests/dma/board/p3_002_fixed_submit_smoke.c": "aaf367cfc630832afdd84e497dd54320c80e1db2e5be4f5c80183a795af88494",
+    "ps/pl_hal/job_planner.cc": "73085eaf5efdb5a2ffd5a2b6e59f44660349e5bb4afc01d22861be8dd835b09d",
+    "ps/pl_hal/job_planner.h": "ae2d64c831ce8b8d5ab47417b2b21b527633d787f1b1f454b5078f3273a73567",
+    "ps/pl_hal/linux_staging.h": "7d20aca521112f61392d495261c051104002f6d1fdb0bce6e8cdaf977e2249ec",
+    "ps/pl_hal/linux_staging.cc": "e1a15de0b3e8f8a028369c75f34f7221ca94ac8e4eda6b5c57a1b1fca2fa1f08",
+    "tests/dma/mock/test_hal_fixed_submit.cc": "4ce93a1ba93f06e8512a01d6b8881f467fe1ba251dc99a5b6dfcb14777dbddba",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "2a4710bde984ee7e0e7655db84e65e2898829ea901434c35a67276f563163b28",
+    "docs/spec/implementation/M5_P3_002_FIXED_SUBMIT.md": "860075555c093a5325070989628ab7222abdf2891582226e327686592b6b7885"
+  },
+  "verification": {
+    "linux_kbuild_abi_kernel_core": {
+      "exit_code": 0,
+      "evidence": "raw/linux-final.log",
+      "environment": "Ubuntu 22.04 GCC 11.4, PetaLinux ARM GCC 13.4"
+    },
+    "linux_hal_syscalls_and_sanitizers": {
+      "exit_code": 0,
+      "evidence": "raw/linux-hal-reply.log"
+    },
+    "armhf_smoke": {
+      "exit_code": 0,
+      "evidence": "raw/arm-build.json",
+      "target_execution": "NOT_RUN"
+    },
+    "armhf_hal": {
+      "exit_code": 0,
+      "evidence": "raw/arm-hal-reply.json",
+      "target_execution": "NOT_RUN"
+    },
+    "windows_planner": {
+      "exit_code": 0,
+      "evidence": "raw/planner-final/result.json"
+    },
+    "kernel_table_generation_negatives": {
+      "evidence": "raw/kernel-generator-negative.json"
+    },
+    "board_runtime": {
+      "status": "NOT_RUN",
+      "reason": "requires compatible staging node/provider and physical board"
+    }
+  },
+  "evidence_sha256": {
+    "raw/arm-build.json": "179431c168303b07380e3fa63114faf44c5a5895b4e1dbefe5b19538f9f054d3",
+    "raw/arm-hal-build.log": "7075b1a2c9bc98388033864513b212825408a9e177107f0cef21e438c9260cf6",
+    "raw/arm-hal-reply.elf.txt": "6ccefa9a9a6fc319c7b29d924b811af08db75b177320553ca7fdd2bebc33e232",
+    "raw/arm-hal-reply.json": "d820da9783fc3a343f3b62a40ca10a44ad37aaf03c9a2530f2f031a7fb55b6d6",
+    "raw/arm-hal-reply.log": "7075b1a2c9bc98388033864513b212825408a9e177107f0cef21e438c9260cf6",
+    "raw/arm-smoke-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/fixed_submit_smoke_armhf.elf.txt": "413a508533aed954f98ca4ab9319a7020926135ba5c63d8c6e1c6a8312acf323",
+    "raw/kernel-generator-negative.json": "6be3b8d03cd11660807daaf9b9922e307be4a4739ca9d572d8f0dede5c40e98d",
+    "raw/linux-final.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/linux-final.log": "2aa952f5a1b2fe3cacb3b51a791fc8ac1484a9a4e6e8a8fb1ca0408ee4e9b461",
+    "raw/linux-hal-reply.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/linux-hal-reply.log": "9f3348a42e09fb921847f80203f47a951570d8534af704de57f61ef5b0220223",
+    "raw/linux-initial.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "raw/linux-initial.log": "08c1420e9c984126cad6dfa8fcd05e886359984ea9ca3075914f826c95f20dd2",
+    "raw/planner/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner/generate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner/result.json": "8a6a131e21566ba79b8d60d483ce61cb68529188e806a5ad3cb189caff1e4f26",
+    "raw/planner/test.log": "045989298d3a1dd02a23c3de6c2694597c94226beb9277777d681b8f85647a01",
+    "raw/planner-final/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner-final/generate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/planner-final/result.json": "8ec104c0e4a819acbcf841023eaa9842a331610d5acd0f2b0454eecc7ea21563",
+    "raw/planner-final/test.log": "045989298d3a1dd02a23c3de6c2694597c94226beb9277777d681b8f85647a01",
+    "raw/test_hal_fixed_submit_armhf.elf.txt": "d2c07e7ffd14de25a7cd4ecd544af707ccc581cad88778241e649951071e5384"
+  }
+}

@@ -1,0 +1,5 @@
+mode=baseline
+threads=2
+warmups=1
+repeats=2
+corpus=/tmp/asr-p1-004-20261122/bundle/corpus.tsv

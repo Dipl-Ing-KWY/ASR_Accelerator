@@ -1,0 +1,152 @@
+{
+  "task": "P3-005",
+  "run_id": "20261124-navigator-audio-sg",
+  "board_runs": [
+    "AUDSG20261124C2",
+    "AUDSG20261124FINAL"
+  ],
+  "status": "PASS for finite independent Audio S2MM SG and period ownership subset",
+  "deployable": false,
+  "requirement_ids": [
+    "M00-IF-002",
+    "M00-IF-003",
+    "M00-IF-015",
+    "M00-ERR-003",
+    "M05-TM-004",
+    "M05-TM-009",
+    "M05-ERR-001"
+  ],
+  "modules": [
+    "M5.S01",
+    "M5.S03",
+    "M5.S08"
+  ],
+  "tests": [
+    "T-DMA-03",
+    "T-DMA-04",
+    "T-AUDIO-04"
+  ],
+  "profile_sha256": "59bb5bfbcb857182ac3a58d7999b7ef87fd4f3fbf4739be0961bcb59dcadfdbc",
+  "provider_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+  "environment": {
+    "simulator": "Icarus Verilog",
+    "bootgen": "2025.1-Merged",
+    "dtc": "1.7.0+",
+    "board": "Navigator XC7Z020CLG400-2",
+    "compiler": "PetaLinux ARM GCC 13.4.0 W=1",
+    "kernel": "6.12.40-xilinx-g31626ef92ff1",
+    "ps7_init_sha256": "276638a18ce40796c1a2a7fdc45a0eb00f59cf1be7ba9ad1611d3aa2c97ddc65",
+    "vivado": "2025.2",
+    "fclk0_hz": 100000000
+  },
+  "observations": {
+    "irq_delta": 3,
+    "batches": 3,
+    "first_batch_stall_beats": 132,
+    "hold_whs_ns": 0.042,
+    "setup_wns_ns": 0.389,
+    "samples": 384,
+    "routing_errors": 0,
+    "periods": 6,
+    "healthy_bytes": 1536
+  },
+  "compiled_inputs": {
+    "ps/driver/asr_audio_sg_probe.c": "5f5dc4dac00629a9de71d01189face48207c0555d9e8d6c9e2d138ca82776e57",
+    "scripts/build/build_navigator_audio_sg_probe.tcl": "ac3c0ce225909c0abf62d3b1281489e0548c13b6984cf933afdbcfdfcc2a1339",
+    "ps/driver/asr_audio_period.c": "0ab797fd27194c5efc392edaf6e58ce0b3d142a6210cd651a8257763ccc728e1",
+    "tests/dma/board/check_p3_005_audio_sg.awk": "2a7079a2d15124c5c77a2afbbb5c075caaa90c83d8298bfe94219f64833f7973",
+    "pl/rtl/integration/audio_sg_synthetic_source.sv": "f3446fa8426030050c337d684c7b436d7e938d5cf499dc4533434c5b59d4f743",
+    "tests/dma/board/test_p3_005_audio_sg_parser.py": "87521da3bea28898b7be7e1aca47eff6e2dfd45eb4b67cc99cb13958d661301a",
+    "tests/dma/board/run_p3_005_audio_sg_probe.sh": "215466f1c31fab0bb3e4e1b45b4a076698b7915afb1f09f41f9e95a0b8d423c2"
+  },
+  "artifacts": {
+    "firmware_sha256": "d9af71f0606e8ded2a18b84b736ba38de804dbd116aa399e21d9c7522aba26cb",
+    "bit_sha256": "8657ed645722a04b34132ae915832df4274e38f4638336abdea0650826d95036",
+    "bundle_sha256": "da773d575b824e34a7965e42137ada75c388e3c7fd94f533264dfef23964ccab",
+    "module_sha256": "bbc0c029dd634e8b6d3fa3c08b84dcb389546508bad2ca9116349e101bc8383b",
+    "overlay_sha256": "f7953b419409862dd8658d76697aa9a74a10659a1a6ff085bfdfd349a62fe93e"
+  },
+  "commands": [
+    {
+      "command": "python scripts/verification/run_audio_sg_source_rtl.py --iverilog D:/iverilog/bin/iverilog.exe --vvp D:/iverilog/bin/vvp.exe --output-dir <fresh>",
+      "exit": 0,
+      "evidence": "raw/source-rtl-results.json"
+    },
+    {
+      "command": "Vivado build_navigator_audio_sg_probe.tcl hw3 with audited hw4 BD and exact generated profiles",
+      "exit": -1073741819,
+      "evidence": "raw/hw3-vivado.log",
+      "verdict": "bitgen succeeded before Windows process exit fault, verified file and actual board pass"
+    },
+    {
+      "command": "DTC compile and merge with running FIT DTB and M6 overlay; C generated profile syntax check",
+      "exit": 0,
+      "evidence": "raw/overlay-layout.log"
+    },
+    {
+      "command": "build_p3_005_audio_sg_probe.sh against pinned kernel, W=1 including MODPOST",
+      "exit": 0,
+      "evidence": "raw/kernel-arm-w1.log"
+    },
+    {
+      "command": "run_audio_sg_board.ps1 -Bundle p3005-audio-sg-board02 -RunId AUDSG20261124C2",
+      "exit": 0,
+      "evidence": "raw/c2-target.log"
+    },
+    {
+      "command": "run_audio_sg_board.ps1 -Bundle p3005-audio-sg-board02 -RunId AUDSG20261124FINAL",
+      "exit": 0,
+      "evidence": "raw/final-target.log"
+    },
+    {
+      "command": "host AWK replay of exact board FINAL trace",
+      "exit": 0,
+      "evidence": "raw/final-host-oracle.log"
+    },
+    {
+      "command": "remove temporary overlay and payload after verified normal module unload, reboot, verify clean board",
+      "exit": 0,
+      "evidence": "raw/final-clean-boot.log"
+    }
+  ],
+  "not_run": [
+    "real ES8388 ADC and MIC",
+    "nonzero residue from actual short period",
+    "concurrent real MIC/CPU/accelerator DMA",
+    "production continuous ring and capacity",
+    "forced unbind or deliberately wedged provider"
+  ],
+  "raw": {
+    "raw/audio-dma-generics.log": "f5d93468f11ee0061c3ec33bfcce7aead22a241c7c33570a8ff4a0ccbace50ba",
+    "raw/bootgen.log": "70b12a8035a5d6691234c76c513b6a92d2d38e654332579235b4899a2a4227ae",
+    "raw/c2-cleanup.log": "1f584c28256603083e96096e8dd8927fe77008529079a9944d35be00375e7220",
+    "raw/c2-host-oracle.log": "7abe0fa42fb5f64b66208fe57acda303360c83f2ee074afba6e38c1a2ea0da34",
+    "raw/c2-provider.log": "2ae4610071e4e6c8c5731effddbd512ccacfae04f96cfc02b53f7877681a0917",
+    "raw/c2-target.log": "21b47eda94a96eded557ffea217f72acd5699a07095b2e8e7d43bd762b580a70",
+    "raw/core-linux-sanitized.log": "f9b0a8ac3838869dc06e890ea8d02775e5e6bc479c24d19d1c8c66a3b19fcd6a",
+    "raw/core-windows-results.json": "c7ce5a303fe85d304dc7a49507b838c2b5ffab76c01ba095aee4781f2215649c",
+    "raw/final-clean-boot.log": "ebd0e2fc09e2da6d085ad49c648433232526bc7329c0f536262c8da1318bccd1",
+    "raw/final-cleanup.log": "660e951d8742704367253e64112e06fdfabfa814362ea9fc79a8c5cbb4188699",
+    "raw/final-host-oracle.log": "7abe0fa42fb5f64b66208fe57acda303360c83f2ee074afba6e38c1a2ea0da34",
+    "raw/final-preclean.log": "e978a3b4c490540873883f6cce5b549931dfacb91ba847af8664bf70acf704b8",
+    "raw/final-provider.log": "2ae4610071e4e6c8c5731effddbd512ccacfae04f96cfc02b53f7877681a0917",
+    "raw/final-target.log": "95a3d5b1ec00d46521f1b9bafdb760005a1fe1734e127a3824e684e487b759f1",
+    "raw/final-trace.txt": "0ec4426c95458ebe9e509160cdb021d10696daa9779c4660c1deac56b90e75e8",
+    "raw/final-upload.log": "5427687edaa9117cbcf46f6dca0292da30d0b2729715d8f82e1e38397488f3e7",
+    "raw/host-parser-regression.log": "b0e11a1315f8519dcfb0a9833730b08b5bac238b158b5b16f418e525209a59fe",
+    "raw/hw3-input-hashes.json": "28bd81f3a53ef0a796578d56046e488ff78fbac7f95dc7a2f2700aab6ebd72c6",
+    "raw/hw3-vivado.exit": "0065eb2859d3d8935a9b67baade22b7fec608935486ce046841c2b5ab8133241",
+    "raw/hw3-vivado.jou": "c25b3e840c7ff691d28d7f7eca81fc17829d3e04a53b7bfb6882e2d965242da3",
+    "raw/hw3-vivado.log": "d00429baf15ec138a86d392764bb3bb48c47eeec7ebf90885b534f58de57a977",
+    "raw/implemented_timing.rpt": "974197010aa273cbc5d1e824fbbd7a79aff825387aaab676ec5a69b1985c2f99",
+    "raw/implemented_utilization.rpt": "1eb60b01178df316d2c1c23a1ac29ca4f17c1011be6f16c2ed850b8c5e146080",
+    "raw/kernel-arm-w1.log": "65c976cacb0dc3e5062dac5c575af7bfd7a58246121dd37d8cbd030ca1d19bfe",
+    "raw/overlay-layout.log": "f9a1f8ec46129687cc7b68df503939b9876a0e2f0fd1fc950f6ca730069bbe0a",
+    "raw/package.log": "29279bafaf0537b7da27eeac2d6d9af9e7e831da28c58e5d0b0b8be7560933fd",
+    "raw/profile-generated-manifest.json": "c78a5851bc236581ea95fb6430dc7be0267205aa6a221589dae715c40604a0a2",
+    "raw/route_status.rpt": "0e60c5ce3080adf58befc584be95f1690e54a87ad0caaef0f2a06e1bdd27908f",
+    "raw/source-rtl-results.json": "acc47e8176bd71d632b1356edf4a847cc7a59fbae0662beae16c2a28a7777a3b",
+    "raw/source-rtl-slang.log": "a5c3cc4a16a9a286b4f86a8910e5f45215447ee7a06ada3aed1f1866b65e9d99",
+    "raw/validated_audio_sg_bd.tcl": "a13246edafd00085dcb545f385606d44518e868f10abfe37d907dc2cc55877af"
+  }
+}

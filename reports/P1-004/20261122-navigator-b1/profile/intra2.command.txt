@@ -1,0 +1,5 @@
+mode=profile
+threads=2
+warmups=0
+repeats=1
+corpus=/tmp/asr-p1-004-20261122/profile/profile-corpus.tsv

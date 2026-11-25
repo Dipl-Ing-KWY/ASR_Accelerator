@@ -1,0 +1,36 @@
+{
+  "dependency": "sherpa-onnx LinearResample",
+  "revision": "5572246253d4ac994250d2e6686c9ffdbd72207a",
+  "consumer_modules": [
+    "M2.S03"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "path": "third_party/src/sherpa_resample_5572246/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "source_files": [
+    {
+      "path": "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.h",
+      "url": "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/5572246253d4ac994250d2e6686c9ffdbd72207a/sherpa-onnx/csrc/resample.h",
+      "sha256": "d1bf5b45c49aaedcb76dcf395e2b53fe3fa81a40acaea15002a8d3e0feef98f9"
+    },
+    {
+      "path": "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.cc",
+      "url": "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/5572246253d4ac994250d2e6686c9ffdbd72207a/sherpa-onnx/csrc/resample.cc",
+      "sha256": "c9254951a732cd421f4bcb301598f744c811913b341812ea8d4a51405013209a"
+    },
+    {
+      "path": "third_party/src/sherpa_resample_5572246/LICENSE",
+      "url": "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/5572246253d4ac994250d2e6686c9ffdbd72207a/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "host_build": {
+    "include_root": "third_party/src/sherpa_resample_5572246",
+    "include": "sherpa-onnx/csrc/resample.h",
+    "source": "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.cc",
+    "compiler_standard": "C++11"
+  },
+  "patches": []
+}

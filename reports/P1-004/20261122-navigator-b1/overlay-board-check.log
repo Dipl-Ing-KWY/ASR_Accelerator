@@ -1,0 +1,13 @@
+audio/10026684690566417990.wav: OK
+audio/10040380210557600780.wav: OK
+audio/10048525650290665384.wav: OK
+audio/10053956375630517392.wav: OK
+audio/10056338555786085046.wav: OK
+audio/10073099671796350432.wav: OK
+audio/10081186303620187437.wav: OK
+audio/10104380129516909856.wav: OK
+corpus.tsv: OK
+libsherpa-onnx-c-api.so: OK
+p1_004_cpu_runner: OK
+run.sh: OK
+
