@@ -4,17 +4,33 @@
 
 | 任务 | 执行环境 | 已接入的入口 |
 |---|---|---|
-| PS 软件及驱动逻辑 | Codex Cloud 或 GitHub 托管 Ubuntu | 前处理 C++ 回归、DMA 完成和音频 period host 测试、Cortex-A9 交叉编译及 QEMU 回放 |
+| PS 软件及驱动逻辑 | Codex Cloud 或 GitHub 托管 Ubuntu | 前处理 C++ 回归、DMA 完成和音频 period host 测试 |
+| ARM32 软件 | GitHub 托管 Ubuntu | Cortex-A9 交叉编译及 QEMU 回放 |
 | RTL 编写及仿真 | Codex Cloud 或 GitHub 托管 Ubuntu | Icarus 音频叶子、M6 AXI-Lite/控制、M8 脉动阵列回归 |
-| 开源 FPGA 综合 | Codex Cloud 或 GitHub 托管 Ubuntu | Yosys 将同一组合成参数的 `i2s_rx` 映射到 Xilinx 7 系列原语并检查网表 |
+| 开源 FPGA 综合 | GitHub 托管 Ubuntu | Yosys 将 `i2s_rx` 映射到 Xilinx 7 系列原语并检查网表 |
 | Vivado 综合及 Xilinx IP | 已安装 Vivado 的 Linux 机器 | M8 XC7Z020 OOC 综合可手动触发；其他模块沿用 `scripts/build/` 的 Tcl |
 | 实板验收 | 连接领航者 XC7Z020 的工作站 | JTAG/UART、镜像启动、DMA/IRQ、ES8388/MIC 与板上延迟，按 [PL 板测入口](verification/PL_BOARD_SMOKE.md)执行 |
 
 ## Codex Cloud
 
-在 **Settings → Codex Cloud → Environments → Create environment** 新建私有环境
-`ASR Accelerator`，选择 `Dipl-Ing-KWY/ASR_Accelerator`。以包含本指南的分支验证，合入
-后用 `main` 作为常用检出分支。安装脚本在仓库根目录运行：
+创建云端任务时，在 **Work in → Cloud** 选择私有环境 `ASR_Accelerator`。环境绑定
+`Dipl-Ing-KWY/ASR_Accelerator` 的 `main`，预装 Clang 和 Icarus。按环境启动技能
+激活工具并复跑 PS host、音频、M6 和 M8 的现有用例。需要 ARM32/QEMU、Yosys 或
+Vivado 结果时，通过下方的 Actions 工作流运行。
+
+管理环境的入口为 **Settings → Codex Cloud → Environments**。安装脚本或工具发生
+变化后，在环境编辑页运行验证，保存并重新发布。
+[Codex Cloud 环境说明](https://learn.chatgpt.com/docs/environments/cloud-environments)
+
+## GitHub Actions / Linux 复跑
+
+推送涉及源码、配置、测试或构建脚本的提交会启动
+[Board-free development](../.github/workflows/cloud-checks.yml)。三个 job 分别执行
+`ps`、`rtl`、`synth`，以相同代码快照运行并独立上传证据。工作流也提供手动触发。
+GitHub 保留产物 30 天。需要在仓库长久引用的验收，从对应运行保留报告和哈希。
+
+Actions 与自管 Linux 工作机使用同一套入口。在具有软件包安装权限的
+Debian/Ubuntu 仓库根目录执行：
 
 ```bash
 bash scripts/build/setup_cloud_linux.sh
@@ -30,18 +46,7 @@ bash scripts/verification/run_cloud_checks.sh rtl
 bash scripts/verification/run_cloud_checks.sh synth
 ```
 
-在设置页 **Save draft** 并 **Publish** 后，从新任务的 **Work in → Cloud** 选择该环境，
-执行同一组命令确认快照可复用。安装脚本更新后可在环境中重新执行并发布。
-[Codex Cloud 环境说明](https://learn.chatgpt.com/docs/environments/cloud-environments)
-
-## GitHub Actions
-
-推送涉及源码、配置、测试或构建脚本的提交会启动
-[Board-free development](../.github/workflows/cloud-checks.yml)。三个 job 分别执行
-`ps`、`rtl`、`synth`，以相同代码快照运行并独立上传证据。工作流也提供手动触发。
-GitHub 保留产物 30 天。需要在仓库长久引用的验收，从对应运行保留报告和哈希。
-
-本地 Linux 和云端运行使用相同入口。可传入第二个参数指定唯一 run ID。调度日志进入
+可传入第二个参数指定唯一 run ID。调度日志进入
 `reports/P0-003/<run-id>-<profile>/`，复用用例按自己的任务编号输出，编译和映射产物
 进入 `build/tests/`。日志记录 Git SHA、工具版本、命令、测试结果和可用的哈希。
 
