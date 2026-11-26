@@ -226,7 +226,11 @@ class MockApp {
   }
 
   void Error(const char* error) { Send(ErrorFrame(error)); }
-  void Notify() { Send(Status("state")); }
+  void Notify() {
+    auto message = Status("state");
+    message["outcome"] = nullptr;
+    Send(std::move(message));
+  }
 
   void Start(const Json& id, const Json& profile, Clock::time_point now) {
     if (profile != kProfile) return Reject(id, "UNSUPPORTED_PROFILE");

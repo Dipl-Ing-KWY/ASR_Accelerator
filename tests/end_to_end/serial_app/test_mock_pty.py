@@ -166,6 +166,22 @@ def mock_peer(scenario=None):
 
 @unittest.skipUnless(os.name == "posix" and BIN, "set SERIAL_MOCK_BIN on a POSIX host")
 class MockPtyTests(unittest.TestCase):
+    def test_second_session_state_does_not_report_previous_completion(self):
+        with mock_peer() as peer:
+            first = self.start(peer)
+            peer.wait(lambda event: event["type"] == "state" and
+                      event["session"] == first and event["outcome"] == "COMPLETED")
+            accepted = peer.send("start", "second-start", profile=PROFILE)
+            self.assertIs(accepted["ok"], True)
+            second = accepted["session"]
+            self.assertNotEqual(first, second)
+            for phase in ("RUNNING", "DRAINING"):
+                state = peer.wait(lambda event: event["type"] == "state" and
+                                  event["session"] == second and event["state"] == phase)
+                self.assertIsNone(state["outcome"])
+            peer.wait(lambda event: event["type"] == "state" and
+                      event["session"] == second and event["outcome"] == "COMPLETED")
+
     def expect_ready(self, peer):
         self.assertEqual(peer.hello["state"], "READY")
         self.assertIsNone(peer.hello["session"])

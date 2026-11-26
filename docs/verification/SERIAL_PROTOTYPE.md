@@ -42,4 +42,6 @@ SERIAL_MOCK_BIN=build/tests/serial-mock/serial_app \
 
 `serial_app --mock-pty /dev/pts/N` 仅接受 Linux PTY，配套 [主机 mock 配置](../../configs/application/serial_mock_v1.json) 使用固定 1 秒有限源。`start` 后等待 `RUNNING`，`stop` 置 pending 后仍送完本轮，按 `final`、`state READY/COMPLETED` 的顺序发送。`source-fault`、`cleanup-fault`、`oversize` 由命令行 `--scenario` 选择。状态和事件字段见 [serial_v1 schema](../spec/schemas/serial_v1.schema.json)。
 
+`status` 回复保留最近完成一轮的 outcome。`state` 事件的 outcome 归该事件的 session，`RUNNING` 和 `DRAINING` 的 outcome 为 null。
+
 真实 UART 的应用模式以目标设备的独占与回退试验为准。当前物理串口继续使用阶段 A，实机交接见 [Issue #12](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12)。
