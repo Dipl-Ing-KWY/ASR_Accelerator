@@ -29,3 +29,17 @@ python3 scripts/host/serial_app.py \
 5. 输入 `:quit` 退出 PC 接收器。只有 `:send` 会写串口，退出或断开不构成板端停止命令。实麦完成后按原板测步骤核对 DMA 停写和资源回收。
 
 阶段 A 记录 PC 端口、波特率、板/模型/软件身份、读到的文本和参考对照、诊断日志及总结结果。控制台看到 final 表示收到文本，资源回收需要独立板端证据。阶段 B 的自动控制须另取 UART 独占证据。
+
+## 阶段 B 主机 mock
+
+安装 nlohmann/json 3.11.3 的 C++ 头文件，再构建 PS 侧验证程序。头文件在非标准目录时可以设置 `SERIAL_JSON_INCLUDE`。测试自行创建 Linux PTY，连接另一端的独立上位机判据。
+
+```sh
+bash scripts/build/build_serial_prototype.sh build/tests/serial-mock
+SERIAL_MOCK_BIN=build/tests/serial-mock/serial_app \
+  python3 -m unittest discover -v -s tests/end_to_end/serial_app -p test_mock_pty.py
+```
+
+`serial_app --mock-pty /dev/pts/N` 仅接受 Linux PTY，配套 [主机 mock 配置](../../configs/application/serial_mock_v1.json) 使用固定 1 秒有限源。`start` 后等待 `RUNNING`，`stop` 置 pending 后仍送完本轮，按 `final`、`state READY/COMPLETED` 的顺序发送。`source-fault`、`cleanup-fault`、`oversize` 由命令行 `--scenario` 选择。状态和事件字段见 [serial_v1 schema](../spec/schemas/serial_v1.schema.json)。
+
+真实 UART 的应用模式以目标设备的独占与回退试验为准。当前物理串口继续使用阶段 A，实机交接见 [Issue #12](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12)。
