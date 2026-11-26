@@ -1,7 +1,7 @@
 # ASR Accelerator — Agent Development Plan
 
-**Version:** 1.14  
-**Date:** 2026-11-25  
+**Version:** 1.15  
+**Date:** 2026-11-26  
 **Status:** M1 ES8388 到 PL 短样本板测通过，M2 本机验证，M3 双投影 PC CPU Reference 通过，M4 最小 Custom Op 与 ARM32 CPU_ONLY 探索性基线完成，M8 4×4 合成原型板测通过  
 **Target:** 领航者 XC7Z020 / 1 GB DDR3 / ES8388 / Zipformer Small CTC INT8 / ARM32 Linux  
 **Project Root:** `D:\Github_Project\ASR_Accelerator`  
@@ -642,3 +642,20 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 | P2-004 / G1 | 合成整链与 ARM32 前处理重放通过。有限采集数据通路通过 Icarus、Vivado XPM 和独立综合，修订后 CDC 结构检查无临界告警。ES8388 初始化通过 I²C 回归与独立综合。[ARM32 回归](../reports/P2-004/20261124-arm32-preprocessing/summary.md) · [有限采集 CDC](../reports/P2-004/20261125-mic-finite-cdc/summary.md) · [Codec 初始化](../reports/P2-004/20261125-es8388-capture-init/summary.md) | 建立时钟测量与控制接口，验证集成布线的 Gray/快照总线约束，接入现有 Audio SG 后取得 MIC→DDR→WAV 实测。[有限录音合同](spec/implementation/M1_M5_P2_004_MIC_BOARD.md) |
 
 板卡暂不可用时，P2-004 优先完成 PS 侧。PCM32LE 重放通过 Windows、Ubuntu 与 QEMU Cortex-A9，WAV 和归档 JSON 导出通过 Windows 与 Ubuntu 回归。有限采集控制、证据解码和模拟调用次序通过主机与 QEMU 验证和目标 ARM Linux Kbuild。Linux 只读归档通过 Ubuntu 真内核读档、引用回收和并发注销测试。固定模型自带的两段语音通过归档、重放与 Zipformer 原图 CPU 推理闭环。Linux 真实平台调度和 MIC、时钟、DMA、WAV、前处理的联合验收保留待接板项。[PS 重放](../reports/P2-004/20261125-mic-ps-replay/summary.md) · [WAV 导出](../reports/P2-004/20261125-mic-ps-export/summary.md) · [采集控制](../reports/P2-004/20261125-mic-ps-session/summary.md) · [证据解码](../reports/P2-004/20261125-mic-ps-facts/summary.md) · [执行次序](../reports/P2-004/20261125-mic-ps-dispatch/summary.md) · [Linux 归档](../reports/P2-004/20261125-mic-ps-linux-archive/summary.md) · [语音推理闭环](../reports/P2-004/20261125-mic-ps-speech-smoke/summary.md)
+
+## 24. P8：PS 应用服务与外部接口（2026-11-26）
+
+新增[M9规格](spec/09_PS_APPLICATION_SERVICE.md)，在M4结果/控制边界之上开发Linux应用服务。详细任务、文件归属和验收以该文§3、§13–15为准。本节扩展原P0～P7计划，保留所有既有任务和Gate的含义与状态；本次只完成规格文档子项，P8各实现任务均NOT_STARTED。
+
+| Task | 输出 | 依赖与验收入口 |
+|---|---|---|
+| P8-001 | API/schema/fixture与依赖、平台能力和参数冻结 | 当前M9合同；APP-G0；本轮文档审查不代替平台取证 |
+| P8-002 | 会话状态机、RuntimeBridge、mock控制/结果 | P8-001；T-APP-02～05 |
+| P8-003 | codec、唯一dispatcher、持久journal与恢复 | P8-001/冻结的bridge；T-APP-01/03/06/09 |
+| P8-004 | HTTP/WS、角色、cursor/ACK与连接隔离 | P8-002/003；T-APP-01/02/07/08/14 |
+| P8-005 | 独立reference collector与异步summary stub/outbox | 冻结wire contract；T-APP-10 |
+| P8-006 | ARM32打包、服务生命周期与真实ASR源接入 | P8-002～005 host结果与对应板级证据；T-APP-11/15 |
+| P8-007 | 有限实麦、网络、PC接收的板级闭环 | P8-006；T-APP-12；APP-G2 |
+| P8-008 | 容量/故障/长稳、配对指标与交付包 | APP-G2；T-APP-13及适用故障场景；APP-G3 |
+
+主整合者维护Spec/schema/索引，PS功能与独立验证分别领取允许路径。真实HP1即时停止、HP0恢复、CMA和持续采集继续引用Issue #1～4；网络服务不得用关闭进程或HTTP超时绕过原恢复合同。APP-G0～3仅是应用门槛，不关闭G0～G5或提升加速/实时结论。

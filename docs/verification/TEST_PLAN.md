@@ -237,3 +237,27 @@ T-RUNTIME-03另在control投递与结果实际入队之间设置barrier，验证
 ### 9.2 签核层级
 
 Review通过只说明合同和追踪一致；Host Unit通过只说明该环境的算法/状态；RTL通过不证明板级DMA一致性；综合满足不证明完整模型精度/收益。生产签核需固定模型/ABI/profile和对应ARM/Board证据。结果状态保持NOT_RUN，所有TBD由实际证据关闭。
+
+## 10. M9 应用服务测试扩展（2026-11-26）
+
+[M9 Specification §13](../spec/09_PS_APPLICATION_SERVICE.md) 定义T-APP-01～15的输入、执行步骤、独立oracle、故障点和通过条件，是本组测试的权威执行合同。它们均为NOT_RUN，不包含在旧版32项测试的历史统计中；host、ARM32和真实MIC/网络结果分别记录。
+
+| Test ID | 覆盖范围 |
+|---|---|
+| T-APP-01 | wire schema、UTF-8、64位字段、长度与版本负例 |
+| T-APP-02 | 单会话、命令幂等、并发start与旧epoch |
+| T-APP-03 | partial替换、唯一结果消费、EOF与JSONL |
+| T-APP-04 | 健康音频截止、有限窗口stop、abort与资源证据 |
+| T-APP-05 | M4发布/取消、final/cleanup和超期竞态 |
+| T-APP-06 | 事务crash、UNKNOWN提交、恢复与资源隔离 |
+| T-APP-07 | 全局补传、ACK丢失、游标/回收与跨会话发现 |
+| T-APP-08 | primary fencing、observer隔离与背压 |
+| T-APP-09 | 容量/序号预留、存储错误、长度和队列边界 |
+| T-APP-10 | 外部持久接收、去重、总结outbox与UI独立性 |
+| T-APP-11 | ARM32部署、实例锁、升级/恢复与init |
+| T-APP-12 | 真实有限MIC→网络→PC落盘/总结stub |
+| T-APP-13 | 配对性能、长稳、资源和断网窗口 |
+| T-APP-14 | 角色/allowlist/配置和迁移负例 |
+| T-APP-15 | 受影响M4与既有CPU_ONLY接口回归 |
+
+需求映射见[追踪表](REQUIREMENTS_TRACEABILITY.md)。APP-G0～3见M9 §13.1；不能将HTTP响应、进程退出或socket send成功当作录音完整、DMA停写或对端持久确认。已有Issue #1～4及原G0～G5验收门槛保持原状态。

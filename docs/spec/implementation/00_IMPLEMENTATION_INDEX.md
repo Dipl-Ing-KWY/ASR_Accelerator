@@ -20,8 +20,9 @@
 | M6 | 6 | [寄存器与工作控制](06_ACCELERATOR_CONTROL_IMPL.md) | P3-003，P4-004 |
 | M7 | 7 | [包处理、存储与供数](07_DATAFLOW_BUFFER_IMPL.md) | P4-001/003/004 |
 | M8 | 6 | [折叠计算与结果提交](08_COMPUTE_ENGINE_IMPL.md) | P4-001/002 |
+| M9（新增规划） | 8 | [PS 应用服务与外部接口](../09_PS_APPLICATION_SERVICE.md)，§3 实现单元、§14 任务包 | P8-001～008 |
 
-合计 **53 个子模块**。公共代码 `ps/include/`、`pl/rtl/common/` 与 `scripts/model_preparation/` 由集成任务登记唯一维护方；不为同一 ABI 维护多份手抄常量。
+既有 M1–M8 合计 **53 个子模块**，新增 M9 的 **8 个计划单元**另计；M9 实现/测试均未执行。公共代码 `ps/include/`、`pl/rtl/common/` 与 `scripts/model_preparation/` 由集成任务登记唯一维护方；不为同一 ABI 维护多份手抄常量。
 
 ## 2. Proposed 参考实现基线
 

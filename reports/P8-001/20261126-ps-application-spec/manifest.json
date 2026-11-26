@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "task_id": "P8-001",
+  "scope": "M9 specification documentation subtask",
+  "date": "2026-11-26",
+  "timezone": "Europe/Berlin",
+  "source_base_commit": "3193c98450300d4c79fd40508d4539dd7106a7bf",
+  "spec_version": "v0.1",
+  "contract_status": "Proposed Contract",
+  "application_implementation": "NOT_STARTED",
+  "verification": {
+    "architecture_document_review": "PASS",
+    "independent_document_checks": "PASS",
+    "runtime": "NOT_RUN",
+    "network": "NOT_RUN",
+    "arm32": "NOT_RUN",
+    "board": "NOT_RUN",
+    "performance": "NOT_RUN"
+  },
+  "counts": {
+    "requirements": 30,
+    "implementation_units": 8,
+    "tests": 15,
+    "work_packages": 8
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "956c1f3998093fd9862443f3cccd97e5d7082a514f2cd4d3ce629201d5d0a100",
+      "bytes": 12341
+    },
+    {
+      "path": "ps/README.md",
+      "sha256": "549ba9440189d64dfd29a424436650792aa071750d458615c6d3a8ac4541d86a",
+      "bytes": 1867
+    },
+    {
+      "path": "docs/PROJECT_STRUCTURE.md",
+      "sha256": "3d4a79436a97c8823504132b7331cb18ff6046f0892daafdad07b0b51c93fac9",
+      "bytes": 31945
+    },
+    {
+      "path": "docs/spec/implementation/00_IMPLEMENTATION_INDEX.md",
+      "sha256": "ab8e99c19163efad4a61337f2a8b0c524312305152a322b8bacebaecbf5d2389",
+      "bytes": 12395
+    },
+    {
+      "path": "docs/spec/00_INTERFACE_CONTRACT.md",
+      "sha256": "3331e6941c0f6a12ef401e3dfdeef035bb353a60d848c4ed20aad480e8a06071",
+      "bytes": 36087
+    },
+    {
+      "path": "docs/OVERALL_DESIGN.md",
+      "sha256": "9ec4ebf2969edc28850719552487c2c0ebd3a28895ef5ca33d1ef18c228e2d8e",
+      "bytes": 32432
+    },
+    {
+      "path": "docs/AGENT_DEVELOPMENT_PLAN.md",
+      "sha256": "3d17920e04eaae70b50ba7e823cfcf2f8df702da1475aef42e2d0527456e1906",
+      "bytes": 74987
+    },
+    {
+      "path": "docs/verification/TEST_PLAN.md",
+      "sha256": "64d765b048df4a666a696c2e5697678a04b38a4fccc9a61cc1016e9ed9f39b51",
+      "bytes": 44638
+    },
+    {
+      "path": "docs/verification/REQUIREMENTS_TRACEABILITY.md",
+      "sha256": "c0cc58d9d1c5175b64be65db134e7a90c5c0917385ebabe77fa1019daee7bb2c",
+      "bytes": 46530
+    },
+    {
+      "path": "docs/decisions/ARCHITECTURE_DECISIONS.md",
+      "sha256": "49bff69b7fc6b47544db4e70180e99593198e2b7912f8fd01c363ae2e2fc4e25",
+      "bytes": 21737
+    },
+    {
+      "path": "docs/spec/09_PS_APPLICATION_SERVICE.md",
+      "sha256": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+      "bytes": 63867
+    },
+    {
+      "path": "reports/P8-001/20261126-ps-application-spec/summary.md",
+      "sha256": "572e10215143043c2bfbeade241367bff4481376e80693246c532db5a5968679",
+      "bytes": 5444
+    }
+  ]
+}

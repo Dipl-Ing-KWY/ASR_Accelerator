@@ -138,3 +138,15 @@ ADR-001/003/004/005/006 保留用户确认的架构事实。ADR-002 的原模型
 |---|---|---|
 | ADR-027 / Proposed Contract | [音频实施合同](../spec/implementation/AUDIO_IMPLEMENTATION_HANDOFF.md) 固定源级接口；合成重采样使用 sherpa-onnx revision `5572246253d4ac994250d2e6686c9ffdbd72207a` 的 LinearResample，48000→16000 Hz、cutoff 7600 Hz、num_zeros 6；源码与许可证 hash 见合同 | 仅为 `deployable=false` 的可复现本机路径；生产模型兼容性、ARM32 性能和板卡采样 profile 仍待证据。T-PRE-02/03 覆盖切块、EOF、Reset、队列与恢复 |
 | ADR-028 / Proposed Contract | 接收 FIFO 使用真实 XPM/XSim 路径；采样时钟统一为规范正沿域；诊断取消保持旧跨域请求直到见到 ack 高，再完成返回低的四相排空 | 不用行为 FIFO 冒充 XPM 或实板 CDC；BCLK 停止不报告清理已完成。T-AUDIO-01/03/04 覆盖 busy、停钟、迟到 ack、取消与新 epoch |
+
+## 12. M9 应用层设计决定（2026-11-26）
+
+权威规格为[M9 PS应用服务与外部接口](../spec/09_PS_APPLICATION_SERVICE.md)。以下为应用合同选择，均不代表功能/板测通过，不改变原TBD或Issue #1～4状态。
+
+| ID / 状态 | 决定与理由 | 影响／验证 |
+|---|---|---|
+| ADR-029 / 用户需求与Proposed合同 | PS Linux服务承接ASR结果，Ethernet连接PC/第二块Zynq，外部异步总结；PL保留计算职责 | M9/P8；M4唯一stream owner、M5 ASR DMA所有权不变；APP Gate独立 |
+| ADR-030 / Proposed Contract | 首版有限会话、EOF-only final；真实MIC按已验证finish_finite_window声明stop，不虚构即时停采 | M9 §2/4；T-APP-04/05/12；Issue #2/#4限制 |
+| ADR-031 / Proposed Contract | HTTP控制+WebSocket事件；设备级journal序号、单primary、observer独立；64位字段十进制字符串 | T-APP-01/02/07/08；断线期间整场会话仍可发现 |
+| ADR-032 / Proposed Contract | SQLite单写/WAL/FULL参考，final+ended事务、意图先存、持久ACK；UNKNOWN提交隔离回读，未ACK记录不覆盖 | T-APP-06/09/10；具体依赖/介质在P8-001/006冻结；不把进程故障测试等同断电证据 |
+| ADR-033 / Proposed Contract | 有界内存/存储/连接，partial替换；模型任务在外部持久outbox异步执行；PC或新板复用文本合同 | T-APP-10/13/15；性能和持续采集另取证，不重置原CMA门槛 |

@@ -294,3 +294,9 @@ START 等待完整边界、SNAPSHOT 等待 BCLK 的超期由 M5 控制期限管�
 **M00-TM-201**：启动/恢复顺序以三个不同证据结束：本地 quiescent、DMA 不再访问旧内存、软件消费者/回调引用已安全退出。任一缺失不得把内存标可复用。M4 RESET_ACK 只证明流所有者退出；M5 仍须确认采集停止，并保证新 stream READY 后才放行新 capture epoch。实际库/板级门槛没关闭时，只能签核逻辑原型，不能给生产可部署结论。
 
 完整 requirement、兼容别名、实现单元和测试的唯一追踪表见[REQUIREMENTS_TRACEABILITY](../verification/REQUIREMENTS_TRACEABILITY.md)。规范模板见[SPEC_TEMPLATE](SPEC_TEMPLATE.md)，本次冲突修订与剩余阻塞见[审查报告](../verification/SPEC_REVIEW_REPORT.md)。
+
+## 13. M9 上层应用接口扩展（2026-11-26）
+
+[M9 PS 应用服务与外部接口 Specification](09_PS_APPLICATION_SERVICE.md) 是新应用层的唯一行为合同，包含版本化网络事件、命令幂等、设备级journal、ACK/补传、有限会话停止和外部总结。需求使用M09前缀，测试使用T-APP，任务为P8；M00～M08原定义保持有效。
+
+M9消费M4.S06的不可变结果，控制经M4.S07/音频owner转交；InferenceWorker仍是唯一stream owner，M5仍拥有ASR AXI DMA与资源恢复。普通PS GEM网络DMA由Linux网卡驱动管理。M9的session/journal/command标识不替代capture_epoch、stream_generation或M5 job身份。首版采用EOF-only final和显式有限窗口能力，不隐式启用endpoint或即时硬件停采；相关已知问题见M9 §15。

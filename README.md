@@ -10,6 +10,7 @@
 2. 阅读[总体设计](docs/OVERALL_DESIGN.md)、[公共接口](docs/spec/00_INTERFACE_CONTRACT.md)及对应的[子模块实现规格](docs/spec/implementation/00_IMPLEMENTATION_INDEX.md)。
 3. 按[开发计划](docs/AGENT_DEVELOPMENT_PLAN.md)的任务依赖工作，以[测试计划](docs/verification/TEST_PLAN.md)和[需求追踪](docs/verification/REQUIREMENTS_TRACEABILITY.md)交接。
 4. 开发约定见 [AGENTS.md](AGENTS.md)；未决模型、参数和板级证据见 [ADR / TBD](docs/decisions/ARCHITECTURE_DECISIONS.md)。
+5. PS 上层应用开发读取 [M9 应用服务与外部接口 Specification](docs/spec/09_PS_APPLICATION_SERVICE.md)：HTTP 控制、WebSocket 字幕、可靠文本补传、外部总结与上位机协作；P8 开发任务和 T-APP 验收见该文 §13–14。当前为规格交付，应用实现与板测待执行。
 
 ## 目录入口
 

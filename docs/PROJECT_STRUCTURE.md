@@ -6,7 +6,7 @@
 
 ## 1. 目录权威与边界
 
-本文负责目录、文件归属和产物流向；公共接口与模块规格继续负责行为、时序和验收，不在目录说明中重定义。沿用原计划 `ps/`、`pl/`、`model/`、`scripts/` 名称，为既有 53 个 S 单元分配开发位置，未增加功能模块或 P 任务。
+本文负责目录、文件归属和产物流向；公共接口与模块规格继续负责行为、时序和验收，不在目录说明中重定义。沿用原计划 `ps/`、`pl/`、`model/`、`scripts/` 名称。既有 M1–M8 的 53 个 S 单元保持原归属；2026-11-26 新增 M9 的 8 个计划单元和 P8 上层应用任务，见 §3.9。
 
 以下树中的目录已在项目原位创建。第 3～4 节列出源码和配置的归属。M1/M2 的本机实施和复跑状态见 [项目入口](../README.md)。`.gitkeep` 为目录占位，首次填充目录时可移除。
 
@@ -236,6 +236,12 @@ JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/comp
 | M8.S04 | `pl/rtl/compute/mac_lanes_accumulator.sv` | 乘加通道与累加提交 |
 | M8.S05 | `pl/rtl/compute/result_finalizer.sv` | 最终 bias、requant 或 cast |
 | M8.S06 | `pl/rtl/compute/compute_response.sv` | 结果、响应和取消汇总 |
+
+### 3.9 M9 — PS 应用服务与外部接口（规划）
+
+[详细规格](spec/09_PS_APPLICATION_SERVICE.md) §3 是 M9.S01～S08 的逐文件归属，§14 是 P8-001～008 的执行合同。主代码位于规划的 `ps/app/service/`；配置为 `configs/application/`；API/schema fixture 为 `docs/spec/schemas/application_v1/`；独立测试为 `tests/ps_only/application/`、`tests/end_to_end/app_service/`。本次没有创建这些空源码目录。
+
+M9.S01 配置/启动，S02 会话，S03 RuntimeBridge，S04 结果分发/codec，S05 持久journal，S06 HTTP/WS，S07 状态指标，S08 外部接收协议参考。M4/音频/驱动文件仍由原 owner 维护；服务进程只投递控制、消费结果与清理证据。协议schema由P8整合者唯一维护，M5 UAPI与M3模型profile不混入网络字段。
 
 ## 4. 公共文件与集成所有权
 
