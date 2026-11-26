@@ -150,3 +150,13 @@ ADR-001/003/004/005/006 保留用户确认的架构事实。ADR-002 的原模型
 | ADR-031 / Proposed Contract | HTTP控制+WebSocket事件；设备级journal序号、单primary、observer独立；64位字段十进制字符串 | T-APP-01/02/07/08；断线期间整场会话仍可发现 |
 | ADR-032 / Proposed Contract | SQLite单写/WAL/FULL参考，final+ended事务、意图先存、持久ACK；UNKNOWN提交隔离回读，未ACK记录不覆盖 | T-APP-06/09/10；具体依赖/介质在P8-001/006冻结；不把进程故障测试等同断电证据 |
 | ADR-033 / Proposed Contract | 有界内存/存储/连接，partial替换；模型任务在外部持久outbox异步执行；PC或新板复用文本合同 | T-APP-10/13/15；性能和持续采集另取证，不重置原CMA门槛 |
+
+## 13. 串口原型优先（2026-11-27）
+
+用户认为网口应用对原型阶段过重，选择先做串口上位应用。当前合同为 [M9 串口原型](../spec/09A_PS_SERIAL_PROTOTYPE.md)。ADR-029～033 保留为后续网络 profile；其 HTTP/WS、持久化和补传要求不作为串口前置。M4/M5 所有权、有限窗口与真实停止证据继续有效。
+
+| 决策 | 当前选择 | 范围与证据 |
+|---|---|---|
+| ADR-034 / 用户优先级与 Proposed | 先用 PS Linux UART/JSONL 做单板单 PC 原型，PC 显示/保存/总结；不新写 PL 串口或网络栈 | P8-S01～S04，M09S，T-SER；实际串口端到端 NOT_RUN |
+| ADR-035 / Proposed | 阶段 A 人工启动、被动接收与人工确认；阶段 B 必须隔离 getty/shell/kernel console 后启用简单控制 | 复用 COM3/ttyPS0 的已有记录，不假设第二 UART；端口移交/回退由 P8-S04 取证 |
+| ADR-036 / Proposed | 省略板端数据库/ACK/自动补传，允许断线结果未知；有限会话安全完成，真实 final 才总结 | 不隐式降级原网络合同；沿用 Issue #2 的安全停止边界，无自动重启采集 |

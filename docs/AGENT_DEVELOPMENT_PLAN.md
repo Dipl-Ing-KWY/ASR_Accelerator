@@ -1,7 +1,7 @@
 # ASR Accelerator — Agent Development Plan
 
-**Version:** 1.15  
-**Date:** 2026-11-26  
+**Version:** 1.16  
+**Date:** 2026-11-27  
 **Status:** M1 ES8388 到 PL 短样本板测通过，M2 本机验证，M3 双投影 PC CPU Reference 通过，M4 最小 Custom Op 与 ARM32 CPU_ONLY 探索性基线完成，M8 4×4 合成原型板测通过  
 **Target:** 领航者 XC7Z020 / 1 GB DDR3 / ES8388 / Zipformer Small CTC INT8 / ARM32 Linux  
 **Project Root:** `D:\Github_Project\ASR_Accelerator`  
@@ -643,7 +643,18 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 
 板卡暂不可用时，P2-004 优先完成 PS 侧。PCM32LE 重放通过 Windows、Ubuntu 与 QEMU Cortex-A9，WAV 和归档 JSON 导出通过 Windows 与 Ubuntu 回归。有限采集控制、证据解码和模拟调用次序通过主机与 QEMU 验证和目标 ARM Linux Kbuild。Linux 只读归档通过 Ubuntu 真内核读档、引用回收和并发注销测试。固定模型自带的两段语音通过归档、重放与 Zipformer 原图 CPU 推理闭环。Linux 真实平台调度和 MIC、时钟、DMA、WAV、前处理的联合验收保留待接板项。[PS 重放](../reports/P2-004/20261125-mic-ps-replay/summary.md) · [WAV 导出](../reports/P2-004/20261125-mic-ps-export/summary.md) · [采集控制](../reports/P2-004/20261125-mic-ps-session/summary.md) · [证据解码](../reports/P2-004/20261125-mic-ps-facts/summary.md) · [执行次序](../reports/P2-004/20261125-mic-ps-dispatch/summary.md) · [Linux 归档](../reports/P2-004/20261125-mic-ps-linux-archive/summary.md) · [语音推理闭环](../reports/P2-004/20261125-mic-ps-speech-smoke/summary.md)
 
-## 24. P8：PS 应用服务与外部接口（2026-11-26）
+## 24. P8：PS 应用服务与外部接口（2026-11-26；2026-11-27 调整优先级）
+
+**当前先做串口原型。** [M9 串口规格](spec/09A_PS_SERIAL_PROTOTYPE.md) 为 P8-S01～S04 的行为、归属和验收入口；先完成阶段 A 被动接收/人工总结，再做阶段 B 独占 UART 的简单控制。所有实现任务 NOT_STARTED；本轮仅补充规格。原 P8-001～008 网口工作包延期保留，不是串口前置；数据库/ACK/补传不加入本轮。
+
+| 当前任务 | 最小交付 | 验收入口 |
+|---|---|---|
+| P8-S01 | PC 串口接收、人工终端、文本保存、总结 stub | T-SER-01/02；阶段 A 可先交付 |
+| P8-S02 | PS 串口包装应用、三命令、有限会话和有界收发 | T-SER-02/03/04 host/mock；不重写推理/DMA |
+| P8-S03 | 简单 UI、控制与异步总结 | T-SER-03/05；与 S01 同文件顺序修改 |
+| P8-S04 | ARM32 与真实 UART/console 移交、有限实麦联调 | T-SER-04/06；未隔离控制台时只支持阶段 A |
+
+### 24.1 后续网口工作包（延期）
 
 新增[M9规格](spec/09_PS_APPLICATION_SERVICE.md)，在M4结果/控制边界之上开发Linux应用服务。详细任务、文件归属和验收以该文§3、§13–15为准。本节扩展原P0～P7计划，保留所有既有任务和Gate的含义与状态；本次只完成规格文档子项，P8各实现任务均NOT_STARTED。
 

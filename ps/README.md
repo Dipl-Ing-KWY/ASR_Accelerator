@@ -6,7 +6,8 @@
 |---|---|---|
 | `app/audio/` | M1.S01 Codec/profile；M2.S01～S06 前处理，不在这里增加另一个 Fbank | `tests/ps_only/preprocessing/`、`tests/audio/` |
 | `app/runtime/` | M4 应用对象、双 Worker、结果及恢复；应用入口后续放 `app/` | `tests/ps_only/runtime/`、`tests/end_to_end/` |
-| `app/service/`（规划） | [M9 Linux 应用服务](../docs/spec/09_PS_APPLICATION_SERVICE.md)：会话、HTTP/WS、文本记录与上位机接口；不接管 M4 stream 或 M5 DMA | `tests/ps_only/application/`、`tests/end_to_end/app_service/`（规划） |
+| `app/serial/`（当前规划） | [M9 串口原型](../docs/spec/09A_PS_SERIAL_PROTOTYPE.md)：有限会话、JSONL、简单控制；PC 工具在 `scripts/host/`；不接管 M4 stream 或 M5 DMA | `tests/ps_only/serial_app/`、`tests/end_to_end/serial_app/`（规划） |
+| `app/service/`（后续规划） | [M9 网口服务](../docs/spec/09_PS_APPLICATION_SERVICE.md)：HTTP/WS、持久文本和可靠补传；不作为串口原型前置 | `tests/ps_only/application/`、`tests/end_to_end/app_service/`（规划） |
 | `ort_custom_op/` | M3 Reference 数学核心、M4 ORT 注册与同步调用包装 | `tests/ps_only/custom_op/` |
 | `pl_hal/` | M5 用户态 job 规划、pack/身份/容量预检及 UAPI 调用 | `tests/dma/mock/`、`tests/dma/board/` |
 | `driver/` | M5 Linux 内核 provider、Buffer、executor、completion/recovery、音频 period | `tests/dma/`、`tests/audio/` |

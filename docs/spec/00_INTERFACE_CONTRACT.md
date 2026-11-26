@@ -297,6 +297,6 @@ START 等待完整边界、SNAPSHOT 等待 BCLK 的超期由 M5 控制期限管�
 
 ## 13. M9 上层应用接口扩展（2026-11-26）
 
-[M9 PS 应用服务与外部接口 Specification](09_PS_APPLICATION_SERVICE.md) 是新应用层的唯一行为合同，包含版本化网络事件、命令幂等、设备级journal、ACK/补传、有限会话停止和外部总结。需求使用M09前缀，测试使用T-APP，任务为P8；M00～M08原定义保持有效。
+当前应用原型采用 [M9 串口规格](09A_PS_SERIAL_PROTOTYPE.md)：单板/单 PC、有限会话、JSONL、简单控制与外部总结；需求 M09S、测试 T-SER、任务 P8-S01～S04。[M9 网口规格](09_PS_APPLICATION_SERVICE.md)作为后续网络 profile，包含版本化网络事件、命令幂等、设备级 journal 和 ACK/补传，沿用 M09 / T-APP / P8-001～008。两种 profile 分别绑定规格，不能把网络可靠性要求隐式施加到串口原型，也不能将串口通过当作网口验收。M00～M08 原定义保持有效。
 
 M9消费M4.S06的不可变结果，控制经M4.S07/音频owner转交；InferenceWorker仍是唯一stream owner，M5仍拥有ASR AXI DMA与资源恢复。普通PS GEM网络DMA由Linux网卡驱动管理。M9的session/journal/command标识不替代capture_epoch、stream_generation或M5 job身份。首版采用EOF-only final和显式有限窗口能力，不隐式启用endpoint或即时硬件停采；相关已知问题见M9 §15。

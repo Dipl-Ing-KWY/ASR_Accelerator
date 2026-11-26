@@ -1,0 +1,79 @@
+{
+  "task": "P8-S01 spec preparation only",
+  "date": "2026-11-27",
+  "timezone": "Europe/Berlin",
+  "base_commit": "053e43091b0da58365571ff958af835135424715",
+  "spec_version": "v0.1",
+  "spec_status": "Proposed",
+  "documentation_review": "PASS",
+  "implementation": "NOT_STARTED",
+  "runtime_verification": "NOT_RUN",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "fc20fe84afdb65a4fb7801c8f5449bf8aca3bb63d96745efc8f7d462cf34dfd9",
+      "bytes": 12484
+    },
+    {
+      "path": "ps/README.md",
+      "sha256": "1e9715f7a2ca1fdc3ec336f9f8b05ae263844369097bbdf1835d97aaf24ae7ec",
+      "bytes": 2126
+    },
+    {
+      "path": "docs/spec/09_PS_APPLICATION_SERVICE.md",
+      "sha256": "2a709f2dbdab6863aa46d456f40dd00cd7e9682cc85eb08c560116bcd66a249a",
+      "bytes": 64534
+    },
+    {
+      "path": "docs/AGENT_DEVELOPMENT_PLAN.md",
+      "sha256": "22854e8b7ff413108f542219e92896d8127a94f8ce4fd70410d58c2bbfcba045",
+      "bytes": 75969
+    },
+    {
+      "path": "docs/OVERALL_DESIGN.md",
+      "sha256": "0fa7f392abe70760f664687828143822d0ab0ca129212aa7c9aa6380bb354813",
+      "bytes": 32880
+    },
+    {
+      "path": "docs/verification/REQUIREMENTS_TRACEABILITY.md",
+      "sha256": "d9e129eeb0a8a28b0ceac7cd79e2791aea8a28e812d86836fc6464fb6030f075",
+      "bytes": 47929
+    },
+    {
+      "path": "docs/verification/TEST_PLAN.md",
+      "sha256": "7c3c1b705ec09ac426cf4563240a9f437ee59305d63199cdf150810f3dd8e45f",
+      "bytes": 45693
+    },
+    {
+      "path": "docs/decisions/ARCHITECTURE_DECISIONS.md",
+      "sha256": "6603c4da302c1668763e4193db1790ccb3cec793ff2686005d00d7e6c49a7fa0",
+      "bytes": 22873
+    },
+    {
+      "path": "docs/PROJECT_STRUCTURE.md",
+      "sha256": "feb94396c90bcd3c0fb766e8004fbdeb803bcd738f1a41c172db9de2b2c5a2d0",
+      "bytes": 32446
+    },
+    {
+      "path": "docs/spec/00_INTERFACE_CONTRACT.md",
+      "sha256": "badefc437c1fc76eb17ef72da31c61cd50e76ca65c37b6e4499ee19eb76ad3e2",
+      "bytes": 36324
+    },
+    {
+      "path": "docs/spec/implementation/00_IMPLEMENTATION_INDEX.md",
+      "sha256": "259a62f92e40f6de813921c32a254273d3d627e1cd0f8f631212ccdc739ee4be",
+      "bytes": 12572
+    },
+    {
+      "path": "docs/spec/09A_PS_SERIAL_PROTOTYPE.md",
+      "sha256": "cc2166812fd70c8eeabb92d5b64ac2f0713fdf19c018c90f6addba7f607e30e5",
+      "bytes": 19394
+    },
+    {
+      "path": "reports/P8-S01/20261127-serial-prototype-spec/summary.md",
+      "sha256": "aa44f0470de6ee0291d42c7dcb96ffd2445ddecafdf1eeca2ac005e2e15689bc",
+      "bytes": 3554
+    }
+  ],
+  "manifest_self_excluded": true
+}

@@ -1,12 +1,16 @@
 # M9 — PS 应用服务与外部接口 Specification
 
-> **版本：** v0.1 · 2026-11-26（Europe/Berlin）  
+> **文档版本：** v0.2 · 2026-11-27（Europe/Berlin）；本次调整阶段适用范围，正文网络协议 v0.1 保留。  
 > **合同状态：** Proposed Contract，可作为 P8 任务的实现与独立验证输入；正式实现需绑定本文件版本/hash。  
 > **实现状态：** 本次只交付规格与导航；M9 网络服务、持久化、上位机及下列 T-APP 用例均为 NOT_RUN。现有音频/ASR 成果按原报告独立认定。  
-> **目标：** 领航者 XC7Z020 / ARM32 Linux / 现有 M1–M8 ASR 链路；Ethernet 为首选外部连接。  
+> **目标：** 领航者 XC7Z020 / ARM32 Linux / 现有 M1–M8 ASR 链路；本文件为后续 Ethernet profile，当前串口原型见 §0。  
 > **代码取证基线：** `3193c98450300d4c79fd40508d4539dd7106a7bf`。后续 agent 先比较实际基线，不能把本文观察当作永远最新的实现。
 
 导航：[总体设计](../OVERALL_DESIGN.md) · [公共接口](00_INTERFACE_CONTRACT.md) · [M4](04_ASR_RUNTIME.md) · [M4 子模块](implementation/04_ASR_RUNTIME_IMPL.md) · [开发计划](../AGENT_DEVELOPMENT_PLAN.md) · [目录](../PROJECT_STRUCTURE.md) · [测试计划](../verification/TEST_PLAN.md) · [需求追踪](../verification/REQUIREMENTS_TRACEABILITY.md)
+
+## 0. 当前开发优先级（2026-11-27）
+
+用户选择先用串口完成原型。当前执行 [M9 串口上位机原型](09A_PS_SERIAL_PROTOTYPE.md) 的 P8-S01～S04 / T-SER-01～06；本文件及 P8-001～008 转为后续网口服务合同。下文“首版/v0.1”的 HTTP/WS、SQLite、持久 ACK/补传等要求只适用于网络 profile，不是串口原型的依赖或验收门槛。串口采用独立的简化协议与明确的断线可能丢失语义，不能宣称已经满足本网络合同；M4/M5 所有权与安全停止约束继续适用。
 
 ## 1. 目标、范围与首读说明
 

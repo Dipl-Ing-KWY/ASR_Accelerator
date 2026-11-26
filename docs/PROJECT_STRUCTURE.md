@@ -239,6 +239,10 @@ JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/comp
 
 ### 3.9 M9 — PS 应用服务与外部接口（规划）
 
+2026-11-27 调整为[串口原型优先](spec/09A_PS_SERIAL_PROTOTYPE.md)：阶段 A 的 PC 工具规划在 `scripts/host/serial_app.py`；阶段 B 板端包装与串口适配规划在 `ps/app/serial/`；独立测试为 `tests/ps_only/serial_app/`、`tests/end_to_end/serial_app/`。P8-S01～S04 归属见串口规格 §7，尚未创建源码或空目录。M4/音频/M5 仍由原 owner 维护。
+
+以下 8 个 M9.S 单元属于后续网口工作包，不是串口原型必须实现的模块清单。
+
 [详细规格](spec/09_PS_APPLICATION_SERVICE.md) §3 是 M9.S01～S08 的逐文件归属，§14 是 P8-001～008 的执行合同。主代码位于规划的 `ps/app/service/`；配置为 `configs/application/`；API/schema fixture 为 `docs/spec/schemas/application_v1/`；独立测试为 `tests/ps_only/application/`、`tests/end_to_end/app_service/`。本次没有创建这些空源码目录。
 
 M9.S01 配置/启动，S02 会话，S03 RuntimeBridge，S04 结果分发/codec，S05 持久journal，S06 HTTP/WS，S07 状态指标，S08 外部接收协议参考。M4/音频/驱动文件仍由原 owner 维护；服务进程只投递控制、消费结果与清理证据。协议schema由P8整合者唯一维护，M5 UAPI与M3模型profile不混入网络字段。

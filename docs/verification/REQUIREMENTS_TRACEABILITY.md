@@ -228,3 +228,18 @@ M00表示公共合同，M01～M08表示模块；FR功能、IF接口、TM时序/�
 | [M09-FR-007](../spec/09_PS_APPLICATION_SERVICE.md#m09-fr-007) | M9.S08 | T-APP-10 | NOT_RUN |
 | [M09-NUM-002](../spec/09_PS_APPLICATION_SERVICE.md#m09-num-002) | M9.S07 | T-APP-13 | NOT_RUN |
 | [M09-FR-008](../spec/09_PS_APPLICATION_SERVICE.md#m09-fr-008) | M9.S01、M9.S03、M9.S08 | T-APP-15 | NOT_RUN |
+
+## 5. 当前串口原型增量追踪（2026-11-27）
+
+[M9 串口原型](../spec/09A_PS_SERIAL_PROTOTYPE.md) 为当前优先 profile，新增 8 条要求和 6 项 T-SER 用例。前节 M09/T-APP 为后续网口合同，延期保留；不把未实现网络服务列为串口阻塞。所有运行结果 NOT_RUN，表中 Task 表示规划实施归属。
+
+| Requirement | Task / 实施归属 | Test | 状态 |
+|---|---|---|---|
+| [M09S-FR-001](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-fr-001) | P8-S01/02，PC 与 PS 包装 | T-SER-01/03/04 | NOT_RUN |
+| [M09S-IF-001](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-if-001) | P8-S04，平台与集成 | T-SER-01/06 | NOT_RUN |
+| [M09S-IF-002](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-if-002) | P8-S01/02，收发与分帧 | T-SER-02 | NOT_RUN |
+| [M09S-IF-003](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-if-003) | P8-S02/03，控制与 UI | T-SER-03 | NOT_RUN |
+| [M09S-TM-001](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-tm-001) | P8-S02/04，有限会话与 owner 衔接 | T-SER-04/06 | NOT_RUN |
+| [M09S-NUM-001](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-num-001) | P8-S02/03，有界收发 | T-SER-02/04/05 | NOT_RUN |
+| [M09S-ERR-001](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-err-001) | P8-S02/03/04，断线与状态恢复 | T-SER-03/06 | NOT_RUN |
+| [M09S-FR-002](../spec/09A_PS_SERIAL_PROTOTYPE.md#m09s-fr-002) | P8-S01/03，PC 与总结 | T-SER-01/05 | NOT_RUN |
