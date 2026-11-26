@@ -1,0 +1,5 @@
+Baseline commit: 8b0b14a79296e387e02951fcd695de4f7b1b1d7b
+Command: build/host/m3_pc_venv/Scripts/python.exe -m unittest -v tests.ps_only.model_preparation.test_pointwise_conv_gemm
+Working directory: D:\Github_Project\ASR_Accelerator
+Result: PASS (8 tests)
+Target: host only; board: NOT_RUN

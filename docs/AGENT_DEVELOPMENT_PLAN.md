@@ -311,6 +311,12 @@ MIC → ES8388 / I²S → FIFO / Audio DMA → DDR period
 
 基于现有 16×16 RTL，先准备 OUT 与 FFN3 两个节点的离线替换和独立回放。上板依赖所选 8×8 版本的实板验收及基准证据。此后分步执行 16×16 DMA/Golden/恢复回放、完整节点验证与同条件加速对比。[候选接口与验收顺序](spec/implementation/M5_NAVIGATOR_16X16_REPLAY_CANDIDATE.md)
 
+### P7-002 卷积与量化扩展
+
+从模型中的 dense 1×1 卷积入手，先验证 `pointwise_conv1` 的 U8×S8 GEMM、FP32 输出与要素开销，再接入 `pointwise_conv2` 和 `conv.7`。量化评估同时记录 FP32 节点误差、逐帧预测及流式状态。跨段逻辑作业和权重驻留经架构评审后进入硬件实现，板测依赖 8×8 实板基准。[候选规格](spec/implementation/M3_POINTWISE_CONV_GEMM_CANDIDATE.md) · [首节点评估](../reports/P7-002/20261126-pointwise-conv-gemm/summary.md)
+
+`pointwise_conv2` 单节点候选已通过离线改图、FP32 残差逐位对照和两种阵列的 M8 代表性回放。后续卷积映射扩展至 `conv.7`。[第二节点验收](../reports/P7-002/20261126-pointwise-conv2/summary.md)
+
 ### P6-003 下一项开发任务 · HP1 在途停止与恢复
 
 现有领航者镜像已验证短实麦 HYBRID、后台完成有限采集后回收，以及 HP0 通道复用。当前读端提前关闭后仍会采完本轮。在途立即停止曾导致板卡需要复位，优先定位并修复这一阻塞，再扩展连续采集。以现有联合 bitstream、目标 Linux/provider 版本和已验收的 224-period 夹具为基线。[HP1 阻塞 Issue #2](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/2) · [现有板测](../reports/P6-003/20261125-navigator-dma-close/summary.md)

@@ -1,0 +1,631 @@
+{
+  "status": "PASS_ARITHMETIC",
+  "deployable": false,
+  "hardware": "NOT_RUN",
+  "model": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "bytes": 26342340
+  },
+  "audio": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+    "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+    "bytes": 179646
+  },
+  "tokens": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+    "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "bytes": 13366
+  },
+  "graph": {
+    "path": "build/tests/pointwise-conv1-parameterized-regression/model.pointwise_conv_candidate.onnx",
+    "sha256": "2c10e61f81fa8177fc9c4213de5a58603a3671c1f0b0221798f6d0e9fed51b7e",
+    "bytes": 26393893
+  },
+  "sources": [
+    {
+      "path": "scripts/verification/run_pointwise_conv_candidate.py",
+      "sha256": "60aeb3058f2b2807b68c9c0317cc975e9ea2a0853bfba8a4703dded11fecafd6",
+      "bytes": 22529
+    },
+    {
+      "path": "scripts/model_preparation/pointwise_conv_gemm.py",
+      "sha256": "32e8cceee1dc1f5a88dab006e19714993c8b13465a4770571d2477dba9b6d0d8",
+      "bytes": 4310
+    }
+  ],
+  "command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+    "scripts/verification/run_pointwise_conv_candidate.py",
+    "--node",
+    "pointwise_conv1",
+    "--model",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+    "--audio",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+    "--tokens",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+    "--output-dir",
+    "build/tests/pointwise-conv1-parameterized-regression",
+    "--rtl"
+  ],
+  "ort": "1.23.2",
+  "numpy": "1.26.4",
+  "node": "/pointwise_conv1/Conv",
+  "graph_edits": "selected Conv and three initializers verified by reversal",
+  "conv_inventory": {
+    "conv": 54,
+    "grouped": 49,
+    "dense_nodes": [
+      "/conv/conv.0/Conv",
+      "/conv/conv.4/Conv",
+      "/conv/conv.7/Conv",
+      "/pointwise_conv1/Conv",
+      "/pointwise_conv2/Conv"
+    ]
+  },
+  "gemm": {
+    "m": 608,
+    "k": 128,
+    "n": 384,
+    "mac_per_chunk": 29884416
+  },
+  "transport_estimates": [
+    {
+      "tile": 8,
+      "jobs_at_max_96_work": 38,
+      "works": 3648,
+      "tx_bytes": 7500288,
+      "rx_bytes": 933888,
+      "first_packet_bytes": 2056,
+      "serial_dma_floor_ms_at_800_MBps": 10.54272,
+      "hypothetical_resident_b_tx_bytes": 3813888,
+      "hypothetical_resident_b_and_a_reuse_tx_bytes": 156160,
+      "ideal_sustained_mac_floor_ms_at_100MHz": 4.66944
+    },
+    {
+      "tile": 16,
+      "jobs_at_max_96_work": 10,
+      "works": 912,
+      "tx_bytes": 3742848,
+      "rx_bytes": 933888,
+      "first_packet_bytes": 4104,
+      "serial_dma_floor_ms_at_800_MBps": 5.84592,
+      "hypothetical_resident_b_tx_bytes": 1924224,
+      "hypothetical_resident_b_and_a_reuse_tx_bytes": 134272,
+      "ideal_sustained_mac_floor_ms_at_100MHz": 1.16736
+    }
+  ],
+  "chunks": [
+    {
+      "chunk": 0,
+      "scale": 0.0048559317365288734,
+      "za": 130,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.21839261054992676,
+        "rmse": 0.03949961586605362,
+        "relative_rmse": 0.01580956992792198
+      },
+      "log_probs_error": {
+        "max_abs": 0.20776081085205078,
+        "rmse": 0.04743852339265127,
+        "relative_rmse": 0.0030908048812898726
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.233574692589879e-07,
+        "relative_rmse": 4.936821769962951e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.05897533893585205,
+          "rmse": 0.034064290153974656,
+          "relative_rmse": 0.013632683151584385
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 0.05905961990356445,
+          "rmse": 0.03410855987263191,
+          "relative_rmse": 0.013650400093429825
+        },
+        "first_chunk_calibration_clipped_values": 0
+      },
+      "host_median_us": {
+        "nchw_to_u8": 697.8,
+        "two_multiplies_fp32": 821.3,
+        "folded_fp32": 627.8,
+        "folded_then_nchw_copy": 1109.6,
+        "direct_nchw_write": 808.7
+      }
+    },
+    {
+      "chunk": 1,
+      "scale": 0.007053326815366745,
+      "za": 133,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.2995903491973877,
+        "rmse": 0.05521403508398044,
+        "relative_rmse": 0.020154464656635784
+      },
+      "log_probs_error": {
+        "max_abs": 0.23208904266357422,
+        "rmse": 0.05856452417619675,
+        "relative_rmse": 0.004054609487477004
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.3927333874238553e-07,
+        "relative_rmse": 5.0823966747027574e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.0739126205444336,
+          "rmse": 0.04262698852479286,
+          "relative_rmse": 0.015555544667960176
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 5.5666303634643555,
+          "rmse": 0.04324614803889959,
+          "relative_rmse": 0.015781489868679152
+        },
+        "first_chunk_calibration_clipped_values": 39
+      },
+      "host_median_us": {
+        "nchw_to_u8": 762.6,
+        "two_multiplies_fp32": 821.5,
+        "folded_fp32": 707.4,
+        "folded_then_nchw_copy": 1194.8,
+        "direct_nchw_write": 855.5
+      }
+    },
+    {
+      "chunk": 2,
+      "scale": 0.005163097288459539,
+      "za": 147,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.20786559581756592,
+        "rmse": 0.04104017626971952,
+        "relative_rmse": 0.01711485241163557
+      },
+      "log_probs_error": {
+        "max_abs": 0.22298908233642578,
+        "rmse": 0.04327746905607883,
+        "relative_rmse": 0.0029547997504629823
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.1737890151291455e-07,
+        "relative_rmse": 4.8948149228064085e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.058274269104003906,
+          "rmse": 0.03363686250294321,
+          "relative_rmse": 0.01402690043509762
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 0.25310707092285156,
+          "rmse": 0.03408663918392585,
+          "relative_rmse": 0.014214461707247187
+        },
+        "first_chunk_calibration_clipped_values": 2
+      },
+      "host_median_us": {
+        "nchw_to_u8": 786.3,
+        "two_multiplies_fp32": 904.8,
+        "folded_fp32": 784.1,
+        "folded_then_nchw_copy": 1139.1,
+        "direct_nchw_write": 821.6
+      }
+    },
+    {
+      "chunk": 3,
+      "scale": 0.005589331965893507,
+      "za": 113,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.22571372985839844,
+        "rmse": 0.044865411920323776,
+        "relative_rmse": 0.01692314403761536
+      },
+      "log_probs_error": {
+        "max_abs": 0.16169261932373047,
+        "rmse": 0.03631640097957906,
+        "relative_rmse": 0.0025185193048584335
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.3393517189114957e-07,
+        "relative_rmse": 5.05095884114752e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.06930845975875854,
+          "rmse": 0.03996736851126597,
+          "relative_rmse": 0.015072481017591776
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 3.693391799926758,
+          "rmse": 0.03869854802111026,
+          "relative_rmse": 0.014593983846900823
+        },
+        "first_chunk_calibration_clipped_values": 23
+      },
+      "host_median_us": {
+        "nchw_to_u8": 818.5,
+        "two_multiplies_fp32": 968.5,
+        "folded_fp32": 772.0,
+        "folded_then_nchw_copy": 1333.1,
+        "direct_nchw_write": 872.9
+      }
+    },
+    {
+      "chunk": 4,
+      "scale": 0.00603955052793026,
+      "za": 111,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.2698936462402344,
+        "rmse": 0.046848243785631766,
+        "relative_rmse": 0.020080017963292673
+      },
+      "log_probs_error": {
+        "max_abs": 0.15555286407470703,
+        "rmse": 0.0362472873836878,
+        "relative_rmse": 0.0024362625691877232
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.0879488861667988e-07,
+        "relative_rmse": 4.6623360585300795e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.060163259506225586,
+          "rmse": 0.03467794801858793,
+          "relative_rmse": 0.01486101502465678
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 4.210864067077637,
+          "rmse": 0.036071927139576715,
+          "relative_rmse": 0.01545839594955949
+        },
+        "first_chunk_calibration_clipped_values": 6
+      },
+      "host_median_us": {
+        "nchw_to_u8": 724.0,
+        "two_multiplies_fp32": 776.7,
+        "folded_fp32": 688.3,
+        "folded_then_nchw_copy": 1134.2,
+        "direct_nchw_write": 796.9
+      }
+    },
+    {
+      "chunk": 5,
+      "scale": 0.005603935103863478,
+      "za": 124,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.2572217881679535,
+        "rmse": 0.04517817024838581,
+        "relative_rmse": 0.016575479599297813
+      },
+      "log_probs_error": {
+        "max_abs": 0.1684131622314453,
+        "rmse": 0.04125136885762107,
+        "relative_rmse": 0.0028551728437525873
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.378949494397217e-07,
+        "relative_rmse": 5.0589300678190694e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.06628286838531494,
+          "rmse": 0.03823935846750818,
+          "relative_rmse": 0.014028812602450003
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 2.116811752319336,
+          "rmse": 0.03497940050636702,
+          "relative_rmse": 0.012832837011814147
+        },
+        "first_chunk_calibration_clipped_values": 18
+      },
+      "host_median_us": {
+        "nchw_to_u8": 795.8,
+        "two_multiplies_fp32": 827.8,
+        "folded_fp32": 649.9,
+        "folded_then_nchw_copy": 1135.4,
+        "direct_nchw_write": 771.8
+      }
+    },
+    {
+      "chunk": 6,
+      "scale": 0.004984685685485601,
+      "za": 121,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.24033069610595703,
+        "rmse": 0.041276185063821476,
+        "relative_rmse": 0.01535708391193404
+      },
+      "log_probs_error": {
+        "max_abs": 0.19141483306884766,
+        "rmse": 0.04498807833374158,
+        "relative_rmse": 0.003150048092436371
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.388719853082878e-07,
+        "relative_rmse": 5.1662910801864666e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.06838440895080566,
+          "rmse": 0.039505828894907474,
+          "relative_rmse": 0.014696888742998675
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 3.437429428100586,
+          "rmse": 0.03676916127189358,
+          "relative_rmse": 0.013678798483736035
+        },
+        "first_chunk_calibration_clipped_values": 18
+      },
+      "host_median_us": {
+        "nchw_to_u8": 691.9,
+        "two_multiplies_fp32": 1049.8,
+        "folded_fp32": 913.5,
+        "folded_then_nchw_copy": 1407.9,
+        "direct_nchw_write": 1048.8
+      }
+    },
+    {
+      "chunk": 7,
+      "scale": 0.004604862071573734,
+      "za": 135,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.21086597442626953,
+        "rmse": 0.037240703235996014,
+        "relative_rmse": 0.01575294415123305
+      },
+      "log_probs_error": {
+        "max_abs": 0.2851982116699219,
+        "rmse": 0.06652507179648726,
+        "relative_rmse": 0.004508817721476463
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 1.9073486328125e-06,
+        "rmse": 1.1458747668892073e-07,
+        "relative_rmse": 4.8471690148219304e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.05823469161987305,
+          "rmse": 0.033602804654885944,
+          "relative_rmse": 0.014214334584278747
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 2.2246017456054688,
+          "rmse": 0.03457338314816147,
+          "relative_rmse": 0.014624899344732975
+        },
+        "first_chunk_calibration_clipped_values": 4
+      },
+      "host_median_us": {
+        "nchw_to_u8": 836.3,
+        "two_multiplies_fp32": 801.1,
+        "folded_fp32": 716.9,
+        "folded_then_nchw_copy": 1143.6,
+        "direct_nchw_write": 822.0
+      }
+    },
+    {
+      "chunk": 8,
+      "scale": 0.004194363486021757,
+      "za": 116,
+      "onnx_vs_numpy_matching_scale": true,
+      "onnx_vs_numpy_matching_za": true,
+      "onnx_vs_numpy_different_u8": 0,
+      "conv_error": {
+        "max_abs": 0.17665588855743408,
+        "rmse": 0.034415332701628595,
+        "relative_rmse": 0.01653561987347683
+      },
+      "log_probs_error": {
+        "max_abs": 0.17296218872070312,
+        "rmse": 0.04192241437640829,
+        "relative_rmse": 0.0029274259626669028
+      },
+      "argmax_changes": 0,
+      "argmax_frames": 16,
+      "folded_vs_two_multiplies": {
+        "max_abs": 9.5367431640625e-07,
+        "rmse": 9.672491883289433e-08,
+        "relative_rmse": 4.6452241006540145e-08
+      },
+      "optional_output_u8": {
+        "dynamic_roundtrip": {
+          "max_abs": 0.04443812370300293,
+          "rmse": 0.02563505772043727,
+          "relative_rmse": 0.012311262652307935
+        },
+        "first_chunk_calibration_roundtrip": {
+          "max_abs": 0.05905938148498535,
+          "rmse": 0.034027920981510126,
+          "relative_rmse": 0.016341943805391414
+        },
+        "first_chunk_calibration_clipped_values": 0
+      },
+      "host_median_us": {
+        "nchw_to_u8": 726.2,
+        "two_multiplies_fp32": 859.7,
+        "folded_fp32": 679.3,
+        "folded_then_nchw_copy": 1144.6,
+        "direct_nchw_write": 793.8
+      }
+    }
+  ],
+  "rtl_m8": [
+    {
+      "status": "PASS",
+      "tile": 8,
+      "integer_outputs": 64,
+      "sources": [
+        {
+          "path": "pl/tb/compute/tb_projection_replay.sv",
+          "sha256": "e4b8f6202e8e00ee5aa620c1a48a0da1c7757d99465cc65443f57eedc804ea58",
+          "bytes": 7421
+        },
+        {
+          "path": "pl/rtl/compute/compute_engine_top.sv",
+          "sha256": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+          "bytes": 8492
+        },
+        {
+          "path": "pl/rtl/compute/systolic_array.sv",
+          "sha256": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce",
+          "bytes": 6203
+        }
+      ],
+      "steps": [
+        {
+          "command": [
+            "D:/iverilog/bin\\iverilog.EXE",
+            "-g2012",
+            "-s",
+            "tb_projection_replay",
+            "-Ptb_projection_replay.M_ROWS=8",
+            "-Ptb_projection_replay.N_COLS=8",
+            "-Ptb_projection_replay.DSP_ROWS=-1",
+            "-o",
+            "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\pointwise-conv1-parameterized-regression\\m8_8\\simulation.vvp",
+            "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_projection_replay.sv",
+            "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+            "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv"
+          ],
+          "exit_code": 0,
+          "log": {
+            "path": "build/tests/pointwise-conv1-parameterized-regression/m8_8/compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "command": [
+            "D:/iverilog/bin\\vvp.EXE",
+            "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\pointwise-conv1-parameterized-regression\\m8_8\\simulation.vvp",
+            "+STIM=D:/Github_Project/ASR_Accelerator/build/tests/pointwise-conv1-parameterized-regression/m8_8/vectors.txt"
+          ],
+          "exit_code": 0,
+          "log": {
+            "path": "build/tests/pointwise-conv1-parameterized-regression/m8_8/simulation.log",
+            "sha256": "21c09b191c3e30c7f808aea0434857d7198532601626ecfea99b31c2dbc71b2d",
+            "bytes": 249
+          }
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "tile": 16,
+      "integer_outputs": 256,
+      "sources": [
+        {
+          "path": "pl/tb/compute/tb_projection_replay.sv",
+          "sha256": "e4b8f6202e8e00ee5aa620c1a48a0da1c7757d99465cc65443f57eedc804ea58",
+          "bytes": 7421
+        },
+        {
+          "path": "pl/rtl/compute/compute_engine_top.sv",
+          "sha256": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+          "bytes": 8492
+        },
+        {
+          "path": "pl/rtl/compute/systolic_array.sv",
+          "sha256": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce",
+          "bytes": 6203
+        }
+      ],
+      "steps": [
+        {
+          "command": [
+            "D:/iverilog/bin\\iverilog.EXE",
+            "-g2012",
+            "-s",
+            "tb_projection_replay",
+            "-Ptb_projection_replay.M_ROWS=16",
+            "-Ptb_projection_replay.N_COLS=16",
+            "-Ptb_projection_replay.DSP_ROWS=12",
+            "-o",
+            "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\pointwise-conv1-parameterized-regression\\m8_16\\simulation.vvp",
+            "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_projection_replay.sv",
+            "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+            "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv"
+          ],
+          "exit_code": 0,
+          "log": {
+            "path": "build/tests/pointwise-conv1-parameterized-regression/m8_16/compile.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        {
+          "command": [
+            "D:/iverilog/bin\\vvp.EXE",
+            "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\pointwise-conv1-parameterized-regression\\m8_16\\simulation.vvp",
+            "+STIM=D:/Github_Project/ASR_Accelerator/build/tests/pointwise-conv1-parameterized-regression/m8_16/vectors.txt"
+          ],
+          "exit_code": 0,
+          "log": {
+            "path": "build/tests/pointwise-conv1-parameterized-regression/m8_16/simulation.log",
+            "sha256": "166875ce8531188c4c302dca6164057aba4914f7770b233e0de043a1ea1db7f6",
+            "bytes": 251
+          }
+        }
+      ]
+    }
+  ],
+  "candidate_instrumentation_check": "all outputs bitwise identical; state dtype/shape/finite and processed_lens checked",
+  "baseline_ctc": "▁ƌŕş ▁ƍĩĴ ▁ƌĢĽ ▁ƋŠħ ▁ƋšĬ ▁Ǝ š Į ▁Ɛģň ▁Ƌşĩ ▁ƍĩĴ ▁ƍĤř ▁ƏŕŚ ▁ƎĽĥ ▁ƍĻŕ ▁ƌĴŇ ▁ƌŊō ▁ƌŔŜ ▁ƌŌģ ▁ƍŃŁ ▁ƌŕş ▁ƍĩĴ ▁ƎĽĥ ▁ƎŅķ ▁ƎŏŜ ▁ƍĥń ▁ƌĦŚ ▁Ə Ŝ ň ▁ƌĴŇ",
+  "candidate_ctc": "▁ƌŕş ▁ƍĩĴ ▁ƌĢĽ ▁ƋŠħ ▁ƋšĬ ▁Ǝ š Į ▁Ɛģň ▁Ƌşĩ ▁ƍĩĴ ▁ƍĤř ▁ƏŕŚ ▁ƎĽĥ ▁ƍĻŕ ▁ƌĴŇ ▁ƌŊō ▁ƌŔŜ ▁ƌŌģ ▁ƍŃŁ ▁ƌŕş ▁ƍĩĴ ▁ƎĽĥ ▁ƎŅķ ▁ƎŏŜ ▁ƍĥń ▁ƌĦŚ ▁Ə Ŝ ň ▁ƌĴŇ",
+  "same_ctc": true,
+  "baseline_trace_calls": 9
+}

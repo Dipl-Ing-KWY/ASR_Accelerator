@@ -1,0 +1,115 @@
+{
+  "task_id": "P7-002",
+  "run_id": "20261126-pointwise-conv2-independent",
+  "base_commit": "8b0b14a79296e387e02951fcd695de4f7b1b1d7b",
+  "verification_scope": "offline pointwise_conv2 candidate, host and representative RTL only",
+  "result_model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "candidate_graph_sha256": "53da1f3a3e70e8a567c12f111e43b433b8a0afbcffa468893ba08ebeb18c4e47",
+  "files": [
+    {
+      "path": "docs/spec/implementation/M3_POINTWISE_CONV_GEMM_CANDIDATE.md",
+      "sha256": "fc48812cd98addc60b1dbca8d755a08ad1ce6c2588247f2ed2d556f8ca27c509",
+      "bytes": 4805
+    },
+    {
+      "path": "docs/verification/TEST_PLAN.md",
+      "sha256": "307f51a9a06a04499849dceb2d98248860187c22af0aa2f757728cf1c9bfb806",
+      "bytes": 42999
+    },
+    {
+      "path": "docs/AGENT_DEVELOPMENT_PLAN.md",
+      "sha256": "40fac4934ce899e14874ad82847ec802683aa7078221d49c3162575667c4a6bf",
+      "bytes": 73356
+    },
+    {
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+      "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "bytes": 26342340
+    },
+    {
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+      "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "bytes": 179646
+    },
+    {
+      "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+      "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "bytes": 13366
+    },
+    {
+      "path": "scripts/verification/run_pointwise_conv_candidate.py",
+      "sha256": "60aeb3058f2b2807b68c9c0317cc975e9ea2a0853bfba8a4703dded11fecafd6",
+      "bytes": 22529
+    },
+    {
+      "path": "scripts/model_preparation/pointwise_conv_gemm.py",
+      "sha256": "32e8cceee1dc1f5a88dab006e19714993c8b13465a4770571d2477dba9b6d0d8",
+      "bytes": 4310
+    },
+    {
+      "path": "tests/ps_only/model_preparation/test_pointwise_conv2_candidate.py",
+      "sha256": "cd6c5aadaa50d61086b9b6593b940ba0a9d21ccefa6748a246cd5c50eeb2041b",
+      "bytes": 9469
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/capture.onnx",
+      "sha256": "b6ed87aebb22166b92a6365a78e370135b0a5378318116e3aad365797837be23",
+      "bytes": 26342573
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/model.pointwise_conv_candidate.onnx",
+      "sha256": "53da1f3a3e70e8a567c12f111e43b433b8a0afbcffa468893ba08ebeb18c4e47",
+      "bytes": 26392869
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/candidate_probes.onnx",
+      "sha256": "d4bd2da0ff8734efb134ed9ace8c035a6aebed6c43bcaa7325930971e3ad14fb",
+      "bytes": 26393274
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/results.json",
+      "sha256": "818cef718d95e0a56b76fabcfcb388c7f7dc2592687cc31cc2e7f49f34141468",
+      "bytes": 24457
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/tile8_input.bin",
+      "sha256": "1241f3e87265f90e68fd842ff85dbdab4805839034c19c854a967049c30866df",
+      "bytes": 6152
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/tile8_golden.bin",
+      "sha256": "c9045b9c5fc95191b4fe4d8909a62159dbdb75d6d2b5bb43318abb5e1ccc2fe5",
+      "bytes": 256
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/tile16_input.bin",
+      "sha256": "f40f98a3655c8542f3025e3c5e23348d1eafa0ee677fb5822b05bf936e5b0f84",
+      "bytes": 12296
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/tile16_golden.bin",
+      "sha256": "d7199fe841da7e6a2bc1258be51cc1953ae1b66c4d931564130863653c58036f",
+      "bytes": 1024
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/m8_8/simulation.log",
+      "sha256": "e08f11949b1eb62fb813d6f4f7e9831c1208550339245f75f255f8c352be85e5",
+      "bytes": 249
+    },
+    {
+      "path": "build/tests/pointwise-conv2-replay/m8_16/simulation.log",
+      "sha256": "e40d0461276f936fcef3e90b53e795a806ac223702091253c3a1a61da1634b2c",
+      "bytes": 249
+    },
+    {
+      "path": "reports/P7-002/20261126-pointwise-conv-gemm/results.json",
+      "sha256": "c34770b66b0451829b0a7f6d4d4e93a7eb029cd2316441f3fbcd07a3bb277498",
+      "bytes": 21914
+    },
+    {
+      "path": "reports/P7-002/20261126-pointwise-conv2-independent/unittest.log",
+      "sha256": "f6b04243c652c3452283d9342959d10a7626a5194403964075514d4546ea2d1f",
+      "bytes": 544
+    }
+  ]
+}

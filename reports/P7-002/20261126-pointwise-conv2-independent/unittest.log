@@ -1,0 +1,8 @@
+test_conv_bias_and_residual_add_match_independent_fp32_oracle (tests.ps_only.model_preparation.test_pointwise_conv2_candidate.PointwiseConv2CandidateTests.test_conv_bias_and_residual_add_match_independent_fp32_oracle) ... ok
+test_only_conv2_changed_and_fp32_add_is_unchanged (tests.ps_only.model_preparation.test_pointwise_conv2_candidate.PointwiseConv2CandidateTests.test_only_conv2_changed_and_fp32_add_is_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.700s
+
+OK
+EXIT_CODE=0

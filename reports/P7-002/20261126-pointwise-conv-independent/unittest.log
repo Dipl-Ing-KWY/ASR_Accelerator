@@ -1,0 +1,14 @@
+test_activation_quantizer_all_zero_and_extreme_zero_points (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_activation_quantizer_all_zero_and_extreme_zero_points) ... ok
+test_activation_quantizer_matches_onnx_dql_cpu_signed_and_ties (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_activation_quantizer_matches_onnx_dql_cpu_signed_and_ties) ... ok
+test_folded_epilogue_is_fp32_scale_then_bias (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_folded_epilogue_is_fp32_scale_then_bias) ... ok
+test_pointwise_conv_nchw_to_gemm_mapping_matches_scalar_oracle (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_pointwise_conv_nchw_to_gemm_mapping_matches_scalar_oracle) ... ok
+test_tiled_accumulate_accepts_a_strided_matrix_view (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_tiled_accumulate_accepts_a_strided_matrix_view) ... ok
+test_tiled_accumulate_matches_int64_oracle_for_all_tails (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_tiled_accumulate_matches_int64_oracle_for_all_tails) ... ok
+test_tiled_accumulate_zero_and_neutral_padding_cases (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_tiled_accumulate_zero_and_neutral_padding_cases) ... ok
+test_weight_quantizer_matches_independent_per_channel_reference (tests.ps_only.model_preparation.test_pointwise_conv_gemm.PointwiseConvGemmTests.test_weight_quantizer_matches_independent_per_channel_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.368s
+
+OK
+EXIT_CODE=0

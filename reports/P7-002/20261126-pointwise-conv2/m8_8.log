@@ -1,0 +1,4 @@
+PASS work tag=1 m0=0 n0=0 za=3 slices=6
+CYCLE_METRIC work=0 cycles=1166 mode=                  stressed
+PASS projection replay works=1
+D:\Github_Project\ASR_Accelerator\pl\tb\compute\tb_projection_replay.sv:201: $finish called at 11730000 (1ps)
