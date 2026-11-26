@@ -1,0 +1,76 @@
+{
+  "deployable": false,
+  "git_base": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "tool": "Vivado 2025.2",
+  "part": "xc7z020clg400-2",
+  "clock_period_ns": 10,
+  "dsp_rows": 12,
+  "tcl_args": [
+    "xc7z020clg400-2",
+    16,
+    16,
+    64,
+    4096,
+    32,
+    10,
+    12
+  ],
+  "source_sha256": {
+    "pl/rtl/compute/compute_engine_top.sv": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+    "pl/rtl/compute/systolic_array.sv": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce",
+    "scripts/build/synth_m8_systolic.tcl": "4a6c9f3d37be35b1ced0f71ad63a7c5818bf561d81a30e36d4ab6f817faa8734"
+  },
+  "shell_exit_codes": {
+    "synthesis": -1073741819,
+    "implementation": -1073741819,
+    "checkpoint_recheck": -1073741819
+  },
+  "validated_completion_markers": [
+    "PASS: M8_SYNTHETIC_OOC",
+    "PASS: M8_16X16_ROUTED",
+    "PASS: M8_16X16_ROUTED_CHECKPOINT_REOPENED"
+  ],
+  "synthesis_metrics": {
+    "lut": 12241,
+    "ff": 6453,
+    "dsp48e1": 192,
+    "bram_tiles": 0,
+    "wns_ns": 2.602,
+    "tns_ns": 0.0,
+    "whs_ns": 0.212,
+    "ths_ns": 0.0
+  },
+  "implementation_metrics": {
+    "lut": 11932,
+    "ff": 6453,
+    "dsp48e1": 192,
+    "bram_tiles": 0,
+    "wns_ns": 0.281,
+    "tns_ns": 0.0,
+    "whs_ns": 0.101,
+    "ths_ns": 0.0
+  },
+  "scope": "compute_engine_top M8 out-of-context. DCP reopened and independently regenerated metrics agree.",
+  "evidence_sha256": {
+    "raw/synthesis/m8_synthetic.xdc": "9f77f09e40794271e628e6670b89a0de16133e802de3691146af8a2c2fd049fd",
+    "raw/synthesis/m8_timing_paths.rpt": "4582dfe771ac959efebeda722da0f989c7f017b5c1e4eeab2039321fdd5a0033",
+    "raw/synthesis/m8_timing_summary.rpt": "6d6c5e4489b59364cc496ea27a7d801a64c5b6255fee36f8d24161483ff7bf43",
+    "raw/synthesis/m8_utilization.rpt": "220c2f5496046fe50e8201f4e1619b39d81b3b73b742683f75569f7e75f5ab98",
+    "raw/synthesis/source-before.json": "f974ffd93b6f2ff8484bc5bd7c0bfcd88e28f0419f15eca6237dd1fe9e53c2e3",
+    "raw/synthesis/vivado.log": "b50d52ded5060ca0c7b3dd37ddd8972807d5001bd803d3f1d888f6424a21d099",
+    "raw/implementation/m8_recheck_route_status.rpt": "dace7f2c90d49c42e4543186786dc9a99d8e9fcb9279b45e5080e8c4a897745d",
+    "raw/implementation/m8_recheck_timing.rpt": "f7ae52000ce23e029e0991675b0af6b302ff2dd3d322a147d3929d52ccdd301a",
+    "raw/implementation/m8_recheck_utilization.rpt": "9bd24cf9681e2717bc88fcb445c0cef0c14d13c1bbe0b2ba652bd81555cb6b61",
+    "raw/implementation/m8_route_status.rpt": "dace7f2c90d49c42e4543186786dc9a99d8e9fcb9279b45e5080e8c4a897745d",
+    "raw/implementation/m8_routed_timing.rpt": "452d7b0f61b0188b6ada2e6452bba27da364fe6923b1ca7a327c0c02a83e0243",
+    "raw/implementation/m8_routed_utilization.rpt": "69ace6ac79408fb83eb2b02996213693f3fd3012f3ca3a6e2a46cd7871686601",
+    "raw/implementation/recheck.log": "8a776582169b503394b1023e72e344deec005cc2d3deb22baa82f40721891dc1",
+    "raw/implementation/recheck_m8_mixed.tcl": "5097d20879cd6eb6505e6684f8725c843675e71bba78aa2e49cf5d4dd38722ab",
+    "raw/implementation/route_m8_mixed.tcl": "754fe2dbd3067aeca7c8d08d480b556ba1eb88a1436ca297239d7e7dc37e62a0",
+    "raw/implementation/vivado.log": "ddd0ca6195a290463a4e05614448265646b8f280fe44ddf43bd00243bfb6e845"
+  },
+  "checkpoints_sha256": {
+    "build/pl/20261126-m8-16x16-mixed/m8_synth.dcp": "9970fffa08bd965e57629d0cbd47c7f634ed285ffcf5023006ed8d730effc8b5",
+    "build/pl/20261126-m8-16x16-route/m8_routed.dcp": "9677f4a130a680f196162c54db330739a9f094bf89176329206cad25b42fc9cf"
+  }
+}

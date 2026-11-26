@@ -1,0 +1,52 @@
+{
+  "task": "P6-003",
+  "date": "2026-11-25",
+  "verification_completed": "2026-11-26",
+  "base_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "scope": "M5 HP0 projection DMA channel lifetime and CMA restart probe",
+  "board": "Navigator XC7Z020 ARMv7",
+  "kernel": "6.12.40-xilinx-g31626ef92ff1",
+  "boot_id": "c622ddd7-7168-4411-b47f-50fe833963d0",
+  "test_ids": ["T-DMA-01", "T-DMA-03", "T-DMA-04", "T-E2E-02"],
+  "requirements": ["M05-TM-001", "M05-ERR-002"],
+  "spec_sha256": {
+    "docs/spec/05_SHARED_MEMORY_DMA.md": "554001554f1e863e1a41f9892a518dacb51f512f6e583dcf829ec8b78bd444de",
+    "docs/spec/implementation/05_SHARED_MEMORY_DMA_IMPL.md": "6aac38a21a2332deb923e3cc963ee4d707a480114eab09696786968efefa9a6a"
+  },
+  "source_sha256": {
+    "ps/driver/asr_m6_joint_probe.c": "d4c949dbe5b1cbd4bcfbe7c8bf9b93cd5ac2f23ef7bb911807c541569dbb5b84",
+    "ps/driver/asr_projection_exec.c": "67433fe0c1c34b5d68ad9082084b4f250de736a847f4e4812df92b37ffda6630",
+    "ps/include/asr_projection_exec_uapi.h": "deeefd24a27ffa775bd2207806a415b5f7870fbb745201210c324a46ff5698df",
+    "tests/dma/board/p6_003_projection_cma.c": "4fb43f83ea0a445b9a1a94d3991815cf87da1c0237fbacaf48c145fff47626ec",
+    "tests/dma/board/run_p6_003_projection_cma.sh": "39df4635e7e239a47c5b3695e2ee60dd05a5a3afe2d0cd27fb201a796b1b40f3",
+    "tests/dma/board/run_p6_003_restart.sh": "ecdcccf31548fe012bd93f3c18d4d8d95a0fda2dd63cd5ebeb00a1aa6ba631a8",
+    "tests/dma/board/check_p6_003_restart.py": "8309b19e31fb089d4fb47764a4bcb3cb23f1dceba97746fc420f910fe16d63d5",
+    "tests/dma/board/test_check_p6_003_restart.py": "52619917c92f89d22003832cbfce108d33e6d4ea76a717a111d8dc44c97dfe4e"
+  },
+  "artifact_sha256": {
+    "baseline.ko": "d950d4831513681e7f9945b1ef3dd0303a3b99358f065603d1912511a371328b",
+    "asr_projection_exec.ko": "fec40e7af0fe673bf1adfaba09b6096c3f31a6f18e680131e9442dcbf74d2f30",
+    "projection_cma_ab03": "a3a6232499b80573ea526398439c2ac56b11f87028906763e3184476596c65f0",
+    "projection_cma_ab04": "7f4e7b68a708f98e4b46bff83d074f9bc49dc529f799d4301cc0b05896cc09ae",
+    "asr_projection_full_replay_vectors_generated.h": "3d39e65e2f604556e92a791ce488f16a1a8fe929f0471c3d52e0135d47f1d13c",
+    "joint_fpga": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "hybrid_model": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6",
+    "raw/board-evidence.tgz": "81452687fccf940973d8a1a8816d9d01ea792c1450ed0c16d8e19d7acc0fb763",
+    "raw/hybrid-restart-evidence.tgz": "47ea4acbcd3efdddaf366b6352b9824e442b1c018350d4eb110ca35b8e0701d3",
+    "raw/hybrid-maps-evidence.tgz": "9d042e1e5d1385ecb4e83a419962b7b947a8d9dded16ec0088ca6b33f909edd2",
+    "raw/board-generated.tgz": "2df4ab883f766fd847e524f4ccf87406c1edcaf50899c40b53748b3624718d2c"
+  },
+  "commands": [
+    {"command": "bash scripts/build/build_p6_002_projection_exec.sh <kernel-source> <kernel-output> <m6-generated> <board-generated> <vectors> <new-output>", "exit": 0, "log": "raw/module-build.log"},
+    {"command": "arm-cxx -x c -std=c11 -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O2 -Wall -Wextra -Werror -I. p6_003_projection_cma.c -o projection_cma", "exit": 0, "log": "raw/test-build-final.log"},
+    {"command": "sh measure-v3.sh /tmp/p6003-cma-reuse-ab02", "exit": 0, "log": "raw/board.log"},
+    {"command": "sh measure-v3.sh /tmp/p6003-cma-reuse-ab03", "exit": 0, "log": "raw/board-final.log"},
+    {"command": "arm-cxx -x c -std=c11 -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O2 -Wall -Wextra -Werror -I. -I<generated-vectors> p6_003_projection_cma.c -o projection_cma", "exit": 0, "log": "raw/test-build-generated.log"},
+    {"command": "sh measure-v3.sh /tmp/p6003-cma-reuse-ab04", "exit": 0, "log": "raw/board-generated.log"},
+    {"command": "sh run_p6_003_restart.sh /tmp/p6003-cma-hybrid /tmp/p6003-cma-hybrid-restart01 6", "exit": 0, "log": "raw/hybrid-restart-board.log"},
+    {"command": "python tests/dma/board/check_p6_003_restart.py build/p6003-cma-reuse/hybrid-verified", "exit": 1, "log": "raw/hybrid-restart-verification.json"},
+    {"command": "sh run_p6_003_restart_with_maps.sh /tmp/p6003-cma-hybrid /tmp/p6003-cma-hybrid-maps02 6", "exit": 0, "log": "raw/hybrid-maps-board.log"},
+    {"command": "python tests/dma/board/check_p6_003_restart.py build/p6003-cma-reuse/hybrid-maps-verified", "exit": 1, "log": "raw/hybrid-maps-verification.json"},
+    {"command": "python -m unittest discover -s tests/dma/board -p 'test_*.py'", "exit": 0, "log": "raw/host-unittest.log"}
+  ]
+}

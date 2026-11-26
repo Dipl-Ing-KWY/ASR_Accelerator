@@ -1,0 +1,48 @@
+{
+  "task_id": "P4-006",
+  "status": "PASS",
+  "deployable": false,
+  "host": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "snapshot": {
+    "git_head": null,
+    "note": "caller must bind the run to the frozen verification snapshot"
+  },
+  "inputs": {
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\manifest.json": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+    "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-005\\20261123-dual-projection\\raw\\capture_final.npz": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-005\\20261123-dual-projection\\logical_work_table.json": "35d9ee5ad25085cef89844393c5cc95dce6267ec4866d028f9ac4e2551b05067",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p1\\schedule.json": "f286655c4c089acb24abf1e50882140ed61d139d5874ba11059d040975dcc3f3",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p1\\input_packets.bin": "add1f6551ce19f1c0efb12319788a31a24447f2f4dd4f4dd05e4e0bd1aa4d8c0",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p1\\output_packets.bin": "394070a7485c727f6b007d8bd5ceb6f909238a8f0a91e9e4e9598694eb8b1fa0",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p2\\schedule.json": "82355c1b609c8bd8afc6e86c07d2025daadbf838c5d5a4421af8a899553d001a",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p2\\input_packets.bin": "78b5c36089c17c0774a2e95ae17900006b343b7b0dc41a452d483cac374c8c23",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p2\\output_packets.bin": "6ccc88901a5d4afb8de36620fc48a6ba33b644c0532cda0392a3babd6a8888ce"
+  },
+  "software": {
+    "out": {
+      "status": "PASS",
+      "work_count": 24,
+      "tx_packet_bytes_each": 77832,
+      "rx_golden_bytes_each": 1024,
+      "tx_bytes_compared": 1869312,
+      "rx_bytes_compared": 24576,
+      "copy_rows_compared": 384,
+      "golden_source": "P1-005 frozen capture plus original ONNX initializer; int64 direct-centered GEMM"
+    },
+    "ffn3": {
+      "status": "PASS",
+      "work_count": 24,
+      "tx_packet_bytes_each": 20488,
+      "rx_golden_bytes_each": 1024,
+      "tx_bytes_compared": 493056,
+      "rx_bytes_compared": 24576,
+      "copy_rows_compared": 384,
+      "golden_source": "P1-005 frozen capture plus original ONNX initializer; int64 direct-centered GEMM"
+    }
+  },
+  "outputs": {
+    "software_result.json": "9c0067119436c2be9a88093b8997b5c4e262438a1e0b73038070c994622025b0"
+  }
+}

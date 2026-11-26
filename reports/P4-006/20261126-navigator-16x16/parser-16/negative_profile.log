@@ -1,0 +1,26 @@
+FAIL: terminal line/field/order mismatch at 1
+FAIL: terminal line/field/order mismatch at 2
+FAIL: terminal line/field/order mismatch at 4
+FAIL: vector package/segment hash identity
+FAIL: DMA provider DT trace
+FAIL: fixture/M6 identity
+FAIL: case size/budget
+FAIL: M6 config identity
+FAIL: RX armed readback
+FAIL: M6 IRQ evidence
+FAIL: completion registers/counts
+FAIL: case size/budget
+FAIL: M6 config identity
+FAIL: RX armed readback
+FAIL: M6 IRQ evidence
+FAIL: completion registers/counts
+FAIL: case size/budget
+FAIL: M6 config identity
+FAIL: RX armed readback
+FAIL: case size/budget
+FAIL: M6 config identity
+FAIL: RX armed readback
+FAIL: M6 IRQ evidence
+FAIL: completion registers/counts
+FAIL: fixture reset feedback
+FAIL: fixture reset feedback

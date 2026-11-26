@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-25",
+  "board": "Navigator XC7Z020 ARMv7 Linux 6.12.40-xilinx-g31626ef92ff1",
+  "base_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "scope": "P6-002 fixed PCM profile and board comparison, deployable=false",
+  "requirements": [
+    "M04-FR-001",
+    "M04-FR-002",
+    "M04-FR-003",
+    "M05-FR-001"
+  ],
+  "submodules": [
+    "M4.S05",
+    "M4.S06",
+    "M5.S04",
+    "M5.S05"
+  ],
+  "test_status": {
+    "T-E2E-01 paced PCM comparison, baseline and optimized": "PASS",
+    "T-DMA-01 numeric projection, real completions, 32 compiled C helper boundary mutations": "PASS",
+    "board host checker fixtures (28)": "PASS",
+    "pure MAC active and DDR service time": "NOT_RUN (no independent counters in locked bitstream)",
+    "long physical mic concurrent load": "NOT_RUN"
+  },
+  "locked_inputs": {
+    "pcm32le": "638c4e0da29fdb68b4acf4a89cf2fcb8cf6f823d9e0b567c33bedec103793607",
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "model.offline.onnx": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6",
+    "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+    "asr-navigator-joint-probe.bin": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "p4_005_projection_full_replay_v1.bin": "7b4e0a0ad7f684c224a76491d2f99d2a689c3b489a4c46866f69e96875c1a963"
+  },
+  "ort_intraop_threads": 2,
+  "spec_sha256": {
+    "docs/spec/00_INTERFACE_CONTRACT.md": "fdd2bb210c6e7ee5cb9081c3e3dd59ecd789882e6e45bd4d9b6deef06523c936",
+    "docs/spec/04_ASR_RUNTIME.md": "9b7e64415ff486824afb8e3cb1b635b13cd5fd78303fc2f43b3d712f881de731",
+    "docs/spec/05_SHARED_MEMORY_DMA.md": "554001554f1e863e1a41f9892a518dacb51f512f6e583dcf829ec8b78bd444de",
+    "docs/spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md": "05c58a5dcab15d71e97eca2751125b443c5e175ceb0ed75677cff5ea92a3796f"
+  },
+  "source_sha256": {
+    "ps/driver/asr_m6_joint_probe.c": "35146f497ff5ff3763da7f68a0f47dbb9ada6c0dc7461f2471ef3d9b2b9609df",
+    "ps/driver/asr_projection_exec.c": "67433fe0c1c34b5d68ad9082084b4f250de736a847f4e4812df92b37ffda6630",
+    "ps/ort_custom_op/fixed_projection_op.cc": "dfd2b9529b0a812c701de8f76e65036682e007caf159f02e8e24d9b9df42c577",
+    "ps/pl_hal/linux_projection_backend.cc": "5e8223f06b18cac8f96f39d41ca90f7e4060fa44a40db535ee8827caa96ed9dc",
+    "scripts/benchmark/run_p6_002_navigator_hybrid.ps1": "5bf3df26b3287dcf264b5af3a558112e9486ebd3e1a7a08b78b4a4e49ffaa5f7",
+    "scripts/build/build_p6_002_navigator_runtime.ps1": "1b3a2a63e9c08701b8040e5400db6d4f3ed63e544ce2af3588e3c4ac3c5a5780",
+    "tests/dma/board/check_p6_002_hybrid_profile.py": "101b4e0c2af2a0d50c3e7b6a13b30e8be25aebe6baded350469bdc7f19d118cb",
+    "tests/dma/board/check_p6_002_guard_ranges.py": "7f0c3086e5545617b145432183f55a576defe64d6f4087245fa430d72e47b6fa",
+    "tests/dma/board/test_check_p6_002_guard_ranges.py": "3642d3b3f083ff942736accb181a75176bd56c08e55fbbbc007c18cd6fc7959b",
+    "tests/dma/board/test_check_p6_002_hybrid_profile.py": "00bb321ca89129b2d1bd8c55b9a1218cba0761ffc60120c388b772120bfda7f8",
+    "tests/dma/board/run_p6_002_hybrid_comparison.sh": "ae79037154d65e15d70ac1e930973640beacde83ef821b6cbb720bab923b92d5"
+  },
+  "artifact_sha256": {
+    "build/board/p6002-prof-baseline02/asr_m6_joint_probe.c": "47c110ebf14c0a03107467dd9d5c996df65511aa35aec6b9bb2e339f258f83c6",
+    "build/board/p6002-prof-baseline02/asr_projection_exec.ko": "512efc7652b279c350c60a7eb919f6f83a9eb32c42436aea34cbae5c131b1f57",
+    "build/board/p6002-prof-optimized02/asr_m6_joint_probe.c": "35146f497ff5ff3763da7f68a0f47dbb9ada6c0dc7461f2471ef3d9b2b9609df",
+    "build/board/p6002-prof-optimized02/asr_projection_exec.ko": "d950d4831513681e7f9945b1ef3dd0303a3b99358f065603d1912511a371328b",
+    "build/arm/p6002-hybrid-profile01/asr-sherpa-hybrid": "9a8f71409b49cddb4d000916e5456948cc00ce52cc9625e85cce86a5495a052a",
+    "build/arm/p6002-hybrid-profile01/mic-live-stream": "62ce620edc5614d67cb3869f18986e5619cf806d867fc5dc4e9ec9280ee7f1f8",
+    "build/arm/p6002-hybrid-profile01/p6-002-projection-numeric": "dfefe06330e4d93f0de19a43ada3665bf53dc02d9bc62363f7913e50a8ae2310"
+  },
+  "evidence_sha256": {
+    "raw/SHA256SUMS": "6bfb031d3920c55395efb8030416bd48a435699cdfd421ee94671a8929a24cf3",
+    "raw/build.log": "a08fbb6bf44f9b7a0a722f00794fafbcd0e1c5c7e906927eb8ab815c65f0b09d",
+    "raw/runtime-stage.log": "21e7a06ddd5bf36dbb3bc83723f2e58e64f838eaea7901061ad28381c95835a3",
+    "raw/paired-summary.log": "c12dfaf791b9ed3dbb8ba165274aac34903857d70d4f064a09e8c6e2b6d14d89",
+    "raw/board-final.log": "df7bbc247e3bc8a036348707035d19ee4d6ce8f6780c05db4dc5f5d60b7f8cfd",
+    "raw/guard-mock.log": "80a3a874dee5e29c2ca31472a6f4d8d46d8237bb242071d262fa6c83872b7b72",
+    "raw/guard-mock.c": "b8d786133d395e90a6b15c75e23f2d0ffb30ca368fe6937f488c3096e3398417",
+    "raw/baseline/numeric.log": "39174273eea02b9c69beb23b6c9dde63dad763d45f51c8f2f7b112998a49db8a",
+    "raw/baseline/benchmark.log": "2a86d7a08fcd0a23bd04036777596232dac9437f46a4e48331fbb52f3c401c63",
+    "raw/baseline/kbuild.log": "90072f6929ae08246c4766f933dc8e142b7522230760d8f1509e6bf705122a0a",
+    "raw/baseline/evidence.tgz": "0545801c4cc6928c9fcba92862689b56cd0713ed7caf8a83e5696aa4305e9962",
+    "raw/baseline/profile.json": "313735ec66b6a1e0f9a44484eeaeefcb1601fa049694e267b35e9a5f9d534d22",
+    "raw/baseline/target/hybrid/kernel.log": "67a6293ea521162f69500e8f1a246d91b33b2ff5e6286c33000d9739a4a0cd8f",
+    "raw/baseline/target/hybrid/irq-before.txt": "1f383276f65d9094f77d088d2e01559c0e4ad3b5ba3a1fca4e96be8f686415df",
+    "raw/baseline/target/hybrid/irq-after.txt": "40b118d61ee86198b26b4d9de199108ffb9e9c9cc69564b3c69b7519a21ee465",
+    "raw/baseline/target/cpu/results.jsonl": "96af51d34ef67de6d0cf71f6986205def8c9e7a8fd0bf94202cb91b90149ef64",
+    "raw/baseline/target/hybrid/results.jsonl": "47e7e78f27bb674a27005203cca5c37d191a3d26fb96d18af62dff2aa015635d",
+    "raw/optimized/numeric.log": "ef8097673a90ec7a514730a9e04f4b6f92897ff1bf4aaecd5a95bdf9756d676c",
+    "raw/optimized/benchmark.log": "2a86d7a08fcd0a23bd04036777596232dac9437f46a4e48331fbb52f3c401c63",
+    "raw/optimized/kbuild.log": "92875f3a9e7d50a48e76543894fce9036a6c67517e787d2c87740f385cfd16aa",
+    "raw/optimized/evidence.tgz": "656c94f9878b879010c6e6d2fa122dc4c690c967aac4531217ea419c99950cce",
+    "raw/optimized/profile.json": "82b5992a66985128a213dfb8672230d49c0a7344beb3b8636ba03f80d43e994f",
+    "raw/optimized/target/hybrid/kernel.log": "324d6366cf3888e4f6be2dc9d84b4244e84ae795a438ca52908151e9587e9983",
+    "raw/optimized/target/hybrid/irq-before.txt": "8230d995384b1ad63489d6356954e46985a13ec00e4e4a7f32fcbeae7476b384",
+    "raw/optimized/target/hybrid/irq-after.txt": "e81d3fdb604496cb3c63993313eb1cd912aa2bb90839ba7dbbbc71469bd69ac0",
+    "raw/optimized/target/cpu/results.jsonl": "c71da87f740e4881b8d1e5cf502f3e5d9f247247b06d4c020047ec3cd1b2dc56",
+    "raw/optimized/target/hybrid/results.jsonl": "e7d77bdf43d3d881fcff79f71114e665e3a85d17831a1debbe9899f37416e88a"
+  },
+  "commands_exit_0": [
+    "scripts/build/build_p6_002_navigator_runtime.ps1 -RunId p6002-hybrid-profile01",
+    "make -C <locked-linux-xlnx-source> O=<locked-kernel-output> ARCH=arm CROSS_COMPILE=arm-amd-linux-gnueabi- M=<new-output> W=1 modules",
+    "./p6-002-projection-numeric /lib/firmware/asr/p4_005_projection_full_replay_v1.bin",
+    "ASR_PROFILE_PROJECTION=1 sh /tmp/asr_p6002_profile01/run_p6_002_hybrid_comparison.sh /tmp/asr_p6002_profile_baseline 2",
+    "ASR_PROFILE_PROJECTION=1 sh /tmp/asr_p6002_profile01/run_p6_002_hybrid_comparison.sh /tmp/asr_p6002_profile_optimized 2",
+    "python tests/dma/board/check_p6_002_hybrid_profile.py reports/P6-002/20261125-navigator-hybrid-profile/raw/baseline/target",
+    "python tests/dma/board/check_p6_002_hybrid_profile.py reports/P6-002/20261125-navigator-hybrid-profile/raw/optimized/target",
+    "gcc -std=c11 -Wall -Wextra -Werror -O2 guard_mock.c -o guard-mock (Ubuntu VM), ./guard-mock",
+    "python -m unittest discover -s tests/dma/board -p test_*.py"
+  ]
+}

@@ -6,7 +6,10 @@ module systolic_array #(
     parameter integer M_ROWS = 4,
     parameter integer N_COLS = 4,
     parameter integer ACC_WIDTH = 32,
-    parameter DSP_MAPPING = "no"
+    parameter DSP_MAPPING = "no",
+    // -1 preserves the legacy all-PE DSP_MAPPING behavior. Otherwise the
+    // first DSP_ROWS physical rows use DSPs and remaining rows use LUT logic.
+    parameter integer DSP_ROWS = -1
 ) (
     input wire logic clk,
     input wire logic rst_compute,
@@ -21,7 +24,9 @@ module systolic_array #(
 );
     generate if (M_ROWS == 1 && N_COLS == 1) begin : scalar_array
         logic signed [ACC_WIDTH-1:0] acc_q;
-        (* use_dsp = DSP_MAPPING *) logic signed [17:0] product;
+        localparam PE_USE_DSP = (DSP_ROWS < 0) ? DSP_MAPPING :
+                                ((DSP_ROWS > 0) ? "yes" : "no");
+        (* use_dsp = PE_USE_DSP *) logic signed [17:0] product;
         assign product = $signed(in_a[8:0]) * $signed(in_b[8:0]);
         assign accumulators = acc_q;
         always_ff @(posedge clk) begin
@@ -64,7 +69,9 @@ module systolic_array #(
             for (n = 0; n < N_COLS; n = n + 1) begin : cols
                 logic signed [8:0] a_in, b_in;
                 logic av_in, bv_in;
-                (* use_dsp = DSP_MAPPING *) logic signed [17:0] product;
+                localparam PE_USE_DSP = (DSP_ROWS < 0) ? DSP_MAPPING :
+                                        ((m < DSP_ROWS) ? "yes" : "no");
+                (* use_dsp = PE_USE_DSP *) logic signed [17:0] product;
                 if (n == 0) begin : first_col
                     assign a_in = skew_a[m];
                     assign av_in = skew_av[m];

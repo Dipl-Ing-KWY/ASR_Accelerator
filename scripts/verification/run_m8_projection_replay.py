@@ -101,6 +101,10 @@ def main():
     for arg in ("table", "capture", "model", "output-dir"):
         p.add_argument("--" + arg, type=Path, required=True)
     p.add_argument("--full", action="store_true")
+    p.add_argument("--rows", type=int, help="override the physical M tile for this replay")
+    p.add_argument("--cols", type=int, help="override the physical N tile for this replay")
+    p.add_argument("--dsp-rows", type=int, help="optional synthesis-only DSP_ROWS override")
+    p.add_argument("--steady", action="store_true", help="remove directed input/output stalls for cycle measurement")
     args = p.parse_args()
     out = args.output_dir
     if out.exists() and any(out.iterdir()):
@@ -110,7 +114,14 @@ def main():
     reference = json.loads(REFERENCE_CONFIG.read_text(encoding="utf-8"))
     config = json.loads(SIMULATION_PROFILE.read_text(encoding="utf-8"))
     blocks = validate(table, reference, config)
-    rows, cols = table["profile"]["rows"], table["profile"]["cols"]
+    # The work table records a logical schedule for its original physical
+    # profile.  An explicit override re-tiles the same frozen tensors without
+    # trusting that schedule, so candidate array shapes are independently
+    # enumerated from the matrix dimensions below.
+    rows = args.rows if args.rows is not None else table["profile"]["rows"]
+    cols = args.cols if args.cols is not None else table["profile"]["cols"]
+    if rows <= 0 or cols <= 0:
+        raise ValueError("rows and cols must be positive")
     if (
         hashlib.sha256(args.model.read_bytes()).hexdigest()
         != table["source_model_sha256"]
@@ -144,9 +155,24 @@ def main():
             raise ValueError("capture/oracle mismatch")
         operands.append((a.reshape(m, k), int(za), b, oracle.reshape(m, n)))
     # Alternate nodes; repeat first /out tile after FFN without reset.
-    works = blocks[0]["works"]
-    if any(len(block["works"]) != len(works) for block in blocks):
-        raise ValueError("incompatible work counts")
+    retiles = []
+    use_candidate_tiles = args.rows is not None or args.cols is not None
+    for block in blocks:
+        if not use_candidate_tiles:
+            retiles.append(block["works"])
+            continue
+        m, n = block["gemm"]["m"], block["gemm"]["n"]
+        if m % rows or n % cols:
+            raise ValueError("candidate tile does not divide real output shape")
+        retiles.append([
+            {"work_id": wi, "m0": mi, "n0": ni}
+            for wi, (mi, ni) in enumerate(
+                ((mi, ni) for mi in range(0, m, rows) for ni in range(0, n, cols))
+            )
+        ])
+    if len(retiles[0]) != len(retiles[1]):
+        raise ValueError("incompatible re-tiled work counts")
+    works = retiles[0]
     corners = {
         (0, 0),
         (0, blocks[0]["gemm"]["n"] - cols),
@@ -164,7 +190,7 @@ def main():
         f.write(f"{len(schedule)}\n")
         for bi, wi in schedule:
             block = blocks[bi]
-            w = block["works"][wi]
+            w = retiles[bi][wi]
             a, za, b, oracle = operands[bi]
             m, n = w["m0"], w["n0"]
             tag = bi * len(works) + w["work_id"]
@@ -191,17 +217,19 @@ def main():
     ]
     profile = table["profile"]
     params = {
-        "M_ROWS": "rows",
-        "N_COLS": "cols",
+        "M_ROWS": rows,
+        "N_COLS": cols,
         "MAX_SLICE_K": "max_slice_k",
         "MAX_TOTAL_K": "max_total_k",
         "ACC_WIDTH": "acc_width",
     }
     cmd = [iverilog, "-g2012", "-s", "tb_projection_replay"]
     cmd += [
-        f"-Ptb_projection_replay.{param}={profile[field]}"
-        for param, field in params.items()
+        f"-Ptb_projection_replay.{param}={value if isinstance(value, int) else profile[value]}"
+        for param, value in params.items()
     ]
+    if args.dsp_rows is not None:
+        cmd.append(f"-Ptb_projection_replay.DSP_ROWS={args.dsp_rows}")
     cmd += ["-o", str(exe)] + [str(source) for source in sources]
     compile_run = subprocess.run(
         cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
@@ -211,6 +239,8 @@ def main():
         raise RuntimeError("RTL compile failed")
     compile_command = cmd
     cmd = [vvp, str(exe), "+STIM=" + str(stim.resolve()).replace("\\", "/")]
+    if args.steady:
+        cmd.append("+STEADY")
     run = subprocess.run(
         cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
     )
@@ -223,7 +253,14 @@ def main():
     result = {
         "status": "PASS",
         "schedule_count": len(schedule),
+        "tile_shape": [rows, cols],
+        "candidate_parameter_overrides": {
+            "M_ROWS": rows,
+            "N_COLS": cols,
+            **({"DSP_ROWS": args.dsp_rows} if args.dsp_rows is not None else {}),
+        },
         "full": args.full,
+        "steady": args.steady,
         "scope": "logical M8 only; no DMA or ROM",
         "inputs": {
             str(p): hashlib.sha256(p.read_bytes()).hexdigest()

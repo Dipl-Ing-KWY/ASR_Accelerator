@@ -96,6 +96,7 @@ std::uint32_t projection_id(Projection projection)
     switch (projection) {
     case Projection::out: return ASR_STAGING_PROJECTION_OUT;
     case Projection::ffn3: return ASR_STAGING_PROJECTION_FFN3;
+    case Projection::ffn3_next: break;
     }
     throw std::invalid_argument("invalid fixed projection");
 }

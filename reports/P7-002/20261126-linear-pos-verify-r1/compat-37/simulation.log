@@ -1,0 +1,18 @@
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_ffn_batch.sv:135: $readmemh(D:\Github_Project\ASR_Accelerator\reports\P7-002\20261126-linear-pos-verify-r1\compat-37\packet.hex): Not enough words in the file for the requested range [0:999999].
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_ffn_batch.sv:135: $readmemh(D:\Github_Project\ASR_Accelerator\reports\P7-002\20261126-linear-pos-verify-r1\compat-37\gold.hex): Not enough words in the file for the requested range [0:999999].
+CASE block=1 work=0 tag=900 input=38920 output=256
+CASE block=2 work=0 tag=901 input=10248 output=256
+CASE block=4 work=0 tag=902 input=6152 output=256
+CASE block=6 work=0 tag=903 input=9224 output=256
+CASE block=10 work=0 tag=904 input=9224 output=256
+CASE block=12 work=0 tag=905 input=9224 output=128
+CASE block=16 work=0 tag=906 input=8200 output=256
+CASE block=18 work=0 tag=907 input=12296 output=256
+CASE block=22 work=0 tag=908 input=12296 output=256
+CASE block=24 work=0 tag=909 input=12296 output=128
+CASE block=28 work=0 tag=910 input=15368 output=256
+CASE block=32 work=0 tag=911 input=15368 output=256
+CASE block=34 work=0 tag=912 input=15368 output=128
+CASE block=3 work=0 tag=913 input=10248 output=256
+PASS FFN batch M6/M7/M8 representative cases=14
+D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_ffn_batch.sv:154: $finish called at 407210000 (1ps)

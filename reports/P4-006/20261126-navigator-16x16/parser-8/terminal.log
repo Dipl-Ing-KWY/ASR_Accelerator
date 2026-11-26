@@ -1,0 +1,6 @@
+ASR_P4_005_REPLAY fixture_20261125 OUT block=1 shape=1 work=0 in=38920 out=256 actual=256 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+ASR_P4_005_REPLAY fixture_20261125 FFN3 block=2 shape=1 work=0 in=10248 out=256 actual=256 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+ASR_P4_005_REPLAY fixture_20261125 ABORT projection=ffn3 armed=1 start=1 tx_issued=0 aborted=1 halted=1 local_reset=1 poison=1 pass=1
+ASR_P4_005_REPLAY fixture_20261125 RETRY projection=ffn3 block=2 shape=1 work=0 in=10248 out=256 actual=256 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+ASR_P4_005_REPLAY fixture_20261125 FINAL_STOP halted=1 local_reset=1 callbacks_drained=1 buffers_freed=1 pass=1
+ASR_P4_005_REPLAY fixture_20261125 PASS

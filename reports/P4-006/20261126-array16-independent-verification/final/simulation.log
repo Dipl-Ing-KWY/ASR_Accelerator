@@ -1,0 +1,5 @@
+ERROR: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:123: $value$plusargs's second argument must be a variable, found a vpiMemoryWord.
+ERROR: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:124: $value$plusargs's second argument must be a variable, found a vpiMemoryWord.
+ERROR: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:125: $value$plusargs's second argument must be a variable, found a vpiMemoryWord.
+ERROR: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:126: $value$plusargs's second argument must be a variable, found a vpiMemoryWord.
+ERROR: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:127: $value$plusargs's second argument must be a variable, found a vpiMemoryWord.

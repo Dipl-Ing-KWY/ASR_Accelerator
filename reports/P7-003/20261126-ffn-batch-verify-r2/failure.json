@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "error": "RTL compile failed",
+  "task_id": "P7-003",
+  "verified_code_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "spec_versions": {
+    "docs/spec/implementation/M3_FFN_BATCH_CANDIDATE.md": "9925d9a554ce4b571403b1ea26592353d9f48c264df6eb7ae1044178fcad630f",
+    "docs/spec/implementation/M6_P4_004_PROJECTION_CORE.md": "94262395c258ab921d1df931167ec8c1d789a3984e6e120dcabadfedd2ffde1e",
+    "docs/spec/implementation/M7_8X8_RESULT_TX.md": "5d2bbe4e532b8036b91002d67eaab512a14d6c4c8bbaf581e39988137a3989e0",
+    "docs/spec/implementation/M8_SYSTOLIC_PROTOTYPE.md": "a07db54447ca65356c59194710888167319ea34b18ca41481ee367420e09faa6",
+    "docs/verification/TEST_PLAN.md": "307f51a9a06a04499849dceb2d98248860187c22af0aa2f757728cf1c9bfb806"
+  },
+  "commands": []
+}

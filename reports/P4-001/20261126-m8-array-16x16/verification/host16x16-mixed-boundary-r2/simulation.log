@@ -1,0 +1,5 @@
+VECTOR q=0 A0=23 B0=-45 Za=97
+VECTOR q=1 A0=40 B0=-34 Za=97
+VECTOR q=2 A0=57 B0=-23 Za=97
+FATAL: pl/tb/compute/tb_m8_16x16_boundary.sv:108: tail result mismatch idx=132 row=12 col=0 got=-9724 expected=x
+       Time: 1805000  Scope: tb_m8_16x16_boundary.drain_results

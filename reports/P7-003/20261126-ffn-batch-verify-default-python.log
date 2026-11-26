@@ -1,0 +1,8 @@
+COMMAND: python scripts/verification/check_ffn_batch.py --candidate-dir build/tests/ffn-batch-candidate-r2 --output-dir reports/P7-003/20261126-ffn-batch-verify-r2
+EXIT_CODE: 1
+OUTPUT:
+Traceback (most recent call last):
+  File "scripts/verification/check_ffn_batch.py", line 16, in <module>
+    import onnx
+ModuleNotFoundError: No module named 'onnx'
+Disposition: environment probe only; rerun with build/host/m3_pc_venv/Scripts/python.exe

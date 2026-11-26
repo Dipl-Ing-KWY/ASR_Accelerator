@@ -1,0 +1,8 @@
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\m7_projection_feed.sv:26: syntax error
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\m7_projection_feed.sv:26: error: invalid module item.
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\tile_ram.sv:12: syntax error
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\tile_ram.sv:12: error: invalid module item.
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\operand_reader.sv:12: syntax error
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\operand_reader.sv:12: error: invalid module item.
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\m7_projection_work.sv:22: syntax error
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\m7_projection_work.sv:22: error: invalid module item.

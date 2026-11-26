@@ -114,6 +114,14 @@ M1 的采集顶层位于 `pl/rtl/audio/audio_capture_top.sv`。M2 的组合入�
 | M3.S06 | `scripts/model_preparation/reference_pack.py` | 字节布局及 pack/unpack oracle |
 | M3.S07 | `scripts/model_preparation/validate_bundle.py`；`scripts/model_preparation/publish_bundle.py` | 联合校验、同源生成与发布 |
 
+第三个固定投影候选由 [prepare_third_projection.py](../scripts/model_preparation/prepare_third_projection.py) 生成实验 ONNX、工作表及参考包，使用既有 8×8 数据通路。[候选规格](spec/implementation/M3_THIRD_PROJECTION_CANDIDATE.md) · [离线验收](../reports/P7-002/20261126-third-projection/summary.md)
+
+37 节点候选由 [prepare_ffn_batch.py](../scripts/model_preparation/prepare_ffn_batch.py) 从固定图生成改图、HAL 和 M6 工作表。数值与工作包独立检查入口为 [check_ffn_batch.py](../scripts/verification/check_ffn_batch.py)。[批量规格](spec/implementation/M3_FFN_BATCH_CANDIDATE.md) · [验证结果](../reports/P7-002/20261126-ffn-batch/summary.md)
+
+同一批量入口使用 `--expanded` 时增加容量内的 FFN 输入投影和顶层投影，共 161 个节点。[扩展结果](../reports/P7-002/20261126-expanded-gemm/summary.md)
+
+`--linear-pos` 在 161 节点候选上追加全部容量内的位置投影，共 173 个节点。[位置投影验收](../reports/P7-002/20261126-linear-pos-gemm/summary.md)
+
 ### 3.4 M4 — ASR 运行时
 
 [实现规格](spec/implementation/04_ASR_RUNTIME_IMPL.md) · 任务：P1-003/004/005；P5；P6。验证开发位置：`tests/ps_only/runtime/`、`tests/ps_only/custom_op/`、`tests/end_to_end/`。P1-003 最小注册验证使用 `tests/ps_only/runtime/custom_op/`；固定依赖与跨编译入口见[复跑说明](verification/P1_003_RUNTIME_SMOKE.md)。
@@ -171,6 +179,8 @@ P2-004 的有限采集控制使用 `ps/driver/asr_mic_finite_session.c/.h`，复
 
 HAL 使用 `ps/pl_hal/Makefile` 生成用户态静态库。构建时从发布包生成 HAL 和内核两张表，分别为 `hal_projection_tables.inc` 与 `asr_kernel_projection_tables.inc`，保存在 `build/`。[固定提交合同](spec/implementation/M5_P3_002_FIXED_SUBMIT.md) · [同源表生成器](../scripts/model_preparation/generate_hal_projection_tables.py)
 
+领航者固定投影板测使用 `ps/driver/asr_projection_exec.c`、`ps/include/asr_projection_exec_uapi.h` 和 `ps/pl_hal/linux_projection_backend.cc`，调用 HP0 上的 GEMM，范围为诊断配置的两处固定投影。板端及主机验收入口位于 `tests/dma/board/`。[HYBRID 配对板测流程](verification/NAVIGATOR_HYBRID.md)
+
 ### 3.6 M6 — 加速器控制
 
 [实现规格](spec/implementation/06_ACCELERATOR_CONTROL_IMPL.md) · 任务：P3-003；P4-004。验证开发位置：`pl/tb/control/`、`pl/tb/integration/`。
@@ -210,6 +220,10 @@ P4-005 系统壳复用 `navigator_m6_joint_top.v` 与 `navigator_m6_joint_probe.
 
 [实现规格](spec/implementation/08_COMPUTE_ENGINE_IMPL.md) · 任务：P4-001/002。验证开发位置：`pl/tb/compute/`、`pl/tb/integration/`。
 
+16×16 混合 DSP/LUT 映射实验沿用 M8 RTL，通过 `DSP_ROWS` 选择 DSP 行数。[16×16 候选规格](spec/implementation/M8_16X16_ARRAY_CANDIDATE.md) · [性能评估](../reports/P4-001/20261126-m8-array-16x16/summary.md)
+
+Navigator 16×16 双投影候选由 [M3 生成入口](../scripts/model_preparation/prepare_navigator_16x16.py) 生成改图、路由表和控制 ROM，通过 [独立回放](../scripts/verification/run_navigator_16x16_replay.py) 检查软件参考和联合 RTL。板级 17 位 BTT 参数与验收顺序见 [16×16 回放合同](spec/implementation/M5_NAVIGATOR_16X16_REPLAY_CANDIDATE.md)。
+
 输出驻留原型由 `pl/rtl/compute/compute_engine_top.sv` 负责分片上下文、输入校验和结果响应，`pl/rtl/compute/systolic_array.sv` 负责错拍、PE 乘加和提交。独立验证位于 `pl/tb/compute/tb_systolic.sv`，复跑入口为 `scripts/verification/run_m8_systolic_tests.py`。[原型规格](spec/implementation/M8_SYSTOLIC_PROTOTYPE.md)
 
 JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/compute/`，板测约束在 `pl/constraints/`，构建与采集入口分别在 `scripts/build/`、`scripts/verification/`。[JTAG 复跑与适用范围](verification/PL_BOARD_SMOKE.md)
@@ -240,6 +254,8 @@ JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/comp
 | `pl/rtl/top/`、`pl/bd/`、`pl/ip/` | P3/P4 系统集成 | 自定义连接、厂商 IP 源配置、HP/GP/时钟复位的职责分开 |
 | `pl/constraints/board/`、`pl/constraints/timing/` | 板级/时序集成 | 来源、器件/板 revision、约束理由可追溯，实际值待核对 |
 | `ps/driver/dts/` | M5 与板级集成 | Linux 硬件描述，与 BD 地址/中断/IP 身份匹配 |
+| `pl/rtl/integration/navigator_audio_mic_*.{sv,v}`、`pl/constraints/navigator_audio_mic.xdc` | M1/M5 板级集成 | ES8388 到 Audio SG 的有限录音验证配置 |
+| `ps/driver/asr_mic_live_probe.c`、`ps/app/audio/mic_live_cpu_only.cc` | M5 与 M2/M4 板级集成 | 一次性 SG 采集和 `CPU_ONLY` 流式验证，板测入口在 `tests/dma/board/` |
 | `configs/` | 对应配置责任方；集成任务协调组合 | 板级身份/工具链/运行/验证输入，不复制接口常量 |
 | `configs/model_preparation/fixed_source.json` | M3.S01 | 固定原模型发行资产、来源身份和文件 SHA-256 |
 | `configs/verification/p1_pc_baseline.json` | P1 主机验证 | 原模型的 PC 波形/尾处理与 FLEURS 小样本清单 |

@@ -1,0 +1,37 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <1>;
+            audio_dma: dma@40410000 {
+                compatible = "xlnx,axi-dma-1.00.a";
+                reg = <0x40410000 0x10000>;
+                interrupt-parent = <&intc>;
+                clocks = <&clkc 15>, <&clkc 15>, <&clkc 15>;
+                clock-names = "m_axi_sg_aclk", "m_axi_s2mm_aclk", "s_axi_lite_aclk";
+                #dma-cells = <1>;
+                xlnx,addrwidth = <32>;
+                xlnx,sg-length-width = <16>;
+                xlnx,include-sg;
+                dma-channel-s2mm {
+                    compatible = "xlnx,axi-dma-s2mm-channel";
+                    interrupts = <0 32 4>;
+                    xlnx,datawidth = <32>;
+                    /* Expire before the next sample starts a new packet. */
+                    xlnx,irq-delay = /bits/ 8 <1>;
+                    dma-channels = <1>;
+                };
+            };
+            asr-mic-live@43c20000 {
+                compatible = "asr,navigator-mic-live-v1";
+                reg = <0x43c20000 0x10000>;
+                dmas = <&audio_dma 1>;
+                dma-names = "s2mm";
+            };
+        };
+    };
+};

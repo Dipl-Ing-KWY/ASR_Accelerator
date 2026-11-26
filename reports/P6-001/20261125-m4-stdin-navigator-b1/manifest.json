@@ -1,0 +1,81 @@
+{
+  "task": "P6-001",
+  "submodules": [
+    "M4.S04",
+    "M4.S06"
+  ],
+  "tests": [
+    "T-RUNTIME-02"
+  ],
+  "status": "PASS physical board CPU_ONLY recorded-speech stdin subset",
+  "deployable": false,
+  "sources": {
+    "ps/app/runtime/sherpa_file_main.cc": "d8fb49d789388ff00511f1175b60b447b4d6b0a646be965e6a58778d40c11664",
+    "scripts/benchmark/p1_004_board_uart.ps1": "2d2184aa0d95cb6a7d6dc3783eec74f59b2de0fd673c97deca90664630ef40e6"
+  },
+  "transfer_archive_sha256": "af547c1043214fa6cfcba3fbb59977a79aa64e9ccb7328acb721aeeb413434d0",
+  "arm_binary_sha256": "18952c3472efd69d6fcc5d4b1ff01474760b79b6e699099c4fa23b4703ae2b3e",
+  "waveform_sha256": "01ff703d9fe09d439ec8959ffbdc5e70d254ba89c5f2a3815e31a7dca8d24ec9",
+  "prior_arm_snapshot_sha256": "d7a831b75237c83451de0fd9a48f366193328aeac0346a7b1c6ac20b59caf99f",
+  "commands": [
+    {
+      "environment": "COM3 read-only identity and mount checks",
+      "command": "scripts/benchmark/p1_004_board_uart.ps1 -Action Run -Port COM3 (preflight and device checks)",
+      "evidence": "raw/preflight.log",
+      "exit_code": 0
+    },
+    {
+      "environment": "COM3 preflight SHA-256",
+      "command": "scripts/benchmark/p1_004_board_uart.ps1 -Action Run -Port COM3 (model, tokens and libraries sha256sum)",
+      "evidence": "raw/preflight-extra.log",
+      "exit_code": 0
+    },
+    {
+      "environment": "COM3 raw upload",
+      "command": "scripts/benchmark/p1_004_board_uart.ps1 -Action Send -Port COM3 -LocalFile build/arm/m4-stream-arm02/board/stroke01.tgz -RemoteFile /tmp/asr_m4_stream_01.tgz",
+      "evidence": "raw/uart-upload.log",
+      "exit_code": 0
+    },
+    {
+      "environment": "Navigator armv7l Linux board",
+      "command": "mkdir /tmp/asr_m4_stream_01; tar -xzf /tmp/asr_m4_stream_01.tgz -C /tmp/asr_m4_stream_01; chmod u+x /tmp/asr_m4_stream_01/asr-sherpa-file; sh /tmp/asr_m4_stream_01/run_stream_smoke.sh",
+      "evidence": "raw/board-run.log",
+      "exit_code": 0
+    },
+    {
+      "environment": "COM3 raw download",
+      "command": "scripts/benchmark/p1_004_board_uart.ps1 -Action Receive -Port COM3 -RemoteFile /tmp/asr_m4_stream_01/evidence.tgz",
+      "evidence": "raw/uart-download.log",
+      "exit_code": 0
+    },
+    {
+      "environment": "Windows Python independent JSONL and hash check",
+      "command": "python build/arm/m4-stream-arm02/board/check_stream_smoke.py",
+      "evidence": "raw/results.json",
+      "exit_code": 0
+    }
+  ],
+  "raw": {
+    "raw/board-evidence.tgz": "9c37a8697d03c4478f4b7efdd2c2610f30724a63f8402bc21efc6b026d0eb4c1",
+    "raw/board-run.log": "ffc240ae6fb80e0adaef7b7e0e2c301efdece032ae21ae0f3146b210a7272f5c",
+    "raw/check_stream_smoke.py": "882024cf3c7643ad90015cac91f5f63e1adf716da5a52485873d5a59610eb35f",
+    "raw/phase1.dd": "1587d89ef384f6ceba660244b1fa0ba6acb9e0084d7008ad612b23f1f74144a9",
+    "raw/phase1.jsonl": "17ce8eb441b96438dd11548aef2df9835d1ee54773ca18bd1cd52a8d72aadf6f",
+    "raw/phase2.dd": "cd52fb8a02fc88b3afd6f61da829cfaa61d18e732e80eb884cb8457a5c8b6e65",
+    "raw/phase2.jsonl": "ec7c1f6bb4e626636bfceca10d4ea92f65c35e52431f5dff6c0d868badfb6025",
+    "raw/preflight-extra.log": "2f50cb6bdf34bf1800a0a0a9a504fa96e6305c62e5392d5c20cfd45c245f0640",
+    "raw/preflight.log": "17416f0fe377f907b147f2ba7fc8c957848f49040a3ab407ea215f590b7d8186",
+    "raw/results.json": "ffeda88fcd204a9d54fa026318658c380437e4950e470713f976451ae7ddd8c5",
+    "raw/run_stream_smoke.sh": "88b9f996df1e8082ea103fbefc852737ae9b6dd6ba95ccb8a8af7cf18ae50e27",
+    "raw/SHA256SUMS": "e44e6702274bdb6d6fa957476e473b4d3804bbe8b7873f38d39e1f118ee0c367",
+    "raw/stream.jsonl": "3964851fee61518bc47c104477edb725dd68bbf3385703c0b8e3bc8cdf0832a9",
+    "raw/stream.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/uart-download.log": "1f8a30680a7382f1b26e840d70a86a0bf1696eb81af8c8ae5f22dab8c9197388",
+    "raw/uart-upload.log": "0604a0392abcc609240bfc0401df7f6386f6bb7b20be7a4bc7f02c5faabea6a5"
+  },
+  "pending": [
+    "board MIC producer and actual sample continuity",
+    "board real-time profiling",
+    "HYBRID/DMA"
+  ]
+}

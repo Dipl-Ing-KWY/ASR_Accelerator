@@ -1,6 +1,8 @@
 #include "job_planner.h"
 
 #include <algorithm>
+#include <chrono>
+#include <cstring>
 #include <stdexcept>
 
 namespace asr {
@@ -20,44 +22,150 @@ struct Profile {
     std::size_t phase_count;
     const char *schedule_sha256;
 };
+#ifdef ASR_FFN_BATCH
+#include "ffn_batch_profiles.inc"
+#else
 #include "hal_projection_tables.inc"
+#endif
 
 const Profile &get_profile(Projection projection) {
+#ifdef ASR_FFN_BATCH
+    const auto index = static_cast<std::size_t>(projection);
+    if (index < sizeof(kBatchProfiles)/sizeof(kBatchProfiles[0])) return *kBatchProfiles[index];
+#else
     switch (projection) {
     case Projection::out: return out_profile;
+    case Projection::ffn3_next:
     case Projection::ffn3: return ffn3_profile;
     }
+#endif
     throw std::invalid_argument("unknown projection");
 }
-} // namespace
-
-PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs)
-    : works_(nullptr), count_(0), rx_bytes_(0), output_bytes_(0), cols_(0), schedule_sha256_(nullptr),
-      projection_(projection) {
-    const Profile &p = get_profile(projection);
+std::uint64_t now_ns() {
+    return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+}
+void validate_inputs(const Profile &p, const MatrixInputs &inputs) {
     if (inputs.rows != p.m || inputs.k != p.k || inputs.cols != p.n ||
         !inputs.a || !inputs.b || inputs.a_bytes != p.a_bytes || inputs.b_bytes != p.b_bytes) {
         throw std::invalid_argument("matrix shape, pointer or byte length mismatch");
     }
-    tx_.assign(p.tx_bytes, 0);
+}
+void pack_weights(std::vector<std::uint8_t> &tx, const Profile &p,
+                  const std::int8_t *b) {
     for (std::size_t wi = 0; wi < p.work_count; ++wi) {
         const Work &w = p.works[wi];
+        for (std::size_t pi = 0; pi < p.phase_count; ++pi) {
+            const Phase &phase = p.phases[pi];
+            if (phase.is_a) continue;
+            const std::size_t base = static_cast<std::size_t>(w.tx_offset) + phase.offset;
+            for (std::uint32_t k = 0; k < phase.k_valid; ++k)
+                for (std::uint32_t col = 0; col < w.n_valid; ++col)
+                    tx[base + k * p.tile_n + col] = static_cast<std::uint8_t>(
+                        b[(phase.k0 + k) * p.n + w.n0 + col]);
+        }
+    }
+}
+void pack_dynamic(std::vector<std::uint8_t> &tx, const Profile &p,
+                  const MatrixInputs &inputs) {
+    for (std::size_t wi = 0; wi < p.work_count; ++wi) {
+        const Work &w = p.works[wi];
+        tx[w.tx_offset + p.za_offset] = inputs.za;
+        for (std::size_t pi = 0; pi < p.phase_count; ++pi) {
+            const Phase &phase = p.phases[pi];
+            if (!phase.is_a) continue;
+            const std::size_t base = static_cast<std::size_t>(w.tx_offset) + phase.offset;
+            std::fill(tx.begin() + base, tx.begin() + base + phase.payload, inputs.za);
+            for (std::uint32_t row = 0; row < w.m_valid; ++row) {
+                const std::size_t row_base = base + row * p.tile_k;
+                std::memcpy(tx.data() + row_base,
+                            inputs.a + (w.m0 + row) * p.k + phase.k0,
+                            phase.k_valid);
+            }
+        }
+    }
+}
+} // namespace
+
+PacketTemplate BuildPacketTemplate(Projection projection,
+                                             const std::int8_t *b,
+                                             std::size_t b_bytes,
+                                             PackTiming *timing) {
+    if (timing) *timing = PackTiming{};
+    const Profile &p = get_profile(projection);
+    if (!b || b_bytes != p.b_bytes)
+        throw std::invalid_argument("matrix B pointer or byte length mismatch");
+    const std::uint64_t init_start = timing ? now_ns() : 0;
+    std::vector<std::uint8_t> tx(p.tx_bytes, 0);
+    if (timing) timing->init_ns = now_ns() - init_start;
+    const std::uint64_t weight_start = timing ? now_ns() : 0;
+    pack_weights(tx, p, b);
+    if (timing) timing->weight_ns = now_ns() - weight_start;
+    return PacketTemplate(projection, std::move(tx));
+}
+
+PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs)
+    : PreparedJob(projection, inputs, static_cast<PackTiming *>(nullptr)) {}
+
+PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
+                         PackTiming *timing)
+    : works_(nullptr), count_(0), rx_bytes_(0), output_bytes_(0), cols_(0), schedule_sha256_(nullptr),
+      projection_(projection) {
+    if (timing) *timing = PackTiming{};
+    const Profile &p = get_profile(projection);
+    validate_inputs(p, inputs);
+    const std::uint64_t init_start = timing ? now_ns() : 0;
+    tx_.assign(p.tx_bytes, 0);
+    if (timing) timing->init_ns = now_ns() - init_start;
+    for (std::size_t wi = 0; wi < p.work_count; ++wi) {
+        const Work &w = p.works[wi];
+        const std::uint64_t za_start = timing ? now_ns() : 0;
         tx_[w.tx_offset + p.za_offset] = inputs.za;
+        if (timing) timing->dynamic_ns += now_ns() - za_start;
         for (std::size_t pi = 0; pi < p.phase_count; ++pi) {
             const Phase &phase = p.phases[pi];
             const std::size_t base = static_cast<std::size_t>(w.tx_offset) + phase.offset;
             if (phase.is_a) {
+                const std::uint64_t dynamic_start = timing ? now_ns() : 0;
                 std::fill(tx_.begin() + base, tx_.begin() + base + phase.payload, inputs.za);
                 for (std::uint32_t row = 0; row < w.m_valid; ++row)
                     for (std::uint32_t k = 0; k < phase.k_valid; ++k)
                         tx_[base + row * p.tile_k + k] = inputs.a[(w.m0 + row) * p.k + phase.k0 + k];
+                if (timing) timing->dynamic_ns += now_ns() - dynamic_start;
             } else {
+                const std::uint64_t weight_start = timing ? now_ns() : 0;
                 for (std::uint32_t k = 0; k < phase.k_valid; ++k)
                     for (std::uint32_t col = 0; col < w.n_valid; ++col)
-                        tx_[base + k * p.tile_n + col] = static_cast<std::uint8_t>(inputs.b[(phase.k0 + k) * p.n + w.n0 + col]);
+                        tx_[base + k * p.tile_n + col] = static_cast<std::uint8_t>(
+                            inputs.b[(phase.k0 + k) * p.n + w.n0 + col]);
+                if (timing) timing->weight_ns += now_ns() - weight_start;
             }
         }
     }
+    works_ = p.works;
+    count_ = p.work_count;
+    rx_bytes_ = p.rx_bytes;
+    output_bytes_ = p.output_bytes;
+    cols_ = p.n;
+    schedule_sha256_ = p.schedule_sha256;
+}
+
+PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
+                         const PacketTemplate &packet_template,
+                         PackTiming *timing)
+    : works_(nullptr), count_(0), rx_bytes_(0), output_bytes_(0), cols_(0), schedule_sha256_(nullptr),
+      projection_(projection) {
+    if (timing) *timing = PackTiming{};
+    const Profile &p = get_profile(projection);
+    validate_inputs(p, inputs);
+    if (packet_template.projection_ != projection || packet_template.bytes_.size() != p.tx_bytes)
+        throw std::invalid_argument("packet template byte length mismatch");
+    const std::uint64_t init_start = timing ? now_ns() : 0;
+    tx_ = packet_template.bytes_;
+    if (timing) timing->init_ns = now_ns() - init_start;
+    const std::uint64_t dynamic_start = timing ? now_ns() : 0;
+    pack_dynamic(tx_, p, inputs);
+    if (timing) timing->dynamic_ns = now_ns() - dynamic_start;
     works_ = p.works;
     count_ = p.work_count;
     rx_bytes_ = p.rx_bytes;

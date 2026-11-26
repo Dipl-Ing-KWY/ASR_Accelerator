@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "candidate": "/feed_forward3/out_proj_1/MatMul_quant",
+  "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "new_initializer": "onnx::MatMul_9336_quantized",
+  "new_weight_sha256": "9e0a2b2044693b9de49c3aa46a2a061327ac571eda81599bc4843d69251ffa5b",
+  "legacy_initializer": "onnx::MatMul_9247_quantized",
+  "legacy_weight_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+  "raw_capture_sha256": "7b604fa8631b26eb37a286007751e9b1f72f506e27af9845785439f3cffce041",
+  "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+  "packed_sha256": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66",
+  "golden_sha256": "10c9b7846b4ee1a39e4bcf70d5fd3683b393f23c051c372609801197f1d1b963",
+  "independent_data_check": {
+    "works_decoded": 96,
+    "k_slices_decoded": 960,
+    "payload_bytes": 989184,
+    "golden_bytes": 24576
+  },
+  "rtl_cases": [
+    [
+      3,
+      0,
+      700,
+      0,
+      10248,
+      0,
+      256
+    ],
+    [
+      3,
+      47,
+      701,
+      10248,
+      10248,
+      256,
+      256
+    ],
+    [
+      3,
+      95,
+      702,
+      20496,
+      10248,
+      512,
+      256
+    ],
+    [
+      2,
+      0,
+      703,
+      30744,
+      10248,
+      768,
+      256
+    ]
+  ],
+  "wrong_weight_negative": {
+    "source_y_mismatches": 6142,
+    "total_elements": 6144
+  },
+  "rtl_scope": "real M6/M7/M8; block3 works=3 and existing block2 work 0; no board",
+  "full_rtl_replay": false,
+  "commands": [
+    {
+      "argv": [
+        "D:\\anaconda3\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_projection_control_profile.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--third-candidate",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\third_projection_generator_run5",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\control_profile.json"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "D:\\anaconda3\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_m6_control_profile.py",
+        "--profile",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\control_profile.json",
+        "--output-dir",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\generated"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "D:\\iverilog\\bin\\iverilog.EXE",
+        "-g2012",
+        "-s",
+        "tb_third_projection",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\simulation.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\generated\\m6_control_params_pkg.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_third_projection.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\result_store.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\axis_tx_packer.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_work.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\navigator_projection_core.sv"
+      ],
+      "exit_code": 0,
+      "output": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\n"
+    },
+    {
+      "argv": [
+        "D:\\iverilog\\bin\\vvp.EXE",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\simulation.vvp",
+        "+packet=D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\packet.hex",
+        "+gold=D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\gold.hex",
+        "+cases=D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\cases.txt"
+      ],
+      "exit_code": 0,
+      "output": "WARNING: D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_third_projection.sv:110: $readmemh(D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\packet.hex): Not enough words in the file for the requested range [0:999999].\nWARNING: D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_third_projection.sv:110: $readmemh(D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\gold.hex): Not enough words in the file for the requested range [0:24999].\nCASE block=3 work=0 tag=700\nCASE block=3 work=47 tag=701\nCASE block=3 work=95 tag=702\nCASE block=2 work=0 tag=703\nPASS third projection route block3 works=3 and legacy block2\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_third_projection.sv:127: $finish called at 92970000 (1ps)\n"
+    }
+  ],
+  "source_sha256": {
+    "D:\\Github_Project\\ASR_Accelerator\\scripts\\verification\\run_third_projection_rtl.py": "eccb79b5325c17d4c3666e600057a817258ff43e336fe1dddd3c1c8aba49113b",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv": "03407234b1ed8da22723826155cc926580309c427a921d61863ec37f649c4936",
+    "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-run5-directed\\generated\\m6_control_params_pkg.sv": "a17c34cd0e1a72ab9ee20a0bc04e3f323fb0efdca64f2b13a0b181138050d746",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_third_projection.sv": "5476fb618fcf6d4e769ba1c469c95e188fe9490fcce0996e515d923ba785fafe",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv": "86ab60eecd38f7ba72e917d40a4ab07f31696587d96959bb4bcebad70bef70ad",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv": "c8563295ba36a9f67c57da36b2d76a2af11bb9d149edb5e2d79b454df9f4ee8d",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv": "0e8eaedb378bc189296766371c9e07e2acd692366f8f17edfe6a039576bbf47f",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\result_store.sv": "af70aaa1cd5e7f9b457d6ed0bf12ae3211f2fdd0173b5fda09f4d3e718643585",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\axis_tx_packer.sv": "b3c76bd2133d3b9e50e8d3039083951f8281d7c97624cf70ed3c5d763c509f1c",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_work.sv": "f096a6d0cf3eaf1890fb0c38abaf7dd445b8ae5e8992a2dc72a3f36a6162f4d4",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv": "cb681bd8e4aafee7fd17283f6a272784ab999656ffce2910dfef3787583c7d03",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv": "a2d659282b2ba876bf4b8793686aeeb810692ed719e982ddd322e712d1ca9579",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\navigator_projection_core.sv": "7e842a23339eb2b51ebe36e978146360974db23d0c76a283f5116cdb166f328f"
+  },
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "iverilog": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)"
+}

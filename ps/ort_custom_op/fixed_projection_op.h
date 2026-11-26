@@ -13,6 +13,9 @@ namespace fixed {
 class Registration {
 public:
     Registration(Ort::SessionOptions &, std::shared_ptr<Backend>);
+    Registration(Ort::SessionOptions &, std::shared_ptr<Backend>, bool enable_ffn3_next);
+    Registration(Ort::SessionOptions &, std::shared_ptr<Backend>, bool enable_ffn3_next,
+                 bool enable_ffn_batch);
     ~Registration();
     Registration(const Registration &) = delete;
     Registration &operator=(const Registration &) = delete;

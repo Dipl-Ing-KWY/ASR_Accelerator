@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-25",
+  "task": "P6-003",
+  "base_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "board": "Navigator XC7Z020 ARMv7",
+  "kernel": "6.12.40-xilinx-g31626ef92ff1",
+  "boot_id_for_pair": "c622ddd7-7168-4411-b47f-50fe833963d0",
+  "scope": "M5.S08 one-shot MIC file lifecycle and HP1 finite capture",
+  "test_ids": ["T-DMA-03", "T-DMA-04", "T-E2E-02"],
+  "requirements": ["M05-ERR-001", "M05-ERR-002"],
+  "spec_sha256": {
+    "docs/spec/05_SHARED_MEMORY_DMA.md": "554001554f1e863e1a41f9892a518dacb51f512f6e583dcf829ec8b78bd444de",
+    "docs/spec/implementation/M5_P3_005_AUDIO_SG_PERIOD.md": "f029c24c3a95ab0e6f1a44baf395d99d91d467773e03ddd4e31b9d945061a644"
+  },
+  "source_sha256": {
+    "ps/driver/asr_mic_live_probe.c": "60abefc6d43822592c9265f0c4c5948fa68e99720b3a3398a8beafd469d4d2e9",
+    "tests/dma/board/check_p6_003_mic_close.py": "8f8d4cd01b68fc9827fddcef931f42202aaada9db0c300896bc61dc2beafcfe5",
+    "tests/dma/board/run_p6_003_mic_close.sh": "4e42577a0c31f3e4fce67649b4e0fad5a97208a735ceeb7f3f3e94fdfadd43ec"
+  },
+  "artifact_sha256": {
+    "joint.bin": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "asr_mic_live_probe_baseline.ko": "2651ad7deb3a1d4adab9e452012387ad66cf743fd886c881b240198985d2727b",
+    "asr_mic_live_probe_inflight_probe.ko": "e18f7f969c34e562d5db59114f4f8797475030c1997ccc4bfd4c65fe00387649",
+    "asr_mic_live_probe_fixed.ko": "af15a3c08afdd9811244b5ac5126c29e1842d091057f02cfe568ce111b260e32",
+    "raw/deferred-evidence.tgz": "2d9eed8ff201ed301dd9e41415cd6f67180aacd19bb26102b222d6fb3aad5e4d"
+  },
+  "commands": [
+    {"command": "make -C <matched kernel source> O=<matched kernel output> ARCH=arm CROSS_COMPILE=<PetaLinux compiler> M=<module dir> W=1 modules", "exit": 0, "log": "raw/module-build-deferred.log"},
+    {"command": "sh /tmp/p6003-close-trace/measure-serial.sh /tmp/p6003-close-trace/asr_mic_live_probe.ko /tmp/p6003-close-trace-after", "status": "TIMEOUT", "log": "raw/trace-after-board.log"},
+    {"command": "sh measure-close.sh asr_mic_live_probe.ko /tmp/p6003-deferred-after-01 fixed", "exit": 0, "log": "raw/deferred-after-board.log"},
+    {"command": "sh measure-close.sh baseline.ko /tmp/p6003-deferred-before-01 baseline", "exit": 0, "log": "raw/deferred-before-board.log"},
+    {"command": "python tests/dma/board/check_p6_003_mic_close.py <fixed evidence>", "exit": 0, "log": "raw/verification.log"},
+    {"command": "python tests/dma/board/check_p6_003_mic_close.py <baseline evidence>", "exit": 1, "log": "raw/baseline-rejection.log"},
+    {"command": "insmod asr_mic_live_probe.ko enable=1 short_capture=1; dd if=/dev/asr-mic-live of=capture.pcm bs=16384; rmmod asr_mic_live_probe", "exit": 0, "log": "raw/short-reuse-board.log"},
+    {"command": "python -m unittest discover -s tests/dma/board -p 'test_*.py'", "exit": 0, "log": "raw/host-unittest.log"}
+  ],
+  "not_run": ["production continuous capture or immediate stop", "HYBRID and HP0 recovery with this build"],
+  "unchanged_gate": "Prior whole-system CMA guardrail remains FAIL"
+}

@@ -6,32 +6,77 @@
 #include <linux/of_irq.h>
 #include <linux/ktime.h>
 #include <linux/spinlock.h>
+#include <linux/string.h>
 #include "asr_m6_control_generated.h"
 #include "asr_m6_joint_board_generated.h"
+#ifndef ASR_M6_JOINT_BTT_BITS
+#define ASR_M6_JOINT_BTT_BITS 16u
+#endif
 #ifdef ASR_PROJECTION_REPLAY
 #include "asr_projection_replay_vectors_generated.h"
 #include <linux/build_bug.h>
 #include <linux/firmware.h>
 #include <linux/slab.h>
+#include <linux/vmalloc.h>
 #define ASR_P4_REPLAY_SHA256_SOURCE_SHA256 "09ad1c8a9821eb3f620867c350765943e5b3f97d34f5e1c073dea7e9e2e0ad9c"
 void asr_p4_replay_sha256(const u8 *data, unsigned int len, u8 *out);
+#if ASR_M6_JOINT_BTT_BITS == 17u
+#define REPLAY_OUT_TX_BYTES 77832u
+#define REPLAY_FFN3_TX_BYTES 20488u
+#define REPLAY_RX_BYTES 1024u
+static_assert(ASR_M6_JOINT_FIXTURE_ID == 0xf6001000u, "16x16 replay fixture identity changed");
+#else
+#define REPLAY_OUT_TX_BYTES 38920u
+#define REPLAY_FFN3_TX_BYTES 10248u
+#define REPLAY_RX_BYTES 256u
+#endif
 static_assert(ASR_M6_WORK_OUT_0_BLOCK_ID == 1u, "P4 OUT block identity changed");
 static_assert(ASR_M6_WORK_OUT_0_SHAPE_ID == 1u, "P4 OUT shape identity changed");
 static_assert(ASR_M6_WORK_OUT_0_WORK_ID == 0u, "P4 OUT work identity changed");
-static_assert(ASR_M6_WORK_OUT_0_EXPECT_IN_BYTES == 38920u, "P4 OUT input length changed");
-static_assert(ASR_M6_WORK_OUT_0_EXPECT_OUT_BYTES == 256u, "P4 OUT result length changed");
+static_assert(ASR_M6_WORK_OUT_0_EXPECT_IN_BYTES == REPLAY_OUT_TX_BYTES, "P4 OUT input length changed");
+static_assert(ASR_M6_WORK_OUT_0_EXPECT_OUT_BYTES == REPLAY_RX_BYTES, "P4 OUT result length changed");
 static_assert(ASR_M6_WORK_FFN3_0_BLOCK_ID == 2u, "P4 FFN3 block identity changed");
 static_assert(ASR_M6_WORK_FFN3_0_SHAPE_ID == 1u, "P4 FFN3 shape identity changed");
 static_assert(ASR_M6_WORK_FFN3_0_WORK_ID == 0u, "P4 FFN3 work identity changed");
-static_assert(ASR_M6_WORK_FFN3_0_EXPECT_IN_BYTES == 10248u, "P4 FFN3 input length changed");
-static_assert(ASR_M6_WORK_FFN3_0_EXPECT_OUT_BYTES == 256u, "P4 FFN3 result length changed");
-static_assert(ASR_P4_OUT_TX_BYTES == 38920u && ASR_P4_OUT_GOLD_BYTES == 256u, "P4 OUT vector lengths changed");
-static_assert(ASR_P4_FFN3_TX_BYTES == 10248u && ASR_P4_FFN3_GOLD_BYTES == 256u, "P4 FFN3 vector lengths changed");
+static_assert(ASR_M6_WORK_FFN3_0_EXPECT_IN_BYTES == REPLAY_FFN3_TX_BYTES, "P4 FFN3 input length changed");
+static_assert(ASR_M6_WORK_FFN3_0_EXPECT_OUT_BYTES == REPLAY_RX_BYTES, "P4 FFN3 result length changed");
+static_assert(ASR_P4_OUT_TX_BYTES == REPLAY_OUT_TX_BYTES && ASR_P4_OUT_GOLD_BYTES == REPLAY_RX_BYTES, "P4 OUT vector lengths changed");
+static_assert(ASR_P4_FFN3_TX_BYTES == REPLAY_FFN3_TX_BYTES && ASR_P4_FFN3_GOLD_BYTES == REPLAY_RX_BYTES, "P4 FFN3 vector lengths changed");
 static_assert(ASR_P4_OUT_TX_OFFSET == 0u, "P4 OUT TX offset changed");
 static_assert(ASR_P4_OUT_TX_OFFSET + ASR_P4_OUT_TX_BYTES == ASR_P4_OUT_GOLD_OFFSET, "P4 OUT TX/GOLD layout mismatch");
 static_assert(ASR_P4_OUT_GOLD_OFFSET + ASR_P4_OUT_GOLD_BYTES == ASR_P4_FFN3_TX_OFFSET, "P4 OUT/FFN3 layout mismatch");
 static_assert(ASR_P4_FFN3_TX_OFFSET + ASR_P4_FFN3_TX_BYTES == ASR_P4_FFN3_GOLD_OFFSET, "P4 FFN3 TX/GOLD layout mismatch");
 static_assert(ASR_P4_FFN3_GOLD_OFFSET + ASR_P4_FFN3_GOLD_BYTES == ASR_P4_REPLAY_FW_BYTES, "P4 firmware size mismatch");
+#endif
+#ifdef ASR_PROJECTION_FULL_REPLAY
+#include <linux/build_bug.h>
+#include <linux/firmware.h>
+#include <linux/slab.h>
+#ifdef ASR_PROJECTION_EXEC
+#include <linux/capability.h>
+#include <linux/miscdevice.h>
+#include <linux/mutex.h>
+#include <linux/uaccess.h>
+#include <linux/vmalloc.h>
+#include "asr_projection_exec_uapi.h"
+#endif
+#define ASR_P4_FULL_REPLAY_SHA256_SOURCE_SHA256 "09ad1c8a9821eb3f620867c350765943e5b3f97d34f5e1c073dea7e9e2e0ad9c"
+void asr_p4_full_replay_sha256(const u8 *data, unsigned int len, u8 *out);
+struct asr_full_replay_record {
+	u32 block, shape, work, in_len, out_len;
+	u32 tx_offset, golden_offset, m0, n0, m_valid, n_valid;
+};
+#include "asr_projection_full_replay_vectors_generated.h"
+static_assert(ASR_M6_WORK_OUT_0_BLOCK_ID == 1u && ASR_M6_WORK_OUT_0_SHAPE_ID == 1u,
+	"full replay OUT identity changed");
+static_assert(ASR_M6_WORK_OUT_95_WORK_ID == 95u && ASR_M6_WORK_OUT_95_EXPECT_IN_BYTES == 38920u &&
+	ASR_M6_WORK_OUT_95_EXPECT_OUT_BYTES == 256u, "full replay OUT table changed");
+static_assert(ASR_M6_WORK_FFN3_0_BLOCK_ID == 2u && ASR_M6_WORK_FFN3_0_SHAPE_ID == 1u,
+	"full replay FFN3 identity changed");
+static_assert(ASR_M6_WORK_FFN3_95_WORK_ID == 95u && ASR_M6_WORK_FFN3_95_EXPECT_IN_BYTES == 10248u &&
+	ASR_M6_WORK_FFN3_95_EXPECT_OUT_BYTES == 256u, "full replay FFN3 table changed");
+static_assert(ASR_P4_FULL_OUT_WORK_COUNT == 96u && ASR_P4_FULL_FFN3_WORK_COUNT == 96u,
+	"full replay record count changed");
 #endif
 #include <linux/delay.h>
 #include <linux/device.h>
@@ -67,6 +112,13 @@ static_assert(ASR_P4_FFN3_GOLD_OFFSET + ASR_P4_FFN3_GOLD_BYTES == ASR_P4_REPLAY_
 #define BUF_SIZE (GUARD + MAX_LEN + 32 + 32)
 #define TIMEOUT_MS 2000
 #define MISSING_MS 50
+#define FULL_REPLAY_TIMEOUT_MS 240000
+
+#ifdef ASR_PROJECTION_EXEC
+#define trace_info pr_debug
+#else
+#define trace_info pr_info
+#endif
 
 #ifdef ASR_PROJECTION_REPLAY
 #define TRACE_PREFIX "ASR_P4_005_REPLAY_TRACE"
@@ -74,7 +126,17 @@ static_assert(ASR_P4_FFN3_GOLD_OFFSET + ASR_P4_FFN3_GOLD_BYTES == ASR_P4_REPLAY_
 #define CONSUMER_COMPAT "asr,navigator-projection-replay-v1"
 #define TRACE_FIXTURE ASR_M6_JOINT_FIXTURE_ID
 #undef MAX_LEN
+#define MAX_LEN REPLAY_OUT_TX_BYTES
+#undef BUF_SIZE
+#define BUF_SIZE (GUARD + MAX_LEN + 32 + 32)
+#elif defined(ASR_PROJECTION_FULL_REPLAY)
+#define TRACE_PREFIX "ASR_P6_002_FULL_REPLAY_TRACE"
+#define RESULT_PREFIX "ASR_P6_002_FULL_REPLAY"
+#define CONSUMER_COMPAT "asr,navigator-projection-replay-v1"
+#define TRACE_FIXTURE ASR_M6_JOINT_FIXTURE_ID
+#undef MAX_LEN
 #define MAX_LEN 38920
+#define REPLAY_RX_BYTES 256u
 #undef BUF_SIZE
 #define BUF_SIZE (GUARD + MAX_LEN + 32 + 32)
 #else
@@ -88,6 +150,12 @@ static bool enable;
 module_param(enable, bool, 0400);
 static char *run_id;
 module_param(run_id, charp, 0400);
+#ifdef ASR_PROJECTION_FULL_REPLAY
+static char *projection = "out";
+#ifndef ASR_PROJECTION_EXEC
+module_param(projection, charp, 0400);
+#endif
+#endif
 static int result = -EINPROGRESS;
 module_param(result, int, 0444);
 
@@ -98,6 +166,9 @@ struct callback_state {
 	u32 tag, epoch;
 	const char *name;
 	bool result_valid, seen;
+#ifdef ASR_PROJECTION_EXEC
+	u64 when_ns;
+#endif
 };
 struct probe_state {
 	struct platform_device *consumer;
@@ -109,6 +180,9 @@ struct probe_state {
 	bool irq_requested, irq_disabled;
 	struct completion irq_done, activity;
 	u32 irq_status, irq_tag, irq_state, irq_error, irq_in, irq_out;
+#ifdef ASR_PROJECTION_EXEC
+	u64 irq_when_ns;
+#endif
 	u32 current_tag, epoch, seq;
 	bool unexpected_irq;
 	spinlock_t event_lock;
@@ -116,11 +190,42 @@ struct probe_state {
 	dma_addr_t txdma, rxdma;
 	struct callback_state txcb, rxcb;
 	bool quarantine, pinned;
-#ifdef ASR_PROJECTION_REPLAY
+#if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
 	const struct firmware *vectors;
+#endif
+#ifdef ASR_PROJECTION_FULL_REPLAY
+	u8 *aggregate;
+	size_t aggregate_bytes;
+	unsigned int completed_works;
+	u8 aggregate_sha[32];
+	bool full_success;
+#ifdef ASR_PROJECTION_EXEC
+	const u8 *user_tx;
+	size_t user_tx_offset;
+	size_t user_tx_bytes;
+	u32 tag_base;
+	u64 job_id;
+	struct {
+		u64 copy_ns, prepare_ns, start_ns, wait_ns, verify_ns, ack_ns, aggregate_ns;
+		u64 m6_cycles, tx_when_ns, rx_when_ns, pl_when_ns, start_when_ns;
+	} work_profile;
+	u64 profile_cycles[ASR_PROJECTION_EXEC_WORK_COUNT];
+	u64 profile_tx_delta_ns[ASR_PROJECTION_EXEC_WORK_COUNT];
+	u64 profile_rx_delta_ns[ASR_PROJECTION_EXEC_WORK_COUNT];
+	u64 profile_pl_delta_ns[ASR_PROJECTION_EXEC_WORK_COUNT];
+	u64 profile_phase_ns[7];
+#endif
 #endif
 };
 static struct probe_state p;
+#ifdef ASR_PROJECTION_EXEC
+static DEFINE_MUTEX(exec_lock);
+static atomic_t exec_opened = ATOMIC_INIT(0);
+static atomic64_t exec_job_sequence = ATOMIC64_INIT(0);
+static atomic_t exec_tag_sequence = ATOMIC_INIT(1);
+static bool exec_offline;
+static bool exec_initialized;
+#endif
 
 static void done_cb(void *arg, const struct dmaengine_result *res)
 {
@@ -136,14 +241,18 @@ static void done_cb(void *arg, const struct dmaengine_result *res)
 		cb->seen = true;
 		cb->result = res ? res->result : DMA_TRANS_ABORTED;
 		cb->result_valid = !!res;
+#ifdef ASR_PROJECTION_EXEC
+		cb->when_ns = when;
+#endif
 	}
 	seq = ++p.seq;
 	spin_unlock_irqrestore(&p.event_lock, flags);
-	pr_info(TRACE_PREFIX " %s EVENT kind=%s epoch=%u tag=%u seq=%u ns=%llu cookie=%d valid=%d result=%d duplicate=%d\n",
+	trace_info(TRACE_PREFIX " %s EVENT kind=%s epoch=%u tag=%u seq=%u ns=%llu cookie=%d valid=%d result=%d duplicate=%d\n",
 		run_id, cb->name, cb->epoch, cb->tag, seq, (unsigned long long)when, cb->cookie, cb->result_valid, cb->result, duplicate);
 	if (!duplicate) { complete(&cb->done); complete(&p.activity); }
 }
 
+#ifndef ASR_PROJECTION_EXEC
 static bool valid_id(const char *s)
 {
 	size_t i, n;
@@ -160,6 +269,7 @@ static bool valid_id(const char *s)
 			return false;
 	return true;
 }
+#endif
 
 #ifdef ASR_PROJECTION_REPLAY
 struct work_case;
@@ -176,6 +286,58 @@ static int verify_vectors_firmware(const struct firmware *fw)
 
 static const u8 *projection_tx(const struct work_case *w);
 static const u8 *projection_golden(const struct work_case *w);
+#endif
+
+#ifdef ASR_PROJECTION_FULL_REPLAY
+struct work_case;
+#ifndef ASR_PROJECTION_EXEC
+static int verify_full_vectors_firmware(const struct firmware *fw)
+{
+	const struct asr_full_replay_record *groups[] = {
+		asr_p4_full_out_records, asr_p4_full_ffn3_records
+	};
+	const u32 counts[] = {
+		ARRAY_SIZE(asr_p4_full_out_records), ARRAY_SIZE(asr_p4_full_ffn3_records)
+	};
+	u8 digest[32], expected[32];
+	unsigned int g, i;
+
+	if (!fw || fw->size != ASR_P4_FULL_REPLAY_FW_BYTES ||
+	    hex2bin(expected, ASR_P4_FULL_REPLAY_FW_SHA256, sizeof(expected)))
+		return -EINVAL;
+	asr_p4_full_replay_sha256(fw->data, fw->size, digest);
+	if (memcmp(digest, expected, sizeof(digest)))
+		return -EBADMSG;
+	for (g = 0; g < ARRAY_SIZE(groups); g++) {
+		for (i = 0; i < counts[g]; i++) {
+			const struct asr_full_replay_record *r = &groups[g][i];
+			u32 expected_block = g ? 2u : 1u;
+			u32 expected_len = g ? 10248u : 38920u;
+			if (r->block != expected_block || r->shape != 1u || r->work != i ||
+			    r->in_len != expected_len || r->out_len != 256u ||
+			    r->m_valid != 8u || r->n_valid != 8u ||
+			    r->m0 >= 32u || r->n0 >= 192u || r->m0 + r->m_valid > 32u ||
+			    r->n0 + r->n_valid > 192u ||
+			    r->tx_offset > fw->size || r->in_len > fw->size - r->tx_offset ||
+			    r->golden_offset > fw->size || r->out_len > fw->size - r->golden_offset)
+				return -EPROTO;
+		}
+	}
+	if (ASR_P4_FULL_OUT_AGGREGATE_OFFSET > fw->size ||
+	    ASR_P4_FULL_OUT_AGGREGATE_BYTES > fw->size - ASR_P4_FULL_OUT_AGGREGATE_OFFSET ||
+	    ASR_P4_FULL_FFN3_AGGREGATE_OFFSET > fw->size ||
+	    ASR_P4_FULL_FFN3_AGGREGATE_BYTES > fw->size - ASR_P4_FULL_FFN3_AGGREGATE_OFFSET ||
+	    ASR_P4_FULL_OUT_AGGREGATE_BYTES != 24576u ||
+	    ASR_P4_FULL_FFN3_AGGREGATE_BYTES != 24576u)
+		return -EPROTO;
+	return 0;
+}
+#endif
+
+static const u8 *projection_tx(const struct work_case *w);
+#ifndef ASR_PROJECTION_EXEC
+static const u8 *projection_golden(const struct work_case *w);
+#endif
 #endif
 
 static int validate_dt(struct device_node **consumer)
@@ -220,11 +382,11 @@ static int validate_dt(struct device_node **consumer)
 		int av = of_property_read_u32(a.np, "xlnx,addrwidth", &aw);
 		int lv = of_property_read_u32(a.np, "xlnx,sg-length-width", &lw);
 
-		pr_info(TRACE_PREFIX " %s DT consumer=%pOF tx=%pOF/%d/%u rx=%pOF/%d/%u names=%d,%d compatible=%d resource_ret=%d start=%pa end=%pa addrwidth=%d/%u lengthwidth=%d/%u sg=%d\n",
+		trace_info(TRACE_PREFIX " %s DT consumer=%pOF tx=%pOF/%d/%u rx=%pOF/%d/%u names=%d,%d compatible=%d resource_ret=%d start=%pa end=%pa addrwidth=%d/%u lengthwidth=%d/%u sg=%d\n",
 			run_id, n, a.np, a.args_count, a.args[0], b.np, b.args_count, b.args[0],
 			of_property_match_string(n, "dma-names", "mm2s"),
 			of_property_match_string(n, "dma-names", "s2mm"),
-			of_device_is_compatible(a.np, "xlnx,axi-dma-1.00.a"), ar,
+			!!of_device_is_compatible(a.np, "xlnx,axi-dma-1.00.a"), ar,
 			&trace_r.start, &trace_r.end, av, aw, lv, lw,
 			of_property_read_bool(a.np, "xlnx,include-sg"));
 	}
@@ -236,7 +398,7 @@ static int validate_dt(struct device_node **consumer)
 	    of_address_to_resource(a.np, 0, &r) || r.start != BASE ||
 	    resource_size(&r) != SIZE ||
 	    of_property_read_u32(a.np, "xlnx,addrwidth", &val) || val != 32 ||
-	    of_property_read_u32(a.np, "xlnx,sg-length-width", &val) || val != 16 ||
+	    of_property_read_u32(a.np, "xlnx,sg-length-width", &val) || val != ASR_M6_JOINT_BTT_BITS ||
 	    of_property_read_bool(a.np, "xlnx,include-sg"))
 	{
 		pr_err(TRACE_PREFIX " %s DT_FAIL provider_properties\n", run_id);
@@ -246,9 +408,9 @@ static int validate_dt(struct device_node **consumer)
 		u32 width = 0;
 		int wr = of_property_read_u32(ch, "xlnx,datawidth", &width);
 
-		pr_info(TRACE_PREFIX " %s DT child=%pOF tx=%d rx=%d width=%d/%u dre=%d\n",
-			run_id, ch, of_device_is_compatible(ch, "xlnx,axi-dma-mm2s-channel"),
-			of_device_is_compatible(ch, "xlnx,axi-dma-s2mm-channel"), wr, width,
+		trace_info(TRACE_PREFIX " %s DT child=%pOF tx=%d rx=%d width=%d/%u dre=%d\n",
+			run_id, ch, !!of_device_is_compatible(ch, "xlnx,axi-dma-mm2s-channel"),
+			!!of_device_is_compatible(ch, "xlnx,axi-dma-s2mm-channel"), wr, width,
 			of_property_read_bool(ch, "xlnx,include-dre"));
 		if ((!of_device_is_compatible(ch, "xlnx,axi-dma-mm2s-channel") &&
 		     !of_device_is_compatible(ch, "xlnx,axi-dma-s2mm-channel")) ||
@@ -285,7 +447,7 @@ static bool ready_to_start(void)
 	u32 rc = readl(p.regs + RX_CR), rs = readl(p.regs + RX_SR);
 	u32 irqs = BIT(12) | BIT(14);
 
-	pr_info(TRACE_PREFIX " %s READY tx_cr=%08x tx_sr=%08x rx_cr=%08x rx_sr=%08x\n",
+	trace_info(TRACE_PREFIX " %s READY tx_cr=%08x tx_sr=%08x rx_cr=%08x rx_sr=%08x\n",
 		run_id, tc, ts, rc, rs);
 	return !(tc & (CR_RUN | CR_RESET)) && !(rc & (CR_RUN | CR_RESET)) &&
 		(ts & SR_HALTED) && (rs & SR_HALTED) &&
@@ -298,6 +460,7 @@ static bool stop_and_prove(void)
 {
 	u32 v, tc, ts, rc, rs;
 	int t, r, poll;
+	bool stopped;
 
 	t = dmaengine_terminate_sync(p.tx);
 	r = dmaengine_terminate_sync(p.rx);
@@ -308,14 +471,21 @@ static bool stop_and_prove(void)
 		(readl(p.regs + TX_SR) & SR_HALTED), 100, 1000000);
 	tc = readl(p.regs + TX_CR); ts = readl(p.regs + TX_SR);
 	rc = readl(p.regs + RX_CR); rs = readl(p.regs + RX_SR);
-	pr_info(TRACE_PREFIX " %s STOP tx_cr=%08x tx_sr=%08x rx_cr=%08x rx_sr=%08x terminate_tx=%d terminate_rx=%d\n",
+	trace_info(TRACE_PREFIX " %s STOP tx_cr=%08x tx_sr=%08x rx_cr=%08x rx_sr=%08x terminate_tx=%d terminate_rx=%d\n",
 		run_id, tc, ts, rc, rs, t, r);
-	return !t && !r && !poll &&
+	stopped = !t && !r && !poll &&
 		!(tc & (CR_RUN | CR_RESET)) && !(rc & (CR_RUN | CR_RESET)) &&
 		(ts & SR_HALTED) && (rs & SR_HALTED);
+	if (!stopped) {
+#ifdef ASR_PROJECTION_EXEC
+		pr_err("ASR_HYBRID M5_STOP_FAIL tx_cr=%08x tx_sr=%08x rx_cr=%08x rx_sr=%08x terminate_tx=%d terminate_rx=%d poll=%d\n",
+		       tc, ts, rc, rs, t, r, poll);
+#endif
+	}
+	return stopped;
 }
 
-#ifndef ASR_PROJECTION_REPLAY
+#if !defined(ASR_PROJECTION_REPLAY) && !defined(ASR_PROJECTION_FULL_REPLAY)
 static u8 pattern(size_t i, u32 tag)
 {
 	return (u8)((i * 37 + 19) ^ (i >> 3) ^ tag);
@@ -329,6 +499,9 @@ static int submit(struct dma_chan *chan, dma_addr_t addr, size_t len,
 	dma_cookie_t cookie;
 
 	init_completion(&cb->done);
+#ifdef ASR_PROJECTION_EXEC
+	cb->when_ns = 0;
+#endif
 	cb->result = DMA_TRANS_ABORTED;
 	cb->result_valid = false;
 	cb->seen = false;
@@ -372,6 +545,9 @@ static irqreturn_t joint_irq(int irq, void *data)
 		seq = ++st->seq;
 		st->irq_status = event; st->irq_tag = tag; st->irq_state = state;
 		st->irq_error = error; st->irq_in = in_count; st->irq_out = out_count;
+#ifdef ASR_PROJECTION_EXEC
+		st->irq_when_ns = when;
+#endif
 		complete(&st->irq_done);
 		complete(&st->activity);
 	} else if (tag == st->current_tag && tag == st->irq_tag &&
@@ -386,12 +562,16 @@ static irqreturn_t joint_irq(int irq, void *data)
 		complete(&st->activity);
 	}
 	spin_unlock_irqrestore(&st->event_lock, flags);
-	if (duplicate || unexpected)
-		pr_info(TRACE_PREFIX " %s %s epoch=%u tag=%u ns=%llu irq=%08x status=%08x error=%08x in=%u out=%u\n",
-			run_id, duplicate ? "IRQ_DUP" : "IRQ_BAD", epoch, tag, (unsigned long long)when,
+	if (unexpected)
+		pr_err(TRACE_PREFIX " %s IRQ_BAD epoch=%u tag=%u ns=%llu irq=%08x status=%08x error=%08x in=%u out=%u\n",
+			run_id, epoch, tag, (unsigned long long)when,
+			event, state, error, in_count, out_count);
+	else if (duplicate)
+		trace_info(TRACE_PREFIX " %s IRQ_DUP epoch=%u tag=%u ns=%llu irq=%08x status=%08x error=%08x in=%u out=%u\n",
+			run_id, epoch, tag, (unsigned long long)when,
 			event, state, error, in_count, out_count);
 	else
-		pr_info(TRACE_PREFIX " %s EVENT kind=PL epoch=%u tag=%u seq=%u ns=%llu irq=%08x status=%08x error=%08x in=%u out=%u\n",
+		trace_info(TRACE_PREFIX " %s EVENT kind=PL epoch=%u tag=%u seq=%u ns=%llu irq=%08x status=%08x error=%08x in=%u out=%u\n",
 			run_id, epoch, tag, seq, (unsigned long long)when, event, state, error, in_count, out_count);
 	return IRQ_HANDLED;
 }
@@ -417,7 +597,7 @@ static bool m6_reset_state(void)
 		values[i] = readl(p.m6 + offsets[i]);
 		if (values[i]) valid = false;
 	}
-	pr_info(TRACE_PREFIX " %s RESET_STATE ip=%08x abi=%08x build=%08x config=%08x status=%08x irq=%08x enable=%08x block=%08x shape=%08x work=%08x host=%08x expect_in=%08x expect_out=%08x active=%08x in=%08x out=%08x error=%08x hi_before=%08x lo=%08x hi_after=%08x\n",
+	trace_info(TRACE_PREFIX " %s RESET_STATE ip=%08x abi=%08x build=%08x config=%08x status=%08x irq=%08x enable=%08x block=%08x shape=%08x work=%08x host=%08x expect_in=%08x expect_out=%08x active=%08x in=%08x out=%08x error=%08x hi_before=%08x lo=%08x hi_after=%08x\n",
 		run_id, ip, abi, build, config, values[0], values[1], values[2], values[3], values[4], values[5], values[6], values[7], values[8], values[9], values[10], values[11], values[12], values[13], values[14], values[15]);
 	return valid;
 }
@@ -444,7 +624,7 @@ static bool reset_local(void)
 	writel(0, p.gpio + ASR_M6_JOINT_GPIO_RESET);
 	released = readl(p.gpio + ASR_M6_JOINT_GPIO_STATUS);
 	udelay(10);
-	pr_info(TRACE_PREFIX " %s RESET before=%08x asserted=%08x released=%08x\n",
+	trace_info(TRACE_PREFIX " %s RESET before=%08x asserted=%08x released=%08x\n",
 		run_id, before, asserted, released);
 	valid = asserted == (ASR_M6_JOINT_FIXTURE_ID | ASR_M6_JOINT_RESET_BIT) &&
 		released == ASR_M6_JOINT_FIXTURE_ID && m6_reset_state();
@@ -459,7 +639,11 @@ static bool reset_local(void)
 
 struct work_case {
 	u32 block, shape, work, in_len, out_len, tag;
+#ifdef ASR_PROJECTION_FULL_REPLAY
+	const struct asr_full_replay_record *full_record;
+#endif
 };
+static int run_work(const struct work_case *w, bool missing, bool retry);
 
 #ifdef ASR_PROJECTION_REPLAY
 static const u8 *projection_tx(const struct work_case *w)
@@ -471,6 +655,7 @@ static const u8 *projection_tx(const struct work_case *w)
 	return NULL;
 }
 
+#ifndef ASR_PROJECTION_EXEC
 static const u8 *projection_golden(const struct work_case *w)
 {
 	if (w->block == ASR_M6_WORK_OUT_0_BLOCK_ID)
@@ -480,6 +665,214 @@ static const u8 *projection_golden(const struct work_case *w)
 	return NULL;
 }
 
+#endif
+#endif
+
+#ifdef ASR_PROJECTION_FULL_REPLAY
+static const u8 *projection_tx(const struct work_case *w)
+{
+	const struct asr_full_replay_record *r = w->full_record;
+#ifdef ASR_PROJECTION_EXEC
+	if (!p.user_tx || !r || r->in_len > p.user_tx_bytes ||
+	    p.user_tx_offset > p.user_tx_bytes - r->in_len)
+		return NULL;
+	return p.user_tx + p.user_tx_offset;
+#else
+	if (!r || r->tx_offset > p.vectors->size || r->in_len > p.vectors->size - r->tx_offset)
+		return NULL;
+	return p.vectors->data + r->tx_offset;
+#endif
+}
+
+#ifdef ASR_PROJECTION_EXEC
+#define EXEC_VERIFY_CHUNK_BYTES 512u
+static bool projection_exec_span_matches(const u8 *src, const u8 *expected,
+					 size_t len, u8 fill)
+{
+	u8 scratch[EXEC_VERIFY_CHUNK_BYTES] __aligned(64);
+	size_t offset = 0;
+
+	while (offset < len) {
+		size_t count = min_t(size_t, len - offset, sizeof(scratch));
+
+		memcpy(scratch, src + offset, count);
+		if (expected) {
+			if (memcmp(scratch, expected + offset, count))
+				return false;
+		} else if (memchr_inv(scratch, fill, count)) {
+			return false;
+		}
+		offset += count;
+	}
+	return true;
+}
+
+static bool projection_exec_verify_buffers(const struct work_case *w)
+{
+	const u8 *tx = projection_tx(w);
+	size_t tx_end = GUARD + w->in_len;
+	size_t rx_end = GUARD + w->out_len;
+
+	if (!tx || tx_end > BUF_SIZE || rx_end > BUF_SIZE)
+		return false;
+	return projection_exec_span_matches(p.txbuf, NULL, GUARD, 0xa5) &&
+		projection_exec_span_matches(p.txbuf + GUARD, tx, w->in_len, 0) &&
+		projection_exec_span_matches(p.txbuf + tx_end, NULL, BUF_SIZE - tx_end, 0xa5) &&
+		projection_exec_span_matches(p.rxbuf, NULL, GUARD, 0xa5) &&
+		projection_exec_span_matches(p.rxbuf + rx_end, NULL, BUF_SIZE - rx_end, 0xa5);
+}
+#undef EXEC_VERIFY_CHUNK_BYTES
+#endif
+
+#ifndef ASR_PROJECTION_EXEC
+static const u8 *projection_golden(const struct work_case *w)
+{
+	const struct asr_full_replay_record *r = w->full_record;
+	if (!r || r->golden_offset > p.vectors->size || r->out_len > p.vectors->size - r->golden_offset)
+		return NULL;
+	return p.vectors->data + r->golden_offset;
+}
+#endif
+#endif
+
+#ifdef ASR_PROJECTION_FULL_REPLAY
+static int run_full_projection(void)
+{
+	const struct asr_full_replay_record *records;
+#ifndef ASR_PROJECTION_EXEC
+	const u8 *expected_aggregate = NULL;
+	u8 expected_sha[32];
+	u32 aggregate_offset;
+#endif
+	u32 block, expected_count = 96u;
+	unsigned int i;
+#ifndef ASR_PROJECTION_EXEC
+	unsigned int row;
+#endif
+	unsigned long overall_deadline = jiffies + msecs_to_jiffies(FULL_REPLAY_TIMEOUT_MS);
+
+	if (!strcmp(projection, "out")) {
+		records = asr_p4_full_out_records;
+		block = 1u;
+#ifndef ASR_PROJECTION_EXEC
+		aggregate_offset = ASR_P4_FULL_OUT_AGGREGATE_OFFSET;
+		expected_aggregate = p.vectors->data + aggregate_offset;
+		if (hex2bin(expected_sha, ASR_P4_FULL_OUT_AGGREGATE_SHA256, sizeof(expected_sha)))
+			return -EINVAL;
+#endif
+	} else if (!strcmp(projection, "ffn3")) {
+		records = asr_p4_full_ffn3_records;
+		block = 2u;
+#ifndef ASR_PROJECTION_EXEC
+		aggregate_offset = ASR_P4_FULL_FFN3_AGGREGATE_OFFSET;
+		expected_aggregate = p.vectors->data + aggregate_offset;
+		if (hex2bin(expected_sha, ASR_P4_FULL_FFN3_AGGREGATE_SHA256, sizeof(expected_sha)))
+			return -EINVAL;
+#endif
+	} else {
+		return -EINVAL;
+	}
+#ifdef ASR_PROJECTION_EXEC
+	if (!p.aggregate || p.aggregate_bytes != ASR_PROJECTION_EXEC_RX_BYTES)
+#else
+	if (!p.aggregate || p.aggregate_bytes != ASR_P4_FULL_OUT_AGGREGATE_BYTES)
+#endif
+		return -EINVAL;
+#ifdef ASR_PROJECTION_EXEC
+	{
+		u64 clear_begin_ns = ktime_get_ns();
+		memset(p.aggregate, 0, p.aggregate_bytes);
+		p.profile_phase_ns[0] += ktime_get_ns() - clear_begin_ns;
+	}
+#else
+	memset(p.aggregate, 0, p.aggregate_bytes);
+#endif
+	for (i = 0; i < expected_count; i++) {
+		const struct asr_full_replay_record *r = &records[i];
+		struct work_case w = {
+			.block = r->block, .shape = r->shape, .work = r->work,
+			.in_len = r->in_len, .out_len = r->out_len,
+#ifdef ASR_PROJECTION_EXEC
+			.tag = p.tag_base + i,
+#else
+			.tag = i + 1u,
+#endif
+			.full_record = r,
+		};
+		int ret;
+#ifdef ASR_PROJECTION_EXEC
+		u64 aggregate_begin_ns, aggregate_end_ns;
+#endif
+
+		if (time_after_eq(jiffies, overall_deadline))
+			return -ETIMEDOUT;
+#ifdef ASR_PROJECTION_EXEC
+		if (signal_pending(current))
+			return -ERESTARTSYS;
+#endif
+		if (r->block != block || r->shape != 1u || r->work != i ||
+		    r->m_valid != 8u || r->n_valid != 8u || r->m0 + r->m_valid > 32u ||
+		    r->n0 + r->n_valid > 192u)
+			return -EPROTO;
+		ret = run_work(&w, false, false);
+		if (ret)
+			return ret;
+#ifdef ASR_PROJECTION_EXEC
+		if (r->out_len != ASR_PROJECTION_EXEC_TILE_BYTES ||
+		    (size_t)i * ASR_PROJECTION_EXEC_TILE_BYTES + r->out_len > p.aggregate_bytes)
+			return -EPROTO;
+		aggregate_begin_ns = ktime_get_ns();
+		memcpy(p.aggregate + (size_t)i * ASR_PROJECTION_EXEC_TILE_BYTES,
+		       p.rxbuf + GUARD, r->out_len);
+		aggregate_end_ns = ktime_get_ns();
+		p.work_profile.aggregate_ns = aggregate_end_ns - aggregate_begin_ns;
+		p.profile_cycles[i] = p.work_profile.m6_cycles;
+		p.profile_tx_delta_ns[i] = p.work_profile.tx_when_ns >= p.work_profile.start_when_ns ?
+			p.work_profile.tx_when_ns - p.work_profile.start_when_ns : 0;
+		p.profile_rx_delta_ns[i] = p.work_profile.rx_when_ns >= p.work_profile.start_when_ns ?
+			p.work_profile.rx_when_ns - p.work_profile.start_when_ns : 0;
+		p.profile_pl_delta_ns[i] = p.work_profile.pl_when_ns >= p.work_profile.start_when_ns ?
+			p.work_profile.pl_when_ns - p.work_profile.start_when_ns : 0;
+		p.profile_phase_ns[0] += p.work_profile.copy_ns + p.work_profile.aggregate_ns;
+		p.profile_phase_ns[1] += p.work_profile.prepare_ns;
+		p.profile_phase_ns[2] += p.work_profile.start_ns;
+		p.profile_phase_ns[3] += p.work_profile.wait_ns;
+		p.profile_phase_ns[4] += p.work_profile.verify_ns;
+		p.profile_phase_ns[5] += p.work_profile.ack_ns;
+#else
+		for (row = 0; row < r->m_valid; row++) {
+			size_t src = (size_t)row * r->n_valid * 4u;
+			size_t dst = ((size_t)r->m0 + row) * 192u * 4u + (size_t)r->n0 * 4u;
+			size_t len = (size_t)r->n_valid * 4u;
+			if (src > r->out_len || len > r->out_len - src ||
+			    dst > p.aggregate_bytes || len > p.aggregate_bytes - dst)
+				return -EPROTO;
+			memcpy(p.aggregate + dst, p.rxbuf + GUARD + src, len);
+		}
+#endif
+		p.completed_works++;
+#ifdef ASR_PROJECTION_EXEC
+		p.user_tx_offset += r->in_len;
+#endif
+#ifndef ASR_PROJECTION_EXEC
+		pr_info(RESULT_PREFIX " %s WORK projection=%s index=%u block=%u shape=%u work_id=%u in=%u out=%u tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1\n",
+			run_id, projection, i, r->block, r->shape, r->work, r->in_len, r->out_len);
+#endif
+	}
+	if (p.completed_works != expected_count)
+		return -EPROTO;
+	#ifdef ASR_PROJECTION_EXEC
+	if (p.user_tx_offset != p.user_tx_bytes)
+		return -EMSGSIZE;
+	#else
+	if (memcmp(p.aggregate, expected_aggregate, p.aggregate_bytes))
+		return -EBADMSG;
+	asr_p4_full_replay_sha256(p.aggregate, p.aggregate_bytes, p.aggregate_sha);
+	if (memcmp(p.aggregate_sha, expected_sha, sizeof(expected_sha)))
+		return -EBADMSG;
+	#endif
+	return 0;
+}
 #endif
 
 static int m6_config(const struct work_case *w)
@@ -496,6 +889,9 @@ static int m6_config(const struct work_case *w)
 	reinit_completion(&p.activity);
 	p.irq_status = 0; p.irq_tag = 0; p.irq_state = 0;
 	p.irq_error = 0; p.irq_in = 0; p.irq_out = 0;
+#ifdef ASR_PROJECTION_EXEC
+	p.irq_when_ns = 0;
+#endif
 	p.unexpected_irq = false;
 	p.current_tag = w->tag;
 	spin_unlock_irqrestore(&p.event_lock, flags);
@@ -515,7 +911,7 @@ static int m6_config(const struct work_case *w)
 	writel(ASR_M6_MASK_IRQ_STATUS, p.m6 + ASR_M6_REG_IRQ_ENABLE);
 	if (readl(p.m6 + ASR_M6_REG_IRQ_ENABLE) != ASR_M6_MASK_IRQ_STATUS)
 		return -EIO;
-	pr_info(TRACE_PREFIX " %s CONFIG epoch=%u tag=%u block=%08x shape=%08x work=%08x in=%u out=%u irq_enable=7 ns=%llu\n",
+	trace_info(TRACE_PREFIX " %s CONFIG epoch=%u tag=%u block=%08x shape=%08x work=%08x in=%u out=%u irq_enable=7 ns=%llu\n",
 		run_id, p.epoch, w->tag, w->block, w->shape, w->work, w->in_len, w->out_len, (unsigned long long)ktime_get_ns());
 	return 0;
 }
@@ -527,7 +923,7 @@ static int m6_start(const struct work_case *w)
 	writel(ASR_M6_CMD_START, p.m6 + ASR_M6_REG_COMMAND);
 	tag = readl(p.m6 + ASR_M6_REG_ACTIVE_TAG);
 	status = readl(p.m6 + ASR_M6_REG_STATUS);
-	pr_info(TRACE_PREFIX " %s START epoch=%u tag=%u active=%08x status=%08x ns=%llu\n", run_id, p.epoch, w->tag, tag, status, (unsigned long long)ktime_get_ns());
+	trace_info(TRACE_PREFIX " %s START epoch=%u tag=%u active=%08x status=%08x ns=%llu\n", run_id, p.epoch, w->tag, tag, status, (unsigned long long)ktime_get_ns());
 	if (tag != w->tag || !(status & (ASR_M6_STATUS_BUSY | ASR_M6_STATUS_DONE |
 					 ASR_M6_STATUS_ERROR | ASR_M6_STATUS_ABORTED)) ||
 	    (status & (ASR_M6_STATUS_DONE | ASR_M6_STATUS_ERROR | ASR_M6_STATUS_ABORTED)))
@@ -540,34 +936,55 @@ static bool wait_until(struct completion *done, unsigned long deadline)
 	unsigned long now = jiffies;
 
 	if (time_after_eq(now, deadline)) return false;
+#ifdef ASR_PROJECTION_EXEC
+	return wait_for_completion_interruptible_timeout(done, deadline - now) > 0;
+#else
 	return wait_for_completion_timeout(done, deadline - now) != 0;
+#endif
 }
 
 static int run_work(const struct work_case *w, bool missing, bool retry)
 {
-	size_t i, cap = ALIGN(w->out_len + 32, 8);
+#ifndef ASR_PROJECTION_EXEC
+	size_t i;
+#endif
+	size_t cap = ALIGN(w->out_len + 32, 8);
 	u32 cr, sr, addr, btt, actual = 0, state, ev, in_count, out_count;
 	bool armed = false, tx = false, rx = false, irq = false, guards = true;
-#ifdef ASR_PROJECTION_REPLAY
+#if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
 	bool golden = false;
 #endif
 	unsigned long deadline = jiffies + msecs_to_jiffies(missing ? MISSING_MS : TIMEOUT_MS);
 	unsigned long prep_deadline = jiffies + msecs_to_jiffies(100);
 	int ret;
+#ifdef ASR_PROJECTION_EXEC
+	u64 phase_ns, phase_end_ns, start_when_ns = 0;
+#endif
 
-	pr_info(TRACE_PREFIX " %s CASE epoch=%u tag=%u in=%u out=%u begin_ns=%llu budget_ms=%u\n",
+	trace_info(TRACE_PREFIX " %s CASE epoch=%u tag=%u in=%u out=%u begin_ns=%llu budget_ms=%u\n",
 		run_id, p.epoch, w->tag, w->in_len, w->out_len, (unsigned long long)ktime_get_ns(), missing ? MISSING_MS : TIMEOUT_MS);
+#ifdef ASR_PROJECTION_EXEC
+	phase_ns = ktime_get_ns();
+#endif
 	memset(p.txbuf, 0xa5, BUF_SIZE);
 	memset(p.rxbuf, 0xa5, BUF_SIZE);
-#ifdef ASR_PROJECTION_REPLAY
-	if (!projection_tx(w) || !projection_golden(w) ||
-	    w->in_len > MAX_LEN || w->out_len != 256) {
+#if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
+		if (!projection_tx(w) ||
+#ifndef ASR_PROJECTION_EXEC
+		    !projection_golden(w) ||
+#endif
+	    w->in_len > MAX_LEN || w->out_len != REPLAY_RX_BYTES) {
 		ret = -EINVAL;
 		goto stop;
 	}
 	memcpy(p.txbuf + GUARD, projection_tx(w), w->in_len);
 #else
 	for (i = 0; i < w->in_len; i++) p.txbuf[GUARD + i] = pattern(i, w->tag);
+#endif
+#ifdef ASR_PROJECTION_EXEC
+	phase_end_ns = ktime_get_ns();
+	p.work_profile.copy_ns = phase_end_ns - phase_ns;
+	phase_ns = phase_end_ns;
 #endif
 	p.txcb.name = "TX"; p.txcb.tag = w->tag; p.txcb.epoch = p.epoch;
 	p.rxcb.name = "RX"; p.rxcb.tag = w->tag; p.rxcb.epoch = p.epoch;
@@ -581,22 +998,34 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	armed = (cr & CR_RUN) && (cr & (BIT(12) | BIT(14))) == (BIT(12) | BIT(14)) && !(cr & CR_RESET) &&
 		!(sr & (SR_HALTED | SR_IDLE | SR_SG | SR_ERRORS)) &&
 		addr == lower_32_bits(p.rxdma + GUARD) && btt == cap;
-	pr_info(TRACE_PREFIX " %s ARM epoch=%u tag=%u cr=%08x sr=%08x addr=%08x btt=%u expected_addr=%08x expected_btt=%zu ns=%llu\n",
+	trace_info(TRACE_PREFIX " %s ARM epoch=%u tag=%u cr=%08x sr=%08x addr=%08x btt=%u expected_addr=%08x expected_btt=%zu ns=%llu\n",
 		run_id, p.epoch, w->tag, cr, sr, addr, btt, lower_32_bits(p.rxdma + GUARD), cap, (unsigned long long)ktime_get_ns());
 	if (!armed || time_after_eq(jiffies, prep_deadline)) { ret = -EIO; goto stop; }
 	if (time_after_eq(jiffies, deadline)) { ret = -ETIMEDOUT; goto stop; }
+#ifdef ASR_PROJECTION_EXEC
+	phase_end_ns = ktime_get_ns();
+	p.work_profile.prepare_ns = phase_end_ns - phase_ns;
+	phase_ns = phase_end_ns;
+#endif
+#ifdef ASR_PROJECTION_EXEC
+	phase_ns = ktime_get_ns();
+	start_when_ns = phase_ns;
+#endif
 	ret = m6_start(w);
 	if (ret || time_after_eq(jiffies, prep_deadline)) { if (!ret) ret = -ETIMEDOUT; goto stop; }
 	if (missing) {
 		while (time_before(jiffies, deadline) && !completion_done(&p.rxcb.done) &&
 		       !completion_done(&p.irq_done) && !READ_ONCE(p.unexpected_irq))
 			wait_until(&p.activity, deadline);
+#ifdef ASR_PROJECTION_EXEC
+		if (signal_pending(current)) { ret = -ERESTARTSYS; goto stop; }
+#endif
 		if (completion_done(&p.rxcb.done) || completion_done(&p.irq_done) || READ_ONCE(p.unexpected_irq) ||
 		    (readl(p.regs + RX_SR) & (SR_ERRORS | SR_SG | SR_HALTED | SR_IDLE))) {
 			ret = -EIO;
 			goto stop;
 		}
-		pr_info(TRACE_PREFIX " %s DEADLINE epoch=%u tag=%u ns=%llu tx_issued=0\n", run_id, p.epoch, w->tag, (unsigned long long)ktime_get_ns());
+		trace_info(TRACE_PREFIX " %s DEADLINE epoch=%u tag=%u ns=%llu tx_issued=0\n", run_id, p.epoch, w->tag, (unsigned long long)ktime_get_ns());
 		writel(0, p.m6 + ASR_M6_REG_IRQ_ENABLE);
 		readl(p.m6 + ASR_M6_REG_IRQ_ENABLE);
 		synchronize_irq(p.irq);
@@ -604,15 +1033,27 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 		goto stop;
 	}
 	if (time_after_eq(jiffies, deadline)) { ret = -ETIMEDOUT; goto stop; }
+#ifdef ASR_PROJECTION_EXEC
+	if (signal_pending(current)) { ret = -ERESTARTSYS; goto stop; }
+#endif
 	if (completion_done(&p.irq_done) || READ_ONCE(p.unexpected_irq) ||
 	    (readl(p.m6 + ASR_M6_REG_STATUS) & (ASR_M6_STATUS_ERROR | ASR_M6_STATUS_ABORTED | ASR_M6_STATUS_DONE))) {
 		ret = -EIO; goto stop;
 	}
-	pr_info(TRACE_PREFIX " %s TX_BEGIN epoch=%u tag=%u ns=%llu\n", run_id, p.epoch, w->tag, (unsigned long long)ktime_get_ns());
+	trace_info(TRACE_PREFIX " %s TX_BEGIN epoch=%u tag=%u ns=%llu\n", run_id, p.epoch, w->tag, (unsigned long long)ktime_get_ns());
 	ret = submit(p.tx, p.txdma + GUARD, w->in_len, DMA_MEM_TO_DEV, &p.txcb);
 	if (ret) goto stop;
-	pr_info(TRACE_PREFIX " %s TX_ISSUE epoch=%u tag=%u cookie=%d ns=%llu\n", run_id, p.epoch, w->tag, p.txcb.cookie, (unsigned long long)ktime_get_ns());
+	trace_info(TRACE_PREFIX " %s TX_ISSUE epoch=%u tag=%u cookie=%d ns=%llu\n", run_id, p.epoch, w->tag, p.txcb.cookie, (unsigned long long)ktime_get_ns());
+#ifdef ASR_PROJECTION_EXEC
+	phase_end_ns = ktime_get_ns();
+	p.work_profile.start_ns = phase_end_ns - phase_ns;
+	p.work_profile.start_when_ns = start_when_ns;
+	phase_ns = phase_end_ns;
+#endif
 	while (time_before(jiffies, deadline)) {
+#ifdef ASR_PROJECTION_EXEC
+		if (signal_pending(current)) { ret = -ERESTARTSYS; break; }
+#endif
 		if (READ_ONCE(p.unexpected_irq) ||
 		    (completion_done(&p.txcb.done) && (!p.txcb.result_valid || p.txcb.result != DMA_TRANS_NOERROR)) ||
 		    (completion_done(&p.rxcb.done) && (!p.rxcb.result_valid || p.rxcb.result != DMA_TRANS_NOERROR)))
@@ -631,7 +1072,7 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	cr = readl(p.regs + TX_SR); sr = readl(p.regs + RX_SR); actual = readl(p.regs + RX_LEN);
 	state = readl(p.m6 + ASR_M6_REG_STATUS); ev = readl(p.m6 + ASR_M6_REG_IRQ_STATUS);
 	in_count = readl(p.m6 + ASR_M6_REG_IN_BYTES_ACCEPTED); out_count = readl(p.m6 + ASR_M6_REG_OUT_BYTES_ACCEPTED);
-	pr_info(TRACE_PREFIX " %s COMPLETE epoch=%u tag=%u tx_sr=%08x rx_sr=%08x actual=%u irq=%08x irq_state=%08x irq_tag=%08x status=%08x in=%u out=%u\n",
+	trace_info(TRACE_PREFIX " %s COMPLETE epoch=%u tag=%u tx_sr=%08x rx_sr=%08x actual=%u irq=%08x irq_state=%08x irq_tag=%08x status=%08x in=%u out=%u\n",
 		run_id, p.epoch, w->tag, cr, sr, actual, p.irq_status, p.irq_state, p.irq_tag, state, in_count, out_count);
 	if (time_after_eq(jiffies, deadline) || READ_ONCE(p.unexpected_irq) || !tx || !rx || !irq || p.irq_status != ASR_M6_IRQ_DONE || p.irq_tag != w->tag || p.irq_error ||
 	    state != ASR_M6_STATUS_DONE || ev != ASR_M6_IRQ_DONE ||
@@ -640,10 +1081,23 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	    !(cr & SR_IDLE) || !(sr & SR_IDLE) || (cr & (SR_ERRORS | SR_SG | SR_HALTED)) ||
 	    (sr & (SR_ERRORS | SR_SG | SR_HALTED)) || actual != w->out_len)
 		ret = -EIO;
+#ifdef ASR_PROJECTION_EXEC
+	phase_end_ns = ktime_get_ns();
+	p.work_profile.wait_ns = phase_end_ns - phase_ns;
+	phase_ns = phase_end_ns;
+	/* LO latches the 64-bit pre-read snapshot; HI must follow before IRQ ack. */
+	p.work_profile.m6_cycles = readl(p.m6 + ASR_M6_REG_ELAPSED_CYCLES_LO);
+	p.work_profile.m6_cycles |= (u64)readl(p.m6 + ASR_M6_REG_ELAPSED_CYCLES_HI) << 32;
+#endif
 	if (!ret) {
 		dma_rmb();
+#ifdef ASR_PROJECTION_EXEC
+		guards = projection_exec_verify_buffers(w);
+		if (!guards)
+			ret = -EIO;
+#else
 		for (i = 0; i < BUF_SIZE; i++) {
-#ifdef ASR_PROJECTION_REPLAY
+#if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
 			u8 tx_expected = i >= GUARD && i < GUARD + w->in_len ? projection_tx(w)[i - GUARD] : 0xa5;
 			u8 rx_expected = i >= GUARD && i < GUARD + w->out_len ? projection_golden(w)[i - GUARD] : 0xa5;
 #else
@@ -652,13 +1106,19 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 #endif
 			if (p.txbuf[i] != tx_expected || p.rxbuf[i] != rx_expected) { guards = false; ret = -EIO; break; }
 		}
+#endif
 		if (!ret) {
-#ifdef ASR_PROJECTION_REPLAY
+#if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
 			golden = true;
 #endif
 		}
 		if (time_after_eq(jiffies, deadline)) ret = -ETIMEDOUT;
 	}
+#ifdef ASR_PROJECTION_EXEC
+	phase_end_ns = ktime_get_ns();
+	p.work_profile.verify_ns = phase_end_ns - phase_ns;
+	phase_ns = phase_end_ns;
+#endif
 	if (!ret) {
 		dmaengine_synchronize(p.tx); dmaengine_synchronize(p.rx);
 		synchronize_irq(p.irq);
@@ -667,6 +1127,13 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 			!state && !readl(p.m6 + ASR_M6_REG_IRQ_STATUS), 10, 100000))
 			ret = -EIO;
 	}
+#ifdef ASR_PROJECTION_EXEC
+	phase_end_ns = ktime_get_ns();
+	p.work_profile.ack_ns = phase_end_ns - phase_ns;
+	p.work_profile.tx_when_ns = p.txcb.when_ns;
+	p.work_profile.rx_when_ns = p.rxcb.when_ns;
+	p.work_profile.pl_when_ns = p.irq_when_ns;
+#endif
 stop:
 	if (missing || ret) {
 		writel(0, p.m6 + ASR_M6_REG_IRQ_ENABLE);
@@ -688,13 +1155,17 @@ stop:
 			    readl(p.m6 + ASR_M6_REG_ERROR_CODE) ||
 			    readl(p.m6 + ASR_M6_REG_IN_BYTES_ACCEPTED) ||
 			    readl(p.m6 + ASR_M6_REG_OUT_BYTES_ACCEPTED)) ret = -EIO;
-			pr_info(TRACE_PREFIX " %s ABORT tag=%u status=%08x rx_callback=%d\n",
+			trace_info(TRACE_PREFIX " %s ABORT tag=%u status=%08x rx_callback=%d\n",
 				run_id, w->tag, state, completion_done(&p.rxcb.done));
 			if (ret) reset_local();
 		}
 	}
 	if (!missing && !ret)
-#ifdef ASR_PROJECTION_REPLAY
+#ifdef ASR_PROJECTION_FULL_REPLAY
+		trace_info(TRACE_PREFIX " %s WORK_COMPLETE projection=%s epoch=%u tag=%u block=%u shape=%u work=%u in=%u out=%u actual=%u armed=%d start=1 tx=%d rx=%d m6=%d golden=%d guards=%d pass=1\n",
+			run_id, projection, p.epoch, w->tag, w->block, w->shape, w->work,
+			w->in_len, w->out_len, actual, armed, tx, rx, irq, golden, guards);
+#elif defined(ASR_PROJECTION_REPLAY)
 		pr_info(RESULT_PREFIX " %s %s block=%u shape=%u work=%u in=%u out=%u actual=%u armed=%d start=1 tx=%d rx=%d m6=%d golden=%d guards=%d pass=1\n",
 			run_id, retry ? "RETRY projection=ffn3" : (w->block == ASR_M6_WORK_OUT_0_BLOCK_ID ? "OUT" : "FFN3"),
 			w->block, w->shape, w->work, w->in_len, w->out_len, actual, armed, tx, rx, irq, golden, guards);
@@ -713,7 +1184,7 @@ static bool timeout_guards(const struct work_case *w)
 	dma_rmb();
 	if (completion_done(&p.rxcb.done)) return false;
 	for (i = 0; i < BUF_SIZE; i++) {
-#ifdef ASR_PROJECTION_REPLAY
+#if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
 		u8 expected = i >= GUARD && i < GUARD + w->in_len ? projection_tx(w)[i - GUARD] : 0xa5;
 #else
 		u8 expected = i >= GUARD && i < GUARD + w->in_len ? pattern(i - GUARD, w->tag) : 0xa5;
@@ -736,11 +1207,307 @@ static void cleanup(void)
 	if (p.rx) dma_release_channel(p.rx);
 	if (p.tx) dma_release_channel(p.tx);
 	if (p.dma_dev) put_device(p.dma_dev);
-#ifdef ASR_PROJECTION_REPLAY
+#if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
 	if (p.vectors) release_firmware(p.vectors);
 #endif
 	if (p.consumer) put_device(&p.consumer->dev);
+#ifdef ASR_PROJECTION_FULL_REPLAY
+	kfree(p.aggregate);
+	if (p.full_success)
+		pr_info(RESULT_PREFIX " %s FINAL_STOP projection=%s works=%u mm2s_halted=1 s2mm_halted=1 callbacks_drained=1 irq_drained=1 m6_reset=1 buffers_freed=1 channels_released=1 firmware_released=1 pass=1\n",
+			run_id, projection, p.completed_works);
+#endif
 }
+
+#ifdef ASR_PROJECTION_EXEC
+static size_t exec_expected_tx_bytes(u32 id)
+{
+	const struct asr_full_replay_record *records;
+	size_t total = 0;
+	unsigned int i;
+
+	if (id == ASR_PROJECTION_EXEC_OUT)
+		records = asr_p4_full_out_records;
+	else if (id == ASR_PROJECTION_EXEC_FFN3)
+		records = asr_p4_full_ffn3_records;
+	else
+		return 0;
+	for (i = 0; i < ASR_PROJECTION_EXEC_WORK_COUNT; ++i) {
+		if (records[i].work != i || records[i].shape != 1u ||
+		    records[i].block != (id == ASR_PROJECTION_EXEC_OUT ? 1u : 2u) ||
+		    records[i].out_len != ASR_PROJECTION_EXEC_TILE_BYTES ||
+		    !records[i].in_len || records[i].in_len > MAX_LEN)
+			return 0;
+		total += records[i].in_len;
+	}
+	return total;
+}
+
+static int projection_exec_open(struct inode *inode, struct file *file)
+{
+	if (!capable(CAP_SYS_RAWIO))
+		return -EPERM;
+	if (atomic_cmpxchg(&exec_opened, 0, 1))
+		return -EBUSY;
+	return nonseekable_open(inode, file);
+}
+
+static int projection_exec_reacquire_channels(void)
+{
+	int ret;
+
+	if (p.rx) {
+		dma_release_channel(p.rx);
+		p.rx = NULL;
+	}
+	if (p.tx) {
+		dma_release_channel(p.tx);
+		p.tx = NULL;
+	}
+	p.tx = dma_request_chan(&p.consumer->dev, "mm2s");
+	if (IS_ERR(p.tx)) {
+		ret = PTR_ERR(p.tx);
+		p.tx = NULL;
+		return ret;
+	}
+	p.rx = dma_request_chan(&p.consumer->dev, "s2mm");
+	if (IS_ERR(p.rx)) {
+		ret = PTR_ERR(p.rx);
+		p.rx = NULL;
+		dma_release_channel(p.tx);
+		p.tx = NULL;
+		return ret;
+	}
+	if (dmaengine_get_dma_device(p.tx) != p.dma_dev ||
+	    dmaengine_get_dma_device(p.rx) != p.dma_dev || !ready_to_start())
+		return -EIO;
+	return 0;
+}
+
+/* exec_lock protects session state and all submissions to the retained channels. */
+static bool exec_needs_stop, exec_needs_rearm;
+
+static bool projection_exec_job_idle(void)
+{
+	const u32 cr_mask = CR_RUN | CR_RESET | BIT(12) | BIT(14);
+	const u32 cr_ready = CR_RUN | BIT(12) | BIT(14);
+	const u32 sr_mask = SR_IDLE | SR_HALTED | SR_SG | SR_ERRORS | GENMASK(14, 12);
+
+	return (readl(p.regs + TX_CR) & cr_mask) == cr_ready &&
+	       (readl(p.regs + RX_CR) & cr_mask) == cr_ready &&
+	       (readl(p.regs + TX_SR) & sr_mask) == SR_IDLE &&
+	       (readl(p.regs + RX_SR) & sr_mask) == SR_IDLE &&
+	       !readl(p.m6 + ASR_M6_REG_STATUS) &&
+	       !readl(p.m6 + ASR_M6_REG_IRQ_STATUS);
+}
+
+static void projection_exec_quarantine(void)
+{
+	p.quarantine = true;
+	exec_offline = true;
+	if (!p.pinned) {
+		__module_get(THIS_MODULE);
+		p.pinned = true;
+	}
+	pr_err("ASR_HYBRID M5_OFFLINE job_id=%llu reason=stop_unproved resources_retained=1\n",
+	       (unsigned long long)p.job_id);
+}
+
+static bool projection_exec_stop_session(void)
+{
+	if (p.quarantine || !stop_and_prove() || !reset_local()) {
+		projection_exec_quarantine();
+		return false;
+	}
+	exec_needs_stop = false;
+	/* Shared DMA reset clears the peer channel's interrupt enables. */
+	exec_needs_rearm = true;
+	return true;
+}
+
+static int projection_exec_release(struct inode *inode, struct file *file)
+{
+	mutex_lock(&exec_lock);
+	if (exec_needs_stop && !p.quarantine)
+		projection_exec_stop_session();
+	atomic_set(&exec_opened, 0);
+	mutex_unlock(&exec_lock);
+	return 0;
+}
+
+static void projection_exec_profile_vector(u64 job_id, const char *name,
+					   const u64 *values)
+{
+	unsigned int base, i;
+	char values_text[512];
+
+	for (base = 0; base < ASR_PROJECTION_EXEC_WORK_COUNT; base += 24) {
+		size_t len = 0;
+		values_text[0] = '\0';
+		for (i = base; i < base + 24 && i < ASR_PROJECTION_EXEC_WORK_COUNT; ++i)
+			len += scnprintf(values_text + len, sizeof(values_text) - len,
+					 "%s%llu", i == base ? "" : ",",
+					 (unsigned long long)values[i]);
+		pr_info("ASR_HYBRID PROFILE_VECTOR job_id=%llu metric=%s first=%u values=%s\n",
+			(unsigned long long)job_id, name, base, values_text);
+	}
+}
+
+static long projection_exec_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+{
+	struct asr_projection_exec_request req;
+	const char *name;
+	u8 *input = NULL;
+	size_t expected;
+	u64 job_id;
+	u32 tag_base;
+	u64 snapshot_begin_ns, snapshot_ns, work_begin_ns, work_ns;
+	u64 stop_begin_ns, stop_ns, copyout_begin_ns, copyout_ns;
+	u64 ioctl_start_ns, ioctl_end_ns;
+	int ret;
+
+	ioctl_start_ns = ktime_get_ns();
+
+	if (cmd != ASR_PROJECTION_EXEC_RUN)
+		return -ENOTTY;
+	if (!capable(CAP_SYS_RAWIO))
+		return -EPERM;
+	if (copy_from_user(&req, (void __user *)arg, sizeof(req)))
+		return -EFAULT;
+	if (req.completed_works || req.job_id || !req.tx_ptr || !req.rx_ptr ||
+	    req.rx_bytes != ASR_PROJECTION_EXEC_RX_BYTES)
+		return -EINVAL;
+	if (upper_32_bits(req.tx_ptr) || upper_32_bits(req.rx_ptr))
+		return -EFAULT;
+	expected = exec_expected_tx_bytes(req.projection);
+	if (!expected || req.tx_bytes != expected)
+		return -EMSGSIZE;
+	snapshot_begin_ns = ktime_get_ns();
+	input = vmemdup_user(u64_to_user_ptr(req.tx_ptr), expected);
+	if (IS_ERR(input))
+		return PTR_ERR(input);
+	snapshot_ns = ktime_get_ns() - snapshot_begin_ns;
+	if (mutex_lock_interruptible(&exec_lock)) {
+		kvfree(input);
+		return -ERESTARTSYS;
+	}
+	if (!exec_initialized || exec_offline || p.quarantine) {
+		ret = -ESHUTDOWN;
+		goto out;
+	}
+	if (signal_pending(current)) {
+		ret = -ERESTARTSYS;
+		goto out;
+	}
+	if (exec_needs_rearm) {
+		ret = projection_exec_reacquire_channels();
+		if (ret) {
+			/* The last session proved stop. No new transfer was submitted. */
+			exec_offline = true;
+			pr_err("ASR_HYBRID M5_OFFLINE reason=rearm_failed result=%d\n", ret);
+			goto out;
+		}
+		exec_needs_rearm = false;
+	}
+	if (req.projection == ASR_PROJECTION_EXEC_OUT) {
+		projection = "out";
+		name = "1";
+	} else {
+		projection = "ffn3";
+		name = "2";
+	}
+	job_id = atomic64_inc_return(&exec_job_sequence);
+	tag_base = atomic_read(&exec_tag_sequence);
+	if (tag_base == 0 || tag_base > U32_MAX - (ASR_PROJECTION_EXEC_WORK_COUNT - 1u)) {
+		ret = -EOVERFLOW;
+		exec_offline = true;
+		goto out;
+	}
+	atomic_add(ASR_PROJECTION_EXEC_WORK_COUNT, &exec_tag_sequence);
+	p.job_id = job_id;
+	p.tag_base = tag_base;
+	p.user_tx = input;
+	p.user_tx_bytes = expected;
+	p.user_tx_offset = 0;
+	p.completed_works = 0;
+	memset(p.profile_phase_ns, 0, sizeof(p.profile_phase_ns));
+	memset(p.profile_cycles, 0, sizeof(p.profile_cycles));
+	memset(p.profile_tx_delta_ns, 0, sizeof(p.profile_tx_delta_ns));
+	memset(p.profile_rx_delta_ns, 0, sizeof(p.profile_rx_delta_ns));
+	memset(p.profile_pl_delta_ns, 0, sizeof(p.profile_pl_delta_ns));
+	p.epoch = lower_32_bits(job_id);
+	if (!p.epoch)
+		p.epoch = 1;
+	work_begin_ns = ktime_get_ns();
+	exec_needs_stop = true;
+	ret = run_full_projection();
+	work_ns = ktime_get_ns() - work_begin_ns;
+	if (!ret && p.completed_works != ASR_PROJECTION_EXEC_WORK_COUNT)
+		ret = -EPROTO;
+	stop_begin_ns = ktime_get_ns();
+	/* The last work already drained callbacks and acknowledged M6 DONE. */
+	if (!ret && !projection_exec_job_idle())
+		ret = -EIO;
+	if (ret && !projection_exec_stop_session())
+		ret = -EBUSY;
+	stop_ns = ktime_get_ns() - stop_begin_ns;
+	p.profile_phase_ns[6] = stop_ns;
+	if (ret)
+		goto out;
+	copyout_begin_ns = ktime_get_ns();
+	if (copy_to_user(u64_to_user_ptr(req.rx_ptr), p.aggregate, ASR_PROJECTION_EXEC_RX_BYTES)) {
+		ret = -EFAULT;
+		goto out;
+	}
+	req.completed_works = ASR_PROJECTION_EXEC_WORK_COUNT;
+	req.job_id = job_id;
+	if (copy_to_user((void __user *)arg, &req, sizeof(req))) {
+		ret = -EFAULT;
+		goto out;
+	}
+	copyout_ns = ktime_get_ns() - copyout_begin_ns;
+	ioctl_end_ns = ktime_get_ns();
+	pr_info("ASR_HYBRID PROFILE job_id=%llu projection=%s works=%u start_ns=%llu end_ns=%llu snapshot_ns=%llu work_loop_ns=%llu copy_and_aggregate_ns=%llu dma_prepare_ns=%llu m6_start_tx_submit_ns=%llu wait_status_ns=%llu full_buffer_verify_ns=%llu work_ack_sync_ns=%llu stop_reset_reacquire_ns=%llu copyout_ns=%llu cycle_boundary=START_to_output_handshakes\n",
+		(unsigned long long)job_id, name, p.completed_works,
+		(unsigned long long)ioctl_start_ns, (unsigned long long)ioctl_end_ns,
+		(unsigned long long)snapshot_ns, (unsigned long long)work_ns,
+		(unsigned long long)p.profile_phase_ns[0], (unsigned long long)p.profile_phase_ns[1],
+		(unsigned long long)p.profile_phase_ns[2], (unsigned long long)p.profile_phase_ns[3],
+		(unsigned long long)p.profile_phase_ns[4], (unsigned long long)p.profile_phase_ns[5],
+		(unsigned long long)p.profile_phase_ns[6], (unsigned long long)copyout_ns);
+	projection_exec_profile_vector(job_id, "m6_elapsed_cycles_raw", p.profile_cycles);
+	projection_exec_profile_vector(job_id, "tx_callback_delta_ns_from_start", p.profile_tx_delta_ns);
+	projection_exec_profile_vector(job_id, "rx_callback_delta_ns_from_start", p.profile_rx_delta_ns);
+	projection_exec_profile_vector(job_id, "pl_irq_delta_ns_from_start", p.profile_pl_delta_ns);
+	pr_info("ASR_HYBRID M5 job_id=%llu projection=%s works=96 tx=96 rx=96 m6=96 irq_done=96 irq_error=0\n",
+		(unsigned long long)job_id, name);
+	ret = 0;
+out:
+	p.user_tx = NULL;
+	p.user_tx_bytes = 0;
+	p.user_tx_offset = 0;
+	mutex_unlock(&exec_lock);
+	kvfree(input);
+	return ret;
+}
+
+static const struct file_operations projection_exec_fops = {
+	.owner = THIS_MODULE,
+	.open = projection_exec_open,
+	.release = projection_exec_release,
+	.unlocked_ioctl = projection_exec_ioctl,
+#ifdef CONFIG_COMPAT
+	.compat_ioctl = compat_ptr_ioctl,
+#endif
+};
+
+static struct miscdevice projection_exec_misc = {
+	.minor = MISC_DYNAMIC_MINOR,
+	.name = "asr-projection-exec",
+	.fops = &projection_exec_fops,
+	.mode = 0600,
+};
+#endif
 
 static int __init joint_init(void)
 {
@@ -756,6 +1523,9 @@ static int __init joint_init(void)
 		{ ASR_M6_WORK_FFN3_0_BLOCK_ID, ASR_M6_WORK_FFN3_0_SHAPE_ID,
 		  ASR_M6_WORK_FFN3_0_WORK_ID, ASR_M6_WORK_FFN3_0_EXPECT_IN_BYTES,
 		  ASR_M6_WORK_FFN3_0_EXPECT_OUT_BYTES, 2 },
+#elif defined(ASR_PROJECTION_FULL_REPLAY)
+		{ 1u, 1u, 0u, 38920u, 256u, 1u, &asr_p4_full_out_records[0] },
+		{ 2u, 1u, 0u, 10248u, 256u, 1u, &asr_p4_full_ffn3_records[0] },
 #else
 		{ ASR_M6_WORK_SYNTH_FULL_BLOCK_ID, ASR_M6_WORK_SYNTH_FULL_SHAPE_ID,
 		  ASR_M6_WORK_SYNTH_FULL_WORK_ID, ASR_M6_WORK_SYNTH_FULL_EXPECT_IN_BYTES,
@@ -767,7 +1537,18 @@ static int __init joint_init(void)
 	};
 	int ret;
 
+#ifdef ASR_PROJECTION_EXEC
+	run_id = "runtime";
+	atomic64_set(&exec_job_sequence, ktime_get_ns());
+#else
 	if (!enable || !valid_id(run_id)) return -EINVAL;
+#endif
+#ifdef ASR_PROJECTION_FULL_REPLAY
+#ifndef ASR_PROJECTION_EXEC
+	if (strcmp(projection, "out") && strcmp(projection, "ffn3"))
+		return -EINVAL;
+#endif
+#endif
 	spin_lock_init(&p.event_lock);
 	p.epoch = 1;
 	if (strcmp(utsname()->release, "6.12.40-xilinx-g31626ef92ff1")) { ret = -ENODEV; goto fail; }
@@ -785,7 +1566,11 @@ static int __init joint_init(void)
 	p.consumer = of_find_device_by_node(node);
 	of_node_put(node); node = NULL;
 	if (!p.consumer) { ret = -ENODEV; goto fail; }
-#ifdef ASR_PROJECTION_REPLAY
+#ifdef ASR_PROJECTION_EXEC
+	p.aggregate_bytes = ASR_PROJECTION_EXEC_RX_BYTES;
+	p.aggregate = kzalloc(p.aggregate_bytes, GFP_KERNEL);
+	if (!p.aggregate) { ret = -ENOMEM; goto fail; }
+#elif defined(ASR_PROJECTION_REPLAY)
 	ret = request_firmware(&p.vectors, ASR_P4_REPLAY_FW_NAME, &p.consumer->dev);
 	if (ret) goto fail;
 	ret = verify_vectors_firmware(p.vectors);
@@ -794,11 +1579,28 @@ static int __init joint_init(void)
 			run_id, ASR_P4_REPLAY_FW_SHA256, ret);
 		goto fail;
 	}
-	pr_info(TRACE_PREFIX " %s VECTOR firmware=%s bytes=%u sha256=%s sha256_impl=kernel_private:%s manifest_sha256=%s validation_sha256=%s out_tx_sha256=%s out_golden_sha256=%s ffn3_tx_sha256=%s ffn3_golden_sha256=%s\n",
+	trace_info(TRACE_PREFIX " %s VECTOR firmware=%s bytes=%u sha256=%s sha256_impl=kernel_private:%s manifest_sha256=%s validation_sha256=%s out_tx_sha256=%s out_golden_sha256=%s ffn3_tx_sha256=%s ffn3_golden_sha256=%s\n",
 		run_id, ASR_P4_REPLAY_FW_NAME, ASR_P4_REPLAY_FW_BYTES, ASR_P4_REPLAY_FW_SHA256,
 		ASR_P4_REPLAY_SHA256_SOURCE_SHA256, ASR_P4_REPLAY_MANIFEST_SHA256, ASR_P4_REPLAY_VALIDATION_SHA256,
 		ASR_P4_OUT_TX_SHA256, ASR_P4_OUT_GOLD_SHA256,
 		ASR_P4_FFN3_TX_SHA256, ASR_P4_FFN3_GOLD_SHA256);
+#elif defined(ASR_PROJECTION_FULL_REPLAY)
+	ret = request_firmware(&p.vectors, ASR_P4_FULL_REPLAY_FW_NAME, &p.consumer->dev);
+	if (ret) goto fail;
+	ret = verify_full_vectors_firmware(p.vectors);
+	if (ret) {
+		pr_err(TRACE_PREFIX " %s VECTOR_FAIL firmware_sha256=%s result=%d before_hardware_access=1\n",
+			run_id, ASR_P4_FULL_REPLAY_FW_SHA256, ret);
+		goto fail;
+	}
+	p.aggregate_bytes = ASR_P4_FULL_OUT_AGGREGATE_BYTES;
+	p.aggregate = kzalloc(p.aggregate_bytes, GFP_KERNEL);
+	if (!p.aggregate) { ret = -ENOMEM; goto fail; }
+	trace_info(TRACE_PREFIX " %s VECTOR firmware=%s bytes=%u sha256=%s sha256_impl=kernel_private:%s manifest_sha256=%s validation_sha256=%s control_profile_sha256=%s projection=%s works=96\n",
+		run_id, ASR_P4_FULL_REPLAY_FW_NAME, ASR_P4_FULL_REPLAY_FW_BYTES,
+		ASR_P4_FULL_REPLAY_FW_SHA256, ASR_P4_FULL_REPLAY_SHA256_SOURCE_SHA256,
+		ASR_P4_FULL_REPLAY_MANIFEST_SHA256, ASR_P4_FULL_REPLAY_VALIDATION_SHA256,
+		ASR_P4_FULL_REPLAY_CONTROL_PROFILE_SHA256, projection);
 #endif
 	device_lock(&p.consumer->dev);
 	if (p.consumer->dev.driver) { ret = -EBUSY; goto unlock; }
@@ -825,7 +1627,7 @@ static int __init joint_init(void)
 	p.regs = ioremap(BASE, SIZE);
 	if (!p.m6 || !p.gpio || !p.regs) { ret = -ENOMEM; goto unlock; }
 	if (readl(p.gpio + ASR_M6_JOINT_GPIO_STATUS) != ASR_M6_JOINT_FIXTURE_ID || !m6_reset_state()) { ret = -ENODEV; goto unlock; }
-	pr_info(TRACE_PREFIX " %s IDENTITY fixture=%08x ip=%08x abi=%08x build=%08x config=%08x reset_state=1\n",
+	trace_info(TRACE_PREFIX " %s IDENTITY fixture=%08x ip=%08x abi=%08x build=%08x config=%08x reset_state=1\n",
 		run_id, TRACE_FIXTURE, ASR_M6_IP_ID, ASR_M6_ABI_VERSION, ASR_M6_BUILD_ID, ASR_M6_CONFIG_ID);
 	p.irq = platform_get_irq(p.consumer, 0);
 	if (p.irq < 0) { ret = p.irq; goto unlock; }
@@ -842,7 +1644,40 @@ static int __init joint_init(void)
 	if (upper_32_bits((u64)p.txdma + BUF_SIZE - 1) || upper_32_bits((u64)p.rxdma + BUF_SIZE - 1) ||
 	    !IS_ALIGNED(p.txdma + GUARD, 8) || !IS_ALIGNED(p.rxdma + GUARD, 8)) { ret = -ERANGE; goto unlock; }
 	if (!ready_to_start()) { ret = -EIO; goto unlock; }
+#ifdef ASR_PROJECTION_EXEC
+	atomic_set(&exec_tag_sequence, 1);
+	ret = misc_register(&projection_exec_misc);
+	if (ret) goto unlock;
+	exec_initialized = true;
+	pr_info("ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=%s ip=%08x abi=%08x build=%08x config=%08x tx_bytes_out=%zu tx_bytes_ffn3=%zu rx_bytes=%u works=96\n",
+		CONSUMER_COMPAT, ASR_M6_IP_ID, ASR_M6_ABI_VERSION, ASR_M6_BUILD_ID,
+		ASR_M6_CONFIG_ID, exec_expected_tx_bytes(ASR_PROJECTION_EXEC_OUT),
+		exec_expected_tx_bytes(ASR_PROJECTION_EXEC_FFN3), ASR_PROJECTION_EXEC_RX_BYTES);
+	ret = 0;
+	goto unlock;
+#endif
 	__module_get(THIS_MODULE); p.pinned = true;
+#ifdef ASR_PROJECTION_FULL_REPLAY
+	ret = run_full_projection();
+	if (ret) {
+		if (!p.quarantine && !stop_and_prove()) p.quarantine = true;
+		else if (!p.quarantine && !reset_local()) p.quarantine = true;
+		goto unlock;
+	}
+	if (!stop_and_prove()) { p.quarantine = true; ret = -EBUSY; goto unlock; }
+	if (!reset_local()) { p.quarantine = true; ret = -EIO; goto unlock; }
+	p.full_success = true;
+	if (!strcmp(projection, "out"))
+		pr_info(RESULT_PREFIX " %s AGGREGATE projection=out works=%u bytes=%zu sha256=%*phN golden_sha256=%s golden=1 pass=1\n",
+			run_id, p.completed_works, p.aggregate_bytes, 32, p.aggregate_sha,
+			ASR_P4_FULL_OUT_AGGREGATE_SHA256);
+	else
+		pr_info(RESULT_PREFIX " %s AGGREGATE projection=ffn3 works=%u bytes=%zu sha256=%*phN golden_sha256=%s golden=1 pass=1\n",
+			run_id, p.completed_works, p.aggregate_bytes, 32, p.aggregate_sha,
+			ASR_P4_FULL_FFN3_AGGREGATE_SHA256);
+	ret = 0;
+	goto unlock;
+#endif
 	ret = run_work(&cases[0], false, false);
 	if (ret) goto unlock;
 	ret = run_work(&cases[1], false, false);
@@ -876,6 +1711,12 @@ static int __init joint_init(void)
 	}
 unlock:
 	device_unlock(&p.consumer->dev);
+#ifdef ASR_PROJECTION_EXEC
+	if (exec_initialized) {
+		result = 0;
+		return 0;
+	}
+#endif
 fail:
 	result = ret;
 	if (p.quarantine) {
@@ -892,11 +1733,23 @@ put_node:
 	of_node_put(node);
 	goto fail;
 }
+#ifdef ASR_PROJECTION_EXEC
+static void __exit joint_exit(void)
+{
+	exec_initialized = false;
+	misc_deregister(&projection_exec_misc);
+	if (!p.quarantine)
+		cleanup();
+}
+#else
 static void __exit joint_exit(void) { }
+#endif
 module_init(joint_init);
 module_exit(joint_exit);
 MODULE_LICENSE("GPL");
-#ifdef ASR_PROJECTION_REPLAY
+#ifdef ASR_PROJECTION_FULL_REPLAY
+MODULE_DESCRIPTION("P6-002 full P1-006 projection DMA replay diagnostic");
+#elif defined(ASR_PROJECTION_REPLAY)
 MODULE_DESCRIPTION("P4-005 fixed P1-006 projection DMA replay probe");
 #else
 MODULE_DESCRIPTION("P3-004 synthetic M6 and DMAEngine joint probe");

@@ -12,6 +12,17 @@ usage() {
 module=$1; fpga=$2; expected_fpga=$3; vectors=$4; expected_vectors=$5
 expected_manifest=$6; expected_validation=$7; run_id=$8
 [ "$9" = --run-projection ] || fail 'explicit --run-projection opt-in required'
+joint=${ASR_P4_005_EXPECT_AUDIO_SG:-0}
+array_side=${ASR_PROJECTION_REPLAY_ARRAY_SIDE:-8}
+case "$array_side:$joint:$fpga" in
+    8:0:/lib/firmware/asr/asr-p4005-projection.bin|8:1:/lib/firmware/asr/asr-navigator-joint-probe.bin)
+        vector_name=p4_005_projection_replay_v1.bin
+        out_bytes=38920; ffn3_bytes=10248; result_bytes=256; btt_oct=020 ;;
+    16:0:/lib/firmware/asr/asr-navigator-16x16-projection.bin)
+        vector_name=navigator_16x16_projection_replay_v1.bin
+        out_bytes=77832; ffn3_bytes=20488; result_bytes=1024; btt_oct=021 ;;
+    *) fail 'unexpected FPGA firmware for selected provider topology' ;;
+esac
 case "$run_id" in *[!A-Za-z0-9_]*|'') fail 'invalid run ID' ;; esac
 [ "${#run_id}" -ge 8 ] && [ "${#run_id}" -le 32 ] || fail 'run ID must be 8 to 32 characters'
 for hash in "$expected_fpga" "$expected_vectors" "$expected_manifest" "$expected_validation"; do
@@ -20,8 +31,7 @@ for hash in "$expected_fpga" "$expected_vectors" "$expected_manifest" "$expected
 done
 [ "$(id -u)" = 0 ] || fail 'run as root'
 [ -f "$module" ] && [ -f "$fpga" ] && [ -f "$vectors" ] || fail 'module, FPGA firmware or vector payload missing'
-[ "$fpga" = /lib/firmware/asr/asr-p4005-projection.bin ] || fail 'unexpected FPGA firmware path'
-[ "$vectors" = /lib/firmware/asr/p4_005_projection_replay_v1.bin ] || fail 'unexpected vector payload path'
+[ "$vectors" = "/lib/firmware/asr/$vector_name" ] || fail 'unexpected vector payload path'
 for cmd in modinfo insmod uname od awk sha256sum readlink cat dmesg grep sed cmp mkdir dirname basename cp wc sleep dd; do
     command -v "$cmd" >/dev/null 2>&1 || fail "missing command: $cmd"
 done
@@ -48,7 +58,9 @@ actual_fpga=$(hash_file "$fpga") || fail 'FPGA firmware hash failed'
 actual_vectors=$(hash_file "$vectors") || fail 'vector payload hash failed'
 [ "$actual_fpga" = "$expected_fpga" ] || fail 'FPGA firmware SHA-256 mismatch'
 [ "$actual_vectors" = "$expected_vectors" ] || fail 'vector payload SHA-256 mismatch'
-[ "$(wc -c < "$vectors" | awk '{print $1}')" = 49680 ] || fail 'unexpected vector payload byte count'
+ffn3_offset=$((out_bytes + result_bytes))
+ffn3_golden_offset=$((ffn3_offset + ffn3_bytes))
+[ "$(wc -c < "$vectors" | awk '{print $1}')" = "$((ffn3_golden_offset + result_bytes))" ] || fail 'unexpected vector payload byte count'
 
 # Keep complete evidence. No module unload, firmware operation, or cleanup is done here.
 evidence_root=${ASR_P4_005_EVIDENCE_ROOT:-reports/P4-005}
@@ -59,10 +71,10 @@ cp "$module" "$evidence/module.ko" || fail 'cannot archive module'
 cp "$fpga" "$evidence/fpga.bin" || fail 'cannot archive FPGA firmware'
 cp "$vectors" "$evidence/vectors.bin" || fail 'cannot archive vector payload'
 cp "$(dirname "$0")/check_p4_005_projection_replay.awk" "$evidence/checker.awk" || fail 'cannot archive checker'
-dd if="$vectors" of="$evidence/out_tx.bin" bs=1 skip=0 count=38920 2>/dev/null || fail 'cannot extract OUT input bytes'
-dd if="$vectors" of="$evidence/out_golden.bin" bs=1 skip=38920 count=256 2>/dev/null || fail 'cannot extract OUT golden bytes'
-dd if="$vectors" of="$evidence/ffn3_tx.bin" bs=1 skip=39176 count=10248 2>/dev/null || fail 'cannot extract FFN3 input bytes'
-dd if="$vectors" of="$evidence/ffn3_golden.bin" bs=1 skip=49424 count=256 2>/dev/null || fail 'cannot extract FFN3 golden bytes'
+dd if="$vectors" of="$evidence/out_tx.bin" bs=1 skip=0 count="$out_bytes" 2>/dev/null || fail 'cannot extract OUT input bytes'
+dd if="$vectors" of="$evidence/out_golden.bin" bs=1 skip="$out_bytes" count="$result_bytes" 2>/dev/null || fail 'cannot extract OUT golden bytes'
+dd if="$vectors" of="$evidence/ffn3_tx.bin" bs=1 skip="$ffn3_offset" count="$ffn3_bytes" 2>/dev/null || fail 'cannot extract FFN3 input bytes'
+dd if="$vectors" of="$evidence/ffn3_golden.bin" bs=1 skip="$ffn3_golden_offset" count="$result_bytes" 2>/dev/null || fail 'cannot extract FFN3 golden bytes'
 out_tx_sha=$(hash_file "$evidence/out_tx.bin") || fail 'cannot hash OUT input bytes'
 out_gold_sha=$(hash_file "$evidence/out_golden.bin") || fail 'cannot hash OUT golden bytes'
 ffn3_tx_sha=$(hash_file "$evidence/ffn3_tx.bin") || fail 'cannot hash FFN3 input bytes'
@@ -85,18 +97,29 @@ bytes() {
     [ -r "$1" ] || return 1
     od -b "$1" | awk '{ for (i = 2; i <= NF; i++) { if (n++) printf " "; printf "%s", $i } } END { print "" }'
 }
-providers=0; consumers=0
+providers=0; consumers=0; audio_providers=0
 for node in /sys/bus/platform/devices/*; do
     [ -r "$node/of_node/compatible" ] || continue
     compat=$(bytes "$node/of_node/compatible") || fail "cannot read compatible: $node"
     case "$compat" in
-        '170 154 156 170 054 141 170 151 055 144 155 141 055 061 056 060 060 056 141 000') providers=$((providers+1)); provider=$node ;;
+        '170 154 156 170 054 141 170 151 055 144 155 141 055 061 056 060 060 056 141 000')
+            if [ "${node##*/}" = 40410000.dma ] && [ "$joint" -eq 1 ]; then
+                [ -r "$node/of_node/xlnx,include-sg" ] &&
+                    [ "$(bytes "$node/of_node/reg")" = '100 101 000 000 000 001 000 000' ] &&
+                    [ "$(basename "$(readlink "$node/driver")")" = xilinx-vdma ] ||
+                    fail 'unexpected Audio SG provider identity'
+                audio_providers=$((audio_providers+1))
+            else
+                providers=$((providers+1)); provider=$node
+            fi ;;
         '141 163 162 054 156 141 166 151 147 141 164 157 162 055 155 066 055 152 157 151 156 164 055 166 061 000') : ;;
         '141 163 162 054 156 141 166 151 147 141 164 157 162 055 160 162 157 152 145 143 164 151 157 156 055 162 145 160 154 141 171 055 166 061 000') consumers=$((consumers+1)); consumer=$node ;;
     esac
 done
 [ "$providers" -eq 1 ] && [ "$consumers" -eq 1 ] || fail "expected one DMA provider and projection consumer, found $providers/$consumers"
+[ "$audio_providers" -eq "$joint" ] || fail "unexpected Audio SG provider count $audio_providers"
 [ "${provider##*/}" = 40400000.dma ] || fail 'unexpected DMA provider'
+[ "$(bytes "$provider/of_node/xlnx,sg-length-width")" = "000 000 000 $btt_oct" ] || fail 'unexpected DMA BTT width'
 [ "$(bytes "$provider/of_node/reg")" = '100 100 000 000 000 001 000 000' ] || fail 'unexpected DMA register window'
 [ -L "$provider/driver" ] || fail 'DMA provider unbound'
 provider_driver=$(readlink "$provider/driver") || fail 'cannot read DMA driver'
@@ -137,7 +160,7 @@ echo 'Projection replay raw trace:'
 cat "$evidence/trace.log"
 [ "$value" = 0 ] || fail "module result=$value; module left loaded"
 if grep -E 'FAIL|SKIP|QUARANTINE|ISOLATE' "$evidence/terminal.log" "$evidence/trace.log" >/dev/null; then fail 'failure, skipped coverage or quarantine in current log; module left loaded'; fi
-awk -v run_id="$run_id" -v expected_fpga="$expected_fpga" -v expected_vectors="$expected_vectors" \
+awk -v array_side="$array_side" -v run_id="$run_id" -v expected_fpga="$expected_fpga" -v expected_vectors="$expected_vectors" \
     -v expected_manifest="$expected_manifest" -v expected_validation="$expected_validation" \
     -v out_tx="$out_tx_sha" -v out_gold="$out_gold_sha" -v ffn3_tx="$ffn3_tx_sha" -v ffn3_gold="$ffn3_gold_sha" \
     -f "$(dirname "$0")/check_p4_005_projection_replay.awk" \

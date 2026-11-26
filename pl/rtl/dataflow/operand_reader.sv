@@ -1,17 +1,22 @@
 `default_nettype none
-// Two credits cover the synchronous RAM response and buffered MAC vectors.
+// Two credits cover one synchronous RAM response and buffered MAC vectors.
 module operand_reader (
     input wire logic clk, rst, start, enable, stop,
     input wire logic [15:0] k_valid, m_valid, n_valid,
-    output logic rd_en, output logic [5:0] rd_q,
-    input wire logic [511:0] rd_a_words, input wire logic [63:0] rd_b_word,
+    output logic rd_en,
+    output logic [$clog2(p1006_reference_constants::TILE_K)-1:0] rd_q,
+    input wire logic [p1006_reference_constants::TILE_M*64-1:0] rd_a_words,
+    input wire logic [127:0] rd_b_words,
     output logic mac_valid, input wire logic mac_ready,
-    output logic [15:0] mac_q, output logic [63:0] mac_a, mac_b,
+    output logic [15:0] mac_q,
+    output logic [8*p1006_reference_constants::TILE_M-1:0] mac_a,
+    output logic [8*p1006_reference_constants::TILE_N-1:0] mac_b,
     output logic last_fire, drained
 );
     import p1006_reference_constants::*;
-    logic [6:0] next_q;
-    logic [5:0] pending_q;
+    localparam integer Q_W = $clog2(TILE_K);
+    logic [Q_W:0] next_q;
+    logic [Q_W-1:0] pending_q;
     logic rd_pending, stopping;
     logic [8*TILE_M-1:0] fifo_a [0:1];
     logic [8*TILE_N-1:0] fifo_b [0:1];
@@ -30,53 +35,53 @@ module operand_reader (
     assign last_fire = pop && mac_q + 1'b1 == k_valid;
     assign rd_en = enable && !stop && next_q < k_valid &&
         ({1'b0,fifo_count} + rd_pending - pop < 2);
-    assign rd_q = next_q[5:0];
+    assign rd_q = next_q[Q_W-1:0];
     assign push = enable && !stop && rd_pending;
     assign drained = !rd_pending;
-    always @* begin
-        assembled_a = 0;
-        assembled_b = 0;
-        for (integer i=0; i<TILE_M; i=i+1) begin
+
+    always_comb begin
+        assembled_a = '0;
+        assembled_b = '0;
+        for (integer i=0; i<TILE_M; i=i+1)
             if (i < m_valid)
                 assembled_a[i*8 +: 8] = rd_a_words[i*64 + pending_q[2:0]*8 +: 8];
-        end
-        for (integer i=0; i<TILE_N; i=i+1) begin
+        for (integer i=0; i<TILE_N; i=i+1)
             if (i < n_valid)
-                assembled_b[i*8 +: 8] = rd_b_word[i*8 +: 8];
-        end
+                assembled_b[i*8 +: 8] = rd_b_words[i*8 +: 8];
     end
+
     always_ff @(posedge clk) begin
         if (rst) begin
-            next_q <= 0;
-            pending_q <= 0;
-            rd_pending <= 0;
-            stopping <= 0;
-            fifo_count <= 0;
-            fifo_head <= 0;
-            fifo_tail <= 0;
+            next_q <= '0;
+            pending_q <= '0;
+            rd_pending <= 1'b0;
+            stopping <= 1'b0;
+            fifo_count <= '0;
+            fifo_head <= 1'b0;
+            fifo_tail <= 1'b0;
         end else if (stop) begin
-            // Keep an issued read outstanding for one edge of the stop barrier.
-            stopping <= 1;
-            fifo_count <= 0;
-            if (stopping) rd_pending <= 0;
+            // Keep an issued synchronous read tracked until its response edge.
+            stopping <= 1'b1;
+            fifo_count <= '0;
+            if (stopping) rd_pending <= 1'b0;
         end else if (start) begin
-            next_q <= 0;
-            pending_q <= 0;
-            rd_pending <= 0;
-            stopping <= 0;
-            fifo_count <= 0;
-            fifo_head <= 0;
-            fifo_tail <= 0;
+            next_q <= '0;
+            pending_q <= '0;
+            rd_pending <= 1'b0;
+            stopping <= 1'b0;
+            fifo_count <= '0;
+            fifo_head <= 1'b0;
+            fifo_tail <= 1'b0;
         end else begin
             rd_pending <= rd_en;
             if (rd_en) begin
-                pending_q <= next_q[5:0];
+                pending_q <= next_q[Q_W-1:0];
                 next_q <= next_q + 1'b1;
             end
             if (push) begin
                 fifo_a[fifo_tail] <= assembled_a;
                 fifo_b[fifo_tail] <= assembled_b;
-                fifo_q[fifo_tail] <= {10'b0,pending_q};
+                fifo_q[fifo_tail] <= {{(16-Q_W){1'b0}},pending_q};
                 fifo_tail <= ~fifo_tail;
             end
             if (pop) fifo_head <= ~fifo_head;

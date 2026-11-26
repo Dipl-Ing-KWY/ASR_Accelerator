@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-25",
+  "scope": "P6-002 live onboard microphone and finite HYBRID closure, deployable=false",
+  "base_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "board": "Navigator XC7Z020 ARMv7, kernel 6.12.40-xilinx-g31626ef92ff1",
+  "requirements": [
+    "M04-FR-002",
+    "M04-FR-003",
+    "M05-FR-001",
+    "M05-ERR-001"
+  ],
+  "coverage": {
+    "T-E2E-01 live MIC HYBRID and same-capture CPU replay": "PASS",
+    "T-RUNTIME-02 finite EOF drain and unique final": "PASS",
+    "T-DMA-03 concurrent HP1 capture plus HP0/M6 finite subcase": "PASS",
+    "T-E2E-02 long-run and fault recovery": "NOT_RUN"
+  },
+  "inputs": {
+    "stimulus_wav_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+    "short_pcm_sha256": "a482a25f09207df53c689007a57b5da0583d4c23ebc6edc2fda9716e5966ddb5",
+    "live_and_cpu_replay_pcm_sha256": "f82f9c1222a7c79e03a9a8e65e87f8e21550fd51b707cfdcda5f0c786b30a62d",
+    "joint_image_sha256": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "intra_op_threads": 2
+  },
+  "source_sha256": {
+    "scripts/benchmark/run_p6_002_navigator_mic_hybrid.ps1": "272fb3e7951891f1ae87fb658c4b9223a10d0b947a5e2732c73dece0163ffa4e",
+    "tests/dma/board/run_p6_002_mic_hybrid.sh": "0aae035d468c6a27db6756ec9389ab7fcf8fe641ba5348629159a301e21a8183",
+    "tests/dma/board/check_p6_002_mic_hybrid.py": "980d493ead32e19859caf57e66d78a02067ee2238923da52f0da9b4cdcca60b5",
+    "tests/dma/board/test_check_p6_002_mic_hybrid.py": "06988e6371652d52fdc7e183f46949820374a1ab727f3986834c4bd60affb434",
+    "tests/dma/board/check_p6_001_mic_live.py": "ebcf67b5b02bc2df405f7489245ee924df9047dc6268c906a49305dc9bc6340d"
+  },
+  "spec_sha256": {
+    "docs/spec/00_INTERFACE_CONTRACT.md": "fdd2bb210c6e7ee5cb9081c3e3dd59ecd789882e6e45bd4d9b6deef06523c936",
+    "docs/spec/04_ASR_RUNTIME.md": "9b7e64415ff486824afb8e3cb1b635b13cd5fd78303fc2f43b3d712f881de731",
+    "docs/spec/05_SHARED_MEMORY_DMA.md": "554001554f1e863e1a41f9892a518dacb51f512f6e583dcf829ec8b78bd444de",
+    "docs/spec/implementation/M1_M5_P2_004_MIC_BOARD.md": "b3d3508618a0879d533fa9e97b19023ba6e231c50219393dea9c132e75ef497b"
+  },
+  "artifact_sha256": {
+    "build/arm/p6002-hybrid-prepack01/asr-sherpa-hybrid": "dec8fb9ba80033f712cde0b5eebc53f15648968aab451e543f14566400c4baf6",
+    "build/arm/p6002-hybrid-prepack01/mic-live-stream": "62ce620edc5614d67cb3869f18986e5619cf806d867fc5dc4e9ec9280ee7f1f8",
+    "build/board/mic-live-ps03/output/asr_mic_live_probe.ko": "2651ad7deb3a1d4adab9e452012387ad66cf743fd886c881b240198985d2727b",
+    "build/board/p6002-prof-optimized02/asr_projection_exec.ko": "d950d4831513681e7f9945b1ef3dd0303a3b99358f065603d1912511a371328b"
+  },
+  "evidence_sha256": {
+    "raw/stage.log": "73d99da878380faedbcf64dafd4048b0398ba4e02802cc6efaeaf12282a3048c",
+    "raw/script-preflight.log": "ac058fe312f1c9e0135748ed41d554e51d07894bc7d08d04ab8cb15d7b22a153",
+    "raw/verification.json": "d3c292a1b923f6b4a215b9758c8618292414a68a5db25cfddd0d3ced6da780fd",
+    "raw/capture-timing.json": "f1cc6013ea544f12de7aa51b098e849571350ac09447edab14e30d1800d9dc29",
+    "raw/board-final.log": "68f0c32e3fa429a8d4451e243dbdf1139d00b0cabbdad3aac9eae2da5dddc900",
+    "raw/live/stimulus.log": "bae9dce30c4db9106c12e8854d09195ca1eea9afd943736b011f748e5e4bf1ff",
+    "raw/short/board.log": "6fa3d5ab5d4928b5eb896e0dad37a156fa3c0d5355609d04c224b60a6f653f3f",
+    "raw/short/target.tgz": "aea4dfd68173b53605821fe1c2cc0be5c623849b9a26513dd51bbb92bfc1bc59",
+    "raw/short/target/short/results.jsonl": "86aced66ea208e6cff1aac2f9dbe1be8ee8e6168bda9a1ea3fb94158c923bd2c",
+    "raw/short/target/short/kernel.log": "93987090e10e09bb3a04af78b0353ce56b2d7ecd62c754d240f3175f2588f72d",
+    "raw/short/target/short/runner.json": "44ab08dff1056ac4502310e705afdd022ef043af178e9ee7282781fcda1d863a",
+    "raw/short/target/short/irq-before.txt": "f844d177c0360f16ccee9a66b5c9a41b061e528e57beeb3eac24bbf907bbca72",
+    "raw/short/target/short/irq-after.txt": "a9031b4891a03f3aad4b9f346aaef336a4c085935dd046837ba80fe657a65cf3",
+    "raw/live/board.log": "af43a12863a5d21be04a78ce231aca2cd12e5a9dc4ba72136fe03701c9207d5c",
+    "raw/live/target.tgz": "136d08c15630bed6058cbca0e358228b524964f0cd803d339b8363cf9ed54b7f",
+    "raw/live/target/live/results.jsonl": "85c06d01167f9f989b7e274b89e022088ab3da5877a9d4aebffb8ea3136e5741",
+    "raw/live/target/live/kernel.log": "ffcfe6eabe7d201e4ae4d1c5607533d600cfa825b0d760f43524d630790b035b",
+    "raw/live/target/live/runner.json": "ff77aa57b66075fe1007aef7b7af445d7eae0976f2f12c2f437cea1e104c6e35",
+    "raw/live/target/live/irq-before.txt": "6432f163640ffc2b0cbc43e9a35ce0ccd078ee212d2ab9ea2ab96c5600ec7237",
+    "raw/live/target/live/irq-after.txt": "db7d06bfef1258df34ade8fce463f97ab0e272baf468b1e98713bc9a2422ecd4",
+    "raw/live/target/live/cpu-replay/results.jsonl": "600638eaff9758c9f0518e4145a0579f581518a82ff62460406d195855bf812a",
+    "raw/live/target/live/cpu-replay/runner.json": "38805937d20d480fcc1391e7a4d8cb2a49e64ff1083450157dec17e440bc2b70"
+  },
+  "commands_exit_0": [
+    "scripts/benchmark/run_p6_002_navigator_mic_hybrid.ps1 -Mode short -RunId asr_p6002_mic_short01 -TargetBundle /tmp/asr_p6002_mic_hybrid01 -EvidenceDirectory reports\\P6-002\\20261125-navigator-mic-hybrid\\raw/short",
+    "scripts/benchmark/run_p6_002_navigator_mic_hybrid.ps1 -Mode live -RunId asr_p6002_mic_live01 -TargetBundle /tmp/asr_p6002_mic_hybrid01 -EvidenceDirectory reports\\P6-002\\20261125-navigator-mic-hybrid\\raw/live",
+    "python tests/dma/board/check_p6_002_mic_hybrid.py reports\\P6-002\\20261125-navigator-mic-hybrid\\raw/short/target --short-only",
+    "python tests/dma/board/check_p6_002_mic_hybrid.py reports\\P6-002\\20261125-navigator-mic-hybrid\\raw --short-root reports\\P6-002\\20261125-navigator-mic-hybrid\\raw/short/target --live-root reports\\P6-002\\20261125-navigator-mic-hybrid\\raw/live/target",
+    "python -m unittest discover -s tests/dma/board -p test_*.py"
+  ]
+}

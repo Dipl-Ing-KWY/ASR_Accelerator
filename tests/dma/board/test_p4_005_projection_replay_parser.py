@@ -85,12 +85,12 @@ def fixture():
     return terminal, trace, (vectors, manifest, validation, segment)
 
 
-def run(checker, terminal_path, trace_path, hashes):
+def run(checker, terminal_path, trace_path, hashes, array_side):
     vectors, manifest, validation, segment = hashes
     awk = shutil.which("gawk") or shutil.which("awk")
     if not awk:
         raise RuntimeError("awk/gawk is required")
-    args = [awk, "-v", f"run_id={RUN_ID}", "-v", f"expected_vectors={vectors}",
+    args = [awk, "-v", f"array_side={array_side}", "-v", f"run_id={RUN_ID}", "-v", f"expected_vectors={vectors}",
             "-v", f"expected_manifest={manifest}", "-v", f"expected_validation={validation}",
             "-v", f"out_tx={segment['out_tx']}", "-v", f"out_gold={segment['out_gold']}",
             "-v", f"ffn3_tx={segment['ffn3_tx']}", "-v", f"ffn3_gold={segment['ffn3_gold']}",
@@ -103,8 +103,22 @@ def main():
     parser.add_argument("--output-dir", type=Path, help="retain generated fixtures and logs here")
     parser.add_argument("--checker", type=Path, default=CHECKER,
                         help="checker file to exercise; defaults to the live source checker")
+    parser.add_argument("--array-side", type=int, choices=(8, 16), default=8)
     args = parser.parse_args()
     terminal, trace, hashes = fixture()
+    actual, wrong_actual = "256", "255"
+    if args.array_side == 16:
+        substitutions = {
+            "in=38920": "in=77832", "in=10248": "in=20488", "out=256": "out=1024",
+            "actual=256": "actual=1024", "btt=288": "btt=1056", "bytes=49680": "bytes=100368",
+            "lengthwidth=0/16": "lengthwidth=0/17", "f6000500": "f6001000", "f6000501": "f6001001",
+            "f6000004": "f6000010", "f6000304": "f6000310",
+            "p4_005_projection_replay_v1.bin": "navigator_16x16_projection_replay_v1.bin",
+        }
+        for before, after in substitutions.items():
+            terminal = [line.replace(before, after) for line in terminal]
+            trace = [line.replace(before, after) for line in trace]
+        actual, wrong_actual = "1024", "1023"
     work = args.output_dir or Path(tempfile.mkdtemp(prefix="p4_005_parser_"))
     work.mkdir(parents=True, exist_ok=True)
     marker = work / "terminal.log"
@@ -112,16 +126,16 @@ def main():
     marker.write_text("\n".join(terminal) + "\n", encoding="ascii")
     raw.write_text("\n".join(trace) + "\n", encoding="ascii")
     checker = args.checker.resolve()
-    accepted = run(checker, marker, raw, hashes)
+    accepted = run(checker, marker, raw, hashes, args.array_side)
     (work / "accepted.log").write_text(accepted.stdout, encoding="utf-8")
     if accepted.returncode:
         raise SystemExit("valid fixture rejected:\n" + accepted.stdout)
 
     bad_marker = terminal.copy()
-    bad_marker[0] = bad_marker[0].replace("actual=256", "actual=255")
+    bad_marker[0] = bad_marker[0].replace(f"actual={actual}", f"actual={wrong_actual}")
     negative_marker = work / "terminal.bad.log"
     negative_marker.write_text("\n".join(bad_marker) + "\n", encoding="ascii")
-    rejected = run(checker, negative_marker, raw, hashes)
+    rejected = run(checker, negative_marker, raw, hashes, args.array_side)
     (work / "negative_marker.log").write_text(rejected.stdout, encoding="utf-8")
     if not rejected.returncode:
         raise SystemExit("invalid terminal fixture was accepted")
@@ -131,10 +145,15 @@ def main():
                                         "out_golden_sha256=" + "0" * 64)
     negative_trace = work / "trace.bad.log"
     negative_trace.write_text("\n".join(bad_trace) + "\n", encoding="ascii")
-    rejected = run(checker, marker, negative_trace, hashes)
+    rejected = run(checker, marker, negative_trace, hashes, args.array_side)
     (work / "negative_hash.log").write_text(rejected.stdout, encoding="utf-8")
     if not rejected.returncode:
         raise SystemExit("invalid byte-hash fixture was accepted")
+    if args.array_side == 16:
+        rejected = run(checker, marker, raw, hashes, 8)
+        (work / "negative_profile.log").write_text(rejected.stdout, encoding="utf-8")
+        if not rejected.returncode:
+            raise SystemExit("16x16 trace was accepted with 8x8 profile")
     print("PASS: accepted marker/trace fixture; rejected bad result and bad golden SHA")
     print(f"evidence: {work.resolve()}")
 

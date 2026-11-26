@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator\scripts\model_preparation\prepare_ffn_batch.py", line 536, in <module>
+    main()
+  File "D:\Github_Project\ASR_Accelerator\scripts\model_preparation\prepare_ffn_batch.py", line 405, in main
+    model_path = args.model.resolve(strict=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda3\Lib\pathlib.py", line 993, in resolve
+    s = os.path.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen ntpath>", line 696, in realpath
+FileNotFoundError: [WinError 3] ϵͳ�Ҳ���ָ����·����: 'D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-2025-04-01\\model.int8.onnx'
+exit_code=1
+--- corrected invocation ---

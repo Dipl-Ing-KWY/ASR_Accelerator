@@ -2,11 +2,14 @@
 #include "job_planner.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <exception>
 #include <iterator>
 #include <limits>
+#include <memory>
 #include <mutex>
 #include <new>
 #include <stdexcept>
@@ -21,8 +24,23 @@ struct OpShape {
     std::int64_t a[3], b[2], y[3];
 };
 #include "fixed_projection_op_shapes.inc"
+#ifdef ASR_FFN_BATCH
+#include "ffn_batch_shapes.inc"
+static_assert(static_cast<int>(hal::Projection::out) == 0 &&
+              static_cast<int>(hal::Projection::ffn3) == 1 &&
+              static_cast<int>(hal::Projection::ffn3_next) == 2,
+              "Batch projection IDs must preserve the three existing ordinals");
+#endif
+enum class ProjectionOpKind { legacy, ffn3_next, batch };
 struct InputError : std::runtime_error {
     explicit InputError(const char *message) : std::runtime_error(message) {}
+};
+
+struct CachedPacket {
+    CachedPacket(std::vector<std::int8_t> weights, hal::PacketTemplate packet)
+        : b_snapshot(std::move(weights)), packet_template(std::move(packet)) {}
+    const std::vector<std::int8_t> b_snapshot;
+    const hal::PacketTemplate packet_template;
 };
 
 struct SharedState {
@@ -66,10 +84,16 @@ struct Borrow {
 };
 
 struct FixedProjectionKernel {
-    FixedProjectionKernel(const OrtApi &api, std::shared_ptr<SharedState> state)
-        : api_(api), state_(std::move(state)) {}
+    FixedProjectionKernel(const OrtApi &api, std::shared_ptr<SharedState> state,
+                          ProjectionOpKind kind, const OpShape *bound_shape)
+        : api_(api), state_(std::move(state)),
+          kind_(kind), bound_shape_(bound_shape),
+          profile_(std::getenv("ASR_PROFILE_PROJECTION") != nullptr),
+          legacy_pack_(std::getenv("ASR_PROJECTION_LEGACY_PACK") &&
+                       std::strcmp(std::getenv("ASR_PROJECTION_LEGACY_PACK"), "1") == 0) {}
     OrtStatusPtr ComputeV2(OrtKernelContext *raw) noexcept {
         try {
+            const auto start = ProfileNow();
             Borrow borrow(state_);
             Ort::KernelContext ctx(raw);
             auto a = ctx.GetInput(0);
@@ -96,15 +120,20 @@ struct FixedProjectionKernel {
             const std::vector<std::int64_t> ashape = ai.GetShape();
             const std::vector<std::int64_t> bshape = bi.GetShape();
             const OpShape *shape = nullptr;
-            for (std::size_t i=0; i<sizeof(kOpShapes)/sizeof(kOpShapes[0]); ++i) {
-                const OpShape &candidate = kOpShapes[i];
-                if (ashape == std::vector<std::int64_t>(std::begin(candidate.a),std::end(candidate.a)) &&
+            const auto first_shape = bound_shape_ ? bound_shape_ : std::begin(kOpShapes);
+            const auto end_shape = bound_shape_ ? bound_shape_ + 1 : std::end(kOpShapes);
+            for (auto entry = first_shape; entry != end_shape; ++entry) {
+                const OpShape &candidate = *entry;
+                if ((kind_ != ProjectionOpKind::ffn3_next || candidate.projection == hal::Projection::ffn3) &&
+                    ashape == std::vector<std::int64_t>(std::begin(candidate.a),std::end(candidate.a)) &&
                     bshape == std::vector<std::int64_t>(std::begin(candidate.b),std::end(candidate.b))) {
                     shape=&candidate; break;
                 }
             }
             if (!shape)
                 throw InputError("asr.fixed/invalid_input: unsupported projection shape");
+            const hal::Projection projection = kind_ == ProjectionOpKind::ffn3_next
+                                                ? hal::Projection::ffn3_next : shape->projection;
             const std::size_t rows = static_cast<std::size_t>(shape->a[0]*shape->a[1]);
             const std::size_t k = static_cast<std::size_t>(shape->b[0]);
             const std::size_t cols = static_cast<std::size_t>(shape->b[1]);
@@ -115,9 +144,57 @@ struct FixedProjectionKernel {
             const hal::MatrixInputs input{static_cast<std::uint32_t>(rows),static_cast<std::uint32_t>(k),
                 static_cast<std::uint32_t>(cols), a.GetTensorData<std::uint8_t>(), rows*k,
                 b.GetTensorData<std::int8_t>(),k*cols,*za.GetTensorData<std::uint8_t>()};
-            const hal::PreparedJob job(shape->projection, input);
+            const auto pack_start = ProfileNow();
+            hal::PackTiming pack_timing;
+            std::uint64_t lookup_ns = 0;
+            bool cache_hit = false;
+            std::size_t template_bytes = 0;
+            std::shared_ptr<const CachedPacket> cached;
+            std::unique_ptr<hal::PreparedJob> job_ptr;
+            if (legacy_pack_) {
+                job_ptr.reset(new hal::PreparedJob(projection, input,
+                                                   profile_ ? &pack_timing : nullptr));
+            } else {
+                const auto lookup_start = ProfileNow();
+                hal::PackTiming template_timing;
+                {
+                    std::lock_guard<std::mutex> guard(packet_lock_);
+                    if (cached_packet_ &&
+                        cached_packet_->packet_template.projection() == projection &&
+                        cached_packet_->b_snapshot.size() == input.b_bytes &&
+                        std::memcmp(cached_packet_->b_snapshot.data(), input.b, input.b_bytes) == 0) {
+                        cached = cached_packet_;
+                        cache_hit = true;
+                    } else {
+                        lookup_ns = ProfileNow() - lookup_start;
+                        hal::PacketTemplate packet = hal::BuildPacketTemplate(
+                            projection, input.b, input.b_bytes,
+                            profile_ ? &template_timing : nullptr);
+                        const auto snapshot_start = ProfileNow();
+                        std::vector<std::int8_t> snapshot(input.b, input.b + input.b_bytes);
+                        if (profile_) template_timing.init_ns += ProfileNow() - snapshot_start;
+                        cached.reset(new CachedPacket(std::move(snapshot), std::move(packet)));
+                        cached_packet_ = cached;
+                    }
+                }
+                if (cache_hit) lookup_ns = ProfileNow() - lookup_start;
+                pack_timing.init_ns = template_timing.init_ns;
+                pack_timing.weight_ns = template_timing.weight_ns;
+                template_bytes = cached->packet_template.size();
+                hal::PackTiming job_timing;
+                job_ptr.reset(new hal::PreparedJob(projection, input,
+                                                   cached->packet_template,
+                                                   profile_ ? &job_timing : nullptr));
+                if (profile_) {
+                    pack_timing.init_ns += job_timing.init_ns;
+                    pack_timing.dynamic_ns += job_timing.dynamic_ns;
+                }
+            }
+            const auto pack_end = ProfileNow();
+            const hal::PreparedJob &job = *job_ptr;
             if (borrow.run_->cancelled()) throw std::runtime_error("asr.fixed/cancelled");
             BackendResult result;
+            const auto backend_start = ProfileNow();
             try {
                 result=state_->backend->execute(job, borrow.id_, *borrow.run_);
             } catch (const std::exception &e) {
@@ -125,6 +202,7 @@ struct FixedProjectionKernel {
             } catch (...) {
                 throw std::runtime_error("asr.fixed/backend_exception: unknown");
             }
+            const auto backend_end = ProfileNow();
             const int status=static_cast<int>(result.status);
             if (status < static_cast<int>(BackendStatus::success) ||
                 status > static_cast<int>(BackendStatus::offline))
@@ -145,6 +223,7 @@ struct FixedProjectionKernel {
                 throw std::runtime_error("asr.fixed/protocol: work_count");
             if (result.output_le.size() != job.aggregate_bytes() || result.output_le.size() != rows*cols*4)
                 throw std::runtime_error("asr.fixed/protocol: output_bytes");
+            const auto output_start = ProfileNow();
             std::vector<std::int32_t> decoded(rows*cols);
             for (std::size_t i=0; i<rows*cols; ++i) {
                 const std::size_t j=4*i;
@@ -170,6 +249,29 @@ struct FixedProjectionKernel {
                 throw std::runtime_error("asr.fixed/resource: missing output span");
             if (!borrow.run_->commit_allowed()) throw std::runtime_error("asr.fixed/cancelled");
             std::memcpy(dst,decoded.data(),decoded.size()*sizeof(decoded[0]));
+            if (profile_) {
+                const auto end = ProfileNow();
+                std::fprintf(stderr,
+                    "ASR_PROJECTION_PACK_PHASE chunk=%llu invocation=%llu mode=%s cache_hit=%u lookup_ns=%llu init_ns=%llu weight_ns=%llu dynamic_ns=%llu template_bytes=%llu\n",
+                    static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
+                    static_cast<unsigned long long>(borrow.id_.invocation_sequence),
+                    legacy_pack_ ? "legacy" : "cached", cache_hit ? 1U : 0U,
+                    static_cast<unsigned long long>(lookup_ns),
+                    static_cast<unsigned long long>(pack_timing.init_ns),
+                    static_cast<unsigned long long>(pack_timing.weight_ns),
+                    static_cast<unsigned long long>(pack_timing.dynamic_ns),
+                    static_cast<unsigned long long>(template_bytes));
+                std::fprintf(stderr,
+                    "ASR_HYBRID_OP_PROFILE chunk=%llu invocation=%llu total_ns=%llu pack_ns=%llu lookup_ns=%llu init_ns=%llu weight_ns=%llu dynamic_ns=%llu backend_ns=%llu validate_ns=%llu output_ns=%llu\n",
+                    static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
+                    static_cast<unsigned long long>(borrow.id_.invocation_sequence),
+                    end - start, pack_end - pack_start,
+                    static_cast<unsigned long long>(lookup_ns),
+                    static_cast<unsigned long long>(pack_timing.init_ns),
+                    static_cast<unsigned long long>(pack_timing.weight_ns),
+                    static_cast<unsigned long long>(pack_timing.dynamic_ns), backend_end - backend_start,
+                    output_start - backend_end, end - output_start);
+            }
             return nullptr;
         } catch (const InputError &e) {
             return api_.CreateStatus(ORT_INVALID_ARGUMENT,e.what());
@@ -184,36 +286,83 @@ struct FixedProjectionKernel {
             return api_.CreateStatus(ORT_FAIL,"asr.fixed/resource: unknown adapter failure");
         }
     }
+    unsigned long long ProfileNow() const noexcept {
+        if (!profile_) return 0;
+        const auto now = std::chrono::steady_clock::now().time_since_epoch();
+        return static_cast<unsigned long long>(std::chrono::duration_cast<std::chrono::nanoseconds>(now).count());
+    }
     const OrtApi &api_;
     std::shared_ptr<SharedState> state_;
+    const ProjectionOpKind kind_;
+    const OpShape *const bound_shape_;
+    const bool profile_;
+    const bool legacy_pack_;
+    std::mutex packet_lock_;
+    std::shared_ptr<const CachedPacket> cached_packet_;
 };
 struct FixedProjectionOp : Ort::CustomOpBase<FixedProjectionOp,FixedProjectionKernel,true> {
-    explicit FixedProjectionOp(std::shared_ptr<SharedState> state) : state_(std::move(state)) { end_ver_=1; }
-    const char *GetName() const { return "FixedMatMulInteger"; }
+    explicit FixedProjectionOp(std::shared_ptr<SharedState> state, ProjectionOpKind kind = ProjectionOpKind::legacy)
+        : state_(std::move(state)), kind_(kind) { end_ver_=1; }
+    const char *GetName() const {
+        if (kind_ == ProjectionOpKind::batch) return "FixedMatMulIntegerBatch";
+        return kind_ == ProjectionOpKind::ffn3_next ? "FixedMatMulIntegerFfn3Next" : "FixedMatMulInteger";
+    }
     std::size_t GetInputTypeCount() const { return 4; }
     std::size_t GetOutputTypeCount() const { return 1; }
     ONNXTensorElementDataType GetInputType(std::size_t i) const {
         return i==0 || i==2 ? ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT8 : ONNX_TENSOR_ELEMENT_DATA_TYPE_INT8;
     }
     ONNXTensorElementDataType GetOutputType(std::size_t) const { return ONNX_TENSOR_ELEMENT_DATA_TYPE_INT32; }
-    OrtStatusPtr CreateKernelV2(const OrtApi &api,const OrtKernelInfo *,void **kernel) const noexcept {
-        try { *kernel=new FixedProjectionKernel(api,state_); return nullptr; }
+    OrtStatusPtr CreateKernelV2(const OrtApi &api,const OrtKernelInfo *info,void **kernel) const noexcept {
+        const OpShape *bound_shape = nullptr;
+#ifdef ASR_FFN_BATCH
+        if (kind_ == ProjectionOpKind::batch) {
+            std::int64_t projection_id = 0;
+            if (auto *error = api.KernelInfoGetAttribute_int64(info, "projection_id", &projection_id))
+                return error;
+            if (projection_id <= 0 || projection_id > static_cast<std::int64_t>(sizeof(kBatchShapes)/sizeof(kBatchShapes[0])))
+                return api.CreateStatus(ORT_INVALID_ARGUMENT, "asr.fixed/invalid_input: invalid projection_id");
+            bound_shape = &kBatchShapes[projection_id - 1];
+        }
+#else
+        (void)info;
+#endif
+        try { *kernel=new FixedProjectionKernel(api,state_,kind_,bound_shape); return nullptr; }
         catch (...) { return api.CreateStatus(ORT_FAIL,"asr.fixed/resource: kernel creation failed"); }
     }
     std::shared_ptr<SharedState> state_;
+    const ProjectionOpKind kind_;
 };
 struct Registration::Impl {
-    explicit Impl(Ort::SessionOptions &options,std::shared_ptr<Backend> backend)
-        : state(new SharedState(std::move(backend))), op(state), domain("asr.test.hal") {
-        domain.Add(&op); options.Add(domain);
+    explicit Impl(Ort::SessionOptions &options,std::shared_ptr<Backend> backend,bool enable_ffn3_next,
+                  bool enable_ffn_batch)
+        : state(new SharedState(std::move(backend))), op(state),
+          ffn3_next_op(state,ProjectionOpKind::ffn3_next), batch_op(state,ProjectionOpKind::batch),
+          domain("asr.test.hal") {
+        domain.Add(&op);
+        if (enable_ffn3_next) domain.Add(&ffn3_next_op);
+        if (enable_ffn_batch) domain.Add(&batch_op);
+        options.Add(domain);
     }
     std::shared_ptr<SharedState> state;
     FixedProjectionOp op;
+    FixedProjectionOp ffn3_next_op;
+    FixedProjectionOp batch_op;
     Ort::CustomOpDomain domain;
 };
-Registration::Registration(Ort::SessionOptions &options,std::shared_ptr<Backend> backend) {
+Registration::Registration(Ort::SessionOptions &options,std::shared_ptr<Backend> backend)
+    : Registration(options,std::move(backend),false) {}
+Registration::Registration(Ort::SessionOptions &options,std::shared_ptr<Backend> backend,bool enable_ffn3_next) {
     if (!backend) throw std::invalid_argument("backend is required");
-    impl_.reset(new Impl(options,std::move(backend)));
+    impl_.reset(new Impl(options,std::move(backend),enable_ffn3_next,false));
+}
+Registration::Registration(Ort::SessionOptions &options,std::shared_ptr<Backend> backend,bool enable_ffn3_next,
+                           bool enable_ffn_batch) {
+    if (!backend) throw std::invalid_argument("backend is required");
+#ifndef ASR_FFN_BATCH
+    if (enable_ffn_batch) throw std::invalid_argument("FFN batch support was not built");
+#endif
+    impl_.reset(new Impl(options,std::move(backend),enable_ffn3_next,enable_ffn_batch));
 }
 Registration::~Registration() = default;
 void Registration::begin_run(std::shared_ptr<RunContext> run) {

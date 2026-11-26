@@ -16,7 +16,11 @@ struct CodecProfile {
     std::size_t slice_count;
     const char *schedule_sha256;
 };
+#ifdef ASR_FFN_BATCH
+#include "ffn_batch_codecs.inc"
+#else
 #include "host_projection_codec.inc"
+#endif
 
 class HostBackend final : public fixed::Backend {
 public:
@@ -37,11 +41,19 @@ public:
             return result;
         }
         const CodecProfile *profile;
+#ifdef ASR_FFN_BATCH
+        const auto index = static_cast<std::size_t>(job.projection());
+        if (index >= sizeof(kBatchCodecs)/sizeof(kBatchCodecs[0]))
+            throw std::invalid_argument("unknown projection");
+        profile = kBatchCodecs[index];
+#else
         switch (job.projection()) {
         case Projection::out: profile = &out_codec; break;
+        case Projection::ffn3_next:
         case Projection::ffn3: profile = &ffn3_codec; break;
         default: throw std::invalid_argument("unknown projection");
         }
+#endif
         if (result.schedule_sha256 != profile->schedule_sha256)
             throw std::runtime_error("codec schedule identity mismatch");
         std::vector<std::uint8_t> aggregate(job.aggregate_bytes(), 0);

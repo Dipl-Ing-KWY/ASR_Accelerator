@@ -3,7 +3,8 @@
 module compute_engine_top #(
     parameter integer M_ROWS=4, N_COLS=4, MAX_SLICE_K=64,
     parameter integer MAX_TOTAL_K=4096, ACC_WIDTH=32,
-    parameter DSP_MAPPING="no"
+    parameter DSP_MAPPING="no",
+    parameter integer DSP_ROWS=-1
 ) (
     input wire logic clk_compute, rst_compute, cancel,
     input wire logic tile_req_valid, output logic tile_req_ready,
@@ -83,7 +84,7 @@ module compute_engine_top #(
         assign commit_event = commit_pipe[D-1];
     end endgenerate
     systolic_array #(.M_ROWS(M_ROWS), .N_COLS(N_COLS), .ACC_WIDTH(ACC_WIDTH),
-                     .DSP_MAPPING(DSP_MAPPING)) array_inst (
+                     .DSP_MAPPING(DSP_MAPPING), .DSP_ROWS(DSP_ROWS)) array_inst (
         .clk(clk_compute), .rst_compute(rst_compute),
         .clear_acc(tile_fire && !bad_tile && state == IDLE), .flush(flush_array),
         .in_valid(wave_in), .in_a(a_center), .in_b(b_center), .row_mask(row_mask), .col_mask(col_mask),

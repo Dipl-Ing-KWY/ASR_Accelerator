@@ -108,7 +108,8 @@ module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
     operand_reader reader (.clk(clk_compute), .rst(rst_compute),
         .start(tile_req_valid && tile_req_ready), .enable(active && compute_state == C_FEED),
         .stop(stop_event), .k_valid(kv), .m_valid(mv_q), .n_valid(nv_q),
-        .rd_en(reader_rd_en), .rd_q(rd_q), .rd_a_words(rd_a_words), .rd_b_word(rd_b_word),
+        .rd_en(reader_rd_en), .rd_q(rd_q), .rd_a_words(rd_a_words),
+        .rd_b_words({64'b0, rd_b_word}),
         .mac_valid(mac_valid), .mac_ready(mac_ready), .mac_q(mac_q), .mac_a(mac_a), .mac_b(mac_b),
         .last_fire(reader_last_fire), .drained(reader_drained));
 

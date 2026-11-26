@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-25",
+  "board": "Navigator XC7Z020 ARMv7, kernel 6.12.40-xilinx-g31626ef92ff1",
+  "deployable": false,
+  "scope": "physical CPU_ONLY profiling and identical PCM paced CPU thread comparison",
+  "evidence_sha256": {
+    "raw/kernel.log": "fa706e3673b4e5e893767a34063ee71d08631d24b8f1f2fe96b61fd014e302f0",
+    "raw/ingest.log": "498d53804729d4667922a56919125d4c50d24b699ada80fdd59ec772ce4d9b27",
+    "raw/results.jsonl": "dc4128e50d1072b879a59e4f7c0ca83f9178aee0cacdf946ffb688bc99117675",
+    "raw/metrics.json": "fbd09bbc91c78e04eb0ea6332807bc064a97405d2f52cbafca61846e90d8e4af",
+    "raw/microphone.pcm32le.gz": "bd651e742862c196bc3dbee4b79ba128d6f0c3b3d5d266761bb2e9f6ffc335dd",
+    "raw/pcm.sha256": "aaf13338bf4f9d955ef78adbede10e402124f1ed5b46c9400f0f29fba69d4ce7",
+    "raw/pcm-verification.log": "e6c30e070b2e65ffb1bf8dd8097a910f9cc5d8576f16350c36f11cec14023b84",
+    "raw/profile-inputs.sha256": "c6cb71f220fec2127c26457adb0a60eba7459c78f2fe35f1f426b65c782e942a",
+    "raw/live-verifier.log": "58d5c7ec94df47540f86d269e53f2679ea2c11bc92567fe69faae154afbd56de",
+    "raw/paced-equivalence.log": "e43f2faf5911e8c47c74fee4bda59de8aac04cac08742cdeb58dd01ee93917e2",
+    "raw/thread-pair/paired.json": "12b5e3ff216dd596774a781b6956d90434ca3fec51a0465ba037f4e43f479e5d",
+    "raw/thread-build.log": "b5853707ff2bf0384355b5ff164bd55945b524f415ec64235a9c7387c83bd85e",
+    "raw/thread-pair/intra1/metrics.json": "e0309ee70d8273c22a0f834cd5840bc9166bfa348967ad01e578b37ca330656d",
+    "raw/thread-pair/intra2/metrics.json": "27667af20f654d203eeb3b4e92e2a62e74e51c4e0fa4f791d840b6b390c1db98",
+    "raw/threads-board.log": "81822b8079d37d9de819b6489977879cf96f178ada5635ea81c8f9124b5c5fd4"
+  },
+  "source_sha256": {
+    "ps/app/runtime/sherpa_adapter.cc": "7ebeb45d93c96ed5e2441535289cf655a88a8144ded53d5297972ad712181e1a",
+    "ps/app/runtime/sherpa_file_main.cc": "ae797da8e267eb38ee9a22f0b2358e32d37ab7db494ae5709f3e49e4e7325630",
+    "ps/app/audio/mic_live_cpu_only.cc": "8314b7c0d71bc6d539c6c25a031e0387e094c8d26fb5082dd114ff1ab9d53b37",
+    "scripts/benchmark/summarize_navigator_cpu_backlog.py": "8d91a03f0cf07a52b2dbfe02c2beccdd65963acc14d432f502ebba94a4a20e8b"
+  },
+  "artifact_sha256": {
+    "build/arm/m4-stream-arm04/asr-sherpa-file": "71439ef4fe30a338a8b5b083a0309dacd38ac2b2e6d63076540716f628db7136",
+    "build/arm/m4-stream-arm04/asr-sherpa-profile-threads": "8e7f4c5886e1547e098a7fc02195527397dbaae12fe3282ae4f5fa5829a34db9",
+    "build/arm/m4-stream-arm04/mic-paced-replay-v2": "811e1fe4149a269af7724ee9f0631878525e2b48388f999f2c0eee2fe840073a"
+  },
+  "execution_notes": [
+    "profiled native PetaLinux microphone run and oracle exit 0",
+    "paced exact recorded PCM CPU_ONLY verified and final text matched",
+    "same native binary for intra-op 1 and 2, both exits 0",
+    "earlier physical-capture source snapshot recorded separately"
+  ]
+}

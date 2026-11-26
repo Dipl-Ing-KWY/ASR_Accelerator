@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-25",
+  "task": "P6-003",
+  "status": "PARTIAL",
+  "deployable": false,
+  "base_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "board": "Navigator XC7Z020 ARMv7, Linux 6.12.40-xilinx-g31626ef92ff1",
+  "tests": {
+    "six finite physical restart cycles": "PASS",
+    "campaign system CMA free-page guardrail": "FAIL",
+    "controlled recognizer death and new physical session": "PASS",
+    "finite physical reader pause and same-capture CPU replay": "PASS",
+    "four-copy sustained archive replay CPU_ONLY and real HYBRID": "PASS",
+    "continuous production microphone ring under sustained workload": "NOT_RUN",
+    "live device-level DMA fault injection and descriptor exhaustion": "NOT_RUN"
+  },
+  "test_ids": [
+    "T-E2E-02",
+    "T-DMA-03",
+    "T-AUDIO-03",
+    "T-PRE-02"
+  ],
+  "requirements": [
+    "M04-TM-001",
+    "M04-TM-002",
+    "M04-TM-003",
+    "M05-TM-004",
+    "M05-ERR-001",
+    "M05-ERR-002"
+  ],
+  "input_identity": {
+    "source_pcm_sha256": "f82f9c1222a7c79e03a9a8e65e87f8e21550fd51b707cfdcda5f0c786b30a62d",
+    "long_replay_sha256": "6841997015438b9e0a952fc38a0bc48fd86bdb643c8aa3861a20e0eb1ac65c7f",
+    "joint_fpga_sha256": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "intra_op_threads": 2
+  },
+  "spec_sha256": {
+    "docs/spec/00_INTERFACE_CONTRACT.md": "fdd2bb210c6e7ee5cb9081c3e3dd59ecd789882e6e45bd4d9b6deef06523c936",
+    "docs/spec/04_ASR_RUNTIME.md": "9b7e64415ff486824afb8e3cb1b635b13cd5fd78303fc2f43b3d712f881de731",
+    "docs/spec/05_SHARED_MEMORY_DMA.md": "554001554f1e863e1a41f9892a518dacb51f512f6e583dcf829ec8b78bd444de",
+    "docs/spec/implementation/M5_P3_005_AUDIO_SG_PERIOD.md": "f029c24c3a95ab0e6f1a44baf395d99d91d467773e03ddd4e31b9d945061a644"
+  },
+  "source_sha256": {
+    "ps/app/audio/mic_live_cpu_only.cc": "e4f2fcb347d016dde25a86fff45c7208cfe261b6e9822b8478d16eb0b687457e",
+    "tests/dma/board/run_p6_003_restart.sh": "2e23db5d4c2a865a06e1a9026acb938b9c23bbe39e67599131e090babd7b381c",
+    "tests/dma/board/check_p6_003_restart.py": "c1694f2365d3a4413992c74f945bd9d9f0929aef437b25c1ee729afdbd43625d",
+    "tests/dma/board/test_check_p6_003_restart.py": "29eadb1c9f722e856ec17234554a34b46a18a775767d9ae4be1f1206a81d62af",
+    "tests/dma/board/run_p6_003_mic_fault.sh": "24e148054f44b5734ee0696ef8a9611fab24df76856880742721cef2be4f0830",
+    "tests/dma/board/check_p6_003_mic_fault.py": "52ca02c6a09cfd1e4dc87bdc9c7a71031614c4532236b9a52320fdcb2ebe841e",
+    "tests/dma/board/run_p6_003_long_replay.sh": "cd995b52f836bc938bbe0e423aa86c94d4b2e7b67bdee783d65a1c6acc3523a7",
+    "tests/dma/board/check_p6_003_long_replay.py": "a5b1c5010154d7705cfb91cfdbd22aaa3577d757d6bc054389a4f1f61818a12c",
+    "tests/dma/board/run_p6_003_reader_pause.sh": "1aea2972fb3cbe8a195ef92fcd7a8fdfb000261c393a27d5d81b102c3a6ccd27",
+    "tests/dma/board/check_p6_003_reader_pause.py": "1b06afb50d64941fc9dbc398d7131ebdf00c8a1d414d95c6269ecd99d4159ca6"
+  },
+  "artifact_sha256": {
+    "build/arm/p6003-stability01/mic-live-stream": "b6461da72078e969a7b22fb6cf03c3d5ce7785ab65529209d0510e675da09a2b",
+    "build/arm/p6002-hybrid-prepack01/asr-sherpa-hybrid": "dec8fb9ba80033f712cde0b5eebc53f15648968aab451e543f14566400c4baf6",
+    "build/board/mic-live-ps03/output/asr_mic_live_probe.ko": "2651ad7deb3a1d4adab9e452012387ad66cf743fd886c881b240198985d2727b",
+    "build/board/p6002-prof-optimized02/asr_projection_exec.ko": "d950d4831513681e7f9945b1ef3dd0303a3b99358f065603d1912511a371328b"
+  },
+  "evidence_sha256": {
+    "raw/restart.tgz": "c3ab5e98b834e811a59f68a1bf277a111ae00f172d27fdd5ff1dc3cc0a876c52",
+    "raw/restart-verification.json": "fbff7678478e3ac907a746e3f8d538138f2c99160070d24a0e2dccea1df362df",
+    "raw/fault.tgz": "12a34ad0b2dd85750406f8501af152efd6cf276e31aa1ed083cca09b95599ad7",
+    "raw/fault-verification.json": "a894739660e4a55c1e044b0c3a847c7cf6cfe9eb79bf181de7f90b20a4ac4c7c",
+    "raw/fault-cleanup.log": "d07637739158322bda9d59e9a13b6e78b77cbe2907393f13457dcf16d183c0de",
+    "raw/fault-poststate.log": "99953d2275c0bdaf162538182ed702a39bfbd7add4585a98320eda9a38170ca3",
+    "raw/fault-recovery/target.tgz": "388c75fe2417a982b3db6604fb946fdc4b8b0ccfb4e091d6374cc313323f998d",
+    "raw/kernel-allocator-config.log": "637f3d0879f9b64ffb5cfd44ccbec869639135bea06eb06aae1d8c9d60e3bf76",
+    "raw/long.tgz": "e9e289a1915adaaf7c07df67de686402f23db2336b3f03a416df03a38ce400ec",
+    "raw/long-verification.json": "fe1a8a93dcd6dd05c7bf8c38cfa454af25867067dc6fc0b4ca1df8842a71b103",
+    "raw/pause/path-diagnosis.log": "9be19d492232d40a5015392942c2518b6530fd6ae972d1336639120edb0ca0d0",
+    "raw/pause02/target.tgz": "ce909454df3a206ae22a0dcd85504d0eb38abf207a74579970c295b5a6816557",
+    "raw/pause02/verification.json": "d8b4b51d91cce897b802b35c44893c0613c287d162159d210a48cad094ed7535",
+    "raw/pause02/target/pcm-recheck.txt": "046424e69cbeedfdd4866a126a2c1fb7f1e46e97cb13e27ecd11fa6d01ff749e",
+    "raw/board-final.log": "9f6bd4f157f632a1aafc9e711219ba9375bde843d3da5cd5509ef921a9ecdd94"
+  },
+  "commands": [
+    {
+      "command": "sh /tmp/asr_p6002_mic_hybrid01/run_p6_003_restart.sh /tmp/asr_p6002_mic_hybrid01 /tmp/asr_p6003_restart01 6",
+      "exit": 0
+    },
+    {
+      "command": "python tests/dma/board/check_p6_003_restart.py reports\\P6-003\\20261125-navigator-stability\\raw/restart",
+      "exit": 1,
+      "reason": "global CMA guardrail"
+    },
+    {
+      "command": "sh /tmp/asr_p6002_mic_hybrid01/run_p6_003_mic_fault.sh /tmp/asr_p6003_fault01",
+      "exit": 0
+    },
+    {
+      "command": "python tests/dma/board/check_p6_003_mic_fault.py reports\\P6-003\\20261125-navigator-stability\\raw/fault/mic-recognizer-kill reports\\P6-003\\20261125-navigator-stability\\raw/fault-recovery/target reports\\P6-003\\20261125-navigator-stability\\raw/fault-poststate.log",
+      "exit": 0
+    },
+    {
+      "command": "scripts/build/build_p6_002_navigator_runtime.ps1 -RunId p6003-stability01",
+      "exit": 0
+    },
+    {
+      "command": "sh /tmp/asr_p6002_mic_hybrid01/run_p6_003_long_replay.sh /tmp/asr_p6002_mic_hybrid01 /tmp/asr_p6002_mic_live01/live/capture.pcm32le /tmp/asr_p6003_long01",
+      "exit": 0
+    },
+    {
+      "command": "python tests/dma/board/check_p6_003_long_replay.py reports\\P6-003\\20261125-navigator-stability\\raw/long reports/P6-002/20261125-navigator-mic-hybrid/raw/live/target/live/capture.pcm32le",
+      "exit": 0
+    },
+    {
+      "command": "sh /tmp/asr_p6002_mic_hybrid01/run_p6_003_reader_pause_v2.sh live /tmp/asr_p6003_pause02",
+      "exit": 0
+    },
+    {
+      "command": "python tests/dma/board/check_p6_003_reader_pause.py reports\\P6-003\\20261125-navigator-stability\\raw/pause02/target",
+      "exit": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests/dma/board -p test_*.py",
+      "exit": 0
+    }
+  ]
+}

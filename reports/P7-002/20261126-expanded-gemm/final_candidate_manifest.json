@@ -1,0 +1,5961 @@
+{
+  "schema_version": 1,
+  "state": "REFERENCE_READY",
+  "scope": "opt_in_expanded_gemm_candidate",
+  "deployable": false,
+  "source_model": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "bytes": 26342340
+  },
+  "audio": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+    "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+    "bytes": 179646
+  },
+  "tokens": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+    "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "bytes": 13366
+  },
+  "p1_005_capture": {
+    "path": "reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+    "sha256": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+    "bytes": 148936
+  },
+  "inventory": {
+    "path": "reports/P7-002/20261126-gemm-mapping-audit/inventory.json",
+    "sha256": "0a2e498cda580b5c0a6a3f48b2dbb70d5c2f330bd43c09f47401721a92347f06",
+    "bytes": 406767
+  },
+  "schedule_profile": {
+    "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+    "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "bytes": 1078
+  },
+  "m6_profile_template": {
+    "path": "configs/verification/m6_control_synthetic.json",
+    "sha256": "5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919",
+    "bytes": 5178
+  },
+  "generators_and_contracts": [
+    {
+      "path": "scripts/model_preparation/prepare_ffn_batch.py",
+      "sha256": "9b609504df47b390ff83e83868f4444b62a632adbae6bff37ae3e7dde83f162f",
+      "bytes": 27970
+    },
+    {
+      "path": "scripts/model_preparation/compile_work_schedule.py",
+      "sha256": "59c46bf2ba0e854b32ffcc6e1f4e2a5bc6d868454a7ba9da95c82f16369d70c3",
+      "bytes": 8762
+    },
+    {
+      "path": "scripts/model_preparation/reference_pack.py",
+      "sha256": "77da612c2562144d4afd959e63ed6df521a86a82d623bbcd8fcfe72b11cbeec5",
+      "bytes": 1831
+    },
+    {
+      "path": "scripts/model_preparation/generate_hal_projection_tables.py",
+      "sha256": "ce43d294b9addf26197ba61e09886c2305ae474ff67e4f80650e51ccdceb35ec",
+      "bytes": 9904
+    },
+    {
+      "path": "scripts/model_preparation/audit_gemm_mapping.py",
+      "sha256": "b2922712f6f5fc3b500e6ef6a7fff96000fca096d5930a32f74934e8af061fd4",
+      "bytes": 7574
+    },
+    {
+      "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+      "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+      "bytes": 1078
+    },
+    {
+      "path": "reports/P7-002/20261126-gemm-mapping-audit/inventory.json",
+      "sha256": "0a2e498cda580b5c0a6a3f48b2dbb70d5c2f330bd43c09f47401721a92347f06",
+      "bytes": 406767
+    },
+    {
+      "path": "configs/verification/m6_control_synthetic.json",
+      "sha256": "5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919",
+      "bytes": 5178
+    }
+  ],
+  "graph": {
+    "path": "build/tests/expanded-gemm-candidate-r2/model.ffn_batch_test_hal.onnx",
+    "sha256": "e1ef13fa13aa3c22fdc50e5d57cf5f5c4c84162116a9da0ade467703f7e01960",
+    "bytes": 26349798
+  },
+  "capture_graph": {
+    "path": "build/tests/expanded-gemm-candidate-r2/capture_graph.onnx",
+    "sha256": "1369e4bc689746c7772e3f2028c5d1868763802704b0ede6e804f54680909b9d",
+    "bytes": 26439149
+  },
+  "mode": "expanded",
+  "session_inputs": {
+    "path": "build/tests/expanded-gemm-candidate-r2/session_inputs.npz",
+    "sha256": "2248946862108bf1be0c181b7adb4c1fc8da0800b3a75752b84b98a97890deca",
+    "bytes": 2523828
+  },
+  "capture": {
+    "path": "build/tests/expanded-gemm-candidate-r2/capture.npz",
+    "sha256": "11c987d9f4095955474f524fe6e11fbaeb1b7b4e17d644b331b187100eb5b7c0",
+    "bytes": 2743245
+  },
+  "candidate_manifest_sha256": "ba783080d3669ac8b82e115f657c4c18a18459b3e49d43057ceb8422b4686a88",
+  "tables_manifest": {
+    "path": "build/tests/expanded-gemm-candidate-r2/tables_manifest.json",
+    "sha256": "ba783080d3669ac8b82e115f657c4c18a18459b3e49d43057ceb8422b4686a88",
+    "bytes": 65655
+  },
+  "control_profile": {
+    "path": "build/tests/expanded-gemm-candidate-r2/control_profile.json",
+    "sha256": "d06e544fabf508c51351fc59759e2a75252bfbdc157de381736fd52b77f4997d",
+    "bytes": 2117280
+  },
+  "control_profile_rows": 8256,
+  "graph_guard": "PASS: only 161 domain/op_type/attribute rewrites and asr.test.hal v1 import",
+  "custom_op": {
+    "domain": "asr.test.hal",
+    "op": "FixedMatMulIntegerBatch",
+    "version": 1,
+    "attribute": "projection_id"
+  },
+  "projection_count": 161,
+  "schedule_work_rows": 8256,
+  "blocks": [
+    {
+      "name": "p1",
+      "projection_id": 1,
+      "node": "/out/MatMul_quant",
+      "a_shape": [
+        1,
+        32,
+        2432
+      ],
+      "b_shape": [
+        2432,
+        192
+      ],
+      "y_shape": [
+        1,
+        32,
+        192
+      ],
+      "m": 32,
+      "k": 2432,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9146_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_output_0_quantized",
+      "za_tensor": "/Reshape_output_0_zero_point",
+      "y_tensor": "/out/MatMul_output_0_output_quantized",
+      "weight_sha256": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+      "za": 114,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+      "input_packets_sha256": "7faca77e7cb3ae8b83b173efa925e85d5a375dbe58f5931505dff2a9e9763d4a",
+      "output_packets_sha256": "74ffbe2058793f58a94945067f27293c6e947b313875cc80114b9fb924e472e8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p2",
+      "projection_id": 2,
+      "node": "/feed_forward3/out_proj/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        640
+      ],
+      "b_shape": [
+        640,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 640,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9247_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj/MatMul_output_0_output_quantized",
+      "weight_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+      "za": 1,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+      "input_packets_sha256": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+      "output_packets_sha256": "9a96ab8a4236ac3002c2a1d634aa04033c87155fb4f93a23c6539ca2a31a10a8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p3",
+      "projection_id": 3,
+      "node": "/feed_forward3/out_proj_1/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        640
+      ],
+      "b_shape": [
+        640,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 640,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9336_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_1/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_1/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_1/MatMul_output_0_output_quantized",
+      "weight_sha256": "9e0a2b2044693b9de49c3aa46a2a061327ac571eda81599bc4843d69251ffa5b",
+      "za": 6,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+      "input_packets_sha256": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66",
+      "output_packets_sha256": "10c9b7846b4ee1a39e4bcf70d5fd3683b393f23c051c372609801197f1d1b963",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p4",
+      "projection_id": 4,
+      "node": "/feed_forward1/out_proj/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        384
+      ],
+      "b_shape": [
+        384,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 384,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9186_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj/MatMul_output_0_output_quantized",
+      "weight_sha256": "0492d1dc3e1dca5480af6e9a9a9c0f1f74f4ff6620a95a491481df3222174b24",
+      "za": 8,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "86e4891b2ff5717673446728ad1d62526d30fedcc14a4e4a8f722848642dbc52",
+      "input_packets_sha256": "66d86ddbce41149eb9a25bd14bc3a5bb5fbf43253f5ca88aaf663c2aa59e64d6",
+      "output_packets_sha256": "c43c838026cb83d5b3bc163bb932f7966a4ce8ec8d3865dbac183a30df2a0a25",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p5",
+      "projection_id": 5,
+      "node": "/feed_forward1/out_proj_1/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        384
+      ],
+      "b_shape": [
+        384,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 384,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9279_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_1/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_1/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_1/MatMul_output_0_output_quantized",
+      "weight_sha256": "322c38529a5b97e2e6d969613b01ae8bd11b6cf2da571393c8ee2c02c3f26eb8",
+      "za": 12,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "86e4891b2ff5717673446728ad1d62526d30fedcc14a4e4a8f722848642dbc52",
+      "input_packets_sha256": "68808d7589eeb009d4792a528f6c6f29003977ce3a29fe8fff02daaae0cbb2da",
+      "output_packets_sha256": "64c5f059b421f584f6bd79edc0b98da7ae2a07ac921c3799e65469ae873cac96",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p6",
+      "projection_id": 6,
+      "node": "/feed_forward1/out_proj_10/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10246_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_10/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_10/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_10/MatMul_output_0_output_quantized",
+      "weight_sha256": "cded4c8f1f3ac697341c0b9259c0f662f87f264fdfed7c96f4d9b7075c7b5503",
+      "za": 8,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "4c0ab5f4660afd27d05f0e4b0a58ef0eaee3ec2050dc795f51b71b1e02686562",
+      "output_packets_sha256": "b9cfdb78833c00a7c41ec95dba3e1259b8eb54e7bd3b2229074acb28bc760afc",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p7",
+      "projection_id": 7,
+      "node": "/feed_forward1/out_proj_11/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10345_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_11/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_11/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_11/MatMul_output_0_output_quantized",
+      "weight_sha256": "ae46a229798b68e6282e366f285e9139f50ecd0ee01e734b4988391ec638a67f",
+      "za": 5,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "0c6f400346c6384de345659d2a4ce4f4685c60ae9040514cc627d7d2956ec31d",
+      "output_packets_sha256": "1905bbfd61ea90d9769cccd37da798d577db6d83d741de331198993a449f3c85",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p8",
+      "projection_id": 8,
+      "node": "/feed_forward1/out_proj_2/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9378_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_2/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_2/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_2/MatMul_output_0_output_quantized",
+      "weight_sha256": "dc20b02aac6d40b94a1ad0e43e959f9d2ceb8310c86b010897af282431ad01e2",
+      "za": 9,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "c0aa329099fb9ef790b532c555463f73d4c87805093d6e5d4d3e7f3b5dd893e1",
+      "output_packets_sha256": "6c2a4ac7cbe686c1fcbea88e82ef460beb771caa7b13c109aa51f3e18d7c8506",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p9",
+      "projection_id": 9,
+      "node": "/feed_forward1/out_proj_3/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9481_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_3/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_3/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_3/MatMul_output_0_output_quantized",
+      "weight_sha256": "1297400ff32072addb1db509593ca34e73ec0bb95011d07cc53ab3c1dcbaff2c",
+      "za": 6,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "9d7f9af2955c7a7490ef2e38c90a2839c110135b60072b55cc2b0f6fae7b40e5",
+      "output_packets_sha256": "205cfe97d98b70145672f32e7b4cb3f6e4601f305a3786bfc5cfc3444afda8c6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p10",
+      "projection_id": 10,
+      "node": "/feed_forward1/out_proj_4/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9598_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_4/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_4/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_4/MatMul_output_0_output_quantized",
+      "weight_sha256": "2e2a03b9517932c1c4e7bfe106f4da5e18354ee7797d8808149cc76ecc076b58",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "463f9fb581e93793fb48bda7596c496dfb03274c5376b310b4caedef2fb5af96",
+      "output_packets_sha256": "bbc738bc2e3531c9dbc9305b2dd03839e0702fc65fbdab2c214189a93531ec8d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p11",
+      "projection_id": 11,
+      "node": "/feed_forward1/out_proj_5/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9701_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_5/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_5/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_5/MatMul_output_0_output_quantized",
+      "weight_sha256": "454a41f2afc5c89821fe9ce6d9bfcf0f09e6c10c251d09c379219124e00b9800",
+      "za": 6,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "25b6e16c826c754cb699684cb9587f273a66fa5c23fea34711ad7b222cc0cba6",
+      "output_packets_sha256": "be104a23d199841f064109b638815bdb32c910b69d2b15e31c86a6b596dba314",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p12",
+      "projection_id": 12,
+      "node": "/feed_forward1/out_proj_6/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9818_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_6/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_6/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_6/MatMul_output_0_output_quantized",
+      "weight_sha256": "dd1d4488cb0ba6f0234d35f54b4a2a06b8e7b8cef14ff3ab6a6f0cf310a81cb3",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "4b50a527446dfdf256bbe56315411cd202120f06eab7440b77e99753d45e9436",
+      "input_packets_sha256": "16038e57ec004af3f503ef58a26d1964d92e858f7fee43231345714ae4b020ba",
+      "output_packets_sha256": "4cbd49e0aecdd644de5389b6f70e08ddb286361863a1bb0d7a9905a81765f423",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p13",
+      "projection_id": 13,
+      "node": "/feed_forward1/out_proj_7/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9921_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_7/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_7/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_7/MatMul_output_0_output_quantized",
+      "weight_sha256": "ce42b0379a9d298f56e46eb92bb174441e61bcb207555e4a1fe8b19b00dc4b73",
+      "za": 9,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "4b50a527446dfdf256bbe56315411cd202120f06eab7440b77e99753d45e9436",
+      "input_packets_sha256": "172e7292474a45df5c8c33c31bd5097d3aad003b529d36d8f7fdda92199869b0",
+      "output_packets_sha256": "e5bbbf815bf7515886a5b57fdd606a96af992a7d99f5c3463a57bd6471e22896",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p14",
+      "projection_id": 14,
+      "node": "/feed_forward1/out_proj_8/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10034_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_8/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_8/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_8/MatMul_output_0_output_quantized",
+      "weight_sha256": "f4deb54d6eda7e70a89283e0c0ce2c9a471158d056d00be51643fa85d109fa11",
+      "za": 6,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "93f477fbd1069650f45b442c91159c4f51bd4fc1881eadff040a57cba8d80db3",
+      "output_packets_sha256": "e0e1e51d3469a8dd85abca7f06e0598028527592481ebd06ab7a0a4acbaddf67",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p15",
+      "projection_id": 15,
+      "node": "/feed_forward1/out_proj_9/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        576
+      ],
+      "b_shape": [
+        576,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 576,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10133_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward1/out_proj_9/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward1/out_proj_9/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward1/out_proj_9/MatMul_output_0_output_quantized",
+      "weight_sha256": "057f52adec4c4199141c504c694881a32b6f9814e2669d5921722c3a7e078017",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "301ae9a7621acf66d87f92a230b60a5b21472871c76c83bbc5c1e9d9f155333f",
+      "output_packets_sha256": "8e32d441a470587bea20c79b5893bc6282883b534ac8c6c9e93fbf8eeefe4e6d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p16",
+      "projection_id": 16,
+      "node": "/feed_forward2/out_proj/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        512
+      ],
+      "b_shape": [
+        512,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 512,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9225_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj/MatMul_output_0_output_quantized",
+      "weight_sha256": "b05eec3770bbfd5b45536c5c91298f16d982a7ca374bf44f9683eac1a5daf2cf",
+      "za": 13,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "e0dc9a6226d94a9898051f069d93451f5fc7d76f45f09be9981ead78f33492c6",
+      "input_packets_sha256": "cc17e8dd5b8930c24a733102267bc428000d7cc02928b6cc4ac488045288063b",
+      "output_packets_sha256": "85bd6a0f815fb504ef9e6656987f769c152ad2312cd677f9b957984153f64234",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p17",
+      "projection_id": 17,
+      "node": "/feed_forward2/out_proj_1/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        512
+      ],
+      "b_shape": [
+        512,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 512,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9314_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_1/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_1/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_1/MatMul_output_0_output_quantized",
+      "weight_sha256": "1c000c08b7453c7f5f6e42c70e12e41ad1b3fb67d09806189dfffdba6d99005f",
+      "za": 9,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "e0dc9a6226d94a9898051f069d93451f5fc7d76f45f09be9981ead78f33492c6",
+      "input_packets_sha256": "134e595bf0640362edbcbfc39755f7ba11fce91f5c2807f34870273a67d224ff",
+      "output_packets_sha256": "79aedc5031abc622dd178f56e584862a6a596d8500b3026d9246e9bbe9f425a6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p18",
+      "projection_id": 18,
+      "node": "/feed_forward2/out_proj_10/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10286_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_10/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_10/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_10/MatMul_output_0_output_quantized",
+      "weight_sha256": "8738e3a0fac6940eb31c26d161e76bd55f471c8c321021dddc84ecdd8150665a",
+      "za": 8,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "19d689a2a7318b6819aa1d080d58134a81607f38f99807d4c50e7f3c28a8ff20",
+      "output_packets_sha256": "cf99bab139df5b8f30a73e8fec59de2c964a573539aaf26389a72d6e94e1a1d2",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p19",
+      "projection_id": 19,
+      "node": "/feed_forward2/out_proj_11/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10385_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_11/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_11/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_11/MatMul_output_0_output_quantized",
+      "weight_sha256": "5f781027a843adcc3e05298e743a0e6cf75badd4257df0b960ec8b13fc1ef14c",
+      "za": 10,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "a05c39452db3dba3ea2c79700ca18dcd5a8d542e49dc34b6756519c48d87f886",
+      "output_packets_sha256": "e306ac8ca2159f89dc075af69ed2e0901ef5709bd724a481bbe3246183f6cae0",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p20",
+      "projection_id": 20,
+      "node": "/feed_forward2/out_proj_2/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9422_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_2/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_2/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_2/MatMul_output_0_output_quantized",
+      "weight_sha256": "863271bedc2d6a07adec37dea7c4a7d0ca1a56c77ddfbc522e0c9ee0c6c0708d",
+      "za": 10,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "f3ea46c865a100b49da27ac629ed3c52f772fc282e4cb006b984a3717f2b59b3",
+      "output_packets_sha256": "e9bad29c9a13207915ea6efbe1991e5fa4d651d8b99576e2c0312e48a84b6ba0",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p21",
+      "projection_id": 21,
+      "node": "/feed_forward2/out_proj_3/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9521_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_3/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_3/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_3/MatMul_output_0_output_quantized",
+      "weight_sha256": "5a6a90154dd781ea3c7bb3f0b1c6a28a3fbb673a6df6a8cebb9907e228d1b78e",
+      "za": 16,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "ee78aa8763a1758e96bfd321fe2e6308963661124913d70f1778bb826d484680",
+      "output_packets_sha256": "0caa473ec947afb4b7b501b22dce97e592bf712e1bd18220938a46b9667e134f",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p22",
+      "projection_id": 22,
+      "node": "/feed_forward2/out_proj_4/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9642_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_4/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_4/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_4/MatMul_output_0_output_quantized",
+      "weight_sha256": "023239da2f7d8457786f9fae2db09bf44c78f039de61b412223e05c7809fce3a",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "b4fece8d88e14d389dcbbf31e0bc2623f9cb8eefe8a603c662059d8140fa4f45",
+      "output_packets_sha256": "31f833574d07e557092de4108f039cf90f2b356f24ea2277c2b49ccb308c2d72",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p23",
+      "projection_id": 23,
+      "node": "/feed_forward2/out_proj_5/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9741_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_5/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_5/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_5/MatMul_output_0_output_quantized",
+      "weight_sha256": "230808c16a4df807a8affdf8c0db769c8c7c5f43dca8dd94829b4c06f8fd8896",
+      "za": 12,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "33115d694ba8e496ee6763d2776a25314b30829dcafacacf4be15dfe1933a411",
+      "output_packets_sha256": "f95747db3349564872c8169397ca2603c43265f33c1bdc96632cefb3c2287a53",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p24",
+      "projection_id": 24,
+      "node": "/feed_forward2/out_proj_6/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9862_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_6/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_6/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_6/MatMul_output_0_output_quantized",
+      "weight_sha256": "df72bb2becd885c7163b747f99e29bbff5b3e2d56c05c31e2c826d43d697ceca",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2ec765c23a8263e2c8224002f2f1a065a24926eee8430dff3a9e7b11bdf20e66",
+      "input_packets_sha256": "ca651463e4d8ff3c104bcab41a3f722dd98cb2d7fa577ea852212fa73ae1cb0e",
+      "output_packets_sha256": "7d05c7f7947cb3a1c55a29e6ae3351bfc174155d3c13f3869dc5c5cd17b32e72",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p25",
+      "projection_id": 25,
+      "node": "/feed_forward2/out_proj_7/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9961_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_7/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_7/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_7/MatMul_output_0_output_quantized",
+      "weight_sha256": "d187ed312e038810b41a0ae942700268145c0590eb1b8322bc054847ec44f215",
+      "za": 10,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2ec765c23a8263e2c8224002f2f1a065a24926eee8430dff3a9e7b11bdf20e66",
+      "input_packets_sha256": "854f9730cccfe5fed4a2f6b574fefee21f2c3b0f5e34a2ee17336a2cebdc139f",
+      "output_packets_sha256": "3ee781e7031d39356c1e4b432071feb4c2c0c3e4a8b10d44895aa48b139b6c74",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p26",
+      "projection_id": 26,
+      "node": "/feed_forward2/out_proj_8/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10074_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_8/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_8/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_8/MatMul_output_0_output_quantized",
+      "weight_sha256": "8deca0472af649b092c25e328138bd5850ee243586a71f247345e5f70953178e",
+      "za": 15,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "fae8df6b87d6d75971f3448399dfed1ea5796ee4d417f2c923b36d6838a1ffce",
+      "output_packets_sha256": "56ea7ec5caa256f9c4b8fe4007085450cb480af12e24c0120b3bb37fa9182d14",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p27",
+      "projection_id": 27,
+      "node": "/feed_forward2/out_proj_9/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        768
+      ],
+      "b_shape": [
+        768,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 768,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10173_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward2/out_proj_9/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward2/out_proj_9/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward2/out_proj_9/MatMul_output_0_output_quantized",
+      "weight_sha256": "6b7ba0567c9825b2617b5044182a6317698be7699c37a08a22b3604dfa2ffa24",
+      "za": 16,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "fbc1d6fabb404bdcc7ffb722f3fbc3845ab9398866a585019245b65a3ca5b8fe",
+      "output_packets_sha256": "1776f480e9e7e8b1379902f7b8caede91d22a3d53278a63a39bc6571fd4404fc",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p28",
+      "projection_id": 28,
+      "node": "/feed_forward3/out_proj_10/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10313_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_10/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_10/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_10/MatMul_output_0_output_quantized",
+      "weight_sha256": "cb0365d67b9d27c69d0fb0f8a4f04190e992afbe54df25921b08733048ac55a6",
+      "za": 8,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "241292fce33e916180901f82f1483d21bf6aa0db6fd2a47ab073a93fd3bc4263",
+      "output_packets_sha256": "f7058879bd21266cf019ce90caa18d249338544b85fe4932ed91f5c17d5ef71c",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p29",
+      "projection_id": 29,
+      "node": "/feed_forward3/out_proj_11/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10412_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_11/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_11/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_11/MatMul_output_0_output_quantized",
+      "weight_sha256": "b4f3570013ce2e30dc5b3d4b1f4253f43e9bc78a77bf6e33222a8b0d0b16d98a",
+      "za": 5,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "823f3cbe2a43369410c64b29813cf992d7b8607a339ef5bd607b65d2df716d0f",
+      "output_packets_sha256": "3286d13d090cfa4d4a073dbcf1e5e44362a46edb7c63d64aee2053031761c962",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p30",
+      "projection_id": 30,
+      "node": "/feed_forward3/out_proj_2/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9449_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_2/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_2/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_2/MatMul_output_0_output_quantized",
+      "weight_sha256": "d808036deb111898022742e5ba7a89f0d4f98f5dc891c59528d9ecec92cef82f",
+      "za": 3,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "f4617635b3aeab8e4fec302d2442b8adfe30d88e1dc44d1a3460c258e80f3162",
+      "output_packets_sha256": "4cc3f7bfa6c34fcde15aeb4970f53a3c13d60505755c3620fbaa6d25b26e66ba",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p31",
+      "projection_id": 31,
+      "node": "/feed_forward3/out_proj_3/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9548_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_3/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_3/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_3/MatMul_output_0_output_quantized",
+      "weight_sha256": "f28eaadafec65c7d0872ca249c364bd9af4cc78b4b87677d06125e3f75da48de",
+      "za": 5,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "c6670a881f0e4016abd2dc40b54e35de2ac6a14c303293b72ecea248076198db",
+      "output_packets_sha256": "ad88b1361ac45349f2fccedb1f8481a4b149d127b0ff3b99689708ebc4439be7",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p32",
+      "projection_id": 32,
+      "node": "/feed_forward3/out_proj_4/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9669_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_4/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_4/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_4/MatMul_output_0_output_quantized",
+      "weight_sha256": "87370965979df47d1bc0efc6479ef2193d2898be425e248b538124648f991760",
+      "za": 7,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "1dcbf011c0123538158236621ae4b7c7767a3556584853250f98520e9d96fd25",
+      "output_packets_sha256": "fb54ec45b27690ce6a921f34c6cec57fe05655712f7a30cf6d834db2fa2e77cf",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p33",
+      "projection_id": 33,
+      "node": "/feed_forward3/out_proj_5/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9768_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_5/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_5/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_5/MatMul_output_0_output_quantized",
+      "weight_sha256": "733760aedffb4b681fe7c418f6acc929bb434ca7475b6bf29247e7f77e6dff20",
+      "za": 6,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "310f2664b5dbec40da3cb790d692171c595631725418caf6ab08681160600a49",
+      "output_packets_sha256": "9e7a45b5e85627b220847681a1dd64e517fbb753ca671601a6bcbd83285219a7",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p34",
+      "projection_id": 34,
+      "node": "/feed_forward3/out_proj_6/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9889_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_6/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_6/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_6/MatMul_output_0_output_quantized",
+      "weight_sha256": "aeb8524954058aecaad7ab70500da37283bbdecf01145641710f63de460a481e",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "18eec0fa06633ca4668dca9bd097462fd53934664f3d47ae9803be00dda5d2d5",
+      "input_packets_sha256": "9624b081988fd277c8366574e8987cd760355d631bf7f8e1fbd5e32cafd40545",
+      "output_packets_sha256": "a208d9f234a6ebcb6e2486f5c6d1ad2b67bf8b3492c729009a7c90db8753ff44",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p35",
+      "projection_id": 35,
+      "node": "/feed_forward3/out_proj_7/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9988_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_7/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_7/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_7/MatMul_output_0_output_quantized",
+      "weight_sha256": "f85dfdc60152a4e5cefb7fc8858b477a032545d9df36ccbc811d7d390696d1c3",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "18eec0fa06633ca4668dca9bd097462fd53934664f3d47ae9803be00dda5d2d5",
+      "input_packets_sha256": "19ea83334ac37f7e4ef398fd1b2626595d95bfdcefd835f69621ee6dd762abdb",
+      "output_packets_sha256": "2e079c33ac252b047aeedadd5c5f63c6109ec01e798a7cf03cabd7f3d3bb9bdb",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p36",
+      "projection_id": 36,
+      "node": "/feed_forward3/out_proj_8/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10101_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_8/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_8/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_8/MatMul_output_0_output_quantized",
+      "weight_sha256": "2c5f7fcb84b423b3b7f1799ccfb4396f57b15908cf9fbd367549c81ecbfa35a9",
+      "za": 2,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "eccd6f128ff8f72a1fe80ee62034cf145f91ab7873a744a5c0f34310a145ac4e",
+      "output_packets_sha256": "deb6d82a23b5ed8628da301ed96e3c2f47cef774905db4d259bb4c511a732fc5",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p37",
+      "projection_id": 37,
+      "node": "/feed_forward3/out_proj_9/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        960
+      ],
+      "b_shape": [
+        960,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 960,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10200_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/feed_forward3/out_proj_9/Sub_2_output_0_quantized",
+      "za_tensor": "/feed_forward3/out_proj_9/Sub_2_output_0_zero_point",
+      "y_tensor": "/feed_forward3/out_proj_9/MatMul_output_0_output_quantized",
+      "weight_sha256": "5361ada13a9e5cd6af7c9c33f7a9b507ec06a35ee198a0d368936f033c695cb8",
+      "za": 3,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "7efac90648a641159ddd68c56fc0312cea7ef307ec28e9a381cfd311024e530d",
+      "output_packets_sha256": "17fd79b451cf881675011d1b1742710a208d2c5be8d47cf4312887bfa3389ba1",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p38",
+      "projection_id": 38,
+      "node": "/feed_forward1/in_proj_4/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9597_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample_1/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample_1/ReduceSum_output_0_zero_point",
+      "y_tensor": "/feed_forward1/in_proj_4/MatMul_output_0_output_quantized",
+      "weight_sha256": "da39d037c8d102041842ef414620b731df79d8a276dcb5d8fba445f4f981bfb0",
+      "za": 116,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "d6eb8acdc8e2df6854feab127bf70761e5d5b1600a6254161c9ca8b54fbd5fa6",
+      "output_packets_sha256": "55b1002a167a576c58f891108dbf5b6f7f156691d5cfc6b103b9b157c26d2a1f",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p39",
+      "projection_id": 39,
+      "node": "/feed_forward1/in_proj_5/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9700_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_4/Add_output_0_quantized",
+      "za_tensor": "/bypass_4/Add_output_0_zero_point",
+      "y_tensor": "/feed_forward1/in_proj_5/MatMul_output_0_output_quantized",
+      "weight_sha256": "04dfb7cecf99a38f7cda8f6a56d0bbc03898c17cabdc5ba8d94bf241a7db118b",
+      "za": 113,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "c1392434aeb352858220587c0618da7ee079be331032f8014715f237b01d52fa",
+      "output_packets_sha256": "33319cf3cf966c8d57206c12c0904d1f9d821330ccfcc82f087fdaccc40bb8b5",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p40",
+      "projection_id": 40,
+      "node": "/feed_forward1/in_proj_6/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        4,
+        1,
+        576
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9817_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample_2/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample_2/ReduceSum_output_0_zero_point",
+      "y_tensor": "/feed_forward1/in_proj_6/MatMul_output_0_output_quantized",
+      "weight_sha256": "6120e9313fe8ee19723378224a55352c39443c71238a00b1ab1bad7574c2821c",
+      "za": 100,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "55312bd057ae2f1d719b6018bb4facbbd14a2972917eb6372b752a2a481dce66",
+      "input_packets_sha256": "c0afcb3e35d367836de9808e811470129be1ea7f1315f863868d38854fe5eb1d",
+      "output_packets_sha256": "950aea5b73680b6c3b72a364c7b7faed9fed82243b26ef89717a8cf88d8084d3",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p41",
+      "projection_id": 41,
+      "node": "/feed_forward1/in_proj_7/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        4,
+        1,
+        576
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9920_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_6/Add_output_0_quantized",
+      "za_tensor": "/bypass_6/Add_output_0_zero_point",
+      "y_tensor": "/feed_forward1/in_proj_7/MatMul_output_0_output_quantized",
+      "weight_sha256": "2e56afb2380ffd4212c2582b56e1b79a9cb192fc7438c42bc721d8628b1bc2be",
+      "za": 107,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "55312bd057ae2f1d719b6018bb4facbbd14a2972917eb6372b752a2a481dce66",
+      "input_packets_sha256": "2451ad0a9dc599b00b793725eceefeae5dc5251a22955018dbe2af141e9b98de",
+      "output_packets_sha256": "c16af1eea17300a3dda6098ae066fd887082954dbc5a92b194b9c384102a7dd6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p42",
+      "projection_id": 42,
+      "node": "/feed_forward1/in_proj_8/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_10033_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample_3/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample_3/ReduceSum_output_0_zero_point",
+      "y_tensor": "/feed_forward1/in_proj_8/MatMul_output_0_output_quantized",
+      "weight_sha256": "78d9b300fff5a528285700c67deced14349e58ac22c3f7ca0b8e7f7a95587cb5",
+      "za": 107,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "7ea22a19d74d46e3a98d623a31652a96daec809504b3f0d2ae3294386047385e",
+      "output_packets_sha256": "59e0e23eebf2628a2bb43bf0cec0b587e7e0ab1f4f3bc4928d191c3670b86cbb",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p43",
+      "projection_id": 43,
+      "node": "/feed_forward1/in_proj_9/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_10132_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_8/Add_output_0_quantized",
+      "za_tensor": "/bypass_8/Add_output_0_zero_point",
+      "y_tensor": "/feed_forward1/in_proj_9/MatMul_output_0_output_quantized",
+      "weight_sha256": "cae4bb9c18b1886b4e97ca5cc750136a03ee2410dfc28814c0c0ffad738a1743",
+      "za": 123,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "a75ccb629430dec1a6c6d7debf4d022d6611ff659c10c20176c52348fdb5ba78",
+      "output_packets_sha256": "0ed71f4ea391f5c741da78e67fed9431a14a19fcdc4a48529b8b573c8431ff8e",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p44",
+      "projection_id": 44,
+      "node": "/feed_forward2/in_proj_4/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        768
+      ],
+      "y_shape": [
+        8,
+        1,
+        768
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 768,
+      "weight_name": "onnx::MatMul_9641_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_103_output_0_quantized",
+      "za_tensor": "/Add_103_output_0_zero_point",
+      "y_tensor": "/feed_forward2/in_proj_4/MatMul_output_0_output_quantized",
+      "weight_sha256": "814708a90c211bae7903f30dc89a3fb93a8476e2730ade99c37d885dab94a06b",
+      "za": 128,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "36f2a345950660e9438f5739a3ad332c78d6aa31d7bb54ce21bf47a3c1945792",
+      "input_packets_sha256": "ff28019618aa9ddf46d5a277bf31cd0aadedfb5d27b135e655287bc08dca020c",
+      "output_packets_sha256": "ca2ff817f3d093388f923fd6db824eaee20d7fbdc0dcb3eef0e6a08ce18f47f6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p45",
+      "projection_id": 45,
+      "node": "/feed_forward2/in_proj_5/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        768
+      ],
+      "y_shape": [
+        8,
+        1,
+        768
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 768,
+      "weight_name": "onnx::MatMul_9740_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_125_output_0_quantized",
+      "za_tensor": "/Add_125_output_0_zero_point",
+      "y_tensor": "/feed_forward2/in_proj_5/MatMul_output_0_output_quantized",
+      "weight_sha256": "5add631132aa707b06a74f120839b1514954798c9d67cc8d2d96ae0f117d99f2",
+      "za": 118,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "36f2a345950660e9438f5739a3ad332c78d6aa31d7bb54ce21bf47a3c1945792",
+      "input_packets_sha256": "05fe9d57d305399a774e16edc3fb828f7171bdc1e65670944dc55afa56b8bb1d",
+      "output_packets_sha256": "ce95c9b27dd4bed02cc79a754f5d7202b37d82b34af1e356042e6d62963e431b",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p46",
+      "projection_id": 46,
+      "node": "/feed_forward2/in_proj_6/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        768
+      ],
+      "y_shape": [
+        4,
+        1,
+        768
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 768,
+      "weight_name": "onnx::MatMul_9861_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_147_output_0_quantized",
+      "za_tensor": "/Add_147_output_0_zero_point",
+      "y_tensor": "/feed_forward2/in_proj_6/MatMul_output_0_output_quantized",
+      "weight_sha256": "bf12c2a419aaad574bc773a1cf51c1e2bf2b3eb4381e8b2488cf63fcc05dea08",
+      "za": 129,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "189984c18332ef1d0f103b80038b4a2d09934e1b059a6cc147e80afd9d9a4826",
+      "input_packets_sha256": "454b890881b3a132079bb4b112e64b9d9ad7974614fff3af82e1138e187734c9",
+      "output_packets_sha256": "c649cc6b3b21f11fe712d2223b80050b20ee093fb07c203456cf975a13ca4874",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p47",
+      "projection_id": 47,
+      "node": "/feed_forward2/in_proj_7/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        768
+      ],
+      "y_shape": [
+        4,
+        1,
+        768
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 768,
+      "weight_name": "onnx::MatMul_9960_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_169_output_0_quantized",
+      "za_tensor": "/Add_169_output_0_zero_point",
+      "y_tensor": "/feed_forward2/in_proj_7/MatMul_output_0_output_quantized",
+      "weight_sha256": "9c6736c0d962ec08cf7ca28950103f101ee29e63842445e89c04f84b30efcac2",
+      "za": 124,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "189984c18332ef1d0f103b80038b4a2d09934e1b059a6cc147e80afd9d9a4826",
+      "input_packets_sha256": "d1644e1d35e472bc84c4ba36370a11e5db8ff74121728f7cc61847ff9ec5277a",
+      "output_packets_sha256": "ccfbc30902bf625d4c9fffaa9cf537587f291862ed76914f3171306052108d63",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p48",
+      "projection_id": 48,
+      "node": "/feed_forward2/in_proj_8/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        768
+      ],
+      "y_shape": [
+        8,
+        1,
+        768
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 768,
+      "weight_name": "onnx::MatMul_10073_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_191_output_0_quantized",
+      "za_tensor": "/Add_191_output_0_zero_point",
+      "y_tensor": "/feed_forward2/in_proj_8/MatMul_output_0_output_quantized",
+      "weight_sha256": "35cfd3033863bfe04674a1b1734408f35654bf1d8eb51577d405f93d315a7e72",
+      "za": 114,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "36f2a345950660e9438f5739a3ad332c78d6aa31d7bb54ce21bf47a3c1945792",
+      "input_packets_sha256": "dcd4237c45081e5b6eb98a44901a77488b72961c400b578b1c2c710c25332594",
+      "output_packets_sha256": "40a963d31b317c2490fd02632f1cc082a78ef1ffefd4a72b06053ebfcfcb7fb1",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p49",
+      "projection_id": 49,
+      "node": "/feed_forward2/in_proj_9/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        768
+      ],
+      "y_shape": [
+        8,
+        1,
+        768
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 768,
+      "weight_name": "onnx::MatMul_10172_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_213_output_0_quantized",
+      "za_tensor": "/Add_213_output_0_zero_point",
+      "y_tensor": "/feed_forward2/in_proj_9/MatMul_output_0_output_quantized",
+      "weight_sha256": "95260663d1d537d2555c204ac5c8564e0f299faee1dcd278c06cda6a01c0dc30",
+      "za": 133,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "36f2a345950660e9438f5739a3ad332c78d6aa31d7bb54ce21bf47a3c1945792",
+      "input_packets_sha256": "58b31013d5bb22f1988f8992f8c455609668f2c9706d8694d0471a5283726949",
+      "output_packets_sha256": "88705f33b08fca178dcafe989b4a41431598b0319bb023e874b9dfce9a790eac",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p50",
+      "projection_id": 50,
+      "node": "/in_proj_10/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        48
+      ],
+      "y_shape": [
+        32,
+        1,
+        48
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9315_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_1/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_1/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_10/MatMul_output_0_output_quantized",
+      "weight_sha256": "85b513ad0a09057902dda042ff765130c01907f9b038bfa554bad53160913267",
+      "za": 135,
+      "zb": 0,
+      "work_count": 24,
+      "schedule_sha256": "65a66c007f046c352679cb7ce1a53f1fb4f6f4a82f9c77a63ccc9edb1475b525",
+      "input_packets_sha256": "33ea535462e64329fa515f9e36a98dff71cf91a11efd5444f2aa191e8207a7ac",
+      "output_packets_sha256": "5bd63f4f5ccd7dc931e8846346b3eb988b9d3481df8b6542bc25318175bc49cc",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p51",
+      "projection_id": 51,
+      "node": "/in_proj_12/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        16,
+        1,
+        272
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_9347_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample/ReduceSum_output_0_zero_point",
+      "y_tensor": "/in_proj_12/MatMul_output_0_output_quantized",
+      "weight_sha256": "aee74d646525eab3ae15eed82d1ac0f0ea9b4983cbadcc9de6d6a3611ca8da4d",
+      "za": 122,
+      "zb": 0,
+      "work_count": 68,
+      "schedule_sha256": "881718d4f6321aff853fa0654bf9db61e61ed137ffd55a657414abc5780ef034",
+      "input_packets_sha256": "e0bd1bc47e6ce1ea945bb7586597f1d6cb4e3b43fd202fc61a98499e0b9d2a79",
+      "output_packets_sha256": "eabf6a7bfc757984ef3205f8e00b79fe899a7e5e00054015f99df3e77ce43cbf",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p52",
+      "projection_id": 52,
+      "node": "/in_proj_14/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9392_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_52_output_0_quantized",
+      "za_tensor": "/Add_52_output_0_zero_point",
+      "y_tensor": "/in_proj_14/MatMul_output_0_output_quantized",
+      "weight_sha256": "fc99385971cd5ac6a2db4ca39a00cb8e41ca8be807cb9f645f845a79ddc08a7e",
+      "za": 121,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "31c6da5461b3ec9379a20e5ea634243f54aa5d83d6da113de7dd85f6d9744c5e",
+      "output_packets_sha256": "3b475f11ac11ccdc6160932cb7c12cf05d4c8eef0d4d06e05a6254384a3d753d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p53",
+      "projection_id": 53,
+      "node": "/in_proj_16/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9423_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_2/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_2/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_16/MatMul_output_0_output_quantized",
+      "weight_sha256": "1dc1d9010c61d8cf56f23ba79329506a7d5252a4e5f115cea3da02595ccac51e",
+      "za": 110,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "e4ca2ebace74fd518fc0910e9c250aac5dc05a4547fc1ea96b433c7573a6f393",
+      "output_packets_sha256": "2702cdb4f7e5f2ce47a99879eebad23dcd8982513957f9095703ca061fb0c0a3",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p54",
+      "projection_id": 54,
+      "node": "/in_proj_18/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        16,
+        1,
+        272
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_9450_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_2/Add_output_0_quantized",
+      "za_tensor": "/bypass_2/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_18/MatMul_output_0_output_quantized",
+      "weight_sha256": "9b126da88c552d85c709ad89600e3d18462ff69e4cb8cb233ce489fbf90ca953",
+      "za": 120,
+      "zb": 0,
+      "work_count": 68,
+      "schedule_sha256": "881718d4f6321aff853fa0654bf9db61e61ed137ffd55a657414abc5780ef034",
+      "input_packets_sha256": "1e64ad0a2cbea9584829cae1bc46c46d5cb3f0d610b378e4ea15d36fe483c2a5",
+      "output_packets_sha256": "5644c574683170e5cbde09292bfc4f43b90a3439e21d4cbd0f24b729743adf55",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p55",
+      "projection_id": 55,
+      "node": "/in_proj_2/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        48
+      ],
+      "y_shape": [
+        32,
+        1,
+        48
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9200_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_8_output_0_quantized",
+      "za_tensor": "/Add_8_output_0_zero_point",
+      "y_tensor": "/in_proj_2/MatMul_output_0_output_quantized",
+      "weight_sha256": "596bff9f45b5c49dce76c46b067c2df75765e2d63999ec3055e2a105419443f7",
+      "za": 119,
+      "zb": 0,
+      "work_count": 24,
+      "schedule_sha256": "65a66c007f046c352679cb7ce1a53f1fb4f6f4a82f9c77a63ccc9edb1475b525",
+      "input_packets_sha256": "daf6d18f9e3683815eb4192b8176c03f31210b1f53745f71d1eeabcafaef27f1",
+      "output_packets_sha256": "5449f254000dd2b795c3d1e5ca6ae988c8b571531e290e5956d9eafbe28a3911",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p56",
+      "projection_id": 56,
+      "node": "/in_proj_20/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9495_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_74_output_0_quantized",
+      "za_tensor": "/Add_74_output_0_zero_point",
+      "y_tensor": "/in_proj_20/MatMul_output_0_output_quantized",
+      "weight_sha256": "bb441342cf5c5dd466d9e48be8d1780ef202d70e6dbdab0838cf43617ee7e737",
+      "za": 127,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "bb454531b39aa05cb9fb645623f02ff71b8c5791ea166ddd125d9f9251b39331",
+      "output_packets_sha256": "e2d1ce7c40b5d59a76be909091c2695a8456466924c54bab8e40692afcc298e6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p57",
+      "projection_id": 57,
+      "node": "/in_proj_22/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9522_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_3/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_3/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_22/MatMul_output_0_output_quantized",
+      "weight_sha256": "c6a3d79f41ed5b8348dae287544a71e46e5ab0bae8ba450599a86b741715b164",
+      "za": 122,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "279e1c8b7c3860b78dc47f08034278ea1a1b4f8da5ce0e66a543d5e9b83eaef5",
+      "output_packets_sha256": "882947f1551e7fcee462211c6462c66cd72ea76d6261223a5a2b47fe74dee306",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p58",
+      "projection_id": 58,
+      "node": "/in_proj_24/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        8,
+        1,
+        272
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_9567_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample_1/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample_1/ReduceSum_output_0_zero_point",
+      "y_tensor": "/in_proj_24/MatMul_output_0_output_quantized",
+      "weight_sha256": "195e1275cb4b84b81012697878e3d5e592f5e21bad7850c7edb5853e2e4f8590",
+      "za": 116,
+      "zb": 0,
+      "work_count": 34,
+      "schedule_sha256": "cc68e868fd67eafb18f34b1daf3a67bf3ebb7ea26bb6a9261ca95f654564ab30",
+      "input_packets_sha256": "d310b74c1e7479ab64abf24b00488c9297c8421ee69460028d1c20672e32a79b",
+      "output_packets_sha256": "f44f3aa3211cb1235ebd97f84bf38d0c9d5c3007abdb6b3545fa7c68572b7840",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p59",
+      "projection_id": 59,
+      "node": "/in_proj_25/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9603_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_94_output_0_quantized",
+      "za_tensor": "/Add_94_output_0_zero_point",
+      "y_tensor": "/in_proj_25/MatMul_output_0_output_quantized",
+      "weight_sha256": "b7e4792f418558f677d373fa550747e46731cda8e6f92b5870c0af3ea2e2460c",
+      "za": 128,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "1c6931dcbd99933a3598e57b5160b083510f4938fae6204441ea81c7ad656793",
+      "output_packets_sha256": "83b4b0608a379a2ffb11a4086ee4315db3e673c5e46294f0f472e15f676ffbc4",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p60",
+      "projection_id": 60,
+      "node": "/in_proj_26/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9612_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_96_output_0_quantized",
+      "za_tensor": "/Add_96_output_0_zero_point",
+      "y_tensor": "/in_proj_26/MatMul_output_0_output_quantized",
+      "weight_sha256": "a0d38abd990aa7c8366c01091f9c35f7cf953903c974370f1850fbd73247dba2",
+      "za": 128,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "fc7edda020859165e359e14db187c47cc0bff6d46ac9bbf0b146c4abd5cf0262",
+      "output_packets_sha256": "d9acd130436d55a8b66aa8c48713b46ce1bc0b1d2cf5dff99a9c64a0bcc572e0",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p61",
+      "projection_id": 61,
+      "node": "/in_proj_27/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9623_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_98_output_0_quantized",
+      "za_tensor": "/Add_98_output_0_zero_point",
+      "y_tensor": "/in_proj_27/MatMul_output_0_output_quantized",
+      "weight_sha256": "ccad12459f189f666960a70214f0a0234528a1541f54b347f3ac8459af3cac65",
+      "za": 131,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "8b614c6cc2f439958682562f04c6572e62591adde7b612b290b7e02b9fdc3b53",
+      "output_packets_sha256": "bc269db0249a1707d7b7e1b1fdb82539c044906c787ebf99d87f3c06a397e846",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p62",
+      "projection_id": 62,
+      "node": "/in_proj_28/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9643_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_4/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_4/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_28/MatMul_output_0_output_quantized",
+      "weight_sha256": "86e4599810dae2f37fbf9f311eb6b69dfa23b2fa27ec268333f01373409dde51",
+      "za": 124,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "65724a6ef9efee31e1e8ababf1612ad0a4d3c963973273a38f89a474aeb0fed9",
+      "output_packets_sha256": "04226bba355ea691f5e062e051a5dfc2afaffc23ed591d384d83297eb37a5d20",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p63",
+      "projection_id": 63,
+      "node": "/in_proj_29/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9650_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_106_output_0_quantized",
+      "za_tensor": "/Add_106_output_0_zero_point",
+      "y_tensor": "/in_proj_29/MatMul_output_0_output_quantized",
+      "weight_sha256": "dbf7220a0ffd638adb3bd3abb1c8ea6e14f873ce895e3e320b1048cf556ccacb",
+      "za": 124,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "7c05cc30fbf15afb75e99daeaecd59cc933331ab3dd5537932d9a6f6bb0ef466",
+      "output_packets_sha256": "b07388974e6fe1578de294e9d7006a0bbf5b82b133cdfe0996fc2f1c2bfa69ba",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p64",
+      "projection_id": 64,
+      "node": "/in_proj_30/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        8,
+        1,
+        272
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_9670_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_4/Add_output_0_quantized",
+      "za_tensor": "/bypass_4/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_30/MatMul_output_0_output_quantized",
+      "weight_sha256": "2779c9d018e087a60d9d981cd1a86f4b484342b3fb31b1881e20ce4d9f9221ef",
+      "za": 113,
+      "zb": 0,
+      "work_count": 34,
+      "schedule_sha256": "cc68e868fd67eafb18f34b1daf3a67bf3ebb7ea26bb6a9261ca95f654564ab30",
+      "input_packets_sha256": "ef4d1d7e957da3aa9160a6a6f1499187c41592a4cdb69aa43cb13f4af90b0246",
+      "output_packets_sha256": "80773c93b3a1a8edde73f10cca97f574663d17892e8d60148e3ab64503f93703",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p65",
+      "projection_id": 65,
+      "node": "/in_proj_31/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9706_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_116_output_0_quantized",
+      "za_tensor": "/Add_116_output_0_zero_point",
+      "y_tensor": "/in_proj_31/MatMul_output_0_output_quantized",
+      "weight_sha256": "150c1967d7cb7ba771b4f570d0dc79defe938a5c419a026510a001339d3238fd",
+      "za": 116,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "465a3ac4675f73a0bef71908c4e18e71890260e9894f633c1bb692b60e407664",
+      "output_packets_sha256": "34a386829400337b0314f80b48016ab1b1875d532eb79b71a0436eaafc4d44ed",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p66",
+      "projection_id": 66,
+      "node": "/in_proj_32/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9715_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_118_output_0_quantized",
+      "za_tensor": "/Add_118_output_0_zero_point",
+      "y_tensor": "/in_proj_32/MatMul_output_0_output_quantized",
+      "weight_sha256": "b137b7e3ebf3d05ac9ff9cbf0bc0807fa9f3bc8a46122dbca683b5cab1729279",
+      "za": 119,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "252c8aabdd4542d24881166a83fe716dd7d67203cb772a14f33c019c5aa4db2c",
+      "output_packets_sha256": "90a5b2ebc5717d0438f1d6d4c368486d362f0d31bd8004f738655b454899ce77",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p67",
+      "projection_id": 67,
+      "node": "/in_proj_33/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9722_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_120_output_0_quantized",
+      "za_tensor": "/Add_120_output_0_zero_point",
+      "y_tensor": "/in_proj_33/MatMul_output_0_output_quantized",
+      "weight_sha256": "7e3e7fa965dd73326f2e4fadf9e8a5c4cb7099eeca5fe29539e8f370dc377d1c",
+      "za": 125,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "80cfce126e6c180e5b9152bc7661db3b623701071b678296f3303bd449c4a06e",
+      "output_packets_sha256": "168ab334864c48a53df332badfb0c4fcc6df565b844b3776c5f2cc2d52b762a8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p68",
+      "projection_id": 68,
+      "node": "/in_proj_34/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9742_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_5/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_5/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_34/MatMul_output_0_output_quantized",
+      "weight_sha256": "5619fffc140af06fa6dd291d4463ad9be73f0243188f60d6e090add8d3641f4e",
+      "za": 110,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "840adb315fa78edb363b73970b48bf5f6393f5388161d3837eabaecb31da1606",
+      "output_packets_sha256": "db5600565b482fbeafb3c3adb7b45054c7f1d055f9d5b9f24c783b55f8806fcb",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p69",
+      "projection_id": 69,
+      "node": "/in_proj_35/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9749_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_128_output_0_quantized",
+      "za_tensor": "/Add_128_output_0_zero_point",
+      "y_tensor": "/in_proj_35/MatMul_output_0_output_quantized",
+      "weight_sha256": "4de9584dfa7e42e2856541d960c4c966c75d973328c5b2bbe84eec1fab3da705",
+      "za": 108,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "ea0568a008065684922b22a9f1ed9a3986bc410174684221546153b0033cb5df",
+      "output_packets_sha256": "3e10f9ba22fc462715bcfb13527345b38faa637f26c8f8d8ad4ab785a7089061",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p70",
+      "projection_id": 70,
+      "node": "/in_proj_36/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        544
+      ],
+      "y_shape": [
+        4,
+        1,
+        544
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 544,
+      "weight_name": "onnx::MatMul_9787_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample_2/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample_2/ReduceSum_output_0_zero_point",
+      "y_tensor": "/in_proj_36/MatMul_output_0_output_quantized",
+      "weight_sha256": "e7818176b2191af40b7c2c5703d2469c5df944db22887361827c48e9f556c498",
+      "za": 100,
+      "zb": 0,
+      "work_count": 68,
+      "schedule_sha256": "65b4753dfbe476dce5cf8f1bd3eb62d9a42aa7b8c2ea4ce0550b6d220375bb39",
+      "input_packets_sha256": "36f1274f86363f6febfe7cff95d49f182ff5e5f71bdbf358cc38547529db5c88",
+      "output_packets_sha256": "5725143b6252a956086ced95f78c7152a8a3b30c41889930a0cc27f3064b4600",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p71",
+      "projection_id": 71,
+      "node": "/in_proj_37/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        4,
+        1,
+        576
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9823_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_138_output_0_quantized",
+      "za_tensor": "/Add_138_output_0_zero_point",
+      "y_tensor": "/in_proj_37/MatMul_output_0_output_quantized",
+      "weight_sha256": "f6b0b6c4c4ceafb2e2d047480fcd3da4ecdbd3df6392f045a7e75bed667d72f3",
+      "za": 126,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "55312bd057ae2f1d719b6018bb4facbbd14a2972917eb6372b752a2a481dce66",
+      "input_packets_sha256": "fd8ba0c3ad18f01cdc814a5f6247a55e74ea0cf2535678f6d439a1f8a2bbdac3",
+      "output_packets_sha256": "7e9493074adcc7a4d29b3e53a78abea8016a7eb2b005672a8b67c391ac930ab8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p72",
+      "projection_id": 72,
+      "node": "/in_proj_38/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        96
+      ],
+      "y_shape": [
+        4,
+        1,
+        96
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 96,
+      "weight_name": "onnx::MatMul_9832_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_140_output_0_quantized",
+      "za_tensor": "/Add_140_output_0_zero_point",
+      "y_tensor": "/in_proj_38/MatMul_output_0_output_quantized",
+      "weight_sha256": "18dbeb546e479502a9ec1f3ce4a6c9f5f55b2b39ed7e8101bfc6c71bde31d6f1",
+      "za": 119,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "53662e837879ac0566c5e94bbadb74746ea19091d092b2653e7baf258d669166",
+      "input_packets_sha256": "dae9f533e4057b53d80dc85b2a94e481258b06b935011163367cf25e703473d2",
+      "output_packets_sha256": "8acf1d027f36d80d0038f13b5008673e39a6524ecf79e7ca645340a3d33d7270",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p73",
+      "projection_id": 73,
+      "node": "/in_proj_39/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        4,
+        1,
+        512
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9843_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_142_output_0_quantized",
+      "za_tensor": "/Add_142_output_0_zero_point",
+      "y_tensor": "/in_proj_39/MatMul_output_0_output_quantized",
+      "weight_sha256": "e11e3068901dbb9bafec82d6ce2d1dd33416c541cc52a4eb14fd3b8bbbb20e50",
+      "za": 131,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "5f860aa885d65a2019a09eb4b7d0d6bd788bd922b25a95cdcaa576ea06eca248",
+      "input_packets_sha256": "d21930dc4ca37cd21f537bc27f7e13468b03683d57ee4263190ffb11dc6e2295",
+      "output_packets_sha256": "ec6765fbc3cd988491ea3149fa524f8ba3823586032b44fa04b005f1700e7d7d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p74",
+      "projection_id": 74,
+      "node": "/in_proj_4/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        48
+      ],
+      "y_shape": [
+        32,
+        1,
+        48
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9226_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_4/MatMul_output_0_output_quantized",
+      "weight_sha256": "ec8993ab149ad89297d18487cc9e20422074cfdc21d3eeafa00466cf1470f801",
+      "za": 144,
+      "zb": 0,
+      "work_count": 24,
+      "schedule_sha256": "65a66c007f046c352679cb7ce1a53f1fb4f6f4a82f9c77a63ccc9edb1475b525",
+      "input_packets_sha256": "cc478dcbb047c907f7eb48208675d7c133a1370d57ddecfa9a3d2bdec7407d99",
+      "output_packets_sha256": "3803027fcf27c42efdc39e72ce487d412f182aaa6c8551bbf0ca278e432e3d98",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p75",
+      "projection_id": 75,
+      "node": "/in_proj_40/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        96
+      ],
+      "y_shape": [
+        4,
+        1,
+        96
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 96,
+      "weight_name": "onnx::MatMul_9863_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_6/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_6/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_40/MatMul_output_0_output_quantized",
+      "weight_sha256": "742119b5275ad351dfbba16462461fe9ab2ecd141585a7c66a02c0b54a5d7062",
+      "za": 131,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "53662e837879ac0566c5e94bbadb74746ea19091d092b2653e7baf258d669166",
+      "input_packets_sha256": "0d7f20657de1e732f3c01d096d076e8df2f92f7adcba95b8ddce6927908bc961",
+      "output_packets_sha256": "6128c561fc04a1fd26c8a4fdf16cdcce489280c14f81c222dae16e212f1da667",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p76",
+      "projection_id": 76,
+      "node": "/in_proj_41/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        4,
+        1,
+        512
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9870_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_150_output_0_quantized",
+      "za_tensor": "/Add_150_output_0_zero_point",
+      "y_tensor": "/in_proj_41/MatMul_output_0_output_quantized",
+      "weight_sha256": "a19dc9d8b87c68f861ff3b90700e2a781eddb8dd2758c8cc765d4be77b3bc75f",
+      "za": 132,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "5f860aa885d65a2019a09eb4b7d0d6bd788bd922b25a95cdcaa576ea06eca248",
+      "input_packets_sha256": "be054419bdcb2688ed8c93f7c0b115ae75f46943aac2c1d26de01b5be7e7d54e",
+      "output_packets_sha256": "6211bcf2a4d8fcb5f4bc8911c1bf1be5ee1672d1bf597634d9227a3f35d3e5d0",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p77",
+      "projection_id": 77,
+      "node": "/in_proj_42/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        544
+      ],
+      "y_shape": [
+        4,
+        1,
+        544
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 544,
+      "weight_name": "onnx::MatMul_9890_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_6/Add_output_0_quantized",
+      "za_tensor": "/bypass_6/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_42/MatMul_output_0_output_quantized",
+      "weight_sha256": "263297f447f36135cf59247b58a66495a7ad9f5e829a2119f7ea754e52f65e43",
+      "za": 107,
+      "zb": 0,
+      "work_count": 68,
+      "schedule_sha256": "65b4753dfbe476dce5cf8f1bd3eb62d9a42aa7b8c2ea4ce0550b6d220375bb39",
+      "input_packets_sha256": "a20c4e5e384ca6d3fec161cdf56eea649e0989ee6a17b803cfa84444c6f49788",
+      "output_packets_sha256": "1fe6034bede38e45c1f3054d36da27b3f12572fa975da13fdfe5068bda78486b",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p78",
+      "projection_id": 78,
+      "node": "/in_proj_43/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        4,
+        1,
+        576
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_9926_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_160_output_0_quantized",
+      "za_tensor": "/Add_160_output_0_zero_point",
+      "y_tensor": "/in_proj_43/MatMul_output_0_output_quantized",
+      "weight_sha256": "0a1c5030a1244d8005929c5496ae5f561abe57f84b868cb6bbec6234504d37d4",
+      "za": 123,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "55312bd057ae2f1d719b6018bb4facbbd14a2972917eb6372b752a2a481dce66",
+      "input_packets_sha256": "73b5fa2049db651ce8eabf66bc2fa3ce5ff3ebab859513c1aea761a41d6f8cb8",
+      "output_packets_sha256": "aaa934386cf171520f0c0800dcab2dc3ad107a176ec3f870ccf67065299f4ae2",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p79",
+      "projection_id": 79,
+      "node": "/in_proj_44/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        96
+      ],
+      "y_shape": [
+        4,
+        1,
+        96
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 96,
+      "weight_name": "onnx::MatMul_9935_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_162_output_0_quantized",
+      "za_tensor": "/Add_162_output_0_zero_point",
+      "y_tensor": "/in_proj_44/MatMul_output_0_output_quantized",
+      "weight_sha256": "d7bf14e7905ad97168b351f87f4df9e80817ce9e92efbb82d0d7c30dcc75565b",
+      "za": 127,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "53662e837879ac0566c5e94bbadb74746ea19091d092b2653e7baf258d669166",
+      "input_packets_sha256": "7af7101475d3b0ee7d310dddd237eb8ee9d1da2f85db47b28e67c72e680dacca",
+      "output_packets_sha256": "1365a1e40aebde65cf7e84f40b1e655fcd45aedbd8ddcc7d91bc1874ad656fb8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p80",
+      "projection_id": 80,
+      "node": "/in_proj_45/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        4,
+        1,
+        512
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9942_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_164_output_0_quantized",
+      "za_tensor": "/Add_164_output_0_zero_point",
+      "y_tensor": "/in_proj_45/MatMul_output_0_output_quantized",
+      "weight_sha256": "757067bae705252e461af036038b364c07dc74939420af42ef440ad66d9070e7",
+      "za": 118,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "5f860aa885d65a2019a09eb4b7d0d6bd788bd922b25a95cdcaa576ea06eca248",
+      "input_packets_sha256": "6dd7a2cea392b3e25c68a2d73770e0158813eb9c16aac94b8706161fa231b8f4",
+      "output_packets_sha256": "35ddab78714fe7ac56c879446083db66d490828de38c75e4c8f8bfd49f85463e",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p81",
+      "projection_id": 81,
+      "node": "/in_proj_46/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        96
+      ],
+      "y_shape": [
+        4,
+        1,
+        96
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 96,
+      "weight_name": "onnx::MatMul_9962_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_7/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_7/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_46/MatMul_output_0_output_quantized",
+      "weight_sha256": "ba4d85e483bb3c779d039ad3fc6d6857cd5b3bce3e0fa055c6f299dfedeba128",
+      "za": 137,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "53662e837879ac0566c5e94bbadb74746ea19091d092b2653e7baf258d669166",
+      "input_packets_sha256": "d2b2748fdfa0feb753641b29f38d9d5fa9fa485f2f9fd12352b075844761ffd2",
+      "output_packets_sha256": "8c063d5296588c92526805dfb79d0a1a3562792828f6e78b0d8baeaf4c7e8707",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p82",
+      "projection_id": 82,
+      "node": "/in_proj_47/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        4,
+        1,
+        512
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_9969_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_172_output_0_quantized",
+      "za_tensor": "/Add_172_output_0_zero_point",
+      "y_tensor": "/in_proj_47/MatMul_output_0_output_quantized",
+      "weight_sha256": "042d8fb5acadc432bbca26da008a3ad67fbc5065f21a32842f4e16c38deb0c75",
+      "za": 133,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "5f860aa885d65a2019a09eb4b7d0d6bd788bd922b25a95cdcaa576ea06eca248",
+      "input_packets_sha256": "54a8673dcbc7ec2e3baaf9ef1f9c6020da1de228bdc035902e5cd7f59d20260d",
+      "output_packets_sha256": "363ddcdf497553a83286b5793c19ec82680d51c5d48f3468184cca7be7eb9b70",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p83",
+      "projection_id": 83,
+      "node": "/in_proj_48/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        8,
+        1,
+        272
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_10003_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample_3/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample_3/ReduceSum_output_0_zero_point",
+      "y_tensor": "/in_proj_48/MatMul_output_0_output_quantized",
+      "weight_sha256": "39669c101a7189be625703cec4bedd291ef2420f8c6309c7e7a9eda7b1ae7fbd",
+      "za": 107,
+      "zb": 0,
+      "work_count": 34,
+      "schedule_sha256": "cc68e868fd67eafb18f34b1daf3a67bf3ebb7ea26bb6a9261ca95f654564ab30",
+      "input_packets_sha256": "d3ab1682f00fa687dc5a4adf59332179061b9a812f1bb956087a1351cf23c81d",
+      "output_packets_sha256": "9c8a29f3d2f63f6cff29a7c03e1dab55f52d1aae8c48657e687f96d1362ccc11",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p84",
+      "projection_id": 84,
+      "node": "/in_proj_49/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_10039_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_182_output_0_quantized",
+      "za_tensor": "/Add_182_output_0_zero_point",
+      "y_tensor": "/in_proj_49/MatMul_output_0_output_quantized",
+      "weight_sha256": "638b7c0b8b19eb7540beb85eaa2e23a25ac4f557489f8b072817b01b7a1b68e1",
+      "za": 112,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "ed0e6000001f838a3281d9e53c04a03e28caa99ad17d160c7e9bbc5832f070d4",
+      "output_packets_sha256": "9e98a010e4e46bdb83fb5ef020dee45edbe23f990394c954e2ba37a9b35f8784",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p85",
+      "projection_id": 85,
+      "node": "/in_proj_50/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10048_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_184_output_0_quantized",
+      "za_tensor": "/Add_184_output_0_zero_point",
+      "y_tensor": "/in_proj_50/MatMul_output_0_output_quantized",
+      "weight_sha256": "2170fce3f9685bb087e0bbb77fee7c1748b02cce2760a711f1f3017c1aaea89e",
+      "za": 125,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "5f1918db4c48b36ca1be9a6950fb40747a8203eae39c00b2fd02395d9dee2fb9",
+      "output_packets_sha256": "7f88ba79664ce0f1959d2df99ebc5d34a853d1b4d406615268bb4df220ead186",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p86",
+      "projection_id": 86,
+      "node": "/in_proj_51/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_10055_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_186_output_0_quantized",
+      "za_tensor": "/Add_186_output_0_zero_point",
+      "y_tensor": "/in_proj_51/MatMul_output_0_output_quantized",
+      "weight_sha256": "ac1c2abfe49ae4f944ea1336bf6155785710f31890b5e57904a4850bf649dcf9",
+      "za": 123,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "bb3e527b967deed6ab9bbade77215691bc4fa83346fbaa12b0479e7c88fda35e",
+      "output_packets_sha256": "c7287c5543aae87d58f17add583f1b650c8b44392182bba04b2755b11adc6ce1",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p87",
+      "projection_id": 87,
+      "node": "/in_proj_52/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10075_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_8/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_8/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_52/MatMul_output_0_output_quantized",
+      "weight_sha256": "ad52068d779dd7fe9826ef135fc2e4039dc371e3e12c818d4c9fc46a92881f53",
+      "za": 127,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "7401ae4bae227b968e0d320e4a18f6cee723f5480f2fa528aecf82045681b025",
+      "output_packets_sha256": "20f1bdb128b98b25b3b625aa9e86cbfdd1fc72d1b85a65b87fbb935343988f1b",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p88",
+      "projection_id": 88,
+      "node": "/in_proj_53/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_10082_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_194_output_0_quantized",
+      "za_tensor": "/Add_194_output_0_zero_point",
+      "y_tensor": "/in_proj_53/MatMul_output_0_output_quantized",
+      "weight_sha256": "4818f14fa3e0f3de663f50397c95e00dd1e6c638827bedcfe62bb5463b0d89e0",
+      "za": 126,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "f79b8e39aabed7db4b7327bba38e259e8d7b5f2d7858c406c949095068756c92",
+      "output_packets_sha256": "8a3328f7920b77ac93e62f18b79cbb03b490c3ad111776a2f9574666daa56f08",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p89",
+      "projection_id": 89,
+      "node": "/in_proj_54/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        8,
+        1,
+        272
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_10102_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_8/Add_output_0_quantized",
+      "za_tensor": "/bypass_8/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_54/MatMul_output_0_output_quantized",
+      "weight_sha256": "940c1d4c61cd5dd83919326345315b706931604a1c35915e0554857e05478aac",
+      "za": 123,
+      "zb": 0,
+      "work_count": 34,
+      "schedule_sha256": "cc68e868fd67eafb18f34b1daf3a67bf3ebb7ea26bb6a9261ca95f654564ab30",
+      "input_packets_sha256": "8795519786f01406d9c229e23efc6bcdf92e6f238b45d487a2d7909b3d1726dd",
+      "output_packets_sha256": "d8de1ddacee31b16e39935f583cfd6d8a62483dcd50d5583652deb40bfb79bbd",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p90",
+      "projection_id": 90,
+      "node": "/in_proj_55/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        576
+      ],
+      "y_shape": [
+        8,
+        1,
+        576
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 576,
+      "weight_name": "onnx::MatMul_10138_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_204_output_0_quantized",
+      "za_tensor": "/Add_204_output_0_zero_point",
+      "y_tensor": "/in_proj_55/MatMul_output_0_output_quantized",
+      "weight_sha256": "66af7c17ea8302d8f6a0046bf42b5489e0e0c74a3ec9dbce265bcea5a56a8a15",
+      "za": 128,
+      "zb": 0,
+      "work_count": 72,
+      "schedule_sha256": "809f1c094f9fb398102854349b631c973f63a1287a7a772d53e2c3c547ba624a",
+      "input_packets_sha256": "05a9781efca06152a43617bae89d95e42855a8a6f424e9038835af7bcb4a318e",
+      "output_packets_sha256": "72056e1753d2c3467d06e0bd591cf8f2a33d30d9a9b22012d0bcdd8766e7b4f7",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p91",
+      "projection_id": 91,
+      "node": "/in_proj_56/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10147_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_206_output_0_quantized",
+      "za_tensor": "/Add_206_output_0_zero_point",
+      "y_tensor": "/in_proj_56/MatMul_output_0_output_quantized",
+      "weight_sha256": "bcfd2bd582777233391d216c91303d48cc17b5812744393e588d229e7b3676f3",
+      "za": 122,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "de24c7c78c466420b56890bc8d119e86bb9d1b2fdfd460a7a9092832d934fc22",
+      "output_packets_sha256": "0cf9f1996d631e3d814478cb5d583fab67454e474ebd17bf3632a1bcc974f50d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p92",
+      "projection_id": 92,
+      "node": "/in_proj_57/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_10154_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_208_output_0_quantized",
+      "za_tensor": "/Add_208_output_0_zero_point",
+      "y_tensor": "/in_proj_57/MatMul_output_0_output_quantized",
+      "weight_sha256": "37816c7c02355c4aa3ec7a932dea849b47b177cc084015fba1df30c3c7157b6d",
+      "za": 129,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "43bd19f3e2d2779f703c2d15d7760f380128f00fd6a8a176c4a6810a9260f4f3",
+      "output_packets_sha256": "a8db7a17af7140df66f29b9a3c6999364ddf5a3287f8bfa40f1cdd457eb900de",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p93",
+      "projection_id": 93,
+      "node": "/in_proj_58/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        8,
+        1,
+        48
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10174_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_9/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_9/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_58/MatMul_output_0_output_quantized",
+      "weight_sha256": "af779d6eafba24845890b34ba903829afc2bc7c742967c88fc4b80d4dd524098",
+      "za": 117,
+      "zb": 0,
+      "work_count": 6,
+      "schedule_sha256": "36b9627264cd7ebbb19083833f1d5b579b2976bb44a787fa2f271a96cac10bec",
+      "input_packets_sha256": "3db205a5ab14f4692e88e6c36b1fc9b5a65daded29dfca4c3497214eb179d557",
+      "output_packets_sha256": "8ee6bb2ea5b8e04c192682453292addc690d064e0a3fd5c1d879d9081910f201",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p94",
+      "projection_id": 94,
+      "node": "/in_proj_59/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        512
+      ],
+      "y_shape": [
+        8,
+        1,
+        512
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 512,
+      "weight_name": "onnx::MatMul_10181_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_216_output_0_quantized",
+      "za_tensor": "/Add_216_output_0_zero_point",
+      "y_tensor": "/in_proj_59/MatMul_output_0_output_quantized",
+      "weight_sha256": "9d5e0f12ec902ea765ac5b7057f28aa67307a63e11c56bccf28a6a87c6ed1c33",
+      "za": 120,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "d6d5780a39a0dee034e8a8058dc930bd9b24729f14414b07f4dc7c1c7f3d0afb",
+      "input_packets_sha256": "05bba98db4f8bad27bf00104db9190fc752acc4dd521c55aa523e7a2769c8cbc",
+      "output_packets_sha256": "f18e2654f0d7537d1dc5320cd04ca69a3c6e1e079223c6e302c8fdc3ec010e64",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p95",
+      "projection_id": 95,
+      "node": "/in_proj_60/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        16,
+        1,
+        272
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_10215_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/downsample_4/ReduceSum_output_0_quantized",
+      "za_tensor": "/downsample_4/ReduceSum_output_0_zero_point",
+      "y_tensor": "/in_proj_60/MatMul_output_0_output_quantized",
+      "weight_sha256": "0a60e114735ef84d66259654b79e40bd21da38d6d591c219a7feeedebc60b74a",
+      "za": 149,
+      "zb": 0,
+      "work_count": 68,
+      "schedule_sha256": "881718d4f6321aff853fa0654bf9db61e61ed137ffd55a657414abc5780ef034",
+      "input_packets_sha256": "02e69868398354498e6e3f8eb0a2f8d1078c479ddc1e3a04326828e345261df7",
+      "output_packets_sha256": "70c6aa2029b915e1c4847090e43cc11c9823ceeffb912607d8ac8ae4f006c3a8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p96",
+      "projection_id": 96,
+      "node": "/in_proj_62/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10260_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_228_output_0_quantized",
+      "za_tensor": "/Add_228_output_0_zero_point",
+      "y_tensor": "/in_proj_62/MatMul_output_0_output_quantized",
+      "weight_sha256": "f7b67485d842cb99ff9548e0ce3a67f4b598693d9a04a9dc28d38761c716b1c6",
+      "za": 137,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "f5749ae325f32f8cd5ee7b3f5931d0a5bb4b52a04e199bd56706fce8765d18fd",
+      "output_packets_sha256": "30635aabd9395da19fb9bd62b87ab36c19c5c3ad3b61f87a32709a790ecb88e1",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p97",
+      "projection_id": 97,
+      "node": "/in_proj_64/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10287_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_10/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_10/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_64/MatMul_output_0_output_quantized",
+      "weight_sha256": "a9a1b59350928d51069dd4494f5d1124ec6b13f6fd958599ae40203217629d57",
+      "za": 105,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "f73ee369d1575ea0be3d46a30f2b838e8c14bf47361b3fce913d14521538f937",
+      "output_packets_sha256": "e04fe109c2ab193ce1556f009920d4ce29e4be1210fb247c93c93899a61310f4",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p98",
+      "projection_id": 98,
+      "node": "/in_proj_66/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        272
+      ],
+      "y_shape": [
+        16,
+        1,
+        272
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 272,
+      "weight_name": "onnx::MatMul_10314_quantized",
+      "profile_op": "MatMulIntegerToFloat",
+      "calls": 9,
+      "a_tensor": "/bypass_10/Add_output_0_quantized",
+      "za_tensor": "/bypass_10/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_66/MatMul_output_0_output_quantized",
+      "weight_sha256": "64f729a6be2eea751ee6b9b425e06e07a89c861f93d2ef9d2fccb337e94e55f6",
+      "za": 126,
+      "zb": 0,
+      "work_count": 68,
+      "schedule_sha256": "881718d4f6321aff853fa0654bf9db61e61ed137ffd55a657414abc5780ef034",
+      "input_packets_sha256": "c8e03bdab9bb4efde62ab8d3f0ab67c67e4656542275c464c9a05b2d55b59350",
+      "output_packets_sha256": "6e917a320a317df797572507794fae71269ad963cb5b71f3aae97999c964fe47",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p99",
+      "projection_id": 99,
+      "node": "/in_proj_68/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10359_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_250_output_0_quantized",
+      "za_tensor": "/Add_250_output_0_zero_point",
+      "y_tensor": "/in_proj_68/MatMul_output_0_output_quantized",
+      "weight_sha256": "274a8f477ac30c6bfbda8229e6279782a5408554a92051944713148b3a2387d1",
+      "za": 132,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "ea3961f1a96e1b56a1fe2115836f26a5577acfbef21485909cdcf3b8111daad5",
+      "output_packets_sha256": "429bbb68cd3203c6bd42e7599755fe6226c0879665d1565d80ede94bbce831e6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p100",
+      "projection_id": 100,
+      "node": "/in_proj_70/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        48
+      ],
+      "y_shape": [
+        16,
+        1,
+        48
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 48,
+      "weight_name": "onnx::MatMul_10386_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/bypass_mid_11/Add_output_0_quantized",
+      "za_tensor": "/bypass_mid_11/Add_output_0_zero_point",
+      "y_tensor": "/in_proj_70/MatMul_output_0_output_quantized",
+      "weight_sha256": "5a21e9f59642c55be70ef4d546b7517d0fd4251c969d134a6d96e9993e21b798",
+      "za": 137,
+      "zb": 0,
+      "work_count": 12,
+      "schedule_sha256": "ac16da13d0039ab8920e9439b865f0402df4a8eeaac7bb0380bdd2d5533e1eb4",
+      "input_packets_sha256": "1d0cef8170cae98f16ad558d8d2e3ac6523a1a90dbd5313457b6b8f09994482b",
+      "output_packets_sha256": "06bddd7a1b660700c98967c42e6209a5de3788c3f00f297dd37e2d852f6a4834",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p101",
+      "projection_id": 101,
+      "node": "/in_proj_8/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        48
+      ],
+      "y_shape": [
+        32,
+        1,
+        48
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 48,
+      "weight_name": "onnx::MatMul_9293_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Add_30_output_0_quantized",
+      "za_tensor": "/Add_30_output_0_zero_point",
+      "y_tensor": "/in_proj_8/MatMul_output_0_output_quantized",
+      "weight_sha256": "04acf6a4a9d82d9aea12c653f5e2045bf127624dbff93202cc35d417caf47fbe",
+      "za": 133,
+      "zb": 0,
+      "work_count": 24,
+      "schedule_sha256": "65a66c007f046c352679cb7ce1a53f1fb4f6f4a82f9c77a63ccc9edb1475b525",
+      "input_packets_sha256": "efa5ca2dfef408116fc7f6178be8f88734af8d469c02847a73563c47e29ee121",
+      "output_packets_sha256": "5ad484f5181beaf985d34195441737c069f63ab9d5d52d8b38b834d9b744c061",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p102",
+      "projection_id": 102,
+      "node": "/out_proj/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        144
+      ],
+      "b_shape": [
+        144,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 144,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9199_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_8_output_0_quantized",
+      "za_tensor": "/Mul_8_output_0_zero_point",
+      "y_tensor": "/out_proj/MatMul_output_0_output_quantized",
+      "weight_sha256": "87d4a5c20a9185529154896c20b852ef264eef003d4839b8a832216014db2d2c",
+      "za": 103,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "b718b115e1f2a256dfd4cf78a910f6b8b0113b329b41ca96c8d302a751e07d62",
+      "input_packets_sha256": "dd8bf455a29771fe0346173622585808804d332e7e4a3bc8d6e0b64d5c11fa83",
+      "output_packets_sha256": "7d136894865cb3614db6ff2577f918b94282e556e9930ecb3eaf35f4a080e302",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p103",
+      "projection_id": 103,
+      "node": "/out_proj_1/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 48,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9206_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_12_output_0_quantized",
+      "za_tensor": "/Reshape_12_output_0_zero_point",
+      "y_tensor": "/out_proj_1/MatMul_output_0_output_quantized",
+      "weight_sha256": "a89340429d5ec6bfacef8dca3af7ec4c98228d216f4604c1b7184005a4f6a815",
+      "za": 166,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "d9b7886b22f3de72dc3366f4ebbc5369cee6090f5ecb315b3c134fd65a166350",
+      "input_packets_sha256": "aceee542b485feadb08cc82c6a8cc6f26295ef4cdc09cc958b2316e58d59aa3c",
+      "output_packets_sha256": "6d11906ccc0e9d6167aae956f6585e9aab359940bce9ea0cd77d3bc1f4088158",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p104",
+      "projection_id": 104,
+      "node": "/out_proj_10/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9391_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_42_output_0_quantized",
+      "za_tensor": "/Mul_42_output_0_zero_point",
+      "y_tensor": "/out_proj_10/MatMul_output_0_output_quantized",
+      "weight_sha256": "4b25fcada02c3bb5f6fe4f2857352c2fc41b05d02f0dff5158ff95320b5581f7",
+      "za": 79,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "90cdd29f7fce6f06e1d78b53a6fcf4168f2851dafc017726fb86cf4c6489a4d0",
+      "input_packets_sha256": "cab18eef614e8c324d52c4ac508f7ab5fd067a92d6a8ddc270af4b54b0e3396e",
+      "output_packets_sha256": "b11e6c4efbb86d35998e311d745041d662db7fd60154cb22edf60323df7ff263",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p105",
+      "projection_id": 105,
+      "node": "/out_proj_11/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9398_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_38_output_0_quantized",
+      "za_tensor": "/Reshape_38_output_0_zero_point",
+      "y_tensor": "/out_proj_11/MatMul_output_0_output_quantized",
+      "weight_sha256": "3e07cb7867f1993b45e56f95ab50735ae21ca381af9aec860bc8e49a281d0bda",
+      "za": 108,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "e3183593c3cf743a554d22cd2d115771f3519d166b1f86781cb121391a4aeec5",
+      "output_packets_sha256": "85ecfa8c4c4d4880253d9bca3a887329af1efac151c2ebd15cb0dbd3cb7e2966",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p106",
+      "projection_id": 106,
+      "node": "/out_proj_12/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9420_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_12/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_12/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_12/MatMul_output_0_output_quantized",
+      "weight_sha256": "17693f28c50f783a8c350633e7943187fef429a495d29ca06fdb80792aee9b83",
+      "za": 3,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "edd89013ddd9884187cf56dec4830498ec56e10bdb07c7312cea376dc71c1d80",
+      "output_packets_sha256": "211993a8b3227fe007f0ad5df8b6b62c8a2242729ab7870addd0ebe400887de2",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p107",
+      "projection_id": 107,
+      "node": "/out_proj_13/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9429_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_40_output_0_quantized",
+      "za_tensor": "/Reshape_40_output_0_zero_point",
+      "y_tensor": "/out_proj_13/MatMul_output_0_output_quantized",
+      "weight_sha256": "227ab7fb5ffa0effdbb6a6fc68ac3c629c45d3bf934a592c644a2158998d59da",
+      "za": 122,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "347d647fcbe4d57a411816d40a8d392f66dbdd8529f5210f6d5d648be4454bea",
+      "output_packets_sha256": "4b9cd086f284f3ad79e6dc3597210cb06998761658ba32015f52203f66bc6662",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p108",
+      "projection_id": 108,
+      "node": "/out_proj_14/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9447_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_14/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_14/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_14/MatMul_output_0_output_quantized",
+      "weight_sha256": "4f781645ba3c32e42a243392b648f52b304f448d400562ef2dbaa3b07f456edf",
+      "za": 5,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "8058770ac6ab56c870e906a84583cfdb308c7897a706b6ff2bd58fdbe89d227f",
+      "output_packets_sha256": "556962aea26acec763d84d449db7d0f14de7a4df7fedfcb1444a6730ce493cd9",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p109",
+      "projection_id": 109,
+      "node": "/out_proj_15/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9494_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_59_output_0_quantized",
+      "za_tensor": "/Mul_59_output_0_zero_point",
+      "y_tensor": "/out_proj_15/MatMul_output_0_output_quantized",
+      "weight_sha256": "fadeaf3de169f7d4917ceaee8d80f635949a895ab95123d01dd87f5c6a845c08",
+      "za": 122,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "90cdd29f7fce6f06e1d78b53a6fcf4168f2851dafc017726fb86cf4c6489a4d0",
+      "input_packets_sha256": "84440cb586dae764fec0c3739fccbdf6db07f9405fbc8969a3b4ea90c7b6f200",
+      "output_packets_sha256": "d50fe69c512d7699e97414ba6f804fa6e4cfed585f4302a69a0b6ea938f9585f",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p110",
+      "projection_id": 110,
+      "node": "/out_proj_16/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9501_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_51_output_0_quantized",
+      "za_tensor": "/Reshape_51_output_0_zero_point",
+      "y_tensor": "/out_proj_16/MatMul_output_0_output_quantized",
+      "weight_sha256": "983d122ca90ec80471d8c0e971a3b56f2483b80fa16d71c8505b8d0df752a11f",
+      "za": 109,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "fe6755958ea9254c9c2365f76290d4c2d22276656acb922f5f01f5f5d4134205",
+      "output_packets_sha256": "39d2fcfbebbde7aa038d5b34eed9ed42957369eb65f97209f9353fb3efd2d1bf",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p111",
+      "projection_id": 111,
+      "node": "/out_proj_17/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9519_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_17/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_17/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_17/MatMul_output_0_output_quantized",
+      "weight_sha256": "9c3a3f633159e9e67636665f4bb5a4fbf6d8a4771bd5d6965fa242bc92c5b3d4",
+      "za": 9,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "c36455e2adf3a63c755edc633ea9800d954af2dd48d0bfc663d868e9561cb7c1",
+      "output_packets_sha256": "1bc0d4056aee9674348c6d3dc43c319204a0cfd7e7cfa1616a8220f9bb544fb0",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p112",
+      "projection_id": 112,
+      "node": "/out_proj_18/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9528_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_53_output_0_quantized",
+      "za_tensor": "/Reshape_53_output_0_zero_point",
+      "y_tensor": "/out_proj_18/MatMul_output_0_output_quantized",
+      "weight_sha256": "96cea03fa6930fb5cd2ce7db4b1bb56bccdd49d55bdf55a4b9f869cc78bb7120",
+      "za": 118,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "9dde7c4d40ebaa60c1891777d0c28fab3f2b915084194bbb077f0e1fde41f589",
+      "output_packets_sha256": "865b701c6930f4fc8b669dfb057ad2bf6a684f38ad4d0d6be3802c8f9a7f5b00",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p113",
+      "projection_id": 113,
+      "node": "/out_proj_19/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9546_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_19/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_19/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_19/MatMul_output_0_output_quantized",
+      "weight_sha256": "04422ffe8fda132702df59e3dd1a44615231a1abe2a0479484e9d30aff527ee1",
+      "za": 5,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "9cb0822e1719effc7b4d1e381ea291820c5f41a88e96faf2f44ee531fb9eb9d8",
+      "output_packets_sha256": "6f922d35b83410615dc1a1a92281dfadaeb8d101218cf79dbff8ba8edf6dc0a1",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p114",
+      "projection_id": 114,
+      "node": "/out_proj_2/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9223_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_2/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_2/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_2/MatMul_output_0_output_quantized",
+      "weight_sha256": "9a46a34eb358c5da4b330a7e053f5b2a7aca060287add2a776b200130a5b3f4e",
+      "za": 3,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "6d36c722eca56028583a8f5c173ec998ff4610c350e91f45b03b8a4df18a4343",
+      "input_packets_sha256": "1375748d00b245377ae6506a83fe20a61ff7ae2c5053a16a1a2774b0b43e5557",
+      "output_packets_sha256": "f7093f7812a4cc62120529f1221b9e83305b8c44c0302d58eaa4eec1e82abb77",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p115",
+      "projection_id": 115,
+      "node": "/out_proj_20/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9611_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_76_output_0_quantized",
+      "za_tensor": "/Mul_76_output_0_zero_point",
+      "y_tensor": "/out_proj_20/MatMul_output_0_output_quantized",
+      "weight_sha256": "552d6e820f6d2d06f3766b18a656fa0b36c223b3bd1d934fc9accb8ce9fb21d2",
+      "za": 145,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "ded68363525ead54bb4cb01d1e3f30c25870231000928512906d8d53f9b824a8",
+      "input_packets_sha256": "213df17439bb652675a4f7ac151e083d82fc10dec2037e28494577205857100b",
+      "output_packets_sha256": "e5583a593defb7fed672d6ea1806646652f27a198f4c3c2f5de96e4c6419cc79",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p116",
+      "projection_id": 116,
+      "node": "/out_proj_21/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9618_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_64_output_0_quantized",
+      "za_tensor": "/Reshape_64_output_0_zero_point",
+      "y_tensor": "/out_proj_21/MatMul_output_0_output_quantized",
+      "weight_sha256": "65b6d641c2ee4f18f691f3e7c295d428e5d77d046ec3240dcafeb2a2932542d5",
+      "za": 140,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "029d42509a981ef5c5e61015092835c3b3d9259f08907256321f7b367c74ab22",
+      "output_packets_sha256": "f4ec1482d25b97729a09310fe8d1fb9f0551ac61fcf2c0b8fd9f40bea320f769",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p117",
+      "projection_id": 117,
+      "node": "/out_proj_22/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9640_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_22/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_22/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_22/MatMul_output_0_output_quantized",
+      "weight_sha256": "f27ec3879881251240aaaf268b3338e2f0c8a268d7013c75fcdbb1ef80e1c912",
+      "za": 2,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "4a67d31a89b24350247bd96bf94fd4be1c0a96f4f7a2567c2bce1e000ef08853",
+      "output_packets_sha256": "a64a124f9e4424cca088d3e16fc46caea359ae2709ff11c112cd49c6788c439d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p118",
+      "projection_id": 118,
+      "node": "/out_proj_23/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9649_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_66_output_0_quantized",
+      "za_tensor": "/Reshape_66_output_0_zero_point",
+      "y_tensor": "/out_proj_23/MatMul_output_0_output_quantized",
+      "weight_sha256": "ecef2a2c7df7e071d519ba1ff7237d4fc8ccec7f5b29903a89d1272dad38a58f",
+      "za": 130,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "1fb9c675d844adc2609de89c8632f439119493f9010cda10408fc4f1861b0704",
+      "output_packets_sha256": "93d4a22a17808236c2cc7b0d580b3fc1d736a6d42869e13b692f03397579a84a",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p119",
+      "projection_id": 119,
+      "node": "/out_proj_24/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9667_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_24/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_24/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_24/MatMul_output_0_output_quantized",
+      "weight_sha256": "dfcba78b369f5f8ea9cb8f2ccb46e288b48c0daad46d0defc50e1d07bd4b8080",
+      "za": 8,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "9083b43e7ce4586f679e25761b7eba4d788e93888bac832419764b40da68d535",
+      "output_packets_sha256": "bc4d9f479c1d2d4368fd8546525bccd9c4c5fdd78a1eb369039b8bbac4ff6de3",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p120",
+      "projection_id": 120,
+      "node": "/out_proj_25/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9714_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_93_output_0_quantized",
+      "za_tensor": "/Mul_93_output_0_zero_point",
+      "y_tensor": "/out_proj_25/MatMul_output_0_output_quantized",
+      "weight_sha256": "4f7d78b86c16030a3d9758b3a969af547bdffe3d8917abafe6d6114a11184fe6",
+      "za": 112,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "ded68363525ead54bb4cb01d1e3f30c25870231000928512906d8d53f9b824a8",
+      "input_packets_sha256": "3d7a177ec57ef5c6d7dc8f3d44d5259038f3e554629d2b7de45e5afc8b0f2601",
+      "output_packets_sha256": "b97c2f1fca26bc99003eef1f2de33dfdef656bef12a946310cfea0a63c27b704",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p121",
+      "projection_id": 121,
+      "node": "/out_proj_26/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9721_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_77_output_0_quantized",
+      "za_tensor": "/Reshape_77_output_0_zero_point",
+      "y_tensor": "/out_proj_26/MatMul_output_0_output_quantized",
+      "weight_sha256": "6da501cb89162e461d4f8bd4a90a4332d7e31c82b74a2f3b3696383d4da2fc2a",
+      "za": 116,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "798bd56a95ddf33dc3d285debd0761dc54b3b8150ca59cca23a9a9da645edb53",
+      "output_packets_sha256": "be56025c41e022f420b3d26f163008d20247732ca2bff6af7d9fd81e6f441fc3",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p122",
+      "projection_id": 122,
+      "node": "/out_proj_27/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9739_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_27/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_27/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_27/MatMul_output_0_output_quantized",
+      "weight_sha256": "427fbfb887e208217a1e2faae2e9fde99cb8bc42e00b15f2eea8200bbb68024d",
+      "za": 10,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "b5c4cb65b83c2d12c47d4a78fa429eaf709c927ae426d532732507d5dfc85006",
+      "output_packets_sha256": "ccb9f71a493d421f3cf9c4977e812a68d8f916aad3392dcdbf38562b3c2e2f1c",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p123",
+      "projection_id": 123,
+      "node": "/out_proj_28/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9748_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_79_output_0_quantized",
+      "za_tensor": "/Reshape_79_output_0_zero_point",
+      "y_tensor": "/out_proj_28/MatMul_output_0_output_quantized",
+      "weight_sha256": "fa4e1991b2a498167fd0431df932f42072c216cb3050902cc56710902b4d0c25",
+      "za": 138,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "990589dc49843f5e634f0b0d7180d02eb681e78d2a0786c58eb5ba4be7e1a856",
+      "output_packets_sha256": "ba6bda738b59b11e6e8234e4301a5cb127a4050a7a3b40247fe3987cdfd6a6b8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p124",
+      "projection_id": 124,
+      "node": "/out_proj_29/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9766_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_29/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_29/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_29/MatMul_output_0_output_quantized",
+      "weight_sha256": "e1361cfa7798b560f595ad5a8a0a0c0bb125eacd84968478a0b0e8686a063e46",
+      "za": 7,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "4ca449d2d9d594a46da29e688dbcf7ef599b8f14a633b6196c4a37eadb13d94f",
+      "output_packets_sha256": "61505d589f2c245420e4d3e4e4521bc3af71cd8ce5546ad8401690e35e4353e6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p125",
+      "projection_id": 125,
+      "node": "/out_proj_3/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 48,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9232_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_14_output_0_quantized",
+      "za_tensor": "/Reshape_14_output_0_zero_point",
+      "y_tensor": "/out_proj_3/MatMul_output_0_output_quantized",
+      "weight_sha256": "b341251c847d949d812c2109d53f5f49828fd5fb3e02a0f1f1969a492ddf730a",
+      "za": 119,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "d9b7886b22f3de72dc3366f4ebbc5369cee6090f5ecb315b3c134fd65a166350",
+      "input_packets_sha256": "370ffe12ae3b4e2255507151cf5482d26613a8681b24bf973a56062fc0b8206f",
+      "output_packets_sha256": "3e378a1d003233060ca72bb97d1a71106ab4e1ec41df4f88ed102203b11bd6a4",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p126",
+      "projection_id": 126,
+      "node": "/out_proj_30/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9831_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_110_output_0_quantized",
+      "za_tensor": "/Mul_110_output_0_zero_point",
+      "y_tensor": "/out_proj_30/MatMul_output_0_output_quantized",
+      "weight_sha256": "7f5084169455f715960f92101d945379523e6d6ee1694948456939065254f306",
+      "za": 149,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "4a031150f72d0b2b5bd7b77d3249d5b3705a9681dc7d3988863bdda46e9cbf1b",
+      "input_packets_sha256": "d40ac58ff9f64fceb6d35f7edd32f8646712edbec3d651fe9794f24ef5dc9259",
+      "output_packets_sha256": "2e63110979728fa85d3302b5667647ee1feeb9c71ce48100473eed55fe88c33f",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p127",
+      "projection_id": 127,
+      "node": "/out_proj_31/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        96
+      ],
+      "b_shape": [
+        96,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 96,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9838_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_90_output_0_quantized",
+      "za_tensor": "/Reshape_90_output_0_zero_point",
+      "y_tensor": "/out_proj_31/MatMul_output_0_output_quantized",
+      "weight_sha256": "ff9d5d08a7acdbb44104c7de3dff9d7080e4e92d27d1e44bae32eb9931f82e1a",
+      "za": 148,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "6f078c1fbd5234dc87816e7038aecacdcee4d06ae2ea49be8da805121dc0f62b",
+      "input_packets_sha256": "642750babef33aa3bf0f6637638865e23bb3a957ec3443160fe9432585a04d47",
+      "output_packets_sha256": "6b0c4437c4451de04b993f935b4e40cd93626aa2991d25685a6933424330594a",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p128",
+      "projection_id": 128,
+      "node": "/out_proj_32/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9860_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_32/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_32/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_32/MatMul_output_0_output_quantized",
+      "weight_sha256": "adfcf7c68c722c06fa878c5af67b24699206fbe5d6110cfc5f5f501f9d03b368",
+      "za": 3,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b14837c6c038c58a9f670974b4a6f240e4d1819317a46d25c28118411786d258",
+      "input_packets_sha256": "636b31f9b3da0852fd30186057226b98dc24bdd25ee7553e0b6a0c43f7540931",
+      "output_packets_sha256": "6a79a09ed13fbc1525963bfa79b63359259254f556e190f8998710e7e1bf67ea",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p129",
+      "projection_id": 129,
+      "node": "/out_proj_33/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        96
+      ],
+      "b_shape": [
+        96,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 96,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9869_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_92_output_0_quantized",
+      "za_tensor": "/Reshape_92_output_0_zero_point",
+      "y_tensor": "/out_proj_33/MatMul_output_0_output_quantized",
+      "weight_sha256": "b22569d372d78554b021a9f1211cc6cc299739a395b824a3d7689d18f7e820e0",
+      "za": 113,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "6f078c1fbd5234dc87816e7038aecacdcee4d06ae2ea49be8da805121dc0f62b",
+      "input_packets_sha256": "66347af296650a8de35a2c503eb8ec5650b631e4be8cbf10b99dbdf100a6ed16",
+      "output_packets_sha256": "7b28c5d7544b366c14735cc9887f812d960e868a96a8ab7b356b61cc14151aea",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p130",
+      "projection_id": 130,
+      "node": "/out_proj_34/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9887_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_34/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_34/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_34/MatMul_output_0_output_quantized",
+      "weight_sha256": "3b9a742eed1ea8c62e6cc62fd71729c229b779e1828968c0d43d8c85332a0939",
+      "za": 2,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b14837c6c038c58a9f670974b4a6f240e4d1819317a46d25c28118411786d258",
+      "input_packets_sha256": "e31e86da6f1ce378b53d90f4cb7563b8b0565fd6bbbd897ddffd472b6f3b1288",
+      "output_packets_sha256": "cd2d00344bb1dda687e45cf4e245b86b67f6f1b2b60b04a30cf86a75a65d3879",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p131",
+      "projection_id": 131,
+      "node": "/out_proj_35/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9934_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_127_output_0_quantized",
+      "za_tensor": "/Mul_127_output_0_zero_point",
+      "y_tensor": "/out_proj_35/MatMul_output_0_output_quantized",
+      "weight_sha256": "3dcdf06d8a8c402c51ea72e33f37edc9670f9d1f681f5c579662e2dc3292fcce",
+      "za": 135,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "4a031150f72d0b2b5bd7b77d3249d5b3705a9681dc7d3988863bdda46e9cbf1b",
+      "input_packets_sha256": "6e5e3b8035133eadbef17d31857916de6e73101540547420744982d0c788f2d9",
+      "output_packets_sha256": "421b79aa8010d9a4b3ebd66d224d18782465510e3fcde205126248bf0e55b218",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p132",
+      "projection_id": 132,
+      "node": "/out_proj_36/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        96
+      ],
+      "b_shape": [
+        96,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 96,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9941_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_103_output_0_quantized",
+      "za_tensor": "/Reshape_103_output_0_zero_point",
+      "y_tensor": "/out_proj_36/MatMul_output_0_output_quantized",
+      "weight_sha256": "e2a8927f1753479c679c03d81f467b832e6bf76e9707a741023710815eb9d473",
+      "za": 81,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "6f078c1fbd5234dc87816e7038aecacdcee4d06ae2ea49be8da805121dc0f62b",
+      "input_packets_sha256": "8e0922a3c2ce33b3a0c8a4e5cbd4007fc1906e5b45c7e8d1cc5a115df5215aca",
+      "output_packets_sha256": "f37f4f4e9d1efd93eb51fe468603be4d3e72649610cdb50c714a87dc35576090",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p133",
+      "projection_id": 133,
+      "node": "/out_proj_37/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9959_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_37/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_37/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_37/MatMul_output_0_output_quantized",
+      "weight_sha256": "de75de14668204b63d741bc7abbeecfcf52b3a30657d5fe66f3071bdf6e015e0",
+      "za": 9,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b14837c6c038c58a9f670974b4a6f240e4d1819317a46d25c28118411786d258",
+      "input_packets_sha256": "a72a7c5340f13cddb61a522f0c0edd10b78651f61e6327f45abbc6d2c30e5560",
+      "output_packets_sha256": "da7331c04f7da7976f285de83846f0f7ed5a8f2200e21229102ddd6d8509534f",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p134",
+      "projection_id": 134,
+      "node": "/out_proj_38/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        96
+      ],
+      "b_shape": [
+        96,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 96,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9968_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_105_output_0_quantized",
+      "za_tensor": "/Reshape_105_output_0_zero_point",
+      "y_tensor": "/out_proj_38/MatMul_output_0_output_quantized",
+      "weight_sha256": "a9e2e7e2d5d2e46f16d54ae241889cf4e3d821161e811dfa0bd8d8d1fbd030d6",
+      "za": 132,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "6f078c1fbd5234dc87816e7038aecacdcee4d06ae2ea49be8da805121dc0f62b",
+      "input_packets_sha256": "c392c1755ae16d92b16e56b799cb228e8dbc17ee2bc0100814014032f579227e",
+      "output_packets_sha256": "7357844f7068ee9a405406fc24f49ac3934cf9cc424067059247e607a8d3e4f1",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p135",
+      "projection_id": 135,
+      "node": "/out_proj_39/MatMul_quant",
+      "a_shape": [
+        4,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        4,
+        1,
+        256
+      ],
+      "m": 4,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_9986_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_39/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_39/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_39/MatMul_output_0_output_quantized",
+      "weight_sha256": "deac16ae5c187568604e3d9b7753fdcb706827c77813b0d989a2cdc44ae691dd",
+      "za": 2,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "b14837c6c038c58a9f670974b4a6f240e4d1819317a46d25c28118411786d258",
+      "input_packets_sha256": "5a0cf8c677ad60ed64f930865c55877c420a69f5d6efc52bf9f1e6772439f55b",
+      "output_packets_sha256": "8db1d0b9b3d515c45fea1cbb7f93c9aa55a5d74ce4538cc2e4ae4000a19647fe",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p136",
+      "projection_id": 136,
+      "node": "/out_proj_4/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9245_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_4/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_4/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_4/MatMul_output_0_output_quantized",
+      "weight_sha256": "e90e3d56398b006e657c261abaa33db450e50d37a0b8ae8c7e0434264025fb9e",
+      "za": 2,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "6d36c722eca56028583a8f5c173ec998ff4610c350e91f45b03b8a4df18a4343",
+      "input_packets_sha256": "a5fe428cd659cda30e9ec209a89fa644f18fc583e7e76ef47a57141181f75524",
+      "output_packets_sha256": "0327c98e122da7020b0a2415c747838622187652c61d7203c5c0c4f651722be0",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p137",
+      "projection_id": 137,
+      "node": "/out_proj_40/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10047_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_144_output_0_quantized",
+      "za_tensor": "/Mul_144_output_0_zero_point",
+      "y_tensor": "/out_proj_40/MatMul_output_0_output_quantized",
+      "weight_sha256": "18d630583d60ed4ba169e1fc0e41259744a20418a37a2cfae3013387d8fc008d",
+      "za": 171,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "ded68363525ead54bb4cb01d1e3f30c25870231000928512906d8d53f9b824a8",
+      "input_packets_sha256": "888d0f08e94362f5e2a0981adb6ec157f111b6612ddb244ab43856cfe2ea7b5e",
+      "output_packets_sha256": "eefeccf64c474315ee2750ecdaed033cb77b26b24e759cdf9e9a0b2e2b797ae8",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p138",
+      "projection_id": 138,
+      "node": "/out_proj_41/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10054_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_116_output_0_quantized",
+      "za_tensor": "/Reshape_116_output_0_zero_point",
+      "y_tensor": "/out_proj_41/MatMul_output_0_output_quantized",
+      "weight_sha256": "ef82a2a23e868e93b9707f75bf16461aa3133a665ccbff175e479a61cf9e7688",
+      "za": 140,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "bf29430924139cd95b2f948bbf335af84dd34524247f20a27c74e88bdc8c5530",
+      "output_packets_sha256": "c9aa99d1abd2e911bd00a69f67790aed85fe1084efd39137ae72c399cd5c696b",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p139",
+      "projection_id": 139,
+      "node": "/out_proj_42/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10072_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_42/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_42/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_42/MatMul_output_0_output_quantized",
+      "weight_sha256": "fb64976a4daf390c9f57ed95bdabaa9fde6ce42c2edc5ab639801805028df9dc",
+      "za": 5,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "7abe61854a309c1fb14f25096dcba065ae0e7875af274040064b7f2a6cad060f",
+      "output_packets_sha256": "b06320365e1b9133b3411d48f10d3be1ed08a6fd3e48ee88d16e3768d90eabf3",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p140",
+      "projection_id": 140,
+      "node": "/out_proj_43/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10081_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_118_output_0_quantized",
+      "za_tensor": "/Reshape_118_output_0_zero_point",
+      "y_tensor": "/out_proj_43/MatMul_output_0_output_quantized",
+      "weight_sha256": "9096814dc4fdb3a019fe8afd7cf538ec8bc0e08501556604c6333c15e2e45766",
+      "za": 115,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "029e3cceb0a49042eae48081b6d7be0bb653fe4a45a35d29c69dd1bdb0292acb",
+      "output_packets_sha256": "f2c78483d9f95c9a6a85b53e3d6f3d44712538cb81b1d1ff5e764e18ef266832",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p141",
+      "projection_id": 141,
+      "node": "/out_proj_44/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10099_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_44/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_44/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_44/MatMul_output_0_output_quantized",
+      "weight_sha256": "0e3755b34fd7769baff4550e65f81a5c971f9cc4608d4b57ed978afbde80e987",
+      "za": 2,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "bd9bd9a9f0e78c94fd24a4d45f7b6593d55e1d8da78a43aeb1ff0820d9542316",
+      "output_packets_sha256": "a677e9c8c2e2069b1b345d50095310a233a55a6e3f7479343ea26b603dc077ec",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p142",
+      "projection_id": 142,
+      "node": "/out_proj_45/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10146_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_161_output_0_quantized",
+      "za_tensor": "/Mul_161_output_0_zero_point",
+      "y_tensor": "/out_proj_45/MatMul_output_0_output_quantized",
+      "weight_sha256": "a5b301c4b96ad9e653f44aea73e7793623ebae0ebe14a7ab20d7e160b3a63c9f",
+      "za": 188,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "ded68363525ead54bb4cb01d1e3f30c25870231000928512906d8d53f9b824a8",
+      "input_packets_sha256": "d4c4d91c53002271186edb0323788fb1d9e214dd1c02d47e48db671e26b5c907",
+      "output_packets_sha256": "3d7e9e3518fbaa3fa00dabf4de2bb09697dbec23f9a4ae9634b382ddc7a126d2",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p143",
+      "projection_id": 143,
+      "node": "/out_proj_46/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10153_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_129_output_0_quantized",
+      "za_tensor": "/Reshape_129_output_0_zero_point",
+      "y_tensor": "/out_proj_46/MatMul_output_0_output_quantized",
+      "weight_sha256": "8b830d09b310198644b69f48dda040f7966c7550fdcef657985def99527f9186",
+      "za": 147,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "9f1efae21ab86c5285ba9567e8b724f774afad32bb73cc27c096f4d007355309",
+      "output_packets_sha256": "10990869effff9de1e76de9f7e90d542931bd93b4e11e111dde3db7501c204dd",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p144",
+      "projection_id": 144,
+      "node": "/out_proj_47/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10171_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_47/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_47/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_47/MatMul_output_0_output_quantized",
+      "weight_sha256": "37affe8553b37e6eecf8e7cc7b69b387a77192620919c9a5265da851cbafb9f7",
+      "za": 3,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "38dbf71dd7cee3d5dc6373c581ed1d54ade5d185fc11869fda1f6f8de07e266c",
+      "output_packets_sha256": "ea3c6fb52412d541bb943ed6874d52433359fb92b89fa9cd9fdeb7de2bbdb2a9",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p145",
+      "projection_id": 145,
+      "node": "/out_proj_48/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10180_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_131_output_0_quantized",
+      "za_tensor": "/Reshape_131_output_0_zero_point",
+      "y_tensor": "/out_proj_48/MatMul_output_0_output_quantized",
+      "weight_sha256": "7a12718be9979668bfb090cd679113d2951102df11829522cfb2221b65ca6689",
+      "za": 134,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "2523ae33947e3a536c0eba58be62b238a2c85ce357599708388431cb79478671",
+      "input_packets_sha256": "6482d811fbd4f620c6516f8449bdfe3d7a8e4d4bb964f948769d82289e7d27f1",
+      "output_packets_sha256": "2334e114020f25e301ecac4914debcc9cf6979a84b71f9012a46965e208b7c98",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p146",
+      "projection_id": 146,
+      "node": "/out_proj_49/MatMul_quant",
+      "a_shape": [
+        8,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        8,
+        1,
+        256
+      ],
+      "m": 8,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10198_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_49/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_49/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_49/MatMul_output_0_output_quantized",
+      "weight_sha256": "e00a8b3a578e777ca108d58294d7fecfae4e6898769de08a0ce8170161d456e2",
+      "za": 2,
+      "zb": 0,
+      "work_count": 32,
+      "schedule_sha256": "048f7119ecd1a7513da3a17f4fea72cfaa008c5154397dbffcb3333ccafcf10e",
+      "input_packets_sha256": "083fc117ee83d51f66c5e766a183c56491c84f1965e2554a97d951bddc6a6a4f",
+      "output_packets_sha256": "745ba3ae93c70018140d692ae3b5a74fb6bfe70a8d77dd80a29ceedaf24b6bf6",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p147",
+      "projection_id": 147,
+      "node": "/out_proj_5/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        144
+      ],
+      "b_shape": [
+        144,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 144,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9292_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_25_output_0_quantized",
+      "za_tensor": "/Mul_25_output_0_zero_point",
+      "y_tensor": "/out_proj_5/MatMul_output_0_output_quantized",
+      "weight_sha256": "ce21ccaef1d5311b740335001a7ddada3172f68474875487b944ac0ca9a25511",
+      "za": 139,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "b718b115e1f2a256dfd4cf78a910f6b8b0113b329b41ca96c8d302a751e07d62",
+      "input_packets_sha256": "0df60b98858896a0e94e7f9a1869a6dbdc1222e10918b2dd3dbeda9af5235eae",
+      "output_packets_sha256": "ce47bed7c5627e629e86c1c6c8f4aaacc8952cfe8b5817233f76c18113bdce70",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p148",
+      "projection_id": 148,
+      "node": "/out_proj_50/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10259_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_178_output_0_quantized",
+      "za_tensor": "/Mul_178_output_0_zero_point",
+      "y_tensor": "/out_proj_50/MatMul_output_0_output_quantized",
+      "weight_sha256": "8d7900af1f7204c3e5f21a384d8698e9227c2db0311c65c7fdcfc8939f949a18",
+      "za": 140,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "90cdd29f7fce6f06e1d78b53a6fcf4168f2851dafc017726fb86cf4c6489a4d0",
+      "input_packets_sha256": "1563987acf8b6a6adc6a89247cb1a11d07fe444445fd2dc511063451c5d8a87e",
+      "output_packets_sha256": "3aacc3783c286eda7a600e9d4e5f0155265f4419e5f881667df8f2944ea7e191",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p149",
+      "projection_id": 149,
+      "node": "/out_proj_51/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10266_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_142_output_0_quantized",
+      "za_tensor": "/Reshape_142_output_0_zero_point",
+      "y_tensor": "/out_proj_51/MatMul_output_0_output_quantized",
+      "weight_sha256": "f98613297fae0e45579cd8c5b8ffc53af80fa40dc3e5eae3ec008b690009c4fe",
+      "za": 149,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "6523cfeaa4cc22eb31b461ad830150c4f179c0b74e3f039b14c0aec6e4933484",
+      "output_packets_sha256": "c94dd7ccf580f935b556b78827faba80a728eef9f8243c9eec9a90dffea06090",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p150",
+      "projection_id": 150,
+      "node": "/out_proj_52/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10284_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_52/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_52/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_52/MatMul_output_0_output_quantized",
+      "weight_sha256": "58469f6b09afdb7996592f0b2c281d9c08edec40c09c80d67d063dfe7b267f31",
+      "za": 1,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "e9239806e002ed58ae2a3aea0d98171d1d810a8a79b45aa807102f26ffa366bd",
+      "output_packets_sha256": "561fe5308ece36de120d98a8c5b267b74673d1dcd2b507597d43df186386cf3d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p151",
+      "projection_id": 151,
+      "node": "/out_proj_53/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10293_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_144_output_0_quantized",
+      "za_tensor": "/Reshape_144_output_0_zero_point",
+      "y_tensor": "/out_proj_53/MatMul_output_0_output_quantized",
+      "weight_sha256": "8c171b87e86168e5a6041e446fb9b9ff53255698b2cd83a413070d590b8c797f",
+      "za": 164,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "b8e39f131938c5afd8af51eb36bc3ecd92d6ded55f78f923bcf639e63fc7e332",
+      "output_packets_sha256": "a28c773a150852ceeb035d43a8b9cad5463b6033fe1a3d05caf908f21249216d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p152",
+      "projection_id": 152,
+      "node": "/out_proj_54/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10311_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_54/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_54/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_54/MatMul_output_0_output_quantized",
+      "weight_sha256": "38ed219c6e6d8c12e6f6aa51d0d68b2c13d7b71b8683bf63a804b6a0e5b5d731",
+      "za": 5,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "5a8b7de36a1e16e7f1277bb62d12a98a772d54fb909851bb73e3de255c5d810a",
+      "output_packets_sha256": "549b2bd5dfc90c9b10b085dc7f78ba060e6b370a50bb60faa90e59148d29ab11",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p153",
+      "projection_id": 153,
+      "node": "/out_proj_55/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 192,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10358_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Mul_195_output_0_quantized",
+      "za_tensor": "/Mul_195_output_0_zero_point",
+      "y_tensor": "/out_proj_55/MatMul_output_0_output_quantized",
+      "weight_sha256": "77b520c8ff86b05547004a3f47756538264e25409b72c210c40b736eb7b6ffbf",
+      "za": 133,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "90cdd29f7fce6f06e1d78b53a6fcf4168f2851dafc017726fb86cf4c6489a4d0",
+      "input_packets_sha256": "2bc8c7e94d57c0f57d736ba1ed210ae63a0c8eaf291444832c17aa85b5f0df15",
+      "output_packets_sha256": "40549eb6beba8875f07ac155a0e079ef85739817e0ba6061bb2c6169155f2a7d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p154",
+      "projection_id": 154,
+      "node": "/out_proj_56/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10365_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_155_output_0_quantized",
+      "za_tensor": "/Reshape_155_output_0_zero_point",
+      "y_tensor": "/out_proj_56/MatMul_output_0_output_quantized",
+      "weight_sha256": "3537abe48eddd026e9d6fdbfbc26d19e14fe72381f0c6940412eab67913ae34f",
+      "za": 126,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "aa67a34b631cf8ed8fc002d85f1c077b2c6fe68133fb6c5dac162c516bda7c50",
+      "output_packets_sha256": "e634a65d31c5fce69c7b1023dad533b30beea29c0923b237a2f3c22695eff40d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p155",
+      "projection_id": 155,
+      "node": "/out_proj_57/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10383_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_57/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_57/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_57/MatMul_output_0_output_quantized",
+      "weight_sha256": "1c362d6f3de76834c91850ab472b29d0a304f867287a6c39e149ee6cf287421d",
+      "za": 3,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "2165d686fdbf2365a0aa316557d7ed6bc814e1bd28b70a24b51193eb2b4fcd4c",
+      "output_packets_sha256": "38c13e165d75ae71aec015c6a8a7ff9df97f6395582f40b94bf1f850dc8c222f",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p156",
+      "projection_id": 156,
+      "node": "/out_proj_58/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 48,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10392_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_157_output_0_quantized",
+      "za_tensor": "/Reshape_157_output_0_zero_point",
+      "y_tensor": "/out_proj_58/MatMul_output_0_output_quantized",
+      "weight_sha256": "9aed72f7de64de19d12bda2b8ea7d60f837637a311792f4c44e963fd82c04cf2",
+      "za": 121,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "c71e1aecdce63850881fb0e8d15367201ee2b4f66595e7a5f4b64c4b8714da71",
+      "input_packets_sha256": "36a9ea4875fb6106716f62ca6f66b5789226d6e1324e42955dbb5a843fa57f72",
+      "output_packets_sha256": "f54a7b8e5ca55dca63867dc61296c4b16c62ffa240fa8a40f3eb2e13f79c1960",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p157",
+      "projection_id": 157,
+      "node": "/out_proj_59/MatMul_quant",
+      "a_shape": [
+        16,
+        1,
+        256
+      ],
+      "b_shape": [
+        256,
+        256
+      ],
+      "y_shape": [
+        16,
+        1,
+        256
+      ],
+      "m": 16,
+      "k": 256,
+      "n": 256,
+      "weight_name": "onnx::MatMul_10410_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_59/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_59/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_59/MatMul_output_0_output_quantized",
+      "weight_sha256": "d702d9bdf8f6012b81b65705350839d792325d1725a6852908d316bc59b65421",
+      "za": 2,
+      "zb": 0,
+      "work_count": 64,
+      "schedule_sha256": "7605da37b16c2892145bb901f7a680b9da1939f0991d28d50bf8f8b60461607d",
+      "input_packets_sha256": "30f528f49aa443167c3884a95fa8855386d968aa47aa51d123b9425517a22f2a",
+      "output_packets_sha256": "6e81764a5e8dca7dbafa4ea363f226e379dce89ade33ac314d4b813875637cb4",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p158",
+      "projection_id": 158,
+      "node": "/out_proj_6/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 48,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9299_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_25_output_0_quantized",
+      "za_tensor": "/Reshape_25_output_0_zero_point",
+      "y_tensor": "/out_proj_6/MatMul_output_0_output_quantized",
+      "weight_sha256": "15fa2bbc01fe9c82b68d1edea0eb91873764ae16f61683b817e75d768f8ccc85",
+      "za": 126,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "d9b7886b22f3de72dc3366f4ebbc5369cee6090f5ecb315b3c134fd65a166350",
+      "input_packets_sha256": "d5571b35bc264b56f0327b7bff4a972c1e70a3ab05abf277dc58491c4c1365f7",
+      "output_packets_sha256": "95fc272ff93cc3c196d57c72fa82dbd5c4bb27cac85cbcd07a9c94461a708298",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p159",
+      "projection_id": 159,
+      "node": "/out_proj_7/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9312_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_7/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_7/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_7/MatMul_output_0_output_quantized",
+      "weight_sha256": "4d2b57783a97a7ff45f37e386a498347ffa2d828cbd77498f7ad32337c29692a",
+      "za": 4,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "6d36c722eca56028583a8f5c173ec998ff4610c350e91f45b03b8a4df18a4343",
+      "input_packets_sha256": "e4a2308122a70291b21f4c4c5c380e09ffcab84a6a37dc42764a807ae3f60e5f",
+      "output_packets_sha256": "99e62eb559d76b77baad416c42e2c64190808e6c6796f27388abbb72ec5fad9d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p160",
+      "projection_id": 160,
+      "node": "/out_proj_8/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        48
+      ],
+      "b_shape": [
+        48,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 48,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9321_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/Reshape_27_output_0_quantized",
+      "za_tensor": "/Reshape_27_output_0_zero_point",
+      "y_tensor": "/out_proj_8/MatMul_output_0_output_quantized",
+      "weight_sha256": "0ae60d7577e4f92b56272fad8a574e8398efa6aef148bac12efc8228ceda992f",
+      "za": 113,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "d9b7886b22f3de72dc3366f4ebbc5369cee6090f5ecb315b3c134fd65a166350",
+      "input_packets_sha256": "e7f17d2b1930c3a08ed4d276deaedab343ca05a1a85433cdb5227afe79d1cc6d",
+      "output_packets_sha256": "7bd89435fef490305dfe63c5a188edb26142f9ed199ecbe6801a4cebfe8b9a9d",
+      "capture_matches_int64": true
+    },
+    {
+      "name": "p161",
+      "projection_id": 161,
+      "node": "/out_proj_9/MatMul_quant",
+      "a_shape": [
+        32,
+        1,
+        192
+      ],
+      "b_shape": [
+        192,
+        192
+      ],
+      "y_shape": [
+        32,
+        1,
+        192
+      ],
+      "m": 32,
+      "k": 192,
+      "n": 192,
+      "weight_name": "onnx::MatMul_9334_quantized",
+      "profile_op": "DynamicQuantizeMatMul",
+      "calls": 9,
+      "a_tensor": "/out_proj_9/Sub_2_output_0_quantized",
+      "za_tensor": "/out_proj_9/Sub_2_output_0_zero_point",
+      "y_tensor": "/out_proj_9/MatMul_output_0_output_quantized",
+      "weight_sha256": "f806f6c36cd9d26d574e47ac92b4149cefd813b64b66d80bb9b89c50dff0c463",
+      "za": 6,
+      "zb": 0,
+      "work_count": 96,
+      "schedule_sha256": "6d36c722eca56028583a8f5c173ec998ff4610c350e91f45b03b8a4df18a4343",
+      "input_packets_sha256": "91d85edd1d05709b48556875ff2bc28b5b6bfe7546e988f0be0079a62e35981b",
+      "output_packets_sha256": "7faaaf3071aa5d0c7cda4150d162d3c50e02c68ff34d015c80ffb843cae82180",
+      "capture_matches_int64": true
+    }
+  ],
+  "generated_files": {
+    "model.ffn_batch_test_hal.onnx": {
+      "bytes": 26349798,
+      "sha256": "e1ef13fa13aa3c22fdc50e5d57cf5f5c4c84162116a9da0ade467703f7e01960"
+    },
+    "capture_graph.onnx": {
+      "bytes": 26439149,
+      "sha256": "1369e4bc689746c7772e3f2028c5d1868763802704b0ede6e804f54680909b9d"
+    },
+    "capture.npz": {
+      "bytes": 2743245,
+      "sha256": "11c987d9f4095955474f524fe6e11fbaeb1b7b4e17d644b331b187100eb5b7c0"
+    },
+    "session_inputs.npz": {
+      "bytes": 2523828,
+      "sha256": "2248946862108bf1be0c181b7adb4c1fc8da0800b3a75752b84b98a97890deca"
+    },
+    "control_profile.json": {
+      "bytes": 2117280,
+      "sha256": "d06e544fabf508c51351fc59759e2a75252bfbdc157de381736fd52b77f4997d"
+    },
+    "tables_manifest.json": {
+      "bytes": 65655,
+      "sha256": "ba783080d3669ac8b82e115f657c4c18a18459b3e49d43057ceb8422b4686a88"
+    },
+    "generated/ffn_batch_profiles.inc": {
+      "bytes": 427447,
+      "sha256": "20edca83735d90f9de1b15429f481aab5f73b7853c8e9b9834d0eabc49021705"
+    },
+    "generated/ffn_batch_codecs.inc": {
+      "bytes": 75612,
+      "sha256": "4ccdb6b41c1f53bc4fe9eb97c78c6351f7afa879019df5a1c983c3728f53fec9"
+    },
+    "generated/ffn_batch_shapes.inc": {
+      "bytes": 12945,
+      "sha256": "b1f765617e1b9ca99efa666f433a813b7a8e8c72beaa8e9d33bd0027dd22abac"
+    }
+  }
+}

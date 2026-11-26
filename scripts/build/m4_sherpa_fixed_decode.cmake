@@ -31,6 +31,14 @@ add_executable(asr-sherpa-file "${ASR_RUNTIME}/sherpa_file_main.cc"
   "${ASR_HAL}/host_projection_backend.cc")
 target_include_directories(asr-sherpa-file PRIVATE "${ASR_HAL}" "${ASR_FIXED_GENERATED_DIR}")
 target_link_libraries(asr-sherpa-file PRIVATE asr-sherpa-fixed-decode nlohmann_json::nlohmann_json)
+option(ASR_ENABLE_NAVIGATOR_HYBRID "Enable the Navigator Linux projection executor" OFF)
+if(ASR_ENABLE_NAVIGATOR_HYBRID)
+  if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    message(FATAL_ERROR "Navigator HYBRID requires a Linux target")
+  endif()
+  target_compile_definitions(asr-sherpa-file PRIVATE ASR_LINUX_PROJECTION_EXEC)
+  target_sources(asr-sherpa-file PRIVATE "${ASR_HAL}/linux_projection_backend.cc")
+endif()
 if(WIN32)
   # sherpa's model path converter expects UTF-8 and its token stream uses the
   # narrow CRT. Keep argv and file paths consistent across both entry points.

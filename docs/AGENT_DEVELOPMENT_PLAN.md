@@ -307,6 +307,18 @@ MIC → ES8388 / I²S → FIFO / Audio DMA → DDR period
 | P6-002 | MIC→HYBRID 集成 / M4、系统集成 | P6-001、P5-003 | 同一录音可回放、模式标识、job/chunk/音频时间关联、异常传播 | T-E2E-01 的 MIC HYBRID 部分；多 chunk 状态正确，无静默丢样/模式切换 |
 | P6-003 | 长稳、竞争与恢复 / 验证、M4/M5 | P6-002 | 明确时长/负载的长稳、内存/队列、反复启停、音频/推理竞争、故障注入报告 | T-E2E-02、T-DMA-03 完整联合覆盖、T-AUDIO-03/T-PRE-02 回归；形成 G4 与未关闭联合用例的证据 |
 
+### 16×16 双投影候选
+
+基于现有 16×16 RTL，先准备 OUT 与 FFN3 两个节点的离线替换和独立回放。上板依赖所选 8×8 版本的实板验收及基准证据。此后分步执行 16×16 DMA/Golden/恢复回放、完整节点验证与同条件加速对比。[候选接口与验收顺序](spec/implementation/M5_NAVIGATOR_16X16_REPLAY_CANDIDATE.md)
+
+### P6-003 下一项开发任务 · HP1 在途停止与恢复
+
+现有领航者镜像已验证短实麦 HYBRID、后台完成有限采集后回收，以及 HP0 通道复用。当前读端提前关闭后仍会采完本轮。在途立即停止曾导致板卡需要复位，优先定位并修复这一阻塞，再扩展连续采集。以现有联合 bitstream、目标 Linux/provider 版本和已验收的 224-period 夹具为基线。[HP1 阻塞 Issue #2](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/2) · [现有板测](../reports/P6-003/20261125-navigator-dma-close/summary.md)
+
+1. 按 M05-ERR-001/002 冻结停止顺序和板测判据。给源停止、provider halt/reset、IRQ 同步、回调排空和 FIFO 清除分别加阶段记录。先用主机和既有合成 SG 入口复现，验证独立超期观察和资源隔离。
+2. 在无活跃 HP0 推理的条件下，使用板载麦克风覆盖两种在途状态，即半个 period 和 AXIS 待交付 beat。修复后验证停止期限内完成、停后无旧回调或写入、普通卸载、重开成功。若停止未获证明，验证 OFFLINE 可观测且保留 DMA 所有权。期限沿用冻结配置，未冻结的数值仍记 TBD。
+3. 通过单路 HP1 验收后，再联跑短实麦 HYBRID 及一次受控停止，核对 HP0 独立性、旧 epoch 隔离和结果发布。随后推进连续 SG 与 HP0 在途故障专项。CMA 的全板超限并行追踪，维持原 64 KiB 判据。P6-003/G4 按原条件验收，P7-001 仍依赖 P6-003。[连续采集 Issue #4](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/4) · [HP0 恢复 Issue #3](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/3) · [CMA Issue #1](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/1)
+
 两颗 A9 核不等于只能创建两个线程，也不保证 intra-op=2 更快；测试 ORT sequential、inter-op=1、intra-op=1/2 的实际配置。单一 encoder 流相邻 chunk 存在状态依赖，仅重叠下一段音频准备与当前推理，不无依据并行 encoder 状态更新。
 
 **阶段出口：** G4 要求规定负载内持续采样、队列不无界增长、状态/精度正确、无泄漏/死锁及可观测恢复。超载故障注入允许触发已定义的 discontinuity/新 epoch，但不能将该运行当作通过正常连续性验收。
@@ -419,6 +431,8 @@ Gate 定义沿用现有 TEST_PLAN，不新增降低要求的替代门槛。一�
 
 ### 14.2 风险与裁定
 
+- 暂未解决的缺陷和风险在本仓库 GitHub Issues 跟踪。提交前搜索已有条目，已有同一问题时更新原 Issue。记录任务和需求或测试 ID、环境与版本、复现步骤或风险触发条件、预期与实际、阻塞影响、证据路径和关闭条件。区分已复现的缺陷、待验证的风险和根因假设。
+- 任务交接和验收报告引用 Issue 编号。缓解措施、未执行项和新的复现结果追加到原 Issue。按关闭条件完成复测并链接证据后关闭。完整日志继续放在项目证据目录。
 - 张量 shape/layout/stride、量化与累加、DMA buffer 所有权和生命周期、cache 一致性责任、寄存器协议、复位与超时恢复、跨线程共享状态的变化，进入 `asr_technical_review`。
 - 发现影响行为的规格歧义、需要越过任务可写范围，或连续两轮同类修复未新增证据时，暂停相关局部修改。提交需求 ID、预期与实际、最小复现、差异及已排除假设，由 Sol High 集中诊断。涉及架构选择，再按表调用 Astra。会改变行为的规格修订经裁定后显式更新版本，功能与验证双方同步使用该版。
 - 裁定以公共接口、冻结规格和独立证据为准。归为实现错误由功能方修复，归为验证错误由验证方修复。禁止为取得 PASS 而削弱用例、放宽容限或擅改规格。
@@ -542,7 +556,7 @@ Review Rounds / Usage (when visible) / Escaped Findings:
 
 ## 17. 当前下一任务与排期方式
 
-按 PS 推理优先级，先交付了文件和 stdin 流式推理。两种模式能在 EOF 前发布非空 partial，正常结束与锁定语音基线一致。未来接入 M2 输出时复用同一采样格式，再测现场音频连续性与板端实时性。[流式推理验收](../reports/P6-001/20261125-m4-stdin-streaming/summary.md)
+按 PS 推理优先级，先交付了文件和 stdin 流式推理。两种模式能在 EOF 前发布非空 partial，正常结束与锁定语音基线一致。领航者实板的 CPU_ONLY 管道重放已通过，接入 M2 的真实采集输出和验证板端实时性仍待完成。[流式推理验收](../reports/P6-001/20261125-m4-stdin-streaming/summary.md) · [领航者实板重放](../reports/P6-001/20261125-m4-stdin-navigator-b1/summary.md)
 
 实际 sherpa 固定投影 Decode 和 P5-002 Windows 离线启动校验通过验收。启动器在加载 ORT 前验证包，`CPU_ONLY` 与 `OFFLINE_FIXED` 独立运行。ARM32 原生启动门禁保留为后续子项，需在目标 ABI 下验证模型、工作表和运行库身份。HYBRID 与完整 P5-002 仍需匹配实际驱动及 FPGA 构建。完整 P6-001 按表依赖实板录音。[sherpa Decode 验收](../reports/P6-001/20261125-m4-sherpa-fixed-decode/summary.md) · [P5-002 离线启动验收](../reports/P5-002/20261125-offline-startup/summary.md)
 

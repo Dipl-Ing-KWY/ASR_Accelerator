@@ -1,0 +1,64 @@
+{
+  "task_id": "P4-001 / M8 16x16 prototype independent verification",
+  "run_id": "20261126-m8-array-16x16",
+  "deployable": false,
+  "snapshot": {
+    "projection_tb_sha256": "E4B8F6202E8E00EE5AA620C1A48A0DA1C7757D99465CC65443F57EEDC804EA58",
+    "runner_sha256": "B6B92791DE0AD818A10C2E5FD6F4EF52AA1B05705D2EAFCF66A70AF9290C3891",
+    "systolic_array": "409BF20A6A8D93991CEFA621007A3BD208395CC9BB48C2BE5F3A9E7AB238CDCE",
+    "candidate_spec_sha256": "DFF31CFDC2211CE48D5AA25220A656C4FAB33C918F49337606FD81CA609A17AC",
+    "compute_engine_top": "978E456079D2C167477D99D1063015040AB09230F6CBFCF5F87E12ABDEB042DE"
+  },
+  "inputs": {
+    "reports/P1-005/20261123-dual-projection/logical_work_table.json": "35D9EE5AD25085CEF89844393C5CC95DCE6267EC4866D028F9AC4E2551B05067",
+    "reports/P1-005/20261123-dual-projection/raw/capture_final.npz": "E5A0618BB8A59AF1C7F2A669CBD18B5ED79EF47452E5E59A021C49D50EF8DC1D",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx": "68C9C943840F7D9CF3E8A4970BA50F404FEB5277F611FA82B7E72267786FA84A"
+  },
+  "acceptance": [
+    {
+      "item": "INT64 oracle and independent 16x16 retile vector generation",
+      "status": "PASS",
+      "command": "build/host/m3_pc_venv/Scripts/python.exe scripts/verification/run_m8_projection_replay.py --full --rows 16 --cols 16 --table reports/P1-005/20261123-dual-projection/logical_work_table.json --capture reports/P1-005/20261123-dual-projection/raw/capture_final.npz --model model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx --output-dir reports/P4-001/20261126-m8-array-16x16/verification/host16x16-initial",
+      "evidence": "full_replay_manifest.json inputs and raw/xsim-full/sources.json; vectors at verification/host16x16-initial/vectors.txt"
+    },
+    {
+      "item": "48 unique real works, 12,544 INT32 outputs, 1,190 slice responses",
+      "status": "PASS",
+      "command": "xvlog / xelab / xsim commands in full_replay_manifest.json; XSim 2025.2",
+      "evidence": "full_replay_manifest.json; raw/xsim-full/"
+    },
+    {
+      "item": "Mixed DSP_ROWS=12 tail, short K, backpressure, cancel and post-cancel recovery",
+      "status": "PASS",
+      "command": "iverilog -g2012 -s tb_m8_16x16_boundary -Ptb_m8_16x16_boundary.DSP_ROWS=12 ...; vvp boundary.vvp",
+      "evidence": "reports/P4-001/20261126-m8-array-16x16/verification/host16x16-mixed-boundary-r4/result.json; reports/P4-001/20261126-m8-array-16x16/verification/host16x16-mixed-boundary-r4/compile.log; reports/P4-001/20261126-m8-array-16x16/verification/host16x16-mixed-boundary-r4/simulation.log"
+    },
+    {
+      "item": "Representative real tile cycle timing",
+      "status": "PASS",
+      "result": "OUT 4055 cycles; FFN3 1256 cycles; continuous MAC/result-ready, fixed 3-cycle response stalls per K slice",
+      "evidence": "performance_model.json 16x16_representative_steady_rtl; raw/xsim-timing/"
+    },
+    {
+      "item": "Local Icarus full replay",
+      "status": "INTERRUPTED_NO_RESULT",
+      "result": "Stopped after over 500 CPU seconds because full 16x16 RTL simulation was prohibitively slow; no pass/fail inferred",
+      "evidence": "verification/host16x16-initial/compile.log and vectors.txt"
+    }
+  ],
+  "logs": "Full compile/simulation logs and raw simulator artifacts remain in evidence paths above.",
+  "attempts": [
+    {
+      "status": "INTERRUPTED_NO_RESULT",
+      "case": "Full Icarus replay with default DSP_ROWS=-1",
+      "reason": "Stopped after >500 CPU seconds; no simulation exit or RTL result was recorded.",
+      "evidence": "reports/P4-001/20261126-m8-array-16x16/verification/host16x16-initial/compile.log; reports/P4-001/20261126-m8-array-16x16/verification/host16x16-initial/vectors.txt; reports/P4-001/20261126-m8-array-16x16/verification/host16x16-initial/replay.vvp"
+    },
+    {
+      "status": "SETUP_FAILED_RETAINED",
+      "case": "Icarus steady-corners attempt",
+      "reason": "Original TB path buffer truncated the long absolute STIM path; corrected by widening the buffer, then parent used XSim steady two-work evidence.",
+      "evidence": "reports/P4-001/20261126-m8-array-16x16/verification/host16x16-mixed-steady-corners-final/simulation.log"
+    }
+  ]
+}

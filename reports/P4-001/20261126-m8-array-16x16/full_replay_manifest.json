@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "simulator": "Vivado Simulator 2025.2",
+  "compile_exit": 0,
+  "elaboration_exit": 0,
+  "simulation_exit": 0,
+  "unique_work_count": 48,
+  "repeat_first_out": true,
+  "output_elements_checked": 12544,
+  "slice_responses_checked": 1190,
+  "parameters": {
+    "M_ROWS": 16,
+    "N_COLS": 16,
+    "MAX_SLICE_K": 64,
+    "MAX_TOTAL_K": 4096,
+    "ACC_WIDTH": 32,
+    "DSP_ROWS": 12
+  },
+  "stimulus": "Frozen first real chunk captured from original ONNX. Work coordinates independently derived from shape. Python INT64 oracle first matched captured INT32; the simulator checks each result under forced backpressure.",
+  "inputs_sha256": {
+    "reports/P4-001/20261126-m8-array-16x16/verification/host16x16-initial/vectors.txt": "182d7c45a1f59fd253454bfe537e3d2be7cbd4bc664ef31232a09acaceaf3770",
+    "reports/P1-005/20261123-dual-projection/raw/capture_final.npz": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+    "reports/P1-005/20261123-dual-projection/logical_work_table.json": "35d9ee5ad25085cef89844393c5cc95dce6267ec4866d028f9ac4e2551b05067",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "pl/rtl/compute/compute_engine_top.sv": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+    "pl/rtl/compute/systolic_array.sv": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce"
+  },
+  "commands": [
+    [
+      "xvlog",
+      "-sv",
+      "pl/rtl/compute/systolic_array.sv",
+      "pl/rtl/compute/compute_engine_top.sv",
+      "tb_projection_replay.sv"
+    ],
+    [
+      "xelab",
+      "--timescale",
+      "1ns/1ps",
+      "tb_projection_replay",
+      "-s",
+      "mixed_replay"
+    ],
+    [
+      "xsim",
+      "mixed_replay",
+      "--runall",
+      "--onerror",
+      "quit",
+      "--testplusarg",
+      "STIM=vectors.txt",
+      "--log",
+      "full-local-dlls.log"
+    ]
+  ],
+  "local_runtime_note": "Native Vivado executables, process-local RDI_LIBDIR and tool PATH. For xsimk the eleven installed Vivado DLLs in the xv_simulator_kernel.dll dependency closure are copied to the build snapshot directory. Vendor binaries remain in build.",
+  "evidence_sha256": {
+    "raw/xsim-full/args.txt": "fd39b18bc62e91fe34d0cbfe4c6f3ccf4e1e07241fe7cbad5214cc871ee8c3b8",
+    "raw/xsim-full/compile.log": "da0311c91187b1b6ad75bba08ae865ec5ef540b98b9bb63da7fb7a2836b36af5",
+    "raw/xsim-full/elaborate.log": "533944971d3a49c015bc78d30a2ab00429a9c7ed87259065dc8e6cc47c735645",
+    "raw/xsim-full/full-local-dlls.log": "87eb7e526036b2ff5d19ee5975a202eeb774b50c23d7cf920c85058f260952cd",
+    "raw/xsim-full/sources.json": "9b4d6de174ff16572e42cb610f8e738cbb2bb88b3e0178c46f11dd95f55af182",
+    "raw/xsim-full/tb_projection_replay.sv": "f467298784278a3f7c6355d8ad069cf5da81e2a81c268cbd54b072d9fca979eb"
+  }
+}

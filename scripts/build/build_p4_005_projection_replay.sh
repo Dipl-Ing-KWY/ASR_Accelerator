@@ -12,12 +12,18 @@ m6=$(realpath -- "$3")
 board=$(realpath -- "$4")
 vectors=$(realpath -- "$5")
 out=$(realpath -m -- "$6")
+vector_name=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["firmware"])' "$vectors/projection_replay_vectors.json")
+case "$vector_name" in
+    asr/p4_005_projection_replay_v1.bin|asr/navigator_16x16_projection_replay_v1.bin) ;;
+    *) echo "unexpected replay firmware name: $vector_name" >&2; exit 2 ;;
+esac
+vector_file=${vector_name#asr/}
 for file in "$src/Makefile" "$src/drivers/dma/xilinx/xilinx_dma.c" \
             "$obj/.config" "$obj/Module.symvers" "$obj/include/generated/autoconf.h" \
             "$m6/asr_m6_control_generated.h" \
             "$board/asr_m6_joint_board_generated.h" \
             "$vectors/asr_projection_replay_vectors_generated.h" \
-            "$vectors/p4_005_projection_replay_v1.bin" \
+            "$vectors/$vector_file" \
             "$vectors/projection_replay_vectors.json" \
             "$vectors/p1_006_validation.json" \
             "$vectors/p1_006_validation.log"; do
@@ -40,8 +46,7 @@ cp -- "$repo/ps/driver/asr_projection_replay.c" \
        "$m6/asr_m6_control_generated.h" \
        "$board/asr_m6_joint_board_generated.h" \
        "$vectors/asr_projection_replay_vectors_generated.h" "$out/"
-cp -- "$vectors/p4_005_projection_replay_v1.bin" \
-       "$out/firmware/lib/firmware/asr/p4_005_projection_replay_v1.bin"
+cp -- "$vectors/$vector_file" "$out/firmware/lib/firmware/$vector_name"
 cp -- "$vectors/projection_replay_vectors.json" "$vectors/p1_006_validation.json" \
        "$vectors/p1_006_validation.log" "$out/"
 python3 - "$sha_source" "$out/asr_projection_replay_sha256.c" <<'PY'
@@ -80,7 +85,7 @@ printf 'obj-m := asr_projection_replay.o\n' > "$out/Makefile"
     make -C "$src" O="$obj" ARCH=arm CROSS_COMPILE="$CROSS_COMPILE" M="$out" W=1 modules
 } 2>&1 | tee "$out/kbuild.log"
 sha256sum "$out/asr_projection_replay.ko" \
-    "$out/firmware/lib/firmware/asr/p4_005_projection_replay_v1.bin" \
+    "$out/firmware/lib/firmware/$vector_name" \
     | tee "$out/build_hashes.sha256"
 printf 'kernel_source=%s\nkernel_output=%s\nprovider_sha256=%s\n' \
     "$src" "$obj" "$actual" > "$out/build_identity.txt"

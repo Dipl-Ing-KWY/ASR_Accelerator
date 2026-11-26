@@ -1,0 +1,50 @@
+ASR_P4_005_REPLAY_TRACE fixture_20261125 VECTOR firmware=asr/navigator_16x16_projection_replay_v1.bin bytes=100368 sha256=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb sha256_impl=kernel_private:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa manifest_sha256=cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc validation_sha256=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd out_tx_sha256=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee out_golden_sha256=ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff ffn3_tx_sha256=1111111111111111111111111111111111111111111111111111111111111111 ffn3_golden_sha256=2222222222222222222222222222222222222222222222222222222222222222
+ASR_P4_005_REPLAY_TRACE fixture_20261125 DT consumer=/amba/projection@43c00000 tx=/amba_pl/dma@40400000/0/0 rx=/amba_pl/dma@40400000/1/1 names=0,1 compatible=1 resource_ret=0 addrwidth=0/32 lengthwidth=0/17 sg=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 DT child=mm2s tx=1 rx=0 width=0/64 dre=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 DT child=s2mm tx=0 rx=1 width=0/64 dre=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 RESET_STATE ip=4d365359 abi=80000001 build=f6000010 config=f6000310 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+ASR_P4_005_REPLAY_TRACE fixture_20261125 RESET_STATE ip=4d365359 abi=80000001 build=f6000010 config=f6000310 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+ASR_P4_005_REPLAY_TRACE fixture_20261125 RESET_STATE ip=4d365359 abi=80000001 build=f6000010 config=f6000310 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+ASR_P4_005_REPLAY_TRACE fixture_20261125 IDENTITY fixture=f6001000 ip=4d365359 abi=80000001 build=f6000010 config=f6000310 reset_state=1
+ASR_P4_005_REPLAY_TRACE fixture_20261125 READY tx_cr=00005000 rx_cr=00005000 tx_sr=00000001 rx_sr=00000001
+ASR_P4_005_REPLAY_TRACE fixture_20261125 READY tx_cr=00005000 rx_cr=00005000 tx_sr=00000001 rx_sr=00000001
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CASE epoch=1 tag=1 in=77832 out=1024 begin_ns=100 budget_ms=2000
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CONFIG epoch=1 tag=1 block=00000001 shape=00000001 work=00000000 in=77832 out=1024 irq_enable=7 ns=101
+ASR_P4_005_REPLAY_TRACE fixture_20261125 ARM epoch=1 tag=1 cr=00005001 sr=00000000 addr=12345678 btt=1056 expected_addr=12345678 expected_btt=1056 ns=102
+ASR_P4_005_REPLAY_TRACE fixture_20261125 START epoch=1 tag=1 active=00000001 status=00000001 ns=103
+ASR_P4_005_REPLAY_TRACE fixture_20261125 TX_BEGIN epoch=1 tag=1 ns=104
+ASR_P4_005_REPLAY_TRACE fixture_20261125 TX_ISSUE epoch=1 tag=1 cookie=10 ns=105
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=TX epoch=1 tag=1 seq=1 ns=1001 cookie=10 valid=1 result=0 duplicate=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=RX epoch=1 tag=1 seq=2 ns=1002 cookie=11 valid=1 result=0 duplicate=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=PL epoch=1 tag=1 seq=3 ns=1003 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+ASR_P4_005_REPLAY_TRACE fixture_20261125 COMPLETE epoch=1 tag=1 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000001 status=00000002 in=77832 out=1024
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CASE epoch=1 tag=2 in=20488 out=1024 begin_ns=200 budget_ms=2000
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CONFIG epoch=1 tag=2 block=00000002 shape=00000001 work=00000000 in=20488 out=1024 irq_enable=7 ns=201
+ASR_P4_005_REPLAY_TRACE fixture_20261125 ARM epoch=1 tag=2 cr=00005001 sr=00000000 addr=12345678 btt=1056 expected_addr=12345678 expected_btt=1056 ns=202
+ASR_P4_005_REPLAY_TRACE fixture_20261125 START epoch=1 tag=2 active=00000002 status=00000001 ns=203
+ASR_P4_005_REPLAY_TRACE fixture_20261125 TX_BEGIN epoch=1 tag=2 ns=204
+ASR_P4_005_REPLAY_TRACE fixture_20261125 TX_ISSUE epoch=1 tag=2 cookie=20 ns=205
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=TX epoch=1 tag=2 seq=4 ns=1004 cookie=20 valid=1 result=0 duplicate=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=RX epoch=1 tag=2 seq=5 ns=1005 cookie=21 valid=1 result=0 duplicate=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=PL epoch=1 tag=2 seq=6 ns=1006 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+ASR_P4_005_REPLAY_TRACE fixture_20261125 COMPLETE epoch=1 tag=2 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000002 status=00000002 in=20488 out=1024
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CASE epoch=1 tag=3 in=20488 out=1024 begin_ns=300 budget_ms=50
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CONFIG epoch=1 tag=3 block=00000002 shape=00000001 work=00000000 in=20488 out=1024 irq_enable=7 ns=301
+ASR_P4_005_REPLAY_TRACE fixture_20261125 ARM epoch=1 tag=3 cr=00005001 sr=00000000 addr=12345678 btt=1056 expected_addr=12345678 expected_btt=1056 ns=302
+ASR_P4_005_REPLAY_TRACE fixture_20261125 START epoch=1 tag=3 active=00000003 status=00000001 ns=303
+ASR_P4_005_REPLAY_TRACE fixture_20261125 DEADLINE epoch=1 tag=3 ns=305 tx_issued=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 ABORT tag=3 status=00000008 rx_callback=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CASE epoch=2 tag=4 in=20488 out=1024 begin_ns=400 budget_ms=2000
+ASR_P4_005_REPLAY_TRACE fixture_20261125 CONFIG epoch=2 tag=4 block=00000002 shape=00000001 work=00000000 in=20488 out=1024 irq_enable=7 ns=401
+ASR_P4_005_REPLAY_TRACE fixture_20261125 ARM epoch=2 tag=4 cr=00005001 sr=00000000 addr=12345678 btt=1056 expected_addr=12345678 expected_btt=1056 ns=402
+ASR_P4_005_REPLAY_TRACE fixture_20261125 START epoch=2 tag=4 active=00000004 status=00000001 ns=403
+ASR_P4_005_REPLAY_TRACE fixture_20261125 TX_BEGIN epoch=2 tag=4 ns=404
+ASR_P4_005_REPLAY_TRACE fixture_20261125 TX_ISSUE epoch=2 tag=4 cookie=40 ns=405
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=TX epoch=2 tag=4 seq=7 ns=1007 cookie=40 valid=1 result=0 duplicate=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=RX epoch=2 tag=4 seq=8 ns=1008 cookie=41 valid=1 result=0 duplicate=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 EVENT kind=PL epoch=2 tag=4 seq=9 ns=1009 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+ASR_P4_005_REPLAY_TRACE fixture_20261125 COMPLETE epoch=2 tag=4 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000004 status=00000002 in=20488 out=1024
+ASR_P4_005_REPLAY_TRACE fixture_20261125 STOP tx_cr=00000000 tx_sr=00000001 rx_cr=00000000 rx_sr=00000001 terminate_tx=0 terminate_rx=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 RESET before=f6001000 asserted=f6001001 released=f6001000
+ASR_P4_005_REPLAY_TRACE fixture_20261125 STOP tx_cr=00000000 tx_sr=00000001 rx_cr=00000000 rx_sr=00000001 terminate_tx=0 terminate_rx=0
+ASR_P4_005_REPLAY_TRACE fixture_20261125 RESET before=f6001000 asserted=f6001001 released=f6001000

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "state": "REFERENCE_READY",
+  "scope": "opt_in_third_candidate",
+  "deployable": false,
+  "source_model": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "bytes": 26342340
+  },
+  "audio": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs/0.wav",
+    "sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+    "bytes": 179646
+  },
+  "tokens": {
+    "path": "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/tokens.txt",
+    "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "bytes": 13366
+  },
+  "p1_005_capture": {
+    "path": "reports/P1-005/20261123-dual-projection/raw/capture.npz",
+    "sha256": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+    "bytes": 148936
+  },
+  "generators_and_contracts": [
+    {
+      "path": "scripts/model_preparation/prepare_third_projection.py",
+      "sha256": "76dffb30d4574fa82400937091a8f49f1e718a7488aee866a6c07e993d37dba1",
+      "bytes": 17665
+    },
+    {
+      "path": "scripts/model_preparation/compile_work_schedule.py",
+      "sha256": "59c46bf2ba0e854b32ffcc6e1f4e2a5bc6d868454a7ba9da95c82f16369d70c3",
+      "bytes": 8762
+    },
+    {
+      "path": "scripts/model_preparation/reference_pack.py",
+      "sha256": "77da612c2562144d4afd959e63ed6df521a86a82d623bbcd8fcfe72b11cbeec5",
+      "bytes": 1831
+    },
+    {
+      "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+      "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+      "bytes": 1078
+    },
+    {
+      "path": "configs/model_preparation/fixed_projection_reference.json",
+      "sha256": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4",
+      "bytes": 341
+    },
+    {
+      "path": "configs/model_preparation/fixed_source.json",
+      "sha256": "469bafc981dd23f17d77aa4a9b844176ba9058a8376af8302e0e105c29132b3b",
+      "bytes": 4391
+    }
+  ],
+  "schedule_profile": {
+    "path": "configs/model_preparation/navigator_dma_8x8_reference.json",
+    "sha256": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "bytes": 1078
+  },
+  "capture_graph": {
+    "path": "build/tests/third_projection_generator_run5/capture_graph.onnx",
+    "sha256": "f21d0438beb5b33caa964c69d57c96ffc3570a387618931eea3ce8c86d5f7a9a",
+    "bytes": 26411044
+  },
+  "triple_graph": {
+    "path": "build/tests/third_projection_generator_run5/model.third_test_hal.onnx",
+    "sha256": "dbb599c857cd92e3ce5b41b30cd65df116d9453a804f264f23785681ffa7e7d1",
+    "bytes": 26342423
+  },
+  "session_inputs": {
+    "path": "build/tests/third_projection_generator_run5/session_inputs.npz",
+    "sha256": "2248946862108bf1be0c181b7adb4c1fc8da0800b3a75752b84b98a97890deca",
+    "bytes": 2523828
+  },
+  "capture": {
+    "path": "build/tests/third_projection_generator_run5/capture.npz",
+    "sha256": "7b604fa8631b26eb37a286007751e9b1f72f506e27af9845785439f3cffce041",
+    "bytes": 244171
+  },
+  "candidate": {
+    "node": "/feed_forward3/out_proj_1/MatMul_quant",
+    "custom_op": "asr.test.hal::FixedMatMulIntegerFfn3Next",
+    "block_id": 3,
+    "shape_id": 1,
+    "a_shape": [
+      32,
+      1,
+      640
+    ],
+    "b_shape": [
+      640,
+      192
+    ],
+    "y_shape": [
+      32,
+      1,
+      192
+    ],
+    "weight_name": "onnx::MatMul_9336_quantized",
+    "weight_sha256": "9e0a2b2044693b9de49c3aa46a2a061327ac571eda81599bc4843d69251ffa5b",
+    "weight_distinct_from_legacy_ffn3": true,
+    "za": 6,
+    "zb": 0,
+    "za_source": "runtime scalar U8",
+    "work_count": 96,
+    "capture_matches_int64": true,
+    "schedule_byte_identical_to_legacy_ffn3": true,
+    "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+    "input_packets_sha256": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66",
+    "output_packets_sha256": "10c9b7846b4ee1a39e4bcf70d5fd3683b393f23c051c372609801197f1d1b963"
+  },
+  "graph_guard": "PASS: only three domain/op_type replacements and asr.test.hal v1 import",
+  "graph_nodes": [
+    {
+      "node": "/out/MatMul_quant",
+      "custom_op": "FixedMatMulInteger",
+      "weight_name": "onnx::MatMul_9146_quantized",
+      "weight_sha256": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646"
+    },
+    {
+      "node": "/feed_forward3/out_proj/MatMul_quant",
+      "custom_op": "FixedMatMulInteger",
+      "weight_name": "onnx::MatMul_9247_quantized",
+      "weight_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3"
+    },
+    {
+      "node": "/feed_forward3/out_proj_1/MatMul_quant",
+      "custom_op": "FixedMatMulIntegerFfn3Next",
+      "weight_name": "onnx::MatMul_9336_quantized",
+      "weight_sha256": "9e0a2b2044693b9de49c3aa46a2a061327ac571eda81599bc4843d69251ffa5b"
+    }
+  ],
+  "generated_files": {
+    "model.third_test_hal.onnx": {
+      "bytes": 26342423,
+      "sha256": "dbb599c857cd92e3ce5b41b30cd65df116d9453a804f264f23785681ffa7e7d1"
+    },
+    "capture_graph.onnx": {
+      "bytes": 26411044,
+      "sha256": "f21d0438beb5b33caa964c69d57c96ffc3570a387618931eea3ce8c86d5f7a9a"
+    },
+    "capture.npz": {
+      "bytes": 244171,
+      "sha256": "7b604fa8631b26eb37a286007751e9b1f72f506e27af9845785439f3cffce041"
+    },
+    "session_inputs.npz": {
+      "bytes": 2523828,
+      "sha256": "2248946862108bf1be0c181b7adb4c1fc8da0800b3a75752b84b98a97890deca"
+    },
+    "ffn3_next/schedule.json": {
+      "bytes": 1017246,
+      "sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6"
+    },
+    "ffn3_next/input_packets.bin": {
+      "bytes": 989184,
+      "sha256": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66"
+    },
+    "ffn3_next/output_packets.bin": {
+      "bytes": 24576,
+      "sha256": "10c9b7846b4ee1a39e4bcf70d5fd3683b393f23c051c372609801197f1d1b963"
+    }
+  }
+}

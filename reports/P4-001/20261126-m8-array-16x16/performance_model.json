@@ -1,0 +1,150 @@
+{
+  "deployable": false,
+  "clock_hz": 100000000,
+  "axis_width_bits": 64,
+  "macs": 18874368,
+  "cpu_pair_ms": 15.66666666666667,
+  "cpu_pair_2x_budget_ms": 7.833333333333335,
+  "m8_formula": "K + ceil(K/64)*(rows+cols) + rows*cols",
+  "serial_formula": "MM2S one beat/cycle + standalone M8 + S2MM one beat/cycle; excludes DDR gaps and per-work/PS costs",
+  "measured_8x8_ms_at_100mhz": {
+    "serial": 10.00512,
+    "overlap": 6.384
+  },
+  "cases": [
+    {
+      "rows": 8,
+      "cols": 8,
+      "work_count": 192,
+      "macs": 18874368,
+      "tx_packet_bytes": 4720128,
+      "rx_packet_bytes": 49152,
+      "minimum_tx_cycles": 590016,
+      "m8_cycles_model": 380928,
+      "max_tx_packet_bytes": 38920,
+      "max_rx_packet_bytes": 256,
+      "mm2s_axis_floor_ms": 5.90016,
+      "m8_model_ms": 3.80928,
+      "ideal_serial_stage_model_ms": 9.77088,
+      "ideal_serial_stage_vs_cpu": 1.6034038558110089,
+      "minimum_mm2s_MBps_for_2x_tx_alone": 602.5695319148936,
+      "serial_budget_mm2s_MBps_if_other_1ms": 1593.2312012817506,
+      "nodes": [
+        {
+          "node": "/out/MatMul_quant",
+          "works": 96,
+          "slices_per_work": 38,
+          "tx_bytes_per_work": 38920,
+          "rx_bytes_per_work": 256,
+          "m8_work_cycles_model": 3104
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "works": 96,
+          "slices_per_work": 10,
+          "tx_bytes_per_work": 10248,
+          "rx_bytes_per_work": 256,
+          "m8_work_cycles_model": 864
+        }
+      ]
+    },
+    {
+      "rows": 16,
+      "cols": 8,
+      "work_count": 96,
+      "macs": 18874368,
+      "tx_packet_bytes": 3539712,
+      "rx_packet_bytes": 49152,
+      "minimum_tx_cycles": 442464,
+      "m8_cycles_model": 215040,
+      "max_tx_packet_bytes": 58376,
+      "max_rx_packet_bytes": 512,
+      "mm2s_axis_floor_ms": 4.424639999999999,
+      "m8_model_ms": 2.1504,
+      "ideal_serial_stage_model_ms": 6.63648,
+      "ideal_serial_stage_vs_cpu": 2.3606892007007736,
+      "minimum_mm2s_MBps_for_2x_tx_alone": 451.8781276595744,
+      "serial_budget_mm2s_MBps_if_other_1ms": 765.9238572236391,
+      "nodes": [
+        {
+          "node": "/out/MatMul_quant",
+          "works": 48,
+          "slices_per_work": 38,
+          "tx_bytes_per_work": 58376,
+          "rx_bytes_per_work": 512,
+          "m8_work_cycles_model": 3472
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "works": 48,
+          "slices_per_work": 10,
+          "tx_bytes_per_work": 15368,
+          "rx_bytes_per_work": 512,
+          "m8_work_cycles_model": 1008
+        }
+      ]
+    },
+    {
+      "rows": 16,
+      "cols": 16,
+      "work_count": 48,
+      "macs": 18874368,
+      "tx_packet_bytes": 2359680,
+      "rx_packet_bytes": 49152,
+      "minimum_tx_cycles": 294960,
+      "m8_cycles_model": 122880,
+      "max_tx_packet_bytes": 77832,
+      "max_rx_packet_bytes": 1024,
+      "mm2s_axis_floor_ms": 2.9496,
+      "m8_model_ms": 1.2288,
+      "ideal_serial_stage_model_ms": 4.239840000000001,
+      "ideal_serial_stage_vs_cpu": 3.6951079914965343,
+      "minimum_mm2s_MBps_for_2x_tx_alone": 301.23574468085104,
+      "serial_budget_mm2s_MBps_if_other_1ms": 425.69732423773,
+      "nodes": [
+        {
+          "node": "/out/MatMul_quant",
+          "works": 24,
+          "slices_per_work": 38,
+          "tx_bytes_per_work": 77832,
+          "rx_bytes_per_work": 1024,
+          "m8_work_cycles_model": 3904
+        },
+        {
+          "node": "/feed_forward3/out_proj/MatMul_quant",
+          "works": 24,
+          "slices_per_work": 10,
+          "tx_bytes_per_work": 20488,
+          "rx_bytes_per_work": 1024,
+          "m8_work_cycles_model": 1216
+        }
+      ]
+    }
+  ],
+  "16x16_representative_steady_rtl": {
+    "measured_cycles_by_node": {
+      "/out/MatMul_quant": 4055,
+      "/feed_forward3/out_proj/MatMul_quant": 1256
+    },
+    "scope": "Continuous MAC input and result ready, fixed three extra response-stall checks per K slice. Representative tile each. No DDR or M7/M6.",
+    "all_work_m8_ms_extrapolated": 1.27464,
+    "serial_stage_model_ms_using_extrapolated_m8": 4.28568,
+    "serial_stage_speedup_vs_cpu_model": 3.655584800233958,
+    "serial_stage_effective_gmac_per_s_model": 4.404054432435459,
+    "serial_stage_mm2s_MBps_for_2x_if_other_1ms": 429.24709066830934,
+    "compile_exit": 0,
+    "elaboration_exit": 0,
+    "simulation_exit": 0,
+    "rtl_source_sha256": {
+      "pl/rtl/compute/compute_engine_top.sv": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+      "pl/rtl/compute/systolic_array.sv": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce"
+    },
+    "evidence_sha256": {
+      "raw/xsim-timing/args.txt": "287938cd09b2023c26fd8790513772a40c31c5e0c9344649355c17238249e07e",
+      "raw/xsim-timing/compile.log": "c19155d3da22bb815d8bbb95e25fbdf5190f181e9a570ba4e612859529b75b8b",
+      "raw/xsim-timing/elaborate.log": "b5e7f121f633f5a688eb9058d5851f93f6b3ac8b96541e35ccda44963b171d9e",
+      "raw/xsim-timing/tb_projection_replay.sv": "1c983660868e5d6b9ef9d296bb1c87bb96b791301bfc8a1e1cfd32a7c58ca647",
+      "raw/xsim-timing/timing.log": "29565bd5c40c6bc1758f41687408df0f654e08c09bfcafeee21c63744841f0c4"
+    }
+  }
+}

@@ -27,6 +27,7 @@ module navigator_projection_core (
     output logic irq
 );
     import m6_control_params_pkg::*;
+    import p1006_reference_constants::*;
     logic work_req_valid, work_req_ready, work_rsp_valid, work_rsp_ready;
     logic [31:0] work_req_tag, work_req_block_id, work_req_shape_id, work_req_work_id;
     logic [31:0] work_req_expect_in_bytes, work_req_expect_out_bytes;
@@ -37,12 +38,13 @@ module navigator_projection_core (
     logic [1:0] fault_class;
     logic [31:0] m0, n0;
     logic [15:0] mv, nv, total_k;
-    logic [8:0] out_bytes;
+    localparam integer OUTPUT_BYTE_W = $clog2(TILE_M*TILE_N*4+1);
+    logic [OUTPUT_BYTE_W-1:0] out_bytes;
 
     assign {m0, n0, mv, nv, total_k} = lookup_projection(work_req_block_id, work_req_shape_id, work_req_work_id);
     assign m7_in_fire = s_axis_tvalid && s_axis_tready;
     assign m7_out_fire = m_axis_tvalid && m_axis_tready;
-    assign work_rsp_out_bytes = {23'b0, out_bytes};
+    assign work_rsp_out_bytes = {{(32-OUTPUT_BYTE_W){1'b0}}, out_bytes};
     assign m7_fault_code = fault_class == 1 ? ERR_M7_INPUT :
                            fault_class == 2 ? ERR_M7_COMPUTE :
                            fault_class == 3 ? ERR_M7_OUTPUT : ERR_M7_UNKNOWN;

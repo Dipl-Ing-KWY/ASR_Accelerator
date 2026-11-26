@@ -1,0 +1,225 @@
+{
+  "deployable": false,
+  "board_test": "NOT_RUN",
+  "steps": [
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\hal_projection_tables.inc"
+      ],
+      "exit_code": 0,
+      "log": "hal_projection_tables.inc.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--codec",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\host_projection_codec.inc"
+      ],
+      "exit_code": 0,
+      "log": "host_projection_codec.inc.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--adapter",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\fixed_projection_op_shapes.inc"
+      ],
+      "exit_code": 0,
+      "log": "fixed_projection_op_shapes.inc.log"
+    },
+    {
+      "command": [
+        "build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-isystem",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\ort_custom_op",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37",
+        "-DASR_FFN_BATCH",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\ffn-batch-candidate-r2\\generated",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\ort_custom_op\\fixed_projection_op.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal\\job_planner.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal\\host_projection_backend.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\runtime\\custom_op\\test_third_projection_graph.cc",
+        "-static",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime.lib",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\test_third_projection_graph.exe"
+      ],
+      "exit_code": 0,
+      "log": "compile.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\test_third_projection_graph.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\ffn-batch-candidate-r2\\model.ffn_batch_test_hal.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\feed",
+        "--batch",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\ffn-batch-candidate-r2",
+        "37"
+      ],
+      "exit_code": 0,
+      "log": "test.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\test_third_projection_graph.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\wrong_weight.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\feed",
+        "--batch",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\ffn-batch-candidate-r2",
+        "37"
+      ],
+      "exit_code": 1,
+      "log": "wrong_weight.log",
+      "expected_rejection": true,
+      "model_sha256": "3adfb7c6ee9ee6f8c4ece4928ac36d7408ec394625610fd145adc7c33f1c0ccf"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\test_third_projection_graph.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\same_shape_wrong_id.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\feed",
+        "--batch",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\ffn-batch-candidate-r2",
+        "37"
+      ],
+      "exit_code": 1,
+      "log": "same_shape_wrong_id.log",
+      "expected_rejection": true,
+      "model_sha256": "2da3ec561bd80fedfe38f0d4893427b25d95ad8cb8279262ef0d18c47c684b59"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\test_third_projection_graph.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\out_of_range_id.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\feed",
+        "--batch",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\ffn-batch-candidate-r2",
+        "37"
+      ],
+      "exit_code": 1,
+      "log": "out_of_range_id.log",
+      "expected_rejection": true,
+      "model_sha256": "bce2aaada2690e9cc7e129d8928cb67d691da4ee4b4a8841d34bab5990e4f129"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\test_third_projection_graph.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\missing_id.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-expanded-regression-37\\feed",
+        "--batch",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\ffn-batch-candidate-r2",
+        "37"
+      ],
+      "exit_code": 1,
+      "log": "missing_id.log",
+      "expected_rejection": true,
+      "model_sha256": "7514a721904b7956c8eb300832fcf65f130ea1576699ca3499985570f194ab59"
+    }
+  ],
+  "inputs_sha256": {
+    "D:/Github_Project/ASR_Accelerator/ps/ort_custom_op/fixed_projection_op.cc": "2878d05f937b50b7b7953dfc0e870db3a89495b5b31ae4ee5ba178d82b03ede5",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/job_planner.cc": "26babbb05b8027c4ec9bea5a12fb1f2889129d48fd8a9265f0c08b33f9ddf5a0",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/host_projection_backend.cc": "1fc93c17d13739885bceb9ec5869f6cc5c2a4ebaa1392ca44d796e9d93e8e659",
+    "D:/Github_Project/ASR_Accelerator/tests/ps_only/runtime/custom_op/test_third_projection_graph.cc": "e26613a87419fcb9ee31db99ea1d03a7505a496907ad8d2f1aac9b6b4d48ed93",
+    "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/model.ffn_batch_test_hal.onnx": "e84cc28c990fc67f6730476072fbb52bb9719db0bc1c8ef53aa21958a8b88468",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/session_inputs.npz": "2248946862108bf1be0c181b7adb4c1fc8da0800b3a75752b84b98a97890deca",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p1/input_packets.bin": "7faca77e7cb3ae8b83b173efa925e85d5a375dbe58f5931505dff2a9e9763d4a",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p2/input_packets.bin": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p3/input_packets.bin": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p4/input_packets.bin": "66d86ddbce41149eb9a25bd14bc3a5bb5fbf43253f5ca88aaf663c2aa59e64d6",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p5/input_packets.bin": "68808d7589eeb009d4792a528f6c6f29003977ce3a29fe8fff02daaae0cbb2da",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p6/input_packets.bin": "4c0ab5f4660afd27d05f0e4b0a58ef0eaee3ec2050dc795f51b71b1e02686562",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p7/input_packets.bin": "0c6f400346c6384de345659d2a4ce4f4685c60ae9040514cc627d7d2956ec31d",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p8/input_packets.bin": "c0aa329099fb9ef790b532c555463f73d4c87805093d6e5d4d3e7f3b5dd893e1",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p9/input_packets.bin": "9d7f9af2955c7a7490ef2e38c90a2839c110135b60072b55cc2b0f6fae7b40e5",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p10/input_packets.bin": "463f9fb581e93793fb48bda7596c496dfb03274c5376b310b4caedef2fb5af96",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p11/input_packets.bin": "25b6e16c826c754cb699684cb9587f273a66fa5c23fea34711ad7b222cc0cba6",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p12/input_packets.bin": "16038e57ec004af3f503ef58a26d1964d92e858f7fee43231345714ae4b020ba",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p13/input_packets.bin": "172e7292474a45df5c8c33c31bd5097d3aad003b529d36d8f7fdda92199869b0",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p14/input_packets.bin": "93f477fbd1069650f45b442c91159c4f51bd4fc1881eadff040a57cba8d80db3",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p15/input_packets.bin": "301ae9a7621acf66d87f92a230b60a5b21472871c76c83bbc5c1e9d9f155333f",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p16/input_packets.bin": "cc17e8dd5b8930c24a733102267bc428000d7cc02928b6cc4ac488045288063b",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p17/input_packets.bin": "134e595bf0640362edbcbfc39755f7ba11fce91f5c2807f34870273a67d224ff",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p18/input_packets.bin": "19d689a2a7318b6819aa1d080d58134a81607f38f99807d4c50e7f3c28a8ff20",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p19/input_packets.bin": "a05c39452db3dba3ea2c79700ca18dcd5a8d542e49dc34b6756519c48d87f886",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p20/input_packets.bin": "f3ea46c865a100b49da27ac629ed3c52f772fc282e4cb006b984a3717f2b59b3",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p21/input_packets.bin": "ee78aa8763a1758e96bfd321fe2e6308963661124913d70f1778bb826d484680",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p22/input_packets.bin": "b4fece8d88e14d389dcbbf31e0bc2623f9cb8eefe8a603c662059d8140fa4f45",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p23/input_packets.bin": "33115d694ba8e496ee6763d2776a25314b30829dcafacacf4be15dfe1933a411",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p24/input_packets.bin": "ca651463e4d8ff3c104bcab41a3f722dd98cb2d7fa577ea852212fa73ae1cb0e",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p25/input_packets.bin": "854f9730cccfe5fed4a2f6b574fefee21f2c3b0f5e34a2ee17336a2cebdc139f",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p26/input_packets.bin": "fae8df6b87d6d75971f3448399dfed1ea5796ee4d417f2c923b36d6838a1ffce",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p27/input_packets.bin": "fbc1d6fabb404bdcc7ffb722f3fbc3845ab9398866a585019245b65a3ca5b8fe",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p28/input_packets.bin": "241292fce33e916180901f82f1483d21bf6aa0db6fd2a47ab073a93fd3bc4263",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p29/input_packets.bin": "823f3cbe2a43369410c64b29813cf992d7b8607a339ef5bd607b65d2df716d0f",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p30/input_packets.bin": "f4617635b3aeab8e4fec302d2442b8adfe30d88e1dc44d1a3460c258e80f3162",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p31/input_packets.bin": "c6670a881f0e4016abd2dc40b54e35de2ac6a14c303293b72ecea248076198db",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p32/input_packets.bin": "1dcbf011c0123538158236621ae4b7c7767a3556584853250f98520e9d96fd25",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p33/input_packets.bin": "310f2664b5dbec40da3cb790d692171c595631725418caf6ab08681160600a49",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p34/input_packets.bin": "9624b081988fd277c8366574e8987cd760355d631bf7f8e1fbd5e32cafd40545",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p35/input_packets.bin": "19ea83334ac37f7e4ef398fd1b2626595d95bfdcefd835f69621ee6dd762abdb",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p36/input_packets.bin": "eccd6f128ff8f72a1fe80ee62034cf145f91ab7873a744a5c0f34310a145ac4e",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/p37/input_packets.bin": "7efac90648a641159ddd68c56fc0312cea7ef307ec28e9a381cfd311024e530d",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/generated/ffn_batch_codecs.inc": "520d28d26b35bd9e8d921ba800d2e10017c87e9bc36955bfe4a70bab69b6347e",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/generated/ffn_batch_profiles.inc": "042d5969a177d05bef04b54d330b67f6df04d07ac5cc0ecdbb66c7e017082849",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/generated/ffn_batch_shapes.inc": "700e5adc5bcd6dc07cd5f10d6d4a4706daa7fe262a148bedbbe1cbfa1e31dd3a",
+    "D:/Github_Project/ASR_Accelerator/build/tests/ffn-batch-candidate-r2/manifest.json": "911ee72243606b2c3542f74b2018d118022406638478d8be034d874ec5d4c7f4",
+    "D:/Github_Project/ASR_Accelerator/model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "D:/Github_Project/ASR_Accelerator/ps/ort_custom_op/fixed_projection_op.h": "d544c0385b65addbc3ef09ed9dfe7454d575dad7dcf647eaf161647c6c51d415",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/job_planner.h": "822f7dddf6590018d6b23de420f0e28d154434d13660598d00d6ed3768d7ef43",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/host_projection_backend.h": "860f680de5d93561458ec94ea7ef1e7436da0e3cbf66185df081a1001faeb906",
+    "D:/Github_Project/ASR_Accelerator/ps/include/asr_fixed_projection_backend.h": "b399a5998ce32a7ed3a1db20a88be08f89885a97213bfd59c317978d9c573cc8",
+    "D:/Github_Project/ASR_Accelerator/scripts/model_preparation/generate_hal_projection_tables.py": "ce43d294b9addf26197ba61e09886c2305ae474ff67e4f80650e51ccdceb35ec",
+    "D:/Github_Project/ASR_Accelerator/scripts/verification/run_third_projection_graph.py": "c547d66593553c84514c84119f3fbbd759a78e475899a39a4de8bac04790f43d",
+    "D:/Github_Project/ASR_Accelerator/build/host/p1_003_downloads/onnxruntime-win-x64-MD-Release-1.24.4/lib/onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "D:/Github_Project/ASR_Accelerator/build/host/p1_003_downloads/onnxruntime-win-x64-MD-Release-1.24.4/lib/onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+  },
+  "status": "PASS",
+  "outputs_sha256": {
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixed_projection_op_shapes.inc": "7f88e0f3c0fc2e91e2020ea7c39a51e38d259156410652a31c3100e4be8c4668",
+    "fixed_projection_op_shapes.inc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hal_projection_tables.inc": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27",
+    "hal_projection_tables.inc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host_projection_codec.inc": "d823664d6631202cffd9ea34bba2009288a7dccce10ac9507aadea3621184bec",
+    "host_projection_codec.inc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "missing_id.log": "22fbe53cdad5f05a9ba01cf918dfc6e4ca8d85f796dd21d924ba99c4e405b360",
+    "out_of_range_id.log": "24736e3a7c2429a8fb1728b646bc41860d2488d76b8241f178e8ab472267ffdf",
+    "same_shape_wrong_id.log": "572fe375827fc4e0ae65fee5548f0d02dfa94cedbf064ae8b220bfbb714dc282",
+    "test.log": "669ad2e10f5d57d56e5288ed11da5d75dffc6ec45eac2eb6d2c66eb04173054a",
+    "wrong_weight.log": "75fc3e7a0f76690155820fbf94577e6475ed4afd336a759ce2a55ca776d96c8f"
+  }
+}

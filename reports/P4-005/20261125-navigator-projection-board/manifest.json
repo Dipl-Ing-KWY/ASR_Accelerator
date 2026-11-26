@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-25",
+  "board": "Navigator XC7Z020 ARMv7, kernel 6.12.40-xilinx-g31626ef92ff1",
+  "deployable": false,
+  "scope": "fixed two work-zero FPGA board replay and recovery",
+  "evidence_sha256": {
+    "raw/program.log": "95eab21c5542b5f8340115862af40176c2d8eef3f5b4222badbd478855d2805a",
+    "raw/run.log": "a8e0b34a46edb5b212b39f2575451d47c4972329bc33c384b8b4c14c22ab6640",
+    "raw/dt-trace-fix-build.log": "20483f219457268917d25fa478c169c6c3d531d477a0e7ead3ed0a07e6f36029",
+    "raw/replay-native02.log": "2a9da9b8c24c33130ab8e0bdc59e8c8e6b0a7dd1aedd2e8841c3b4f216068e81",
+    "raw/native02/terminal.log": "d5b8f3943aa92018cad7a934c99c509c87f746c81a3394abf9b1aed5863873e4",
+    "raw/native02/trace.log": "82d66aa02a3998362f4b6a8b35c9b01373a7177bc1b72abdf80796a8cb3ef0a5",
+    "raw/native02/host-oracle2.log": "865e3791085e3e4ff3af7886f146cb4c2ca9c0a7bee0c811027a114c03410e19",
+    "raw/native02-cleanup.log": "f84c263f4094cb446c84776a4f91ac981011329a1b4c6fb879c829d8c98eb322",
+    "raw/native02/package_identity.txt": "e4c71a103652da5761b0160e672292d2132c143b25c0d2802c11ae766b3b0d71",
+    "raw/native02/work-times.json": "28e83677f219b0f45335d5f089980e081c1305bf8a8a356154b0a78548646fe8"
+  },
+  "source_sha256": {
+    "tests/dma/board/check_p4_005_projection_replay.awk": "92bc283f7437ede5d145f6b01b336d22d5c9398458f1c006ea21fec4c9a40527"
+  },
+  "artifact_sha256": {
+    "build/board/p4-005-live01/asr_projection_replay.ko": "4c4016c6e4d38b8862f5effb750163ebf9e53a1bd12e03b9122503b1247c084c",
+    "artifacts/p4-005-navigator-projection-replay-20261125/firmware/asr/asr-p4005-projection.bin": "f7da3314ebf0fb39c62cbd718aac23fa6350071900f1ec99bd676f8916a101eb"
+  },
+  "execution_notes": [
+    "native run 01 numerically passed and emitted real Linux compatibility scores; AWK rejected noncanonical DT booleans",
+    "native run 02 emitted normalized booleans; target and host oracles passed; module unloaded"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-25",
+  "scope": "P6-002 packed weight template, ARM32 XC7Z020 paced PCM; deployable=false",
+  "base_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "requirements": [
+    "M04-FR-002",
+    "M04-FR-003",
+    "M05-FR-001"
+  ],
+  "submodules": [
+    "M4.S05",
+    "M5.S04"
+  ],
+  "tests": {
+    "T-RUNTIME-01 host ORT 1.24.4 and same-session weight mutation": "PASS",
+    "T-DMA-01 host independent packet byte reference and hardware job completion": "PASS",
+    "T-E2E-01 paced PCM board profiling pair and latency control pair": "PASS",
+    "long physical microphone capture and HYBRID concurrency": "NOT_RUN"
+  },
+  "ort_intraop_threads": 2,
+  "locked_inputs": {
+    "pcm32le": "638c4e0da29fdb68b4acf4a89cf2fcb8cf6f823d9e0b567c33bedec103793607",
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "model.offline.onnx": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6",
+    "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+    "asr-navigator-joint-probe.bin": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "p4_005_projection_full_replay_v1.bin": "7b4e0a0ad7f684c224a76491d2f99d2a689c3b489a4c46866f69e96875c1a963"
+  },
+  "generated_schedule_sha256": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27",
+  "spec_sha256": {
+    "docs/spec/00_INTERFACE_CONTRACT.md": "fdd2bb210c6e7ee5cb9081c3e3dd59ecd789882e6e45bd4d9b6deef06523c936",
+    "docs/spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md": "da174f85d359db1a9422b0501759dbd835e61e38a0d745befe3e09ef07e225f8",
+    "docs/spec/implementation/M5_P3_002_HAL_STAGING.md": "a4f1a01d8533886abc816d95a2da387d517b70e95a3456eafb49364808ddccb1"
+  },
+  "source_sha256": {
+    "ps/ort_custom_op/fixed_projection_op.cc": "b4a8b1ef026c697c789b781584176bcf15f2f338b142e69a2cf885c8ed39b688",
+    "ps/pl_hal/job_planner.cc": "f63c03fd7e7d9621da5b7aa6c42cb9a1279c05746414eaab41efe81825645527",
+    "ps/pl_hal/job_planner.h": "e7f46a1b8f69094d3d3473fab6577c346d0640c1f8e789d9261432a1b8431964",
+    "scripts/build/build_p6_002_navigator_runtime.ps1": "2b4057e2fad255b86010f975b950ff77b0792caa6a5373a030a58e1704f16b9e",
+    "scripts/verification/run_p6_002_prepared_job_reuse.py": "8c73dda37a2e7fc577eb7438936ae5a38e496dbd396d1c93cf490d91d9746520",
+    "tests/dma/mock/test_hal_prepared_job_reuse.cc": "ed8c8ec2e3d51e308044aa7bd6f67420f5318277ebd3e43fa326a1296bd5a74a",
+    "tests/ps_only/runtime/custom_op/test_fixed_projection_backend.cc": "61fc36737fc5990e8a37dfd95eae3775d2a400da9a17fa8e85d48c4c29f8c686",
+    "tests/dma/board/check_p6_002_hybrid_prepack.py": "cd8ae32fcd0ad6cdff1add5000e3e8a88ec98d27386a054a44027cd21d82c6c2",
+    "tests/dma/board/check_p6_002_hybrid_profile.py": "101b4e0c2af2a0d50c3e7b6a13b30e8be25aebe6baded350469bdc7f19d118cb",
+    "tests/dma/board/check_p6_002_hybrid_comparison.py": "5bf4054118c9740ca59ad01af11faadace5313a6de3d2c4c9f1317faf737e352",
+    "tests/dma/board/run_p6_002_hybrid_comparison.sh": "ae79037154d65e15d70ac1e930973640beacde83ef821b6cbb720bab923b92d5"
+  },
+  "artifact_sha256": {
+    "build/arm/p6002-hybrid-prepack01/asr-sherpa-hybrid": "dec8fb9ba80033f712cde0b5eebc53f15648968aab451e543f14566400c4baf6",
+    "build/arm/p6002-hybrid-prepack01/mic-live-stream": "62ce620edc5614d67cb3869f18986e5619cf806d867fc5dc4e9ec9280ee7f1f8",
+    "build/board/p6002-prof-optimized02/asr_projection_exec.ko": "d950d4831513681e7f9945b1ef3dd0303a3b99358f065603d1912511a371328b"
+  },
+  "evidence_sha256": {
+    "raw/arm-build.log": "11021b4a4ece7d93ce445a031ac4243289bc25f772bc21cf71c26a876e2a79aa",
+    "raw/SHA256SUMS": "c92766da2daed2e8766ac079457cfaeb84f258c3c386011d28ad4884c665f922",
+    "raw/stage.log": "d50325cafdddaac3e4adfde43504337ee6e27fec8887fd8d048d65b438f0c522",
+    "raw/pack-analysis.json": "96ebe99bf47dc694e2cf7926a242ba7afd0e5db68ed6b10434e4db9768d9d0e5",
+    "raw/final-analysis.json": "a9a9e605819ea69e503e7591e1741077efca62515a05472ad08f8cadb65bee02",
+    "raw/host/hal-result.json": "c445775421584e8ccbe0f60b492493be811a2f488eb354f00b0c9e3b963b4bc5",
+    "raw/host/ort-result.json": "7c8f80085e5d94c7e9975afb34978b516285bb8b014f1028f40c83f4cfa4b431",
+    "raw/host/ort-test.log": "ca18b2586ce8aaddd70fdc7f6d9aba7f6124f9f35fdb8cc5acd2f2ac534f22d6",
+    "raw/host/hal-fixture-retry.log": "045989298d3a1dd02a23c3de6c2694597c94226beb9277777d681b8f85647a01",
+    "raw/legacy/benchmark.log": "2a86d7a08fcd0a23bd04036777596232dac9437f46a4e48331fbb52f3c401c63",
+    "raw/legacy/poststate.log": "0deac381fd8d9ae5271296bd75d7f98a1f63a22fac6db72603f135669323f68c",
+    "raw/legacy/evidence.tgz": "3ae9c88cd86817968d8ece39e4c7867316d343ea4fccae97d00ed498af46461b",
+    "raw/legacy/target/cpu/results.jsonl": "b37793b2e56a657feb8e2d29165ab6db5e1f1c82e98636aac35dfd2c3286227f",
+    "raw/legacy/target/hybrid/results.jsonl": "13b19c57695174aae3a0c0833eb68f50362e3843f9659c43e08ceaf42409aa8d",
+    "raw/legacy/target/hybrid/kernel.log": "a683f82f38715fd06ff542fee3c448917cbb02bab9145859826bda0c55f25ecc",
+    "raw/legacy/target/hybrid/irq-before.txt": "bf398ce244fed435ace6538b7332011aa994717b1e9c857c7214effddca44802",
+    "raw/legacy/target/hybrid/irq-after.txt": "446b07db6122006e83e2c5b929f937131b14b66b762091f779181ae40e90890c",
+    "raw/cached/benchmark.log": "2a86d7a08fcd0a23bd04036777596232dac9437f46a4e48331fbb52f3c401c63",
+    "raw/cached/poststate.log": "6cbf9a458c9f6d27ae5fe8f480ffa87495ebdb6f3b7f9b48ba03ad39a0597175",
+    "raw/cached/evidence.tgz": "b06a20de675aca9aeed8a727536334eb2f0466dc9ce43b91b021d89379dc3222",
+    "raw/cached/target/cpu/results.jsonl": "16b6ca55d4af25047b1716c18825280368b8605a3815e11b1357dd571541f076",
+    "raw/cached/target/hybrid/results.jsonl": "b5c94d6fac0222aade9b6b52266ac2585000689198245df7880453c5c50751c0",
+    "raw/cached/target/hybrid/kernel.log": "b590e7847c724b5318f4ca0d2bc48cd74079af10aa954001b13ee21220917b12",
+    "raw/cached/target/hybrid/irq-before.txt": "16902103de5bf879de242996ae6f37573b08c6839a2d1e8a4fdd4c50a35d475a",
+    "raw/cached/target/hybrid/irq-after.txt": "8c65ea3e4472c4a79026fc8d61a5180d7df854199dab43fdfaeb3f2a033301d9",
+    "raw/control-legacy/benchmark.log": "2a86d7a08fcd0a23bd04036777596232dac9437f46a4e48331fbb52f3c401c63",
+    "raw/control-legacy/poststate.log": "ae3ca7f5472dc9aefd71a5059a2c919d38da470c872d4b8a31a9ae2ad685f166",
+    "raw/control-legacy/evidence.tgz": "ab0fe7de8782effe12b72fe1309faf280af022970847bea8360b0642569ad759",
+    "raw/control-legacy/target/cpu/results.jsonl": "f4af1662afa824b0efb1c9cef54daf134dc377d3a93e5bd01b01b02ca039b4ef",
+    "raw/control-legacy/target/hybrid/results.jsonl": "f2a7944b186c3bf5f831b770a98ce6e34e81febcfeccfd3bf67f7469bca22e04",
+    "raw/control-legacy/target/hybrid/kernel.log": "9eacc1aa54f61acf390f84584da8a403a6e83008bd44c99539f156d200cdd741",
+    "raw/control-legacy/target/hybrid/irq-before.txt": "57f18440d081e601a2292004ad426e8ddee57c428e331b079704117ba548c852",
+    "raw/control-legacy/target/hybrid/irq-after.txt": "433259ffe73f7f603f7a033a46e68108162c32e09aca89b8713f8d8032bb5ede",
+    "raw/control-cached/benchmark.log": "2a86d7a08fcd0a23bd04036777596232dac9437f46a4e48331fbb52f3c401c63",
+    "raw/control-cached/poststate.log": "c466ea70bc0e54fb87833b8107673fb3e6f8d5f323577dbd4d57a9a686595ba8",
+    "raw/control-cached/evidence.tgz": "e2e2cd8e353689f31e7c331b9b76895e3f2c36b04aeef2747c8575df68642614",
+    "raw/control-cached/target/cpu/results.jsonl": "c8e815caa3e67e41592bb03d6bbf766d51af9528ea1bc8d32edd392b62f2488f",
+    "raw/control-cached/target/hybrid/results.jsonl": "4ee107d2b29537d2e1838d84aca77fba919228695ce037e97efd26e91bd77105",
+    "raw/control-cached/target/hybrid/kernel.log": "fa9d7daea267364c1b7cebbaba66c510e01cff33adfd10f2d79340f00372c0ea",
+    "raw/control-cached/target/hybrid/irq-before.txt": "f125da45fb1e9152aa907cd4f9e5af33b21d789cc912a6a36c95278f7686c8df",
+    "raw/control-cached/target/hybrid/irq-after.txt": "cc342915408006fa9e967a249ac3540f7de33d7f252cc959f95da48c26ab6f5c"
+  },
+  "commands_exit_0": [
+    "scripts/build/build_p6_002_navigator_runtime.ps1 -RunId p6002-hybrid-prepack01",
+    "python scripts/verification/run_p6_002_prepared_job_reuse.py --output-dir build/tests/p6_002_reuse/run-7 --build-dir build/tests/p6_002_reuse/build-7 --cxx <locked LLVM MinGW clang++>",
+    "ASR_PROFILE_PROJECTION=1 python scripts/verification/run_p5_001_fixed_projection_backend.py --output-dir build/tests/p6_002_reuse/ort-profile-run-1 --ort-sdk <locked Windows ORT 1.24.4> --cxx <locked LLVM MinGW clang++>",
+    "ASR_PROJECTION_LEGACY_PACK=1 ASR_PROFILE_PROJECTION=1 sh /tmp/asr_p6002_prepack01/run_p6_002_hybrid_comparison.sh /tmp/asr_p6002_prepack_legacy 2",
+    "ASR_PROJECTION_LEGACY_PACK=0 ASR_PROFILE_PROJECTION=1 sh /tmp/asr_p6002_prepack01/run_p6_002_hybrid_comparison.sh /tmp/asr_p6002_prepack_cached 2",
+    "unset ASR_PROFILE_PROJECTION; ASR_PROJECTION_LEGACY_PACK=1 sh /tmp/asr_p6002_prepack01/run_p6_002_hybrid_comparison.sh /tmp/asr_p6002_prepack_control_legacy 2",
+    "unset ASR_PROFILE_PROJECTION; ASR_PROJECTION_LEGACY_PACK=0 sh /tmp/asr_p6002_prepack01/run_p6_002_hybrid_comparison.sh /tmp/asr_p6002_prepack_control_cached 2",
+    "python tests/dma/board/check_p6_002_hybrid_prepack.py reports\\P6-002\\20261125-navigator-hybrid-prepack/raw/legacy/target reports\\P6-002\\20261125-navigator-hybrid-prepack/raw/cached/target --control-legacy reports\\P6-002\\20261125-navigator-hybrid-prepack/raw/control-legacy/target --control-cached reports\\P6-002\\20261125-navigator-hybrid-prepack/raw/control-cached/target",
+    "python -m unittest discover -s tests/dma/board -p test_*.py"
+  ]
+}

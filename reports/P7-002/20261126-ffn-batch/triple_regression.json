@@ -1,0 +1,134 @@
+{
+  "deployable": false,
+  "board_test": "NOT_RUN",
+  "steps": [
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\hal_projection_tables.inc"
+      ],
+      "exit_code": 0,
+      "log": "hal_projection_tables.inc.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--codec",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\host_projection_codec.inc"
+      ],
+      "exit_code": 0,
+      "log": "host_projection_codec.inc.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--adapter",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\fixed_projection_op_shapes.inc"
+      ],
+      "exit_code": 0,
+      "log": "fixed_projection_op_shapes.inc.log"
+    },
+    {
+      "command": [
+        "build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-isystem",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\ort_custom_op",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\ort_custom_op\\fixed_projection_op.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal\\job_planner.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\pl_hal\\host_projection_backend.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\runtime\\custom_op\\test_third_projection_graph.cc",
+        "-static",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime.lib",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\test_third_projection_graph.exe"
+      ],
+      "exit_code": 0,
+      "log": "compile.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\test_third_projection_graph.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\third_projection_generator_run5\\model.third_test_hal.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\feed",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\third_projection_generator_run5\\ffn3_next\\input_packets.bin",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\input_packets.bin"
+      ],
+      "exit_code": 0,
+      "log": "test.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\test_third_projection_graph.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\wrong_weight.onnx",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-ffn-batch-triple-regression-final\\feed",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\third_projection_generator_run5\\ffn3_next\\input_packets.bin",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\input_packets.bin"
+      ],
+      "exit_code": 1,
+      "log": "wrong_weight.log",
+      "expected_rejection": true,
+      "model_sha256": "1ed75ba9c6756e69fbe68569c64fad8fa2b93cf3c6630cdf97808172a2d89502"
+    }
+  ],
+  "inputs_sha256": {
+    "D:/Github_Project/ASR_Accelerator/ps/ort_custom_op/fixed_projection_op.cc": "2878d05f937b50b7b7953dfc0e870db3a89495b5b31ae4ee5ba178d82b03ede5",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/job_planner.cc": "26babbb05b8027c4ec9bea5a12fb1f2889129d48fd8a9265f0c08b33f9ddf5a0",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/host_projection_backend.cc": "1fc93c17d13739885bceb9ec5869f6cc5c2a4ebaa1392ca44d796e9d93e8e659",
+    "D:/Github_Project/ASR_Accelerator/tests/ps_only/runtime/custom_op/test_third_projection_graph.cc": "71a148792a8892b237d6711f31a4f80aec1e99f326226c7ea23f0f0731f7f198",
+    "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "D:/Github_Project/ASR_Accelerator/build/tests/third_projection_generator_run5/model.third_test_hal.onnx": "dbb599c857cd92e3ce5b41b30cd65df116d9453a804f264f23785681ffa7e7d1",
+    "D:/Github_Project/ASR_Accelerator/build/tests/third_projection_generator_run5/session_inputs.npz": "2248946862108bf1be0c181b7adb4c1fc8da0800b3a75752b84b98a97890deca",
+    "D:/Github_Project/ASR_Accelerator/build/tests/third_projection_generator_run5/ffn3_next/input_packets.bin": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66",
+    "D:/Github_Project/ASR_Accelerator/model/prepared/20261123-navigator-8x8-reference/ffn3/input_packets.bin": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+    "D:/Github_Project/ASR_Accelerator/build/tests/third_projection_generator_run5/manifest.json": "67ff8b1323359919c0690ad3439bcc6a09515709490596a1657d5fe28028d184",
+    "D:/Github_Project/ASR_Accelerator/model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "D:/Github_Project/ASR_Accelerator/ps/ort_custom_op/fixed_projection_op.h": "d544c0385b65addbc3ef09ed9dfe7454d575dad7dcf647eaf161647c6c51d415",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/job_planner.h": "822f7dddf6590018d6b23de420f0e28d154434d13660598d00d6ed3768d7ef43",
+    "D:/Github_Project/ASR_Accelerator/ps/pl_hal/host_projection_backend.h": "860f680de5d93561458ec94ea7ef1e7436da0e3cbf66185df081a1001faeb906",
+    "D:/Github_Project/ASR_Accelerator/ps/include/asr_fixed_projection_backend.h": "b399a5998ce32a7ed3a1db20a88be08f89885a97213bfd59c317978d9c573cc8",
+    "D:/Github_Project/ASR_Accelerator/scripts/model_preparation/generate_hal_projection_tables.py": "ce43d294b9addf26197ba61e09886c2305ae474ff67e4f80650e51ccdceb35ec",
+    "D:/Github_Project/ASR_Accelerator/scripts/verification/run_third_projection_graph.py": "926eec7d1f1df42eb8a6573c6dffe600cf4e22bb1e74bd683a8cf5fd931570e1",
+    "D:/Github_Project/ASR_Accelerator/build/host/p1_003_downloads/onnxruntime-win-x64-MD-Release-1.24.4/lib/onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "D:/Github_Project/ASR_Accelerator/build/host/p1_003_downloads/onnxruntime-win-x64-MD-Release-1.24.4/lib/onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+  },
+  "status": "PASS",
+  "outputs_sha256": {
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixed_projection_op_shapes.inc": "7f88e0f3c0fc2e91e2020ea7c39a51e38d259156410652a31c3100e4be8c4668",
+    "fixed_projection_op_shapes.inc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hal_projection_tables.inc": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27",
+    "hal_projection_tables.inc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host_projection_codec.inc": "d823664d6631202cffd9ea34bba2009288a7dccce10ac9507aadea3621184bec",
+    "host_projection_codec.inc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.log": "5a87d6791a57304124d68871931db79d7c9eb3c34d0beaeb54642978966d4cb4",
+    "wrong_weight.log": "8a7306eafa046470ef55ac16bead0b659564b6942b06d219c667eefdeecdcb55"
+  }
+}

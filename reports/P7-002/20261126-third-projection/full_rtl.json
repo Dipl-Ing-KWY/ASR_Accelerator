@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "deployable": false,
+  "board_test": "NOT_RUN",
+  "simulator": "Vivado Simulator 2025.2",
+  "work_count_block3": 96,
+  "work_count_block2": 1,
+  "candidate_int32_checked": 6144,
+  "checked": "AXI-Lite selection, TX accepted bytes, RX bit-for-bit output and TLAST, DONE status/IRQ, repeated work advance",
+  "fixture_sha256": {
+    "build/tests/third_projection_generator_run5/manifest.json": "67ff8b1323359919c0690ad3439bcc6a09515709490596a1657d5fe28028d184",
+    "build/tests/20261126-third-projection-xsim-full-r2/packet.hex": "52da480e216c38c7c87d0f2d04f3e21b760540337c0bc9e697c19150c8d31358",
+    "build/tests/20261126-third-projection-xsim-full-r2/gold.hex": "73952495c9ecd1189e2435663a06dd455d27fe0c098d78aaad5b7f160aeed739",
+    "build/tests/20261126-third-projection-xsim-full-r2/cases.txt": "06d4b302f1d691a70d6a633821fef38258bac9d6f56f086f89d075c002296807"
+  },
+  "source_sha256": {
+    "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv": "03407234b1ed8da22723826155cc926580309c427a921d61863ec37f649c4936",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-third-projection-xsim-full-r2\\generated\\m6_control_params_pkg.sv": "a17c34cd0e1a72ab9ee20a0bc04e3f323fb0efdca64f2b13a0b181138050d746",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv": "86ab60eecd38f7ba72e917d40a4ab07f31696587d96959bb4bcebad70bef70ad",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv": "c8563295ba36a9f67c57da36b2d76a2af11bb9d149edb5e2d79b454df9f4ee8d",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv": "0e8eaedb378bc189296766371c9e07e2acd692366f8f17edfe6a039576bbf47f",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\result_store.sv": "af70aaa1cd5e7f9b457d6ed0bf12ae3211f2fdd0173b5fda09f4d3e718643585",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\axis_tx_packer.sv": "b3c76bd2133d3b9e50e8d3039083951f8281d7c97624cf70ed3c5d763c509f1c",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_work.sv": "f096a6d0cf3eaf1890fb0c38abaf7dd445b8ae5e8992a2dc72a3f36a6162f4d4",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv": "cb681bd8e4aafee7fd17283f6a272784ab999656ffce2910dfef3787583c7d03",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv": "a2d659282b2ba876bf4b8793686aeeb810692ed719e982ddd322e712d1ca9579",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\navigator_projection_core.sv": "7e842a23339eb2b51ebe36e978146360974db23d0c76a283f5116cdb166f328f",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261126-third-projection-xsim-full-r2\\tb_third_projection.sv": "5476fb618fcf6d4e769ba1c469c95e188fe9490fcce0996e515d923ba785fafe"
+  },
+  "archived_sha256": {
+    "raw/xsim/args.txt": "6b0ab41a7124b1ccb69718e82cb1b7986b8c05b80e8a54ccbf85836c1f9cee26",
+    "raw/xsim/cases.txt": "06d4b302f1d691a70d6a633821fef38258bac9d6f56f086f89d075c002296807",
+    "raw/xsim/compile.log": "02cf0d14e9663e8d5fc03ea2e3432a6a8cd7b9415eecb58b8d23c77b2a3033eb",
+    "raw/xsim/control_profile.json": "bcb7b6b7cfc378089d4d4ea82bf88417c98b8ca3325774233cb62a9c99cfa668",
+    "raw/xsim/elaborate.log": "61a81c2fefadfcb5bb407ce861fac045c61f469b4628f6d454baf7526267ceb3",
+    "raw/xsim/m6_control_params_pkg.sv": "a17c34cd0e1a72ab9ee20a0bc04e3f323fb0efdca64f2b13a0b181138050d746",
+    "raw/xsim/rtl_sources.json": "346133af1d07a78fbfd0554d4fd737057dd781e6934cbedc41aecdd15042418b",
+    "raw/xsim/simulation.log": "00a4f4d7b5cd1dac59da6eb0a076d4f2b42a622a383dfb670da5d3a0c92d3c2e",
+    "raw/xsim/tb_third_projection.sv": "5476fb618fcf6d4e769ba1c469c95e188fe9490fcce0996e515d923ba785fafe"
+  },
+  "steps": [
+    {
+      "command": "generate_projection_control_profile.py --bundle <legacy> --third-candidate <run5> --output control_profile.json",
+      "exit_code": 0
+    },
+    {
+      "command": "generate_m6_control_profile.py --profile control_profile.json --output-dir generated",
+      "exit_code": 0
+    },
+    {
+      "command": "xvlog -sv <source_sha256 files in manifest order>",
+      "exit_code": 0
+    },
+    {
+      "command": "xelab --timescale 1ns/1ps tb_third_projection -s third_full",
+      "exit_code": 0
+    },
+    {
+      "command": "xsim --file args.txt",
+      "exit_code": 0
+    }
+  ]
+}

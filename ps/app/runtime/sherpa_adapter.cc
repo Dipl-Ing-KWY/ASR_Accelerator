@@ -4,7 +4,10 @@
 #include "sherpa-onnx/csrc/online-stream.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <limits>
 #include <stdexcept>
 #include <utility>
@@ -35,6 +38,14 @@ class SherpaBackend final : public InferenceBackend {
         config.model_config.tokens = tokens_path_;
         config.model_config.provider_config.provider = "cpu";
         config.model_config.num_threads = 1;
+        if (std::getenv("ASR_PROFILE_STREAM")) {
+          if (const char* threads = std::getenv("ASR_CPU_BENCH_THREADS")) {
+            if (!std::strcmp(threads, "2")) config.model_config.num_threads = 2;
+            else if (std::strcmp(threads, "1")) return false;
+          }
+          std::fprintf(stderr, "ASR_ORT_CONFIG intra_op_threads=%d fixed_backend=%u\n",
+                       config.model_config.num_threads, projection_backend_ ? 1U : 0U);
+        }
         config.feat_config.sampling_rate = 16000;
         config.feat_config.feature_dim = 80;
         config.enable_endpoint = false;

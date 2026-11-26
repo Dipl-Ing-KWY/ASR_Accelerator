@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-25",
+  "base_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "board": "Navigator XC7Z020 ARMv7, Linux 6.12.40-xilinx-g31626ef92ff1",
+  "deployable": false,
+  "requirements": [
+    "M04-FR-001",
+    "M04-FR-002",
+    "M04-FR-003",
+    "M05-FR-001"
+  ],
+  "submodules": [
+    "M4.S05",
+    "M4.S06",
+    "M5.S04",
+    "M5.S05"
+  ],
+  "test_coverage": {
+    "T-E2E-01 paced PCM paired board subcase": "PASS",
+    "T-DMA-01 live projection arithmetic and completion subcase": "PASS",
+    "T-RUNTIME-01 absent device and wrong graph startup subcases": "PASS",
+    "host board checker fixtures (19)": "PASS",
+    "simultaneous physical microphone stream and HYBRID": "NOT_RUN",
+    "long-running stress and fault injection": "NOT_RUN"
+  },
+  "spec_sha256": {
+    "docs/spec/00_INTERFACE_CONTRACT.md": "fdd2bb210c6e7ee5cb9081c3e3dd59ecd789882e6e45bd4d9b6deef06523c936",
+    "docs/spec/04_ASR_RUNTIME.md": "9b7e64415ff486824afb8e3cb1b635b13cd5fd78303fc2f43b3d712f881de731",
+    "docs/spec/05_SHARED_MEMORY_DMA.md": "554001554f1e863e1a41f9892a518dacb51f512f6e583dcf829ec8b78bd444de",
+    "docs/spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md": "05c58a5dcab15d71e97eca2751125b443c5e175ceb0ed75677cff5ea92a3796f"
+  },
+  "source_sha256": {
+    "ps/app/audio/mic_live_cpu_only.cc": "124eeb67b33a9f57a8fd8383aab645d83b6c7a1adb713ff544db8aea56ed4c0a",
+    "ps/app/runtime/sherpa_adapter.cc": "731881bfe4793dc604b1ad3b5171613446a8f6da59d62de9f2146616021916f6",
+    "ps/app/runtime/sherpa_file_main.cc": "4651388c44ca97f064d757c51eff196f3fb7b1b43922c08e24b4df93222386d6",
+    "ps/driver/asr_m6_joint_probe.c": "71b4c7a08bec2a31e30a4eaa62a768137946fb1cedf42c16f079623c6ef054ab",
+    "ps/driver/asr_projection_exec.c": "67433fe0c1c34b5d68ad9082084b4f250de736a847f4e4812df92b37ffda6630",
+    "ps/include/asr_projection_exec_uapi.h": "deeefd24a27ffa775bd2207806a415b5f7870fbb745201210c324a46ff5698df",
+    "ps/pl_hal/linux_projection_backend.cc": "5a73fd6dfc4276e0611f69a37cd5f4bdbdd9d8a7a44eb75d054e94f928612807",
+    "ps/pl_hal/linux_projection_backend.h": "8910272216c4a8ac717091f5274b9e2d9919cb7f9ce1b6f77bb2df982de695e5",
+    "scripts/benchmark/run_p6_002_navigator_hybrid.ps1": "4b6e22876f3b92c12510c50109a179d37f1f15a905566c9e392810b96ea0bd34",
+    "scripts/benchmark/summarize_navigator_cpu_backlog.py": "3ca9be1e0734ca6eca7c0528e54f7a844884397aa2f9a4637d3af2915c691351",
+    "scripts/build/build_p6_002_navigator_runtime.ps1": "79a439c5c5a8430efda35b6a048680b9e72365060d7bada640eab61118ddfb68",
+    "scripts/build/build_p6_002_projection_exec.sh": "d55b4b5e4318fbb5333c4c188fab6980e8389d96408088c81c9ba76c1b5e6669",
+    "scripts/build/m4_sherpa_fixed_decode.cmake": "cee070465d0909909c2d076985d99ddeb49ab765476f599ff02118e6ef16ff95",
+    "tests/dma/board/check_p6_002_hybrid_comparison.py": "5bf4054118c9740ca59ad01af11faadace5313a6de3d2c4c9f1317faf737e352",
+    "tests/dma/board/p6_002_projection_exec_numeric.c": "5f1a96899aafe65fcb06965e75d7d785079b190b2573063f15d0a76fc773af6d",
+    "tests/dma/board/run_p6_002_hybrid_comparison.sh": "ae79037154d65e15d70ac1e930973640beacde83ef821b6cbb720bab923b92d5",
+    "tests/dma/board/test_check_p6_002_hybrid_comparison.py": "31c041d279adf467835908bc750cc820b7205db31c8b1efd1204b46a83264b5e"
+  },
+  "input_sha256": {
+    "pcm32le": "638c4e0da29fdb68b4acf4a89cf2fcb8cf6f823d9e0b567c33bedec103793607",
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "model.offline.onnx": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6",
+    "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+    "asr-navigator-joint-probe.bin": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "p4_005_projection_full_replay_v1.bin": "7b4e0a0ad7f684c224a76491d2f99d2a689c3b489a4c46866f69e96875c1a963"
+  },
+  "artifact_sha256": {
+    "build/board/p6002-exec-board03/asr_projection_exec.ko": "d614bcc5b23e326a3021642c9400a842e4f289f22b2fda8cf43bd43b078589f4",
+    "build/arm/p6002-hybrid-arm02/asr-sherpa-hybrid": "f0919ff0391466250a364fba598d02ef09315ceb7b93266de20911dbc33def7b",
+    "build/arm/p6002-hybrid-arm02/p6-002-projection-numeric-v2": "dfefe06330e4d93f0de19a43ada3665bf53dc02d9bc62363f7913e50a8ae2310",
+    "build/arm/p6002-hybrid-arm03/mic-live-stream": "62ce620edc5614d67cb3869f18986e5619cf806d867fc5dc4e9ec9280ee7f1f8"
+  },
+  "evidence_sha256": {
+    "raw/executor-quiet-kbuild.log": "dfbd92b0e9ee1a5d78dfc09d1520c6a189738b977154e3e52981eaf6d6bd6cca",
+    "raw/numeric-board-quiet.log": "129ad136b38dcfe9b6a788bfd7ded959669a0058094c7f239b41ed0f38b6e09d",
+    "raw/target-evidence.tgz": "551dc101ce01e89e938245d9b84eaafeca2c17e96b973c336f889c4320dbba5a",
+    "raw/paired02/build.log": "61cda235d252251d2f35114f0f4ccad52aefdfbf64dba23268f74b3d35972223",
+    "raw/paired02/target-stage.log": "eb4d82d2cfc93fbe79a1c99683594b438bf38b6ca8af9d38f0cdd321692c25c3",
+    "raw/paired02/benchmark-board.log": "2a86d7a08fcd0a23bd04036777596232dac9437f46a4e48331fbb52f3c401c63",
+    "raw/paired02/target-evidence.tgz": "9bd7a7db8bf56d22d1afea8527eecff6b7b4b37cbbcfec1dcc676cc9281ec97d",
+    "raw/paired02/poststate.log": "1217d25e8f26cdbeafb983105486a70029e490485a124e3a33c69312f4e5b95c",
+    "raw/paired02/comparison.json": "2050b2b819ced139a339741366125b73ac0eae9a09940b2d5e654c677912492c",
+    "raw/paired02/target/cpu/results.jsonl": "f8985729e126c30dda22490afd3881551feef9c56cba3eca518ac64eb232d4d8",
+    "raw/paired02/target/hybrid/results.jsonl": "544ec52d6a5bf03614a2a66c6916e7b6f25c51c72ec64ebc2919df5f22ecca83",
+    "raw/paired02/target/hybrid/kernel.log": "86cefc1784e714e14e06c37045519f517d95e18c9b17c2bf8979d0f4f17975ed",
+    "raw/paired02/target/hybrid/irq-before.txt": "93c6904d9a32db0433ec81c77bdd70d6ed78cabfae9498498a223cf161b93655",
+    "raw/paired02/target/hybrid/irq-after.txt": "f31a15bd3c53b60f6b9d024f8cfdbfafe2b448060a494deacf3f7dd85704d18c"
+  },
+  "commands": [
+    {
+      "command": "scripts/build/build_p6_002_navigator_runtime.ps1 -RunId p6002-hybrid-arm03",
+      "exit": 0
+    },
+    {
+      "command": "insmod asr_projection_exec.ko; ./p6-002-projection-numeric-v2 /lib/firmware/asr/p4_005_projection_full_replay_v1.bin; rmmod asr_projection_exec",
+      "exit": 0
+    },
+    {
+      "command": "sh /tmp/asr_p6002hy_runtime02/run_p6_002_hybrid_comparison.sh /tmp/asr_p6002hy_ab02 2",
+      "exit": 0
+    },
+    {
+      "command": "python tests/dma/board/check_p6_002_hybrid_comparison.py reports/P6-002/20261125-navigator-hybrid-ab/raw/paired02/target",
+      "exit": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests/dma/board -p test_*.py",
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Navigator V3.9 ES8388 interface (same pins as P2-001 diagnostic).
+set_property -dict {PACKAGE_PIN U18 IOSTANDARD LVCMOS33} [get_ports sys_clk]
+set_property -dict {PACKAGE_PIN E19 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports aud_mclk]
+set_property -dict {PACKAGE_PIN M18 IOSTANDARD LVCMOS33} [get_ports aud_bclk]
+set_property -dict {PACKAGE_PIN L20 IOSTANDARD LVCMOS33} [get_ports aud_lrc]
+set_property -dict {PACKAGE_PIN M17 IOSTANDARD LVCMOS33} [get_ports aud_adcdat]
+set_property -dict {PACKAGE_PIN E18 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports aud_scl]
+set_property -dict {PACKAGE_PIN F17 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports aud_sda]
+
+create_clock -name sys_clk -period 20.000 [get_ports sys_clk]
+create_clock -name adc_bclk -period 300.000 [get_ports aud_bclk]
+set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets adc_bclk_pad]
+set_input_delay -clock adc_bclk -clock_fall -max 40 [get_ports {aud_lrc aud_adcdat}]
+set_input_delay -clock adc_bclk -clock_fall -min -2 [get_ports {aud_lrc aud_adcdat}]
+set_clock_groups -asynchronous -group [get_clocks adc_bclk] -group [get_clocks -include_generated_clocks sys_clk]

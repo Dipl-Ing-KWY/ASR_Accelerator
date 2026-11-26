@@ -1,0 +1,106 @@
+{
+  "task_id": "P4-006",
+  "status": "PASS",
+  "deployable": false,
+  "manifest_sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+  "host": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "snapshot": {
+    "git_head": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+    "code": {
+      "D:/Github_Project/ASR_Accelerator/docs/spec/implementation/M8_16X16_ARRAY_CANDIDATE.md": "dff31cfdc2211ce48d5aa25220a656c4fab33c918f49337606fd81ca609a17ac",
+      "D:/Github_Project/ASR_Accelerator/docs/spec/implementation/M8_SYSTOLIC_PROTOTYPE.md": "a07db54447ca65356c59194710888167319ea34b18ca41481ee367420e09faa6",
+      "D:/Github_Project/ASR_Accelerator/docs/spec/implementation/M6_P4_004_PROJECTION_CORE.md": "94262395c258ab921d1df931167ec8c1d789a3984e6e120dcabadfedd2ffde1e",
+      "D:/Github_Project/ASR_Accelerator/docs/spec/implementation/M7_8X8_RESULT_TX.md": "5d2bbe4e532b8036b91002d67eaab512a14d6c4c8bbaf581e39988137a3989e0",
+      "D:/Github_Project/ASR_Accelerator/docs/verification/TEST_PLAN.md": "307f51a9a06a04499849dceb2d98248860187c22af0aa2f757728cf1c9bfb806",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/integration/navigator_projection_core.sv": "0972533cb100e47723175257a68f37c94df265134d126e2a4e9bdaf6a5ef9647",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/control/register_file.sv": "cb681bd8e4aafee7fd17283f6a272784ab999656ffce2910dfef3787583c7d03",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/control/control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/control/work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/control/work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/control/event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/control/accelerator_control_top.sv": "a2d659282b2ba876bf4b8793686aeeb810692ed719e982ddd322e712d1ca9579",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/dataflow/m7_projection_feed.sv": "481f547d3a0989180f4f1781539b769d517294e19a7d450b9f15a8206d158a91",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/dataflow/tile_ram.sv": "f4f7e872e52124438a3609623d7211f0f896c649b30dbe0738aba0fc078838f5",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/dataflow/operand_reader.sv": "5da8da0b40c3cd3a44a68529fe785eec785575926bf36a0733bcc4d364df1f18",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/dataflow/result_store.sv": "3bf6f9242b5b44805d09de517da7b125601105f8824d72424247678315a1eee4",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/dataflow/axis_tx_packer.sv": "55f316716e0f9a0469adadb23017bb15a009915bfdbe5cf783780c3a4f564aa0",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/dataflow/m7_projection_work.sv": "631ed47497174b195696b826ffe82a3fee4a250efaa06cd1582cdda0819b8da8",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/compute/compute_engine_top.sv": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+      "D:/Github_Project/ASR_Accelerator/pl/rtl/compute/systolic_array.sv": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce",
+      "D:/Github_Project/ASR_Accelerator/scripts/verification/run_navigator_16x16_replay.py": "ed8b8e0c2113dfb01d2841d639888944d44aed1bd219ea988c466befbd2d3c47",
+      "D:/Github_Project/ASR_Accelerator/pl/tb/integration/tb_navigator_16x16_replay.sv": "9076022c7f70aa715ccb93ed4c41a0284a9c6ad8d6d91e9aefcdb47c9bc62c92",
+      "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate/generated/p1006_reference_constants.sv": "995a50ccd9e7f138eb268b1e379738f4f3cb7d162ce4744fec52448945323c4f",
+      "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate/control/m6_control_params_pkg.sv": "736e89c649d4cfd7dc7c2840ed267b5f754a130fb25ab79a17f2a695d4fb37ff"
+    }
+  },
+  "inputs": {
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\manifest.json": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+    "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-005\\20261123-dual-projection\\raw\\capture_final.npz": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+    "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-005\\20261123-dual-projection\\logical_work_table.json": "35d9ee5ad25085cef89844393c5cc95dce6267ec4866d028f9ac4e2551b05067",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\control_profile.json": "e9c505a00c6edbe8a43b251d030d64b0fae527521fb2683147b4be75cc8940a8",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p1\\schedule.json": "f286655c4c089acb24abf1e50882140ed61d139d5874ba11059d040975dcc3f3",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p1\\input_packets.bin": "add1f6551ce19f1c0efb12319788a31a24447f2f4dd4f4dd05e4e0bd1aa4d8c0",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p1\\output_packets.bin": "394070a7485c727f6b007d8bd5ceb6f909238a8f0a91e9e4e9598694eb8b1fa0",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p2\\schedule.json": "82355c1b609c8bd8afc6e86c07d2025daadbf838c5d5a4421af8a899553d001a",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p2\\input_packets.bin": "78b5c36089c17c0774a2e95ae17900006b343b7b0dc41a452d483cac374c8c23",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\p2\\output_packets.bin": "6ccc88901a5d4afb8de36620fc48a6ba33b644c0532cda0392a3babd6a8888ce"
+  },
+  "software": {
+    "out": {
+      "status": "PASS",
+      "work_count": 24,
+      "tx_packet_bytes_each": 77832,
+      "rx_golden_bytes_each": 1024,
+      "tx_bytes_compared": 1869312,
+      "rx_bytes_compared": 24576,
+      "copy_rows_compared": 384,
+      "golden_source": "P1-005 frozen capture plus original ONNX initializer; int64 direct-centered GEMM"
+    },
+    "ffn3": {
+      "status": "PASS",
+      "work_count": 24,
+      "tx_packet_bytes_each": 20488,
+      "rx_golden_bytes_each": 1024,
+      "tx_bytes_compared": 493056,
+      "rx_bytes_compared": 24576,
+      "copy_rows_compared": 384,
+      "golden_source": "P1-005 frozen capture plus original ONNX initializer; int64 direct-centered GEMM"
+    }
+  },
+  "rtl_fixtures": [
+    {
+      "packet_offset": 0,
+      "golden_offset": 0,
+      "packet_bytes": 77832,
+      "block_id": 1,
+      "work_id": 0
+    },
+    {
+      "packet_offset": 77832,
+      "golden_offset": 256,
+      "packet_bytes": 20488,
+      "block_id": 2,
+      "work_id": 0
+    }
+  ],
+  "outputs": {
+    "packet.hex": "7c60e6712b6c032c7d3d96b94caebae950e4d5ab3e52cfbab4cacdbc03d474f9",
+    "gold.hex": "4791cc77c6bb45c8d53f9263b730a19191433da489079ceaa60b84de9e3eaccd"
+  },
+  "commands": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+    "scripts/verification/run_navigator_16x16_replay.py",
+    "--candidate-dir",
+    "build/tests/navigator-16x16-candidate",
+    "--capture",
+    "reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+    "--model",
+    "model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "--output-dir",
+    "reports/P4-006/20261126-array16-independent-verification/software-final",
+    "--software-only"
+  ]
+}

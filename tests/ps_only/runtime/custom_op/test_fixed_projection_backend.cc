@@ -569,6 +569,32 @@ static void test_host_backend(Ort::Env &env, const std::string &dir, const Data 
     auto r = run(*session, d, d.ashape, d.bshape, d.za[0], 0);
     same_y(r, d);
     reg->end_run();
+
+    // Exercise the kernel's per-session packet-template cache through real ORT.
+    // First reuse equal B bytes at another address, then mutate those same bytes
+    // in place; the latter must miss by content and match independent INT64 math.
+    Data copied = d;
+    reg->begin_run(context());
+    r = run(*session, copied, copied.ashape, copied.bshape, copied.za[0], 0);
+    same_y(r, d);
+    reg->end_run();
+    for (size_t i = 0; i < copied.b.size(); ++i) copied.b[i] ^= 0x35;
+    reg->begin_run(context());
+    r = run(*session, copied, copied.ashape, copied.bshape, copied.za[0], 0);
+    CHECK(r.ok);
+    for (size_t row = 0; row < 32; ++row)
+        for (size_t col = 0; col < 192; ++col) {
+            int64_t sum = 0;
+            for (size_t k = 0; k < copied.k; ++k) {
+                const int av = copied.a[row * copied.k + k];
+                const uint8_t raw = copied.b[k * 192 + col];
+                const int bv = raw < 128 ? raw : static_cast<int>(raw) - 256;
+                sum += static_cast<int64_t>(av - copied.za[0]) * bv;
+            }
+            CHECK(r.output[row * 192 + col] == sum);
+        }
+    reg->end_run();
+    std::puts("PASS fixed projection ORT B cache pointer/content changes against INT64 oracle");
     session.reset();
     opts.reset();
     reg.reset();

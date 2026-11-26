@@ -15,13 +15,19 @@ OVERLAY = ROOT / "ps/driver/dts/navigator-m6-joint-test.dtso.in"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--projection-replay", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--projection-replay", action="store_true")
+    mode.add_argument("--projection-replay-16x16", action="store_true")
     args = parser.parse_args()
     source = PROFILE.read_bytes()
     profile = json.loads(source)
     if profile["deployable"] is not False:
         raise ValueError("expected a test-only joint profile")
-    if args.projection_replay:
+    replay = args.projection_replay or args.projection_replay_16x16
+    btt_bits = 17 if args.projection_replay_16x16 else 16
+    if args.projection_replay_16x16:
+        profile["fixture_id"] = "0xf6001000"
+    elif replay:
         profile["fixture_id"] = "0xf6000500"
 
     bases = {f"{name.upper()}_BASE": int(value, 0) for name, value in profile["register_base"].items()}
@@ -37,20 +43,21 @@ def main():
     args.output_dir.mkdir(parents=True)
     banner = f"Generated from {PROFILE.name}, SHA-256 {hashlib.sha256(source).hexdigest()}."
     tcl = [f"# {banner}", f"set part {{{profile['part']}}}",
-           f"set projection_replay {int(args.projection_replay)}"]
+           f"set projection_replay {int(replay)}", f"set projection_btt_bits {btt_bits}"]
     header = [f"/* {banner} */", "#ifndef ASR_M6_JOINT_BOARD_GENERATED_H", "#define ASR_M6_JOINT_BOARD_GENERATED_H"]
     for name, value in fields.items():
         if type(value) is not int or not 0 <= value <= 0xFFFFFFFF:
             raise ValueError(f"invalid 32-bit fixture constant {name}")
         tcl.append(f"set {name.lower()} 0x{value:08x}")
         header.append(f"#define ASR_M6_JOINT_{name} 0x{value:08x}u")
-    header.append("#endif")
+    header.extend((f"#define ASR_M6_JOINT_BTT_BITS {btt_bits}u", "#endif"))
     dts_values = {name: hex(value) for name, value in fields.items()}
     dts_values.update(DMA_UNIT=f"{bases['DMA_BASE']:x}", M6_UNIT=f"{bases['M6_BASE']:x}",
-                      CONSUMER="asr-projection-replay" if args.projection_replay else "asr-m6-joint",
-                      COMPATIBLE=("asr,navigator-projection-replay-v1" if args.projection_replay
+                      BTT_BITS=btt_bits,
+                      CONSUMER="asr-projection-replay" if replay else "asr-m6-joint",
+                      COMPATIBLE=("asr,navigator-projection-replay-v1" if replay
                                   else "asr,navigator-m6-joint-v1"))
-    overlay_filename = ('navigator-projection-replay.dtso' if args.projection_replay
+    overlay_filename = ('navigator-projection-replay.dtso' if replay
                         else 'navigator-m6-joint-test.dtso')
     overlay = Template(OVERLAY.read_text(encoding="ascii")).substitute(dts_values)
     for filename, content in (

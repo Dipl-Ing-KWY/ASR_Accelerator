@@ -1,0 +1,1 @@
+PASS M2.S04: dual capacity, wait/timeout and release wakeups, held-lease ownership, RESET priority, event reuse, queue lifetime and EOF order

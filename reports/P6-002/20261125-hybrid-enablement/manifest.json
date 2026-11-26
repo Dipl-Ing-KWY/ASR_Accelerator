@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-25",
+  "board": "Navigator XC7Z020 ARMv7, kernel 6.12.40-xilinx-g31626ef92ff1",
+  "deployable": false,
+  "scope": "independent simultaneous HP0 and HP1 validation and frozen full projection diagnostics",
+  "evidence_sha256": {
+    "raw/joint/program.log": "ea941c6c09bdda67a1aeff9cfb1553106aebadb531d5c8a4f3a6e82af558095e",
+    "raw/joint/bootgen.log": "7fc0bcfc38ae614f0058245ae04ddb5927752455a3b02138e727688045971291",
+    "raw/joint/implemented_timing.rpt": "e6f56e09f732437ca9f19da84d941bbb17d303039825321a7d5eaed5b5e460e9",
+    "raw/joint/hw7-joint-vivado.exit": "0065eb2859d3d8935a9b67baade22b7fec608935486ce046841c2b5ab8133241",
+    "raw/joint/overlap.json": "c7c98254efe11799399a8b0e8555e1dcd1e4c6a509822f7785648625620b4a74",
+    "raw/joint/mic-verifier.log": "96e970dc867dbbd3ed55e8e987e2d1d63f3df4da08adef10951b334bba1cb628",
+    "raw/joint/target.log": "6ac1ebe0c760e4c8ef43f07075519b65a1c4436404cfa2c2c8a0c70160f93590",
+    "raw/joint/route_status.rpt": "57f6403c646604eb56023bfb72de1354f98dbc8017ab2681863c10243b873da3",
+    "raw/full/kbuild.log": "106f0ef94efbb47913e0d419beb3a2af93dc67fe7e1a20f70e9f92cc50a1c174",
+    "raw/full/build_hashes.sha256": "ca9234f4f9f437edfc10a978ddbbbfdd1a31154071e241087dabdfe6e6053afd",
+    "raw/full/upload-joined.log": "5f38bc5fa7a393aaa4450b2fe620d1b4d47fdabc85da40ed19e9458aca25b020",
+    "raw/full/tripartite.json": "fdd347605dce39dfe862b3d1009c644175b08cb37de96732b1891bf22a929842",
+    "raw/full/host-oracle.log": "38652a1459cf00e6c3b9c26d5ae34581e45fd384eec042a9c12b8f09b152cd85",
+    "raw/full/board-poststate-v3.log": "46c1ad8c8015389ae0c4f11064f408fdeb99cd9de7c4ea5ae5e7cac2d621f9e1",
+    "raw/full/asr_p6_full_out01/terminal.log": "c7aabb12a37e81f5b24a2097f0bf38528f78ea80a7330a48be6a7b2e84608659",
+    "raw/full/asr_p6_full_ffn01/terminal.log": "53e26d30b28937f292ccb776ce82ba487478bf17e933de4306e473bb63176896"
+  },
+  "source_sha256": {
+    "scripts/build/build_navigator_audio_mic_probe.tcl": "6a2860e750cb27bb1c070c5db876325c2b89ab5ff8cceb23a76e229636bbf048",
+    "pl/rtl/integration/navigator_audio_mic_top.v": "b82638f00b8cd874d7528764ce249a05e5e7e90c4721c81b419edce5e9c110e5",
+    "ps/driver/asr_m6_joint_probe.c": "53d0cab3152e370b1d84463f13581bc8ee26e2363e7fce1147b44b655e94d67c",
+    "ps/driver/asr_projection_full_replay.c": "6dd2e855e8b1a99ab5b319a7a097f47c7d1ba101c8cd743013fd1c4ca5af0571",
+    "scripts/build/build_p4_005_projection_full_replay.sh": "f629d68703d092f98446e8afe3913ebef9a393db757a9f1a2a3a47f679c4b3fb",
+    "scripts/model_preparation/generate_projection_full_replay_vectors.py": "d6ab374b45b2eb7527fb6961614f46fe1f4fc6bfe8f7c58b12bd305b1473e3ac",
+    "tests/dma/board/run_p6_002_full_projection.sh": "32d0b0f15ab7425f62b183af5c4db13bf72102dfbe244d8333bc80ed951fd588",
+    "tests/dma/board/check_p6_002_full_projection.py": "febc278744e1256668729e2e6d34a4be380737fded050808ed478ae8a602a56b"
+  },
+  "artifact_sha256": {
+    "build/board/mic-live-ps02/hw7-joint/navigator_audio_mic_probe.bit": "1086e54d4eb8e55a685ffe8572b51082ed957919f34f5ed6f1c842ac3a2d6d95",
+    "build/board/mic-live-ps02/hw7-joint/navigator_audio_mic_probe.bin": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "build/board/p4_005_projection_20261125/full-replay-module/asr_projection_full_replay.ko": "fb5e19ab2d0ead66d7928a04348b69450d6141a9255bb9a6c755994893b1b946",
+    "build/board/p4_005_projection_20261125/full-replay-module/firmware/lib/firmware/asr/p4_005_projection_full_replay_v1.bin": "7b4e0a0ad7f684c224a76491d2f99d2a689c3b489a4c46866f69e96875c1a963"
+  },
+  "execution_notes": [
+    "Vivado bitgen PASS, Windows process exit -1073741819 after write; converted and tested exactly hashed bitstream",
+    "P4 work zero completed during physical recording; CPU_ONLY microphone oracle exit 0",
+    "full OUT and FFN3 diagnostics each executed 96 frozen works and unloaded; host oracle exit 0",
+    "speech HYBRID and deployed model performance NOT_RUN because live M5 executor/HAL integration remains absent"
+  ]
+}

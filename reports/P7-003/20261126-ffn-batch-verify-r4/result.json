@@ -1,0 +1,1067 @@
+{
+  "status": "PASS",
+  "task_id": "P7-003",
+  "test_ids": [
+    "T-DATA-01",
+    "T-COMPUTE-01",
+    "T-INTEG-01"
+  ],
+  "acceptance_status": {
+    "independent_int64_and_packet_oracle": "PASS",
+    "m6_m7_m8_icarus_replay": "PASS",
+    "host_ort_full_graph": "NOT_RUN_BY_THIS_TASK",
+    "board_dma": "NOT_RUN",
+    "end_to_end_performance": "NOT_RUN"
+  },
+  "spec_versions": {
+    "docs/spec/implementation/M3_FFN_BATCH_CANDIDATE.md": "9925d9a554ce4b571403b1ea26592353d9f48c264df6eb7ae1044178fcad630f",
+    "docs/spec/implementation/M6_P4_004_PROJECTION_CORE.md": "94262395c258ab921d1df931167ec8c1d789a3984e6e120dcabadfedd2ffde1e",
+    "docs/spec/implementation/M7_8X8_RESULT_TX.md": "5d2bbe4e532b8036b91002d67eaab512a14d6c4c8bbaf581e39988137a3989e0",
+    "docs/spec/implementation/M8_SYSTOLIC_PROTOTYPE.md": "a07db54447ca65356c59194710888167319ea34b18ca41481ee367420e09faa6",
+    "docs/verification/TEST_PLAN.md": "307f51a9a06a04499849dceb2d98248860187c22af0aa2f757728cf1c9bfb806"
+  },
+  "verified_code_commit": "4567f8445b740a1f478ff5e1fb00f9f2467aa7fc",
+  "working_tree_snapshot": {
+    "scripts\\verification\\check_ffn_batch.py": "070900639b8859474bec306285abd156816c8d47db324aafbb58ba8a7fa34c28",
+    "model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "build\\tests\\ffn-batch-candidate-r2\\capture.npz": "978fac3cca151866efd69c5e96fff8a50e5aee8291793dad105db4e620c29324",
+    "build\\tests\\ffn-batch-candidate-r2\\manifest.json": "911ee72243606b2c3542f74b2018d118022406638478d8be034d874ec5d4c7f4",
+    "build\\tests\\ffn-batch-candidate-r2\\control_profile.json": "f47dbb7ff1dd52f97a0ada9fd74ccd5a11fb6b76e0f41c4b6d056b7935905651",
+    "docs\\spec\\implementation\\M3_FFN_BATCH_CANDIDATE.md": "9925d9a554ce4b571403b1ea26592353d9f48c264df6eb7ae1044178fcad630f",
+    "docs\\spec\\implementation\\M6_P4_004_PROJECTION_CORE.md": "94262395c258ab921d1df931167ec8c1d789a3984e6e120dcabadfedd2ffde1e",
+    "docs\\spec\\implementation\\M7_8X8_RESULT_TX.md": "5d2bbe4e532b8036b91002d67eaab512a14d6c4c8bbaf581e39988137a3989e0",
+    "docs\\spec\\implementation\\M8_SYSTOLIC_PROTOTYPE.md": "a07db54447ca65356c59194710888167319ea34b18ca41481ee367420e09faa6",
+    "docs\\verification\\TEST_PLAN.md": "307f51a9a06a04499849dceb2d98248860187c22af0aa2f757728cf1c9bfb806",
+    "build\\tests\\ffn-batch-candidate-r2\\p1\\schedule.json": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+    "build\\tests\\ffn-batch-candidate-r2\\p1\\input_packets.bin": "7faca77e7cb3ae8b83b173efa925e85d5a375dbe58f5931505dff2a9e9763d4a",
+    "build\\tests\\ffn-batch-candidate-r2\\p1\\output_packets.bin": "74ffbe2058793f58a94945067f27293c6e947b313875cc80114b9fb924e472e8",
+    "build\\tests\\ffn-batch-candidate-r2\\p2\\schedule.json": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+    "build\\tests\\ffn-batch-candidate-r2\\p2\\input_packets.bin": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+    "build\\tests\\ffn-batch-candidate-r2\\p2\\output_packets.bin": "9a96ab8a4236ac3002c2a1d634aa04033c87155fb4f93a23c6539ca2a31a10a8",
+    "build\\tests\\ffn-batch-candidate-r2\\p3\\schedule.json": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+    "build\\tests\\ffn-batch-candidate-r2\\p3\\input_packets.bin": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66",
+    "build\\tests\\ffn-batch-candidate-r2\\p3\\output_packets.bin": "10c9b7846b4ee1a39e4bcf70d5fd3683b393f23c051c372609801197f1d1b963",
+    "build\\tests\\ffn-batch-candidate-r2\\p4\\schedule.json": "86e4891b2ff5717673446728ad1d62526d30fedcc14a4e4a8f722848642dbc52",
+    "build\\tests\\ffn-batch-candidate-r2\\p4\\input_packets.bin": "66d86ddbce41149eb9a25bd14bc3a5bb5fbf43253f5ca88aaf663c2aa59e64d6",
+    "build\\tests\\ffn-batch-candidate-r2\\p4\\output_packets.bin": "c43c838026cb83d5b3bc163bb932f7966a4ce8ec8d3865dbac183a30df2a0a25",
+    "build\\tests\\ffn-batch-candidate-r2\\p5\\schedule.json": "86e4891b2ff5717673446728ad1d62526d30fedcc14a4e4a8f722848642dbc52",
+    "build\\tests\\ffn-batch-candidate-r2\\p5\\input_packets.bin": "68808d7589eeb009d4792a528f6c6f29003977ce3a29fe8fff02daaae0cbb2da",
+    "build\\tests\\ffn-batch-candidate-r2\\p5\\output_packets.bin": "64c5f059b421f584f6bd79edc0b98da7ae2a07ac921c3799e65469ae873cac96",
+    "build\\tests\\ffn-batch-candidate-r2\\p6\\schedule.json": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+    "build\\tests\\ffn-batch-candidate-r2\\p6\\input_packets.bin": "4c0ab5f4660afd27d05f0e4b0a58ef0eaee3ec2050dc795f51b71b1e02686562",
+    "build\\tests\\ffn-batch-candidate-r2\\p6\\output_packets.bin": "b9cfdb78833c00a7c41ec95dba3e1259b8eb54e7bd3b2229074acb28bc760afc",
+    "build\\tests\\ffn-batch-candidate-r2\\p7\\schedule.json": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+    "build\\tests\\ffn-batch-candidate-r2\\p7\\input_packets.bin": "0c6f400346c6384de345659d2a4ce4f4685c60ae9040514cc627d7d2956ec31d",
+    "build\\tests\\ffn-batch-candidate-r2\\p7\\output_packets.bin": "1905bbfd61ea90d9769cccd37da798d577db6d83d741de331198993a449f3c85",
+    "build\\tests\\ffn-batch-candidate-r2\\p8\\schedule.json": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+    "build\\tests\\ffn-batch-candidate-r2\\p8\\input_packets.bin": "c0aa329099fb9ef790b532c555463f73d4c87805093d6e5d4d3e7f3b5dd893e1",
+    "build\\tests\\ffn-batch-candidate-r2\\p8\\output_packets.bin": "6c2a4ac7cbe686c1fcbea88e82ef460beb771caa7b13c109aa51f3e18d7c8506",
+    "build\\tests\\ffn-batch-candidate-r2\\p9\\schedule.json": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+    "build\\tests\\ffn-batch-candidate-r2\\p9\\input_packets.bin": "9d7f9af2955c7a7490ef2e38c90a2839c110135b60072b55cc2b0f6fae7b40e5",
+    "build\\tests\\ffn-batch-candidate-r2\\p9\\output_packets.bin": "205cfe97d98b70145672f32e7b4cb3f6e4601f305a3786bfc5cfc3444afda8c6",
+    "build\\tests\\ffn-batch-candidate-r2\\p10\\schedule.json": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+    "build\\tests\\ffn-batch-candidate-r2\\p10\\input_packets.bin": "463f9fb581e93793fb48bda7596c496dfb03274c5376b310b4caedef2fb5af96",
+    "build\\tests\\ffn-batch-candidate-r2\\p10\\output_packets.bin": "bbc738bc2e3531c9dbc9305b2dd03839e0702fc65fbdab2c214189a93531ec8d",
+    "build\\tests\\ffn-batch-candidate-r2\\p11\\schedule.json": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+    "build\\tests\\ffn-batch-candidate-r2\\p11\\input_packets.bin": "25b6e16c826c754cb699684cb9587f273a66fa5c23fea34711ad7b222cc0cba6",
+    "build\\tests\\ffn-batch-candidate-r2\\p11\\output_packets.bin": "be104a23d199841f064109b638815bdb32c910b69d2b15e31c86a6b596dba314",
+    "build\\tests\\ffn-batch-candidate-r2\\p12\\schedule.json": "4b50a527446dfdf256bbe56315411cd202120f06eab7440b77e99753d45e9436",
+    "build\\tests\\ffn-batch-candidate-r2\\p12\\input_packets.bin": "16038e57ec004af3f503ef58a26d1964d92e858f7fee43231345714ae4b020ba",
+    "build\\tests\\ffn-batch-candidate-r2\\p12\\output_packets.bin": "4cbd49e0aecdd644de5389b6f70e08ddb286361863a1bb0d7a9905a81765f423",
+    "build\\tests\\ffn-batch-candidate-r2\\p13\\schedule.json": "4b50a527446dfdf256bbe56315411cd202120f06eab7440b77e99753d45e9436",
+    "build\\tests\\ffn-batch-candidate-r2\\p13\\input_packets.bin": "172e7292474a45df5c8c33c31bd5097d3aad003b529d36d8f7fdda92199869b0",
+    "build\\tests\\ffn-batch-candidate-r2\\p13\\output_packets.bin": "e5bbbf815bf7515886a5b57fdd606a96af992a7d99f5c3463a57bd6471e22896",
+    "build\\tests\\ffn-batch-candidate-r2\\p14\\schedule.json": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+    "build\\tests\\ffn-batch-candidate-r2\\p14\\input_packets.bin": "93f477fbd1069650f45b442c91159c4f51bd4fc1881eadff040a57cba8d80db3",
+    "build\\tests\\ffn-batch-candidate-r2\\p14\\output_packets.bin": "e0e1e51d3469a8dd85abca7f06e0598028527592481ebd06ab7a0a4acbaddf67",
+    "build\\tests\\ffn-batch-candidate-r2\\p15\\schedule.json": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+    "build\\tests\\ffn-batch-candidate-r2\\p15\\input_packets.bin": "301ae9a7621acf66d87f92a230b60a5b21472871c76c83bbc5c1e9d9f155333f",
+    "build\\tests\\ffn-batch-candidate-r2\\p15\\output_packets.bin": "8e32d441a470587bea20c79b5893bc6282883b534ac8c6c9e93fbf8eeefe4e6d",
+    "build\\tests\\ffn-batch-candidate-r2\\p16\\schedule.json": "e0dc9a6226d94a9898051f069d93451f5fc7d76f45f09be9981ead78f33492c6",
+    "build\\tests\\ffn-batch-candidate-r2\\p16\\input_packets.bin": "cc17e8dd5b8930c24a733102267bc428000d7cc02928b6cc4ac488045288063b",
+    "build\\tests\\ffn-batch-candidate-r2\\p16\\output_packets.bin": "85bd6a0f815fb504ef9e6656987f769c152ad2312cd677f9b957984153f64234",
+    "build\\tests\\ffn-batch-candidate-r2\\p17\\schedule.json": "e0dc9a6226d94a9898051f069d93451f5fc7d76f45f09be9981ead78f33492c6",
+    "build\\tests\\ffn-batch-candidate-r2\\p17\\input_packets.bin": "134e595bf0640362edbcbfc39755f7ba11fce91f5c2807f34870273a67d224ff",
+    "build\\tests\\ffn-batch-candidate-r2\\p17\\output_packets.bin": "79aedc5031abc622dd178f56e584862a6a596d8500b3026d9246e9bbe9f425a6",
+    "build\\tests\\ffn-batch-candidate-r2\\p18\\schedule.json": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+    "build\\tests\\ffn-batch-candidate-r2\\p18\\input_packets.bin": "19d689a2a7318b6819aa1d080d58134a81607f38f99807d4c50e7f3c28a8ff20",
+    "build\\tests\\ffn-batch-candidate-r2\\p18\\output_packets.bin": "cf99bab139df5b8f30a73e8fec59de2c964a573539aaf26389a72d6e94e1a1d2",
+    "build\\tests\\ffn-batch-candidate-r2\\p19\\schedule.json": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+    "build\\tests\\ffn-batch-candidate-r2\\p19\\input_packets.bin": "a05c39452db3dba3ea2c79700ca18dcd5a8d542e49dc34b6756519c48d87f886",
+    "build\\tests\\ffn-batch-candidate-r2\\p19\\output_packets.bin": "e306ac8ca2159f89dc075af69ed2e0901ef5709bd724a481bbe3246183f6cae0",
+    "build\\tests\\ffn-batch-candidate-r2\\p20\\schedule.json": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+    "build\\tests\\ffn-batch-candidate-r2\\p20\\input_packets.bin": "f3ea46c865a100b49da27ac629ed3c52f772fc282e4cb006b984a3717f2b59b3",
+    "build\\tests\\ffn-batch-candidate-r2\\p20\\output_packets.bin": "e9bad29c9a13207915ea6efbe1991e5fa4d651d8b99576e2c0312e48a84b6ba0",
+    "build\\tests\\ffn-batch-candidate-r2\\p21\\schedule.json": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+    "build\\tests\\ffn-batch-candidate-r2\\p21\\input_packets.bin": "ee78aa8763a1758e96bfd321fe2e6308963661124913d70f1778bb826d484680",
+    "build\\tests\\ffn-batch-candidate-r2\\p21\\output_packets.bin": "0caa473ec947afb4b7b501b22dce97e592bf712e1bd18220938a46b9667e134f",
+    "build\\tests\\ffn-batch-candidate-r2\\p22\\schedule.json": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+    "build\\tests\\ffn-batch-candidate-r2\\p22\\input_packets.bin": "b4fece8d88e14d389dcbbf31e0bc2623f9cb8eefe8a603c662059d8140fa4f45",
+    "build\\tests\\ffn-batch-candidate-r2\\p22\\output_packets.bin": "31f833574d07e557092de4108f039cf90f2b356f24ea2277c2b49ccb308c2d72",
+    "build\\tests\\ffn-batch-candidate-r2\\p23\\schedule.json": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+    "build\\tests\\ffn-batch-candidate-r2\\p23\\input_packets.bin": "33115d694ba8e496ee6763d2776a25314b30829dcafacacf4be15dfe1933a411",
+    "build\\tests\\ffn-batch-candidate-r2\\p23\\output_packets.bin": "f95747db3349564872c8169397ca2603c43265f33c1bdc96632cefb3c2287a53",
+    "build\\tests\\ffn-batch-candidate-r2\\p24\\schedule.json": "2ec765c23a8263e2c8224002f2f1a065a24926eee8430dff3a9e7b11bdf20e66",
+    "build\\tests\\ffn-batch-candidate-r2\\p24\\input_packets.bin": "ca651463e4d8ff3c104bcab41a3f722dd98cb2d7fa577ea852212fa73ae1cb0e",
+    "build\\tests\\ffn-batch-candidate-r2\\p24\\output_packets.bin": "7d05c7f7947cb3a1c55a29e6ae3351bfc174155d3c13f3869dc5c5cd17b32e72",
+    "build\\tests\\ffn-batch-candidate-r2\\p25\\schedule.json": "2ec765c23a8263e2c8224002f2f1a065a24926eee8430dff3a9e7b11bdf20e66",
+    "build\\tests\\ffn-batch-candidate-r2\\p25\\input_packets.bin": "854f9730cccfe5fed4a2f6b574fefee21f2c3b0f5e34a2ee17336a2cebdc139f",
+    "build\\tests\\ffn-batch-candidate-r2\\p25\\output_packets.bin": "3ee781e7031d39356c1e4b432071feb4c2c0c3e4a8b10d44895aa48b139b6c74",
+    "build\\tests\\ffn-batch-candidate-r2\\p26\\schedule.json": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+    "build\\tests\\ffn-batch-candidate-r2\\p26\\input_packets.bin": "fae8df6b87d6d75971f3448399dfed1ea5796ee4d417f2c923b36d6838a1ffce",
+    "build\\tests\\ffn-batch-candidate-r2\\p26\\output_packets.bin": "56ea7ec5caa256f9c4b8fe4007085450cb480af12e24c0120b3bb37fa9182d14",
+    "build\\tests\\ffn-batch-candidate-r2\\p27\\schedule.json": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+    "build\\tests\\ffn-batch-candidate-r2\\p27\\input_packets.bin": "fbc1d6fabb404bdcc7ffb722f3fbc3845ab9398866a585019245b65a3ca5b8fe",
+    "build\\tests\\ffn-batch-candidate-r2\\p27\\output_packets.bin": "1776f480e9e7e8b1379902f7b8caede91d22a3d53278a63a39bc6571fd4404fc",
+    "build\\tests\\ffn-batch-candidate-r2\\p28\\schedule.json": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+    "build\\tests\\ffn-batch-candidate-r2\\p28\\input_packets.bin": "241292fce33e916180901f82f1483d21bf6aa0db6fd2a47ab073a93fd3bc4263",
+    "build\\tests\\ffn-batch-candidate-r2\\p28\\output_packets.bin": "f7058879bd21266cf019ce90caa18d249338544b85fe4932ed91f5c17d5ef71c",
+    "build\\tests\\ffn-batch-candidate-r2\\p29\\schedule.json": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+    "build\\tests\\ffn-batch-candidate-r2\\p29\\input_packets.bin": "823f3cbe2a43369410c64b29813cf992d7b8607a339ef5bd607b65d2df716d0f",
+    "build\\tests\\ffn-batch-candidate-r2\\p29\\output_packets.bin": "3286d13d090cfa4d4a073dbcf1e5e44362a46edb7c63d64aee2053031761c962",
+    "build\\tests\\ffn-batch-candidate-r2\\p30\\schedule.json": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+    "build\\tests\\ffn-batch-candidate-r2\\p30\\input_packets.bin": "f4617635b3aeab8e4fec302d2442b8adfe30d88e1dc44d1a3460c258e80f3162",
+    "build\\tests\\ffn-batch-candidate-r2\\p30\\output_packets.bin": "4cc3f7bfa6c34fcde15aeb4970f53a3c13d60505755c3620fbaa6d25b26e66ba",
+    "build\\tests\\ffn-batch-candidate-r2\\p31\\schedule.json": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+    "build\\tests\\ffn-batch-candidate-r2\\p31\\input_packets.bin": "c6670a881f0e4016abd2dc40b54e35de2ac6a14c303293b72ecea248076198db",
+    "build\\tests\\ffn-batch-candidate-r2\\p31\\output_packets.bin": "ad88b1361ac45349f2fccedb1f8481a4b149d127b0ff3b99689708ebc4439be7",
+    "build\\tests\\ffn-batch-candidate-r2\\p32\\schedule.json": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+    "build\\tests\\ffn-batch-candidate-r2\\p32\\input_packets.bin": "1dcbf011c0123538158236621ae4b7c7767a3556584853250f98520e9d96fd25",
+    "build\\tests\\ffn-batch-candidate-r2\\p32\\output_packets.bin": "fb54ec45b27690ce6a921f34c6cec57fe05655712f7a30cf6d834db2fa2e77cf",
+    "build\\tests\\ffn-batch-candidate-r2\\p33\\schedule.json": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+    "build\\tests\\ffn-batch-candidate-r2\\p33\\input_packets.bin": "310f2664b5dbec40da3cb790d692171c595631725418caf6ab08681160600a49",
+    "build\\tests\\ffn-batch-candidate-r2\\p33\\output_packets.bin": "9e7a45b5e85627b220847681a1dd64e517fbb753ca671601a6bcbd83285219a7",
+    "build\\tests\\ffn-batch-candidate-r2\\p34\\schedule.json": "18eec0fa06633ca4668dca9bd097462fd53934664f3d47ae9803be00dda5d2d5",
+    "build\\tests\\ffn-batch-candidate-r2\\p34\\input_packets.bin": "9624b081988fd277c8366574e8987cd760355d631bf7f8e1fbd5e32cafd40545",
+    "build\\tests\\ffn-batch-candidate-r2\\p34\\output_packets.bin": "a208d9f234a6ebcb6e2486f5c6d1ad2b67bf8b3492c729009a7c90db8753ff44",
+    "build\\tests\\ffn-batch-candidate-r2\\p35\\schedule.json": "18eec0fa06633ca4668dca9bd097462fd53934664f3d47ae9803be00dda5d2d5",
+    "build\\tests\\ffn-batch-candidate-r2\\p35\\input_packets.bin": "19ea83334ac37f7e4ef398fd1b2626595d95bfdcefd835f69621ee6dd762abdb",
+    "build\\tests\\ffn-batch-candidate-r2\\p35\\output_packets.bin": "2e079c33ac252b047aeedadd5c5f63c6109ec01e798a7cf03cabd7f3d3bb9bdb",
+    "build\\tests\\ffn-batch-candidate-r2\\p36\\schedule.json": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+    "build\\tests\\ffn-batch-candidate-r2\\p36\\input_packets.bin": "eccd6f128ff8f72a1fe80ee62034cf145f91ab7873a744a5c0f34310a145ac4e",
+    "build\\tests\\ffn-batch-candidate-r2\\p36\\output_packets.bin": "deb6d82a23b5ed8628da301ed96e3c2f47cef774905db4d259bb4c511a732fc5",
+    "build\\tests\\ffn-batch-candidate-r2\\p37\\schedule.json": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+    "build\\tests\\ffn-batch-candidate-r2\\p37\\input_packets.bin": "7efac90648a641159ddd68c56fc0312cea7ef307ec28e9a381cfd311024e530d",
+    "build\\tests\\ffn-batch-candidate-r2\\p37\\output_packets.bin": "17fd79b451cf881675011d1b1742710a208d2c5be8d47cf4312887bfa3389ba1",
+    "model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv": "03407234b1ed8da22723826155cc926580309c427a921d61863ec37f649c4936",
+    "reports\\P7-003\\20261126-ffn-batch-verify-r4\\generated\\m6_control_params_pkg.sv": "c57171148930631e91488fa52ef7bed9dfe8b69995fc87df1f7bb1ae0807a60b",
+    "pl\\tb\\integration\\tb_ffn_batch.sv": "da9175bd7cf484892f492988a17d9e311cbbd93e29197b7ead5e8b33bc929db7",
+    "pl\\rtl\\integration\\navigator_projection_core.sv": "7e842a23339eb2b51ebe36e978146360974db23d0c76a283f5116cdb166f328f",
+    "pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl\\rtl\\control\\register_file.sv": "cb681bd8e4aafee7fd17283f6a272784ab999656ffce2910dfef3787583c7d03",
+    "pl\\rtl\\control\\control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+    "pl\\rtl\\control\\work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+    "pl\\rtl\\control\\work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+    "pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "pl\\rtl\\control\\accelerator_control_top.sv": "a2d659282b2ba876bf4b8793686aeeb810692ed719e982ddd322e712d1ca9579",
+    "pl\\rtl\\dataflow\\m7_projection_feed.sv": "86ab60eecd38f7ba72e917d40a4ab07f31696587d96959bb4bcebad70bef70ad",
+    "pl\\rtl\\dataflow\\tile_ram.sv": "c8563295ba36a9f67c57da36b2d76a2af11bb9d149edb5e2d79b454df9f4ee8d",
+    "pl\\rtl\\dataflow\\operand_reader.sv": "0e8eaedb378bc189296766371c9e07e2acd692366f8f17edfe6a039576bbf47f",
+    "pl\\rtl\\dataflow\\result_store.sv": "af70aaa1cd5e7f9b457d6ed0bf12ae3211f2fdd0173b5fda09f4d3e718643585",
+    "pl\\rtl\\dataflow\\axis_tx_packer.sv": "b3c76bd2133d3b9e50e8d3039083951f8281d7c97624cf70ed3c5d763c509f1c",
+    "pl\\rtl\\dataflow\\m7_projection_work.sv": "f096a6d0cf3eaf1890fb0c38abaf7dd445b8ae5e8992a2dc72a3f36a6162f4d4",
+    "pl\\rtl\\compute\\compute_engine_top.sv": "978e456079d2c167477d99d1063015040ab09230f6cbfcf5f87e12abdeb042de",
+    "pl\\rtl\\compute\\systolic_array.sv": "409bf20a6a8d93991cefa621007a3bd208395cc9bb48c2be5f3a9e7ab238cdce"
+  },
+  "source_model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "capture_sha256": "978fac3cca151866efd69c5e96fff8a50e5aee8291793dad105db4e620c29324",
+  "bundle_manifest_sha256": "911ee72243606b2c3542f74b2018d118022406638478d8be034d874ec5d4c7f4",
+  "manifest_scope": "opt_in_ffn_batch_candidate",
+  "blocks": [
+    {
+      "projection_id": 1,
+      "name": "p1",
+      "node": "/out/MatMul_quant",
+      "gemm": {
+        "m": 32,
+        "k": 2432,
+        "n": 192
+      },
+      "work_count": 96,
+      "input_payload_bytes": 3736320,
+      "input_storage_bytes": 3741696,
+      "output_bytes": 24576,
+      "schedule_sha256": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+      "input_packets_sha256": "7faca77e7cb3ae8b83b173efa925e85d5a375dbe58f5931505dff2a9e9763d4a",
+      "output_packets_sha256": "74ffbe2058793f58a94945067f27293c6e947b313875cc80114b9fb924e472e8"
+    },
+    {
+      "projection_id": 2,
+      "name": "p2",
+      "node": "/feed_forward3/out_proj/MatMul_quant",
+      "gemm": {
+        "m": 32,
+        "k": 640,
+        "n": 192
+      },
+      "work_count": 96,
+      "input_payload_bytes": 983808,
+      "input_storage_bytes": 989184,
+      "output_bytes": 24576,
+      "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+      "input_packets_sha256": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+      "output_packets_sha256": "9a96ab8a4236ac3002c2a1d634aa04033c87155fb4f93a23c6539ca2a31a10a8"
+    },
+    {
+      "projection_id": 3,
+      "name": "p3",
+      "node": "/feed_forward3/out_proj_1/MatMul_quant",
+      "gemm": {
+        "m": 32,
+        "k": 640,
+        "n": 192
+      },
+      "work_count": 96,
+      "input_payload_bytes": 983808,
+      "input_storage_bytes": 989184,
+      "output_bytes": 24576,
+      "schedule_sha256": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+      "input_packets_sha256": "59d257cf4a57b78768f4c9f8bcf3b8f04ea0ca2f7fe438336bfbfddd86403d66",
+      "output_packets_sha256": "10c9b7846b4ee1a39e4bcf70d5fd3683b393f23c051c372609801197f1d1b963"
+    },
+    {
+      "projection_id": 4,
+      "name": "p4",
+      "node": "/feed_forward1/out_proj/MatMul_quant",
+      "gemm": {
+        "m": 32,
+        "k": 384,
+        "n": 192
+      },
+      "work_count": 96,
+      "input_payload_bytes": 590592,
+      "input_storage_bytes": 595968,
+      "output_bytes": 24576,
+      "schedule_sha256": "86e4891b2ff5717673446728ad1d62526d30fedcc14a4e4a8f722848642dbc52",
+      "input_packets_sha256": "66d86ddbce41149eb9a25bd14bc3a5bb5fbf43253f5ca88aaf663c2aa59e64d6",
+      "output_packets_sha256": "c43c838026cb83d5b3bc163bb932f7966a4ce8ec8d3865dbac183a30df2a0a25"
+    },
+    {
+      "projection_id": 5,
+      "name": "p5",
+      "node": "/feed_forward1/out_proj_1/MatMul_quant",
+      "gemm": {
+        "m": 32,
+        "k": 384,
+        "n": 192
+      },
+      "work_count": 96,
+      "input_payload_bytes": 590592,
+      "input_storage_bytes": 595968,
+      "output_bytes": 24576,
+      "schedule_sha256": "86e4891b2ff5717673446728ad1d62526d30fedcc14a4e4a8f722848642dbc52",
+      "input_packets_sha256": "68808d7589eeb009d4792a528f6c6f29003977ce3a29fe8fff02daaae0cbb2da",
+      "output_packets_sha256": "64c5f059b421f584f6bd79edc0b98da7ae2a07ac921c3799e65469ae873cac96"
+    },
+    {
+      "projection_id": 6,
+      "name": "p6",
+      "node": "/feed_forward1/out_proj_10/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 590336,
+      "input_storage_bytes": 593920,
+      "output_bytes": 16384,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "4c0ab5f4660afd27d05f0e4b0a58ef0eaee3ec2050dc795f51b71b1e02686562",
+      "output_packets_sha256": "b9cfdb78833c00a7c41ec95dba3e1259b8eb54e7bd3b2229074acb28bc760afc"
+    },
+    {
+      "projection_id": 7,
+      "name": "p7",
+      "node": "/feed_forward1/out_proj_11/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 590336,
+      "input_storage_bytes": 593920,
+      "output_bytes": 16384,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "0c6f400346c6384de345659d2a4ce4f4685c60ae9040514cc627d7d2956ec31d",
+      "output_packets_sha256": "1905bbfd61ea90d9769cccd37da798d577db6d83d741de331198993a449f3c85"
+    },
+    {
+      "projection_id": 8,
+      "name": "p8",
+      "node": "/feed_forward1/out_proj_2/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 590336,
+      "input_storage_bytes": 593920,
+      "output_bytes": 16384,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "c0aa329099fb9ef790b532c555463f73d4c87805093d6e5d4d3e7f3b5dd893e1",
+      "output_packets_sha256": "6c2a4ac7cbe686c1fcbea88e82ef460beb771caa7b13c109aa51f3e18d7c8506"
+    },
+    {
+      "projection_id": 9,
+      "name": "p9",
+      "node": "/feed_forward1/out_proj_3/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 590336,
+      "input_storage_bytes": 593920,
+      "output_bytes": 16384,
+      "schedule_sha256": "573f6c1400dbd4833a056d8af3606f5c55026d177e953e698ff3f090cd6be8e6",
+      "input_packets_sha256": "9d7f9af2955c7a7490ef2e38c90a2839c110135b60072b55cc2b0f6fae7b40e5",
+      "output_packets_sha256": "205cfe97d98b70145672f32e7b4cb3f6e4601f305a3786bfc5cfc3444afda8c6"
+    },
+    {
+      "projection_id": 10,
+      "name": "p10",
+      "node": "/feed_forward1/out_proj_4/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 295168,
+      "input_storage_bytes": 296960,
+      "output_bytes": 8192,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "463f9fb581e93793fb48bda7596c496dfb03274c5376b310b4caedef2fb5af96",
+      "output_packets_sha256": "bbc738bc2e3531c9dbc9305b2dd03839e0702fc65fbdab2c214189a93531ec8d"
+    },
+    {
+      "projection_id": 11,
+      "name": "p11",
+      "node": "/feed_forward1/out_proj_5/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 295168,
+      "input_storage_bytes": 296960,
+      "output_bytes": 8192,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "25b6e16c826c754cb699684cb9587f273a66fa5c23fea34711ad7b222cc0cba6",
+      "output_packets_sha256": "be104a23d199841f064109b638815bdb32c910b69d2b15e31c86a6b596dba314"
+    },
+    {
+      "projection_id": 12,
+      "name": "p12",
+      "node": "/feed_forward1/out_proj_6/MatMul_quant",
+      "gemm": {
+        "m": 4,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 295168,
+      "input_storage_bytes": 296960,
+      "output_bytes": 4096,
+      "schedule_sha256": "4b50a527446dfdf256bbe56315411cd202120f06eab7440b77e99753d45e9436",
+      "input_packets_sha256": "16038e57ec004af3f503ef58a26d1964d92e858f7fee43231345714ae4b020ba",
+      "output_packets_sha256": "4cbd49e0aecdd644de5389b6f70e08ddb286361863a1bb0d7a9905a81765f423"
+    },
+    {
+      "projection_id": 13,
+      "name": "p13",
+      "node": "/feed_forward1/out_proj_7/MatMul_quant",
+      "gemm": {
+        "m": 4,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 295168,
+      "input_storage_bytes": 296960,
+      "output_bytes": 4096,
+      "schedule_sha256": "4b50a527446dfdf256bbe56315411cd202120f06eab7440b77e99753d45e9436",
+      "input_packets_sha256": "172e7292474a45df5c8c33c31bd5097d3aad003b529d36d8f7fdda92199869b0",
+      "output_packets_sha256": "e5bbbf815bf7515886a5b57fdd606a96af992a7d99f5c3463a57bd6471e22896"
+    },
+    {
+      "projection_id": 14,
+      "name": "p14",
+      "node": "/feed_forward1/out_proj_8/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 295168,
+      "input_storage_bytes": 296960,
+      "output_bytes": 8192,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "93f477fbd1069650f45b442c91159c4f51bd4fc1881eadff040a57cba8d80db3",
+      "output_packets_sha256": "e0e1e51d3469a8dd85abca7f06e0598028527592481ebd06ab7a0a4acbaddf67"
+    },
+    {
+      "projection_id": 15,
+      "name": "p15",
+      "node": "/feed_forward1/out_proj_9/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 576,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 295168,
+      "input_storage_bytes": 296960,
+      "output_bytes": 8192,
+      "schedule_sha256": "9ed4374ba60b53f4d2ad63c1a45f7cdce594af5174674b48c9e97b3c487ca598",
+      "input_packets_sha256": "301ae9a7621acf66d87f92a230b60a5b21472871c76c83bbc5c1e9d9f155333f",
+      "output_packets_sha256": "8e32d441a470587bea20c79b5893bc6282883b534ac8c6c9e93fbf8eeefe4e6d"
+    },
+    {
+      "projection_id": 16,
+      "name": "p16",
+      "node": "/feed_forward2/out_proj/MatMul_quant",
+      "gemm": {
+        "m": 32,
+        "k": 512,
+        "n": 192
+      },
+      "work_count": 96,
+      "input_payload_bytes": 787200,
+      "input_storage_bytes": 792576,
+      "output_bytes": 24576,
+      "schedule_sha256": "e0dc9a6226d94a9898051f069d93451f5fc7d76f45f09be9981ead78f33492c6",
+      "input_packets_sha256": "cc17e8dd5b8930c24a733102267bc428000d7cc02928b6cc4ac488045288063b",
+      "output_packets_sha256": "85bd6a0f815fb504ef9e6656987f769c152ad2312cd677f9b957984153f64234"
+    },
+    {
+      "projection_id": 17,
+      "name": "p17",
+      "node": "/feed_forward2/out_proj_1/MatMul_quant",
+      "gemm": {
+        "m": 32,
+        "k": 512,
+        "n": 192
+      },
+      "work_count": 96,
+      "input_payload_bytes": 787200,
+      "input_storage_bytes": 792576,
+      "output_bytes": 24576,
+      "schedule_sha256": "e0dc9a6226d94a9898051f069d93451f5fc7d76f45f09be9981ead78f33492c6",
+      "input_packets_sha256": "134e595bf0640362edbcbfc39755f7ba11fce91f5c2807f34870273a67d224ff",
+      "output_packets_sha256": "79aedc5031abc622dd178f56e584862a6a596d8500b3026d9246e9bbe9f425a6"
+    },
+    {
+      "projection_id": 18,
+      "name": "p18",
+      "node": "/feed_forward2/out_proj_10/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 786944,
+      "input_storage_bytes": 790528,
+      "output_bytes": 16384,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "19d689a2a7318b6819aa1d080d58134a81607f38f99807d4c50e7f3c28a8ff20",
+      "output_packets_sha256": "cf99bab139df5b8f30a73e8fec59de2c964a573539aaf26389a72d6e94e1a1d2"
+    },
+    {
+      "projection_id": 19,
+      "name": "p19",
+      "node": "/feed_forward2/out_proj_11/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 786944,
+      "input_storage_bytes": 790528,
+      "output_bytes": 16384,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "a05c39452db3dba3ea2c79700ca18dcd5a8d542e49dc34b6756519c48d87f886",
+      "output_packets_sha256": "e306ac8ca2159f89dc075af69ed2e0901ef5709bd724a481bbe3246183f6cae0"
+    },
+    {
+      "projection_id": 20,
+      "name": "p20",
+      "node": "/feed_forward2/out_proj_2/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 786944,
+      "input_storage_bytes": 790528,
+      "output_bytes": 16384,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "f3ea46c865a100b49da27ac629ed3c52f772fc282e4cb006b984a3717f2b59b3",
+      "output_packets_sha256": "e9bad29c9a13207915ea6efbe1991e5fa4d651d8b99576e2c0312e48a84b6ba0"
+    },
+    {
+      "projection_id": 21,
+      "name": "p21",
+      "node": "/feed_forward2/out_proj_3/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 786944,
+      "input_storage_bytes": 790528,
+      "output_bytes": 16384,
+      "schedule_sha256": "9a38011d95475fbee8bfff7547d7695779d84e92b254445e12980e983b227710",
+      "input_packets_sha256": "ee78aa8763a1758e96bfd321fe2e6308963661124913d70f1778bb826d484680",
+      "output_packets_sha256": "0caa473ec947afb4b7b501b22dce97e592bf712e1bd18220938a46b9667e134f"
+    },
+    {
+      "projection_id": 22,
+      "name": "p22",
+      "node": "/feed_forward2/out_proj_4/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 393472,
+      "input_storage_bytes": 395264,
+      "output_bytes": 8192,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "b4fece8d88e14d389dcbbf31e0bc2623f9cb8eefe8a603c662059d8140fa4f45",
+      "output_packets_sha256": "31f833574d07e557092de4108f039cf90f2b356f24ea2277c2b49ccb308c2d72"
+    },
+    {
+      "projection_id": 23,
+      "name": "p23",
+      "node": "/feed_forward2/out_proj_5/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 393472,
+      "input_storage_bytes": 395264,
+      "output_bytes": 8192,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "33115d694ba8e496ee6763d2776a25314b30829dcafacacf4be15dfe1933a411",
+      "output_packets_sha256": "f95747db3349564872c8169397ca2603c43265f33c1bdc96632cefb3c2287a53"
+    },
+    {
+      "projection_id": 24,
+      "name": "p24",
+      "node": "/feed_forward2/out_proj_6/MatMul_quant",
+      "gemm": {
+        "m": 4,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 393472,
+      "input_storage_bytes": 395264,
+      "output_bytes": 4096,
+      "schedule_sha256": "2ec765c23a8263e2c8224002f2f1a065a24926eee8430dff3a9e7b11bdf20e66",
+      "input_packets_sha256": "ca651463e4d8ff3c104bcab41a3f722dd98cb2d7fa577ea852212fa73ae1cb0e",
+      "output_packets_sha256": "7d05c7f7947cb3a1c55a29e6ae3351bfc174155d3c13f3869dc5c5cd17b32e72"
+    },
+    {
+      "projection_id": 25,
+      "name": "p25",
+      "node": "/feed_forward2/out_proj_7/MatMul_quant",
+      "gemm": {
+        "m": 4,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 393472,
+      "input_storage_bytes": 395264,
+      "output_bytes": 4096,
+      "schedule_sha256": "2ec765c23a8263e2c8224002f2f1a065a24926eee8430dff3a9e7b11bdf20e66",
+      "input_packets_sha256": "854f9730cccfe5fed4a2f6b574fefee21f2c3b0f5e34a2ee17336a2cebdc139f",
+      "output_packets_sha256": "3ee781e7031d39356c1e4b432071feb4c2c0c3e4a8b10d44895aa48b139b6c74"
+    },
+    {
+      "projection_id": 26,
+      "name": "p26",
+      "node": "/feed_forward2/out_proj_8/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 393472,
+      "input_storage_bytes": 395264,
+      "output_bytes": 8192,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "fae8df6b87d6d75971f3448399dfed1ea5796ee4d417f2c923b36d6838a1ffce",
+      "output_packets_sha256": "56ea7ec5caa256f9c4b8fe4007085450cb480af12e24c0120b3bb37fa9182d14"
+    },
+    {
+      "projection_id": 27,
+      "name": "p27",
+      "node": "/feed_forward2/out_proj_9/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 768,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 393472,
+      "input_storage_bytes": 395264,
+      "output_bytes": 8192,
+      "schedule_sha256": "a307ce668af8417e747ce8aa2959f3146d605848186a7c82cc986d1d6730a907",
+      "input_packets_sha256": "fbc1d6fabb404bdcc7ffb722f3fbc3845ab9398866a585019245b65a3ca5b8fe",
+      "output_packets_sha256": "1776f480e9e7e8b1379902f7b8caede91d22a3d53278a63a39bc6571fd4404fc"
+    },
+    {
+      "projection_id": 28,
+      "name": "p28",
+      "node": "/feed_forward3/out_proj_10/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 983552,
+      "input_storage_bytes": 987136,
+      "output_bytes": 16384,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "241292fce33e916180901f82f1483d21bf6aa0db6fd2a47ab073a93fd3bc4263",
+      "output_packets_sha256": "f7058879bd21266cf019ce90caa18d249338544b85fe4932ed91f5c17d5ef71c"
+    },
+    {
+      "projection_id": 29,
+      "name": "p29",
+      "node": "/feed_forward3/out_proj_11/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 983552,
+      "input_storage_bytes": 987136,
+      "output_bytes": 16384,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "823f3cbe2a43369410c64b29813cf992d7b8607a339ef5bd607b65d2df716d0f",
+      "output_packets_sha256": "3286d13d090cfa4d4a073dbcf1e5e44362a46edb7c63d64aee2053031761c962"
+    },
+    {
+      "projection_id": 30,
+      "name": "p30",
+      "node": "/feed_forward3/out_proj_2/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 983552,
+      "input_storage_bytes": 987136,
+      "output_bytes": 16384,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "f4617635b3aeab8e4fec302d2442b8adfe30d88e1dc44d1a3460c258e80f3162",
+      "output_packets_sha256": "4cc3f7bfa6c34fcde15aeb4970f53a3c13d60505755c3620fbaa6d25b26e66ba"
+    },
+    {
+      "projection_id": 31,
+      "name": "p31",
+      "node": "/feed_forward3/out_proj_3/MatMul_quant",
+      "gemm": {
+        "m": 16,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 64,
+      "input_payload_bytes": 983552,
+      "input_storage_bytes": 987136,
+      "output_bytes": 16384,
+      "schedule_sha256": "fcc70614c762d0b23bd1dc74d80a4f4c0d42d2c2b57b991317eeb7386d3f8fc1",
+      "input_packets_sha256": "c6670a881f0e4016abd2dc40b54e35de2ac6a14c303293b72ecea248076198db",
+      "output_packets_sha256": "ad88b1361ac45349f2fccedb1f8481a4b149d127b0ff3b99689708ebc4439be7"
+    },
+    {
+      "projection_id": 32,
+      "name": "p32",
+      "node": "/feed_forward3/out_proj_4/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 491776,
+      "input_storage_bytes": 493568,
+      "output_bytes": 8192,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "1dcbf011c0123538158236621ae4b7c7767a3556584853250f98520e9d96fd25",
+      "output_packets_sha256": "fb54ec45b27690ce6a921f34c6cec57fe05655712f7a30cf6d834db2fa2e77cf"
+    },
+    {
+      "projection_id": 33,
+      "name": "p33",
+      "node": "/feed_forward3/out_proj_5/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 491776,
+      "input_storage_bytes": 493568,
+      "output_bytes": 8192,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "310f2664b5dbec40da3cb790d692171c595631725418caf6ab08681160600a49",
+      "output_packets_sha256": "9e7a45b5e85627b220847681a1dd64e517fbb753ca671601a6bcbd83285219a7"
+    },
+    {
+      "projection_id": 34,
+      "name": "p34",
+      "node": "/feed_forward3/out_proj_6/MatMul_quant",
+      "gemm": {
+        "m": 4,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 491776,
+      "input_storage_bytes": 493568,
+      "output_bytes": 4096,
+      "schedule_sha256": "18eec0fa06633ca4668dca9bd097462fd53934664f3d47ae9803be00dda5d2d5",
+      "input_packets_sha256": "9624b081988fd277c8366574e8987cd760355d631bf7f8e1fbd5e32cafd40545",
+      "output_packets_sha256": "a208d9f234a6ebcb6e2486f5c6d1ad2b67bf8b3492c729009a7c90db8753ff44"
+    },
+    {
+      "projection_id": 35,
+      "name": "p35",
+      "node": "/feed_forward3/out_proj_7/MatMul_quant",
+      "gemm": {
+        "m": 4,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 491776,
+      "input_storage_bytes": 493568,
+      "output_bytes": 4096,
+      "schedule_sha256": "18eec0fa06633ca4668dca9bd097462fd53934664f3d47ae9803be00dda5d2d5",
+      "input_packets_sha256": "19ea83334ac37f7e4ef398fd1b2626595d95bfdcefd835f69621ee6dd762abdb",
+      "output_packets_sha256": "2e079c33ac252b047aeedadd5c5f63c6109ec01e798a7cf03cabd7f3d3bb9bdb"
+    },
+    {
+      "projection_id": 36,
+      "name": "p36",
+      "node": "/feed_forward3/out_proj_8/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 491776,
+      "input_storage_bytes": 493568,
+      "output_bytes": 8192,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "eccd6f128ff8f72a1fe80ee62034cf145f91ab7873a744a5c0f34310a145ac4e",
+      "output_packets_sha256": "deb6d82a23b5ed8628da301ed96e3c2f47cef774905db4d259bb4c511a732fc5"
+    },
+    {
+      "projection_id": 37,
+      "name": "p37",
+      "node": "/feed_forward3/out_proj_9/MatMul_quant",
+      "gemm": {
+        "m": 8,
+        "k": 960,
+        "n": 256
+      },
+      "work_count": 32,
+      "input_payload_bytes": 491776,
+      "input_storage_bytes": 493568,
+      "output_bytes": 8192,
+      "schedule_sha256": "b02c3d5969385ed73ced4e8f5cca863580056d2203f35aacca5dfe59f7fa8ae1",
+      "input_packets_sha256": "7efac90648a641159ddd68c56fc0312cea7ef307ec28e9a381cfd311024e530d",
+      "output_packets_sha256": "17fd79b451cf881675011d1b1742710a208d2c5be8d47cf4312887bfa3389ba1"
+    }
+  ],
+  "block_count": 37,
+  "work_count": 2016,
+  "input_payload_bytes": 24985344,
+  "input_storage_bytes": 25098240,
+  "output_bytes": 491520,
+  "rtl_representatives": [
+    {
+      "projection_id": 1,
+      "work_id": 0,
+      "tag": 900,
+      "packet_offset": 0,
+      "input_bytes": 38920,
+      "gold_offset": 0,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 32,
+        "k": 2432,
+        "n": 192
+      }
+    },
+    {
+      "projection_id": 2,
+      "work_id": 0,
+      "tag": 901,
+      "packet_offset": 38920,
+      "input_bytes": 10248,
+      "gold_offset": 256,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 32,
+        "k": 640,
+        "n": 192
+      }
+    },
+    {
+      "projection_id": 4,
+      "work_id": 0,
+      "tag": 902,
+      "packet_offset": 49168,
+      "input_bytes": 6152,
+      "gold_offset": 512,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 32,
+        "k": 384,
+        "n": 192
+      }
+    },
+    {
+      "projection_id": 6,
+      "work_id": 0,
+      "tag": 903,
+      "packet_offset": 55320,
+      "input_bytes": 9224,
+      "gold_offset": 768,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 16,
+        "k": 576,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 10,
+      "work_id": 0,
+      "tag": 904,
+      "packet_offset": 64544,
+      "input_bytes": 9224,
+      "gold_offset": 1024,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 8,
+        "k": 576,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 12,
+      "work_id": 0,
+      "tag": 905,
+      "packet_offset": 73768,
+      "input_bytes": 9224,
+      "gold_offset": 1280,
+      "output_bytes": 128,
+      "gemm": {
+        "m": 4,
+        "k": 576,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 16,
+      "work_id": 0,
+      "tag": 906,
+      "packet_offset": 82992,
+      "input_bytes": 8200,
+      "gold_offset": 1408,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 32,
+        "k": 512,
+        "n": 192
+      }
+    },
+    {
+      "projection_id": 18,
+      "work_id": 0,
+      "tag": 907,
+      "packet_offset": 91192,
+      "input_bytes": 12296,
+      "gold_offset": 1664,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 16,
+        "k": 768,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 22,
+      "work_id": 0,
+      "tag": 908,
+      "packet_offset": 103488,
+      "input_bytes": 12296,
+      "gold_offset": 1920,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 8,
+        "k": 768,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 24,
+      "work_id": 0,
+      "tag": 909,
+      "packet_offset": 115784,
+      "input_bytes": 12296,
+      "gold_offset": 2176,
+      "output_bytes": 128,
+      "gemm": {
+        "m": 4,
+        "k": 768,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 28,
+      "work_id": 0,
+      "tag": 910,
+      "packet_offset": 128080,
+      "input_bytes": 15368,
+      "gold_offset": 2304,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 16,
+        "k": 960,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 32,
+      "work_id": 0,
+      "tag": 911,
+      "packet_offset": 143448,
+      "input_bytes": 15368,
+      "gold_offset": 2560,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 8,
+        "k": 960,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 34,
+      "work_id": 0,
+      "tag": 912,
+      "packet_offset": 158816,
+      "input_bytes": 15368,
+      "gold_offset": 2816,
+      "output_bytes": 128,
+      "gemm": {
+        "m": 4,
+        "k": 960,
+        "n": 256
+      }
+    },
+    {
+      "projection_id": 3,
+      "work_id": 0,
+      "tag": 913,
+      "packet_offset": 174184,
+      "input_bytes": 10248,
+      "gold_offset": 2944,
+      "output_bytes": 256,
+      "gemm": {
+        "m": 32,
+        "k": 640,
+        "n": 192
+      }
+    }
+  ],
+  "simulator": "Icarus Verilog",
+  "commands": [
+    {
+      "argv": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_m6_control_profile.py",
+        "--profile",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\control_profile.json",
+        "--output-dir",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\generated"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "D:\\iverilog\\bin\\iverilog.EXE",
+        "-g2012",
+        "-s",
+        "tb_ffn_batch",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\simulation.vvp",
+        "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\generated\\m6_control_params_pkg.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_ffn_batch.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\navigator_projection_core.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\result_store.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\axis_tx_packer.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_work.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv"
+      ],
+      "exit_code": 0,
+      "output": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\n"
+    },
+    {
+      "argv": [
+        "D:\\iverilog\\bin\\vvp.EXE",
+        "D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\simulation.vvp",
+        "+packet=D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\packet.hex",
+        "+gold=D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\gold.hex",
+        "+cases=D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\cases.txt"
+      ],
+      "exit_code": 0,
+      "output": "WARNING: D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_ffn_batch.sv:134: $readmemh(D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\packet.hex): Not enough words in the file for the requested range [0:999999].\nWARNING: D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_ffn_batch.sv:134: $readmemh(D:\\Github_Project\\ASR_Accelerator\\reports\\P7-003\\20261126-ffn-batch-verify-r4\\gold.hex): Not enough words in the file for the requested range [0:999999].\nCASE block=1 work=0 tag=900 input=38920 output=256\nCASE block=2 work=0 tag=901 input=10248 output=256\nCASE block=4 work=0 tag=902 input=6152 output=256\nCASE block=6 work=0 tag=903 input=9224 output=256\nCASE block=10 work=0 tag=904 input=9224 output=256\nCASE block=12 work=0 tag=905 input=9224 output=128\nCASE block=16 work=0 tag=906 input=8200 output=256\nCASE block=18 work=0 tag=907 input=12296 output=256\nCASE block=22 work=0 tag=908 input=12296 output=256\nCASE block=24 work=0 tag=909 input=12296 output=128\nCASE block=28 work=0 tag=910 input=15368 output=256\nCASE block=32 work=0 tag=911 input=15368 output=256\nCASE block=34 work=0 tag=912 input=15368 output=128\nCASE block=3 work=0 tag=913 input=10248 output=256\nPASS FFN batch M6/M7/M8 representative cases=14\nD:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_ffn_batch.sv:153: $finish called at 407210000 (1ps)\n"
+    }
+  ],
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "limitations": [
+    "deployable=false candidate",
+    "no Vivado synthesis, board DMA, or end-to-end performance claim"
+  ]
+}

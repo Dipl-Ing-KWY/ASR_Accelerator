@@ -1,0 +1,59 @@
+RTL compilation failed
+[
+  {
+    "argv": [
+      "D:\\anaconda3\\python.exe",
+      "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_projection_control_profile.py",
+      "--bundle",
+      "D:\\Github_Project\\ASR_Accelerator\\model\\prepared\\20261123-navigator-8x8-reference",
+      "--third-candidate",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\third_projection_generator_run4",
+      "--output",
+      "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-directed\\control_profile.json"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "argv": [
+      "D:\\anaconda3\\python.exe",
+      "D:\\Github_Project\\ASR_Accelerator\\scripts\\model_preparation\\generate_m6_control_profile.py",
+      "--profile",
+      "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-directed\\control_profile.json",
+      "--output-dir",
+      "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-directed\\generated"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "argv": [
+      "D:\\iverilog\\bin\\iverilog.EXE",
+      "-g2012",
+      "-s",
+      "tb_third_projection",
+      "-o",
+      "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-directed\\simulation.vvp",
+      "D:\\Github_Project\\ASR_Accelerator\\reports\\P4-007\\20261126-third-projection-directed\\generated\\m6_control_params_pkg.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\integration\\tb_third_projection.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\result_store.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\axis_tx_packer.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_work.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\axil_frontend.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\register_file.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\control_counters.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_validator.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\work_sequencer.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\event_irq.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\control\\accelerator_control_top.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\integration\\navigator_projection_core.sv"
+    ],
+    "exit_code": 8,
+    "output": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv:26: syntax error\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_feed.sv:26: error: invalid module item.\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv:12: syntax error\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\tile_ram.sv:12: error: invalid module item.\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv:12: syntax error\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\operand_reader.sv:12: error: invalid module item.\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_work.sv:22: syntax error\nD:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\dataflow\\m7_projection_work.sv:22: error: invalid module item.\n"
+  }
+]

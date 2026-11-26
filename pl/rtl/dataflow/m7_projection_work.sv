@@ -15,7 +15,8 @@ module m7_projection_work #(
     output logic [63:0] m_axis_tdata, output logic [7:0] m_axis_tkeep,
     output logic m_axis_tlast,
     output logic work_rsp_valid, input wire logic work_rsp_ready,
-    output logic [31:0] work_rsp_tag, output logic [8:0] work_rsp_bytes,
+    output logic [31:0] work_rsp_tag,
+    output logic [$clog2(p1006_reference_constants::TILE_M*p1006_reference_constants::TILE_N*4+1)-1:0] work_rsp_bytes,
     output logic fault, quiescent,
     output logic [1:0] fault_class
 );
@@ -28,7 +29,8 @@ module m7_projection_work #(
     logic mac_valid, mac_ready;
     logic [31:0] mac_tag;
     logic [15:0] mac_slice_id, mac_q;
-    logic [63:0] mac_a, mac_b;
+    logic [8*TILE_M-1:0] mac_a;
+    logic [8*TILE_N-1:0] mac_b;
     logic result_valid, result_ready, result_last;
     logic [31:0] result_tag;
     logic [15:0] result_row, result_col;
@@ -45,9 +47,9 @@ module m7_projection_work #(
     logic store_start, store_start_ready, all_results_received, all_results_ready;
     logic tx_start, tx_start_ready, tx_started, tx_done, tx_complete;
     logic rd_en, rd_valid;
-    logic [4:0] rd_pair_addr;
+    logic [$clog2((TILE_M*TILE_N+1)/2)-1:0] rd_pair_addr;
     logic [63:0] rd_data;
-    logic [6:0] result_words;
+    logic [$clog2(TILE_M*TILE_N+1)-1:0] result_words;
 
     assign fault = feed_fault || store_fault || tx_fault || m8_fault || seam_fault;
     // Values match the high byte of the M6 input/compute/output classes.
@@ -103,7 +105,8 @@ module m7_projection_work #(
     end endgenerate
 
     compute_engine_top #(.M_ROWS(TILE_M), .N_COLS(TILE_N), .MAX_SLICE_K(TILE_K),
-                         .MAX_TOTAL_K(MAX_TOTAL_K), .DSP_MAPPING("yes")) compute (
+                         .MAX_TOTAL_K(MAX_TOTAL_K), .DSP_MAPPING("yes"),
+                         .DSP_ROWS((TILE_M == 16) ? 12 : -1)) compute (
         .cancel(cancel_all), .fault(m8_fault), .quiescent(m8_quiet),
         .tile_req_valid(tile_req_valid && (!tile_req_last_k || store_start_ready)),
         .tile_req_ready(m8_tile_ready), .slice_rsp_valid(m8_rsp_valid), .slice_rsp_ready(m8_rsp_ready),

@@ -1,0 +1,7 @@
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:119: $readmemh(D:/Github_Project/ASR_Accelerator/reports/P4-006/20261126-array16-independent-verification/final-r5/packet.hex): Not enough words in the file for the requested range [0:250000].
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:121: $readmemh(D:/Github_Project/ASR_Accelerator/reports/P4-006/20261126-array16-independent-verification/final-r5/gold.hex): Not enough words in the file for the requested range [0:1023].
+PASS 16x16 OUT/FFN3 M6 selection, full output bytes, stalled AXIS and IRQ
+PASS early-TLAST rejection, coordinated reset and first-work recovery
+PASS abort commit suppresses new output beat
+PASS Navigator 16x16 replay
+D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:179: $finish called at 521750000 (1ps)

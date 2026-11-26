@@ -1,9 +1,11 @@
 `timescale 1ns/1ps
 module tb_projection_replay;
- parameter M_ROWS=4, N_COLS=4, MAX_SLICE_K=64, MAX_TOTAL_K=4096, ACC_WIDTH=32;
+ parameter M_ROWS=4, N_COLS=4, MAX_SLICE_K=64, MAX_TOTAL_K=4096, ACC_WIDTH=32, DSP_ROWS=-1;
  reg clk_compute=0;
   always #5 clk_compute=~clk_compute;
  reg rst_compute=1,cancel=0;
+ reg steady_mode=0;
+ integer total_cycles=0, work_start_cycle=0;
  reg tile_req_valid=0;
   wire tile_req_ready;
   reg [31:0] tile_req_tag=32'h12345678;
@@ -32,7 +34,7 @@ module tb_projection_replay;
   wire slice_rsp_last_k;
   wire fault,quiescent;
   wire [15:0] accepted_count,committed_count;
- compute_engine_top #(.M_ROWS(M_ROWS),.N_COLS(N_COLS),.MAX_SLICE_K(MAX_SLICE_K),.MAX_TOTAL_K(MAX_TOTAL_K),.ACC_WIDTH(ACC_WIDTH)) dut (.*);
+ compute_engine_top #(.M_ROWS(M_ROWS),.N_COLS(N_COLS),.MAX_SLICE_K(MAX_SLICE_K),.MAX_TOTAL_K(MAX_TOTAL_K),.ACC_WIDTH(ACC_WIDTH),.DSP_ROWS(DSP_ROWS)) dut (.*);
  integer expected[0:M_ROWS*N_COLS-1];
   integer s,q,cycles,seen;
   reg [ACC_WIDTH+64:0] held;
@@ -86,7 +88,7 @@ module tb_projection_replay;
  end endtask
  task real_vector(input integer slice,input integer idx,input reg [8*M_ROWS-1:0] av,input reg [8*N_COLS-1:0] bv);
   begin
-  @(negedge clk_compute);
+  if(!steady_mode) @(negedge clk_compute);
   mac_slice_id=slice;
   mac_q=idx;
   mac_a=av;
@@ -99,7 +101,7 @@ module tb_projection_replay;
   end while(!mac_ready);
   @(negedge clk_compute);
   mac_valid=0;
-  if(idx%17==0) repeat(2) tick;
+  if(!steady_mode && idx%17==0) repeat(2) tick;
  end endtask
  task response(input integer slice,input integer final_slice);
   begin
@@ -128,7 +130,7 @@ module tb_projection_replay;
   result_ready=0;
   while(seen<tile_req_m_valid*tile_req_n_valid) begin
    @(negedge clk_compute);
-  result_ready=(cycles%4==3);
+  result_ready=steady_mode || (cycles%4==3);
   @(posedge clk_compute);
    if(slice_rsp_valid) $fatal(1,"response before final result");
    if(result_valid && result_ready) begin
@@ -153,9 +155,11 @@ module tb_projection_replay;
   end else holding<=0;
  end
  integer fd, code, work_count, work, m0, n0, z, slices, sid, k0, kv, last, v, tag;
+ always @(posedge clk_compute) total_cycles=total_cycles+1;
   reg [8*M_ROWS-1:0] av; reg [8*N_COLS-1:0] bv;
-  reg [1023:0] path;
+  reg [2047:0] path;
  initial begin
+  steady_mode=$test$plusargs("STEADY");
   if(!$value$plusargs("STIM=%s",path)) $fatal(1,"missing stimulus");
   fd=$fopen(path,"r");
   if(!fd) $fatal(1,"open stimulus");
@@ -163,6 +167,7 @@ module tb_projection_replay;
   if(code!=1) $fatal(1,"bad header");
   reset_dut;
   for(work=0;work<work_count;work=work+1) begin
+   work_start_cycle=total_cycles;
    code=$fscanf(fd,"%d %d %d %d %d\n",tag,m0,n0,z,slices);
   if(code!=5) $fatal(1,"bad work");
    tile_req_tag=tag;
@@ -189,6 +194,7 @@ module tb_projection_replay;
   if(fault) $fatal(1,"fault work %d",work);
    end
    $display("PASS work tag=%0d m0=%0d n0=%0d za=%0d slices=%0d",tag,m0,n0,z,slices);
+   $display("CYCLE_METRIC work=%0d cycles=%0d mode=%s",work,total_cycles-work_start_cycle,steady_mode?"steady_io_fixed_rsp_stall3":"stressed");
   end
   $fclose(fd);
   $display("PASS projection replay works=%0d",work_count);

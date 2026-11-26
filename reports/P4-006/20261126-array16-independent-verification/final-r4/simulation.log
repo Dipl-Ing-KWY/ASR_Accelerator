@@ -1,0 +1,4 @@
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:119: $readmemh(D:/Github_Project/ASR_Accelerator/reports/P4-006/20261126-array16-independent-verification/final-r4/packet.hex): Not enough words in the file for the requested range [0:250000].
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:121: $readmemh(D:/Github_Project/ASR_Accelerator/reports/P4-006/20261126-array16-independent-verification/final-r4/gold.hex): Not enough words in the file for the requested range [0:1023].
+FATAL: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:101: AXIS payload/backpressure mismatch fixture=0 word=32 got=fffff9f9fffffe8f expected=00000574fffff346 keep=ff last=0
+       Time: 139540000  Scope: tb_navigator_16x16_replay.complete_fixture

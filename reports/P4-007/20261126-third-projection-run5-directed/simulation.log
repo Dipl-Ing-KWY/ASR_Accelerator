@@ -1,0 +1,8 @@
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_third_projection.sv:110: $readmemh(D:\Github_Project\ASR_Accelerator\reports\P4-007\20261126-third-projection-run5-directed\packet.hex): Not enough words in the file for the requested range [0:999999].
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_third_projection.sv:110: $readmemh(D:\Github_Project\ASR_Accelerator\reports\P4-007\20261126-third-projection-run5-directed\gold.hex): Not enough words in the file for the requested range [0:24999].
+CASE block=3 work=0 tag=700
+CASE block=3 work=47 tag=701
+CASE block=3 work=95 tag=702
+CASE block=2 work=0 tag=703
+PASS third projection route block3 works=3 and legacy block2
+D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_third_projection.sv:127: $finish called at 92970000 (1ps)

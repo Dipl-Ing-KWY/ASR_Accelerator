@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "test_id": "M8.S01-S06 / T-COMPUTE-01/02/03",
+  "snapshot": {
+    "systolic_array": "409BF20A6A8D93991CEFA621007A3BD208395CC9BB48C2BE5F3A9E7AB238CDCE",
+    "compute_engine_top": "978E456079D2C167477D99D1063015040AB09230F6CBFCF5F87E12ABDEB042DE"
+  },
+  "parameters": {
+    "DSP_ROWS": 12,
+    "ACC_WIDTH": 32,
+    "MAX_SLICE_K": 64,
+    "MAX_TOTAL_K": 4096,
+    "M_ROWS": 16,
+    "N_COLS": 16
+  },
+  "cases": [
+    "U8 activation with Za=97 and S8 weights; independent signed-integer golden",
+    "13x11 valid M/N tail; K=3 short final reduction; row-major 143 outputs checked",
+    "result backpressure held valid and payload stable; ordered values and final marker checked",
+    "cancel after one vector; no result or response escapes and quiescent is reached",
+    "post-cancel 1x1 task returns expected INT32 value and response"
+  ],
+  "compile_command": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_m8_16x16_boundary",
+    "-Ptb_m8_16x16_boundary.DSP_ROWS=12",
+    "-o",
+    "boundary.vvp",
+    "pl/tb/compute/tb_m8_16x16_boundary.sv",
+    "pl/rtl/compute/compute_engine_top.sv",
+    "pl/rtl/compute/systolic_array.sv"
+  ],
+  "simulation_command": [
+    "vvp",
+    "boundary.vvp"
+  ],
+  "exits": {
+    "simulation": 0,
+    "compile": 0
+  },
+  "evidence": {
+    "compile_log": "compile.log",
+    "simulation_log": "simulation.log",
+    "simulation_log_sha256": "BD7E81F0528973C80ED0ABDD139C1069CDC77BBD42A4B7E43FB215BE56A3E888",
+    "compile_log_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  "source_sha256": {
+    "pl/rtl/compute/compute_engine_top.sv": "978E456079D2C167477D99D1063015040AB09230F6CBFCF5F87E12ABDEB042DE",
+    "pl/tb/compute/tb_m8_16x16_boundary.sv": "E4A1124B91F0A6339DC01F33562CD2B20A7A1C3BB2855F6EFFC8E80AEEC445B1",
+    "pl/rtl/compute/systolic_array.sv": "409BF20A6A8D93991CEFA621007A3BD208395CC9BB48C2BE5F3A9E7AB238CDCE"
+  }
+}

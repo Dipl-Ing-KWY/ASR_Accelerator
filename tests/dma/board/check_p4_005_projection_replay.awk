@@ -9,11 +9,25 @@ function hx(s, i,n,c,v) {
     return n
 }
 function bit(v,b) { return int(v/b)%2 }
+BEGIN {
+    if (array_side == "") array_side=8
+    if (array_side == 16) {
+        out_len=77832; ffn3_len=20488; result_len=1024; btt_width=17
+        fixture_id="f6001000"; build_id="f6000010"; config_id="f6000310"
+        firmware="asr/navigator_16x16_projection_replay_v1.bin"
+    } else if (array_side == 8) {
+        out_len=38920; ffn3_len=10248; result_len=256; btt_width=16
+        fixture_id="f6000500"; build_id="f6000004"; config_id="f6000304"
+        firmware="asr/p4_005_projection_replay_v1.bin"
+    } else bad("unexpected array side")
+    fw_len=out_len+ffn3_len+2*result_len
+    passed_suffix=" out=" result_len " actual=" result_len " armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1"
+}
 function expected_terminal(which) {
-    if (which==1) return "ASR_P4_005_REPLAY " run_id " OUT block=1 shape=1 work=0 in=38920 out=256 actual=256 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1"
-    if (which==2) return "ASR_P4_005_REPLAY " run_id " FFN3 block=2 shape=1 work=0 in=10248 out=256 actual=256 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1"
+    if (which==1) return "ASR_P4_005_REPLAY " run_id " OUT block=1 shape=1 work=0 in=" out_len passed_suffix
+    if (which==2) return "ASR_P4_005_REPLAY " run_id " FFN3 block=2 shape=1 work=0 in=" ffn3_len passed_suffix
     if (which==3) return "ASR_P4_005_REPLAY " run_id " ABORT projection=ffn3 armed=1 start=1 tx_issued=0 aborted=1 halted=1 local_reset=1 poison=1 pass=1"
-    if (which==4) return "ASR_P4_005_REPLAY " run_id " RETRY projection=ffn3 block=2 shape=1 work=0 in=10248 out=256 actual=256 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1"
+    if (which==4) return "ASR_P4_005_REPLAY " run_id " RETRY projection=ffn3 block=2 shape=1 work=0 in=" ffn3_len passed_suffix
     if (which==5) return "ASR_P4_005_REPLAY " run_id " FINAL_STOP halted=1 local_reset=1 callbacks_drained=1 buffers_freed=1 pass=1"
     return "ASR_P4_005_REPLAY " run_id " PASS"
 }
@@ -27,7 +41,7 @@ NR==FNR {
     kind=$3; fields()
     if (kind=="VECTOR") {
         vectors++
-        if (f["firmware"]!="asr/p4_005_projection_replay_v1.bin" || f["bytes"]!="49680" ||
+        if (f["firmware"]!=firmware || f["bytes"]!=fw_len ||
             f["sha256"]!=expected_vectors || f["manifest_sha256"]!=expected_manifest ||
             f["sha256_impl"]!~/^kernel_private:[0-9a-f]{64}$/ ||
             f["validation_sha256"]!=expected_validation || f["out_tx_sha256"]!=out_tx ||
@@ -36,23 +50,22 @@ NR==FNR {
     } else if (kind=="IDENTITY") {
         identities++
         fixture=hx(f["fixture"]); ip=f["ip"]; abi=f["abi"]; build=f["build"]; config=f["config"]
-        if (fixture!=0xf6000500 || f["reset_state"]!="1" || ip!="4d365359" ||
-            abi!="80000001" || build!="f6000004" || config!="f6000304") bad("fixture/M6 identity")
+        if (fixture!=hx(fixture_id) || f["reset_state"]!="1" || ip!="4d365359" ||
+            abi!="80000001" || build!=build_id || config!=config_id) bad("fixture/M6 identity")
     } else if (kind=="CASE" || kind=="CONFIG" || kind=="ARM" || kind=="START" || kind=="TX_BEGIN" || kind=="TX_ISSUE" || kind=="DEADLINE") {
         tag=f["tag"]+0; epoch=f["epoch"]+0
         if (tag<1 || tag>4 || epoch!=(tag==4?2:1)) { bad("invalid work epoch/tag " kind); next }
         one(kind,tag)
         if (kind=="CASE") {
-            ins[tag]=(tag==1?38920:10248); outs[tag]=256
-            if (f["in"]!=ins[tag] || f["out"]!="256" || f["budget_ms"]!=(tag==3?"50":"2000")) bad("case size/budget")
+            if (f["in"]!=(tag==1?out_len:ffn3_len) || f["out"]!=result_len || f["budget_ms"]!=(tag==3?"50":"2000")) bad("case size/budget")
             begin_ns[tag]=f["begin_ns"]+0
         } else if (kind=="CONFIG") {
-            if (f["in"]!=(tag==1?"38920":"10248") || f["out"]!="256" || f["irq_enable"]!="7" ||
+            if (f["in"]!=(tag==1?out_len:ffn3_len) || f["out"]!=result_len || f["irq_enable"]!="7" ||
                 f["block"]!=(tag==1?"00000001":"00000002") || f["shape"]!="00000001" || f["work"]!="00000000") bad("M6 config identity")
             config_ns[tag]=f["ns"]+0
         } else if (kind=="ARM") {
             cr=hx(f["cr"]); sr=hx(f["sr"])
-            cap=(tag==1?288:288)
+            cap=result_len+32
             if (!bit(cr,1) || bit(cr,4) || !(bit(cr,4096)&&bit(cr,16384)) || bit(sr,1)||bit(sr,2)||bit(sr,8)||
                 (sr%16)>0 || int(sr/16)%128!=0 || f["btt"]!=cap || f["btt"]!=f["expected_btt"] || f["addr"]!=f["expected_addr"]) bad("RX armed readback")
             arm_ns[tag]=f["ns"]+0
@@ -72,16 +85,16 @@ NR==FNR {
             if(event=="TX")event_cookie[tag]=f["cookie"]+0
         } else if (event=="PL") {
             if(f["irq"]!="00000001" || f["status"]!="00000002" || f["error"]!="00000000" ||
-               f["in"]!=(tag==1?"38920":"10248") || f["out"]!="256")bad("M6 IRQ evidence")
+               f["in"]!=(tag==1?out_len:ffn3_len) || f["out"]!=result_len)bad("M6 IRQ evidence")
         } else bad("unexpected event kind")
     } else if (kind=="COMPLETE") {
         tag=f["tag"]+0; epoch=f["epoch"]+0; complete_count++
         if (tag!=(complete_count==1?1:complete_count==2?2:4) || epoch!=(tag==4?2:1))bad("completion identity/order")
         tx=hx(f["tx_sr"]); rx=hx(f["rx_sr"])
         if(!bit(tx,2)||bit(tx,1)||bit(tx,8)||!bit(rx,2)||bit(rx,1)||bit(rx,8)||
-           int(tx/16)%128!=0 || int(rx/16)%128!=0 || f["actual"]!="256" ||
+           int(tx/16)%128!=0 || int(rx/16)%128!=0 || f["actual"]!=result_len ||
            f["irq"]!="00000001" || hx(f["irq_tag"])!=tag || f["irq_state"]!="00000002" ||
-           f["status"]!="00000002" || f["in"]!=(tag==1?"38920":"10248") || f["out"]!="256")bad("completion registers/counts")
+           f["status"]!="00000002" || f["in"]!=(tag==1?out_len:ffn3_len) || f["out"]!=result_len)bad("completion registers/counts")
     } else if (kind=="RESET_STATE") {
         reset_states++
         if (f["ip"]!~/^[0-9a-f]{8}$/ || f["abi"]!~/^[0-9a-f]{8}$/ ||
@@ -97,7 +110,7 @@ NR==FNR {
            !bit(ts,1)||!bit(rs,1)||bit(ts,8)||bit(rs,8)||int(ts/16)%128!=0||int(rs/16)%128!=0)bad("DMA ready state")
     } else if (kind=="RESET") {
         resets++
-        if(f["before"]!="f6000500" || f["asserted"]!="f6000501" || f["released"]!="f6000500")bad("fixture reset feedback")
+        if(f["before"]!=fixture_id || hx(f["asserted"])!=hx(fixture_id)+1 || f["released"]!=fixture_id)bad("fixture reset feedback")
     } else if (kind=="STOP") {
         stops++; tc=hx(f["tx_cr"]);rc=hx(f["rx_cr"]);ts=hx(f["tx_sr"]);rs=hx(f["rx_sr"])
         if(bit(tc,1)||bit(tc,4)||bit(rc,1)||bit(rc,4)||!bit(ts,1)||!bit(rs,1)||
@@ -113,7 +126,7 @@ NR==FNR {
         } else {
             if (index(f["tx"],"dma@40400000/")==0 || index(f["rx"],"dma@40400000/")==0 ||
                 f["names"]!="0,1" || f["compatible"]!="1" || f["resource_ret"]!="0" ||
-                f["addrwidth"]!="0/32" || f["lengthwidth"]!="0/16" || f["sg"]!="0") bad("DMA provider DT trace")
+                f["addrwidth"]!="0/32" || f["lengthwidth"]!=("0/" btt_width) || f["sg"]!="0") bad("DMA provider DT trace")
             dt_provider++
         }
     } else if (kind=="DT_FAIL" || kind=="VECTOR_FAIL" || kind=="IRQ_BAD" || kind=="IRQ_DUP") {

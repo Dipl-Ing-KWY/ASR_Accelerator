@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator\scripts\model_preparation\prepare_ffn_batch.py", line 448, in <module>
+    main()
+  File "D:\Github_Project\ASR_Accelerator\scripts\model_preparation\prepare_ffn_batch.py", line 351, in main
+    add_capture_outputs(source, blocks, capture_graph_path)
+  File "D:\Github_Project\ASR_Accelerator\scripts\model_preparation\prepare_ffn_batch.py", line 144, in add_capture_outputs
+    raise ValueError(f"source tensor type/rank mismatch for {name}: {observed}")
+ValueError: source tensor type/rank mismatch for /Reshape_output_0_quantized: (2, [])
+EXIT_CODE=1

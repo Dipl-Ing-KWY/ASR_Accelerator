@@ -1,0 +1,3 @@
+WARNING: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:119: $readmemh(D:/Github_Project/ASR_Accelerator/reports/P4-006/20261126-array16-independent-verification/final-r2/packet.hex): Too many words in the file for the requested range [0:180000].
+FATAL: D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_16x16_replay.sv:101: AXIS payload/backpressure mismatch fixture=0 word=32
+       Time: 139540000  Scope: tb_navigator_16x16_replay.complete_fixture

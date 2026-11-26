@@ -14,8 +14,31 @@ foreach input [list $input_bd $m6_package $board_config] {
     if {![file isfile $input]} { error "missing input $input" }
 }
 set projection_replay 0
+set projection_btt_bits 16
 source $board_config
 if {$projection_replay != ($projection_package ne {})} { error {board profile and projection package disagree} }
+if {$projection_btt_bits ni {16 17} ||
+    ($projection_btt_bits == 17 && (!$projection_replay || $fixture_id != 0xf6001000))} {
+    error {unexpected projection DMA length profile}
+}
+if {$projection_replay} {
+    set tile_file [open [file normalize $projection_package] r]
+    set tile_source [read $tile_file]
+    close $tile_file
+    set m6_file [open $m6_package r]
+    set m6_source [read $m6_file]
+    close $m6_file
+    if {$projection_btt_bits == 17} {
+        if {![regexp {TILE_M\s*=\s*16\s*,\s*TILE_N\s*=\s*16\s*,\s*TILE_K\s*=\s*64\s*,\s*AXIS_BYTES\s*=\s*8\s*;} $tile_source] ||
+            ![regexp {BUILD_ID\s*=\s*32'hf6000010;} $m6_source] ||
+            ![regexp {CONFIG_ID\s*=\s*32'hf6000310;} $m6_source]} {
+            error {17-bit replay requires the matching 16x16 tile and M6 packages}
+        }
+    } elseif {[regexp {TILE_M\s*=\s*16\M} $tile_source] ||
+              [regexp {BUILD_ID\s*=\s*32'hf6000010;} $m6_source]} {
+        error {16x16 packages require the 17-bit replay profile}
+    }
+}
 if {$mm2s_spi != 29 || $s2mm_spi != 30 || $m6_spi != 31 || $fclk_index != 15} {
     error {fixture requires FCLK0 and the first three IRQ_F2P lines}
 }
@@ -60,6 +83,12 @@ if {[get_property CONFIG.c_include_sg $dma] != 0 || [get_property CONFIG.c_micro
     [get_property CONFIG.c_m_axis_mm2s_tdata_width $dma] != 64 || [get_property CONFIG.c_s_axis_s2mm_tdata_width $dma] != 64 ||
     [get_property CONFIG.C_AUX_RESET_HIGH $reset] != 1} {
     error {base BD does not match the accepted Simple DMA profile}
+}
+if {$projection_btt_bits == 17} {
+    set_property CONFIG.c_sg_length_width $projection_btt_bits $dma
+    if {[get_property CONFIG.c_sg_length_width $dma] != $projection_btt_bits} {
+        error {DMA rejected the 17-bit length profile}
+    }
 }
 
 set gpio [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 m6_gpio]
@@ -143,6 +172,9 @@ set setup [get_timing_paths -max_paths 1 -delay_type max]
 set hold [get_timing_paths -max_paths 1 -delay_type min]
 if {![llength $setup] || ![llength $hold] || [get_property SLACK $setup] < 0.0 || [get_property SLACK $hold] < 0.0} {
     error {fixture has a timing violation or no constrained path}
+}
+if {$projection_btt_bits == 17} {
+    set_property BITSTREAM.CONFIG.USERID [format 0x%08X $fixture_id] [current_design]
 }
 write_bitstream [file join $out ${bitstream}.bit]
 if {$projection_replay} {

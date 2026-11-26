@@ -16,7 +16,8 @@ module m7_projection_feed #(parameter integer MAX_TOTAL_K = 4096) (
     output logic tile_req_a_signed, tile_req_b_signed, output logic [7:0] tile_req_za, tile_req_zb,
     output logic mac_valid, input wire logic mac_ready,
     output logic [31:0] mac_tag, output logic [15:0] mac_slice_id, mac_q,
-    output logic [63:0] mac_a, mac_b,
+    output logic [8*p1006_reference_constants::TILE_M-1:0] mac_a,
+    output logic [8*p1006_reference_constants::TILE_N-1:0] mac_b,
     input wire logic slice_rsp_valid, input wire logic [31:0] slice_rsp_tag,
     input wire logic [15:0] slice_rsp_slice_id, input wire logic slice_rsp_last_k,
     output logic slice_rsp_ready,
@@ -31,13 +32,17 @@ module m7_projection_feed #(parameter integer MAX_TOTAL_K = 4096) (
     logic [31:0] tag_q, m0_q, n0_q, k0_q;
     logic [15:0] mv_q, nv_q, remaining_k_q, slice_q;
     logic [7:0] za_q;
-    logic [5:0] word_q;
+    localparam integer A_WORDS = TILE_M * TILE_K / 8;
+    localparam integer B_WORDS = TILE_N * TILE_K / 8;
+    localparam integer WORD_W = $clog2((A_WORDS > B_WORDS) ? A_WORDS : B_WORDS);
+    localparam integer Q_W = $clog2(TILE_K);
+    logic [WORD_W-1:0] word_q;
     logic [15:0] kv;
     logic last_slice, active, axis_fire, bad_axis, bad_work, bad_rsp;
     logic wr_a, wr_b, rd_issue, reader_drained, reader_last_fire;
-    logic [5:0] rd_q;
-    logic [511:0] rd_a_words;
-    logic [63:0] rd_b_word;
+    logic [Q_W-1:0] rd_q;
+    logic [TILE_M*64-1:0] rd_a_words;
+    logic [127:0] rd_b_words;
     logic reset_done, stop_event;
     assign active = reset_done && !rst_compute && !cancel && !fault && state != STOP;
     assign bad_work = work_m_valid == 0 || work_m_valid > TILE_M ||
@@ -48,7 +53,7 @@ module m7_projection_feed #(parameter integer MAX_TOTAL_K = 4096) (
         (active && (state == PARAM || state == LOAD_A || state == LOAD_B)));
     assign axis_fire = s_axis_tvalid && s_axis_tready && active;
     assign bad_axis = s_axis_tkeep != {AXIS_BYTES{1'b1}} ||
-        (s_axis_tlast != (state == LOAD_B && word_q == TILE_K-1 && last_slice)) ||
+        (s_axis_tlast != (state == LOAD_B && word_q == B_WORDS-1 && last_slice)) ||
         (state == PARAM && s_axis_tdata[63:8] != 0);
     assign wr_a = axis_fire && state == LOAD_A && !bad_axis;
     assign wr_b = axis_fire && state == LOAD_B && !bad_axis;
@@ -82,11 +87,11 @@ module m7_projection_feed #(parameter integer MAX_TOTAL_K = 4096) (
         (axis_fire && bad_axis) || (slice_rsp_valid && slice_rsp_ready && bad_rsp);
     tile_ram storage (.clk(clk_compute), .wr_a(wr_a), .wr_b(wr_b), .wr_index(word_q),
         .wr_data(s_axis_tdata), .rd_en(rd_issue), .rd_q(rd_q),
-        .rd_a_words(rd_a_words), .rd_b_word(rd_b_word));
+        .rd_a_words(rd_a_words), .rd_b_words(rd_b_words));
     operand_reader reader (.clk(clk_compute), .rst(rst_compute),
         .start(tile_req_valid && tile_req_ready), .enable(active && state == FEED),
         .stop(stop_event), .k_valid(kv), .m_valid(mv_q), .n_valid(nv_q),
-        .rd_en(rd_issue), .rd_q(rd_q), .rd_a_words(rd_a_words), .rd_b_word(rd_b_word),
+        .rd_en(rd_issue), .rd_q(rd_q), .rd_a_words(rd_a_words), .rd_b_words(rd_b_words),
         .mac_valid(mac_valid), .mac_ready(mac_ready), .mac_q(mac_q), .mac_a(mac_a), .mac_b(mac_b),
         .last_fire(reader_last_fire), .drained(reader_drained));
     always_ff @(posedge clk_compute) begin
@@ -132,7 +137,7 @@ module m7_projection_feed #(parameter integer MAX_TOTAL_K = 4096) (
                     state <= LOAD_A;
                 end
                 LOAD_A: if (axis_fire) begin
-                    if (word_q == TILE_K-1) begin
+                    if (word_q == A_WORDS-1) begin
                         word_q <= 0;
                         state <= LOAD_B;
                     end else begin
@@ -140,7 +145,7 @@ module m7_projection_feed #(parameter integer MAX_TOTAL_K = 4096) (
                     end
                 end
                 LOAD_B: if (axis_fire) begin
-                    if (word_q == TILE_K-1) begin
+                    if (word_q == B_WORDS-1) begin
                         word_q <= 0;
                         state <= ISSUE;
                     end else begin

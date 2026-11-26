@@ -1,0 +1,12 @@
+{
+  "comparison_baseline": "build/tests/expanded-gemm-candidate-r2",
+  "candidate": "build/tests/linear-pos-gemm-candidate-r1",
+  "old_projection_count": 161,
+  "new_projection_count": 173,
+  "prefix_blocks_equal": true,
+  "prefix_schedules_equal": true,
+  "prefix_input_packets_equal": true,
+  "prefix_output_packets_equal": true,
+  "prefix_capture_arrays_equal": true,
+  "prefix_all_true": true
+}
