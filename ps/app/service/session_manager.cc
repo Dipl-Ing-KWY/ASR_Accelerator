@@ -35,13 +35,6 @@ bool RuntimeSafe(const TerminalEvidence& e, bool had_run) {
          DmaProof(e.dma_quiet, e.source_kind) && DmaProof(e.leases_released, e.source_kind);
 }
 
-bool FinalMatches(const TerminalEvidence& e, const RuntimeResult& final) {
-  auto samples = e.model_samples;
-  if (!samples && e.source_kind == SourceKind::kMock) samples = e.input_samples;
-  if (!samples || e.last_sample_index != final.last_sample_index) return false;
-  if (*samples == 0) return !final.last_sample_index && final.text.empty();
-  return final.last_sample_index == *samples - 1;
-}
 }  // namespace
 
 SessionManager::SessionManager(SessionJournal& journal, RuntimeBridge& runtime,
@@ -328,7 +321,7 @@ void SessionManager::OnTerminal(TerminalEvidence evidence) {
              evidence.contiguous && Normal(evidence.reason) &&
              evidence.reason == input_end_->reason &&
              evidence.input_samples == input_end_->input_samples &&
-             FinalMatches(evidence, *final_)) {
+             MatchesModelTail(evidence, *final_)) {
     state = SessionState::kCompleted;
     reason = evidence.reason == EndReason::kEof ? "EOF" :
         evidence.reason == EndReason::kUserStop ? "USER_STOP" : "DURATION_LIMIT";

@@ -1,0 +1,91 @@
+{
+  "task": "P8-003",
+  "status": "PASS",
+  "scope": "host core; deployable=false",
+  "base_commit": "2d23356d34fa8ee483e66ab5898267f2fde2cb99",
+  "input_sha256": {
+    "ps/app/service/event_codec.cc": "24aa5095508838cd9f0ba1a835099079726f0d7d8211311bdcb8a834b4d29534",
+    "ps/app/service/runtime_bridge.cc": "159f3b5f9c3846aa76026e975aa8c104f733e4d39c44bd58590d180408e6833a",
+    "ps/app/service/event_journal.cc": "fcbc7d7adc66575f406990d6281d44c0a07b6eea785c7b192c470d40acd3b37a",
+    "tests/ps_only/application/test_event_codec.cc": "865ceb070f00a8ee70f37739098971a6539e7f63fe4aa4171167ed2b9edaee95",
+    "tests/ps_only/application/test_event_journal.cc": "d040211db3180ae9c6530165bb48ba62ab8c62f2ffe28397140e1b4f76fd1227",
+    "ps/app/service/event_codec.h": "24188fc8885eadfe539f482edb9d69cb4d8aa2cd16f81d68f7a6798aa1167f8f",
+    "ps/app/service/event_journal.h": "778eb03819c8963f198bbfffc40228a85d742de73585244db8d5abdd6439ec23",
+    "ps/app/service/runtime_bridge.h": "c1fa6f96e1ed441124aa0ccb8c83c8f889ebb6256dc74d19ed3f13696d31e06d",
+    "ps/app/service/session_manager.h": "dbaa1b16abfb6fd438f28c7c1456ae8b4c44af827c7bb4a02e39f6339fcc605c",
+    "docs/spec/09_PS_APPLICATION_SERVICE.md": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+    "scripts/verification/run_p8_003_journal.py": "cda464e73947bb08bf513687974b698294aed640f50aae6e0c1414492a018224"
+  },
+  "steps": [
+    {
+      "name": "compiler",
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "codec_build",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "ps/app/service",
+        "-isystem",
+        "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/include",
+        "tests/ps_only/application/test_event_codec.cc",
+        "ps/app/service/event_codec.cc",
+        "ps/app/service/runtime_bridge.cc",
+        "-o",
+        "/workspace/asr-ps-app/build/tests/p8-003/reviewed/test_event_codec"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "codec_run",
+      "command": [
+        "/workspace/asr-ps-app/build/tests/p8-003/reviewed/test_event_codec"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "journal_build",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "ps/app/service",
+        "-isystem",
+        "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/include",
+        "tests/ps_only/application/test_event_journal.cc",
+        "ps/app/service/event_codec.cc",
+        "ps/app/service/runtime_bridge.cc",
+        "ps/app/service/event_journal.cc",
+        "-L",
+        "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu",
+        "-Wl,-rpath,/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu",
+        "-lsqlite3",
+        "-o",
+        "/workspace/asr-ps-app/build/tests/p8-003/reviewed/test_event_journal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "journal_run",
+      "command": [
+        "/workspace/asr-ps-app/build/tests/p8-003/reviewed/test_event_journal",
+        "/workspace/asr-ps-app/build/tests/p8-003/reviewed/sqlite-fixtures"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

@@ -77,6 +77,8 @@ struct TerminalEvidence {
   std::optional<std::uint64_t> model_samples = std::nullopt;
 };
 
+bool MatchesModelTail(const TerminalEvidence&, const RuntimeResult&);
+
 enum class AbortOutcome { kApplied, kFinalAlreadyPublished, kRejected };
 struct RuntimeAbort { std::string session_id; AbortOutcome outcome; };
 using RuntimeEvent = std::variant<RuntimeReady, InputEnded, RuntimeResult,

@@ -9,6 +9,14 @@ bool operator==(const RunIdentity& a, const RunIdentity& b) {
          a.stream_generation == b.stream_generation;
 }
 
+bool MatchesModelTail(const TerminalEvidence& evidence, const RuntimeResult& final) {
+  auto samples = evidence.model_samples;
+  if (!samples && evidence.source_kind == SourceKind::kMock) samples = evidence.input_samples;
+  if (!samples || evidence.last_sample_index != final.last_sample_index) return false;
+  if (*samples == 0) return !final.last_sample_index && final.text.empty();
+  return final.last_sample_index == *samples - 1;
+}
+
 MockRuntimeBridge::MockRuntimeBridge(std::size_t max_text_bytes)
     : max_text_bytes_(max_text_bytes) {}
 
