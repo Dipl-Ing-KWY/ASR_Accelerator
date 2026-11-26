@@ -260,6 +260,7 @@ JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/comp
 | `configs/model_preparation/fixed_source.json` | M3.S01 | 固定原模型发行资产、来源身份和文件 SHA-256 |
 | `configs/verification/p1_pc_baseline.json` | P1 主机验证 | 原模型的 PC 波形/尾处理与 FLEURS 小样本清单 |
 | `scripts/build/requirements-m3-pc-win64.txt` | P0-003 / P1 | Windows x64 PC 参考的 Python 依赖锁 |
+| `scripts/build/setup_cloud_linux.sh`、`scripts/verification/run_cloud_checks.sh`、`.github/workflows/` | P0-003 / 集成 | [云端开发](CLOUD_DEVELOPMENT.md)的 Linux 工具安装、离线检查与证据归档 |
 | 各源码目录的构建描述及 `scripts/build/` 调度入口 | 对应模块；P0-003/P1/P4 集成 | 真代码出现后建立，输出到 `build/` |
 
 共享目录不表示共享同一文件所有权：M1.S01 与 M2 分别维护 `ps/app/audio/` 内各自文件；M3 负责 `reference_kernel.cc` 的数学，M4 负责 `pl_custom_op.cc` 的 ORT 调用与生命周期。跨模块改动先同步合同与引用，不另外复制一个“修正版”。
