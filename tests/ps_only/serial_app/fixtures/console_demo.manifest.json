@@ -1,0 +1,9 @@
+{
+  "kind": "synthetic_serial_replay",
+  "deployable": false,
+  "source": "reports/P1-004/20261122-navigator-b1/baseline/intra1.jsonl",
+  "source_sha256_lf": "64f7f32c464368c21ebb361329d22e72edbb22c0d29baef12b326cec8f6795c4",
+  "utterance_id": "10026684690566417990.wav",
+  "repeat": 1,
+  "provenance": "Final text, sample count and decode call count are from the tracked CPU_ONLY board benchmark. M4 envelopes, intermediate transcripts, timing, diagnostic lines and simulated serial transport are synthetic."
+}
