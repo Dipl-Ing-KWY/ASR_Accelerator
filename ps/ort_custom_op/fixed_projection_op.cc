@@ -24,6 +24,9 @@ struct OpShape {
     std::int64_t a[3], b[2], y[3];
 };
 #include "fixed_projection_op_shapes.inc"
+#ifdef ASR_POINTWISE_CONV1
+static constexpr OpShape kConv1Shape = {hal::Projection::conv1, {1, 608, 128}, {128, 384}, {1, 608, 384}};
+#endif
 #ifdef ASR_FFN_BATCH
 #include "ffn_batch_shapes.inc"
 static_assert(static_cast<int>(hal::Projection::out) == 0 &&
@@ -84,6 +87,11 @@ struct Borrow {
 };
 
 struct FixedProjectionKernel {
+#ifdef ASR_POINTWISE_CONV1
+    static const std::atomic<bool> &cancellation_flag(const RunContext &run) noexcept {
+        return run.cancelled_;
+    }
+#endif
     FixedProjectionKernel(const OrtApi &api, std::shared_ptr<SharedState> state,
                           ProjectionOpKind kind, const OpShape *bound_shape)
         : api_(api), state_(std::move(state)),
@@ -130,6 +138,12 @@ struct FixedProjectionKernel {
                     shape=&candidate; break;
                 }
             }
+#ifdef ASR_POINTWISE_CONV1
+            if (!shape && kind_ == ProjectionOpKind::legacy &&
+                ashape == std::vector<std::int64_t>{1, 608, 128} &&
+                bshape == std::vector<std::int64_t>{128, 384})
+                shape = &kConv1Shape;
+#endif
             if (!shape)
                 throw InputError("asr.fixed/invalid_input: unsupported projection shape");
             const hal::Projection projection = kind_ == ProjectionOpKind::ffn3_next
@@ -300,6 +314,11 @@ struct FixedProjectionKernel {
     std::mutex packet_lock_;
     std::shared_ptr<const CachedPacket> cached_packet_;
 };
+#ifdef ASR_POINTWISE_CONV1
+const std::atomic<bool> &cancellation_flag(const RunContext &run) noexcept {
+    return FixedProjectionKernel::cancellation_flag(run);
+}
+#endif
 struct FixedProjectionOp : Ort::CustomOpBase<FixedProjectionOp,FixedProjectionKernel,true> {
     explicit FixedProjectionOp(std::shared_ptr<SharedState> state, ProjectionOpKind kind = ProjectionOpKind::legacy)
         : state_(std::move(state)), kind_(kind) { end_ver_=1; }

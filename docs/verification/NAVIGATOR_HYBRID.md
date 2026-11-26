@@ -17,6 +17,8 @@
 
 固定 PCM 的实板配对、数值测试和时序证据见 [P6-002 验收报告](../../reports/P6-002/20261125-navigator-hybrid-ab/summary.md)。
 
+CPU_ONLY、HYBRID 8×8 与 HYBRID 16×16 使用同一实录 PCM 的定时回放和相同的 ORT 双线程设置，逐条比对文本、样本边界、M5 作业、物理 IRQ 和时间。16×16 启用投影专用镜像，结束后恢复联合镜像。[三模式板测与复现入口](../../reports/P4-006/20261126-issue9-streaming/summary.md)
+
 将 `-ProfileProjection` 传给配对入口可启用 ORT 与 HAL 的分阶段采样，并在基础配对验收后执行独立的剖析判据。输入保持双线程、同一 PCM 和联合镜像。M5 复用既有 M6 busy 计数器及 DMA callback，输出有重叠的诊断时间和可分解的 CPU 墙钟时间。[板上剖析、优化和复测](../../reports/P6-002/20261125-navigator-hybrid-profile/summary.md)
 
 ARM32 运行时默认复用固定 B 模板。用 `ASR_PROJECTION_LEGACY_PACK=1` 启动板端配对脚本可选直接构包基线。与 `ASR_PROFILE_PROJECTION=1` 一起使用时记录构包的各阶段和缓存命中；比较端到端延迟时两边关闭这一细分开关。结果由板端配对检查和构包日志检查共同验收。[固定权重预打包报告](../../reports/P6-002/20261125-navigator-hybrid-prepack/summary.md) · [配对检查器](../../tests/dma/board/check_p6_002_hybrid_prepack.py)
@@ -26,6 +28,8 @@ ARM32 运行时默认复用固定 B 模板。用 `ASR_PROJECTION_LEGACY_PACK=1` 
 在同一联合镜像上，将 `asr_mic_live_probe.ko`、`asr_projection_exec.ko`、`mic-live-stream` 和 `asr-sherpa-hybrid` 与板端脚本放入一个目录。运行 `short` 并用检查器的 `--short-only` 验收，然后运行 `live`。Windows 启动器根据本轮采集启动和关闭标记播放指定 WAV，同时保存串口和 SHA-256 校验过的源 PCM 归档。板端在正常排空和安全卸载后，将归档的同一份 PCM 交给 CPU_ONLY。两种模式使用相同的前处理和两个 ORT intra-op 线程。[板端入口](../../tests/dma/board/run_p6_002_mic_hybrid.sh) · [Windows 启动器](../../scripts/benchmark/run_p6_002_navigator_mic_hybrid.ps1)
 
 Mic 驱动保留早期诊断的 `CONFIG mode=CPU_ONLY` 字段，实际推理模式按 ORT 配置和 PL 作业确认。以板端 `last_open_ns` 为已确认的在录边界，必须看到非空中间结果变化和已完成的 PL 工作。音频关闭后的 PL 工作计入同一次流的排空，完整性由样本边界及唯一 final 证明。核对回放时分别验证 live 与 replay 的样本顺序以及各 chunk 文本。[独立检查](../../tests/dma/board/check_p6_002_mic_hybrid.py) · [板测报告](../../reports/P6-002/20261125-navigator-mic-hybrid/summary.md)
+
+16×16 采用联合镜像。板端运行器与宿主验证器分别选择 `-ArraySide 16` 和 `--array-side 16`，先完成 2 个 period 的短采集，再做 224 个 period 的实麦语音采集及同 PCM 的双线程 CPU_ONLY 回放。16×16 使用真实 PL 身份、每个作业 24 个 work、HP0/HP1 四路物理 IRQ 及逐 work 时间戳核对并行。[16×16 实麦验收与证据](../../reports/P4-006/20261126-mic16-hybrid/summary.md)
 
 同一执行器文件会话内，成功作业在检查双向 DMA 空闲、完成回调排空和 M6 完成应答后，保留两条通道及其 coherent 描述符内存。关闭文件时证明两条通道已停止，再复位 M6。出现硬件错误时立即走停止和隔离路径。共享 DMA 复位清除对侧中断使能，下一会话首次提交前才重新申请通道并证明就绪。性能日志兼容字段 `stop_reset_reacquire_ns` 在复用路径上记录作业的完成态读回，在错误路径上也包含恢复收尾。
 

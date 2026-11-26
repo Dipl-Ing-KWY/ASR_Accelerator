@@ -12,14 +12,28 @@ m6=$(realpath -- "$3")
 board=$(realpath -- "$4")
 vectors=$(realpath -- "$5")
 out=$(realpath -m -- "$6")
+firmware=$(sed -n 's/^#define ASR_P4_FULL_REPLAY_FW_NAME "asr\/\([^"]*\)"$/\1/p' \
+    "$vectors/asr_projection_full_replay_vectors_generated.h")
+case "$firmware" in
+    p4_005_projection_full_replay_v1.bin)
+        validation=("$vectors/p1_006_validation.json" "$vectors/p1_006_validation.log") ;;
+    navigator_16x16_projection_full_replay_v1.bin)
+        validation=("$vectors/software_result.json")
+        validation_sha=$(sha256sum "${validation[0]}" | cut -d' ' -f1)
+        grep -Fq "#define ASR_P4_FULL_REPLAY_VALIDATION_SHA256 \"$validation_sha\"" \
+            "$vectors/asr_projection_full_replay_vectors_generated.h" || {
+            echo "vector table is not bound to the supplied P4-006 validation" >&2; exit 2;
+        } ;;
+    *) echo "unexpected generated firmware name: $firmware" >&2; exit 2 ;;
+esac
 for file in "$src/Makefile" "$src/drivers/dma/xilinx/xilinx_dma.c" \
             "$obj/.config" "$obj/Module.symvers" "$obj/include/generated/autoconf.h" \
             "$m6/asr_m6_control_generated.h" "$board/asr_m6_joint_board_generated.h" \
             "$vectors/asr_projection_full_replay_vectors_generated.h" \
-            "$vectors/p4_005_projection_full_replay_v1.bin" \
+            "$vectors/$firmware" \
             "$vectors/out_aggregate_expected.bin" "$vectors/ffn3_aggregate_expected.bin" \
-            "$vectors/projection_full_replay_vectors.json" "$vectors/p1_006_validation.json" \
-            "$vectors/p1_006_validation.log" "$vectors/control_profile.json"; do
+            "$vectors/projection_full_replay_vectors.json" \
+            "${validation[@]}" "$vectors/control_profile.json"; do
     [[ -s $file ]] || { echo "missing input: $file" >&2; exit 2; }
 done
 expected=62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b
@@ -49,11 +63,10 @@ cp -- "$repo/ps/driver/asr_projection_full_replay.c" \
        "$vectors/asr_projection_full_replay_vectors_generated.h" \
        "$vectors/control_profile.json" \
        "$out/"
-cp -- "$vectors/p4_005_projection_full_replay_v1.bin" \
-       "$out/firmware/lib/firmware/asr/p4_005_projection_full_replay_v1.bin"
+cp -- "$vectors/$firmware" "$out/firmware/lib/firmware/asr/$firmware"
 cp -- "$vectors/out_aggregate_expected.bin" "$vectors/ffn3_aggregate_expected.bin" \
        "$vectors/projection_full_replay_vectors.json" \
-       "$vectors/p1_006_validation.json" "$vectors/p1_006_validation.log" "$out/"
+       "${validation[@]}" "$out/"
 python3 - "$sha_source" "$out/asr_projection_full_replay_sha256.c" <<'PY'
 from pathlib import Path
 import re
@@ -90,7 +103,7 @@ printf 'obj-m := asr_projection_full_replay.o\n' > "$out/Makefile"
     make -C "$src" O="$obj" ARCH=arm CROSS_COMPILE="$CROSS_COMPILE" M="$out" W=1 modules
 } 2>&1 | tee "$out/kbuild.log"
 sha256sum "$out/asr_projection_full_replay.ko" \
-    "$out/firmware/lib/firmware/asr/p4_005_projection_full_replay_v1.bin" \
+    "$out/firmware/lib/firmware/asr/$firmware" \
     "$out/out_aggregate_expected.bin" "$out/ffn3_aggregate_expected.bin" \
     | tee "$out/build_hashes.sha256"
 printf 'kernel_source=%s\nkernel_output=%s\nprovider_sha256=%s\ncontrol_profile_sha256=%s\n' \

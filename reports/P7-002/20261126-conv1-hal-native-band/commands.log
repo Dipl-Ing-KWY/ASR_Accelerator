@@ -1,0 +1,29 @@
+command: python scripts/model_preparation/prepare_navigator_conv1_control.py --base build/tests/navigator-16x16-candidate --vectors build/tests/navigator-16x16-full-replay-final/asr_projection_full_replay_vectors_generated.h --output-dir build/tests/conv1-hal-native-band
+exit_code: 0
+command: g++ -std=c++11 -Wall -Wextra -Werror -DASR_POINTWISE_CONV1 -Ips/include -Ibuild/tests/conv1-hal-native-band -c ps/pl_hal/job_planner.cc -o build/tests/conv1-hal-native-band/job_planner.o
+ps/pl_hal/job_planner.cc:28:37: fatal error: hal_projection_tables.inc: No such file or directory
+ #include "hal_projection_tables.inc"
+                                     ^
+compilation terminated.
+exit_code: 1
+note: generated table exists at build/tests/conv1-hal-native-band/hal_projection_tables.inc; retrying with separated -I arguments
+command: g++ -std=c++11 -Wall -Wextra -Werror -DASR_POINTWISE_CONV1 -I ps/include -I build/tests/conv1-hal-native-band -c ps/pl_hal/job_planner.cc -o build/tests/conv1-hal-native-band/job_planner.o
+exit_code: 0
+command: g++ -std=c++11 -Wall -Wextra -Werror -DASR_POINTWISE_CONV1 -I ps/include -I build/tests/conv1-hal-native-band -c ps/pl_hal/linux_projection_backend.cc -o build/tests/conv1-hal-native-band/linux_projection_backend.o
+In file included from ps/pl_hal/linux_projection_backend.cc:7:0:
+ps/include/asr_projection_exec_uapi.h:5:25: fatal error: linux/ioctl.h: No such file or directory
+ #include <linux/ioctl.h>
+                         ^
+compilation terminated.
+exit_code: 1
+python -c 'import json; p=json.load(open("build/tests/conv1-hal-native-band/conv1/schedule.json")); print({"gemm":p["gemm"],"works":len(p["works"]),"tx_bytes":p["staging]["tx_bytes],"rx_bytes":p["staging]["rx_bytes],"aggregate_bytes":p["staging]["logical_output_bytes],"per_work":(p["works][0]["input_bytes],p["works][0]["output_bytes])})'
+{'gemm': {'m': 608, 'k': 128, 'n': 384}, 'works': 912, 'tx_bytes': 3793920, 'rx_bytes': 38912, 'aggregate_bytes': 933888, 'per_work': (4104, 1024)}
+exit_code: 0
+backend compile status: BLOCKED on host MinGW; missing Linux target header linux/ioctl.h. No backend object produced. Root target Linux build remains required.
+
+SHA256          ECAE1B9807A25DD07D5CE0952AC37B360AB310B6EA83C77550F9EFCCAA44578E       D:\Github_Project\ASR_Accelerato…
+SHA256          ACA517E5ED110E1025D9A563B998FACB5B85DE33C8967208EACE01EF8F5A9187       D:\Github_Project\ASR_Accelerato…
+SHA256          C1780B84D972EE89478935F30DCFEA87252213705101785466525839C7E78CB2       D:\Github_Project\ASR_Accelerato…
+SHA256          D89F0C868776093E3238CDC3B6AB3EF1AE5D984492B60077FA7F81CDED16987E       D:\Github_Project\ASR_Accelerato…
+
+

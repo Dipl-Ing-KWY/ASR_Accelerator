@@ -252,7 +252,15 @@ bool Run(const std::string& mode, const std::string& model,
     projection_backend = asr::hal::make_host_projection_backend();
 #ifdef ASR_LINUX_PROJECTION_EXEC
   if (mode == "HYBRID") {
-    if (!MatchesSha256(model, "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6") ||
+    const bool dual_model = MatchesSha256(model, "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6");
+#ifdef ASR_POINTWISE_CONV1
+#include "pointwise_conv1_models.inc"
+    const bool accepted_model = dual_model || MatchesSha256(model, kConvCpuModelSha) ||
+        MatchesSha256(model, kConvPlModelSha);
+#else
+    const bool accepted_model = dual_model;
+#endif
+    if (!accepted_model ||
         !MatchesSha256(tokens, "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd")) {
       std::cerr << "HYBRID model or tokens identity mismatch\n";
       return false;

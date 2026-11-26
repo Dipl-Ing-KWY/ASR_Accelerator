@@ -1,6 +1,6 @@
 # Navigator 16×16 GEMM 节点替换和上板验证候选
 
-状态为离线候选，`deployable=false`。实板以 [8×8 回放验收](M5_P4_005_NAVIGATOR_PROJECTION_REPLAY.md) 为前置，先完成所选 8×8 版本的板上验证并保留基准证据，再切换 16×16。16×16 回放检查 DMA、M6 和 GEMM 的数值及恢复行为。整图 Linux 驱动接入与性能测试另有验收入口。
+候选为 `deployable=false`。实板以 [8×8 回放验收](M5_P4_005_NAVIGATOR_PROJECTION_REPLAY.md) 为前置，先完成所选 8×8 版本的板上验证并保留基准证据，再切换 16×16。16×16 回放检查 DMA、M6 和 GEMM 的数值及恢复行为。整图 Linux 驱动接入与性能测试另有验收入口。[实板记录](../../../reports/P4-006/20261126-board-campaign/summary.md)
 
 ## 候选接口
 
@@ -15,7 +15,7 @@
 1. 离线生成 16×16 专用改图、M6 ROM 和 PS 路由表。用原始 ONNX 权重和实录激活做直接 INT64 对照，并核对 48 个 work 的输入布局和输出聚合。Host ORT 对比原图全部输出并检查实际 TX 选择，拒绝错误权重、越界 ID 和缺失 ID。
 2. 在联合 M6/M7/M8 RTL 对代表性 work 验证输入和输出长度、位置、Golden 以及 AXIS 背压。使用 XC7Z020 系统实现报告核对 100 MHz FCLK0 的 setup、hold、路由和资源。
 3. 等所选 8×8 版本板上验收完成，记录同一板卡、电源和系统镜像的基准包及原始证据。切换至成套的 16×16 bitstream、设备树、模块和固件，再跑两个 work 0、一次 FFN3 无 TX 的超时复位和一次重试。验收需要长度、三路完成、Golden、守卫及恢复的独立日志检查全部通过。
-4. 将 16×16 表接入候选 Linux 运行时并验证两节点完整 48 个 work，再用同一 WAV、chunk、模型、线程与 CPU 配置比较 CPU-only、8×8 与 16×16。固定节点范围与计时口径，记录端到端、两节点执行、DMA/计算时间以及结果一致性。真实加速与时延指标保留 TBD。
+4. 在同一套 16×16 联合 DMA/M6/M7/M8 回放镜像上，使用独立全量诊断模块分别运行 OUT 与 FFN3 的 24 个 work。独立复核 work 顺序、长度、Golden、聚合 SHA-256 和停机回收。随后把 16×16 表接入候选 Linux 在线运行时，用同一 PCM、chunk、模型版本和 ORT 线程配置比较 CPU_ONLY、8×8 与 16×16。固定节点范围与计时口径，记录端到端、两节点执行、DMA/计算时间以及结果一致性。
 
 M7/M8 实现依据 [16×16 阵列规格](M8_16X16_ARRAY_CANDIDATE.md)。复用 [P4-005 的 DMA/回放协议](M5_P4_005_NAVIGATOR_PROJECTION_REPLAY.md) 与证据采集方式。
 
@@ -34,3 +34,15 @@ sh ./run_p4_005_projection_replay.sh ./asr_projection_replay.ko \
   /lib/firmware/asr/navigator_16x16_projection_replay_v1.bin "$VECTORS_SHA256" \
   "$SOURCE_MANIFEST_SHA256" "$VALIDATION_SHA256" ARRAY16RUN01 --run-projection
 ```
+
+全量诊断使用 [向量生成器](../../../scripts/model_preparation/generate_projection_full_replay_vectors.py) 的 `--array16 --candidate-dir <candidate> --validation <software_result.json>` 模式，产物中的固件名为 `asr/navigator_16x16_projection_full_replay_v1.bin`。用 [ARM32 构建脚本](../../../scripts/build/build_p4_005_projection_full_replay.sh) 绑定目标内核、17 位 BTT 的板级头和候选 M6 表。按配套固件与 overlay 启动后，将模块与 [板端运行器](../../../tests/dma/board/run_p6_002_full_projection.sh) 放在同一目录，显式设置 `ASR_FULL_REPLAY_ARRAY_SIDE=16`，分别以 `out` 和 `ffn3` 参数执行。回传两份 `terminal.log` 后，使用 [宿主检查器](../../../tests/dma/board/check_p6_002_full_projection.py) 的 `--array-side 16 --bundle <candidate>` 选项复核。
+
+## sherpa-onnx 流式接入
+
+CPU_ONLY 读取原始模型。两个 HYBRID 分支共享已有双投影 Custom Op 改图，沿用相同的 projection ID、shape 和权重。每个 ARM32 可执行文件编入对应阵列的 M3 表。M5 编译期绑定同源 M6、板级配置与 work 表，启动时检查 FPGA/M6 身份和 DMA 配置。
+
+`ASR_PROJECTION_EXEC_RUN` 沿用原命令号、请求结构和 24,576 B RX 容量。RX 依 work 顺序存放原始 INT32 tile，8×8 为 96×256 B，16×16 为 24×1,024 B。HAL 按 M3 表重排为 32×192 行优先输出。16×16 的两种投影总 TX 分别为 1,867,968 B 和 491,712 B。M5 在分配输入快照和提交 DMA 前按当前 projection 与阵列配置核对总 TX。使用旧 8×8 专用数值工具时，仍需配套 8×8 驱动。
+
+从冻结候选 `build/tests/navigator-16x16-candidate` 中读取原始 manifest 和 `p1/p2` schedule，使用 [HAL 表生成器](../../../scripts/model_preparation/generate_hal_projection_tables.py) 的 `--navigator-16x16` 生成 `hal_projection_tables.inc`。原始 manifest 包含其生成路径，生成器锁定其字节与两份 schedule 的 SHA-256。通过 [运行时构建](../../../scripts/build/build_p6_002_navigator_runtime.ps1) 的 `-HalTable` 传给 16×16 可执行文件。通过 [在线驱动构建](../../../scripts/build/build_p6_002_projection_exec.sh) 分别绑定两套 profile。板端用 [配对运行器](../../../tests/dma/board/run_p4_006_streaming_pair.sh) 固定输入、线程和计时口径，宿主用 [证据检查器](../../../tests/dma/board/check_p4_006_streaming_pair.py) 比对每个 partial、final、HAL/M5 作业和物理 IRQ。
+
+领航者双线程配对回放通过，两个 HYBRID 与 CPU_ONLY 的 partial、final 和样本边界一致。16×16 有 60 个真实作业和每路 1,440 次物理 IRQ，正常排空和卸载通过。延迟、尾部积压及分段计时见 [Issue #9 配对板测](../../../reports/P4-006/20261126-issue9-streaming/summary.md)。

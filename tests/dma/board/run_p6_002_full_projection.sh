@@ -1,7 +1,10 @@
 #!/bin/sh
 # Full frozen projection work replay, one selected projection per module instance.
 set -eu
-[ "$#" -eq 4 ] && [ "$4" = --run-full-projection ]
+if [ "$#" -ne 4 ] || [ "$4" != --run-full-projection ]; then
+    echo "usage: $0 <out|ffn3> <run-id> <new-output-dir> --run-full-projection" >&2
+    exit 2
+fi
 projection=$1
 run_id=$2
 out=$3
@@ -10,9 +13,17 @@ case "$run_id" in *[!0-9A-Za-z_]*|'') exit 2 ;; esac
 [ "${#run_id}" -ge 8 ] && [ "${#run_id}" -le 32 ]
 [ "$(id -u)" = 0 ] && [ "$(uname -m)" = armv7l ]
 [ "$(uname -r)" = 6.12.40-xilinx-g31626ef92ff1 ]
+case ${ASR_FULL_REPLAY_ARRAY_SIDE:-8} in
+    8) works=96; btt=16 ;;
+    16) works=24; btt=17 ;;
+    *) exit 2 ;;
+esac
 grep -qx operating /sys/class/fpga_manager/fpga0/state
 grep -qx applied /sys/kernel/config/device-tree/overlays/asr-projection-joint/status
 [ "$(basename "$(readlink /sys/bus/platform/devices/40400000.dma/driver)")" = xilinx-vdma ]
+# The mode must agree with the live 32-bit big-endian DT value before insmod.
+length_width=$(od -b /sys/bus/platform/devices/40400000.dma/of_node/xlnx,sg-length-width)
+[ "$(echo "$length_width" | awk 'NR == 1 {print $2, $3, $4, $5}')" = "000 000 000 $(printf '%03o' "$btt")" ]
 [ ! -d /sys/module/asr_projection_replay ] && [ ! -d /sys/module/asr_projection_full_replay ]
 dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 mod="$dir/asr_projection_full_replay.ko"
@@ -72,7 +83,7 @@ printf 'result=%s\n' "$value" > "$out/module-result.txt"
 awk -v run="$run_id" '$1=="ASR_P6_002_FULL_REPLAY" && $2==run' "$out/full.log" > "$out/terminal.log"
 tail -n 8 "$out/full.log"
 if [ "$rc" = 0 ] &&
-    grep -Fxq "ASR_P6_002_FULL_REPLAY $run_id FINAL_STOP projection=$projection works=96 mm2s_halted=1 s2mm_halted=1 callbacks_drained=1 irq_drained=1 m6_reset=1 buffers_freed=1 channels_released=1 firmware_released=1 pass=1" "$out/full.log" &&
+    grep -Fxq "ASR_P6_002_FULL_REPLAY $run_id FINAL_STOP projection=$projection works=$works mm2s_halted=1 s2mm_halted=1 callbacks_drained=1 irq_drained=1 m6_reset=1 buffers_freed=1 channels_released=1 firmware_released=1 pass=1" "$out/full.log" &&
     grep -Fxq "ASR_P6_002_FULL_REPLAY $run_id PASS" "$out/full.log"; then
     rmmod asr_projection_full_replay
     [ ! -d /sys/module/asr_projection_full_replay ]

@@ -27,10 +27,6 @@ namespace hal {
 namespace {
 
 const char kDevicePath[] = "/dev/asr-projection-exec";
-const std::size_t kExpectedWorks = ASR_PROJECTION_EXEC_WORK_COUNT;
-const std::size_t kExpectedTileBytes = ASR_PROJECTION_EXEC_TILE_BYTES;
-const std::size_t kOutPacketBytes = 38920;
-const std::size_t kFfn3PacketBytes = 10248;
 
 std::uint64_t monotonic_ns() noexcept
 {
@@ -46,6 +42,9 @@ std::uint32_t projection_id(Projection projection)
     switch (projection) {
     case Projection::out: return ASR_PROJECTION_EXEC_OUT;
     case Projection::ffn3: return ASR_PROJECTION_EXEC_FFN3;
+#ifdef ASR_POINTWISE_CONV1
+    case Projection::conv1: return ASR_PROJECTION_EXEC_CONV1;
+#endif
     case Projection::ffn3_next: break;
     }
     throw std::invalid_argument("invalid fixed projection");
@@ -102,14 +101,23 @@ public:
         result.schedule_sha256 = job.schedule_sha256();
 
         const std::uint32_t projection = projection_id(job.projection());
-        if (job.work_count() != kExpectedWorks || job.rx_bytes() != kExpectedTileBytes ||
-            job.tx().empty())
+#ifdef ASR_POINTWISE_CONV1
+        if (job.projection() == Projection::conv1)
+            return execute_conv1(job, identity, run, result, projection, enter_ns);
+#endif
+        const std::size_t works = job.work_count();
+        const std::size_t tile_bytes = job.rx_bytes();
+        if (!works || !tile_bytes || job.tx().empty() ||
+            ASR_PROJECTION_EXEC_RX_BYTES % tile_bytes ||
+            works != ASR_PROJECTION_EXEC_RX_BYTES / tile_bytes ||
+            job.aggregate_bytes() != ASR_PROJECTION_EXEC_RX_BYTES)
             throw std::invalid_argument("projection job dimensions do not match executor profile");
-        const std::size_t packet_bytes = job.projection() == Projection::out ?
-                                        kOutPacketBytes : kFfn3PacketBytes;
-        if (packet_bytes > (std::numeric_limits<std::size_t>::max)() / kExpectedWorks)
+        // One build uses one frozen M3 table. The executor also checks the
+        // profile-specific TX length before any DMA programming.
+        const std::size_t packet_bytes = job.work(0).tx_bytes;
+        if (!packet_bytes || packet_bytes > (std::numeric_limits<std::size_t>::max)() / works)
             throw std::length_error("projection TX byte count overflow");
-        const std::size_t packed_tx_bytes = packet_bytes * kExpectedWorks;
+        const std::size_t packed_tx_bytes = packet_bytes * works;
         if (packed_tx_bytes > (std::numeric_limits<std::uint32_t>::max)())
             throw std::length_error("projection TX byte count exceeds UAPI");
         const auto pack_start_ns = profile_ ? monotonic_ns() : 0;
@@ -117,7 +125,7 @@ public:
         packed_tx.reserve(packed_tx_bytes);
         for (std::size_t index = 0; index < job.work_count(); ++index) {
             const Work &work = job.work(index);
-            if (work.rx_bytes != kExpectedTileBytes || work.tx_bytes != packet_bytes ||
+            if (work.rx_bytes != tile_bytes || work.tx_bytes != packet_bytes ||
                 work.tx_offset > job.tx().size() ||
                 work.tx_bytes > job.tx().size() - work.tx_offset)
                 throw std::invalid_argument("projection work packet bounds do not match executor profile");
@@ -133,12 +141,7 @@ public:
             return result;
         }
 
-        if (job.work_count() > (std::numeric_limits<std::size_t>::max)() / job.rx_bytes())
-            throw std::length_error("projection RX byte count overflow");
-        const std::size_t rx_bytes = job.work_count() * job.rx_bytes();
-        if (rx_bytes > (std::numeric_limits<std::uint32_t>::max)())
-            throw std::length_error("projection RX byte count exceeds UAPI");
-        std::vector<std::uint8_t> rx(rx_bytes, 0);
+        std::vector<std::uint8_t> rx(ASR_PROJECTION_EXEC_RX_BYTES, 0);
 
         asr_projection_exec_request request{};
         request.tx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(packed_tx.data()));
@@ -170,7 +173,7 @@ public:
         result.completed_works = request.completed_works;
         if (!request.job_id || request.projection != projection ||
             request.tx_bytes != packed_tx.size() || request.rx_bytes != rx.size() ||
-            request.completed_works != kExpectedWorks)
+            request.completed_works != works)
             throw std::runtime_error("projection executor returned an invalid completion record");
 
         if (run.cancelled()) {
@@ -180,14 +183,14 @@ public:
 
         std::vector<std::uint8_t> aggregate(job.aggregate_bytes(), 0);
         for (std::size_t wi = 0; wi < job.work_count(); ++wi) {
-            const std::size_t tile_base = wi * kExpectedTileBytes;
+            const std::size_t tile_base = wi * tile_bytes;
             for (std::size_t row = 0; row < job.work(wi).m_valid; ++row) {
                 const OutputRowCopy copy = job.copy_row(wi, row);
-                if (copy.src_offset > kExpectedTileBytes ||
-                    copy.length > kExpectedTileBytes - copy.src_offset ||
+                if (copy.src_offset > tile_bytes ||
+                    copy.length > tile_bytes - copy.src_offset ||
                     copy.dst_offset > aggregate.size() ||
                     copy.length > aggregate.size() - copy.dst_offset ||
-                    tile_base > rx.size() || kExpectedTileBytes > rx.size() - tile_base)
+                    tile_base > rx.size() || tile_bytes > rx.size() - tile_base)
                     throw std::runtime_error("projection output copy plan exceeds returned buffer");
                 std::memcpy(aggregate.data() + copy.dst_offset,
                             rx.data() + tile_base + copy.src_offset, copy.length);
@@ -227,6 +230,153 @@ public:
     }
 
 private:
+#ifdef ASR_POINTWISE_CONV1
+    fixed::BackendResult execute_conv1(const PreparedJob &job,
+                                       const fixed::CallIdentity &identity,
+                                       const fixed::RunContext &run,
+                                       fixed::BackendResult result,
+                                       std::uint32_t projection,
+                                       std::uint64_t enter_ns)
+    {
+        const std::size_t band_work_count = 24;
+        const std::size_t band_count = 38;
+        const std::size_t packet_bytes = 4104;
+        const std::size_t tile_bytes = 1024;
+        const std::size_t total_works = band_work_count * band_count;
+        const char *batch_setting = std::getenv("ASR_CONV1_BATCH");
+        const bool batch = batch_setting && std::strcmp(batch_setting, "1") == 0;
+        const std::size_t submission_works = batch ? total_works : band_work_count;
+        static_assert(ATOMIC_BOOL_LOCK_FREE == 2 && sizeof(std::atomic<bool>) == 1,
+                      "Conv1 batch cancellation uses the target's atomic byte flag");
+        if (job.work_count() != total_works || job.aggregate_bytes() != 933888 ||
+            job.rx_bytes() != tile_bytes || job.tx().size() != 3793920)
+            throw std::invalid_argument("Conv1 job dimensions do not match native 16x16 profile");
+
+        for (std::size_t index = 0; index < total_works; ++index) {
+            const Work &work = job.work(index);
+            if (work.tx_bytes != packet_bytes || work.rx_bytes != tile_bytes ||
+                work.m0 != (index / band_work_count) * 16 || work.n0 != (index % band_work_count) * 16 ||
+                work.m_valid != 16 || work.n_valid != 16 ||
+                work.tx_offset > job.tx().size() ||
+                work.tx_bytes > job.tx().size() - work.tx_offset)
+                throw std::invalid_argument("Conv1 work table is not ordered as 24-work M bands");
+        }
+
+        fixed::BackendResult failed = result;
+        failed.completed_works = 0;
+        std::vector<std::uint8_t> aggregate(job.aggregate_bytes(), 0);
+        std::uint64_t total_ioctl_ns = 0;
+        std::uint64_t total_tx_bytes = 0;
+        std::uint64_t total_rx_bytes = 0;
+        std::uint64_t total_pack_ns = 0;
+        std::uint64_t total_assemble_ns = 0;
+        std::unique_lock<std::mutex> guard(execute_mutex_);
+        for (std::size_t first_work = 0; first_work < total_works; first_work += submission_works) {
+            if (run.cancelled()) {
+                failed.status = fixed::BackendStatus::cancelled;
+                return failed;
+            }
+
+            const std::uint64_t pack_ns = profile_ ? monotonic_ns() : 0;
+            std::vector<std::uint8_t> packed_tx;
+            packed_tx.reserve(submission_works * packet_bytes);
+            for (std::size_t local = 0; local < submission_works; ++local) {
+                const Work &work = job.work(first_work + local);
+                packed_tx.insert(packed_tx.end(), job.tx().begin() + work.tx_offset,
+                                 job.tx().begin() + work.tx_offset + work.tx_bytes);
+            }
+            std::vector<std::uint8_t> rx(submission_works * tile_bytes, 0);
+            asr_projection_exec_conv1_batch_request batch_request{};
+            auto &request = batch_request.run;
+            request.tx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(packed_tx.data()));
+            request.rx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(rx.data()));
+            request.projection = projection;
+            request.tx_bytes = static_cast<__u32>(packed_tx.size());
+            request.rx_bytes = static_cast<__u32>(rx.size());
+            batch_request.cancel_ptr = static_cast<__u64>(
+                reinterpret_cast<std::uintptr_t>(&fixed::cancellation_flag(run)));
+
+            const std::uint64_t submit_ns = monotonic_ns();
+            if (profile_) total_pack_ns += submit_ns - pack_ns;
+            const int rc = batch ? ioctl(fd_, ASR_PROJECTION_EXEC_CONV1_BATCH, &batch_request)
+                                 : ioctl(fd_, ASR_PROJECTION_EXEC_RUN, &request);
+            if (rc < 0) {
+                const int error = errno;
+                failed.status = status_for_errno(error, run.cancelled());
+                failed.raw_status = static_cast<std::uint32_t>(error);
+                return failed;
+            }
+            const std::uint64_t ioctl_end_ns = monotonic_ns();
+            if (!request.job_id || request.projection != projection ||
+                request.tx_bytes != packed_tx.size() || request.rx_bytes != rx.size() ||
+                request.completed_works != submission_works)
+                throw std::runtime_error("Conv1 band returned an invalid completion record");
+
+            std::fprintf(stderr,
+                         "ASR_HYBRID_HAL_%s job_id=%llu projection=%u chunk=%llu invocation=%llu band=%u bands=%u works=%u tx_bytes=%u rx_bytes=%u\n",
+                         batch ? "BATCH" : "BAND",
+                         static_cast<unsigned long long>(request.job_id), projection,
+                         static_cast<unsigned long long>(identity.run.chunk_sequence),
+                         static_cast<unsigned long long>(identity.invocation_sequence),
+                         static_cast<unsigned>(first_work / band_work_count), static_cast<unsigned>(band_count),
+                         static_cast<unsigned>(request.completed_works), request.tx_bytes, request.rx_bytes);
+            total_ioctl_ns += ioctl_end_ns >= submit_ns ? ioctl_end_ns - submit_ns : 0;
+            total_tx_bytes += packed_tx.size();
+            total_rx_bytes += rx.size();
+            failed.completed_works += request.completed_works;
+
+            if (run.cancelled()) {
+                failed.status = fixed::BackendStatus::cancelled;
+                return failed;
+            }
+
+            const std::uint64_t assemble_ns = profile_ ? monotonic_ns() : 0;
+            for (std::size_t local = 0; local < submission_works; ++local) {
+                const std::size_t work_index = first_work + local;
+                for (std::size_t row = 0; row < job.work(work_index).m_valid; ++row) {
+                    const OutputRowCopy copy = job.copy_row(work_index, row);
+                    const std::size_t tile_base = local * tile_bytes;
+                    if (copy.src_offset > tile_bytes || copy.length > tile_bytes - copy.src_offset ||
+                        copy.dst_offset > aggregate.size() || copy.length > aggregate.size() - copy.dst_offset ||
+                        tile_base > rx.size() || tile_bytes > rx.size() - tile_base)
+                        throw std::runtime_error("Conv1 output copy plan exceeds returned band buffer");
+                    std::memcpy(aggregate.data() + copy.dst_offset,
+                                rx.data() + tile_base + copy.src_offset, copy.length);
+                }
+            }
+            if (profile_) total_assemble_ns += monotonic_ns() - assemble_ns;
+        }
+        guard.unlock();
+
+        if (run.cancelled()) {
+            failed.status = fixed::BackendStatus::cancelled;
+            return failed;
+        }
+        failed.status = fixed::BackendStatus::success;
+        failed.raw_status = 0;
+        failed.completed_works = total_works;
+        failed.output_le = std::move(aggregate);
+        const std::uint64_t complete_ns = monotonic_ns();
+        std::fprintf(stderr,
+                     "ASR_HYBRID_HAL_LOGICAL projection=%u chunk=%llu invocation=%llu bands=%u works=%u tx_bytes=%llu rx_bytes=%llu schedule=%s\n",
+                     projection,
+                     static_cast<unsigned long long>(identity.run.chunk_sequence),
+                     static_cast<unsigned long long>(identity.invocation_sequence),
+                     static_cast<unsigned>(band_count), static_cast<unsigned>(total_works),
+                     static_cast<unsigned long long>(total_tx_bytes),
+                     static_cast<unsigned long long>(total_rx_bytes), job.schedule_sha256());
+        if (profile_)
+            std::fprintf(stderr,
+                         "ASR_HYBRID_HAL_LOGICAL_TIMING projection=%u total_ns=%llu ioctl_ns=%llu pack_ns=%llu assemble_ns=%llu\n",
+                         projection,
+                         static_cast<unsigned long long>(complete_ns - enter_ns),
+                         static_cast<unsigned long long>(total_ioctl_ns),
+                         static_cast<unsigned long long>(total_pack_ns),
+                         static_cast<unsigned long long>(total_assemble_ns));
+        return failed;
+    }
+#endif
+
     int fd_;
     const bool profile_;
     std::mutex execute_mutex_;

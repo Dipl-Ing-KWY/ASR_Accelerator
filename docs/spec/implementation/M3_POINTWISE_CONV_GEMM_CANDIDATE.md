@@ -32,4 +32,20 @@
 3. 扩展到 `/conv/conv.7/Conv` 的 dense 3×3、stride=(1,2)。逐输出位置和 K slice 生成 tile，K 按输入通道、kernel row、kernel col 排列。输入坐标按 stride、dilation 和 padding 计算，越界位置写 `za`。参考路径用原图 FP32 Conv 和独立窗口循环。按当前固定输入 `[1,32,37,39]` 推导 M=665、K=288、N=128，验收覆盖 M 尾行和末段 K=32。
 4. 对 depthwise 单独评估流式 FIR 或按通道并行数据路径。现有 dense 阵列做对角映射时，满 tile 的有效列占比约为阵列边长的倒数，且存在 K 尾段和状态缓存开销。
 
-首轮量化与回放数据见 [评估报告](../../../reports/P7-002/20261126-pointwise-conv-gemm/summary.md)。实际板上性能与新的精度发布门槛为 TBD。
+首轮量化与回放数据见 [评估报告](../../../reports/P7-002/20261126-pointwise-conv-gemm/summary.md)。Conv1 原生 16×16 的实测数据见 [流式板测](../../../reports/P7-002/20261126-conv1-board/summary.md)。Conv2、联合替换性能及发布精度门槛为 TBD。
+
+## 16×16 Conv1 原生板测合同
+
+候选固定 `fixture=0xf7001000`、M6 `build=0xf7000011`、`config=0xf7000311`，保留 OUT 和 FFN3 的既有 16×16 表。新增 `projection_id=174, shape_id=1`。每次 ioctl 提交一段 16 个连续 M 行，每段工作号为 `0..23`，N 原点依次为 `0..368`。每个 work 使用 4,104 B TX、1,024 B RX，两段 K=64；每次 ioctl 为 98,496 B TX、24,576 B RX。ioctl 请求布局、命令号、守卫检查和 M5 DMA 独占规则沿用当前接口。
+
+ORT 对同一次动态量化得到的连续 `[1,608,128]` 激活只发起一次逻辑调用。HAL 按 38 个分段提交全部 912 个 work，段内按 N 递增。TX 暂存区有槽对齐填充，上线时逐槽取实际的 4,104 B。HAL 持有同一个设备执行锁，逐段核对作业和完成工作数，任一段错误或发现取消便停止后续提交并丢弃聚合输出。所有段成功后，HAL 按全局 M/N 坐标拼装单个 933,888 B INT32 输出，ORT 经过现有 RunContext 提交检查后才发布。失败的逻辑调用如需重新发起，从第 0 段开始并使用新调用身份。
+
+板测用固定双投影改图作为 FP32 Conv 基线。量化 CPU 与量化 PL 的图只在 Conv1 `MatMulInteger` 的实现上有差异，A 的量化、权重、两次 Reshape、反量化和 bias 完全相同。三组都要求实测两线程、同一 PCM 和同一 FPGA 配置。先在板上对照一整段的 6,144 个 INT32，然后核对每次流式调用、38 段日志、M6 和 DMA 的物理 IRQ。量化 CPU 和量化 PL 的文本及结果边界应完全相同，FP32 与量化的差异另行记录。板测入口见 [Conv1 回放脚本](../../../tests/dma/board/run_p7_002_conv1_streaming.sh)。
+
+在线执行器按单 work 最大 TX 长度分别分配各投影的 coherent TX，按单 tile 输出分配共享 RX。两侧均保留 8 B 前置和 64 B 尾部守卫。S2MM 容量仍为实际输出加 32 B，M6 字节计数、DMA 实际长度和完成检查沿用既有门控。正常完成仍校验整个 TX 快照以及两个分配范围的全部守卫。失败保持停机证明、回调同步、复位和无法证明时的隔离规则。[守卫恢复与优化复测](../../../reports/P7-002/20261126-conv1-guard-opt/summary.md)
+
+### 固定批量提交候选
+
+ARM32 的 Conv1 测试路径可通过 `ASR_CONV1_BATCH=1` 显式选择 `ASR_PROJECTION_EXEC_CONV1_BATCH` ioctl。默认路径仍按 24 个 work 提交。批量命令只接受支持 Conv1 的 `projection_id=174` 配置，固定 38 个分段和 912 个 work，TX 长度为 3,742,848 B，RX 长度为 933,888 B。新命令携带一个由进程持有的 0/1 取消字节地址。同步 ioctl 期间 RunContext 保持有效，驱动在启动前、分段边界及回传前采样取消。内核使用有界私有输入快照和暂存输出，给所有 work 分配不重复的 tag，按段保留 `work_id=0..23`。
+
+每个 work 仍以既有顺序完成三方 DMA/M6 及全部状态、长度、守卫检查。每段退休后继续核对硬件空闲状态。失败、取消或超时停止后续提交，按既有规则停机证明和复位。确认全部 work 和最终状态通过后才回传 tile 序列。HAL 对回传继续验证作业身份、完成数量和长度，并在返回前检查 RunContext。这里只合并用户态与 M5 的提交次数，工作引擎的完成、同步和 ACK 仍按 work 退休。[批量对照与测量](../../../reports/P7-002/20261126-conv1-batch/summary.md)

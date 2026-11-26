@@ -3,7 +3,8 @@
 module navigator_audio_mic_top #(
     parameter [31:0] AXIL_BASE_ADDR = 32'h0,
     parameter [31:0] FIXTURE_ID = 32'h4d49434d,
-    parameter PROJECTION_REPLAY = 0
+    parameter PROJECTION_REPLAY = 0,
+    parameter [31:0] M6_FIXTURE_ID = PROJECTION_REPLAY ? 32'hf6000500 : 32'h4d494300
 ) (
     input wire sys_clk,
     input wire aud_bclk,
@@ -78,7 +79,6 @@ module navigator_audio_mic_top #(
         .M6_OUT_AXIS_tvalid(out_valid), .M6_OUT_AXIS_tready(out_ready)
     );
 
-    localparam [31:0] M6_FIXTURE_ID = PROJECTION_REPLAY ? 32'hf6000500 : 32'h4d494300;
     navigator_m6_joint_probe #(.AXIL_BASE_ADDR(AXIL_BASE_ADDR), .FIXTURE_ID(M6_FIXTURE_ID),
                                .PROJECTION_REPLAY(PROJECTION_REPLAY)) fixture (
         .clk_compute(clk_compute), .rst_compute(rst_compute), .local_reset(local_reset),

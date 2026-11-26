@@ -18,14 +18,17 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--projection-replay", action="store_true")
     mode.add_argument("--projection-replay-16x16", action="store_true")
+    mode.add_argument("--projection-pointwise-conv1", action="store_true")
     args = parser.parse_args()
     source = PROFILE.read_bytes()
     profile = json.loads(source)
     if profile["deployable"] is not False:
         raise ValueError("expected a test-only joint profile")
-    replay = args.projection_replay or args.projection_replay_16x16
-    btt_bits = 17 if args.projection_replay_16x16 else 16
-    if args.projection_replay_16x16:
+    replay = args.projection_replay or args.projection_replay_16x16 or args.projection_pointwise_conv1
+    btt_bits = 17 if args.projection_replay_16x16 or args.projection_pointwise_conv1 else 16
+    if args.projection_pointwise_conv1:
+        profile["fixture_id"] = "0xf7001000"
+    elif args.projection_replay_16x16:
         profile["fixture_id"] = "0xf6001000"
     elif replay:
         profile["fixture_id"] = "0xf6000500"

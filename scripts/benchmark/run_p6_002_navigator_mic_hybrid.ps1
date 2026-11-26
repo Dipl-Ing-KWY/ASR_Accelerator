@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^/tmp/[a-z0-9_]+$')][string]$TargetBundle,
     [Parameter(Mandatory)][string]$EvidenceDirectory,
     [string]$StimulusWav = 'artifacts/deploy/20261122-p1-003/p1-003-smoke/0.wav',
-    [string]$Port = 'COM3'
+    [string]$Port = 'COM3',
+    [ValidateSet(8,16)][int]$ArraySide = 8
 )
 
 $ErrorActionPreference = 'Stop'
@@ -25,7 +26,7 @@ try {
             Set-Content "$raw/stimulus.log" -Encoding utf8
     }
     & $uart -Action Run -Port $Port -TimeoutSeconds 240 `
-        -RemoteCommand "sh $TargetBundle/run_p6_002_mic_hybrid.sh $Mode $target" *>&1 |
+        -RemoteCommand "sh $TargetBundle/run_p6_002_mic_hybrid.sh $Mode $target $ArraySide" *>&1 |
         ForEach-Object {
             $line = [string]$_
             if ($player -and $line -match '^ASR_STIMULUS_START(?:\s|$)' -and !$started) {

@@ -4,9 +4,12 @@ set -eu
 case ${1-} in
     short) short=1; periods=2 ;;
     live) short=0; periods=224 ;;
-    *) echo 'usage: run_p6_002_mic_hybrid.sh short|live NEW_EVIDENCE_DIR' >&2; exit 2 ;;
+    *) echo 'usage: run_p6_002_mic_hybrid.sh short|live NEW_EVIDENCE_DIR [8|16]' >&2; exit 2 ;;
 esac
-[ "$#" -eq 2 ] && [ "$(id -u)" = 0 ] && [ "$(uname -m)" = armv7l ]
+test "$#" -eq 2 || test "$#" -eq 3 || exit 2
+test "$(id -u)" = 0
+test "$(uname -m)" = armv7l
+array_side=${3-8}
 dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 out=$2/$1
 [ ! -e "$out" ] || { echo "evidence path already exists: $out" >&2; exit 2; }
@@ -21,6 +24,11 @@ hybrid="$dir/asr-sherpa-hybrid"
 feeder="$dir/mic-live-stream"
 projection="$dir/asr_projection_exec.ko"
 mic="$dir/asr_mic_live_probe.ko"
+case "$array_side" in
+    8) works=96; btt_octal=020 ;;
+    16) works=24; btt_octal=021; joint=/lib/firmware/asr/asr-navigator-mic-16x16.bin ;;
+    *) exit 2 ;;
+esac
 test -r "$model" && test -r "$hybrid_model" && test -r "$tokens"
 test -x "$hybrid" && test -x "$feeder"
 test -r "$projection" && test -r "$mic" && test -r "$joint"
@@ -32,16 +40,26 @@ printf '%s  %s\n' \
     82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6 "$hybrid_model" \
     6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd "$tokens" \
     33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2 "$base/runtime/libonnxruntime.so" \
+    | sha256sum -c > "$out/input-checks.log"
+if [ "$array_side" = 16 ]; then
+    (cd "$dir"; sha256sum -c SHA256SUMS) >> "$out/input-checks.log"
+    cmp -s "$dir/asr-navigator-mic-16x16.bin" "$joint"
+    printf '%s: OK\n' "$joint" >> "$out/input-checks.log"
+else
+    printf '%s  %s\n' \
     f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce "$joint" \
     dec8fb9ba80033f712cde0b5eebc53f15648968aab451e543f14566400c4baf6 "$hybrid" \
     62ce620edc5614d67cb3869f18986e5619cf806d867fc5dc4e9ec9280ee7f1f8 "$feeder" \
     d950d4831513681e7f9945b1ef3dd0303a3b99358f065603d1912511a371328b "$projection" \
     2651ad7deb3a1d4adab9e452012387ad66cf743fd886c881b240198985d2727b "$mic" \
-    | sha256sum -c > "$out/input-checks.log"
+    | sha256sum -c >> "$out/input-checks.log"
+fi
 grep -qx operating /sys/class/fpga_manager/fpga0/state
 grep -qx applied /sys/kernel/config/device-tree/overlays/asr-projection-joint/status
 grep -qx applied /sys/kernel/config/device-tree/overlays/asr-mic-live/status
 test "$(basename "$(readlink /sys/bus/platform/devices/40410000.dma/driver)")" = xilinx-vdma
+od -b /sys/bus/platform/devices/40400000.dma/of_node/xlnx,sg-length-width |
+    awk -v width="$btt_octal" 'NR==1 {if ($2 != "000" || $3 != "000" || $4 != "000" || $5 != width) exit 1; seen=1} END {if (!seen) exit 1}'
 test ! -e /dev/asr-projection-exec
 test ! -d /sys/module/asr_projection_exec
 test ! -d /sys/module/asr_mic_live_probe
@@ -85,7 +103,11 @@ end="ASR_P6002_MIC_END out=$out"
 ) < /dev/kmsg 2> "$out/kmsg-errors.log" &
 collector=$!
 printf '<6>%s\n' "$begin" > /dev/kmsg
-insmod "$projection"
+if [ "$array_side" = 16 ]; then
+    insmod "$projection" profile_work_windows=1
+else
+    insmod "$projection"
+fi
 test -c /dev/asr-projection-exec
 insmod "$mic" enable=1 short_capture="$short"
 cat /proc/interrupts > "$out/irq-before.txt"
@@ -131,7 +153,7 @@ else
     rc=1
 fi
 if [ "$rc" = 0 ] && grep -q 'ASR_HYBRID M5_READY ' "$out/kernel.log" && \
-   { [ "$1" = short ] || { grep -Eq 'ASR_HYBRID M5 job_id=.* works=96 tx=96 rx=96 m6=96 irq_done=96 irq_error=0' "$out/kernel.log" && grep -q 'ASR_HYBRID_HAL job_id=' "$out/recognizer.log"; }; }; then
+   { [ "$1" = short ] || { grep -Eq "ASR_HYBRID M5 job_id=.* works=$works tx=$works rx=$works m6=$works irq_done=$works irq_error=0" "$out/kernel.log" && grep -q 'ASR_HYBRID_HAL job_id=' "$out/recognizer.log"; }; }; then
     if rmmod asr_projection_exec; then
         test ! -e /dev/asr-projection-exec
         test ! -d /sys/module/asr_projection_exec
@@ -148,8 +170,8 @@ printf '%s\n' "$rc" > "$out/adapter.exit"
 
 capture_sha256=
 if [ -f "$out/capture.sha256" ]; then capture_sha256=$(cat "$out/capture.sha256"); fi
-printf '{"capture_mode":"%s","periods":%s,"period_samples":4096,"driver_mode":"CPU_ONLY","requested_backend":"HYBRID","actual_ort_backend":1,"capture_sha256":"%s","source_capture_sha256":"%s","mic_module_unloaded":%s,"projection_module_unloaded":%s}\n' \
-    "$1" "$periods" "$capture_sha256" "$capture_sha256" "$mic_unloaded" "$projection_unloaded" > "$out/runner.json"
+printf '{"capture_mode":"%s","periods":%s,"period_samples":4096,"driver_mode":"CPU_ONLY","requested_backend":"HYBRID","actual_ort_backend":1,"array_side":%s,"capture_sha256":"%s","source_capture_sha256":"%s","mic_module_unloaded":%s,"projection_module_unloaded":%s}\n' \
+    "$1" "$periods" "$array_side" "$capture_sha256" "$capture_sha256" "$mic_unloaded" "$projection_unloaded" > "$out/runner.json"
 
 if [ "$1" = live ] && [ "$rc" = 0 ] && [ -f "$out/capture.pcm32le" ] && [ -s "$out/capture.pcm32le" ]; then
     mkdir "$out/cpu-replay"

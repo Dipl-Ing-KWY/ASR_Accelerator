@@ -8,11 +8,13 @@ from compile_work_schedule import ROOT
 from validate_bundle import validate_bundle
 
 
-def render(root, manifest):
+def render(root, manifest, aliases=None):
     lines = ["// Generated from a validated P1-006 bundle; do not edit."]
     for block in manifest["blocks"]:
-        name = block["name"]
-        schedule = json.loads((root / name / "schedule.json").read_text(encoding="utf-8"))
+        source = block["name"]
+        name = aliases[source] if aliases else source
+        schedule_name = source + "/schedule.json"
+        schedule = json.loads((root / schedule_name).read_text(encoding="utf-8"))
         dims, tile, staging = schedule["gemm"], schedule["tile"], schedule["staging"]
         first = schedule["works"][0]
         # Phase positions and K tails are identical across all work entries; M/N
@@ -42,7 +44,7 @@ def render(root, manifest):
             name, dims["m"], dims["k"], dims["n"], dims["m"] * dims["k"], dims["k"] * dims["n"],
             tile["k"], tile["n"], first["segments"][0]["fields"][0]["byte_offset"],
             staging["tx_bytes"], staging["rx_bytes"], staging["logical_output_bytes"],
-            name, name, name, name, name, name, manifest["files"][name + "/schedule.json"]["sha256"]))
+            name, name, name, name, name, name, manifest["files"][schedule_name]["sha256"]))
     return "\n".join(lines) + "\n"
 
 
@@ -168,7 +170,27 @@ def main():
     parser.add_argument("--kernel", action="store_true", help="Generate C tables for the kernel adapter")
     parser.add_argument("--codec", action="store_true", help="Generate validated host packet codec metadata")
     parser.add_argument("--adapter", action="store_true", help="Generate shape-to-projection mapping")
+    parser.add_argument("--navigator-16x16", action="store_true",
+                        help="Generate legacy dual-projection dispatch tables for the locked 16x16 candidate")
     args = parser.parse_args()
+    if args.navigator_16x16:
+        if any((args.kernel, args.codec, args.adapter)):
+            parser.error("--navigator-16x16 emits only dual-projection HAL tables")
+        reference = (args.bundle / "manifest.json").read_bytes()
+        digest = hashlib.sha256(reference).hexdigest()
+        if digest != "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde":
+            raise ValueError("unexpected Navigator 16x16 candidate manifest")
+        manifest = json.loads(reference)
+        manifest["files"] = manifest["generated_files"]
+        for source in ("p1", "p2"):
+            name = source + "/schedule.json"
+            schedule = (args.bundle / name).read_bytes()
+            entry = manifest["files"][name]
+            if len(schedule) != entry["bytes"] or hashlib.sha256(schedule).hexdigest() != entry["sha256"]:
+                raise ValueError(f"{name} does not match the locked candidate")
+        with args.output.open("x", encoding="ascii", newline="\n") as stream:
+            stream.write(render(args.bundle, manifest, {"p1": "out", "p2": "ffn3"}))
+        return
     manifest = validate_bundle(args.bundle)
     if sum((args.kernel, args.codec, args.adapter)) > 1:
         parser.error("--kernel, --codec and --adapter are mutually exclusive")

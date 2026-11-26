@@ -1,0 +1,71 @@
+{
+  "task": "P4-006",
+  "date": "2026-11-26",
+  "base_commit": "3193c98450300d4c79fd40508d4539dd7106a7bf",
+  "board": "Navigator XC7Z020 ARMv7",
+  "boot_id": "e4dd04da-5230-4da3-9858-03efa489b50a",
+  "source_sha256": {
+    "ps/driver/asr_m6_joint_probe.c": "2e6d2e866b5039bbdffcd9d440c9b63a4f1a21872655b7071907e5e694c91b64",
+    "scripts/model_preparation/generate_projection_full_replay_vectors.py": "4c93fbadaa8d38cc7673d0a9a3d310e61a0d60787ef8ee454aa94035e1a39791",
+    "scripts/build/build_p4_005_projection_full_replay.sh": "9aec9a85455c401794c96cec0d8c1fdaffa284475cbcedbd86c74a7a431b06d8",
+    "tests/dma/board/run_p6_002_full_projection.sh": "bb11a93ff0b4163cfad380fd6d02a172f252af67cc7f1789646af26533da4848",
+    "tests/dma/board/check_p6_002_full_projection.py": "6aeade5a365f23e5154d8c830116ec36e32439195ab380324e04d04fcc84b085",
+    "docs/spec/implementation/M5_NAVIGATOR_16X16_REPLAY_CANDIDATE.md": "d20c6e3b7974e9c6983fd4e4dd60edb7edb25ed7c1842e28de4a8c47e7b36d37"
+  },
+  "module_sha256": "f4371f72ff8c59e1a3872c4086121082f2aac0fbb9fe633e7cfcb5f6d12b8df2",
+  "firmware_sha256": "be91dc143589a837f4fd23f03531213f88f51ef8ff1024f2f9d164c7d421a27d",
+  "results": [
+    {
+      "run_id": "ARRAY08BOARD01",
+      "result": "FAIL",
+      "reason": "old package DT diagnostic uses raw match scores"
+    },
+    {
+      "run_id": "ARRAY08BOARD02",
+      "result": "PASS",
+      "host_check": "raw/host-8.log"
+    },
+    {
+      "run_id": "ARRAY16BOARD01",
+      "result": "PASS",
+      "host_check": "raw/host-16.log"
+    },
+    {
+      "run_id": "FULL16OUT01/FULL16FFN301",
+      "result": "PASS",
+      "host_check": "raw/full16-host.log"
+    },
+    {
+      "run_id": "ARRAY08R2BOARD",
+      "result": "PASS",
+      "log": "raw/board-8-r2.log"
+    },
+    {
+      "run_id": "FULL16OUT02/FULL16FFN302",
+      "result": "PASS",
+      "host_check": "raw/full16-guarded-host.log"
+    },
+    {
+      "run_id": "joint-short",
+      "result": "PASS",
+      "host_check": "raw/joint-short-host.json",
+      "final_state": "raw/final-board.log"
+    }
+  ],
+  "commands": [
+    "sh /tmp/p4006-run-array.sh 8",
+    "sh /tmp/p4006-run-array.sh 16",
+    "ASR_FULL_REPLAY_ARRAY_SIDE=16 sh run-guarded-v2.sh out FULL16OUT02 /tmp/p4006-full16/out-guarded --run-full-projection",
+    "ASR_FULL_REPLAY_ARRAY_SIDE=16 sh run-guarded-v2.sh ffn3 FULL16FFN302 /tmp/p4006-full16/ffn3-guarded --run-full-projection",
+    "python tests/dma/board/check_p6_002_full_projection.py --array-side 16 --bundle build/tests/navigator-16x16-candidate --out-log <out>/terminal.log --ffn3-log <ffn3>/terminal.log",
+    "python -m unittest discover -s tests/dma/board -p test_*.py",
+    "sh /tmp/p4006-run-joint-short.sh"
+  ],
+  "evidence_sha256": {
+    "raw/array-16.tgz": "fe13c3906e87a3eb4ecc49126073073116a030ce4ab0dfface780cfb7bef79af",
+    "raw/array-8-passed.tgz": "af9073eecce91302e18c04293be53a5f1f6c27d0b8e36b60c485d621a0206f5a",
+    "raw/full16-evidence.tgz": "3abf5f066741c76d38cf0245aa10618e75dae3a2c9b6ba6e03ba931fce71d81e",
+    "raw/full16-guarded.tgz": "3a00d6526d74fa3594f39ecafc50973fc9998603edf6fd830785b1b1819a56ed",
+    "raw/joint-short.tgz": "9907774786a3cc1c26ab2fc1564e0bc23c94bc82bb4585c0bca656e50664d16f"
+  }
+}

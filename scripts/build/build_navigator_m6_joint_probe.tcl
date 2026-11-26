@@ -18,7 +18,7 @@ set projection_btt_bits 16
 source $board_config
 if {$projection_replay != ($projection_package ne {})} { error {board profile and projection package disagree} }
 if {$projection_btt_bits ni {16 17} ||
-    ($projection_btt_bits == 17 && (!$projection_replay || $fixture_id != 0xf6001000))} {
+    ($projection_btt_bits == 17 && (!$projection_replay || $fixture_id ni {0xf6001000 0xf7001000}))} {
     error {unexpected projection DMA length profile}
 }
 if {$projection_replay} {
@@ -29,9 +29,10 @@ if {$projection_replay} {
     set m6_source [read $m6_file]
     close $m6_file
     if {$projection_btt_bits == 17} {
+        lassign [dict get {0xf6001000 {f6000010 f6000310} 0xf7001000 {f7000011 f7000311}} [format 0x%08x $fixture_id]] build config
         if {![regexp {TILE_M\s*=\s*16\s*,\s*TILE_N\s*=\s*16\s*,\s*TILE_K\s*=\s*64\s*,\s*AXIS_BYTES\s*=\s*8\s*;} $tile_source] ||
-            ![regexp {BUILD_ID\s*=\s*32'hf6000010;} $m6_source] ||
-            ![regexp {CONFIG_ID\s*=\s*32'hf6000310;} $m6_source]} {
+            ![regexp [format {BUILD_ID\s*=\s*32'h%s;} $build] $m6_source] ||
+            ![regexp [format {CONFIG_ID\s*=\s*32'h%s;} $config] $m6_source]} {
             error {17-bit replay requires the matching 16x16 tile and M6 packages}
         }
     } elseif {[regexp {TILE_M\s*=\s*16\M} $tile_source] ||

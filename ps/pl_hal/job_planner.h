@@ -9,7 +9,11 @@
 namespace asr {
 namespace hal {
 
-enum class Projection { out, ffn3, ffn3_next };
+enum class Projection { out, ffn3, ffn3_next
+#ifdef ASR_POINTWISE_CONV1
+    , conv1
+#endif
+};
 
 struct MatrixInputs {
     std::uint32_t rows, k, cols;

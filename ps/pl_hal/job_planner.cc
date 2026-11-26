@@ -37,6 +37,9 @@ const Profile &get_profile(Projection projection) {
     case Projection::out: return out_profile;
     case Projection::ffn3_next:
     case Projection::ffn3: return ffn3_profile;
+#ifdef ASR_POINTWISE_CONV1
+    case Projection::conv1: return conv1_profile;
+#endif
     }
 #endif
     throw std::invalid_argument("unknown projection");

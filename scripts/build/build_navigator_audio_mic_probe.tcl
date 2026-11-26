@@ -1,10 +1,10 @@
 # Build the real ES8388 ADC -> finite capture -> independent Audio SG path.
 # Optional final argument enables the fixed real projection core for a joint board probe.
-if {$argc != 6 && $argc != 7} {
-    error {usage: <new-dir> <validated-hw4-bd> <m6-package.sv> <m6-board.tcl> <audio-package.sv> <audio-board.tcl> ?JOINT_PROBE?}
+if {$argc ni {6 7 8}} {
+    error {usage: <new-dir> <validated-joint-bd> <m6-package.sv> <m6-board.tcl> <audio-package.sv> <audio-board.tcl> ?JOINT_PROBE ?projection-constants.sv??}
 }
 set hybrid 0
-if {$argc == 7} {
+if {$argc >= 7} {
     if {[lindex $argv 6] ne {JOINT_PROBE}} { error {optional mode must be JOINT_PROBE} }
     set hybrid 1
 }
@@ -18,6 +18,7 @@ if {[file exists $out] || [file tail $input_bd] ne {navigator_ps.bd}} {
 foreach input [list $input_bd $m6_package $m6_config $audio_package $audio_config] {
     if {![file isfile $input]} { error "missing input $input" }
 }
+set projection_btt_bits 16
 source $m6_config
 source $audio_config
 if {$hybrid && (![info exists projection_replay] || !$projection_replay)} {
@@ -28,6 +29,29 @@ if {$audio_dma_base != 0x40410000 || $audio_gpio_base != 0x43c20000 ||
     error {unexpected audio MIC path identity}
 }
 set root [file normalize [file join [file dirname [info script]] ../..]]
+if {$hybrid} {
+    set projection_package [file join $root model prepared 20261123-navigator-8x8-reference reference_constants.sv]
+    if {$argc == 8} { set projection_package [file normalize [lindex $argv 7]] }
+    if {$projection_btt_bits ni {16 17} || ![file isfile $projection_package]} {
+        error {missing or unsupported projection profile}
+    }
+    set tile_file [open $projection_package r]
+    set tile_source [read $tile_file]
+    close $tile_file
+    set tile_side [expr {$projection_btt_bits == 17 ? 16 : 8}]
+    if {![regexp [format {TILE_M\s*=\s*%d\s*,\s*TILE_N\s*=\s*%d\s*,\s*TILE_K\s*=\s*64\s*,\s*AXIS_BYTES\s*=\s*8\s*;} $tile_side $tile_side] $tile_source]} {
+        error {projection package and DMA length profile disagree}
+    }
+    if {$tile_side == 16} {
+        set m6_file [open $m6_package r]
+        set m6_source [read $m6_file]
+        close $m6_file
+        if {$fixture_id != 0xf6001000 || ![regexp {BUILD_ID\s*=\s*32'hf6000010;} $m6_source] ||
+            ![regexp {CONFIG_ID\s*=\s*32'hf6000310;} $m6_source]} {
+            error {17-bit profile requires the frozen 16x16 M6 identity}
+        }
+    }
+}
 set rtl [file join $root pl rtl]
 set project navigator_audio_mic
 file mkdir $out
@@ -44,7 +68,7 @@ foreach name {m6_joint_axis_stub.sv navigator_m6_joint_probe.v navigator_audio_m
     add_files -norecurse [file join $rtl integration $name]
 }
 if {$hybrid} {
-    add_files -norecurse [file join $root model prepared 20261123-navigator-8x8-reference reference_constants.sv]
+    add_files -norecurse $projection_package
     foreach name {tile_ram.sv operand_reader.sv m7_projection_feed.sv result_store.sv axis_tx_packer.sv m7_projection_work.sv} {
         add_files -norecurse [file join $rtl dataflow $name]
     }
@@ -71,6 +95,9 @@ file mkdir [file dirname $bd_copy]
 file copy $input_bd $bd_copy
 add_files -norecurse $bd_copy
 open_bd_design $bd_copy
+if {$hybrid && [get_property CONFIG.c_sg_length_width [get_bd_cells accel_dma]] != $projection_btt_bits} {
+    error {HP0 DMA length in the base BD does not match the projection profile}
+}
 set_property CONFIG.PCW_USE_S_AXI_HP1 1 [get_bd_cells ps7]
 set_property CONFIG.NUM_MI 5 [get_bd_cells control_axi]
 set_property CONFIG.NUM_PORTS 4 [get_bd_cells accel_irq]
@@ -143,6 +170,7 @@ set_property top navigator_audio_mic_top [current_fileset]
 update_compile_order -fileset sources_1
 report_compile_order -file [file join $out compile_order.txt]
 set params [list "AXIL_BASE_ADDR=32'h[format %08x $m6_base]" "FIXTURE_ID=32'h4d49434d" "PROJECTION_REPLAY=$hybrid"]
+if {$hybrid} { lappend params "M6_FIXTURE_ID=32'h[format %08x $fixture_id]" }
 synth_design -top navigator_audio_mic_top -part $part -generic $params
 opt_design
 place_design

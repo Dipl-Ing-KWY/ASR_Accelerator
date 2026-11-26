@@ -59,6 +59,8 @@ private:
     mutable std::mutex commit_mutex_;
     mutable std::condition_variable cancelled_cv_;
 };
+// The caller retains the RunContext until the synchronous batch ioctl returns.
+const std::atomic<bool> &cancellation_flag(const RunContext &run) noexcept;
 enum class BackendStatus { success=0, error=1, cancelled=2, timeout=3, offline=4 };
 struct BackendResult {
     CallIdentity identity;

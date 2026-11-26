@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 
 from check_p6_002_mic_hybrid import (
-    EvidenceError, compare_streams, verify_archive, verify_irq_delta,
-    verify_live_hybrid_jobs,
+    EvidenceError, compare_streams, verify_archive, verify_array_identity,
+    verify_irq_delta, verify_live_hybrid_jobs, verify_runner,
 )
 
 
@@ -91,6 +91,67 @@ class MicHybridCheckerTest(unittest.TestCase):
             (root / "irq-after.txt").write_text(after.replace("64: 4 5", "64: 1 2"))
             with self.assertRaisesRegex(EvidenceError, "did not advance"):
                 verify_irq_delta(root, m5_jobs=2)
+
+    def test_16x16_identity_requires_fixture_build_config_and_tile(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            ready = ("ASR_HYBRID M5_READY device=/dev/asr-projection-exec "
+                     "fixture=f6001000 ip=4d365359 abi=80000001 build=f6000010 "
+                     "config=f6000310 tx_bytes_out=1867968 tx_bytes_ffn3=491712 "
+                     "rx_bytes=24576 works=24 array_side=16 tile_bytes=1024\n")
+            (root / "kernel.log").write_text(ready)
+            self.assertEqual(verify_array_identity(root, 16)["array_side"], "16")
+            (root / "kernel.log").write_text(ready.replace("tile_bytes=1024", "tile_bytes=512"))
+            with self.assertRaisesRegex(EvidenceError, "work geometry"):
+                verify_array_identity(root, 16)
+
+    def test_16x16_runner_must_report_requested_side_but_old_8_fixture_defaults(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "runner.json"
+            path.write_text('{"requested_backend":"CPU_ONLY","actual_ort_backend":0}\n')
+            verify_runner(path, "CPU_ONLY", 0, array_side=8)
+            verify_runner(path, "CPU_ONLY", 0, array_side=16)
+            path.write_text('{"requested_backend":"HYBRID","actual_ort_backend":1}\n')
+            verify_runner(path, "HYBRID", 1, array_side=8)
+            with self.assertRaisesRegex(EvidenceError, "array_side identity"):
+                verify_runner(path, "HYBRID", 1, array_side=16)
+            path.write_text('{"requested_backend":"HYBRID","actual_ort_backend":1,'
+                            '"array_side":16}\n')
+            self.assertEqual(verify_runner(path, "HYBRID", 1, array_side=16)["array_side"], 16)
+
+    def test_16x16_live_jobs_use_24_works_and_real_period_callback(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "recognizer.log").write_text("\n".join([
+                "ASR_HYBRID_HAL job_id=1 projection=1 chunk=1 invocation=1 works=24",
+                "ASR_HYBRID_HAL job_id=2 projection=2 chunk=1 invocation=2 works=24",
+            ]) + "\n")
+            (root / "kernel.log").write_text("\n".join([
+                "ASR_HYBRID M5 job_id=1 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0",
+                "ASR_HYBRID M5 job_id=2 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0",
+                "ASR_HYBRID PROFILE job_id=1 start_ns=178 end_ns=230",
+                "ASR_HYBRID PROFILE job_id=2 start_ns=260 end_ns=320",
+                "ASR_HYBRID PROFILE_VECTOR job_id=1 metric=m6_start_monotonic_ns first=0 values=178," + ",".join(str(180 + i) for i in range(1, 24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=1 metric=pl_irq_delta_ns_from_start first=0 values=" + ",".join("1" for _ in range(24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=1 metric=tx_callback_delta_ns_from_start first=0 values=3," + ",".join(str(1 + i) for i in range(1, 24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=1 metric=rx_callback_delta_ns_from_start first=0 values=" + ",".join(str(2 + i) for i in range(24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=1 metric=m6_elapsed_cycles_raw first=0 values=" + ",".join("2" for _ in range(24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=2 metric=m6_start_monotonic_ns first=0 values=" + ",".join(str(261 + i) for i in range(24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=2 metric=pl_irq_delta_ns_from_start first=0 values=" + ",".join("1" for _ in range(24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=2 metric=tx_callback_delta_ns_from_start first=0 values=" + ",".join(str(1 + i) for i in range(24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=2 metric=rx_callback_delta_ns_from_start first=0 values=" + ",".join(str(2 + i) for i in range(24)),
+                "ASR_HYBRID PROFILE_VECTOR job_id=2 metric=m6_elapsed_cycles_raw first=0 values=" + ",".join("1" for _ in range(24)),
+            ]) + "\n")
+            capture = {"kernel": {"start": 100, "last_open": 250, "stop": 300,
+                                  "periods": {0: 200, 1: 210}}}
+            result = verify_live_hybrid_jobs(
+                root, capture, [{"type": "final", "chunk": 1, "observed_ns": 500}],
+                array_side=16)
+            self.assertEqual(result["works_per_projection"], 24)
+            self.assertEqual(result["m5_jobs_with_hp1_period_callback"], 1)
+            self.assertEqual(result["work_windows_during_hp1_callback_span"], 5)
+            self.assertEqual(result["exact_hp1_callback_overlaps"], 2)
+            self.assertEqual(result["m6_output_handshake_elapsed_ns_at_100mhz"], 720)
 
 
 if __name__ == "__main__":
