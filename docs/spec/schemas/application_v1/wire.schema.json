@@ -83,7 +83,19 @@
                 "retryable": {"type": "boolean"},
                 "details": {"type": "object"}
               },
-              "required": ["code", "message", "retryable", "details"]
+              "required": ["code", "message", "retryable", "details"],
+              "if": {"properties": {"code": {"const": "RATE_LIMITED"}}},
+              "then": {
+                "properties": {
+                  "details": {
+                    "type": "object",
+                    "properties": {
+                      "retry_after_ms": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+                    },
+                    "required": ["retry_after_ms"]
+                  }
+                }
+              }
             }
           },
           "required": ["schema_version", "request_id", "error"],
@@ -147,27 +159,7 @@
             "type": {"const": "transcript.partial"},
             "session_id": {"$ref": "#/$defs/uuid"},
             "seq": {"type": "null"},
-            "payload": {
-              "type": "object",
-              "properties": {
-                "segment_id": {"const": "1"},
-                "revision": {"$ref": "#/$defs/revision"},
-                "text": {"type": "string"},
-                "sample_rate_hz": {"type": "integer", "minimum": 1, "maximum": 4294967295},
-                "last_sample_index": {"anyOf": [{"$ref": "#/$defs/uint64"}, {"type": "null"}]},
-                "capture_epoch": {"$ref": "#/$defs/uint64"},
-                "stream_generation": {"$ref": "#/$defs/uint64"}
-              },
-              "required": [
-                "segment_id",
-                "revision",
-                "text",
-                "sample_rate_hz",
-                "last_sample_index",
-                "capture_epoch",
-                "stream_generation"
-              ]
-            }
+            "payload": {"$ref": "#/$defs/transcript_payload"}
           }
         },
         {
@@ -245,22 +237,9 @@
             "payload": {
               "type": "object",
               "properties": {
-                "state": {
-                  "enum": [
-                    "STARTING",
-                    "RUNNING",
-                    "STOPPING",
-                    "DRAINING",
-                    "FINALIZING",
-                    "ABORTING",
-                    "COMPLETED",
-                    "ABORTED",
-                    "INTERRUPTED",
-                    "FAILED"
-                  ]
-                },
+                "state": {"$ref": "#/$defs/session_state"},
                 "pending_request_id": {"anyOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
-                "asr_progress": {},
+                "asr_progress": {"anyOf": [{"type": "object"}, {"type": "null"}]},
                 "capture_stopped": {"type": "boolean"}
               },
               "required": ["state", "pending_request_id", "asr_progress", "capture_stopped"]
@@ -272,25 +251,7 @@
             "type": {"const": "device.status"},
             "session_id": {"type": "null"},
             "seq": {"type": "null"},
-            "payload": {
-              "type": "object",
-              "properties": {
-                "availability": {
-                  "enum": ["RECOVERING", "READY", "DEGRADED", "FAULT", "SHUTTING_DOWN"]
-                },
-                "active_session_id": {"anyOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
-                "low_seq": {"$ref": "#/$defs/event_sequence"},
-                "high_seq": {"$ref": "#/$defs/sequence"},
-                "acked_seq": {"$ref": "#/$defs/sequence"}
-              },
-              "required": [
-                "availability",
-                "active_session_id",
-                "low_seq",
-                "high_seq",
-                "acked_seq"
-              ]
-            }
+            "payload": {"$ref": "#/$defs/device_status_payload"}
           }
         },
         {
@@ -437,8 +398,326 @@
             "code": {"enum": ["CURSOR_AHEAD", "JOURNAL_MISMATCH", "HISTORY_EXPIRED"]}
           },
           "required": ["type", "schema_version", "code"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const": "error"},
+            "schema_version": {"type": "integer", "const": 1},
+            "code": {"type": "string", "minLength": 1},
+            "message": {"type": "string"}
+          },
+          "required": ["type", "schema_version", "code", "message"]
         }
       ]
+    },
+    "capture_stop": {
+      "type": "object",
+      "properties": {
+        "selected_window_samples": {"$ref": "#/$defs/uint64"},
+        "sample_rate": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "stop_policy": {"enum": ["finish_finite_window", "cutoff_at_verified_boundary"]},
+        "stop_observed_sample": {"anyOf": [{"$ref": "#/$defs/uint64"}, {"type": "null"}]},
+        "stop_pending": {"type": "boolean"}
+      },
+      "required": [
+        "selected_window_samples",
+        "sample_rate",
+        "stop_policy",
+        "stop_observed_sample",
+        "stop_pending"
+      ],
+      "if": {"properties": {"stop_pending": {"const": true}}},
+      "then": {"properties": {"stop_observed_sample": {"type": "null"}}}
+    },
+    "status_response": {
+      "allOf": [
+        {"$ref": "#/$defs/response"},
+        {
+          "properties": {
+            "data": {
+              "allOf": [
+                {"$ref": "#/$defs/device_status_payload"},
+                {
+                  "type": "object",
+                  "properties": {
+                    "version": {"type": "string", "minLength": 1},
+                    "build": {"type": "string", "minLength": 1},
+                    "config_sha256": {"$ref": "#/$defs/sha256"},
+                    "capabilities": {"$ref": "#/$defs/capabilities"},
+                    "network_library_version": {"type": "string", "minLength": 1},
+                    "sqlite_version": {"type": "string", "minLength": 1},
+                    "runtime_bridge_version": {"type": "string", "minLength": 1},
+                    "command_epoch": {"$ref": "#/$defs/uuid"},
+                    "journal_id": {"$ref": "#/$defs/uuid"},
+                    "active_session": {"anyOf": [{"$ref": "#/$defs/capture_stop"}, {"type": "null"}]},
+                    "storage_outcome_unknown": {"type": "boolean"}
+                  },
+                  "required": [
+                    "version",
+                    "build",
+                    "config_sha256",
+                    "capabilities",
+                    "network_library_version",
+                    "sqlite_version",
+                    "runtime_bridge_version",
+                    "command_epoch",
+                    "journal_id",
+                    "active_session",
+                    "storage_outcome_unknown"
+                  ]
+                }
+              ],
+              "if": {"properties": {"active_session_id": {"type": "null"}}},
+              "then": {"properties": {"active_session": {"type": "null"}}},
+              "else": {"properties": {"active_session": {"$ref": "#/$defs/capture_stop"}}}
+            }
+          }
+        }
+      ]
+    },
+    "start_response": {
+      "allOf": [
+        {"$ref": "#/$defs/response"},
+        {
+          "properties": {
+            "data": {
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "session_id": {"$ref": "#/$defs/uuid"},
+                    "request_id": {"$ref": "#/$defs/uuid"},
+                    "state": {"const": "STARTING"},
+                    "status_url": {"type": "string", "minLength": 1}
+                  },
+                  "required": ["session_id", "request_id", "state", "status_url"]
+                },
+                {"$ref": "#/$defs/capture_stop"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "session_response": {
+      "allOf": [
+        {"$ref": "#/$defs/response"},
+        {
+          "properties": {
+            "data": {
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "latest_partial": {
+                      "anyOf": [{"$ref": "#/$defs/transcript_payload"}, {"type": "null"}]
+                    },
+                    "final_seq": {"anyOf": [{"$ref": "#/$defs/event_sequence"}, {"type": "null"}]},
+                    "ended_seq": {"anyOf": [{"$ref": "#/$defs/event_sequence"}, {"type": "null"}]},
+                    "delivery_status": {"enum": ["PENDING", "DELIVERED"]},
+                    "error": {"anyOf": [{"type": "object"}, {"type": "null"}]}
+                  },
+                  "required": [
+                    "latest_partial",
+                    "final_seq",
+                    "ended_seq",
+                    "delivery_status",
+                    "error"
+                  ]
+                },
+                {"$ref": "#/$defs/capture_stop"},
+                {"$ref": "#/$defs/session_identity"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "session_list_response": {
+      "allOf": [
+        {"$ref": "#/$defs/response"},
+        {
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "sessions": {
+                  "type": "array",
+                  "items": {
+                    "allOf": [
+                      {"$ref": "#/$defs/session_identity"},
+                      {
+                        "type": "object",
+                        "properties": {"ordinal": {"$ref": "#/$defs/event_sequence"}},
+                        "required": ["ordinal"]
+                      }
+                    ]
+                  }
+                },
+                "next_after": {"anyOf": [{"$ref": "#/$defs/sequence"}, {"type": "null"}]}
+              },
+              "required": ["sessions", "next_after"]
+            }
+          }
+        }
+      ]
+    },
+    "stop_response": {
+      "allOf": [
+        {"$ref": "#/$defs/response"},
+        {
+          "properties": {
+            "data": {
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "session_id": {"$ref": "#/$defs/uuid"},
+                    "request_id": {"$ref": "#/$defs/uuid"},
+                    "state": {"$ref": "#/$defs/session_state"},
+                    "outcome": {"enum": ["accepted", "no_op"]}
+                  },
+                  "required": ["session_id", "request_id", "state", "outcome"]
+                },
+                {"$ref": "#/$defs/capture_stop"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "abort_response": {
+      "allOf": [
+        {"$ref": "#/$defs/response"},
+        {
+          "properties": {
+            "data": {
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "session_id": {"$ref": "#/$defs/uuid"},
+                    "request_id": {"$ref": "#/$defs/uuid"},
+                    "state": {"$ref": "#/$defs/session_state"},
+                    "outcome": {
+                      "enum": ["accepted", "no_op", "runtime_final_already_published"]
+                    }
+                  },
+                  "required": ["session_id", "request_id", "state", "outcome"]
+                },
+                {"$ref": "#/$defs/capture_stop"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "request_response": {
+      "allOf": [
+        {"$ref": "#/$defs/response"},
+        {
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "session_id": {"anyOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+                "status": {"enum": ["ACCEPTED", "RUNNING", "SUCCEEDED", "FAILED"]},
+                "outcome": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+                "error": {"anyOf": [{"type": "object"}, {"type": "null"}]}
+              },
+              "required": ["session_id", "status", "outcome", "error"]
+            }
+          }
+        }
+      ]
+    },
+    "device_status_payload": {
+      "type": "object",
+      "properties": {
+        "availability": {"enum": ["RECOVERING", "READY", "DEGRADED", "FAULT", "SHUTTING_DOWN"]},
+        "active_session_id": {"anyOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+        "low_seq": {"$ref": "#/$defs/event_sequence"},
+        "high_seq": {"$ref": "#/$defs/sequence"},
+        "acked_seq": {"$ref": "#/$defs/sequence"},
+        "queues": {"type": "object"},
+        "storage": {"type": "object"},
+        "errors": {"type": "array", "items": {"type": "object"}}
+      },
+      "required": [
+        "availability",
+        "active_session_id",
+        "low_seq",
+        "high_seq",
+        "acked_seq",
+        "queues",
+        "storage",
+        "errors"
+      ]
+    },
+    "transcript_payload": {
+      "type": "object",
+      "properties": {
+        "segment_id": {"const": "1"},
+        "revision": {"$ref": "#/$defs/revision"},
+        "text": {"type": "string"},
+        "sample_rate_hz": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "last_sample_index": {"anyOf": [{"$ref": "#/$defs/uint64"}, {"type": "null"}]},
+        "capture_epoch": {"$ref": "#/$defs/uint64"},
+        "stream_generation": {"$ref": "#/$defs/uint64"}
+      },
+      "required": [
+        "segment_id",
+        "revision",
+        "text",
+        "sample_rate_hz",
+        "last_sample_index",
+        "capture_epoch",
+        "stream_generation"
+      ]
+    },
+    "session_state": {
+      "enum": [
+        "STARTING",
+        "RUNNING",
+        "STOPPING",
+        "DRAINING",
+        "FINALIZING",
+        "ABORTING",
+        "COMPLETED",
+        "ABORTED",
+        "INTERRUPTED",
+        "FAILED"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {"type": "string", "minLength": 1},
+              "source_kind": {"type": "string", "minLength": 1},
+              "test": {"type": "boolean"}
+            },
+            "required": ["source_id", "source_kind", "test"]
+          }
+        }
+      },
+      "required": ["sources"]
+    },
+    "session_identity": {
+      "type": "object",
+      "properties": {
+        "session_id": {"$ref": "#/$defs/uuid"},
+        "source_kind": {"type": "string", "minLength": 1},
+        "runtime_mode": {"type": "string", "minLength": 1},
+        "bundle_id": {"type": "string", "minLength": 1},
+        "state": {"$ref": "#/$defs/session_state"}
+      },
+      "required": ["session_id", "source_kind", "runtime_mode", "bundle_id", "state"]
     }
   },
   "anyOf": [
@@ -446,7 +725,13 @@
     {"$ref": "#/$defs/start"},
     {"$ref": "#/$defs/stop"},
     {"$ref": "#/$defs/abort"},
-    {"$ref": "#/$defs/response"},
+    {"$ref": "#/$defs/status_response"},
+    {"$ref": "#/$defs/start_response"},
+    {"$ref": "#/$defs/session_response"},
+    {"$ref": "#/$defs/session_list_response"},
+    {"$ref": "#/$defs/stop_response"},
+    {"$ref": "#/$defs/abort_response"},
+    {"$ref": "#/$defs/request_response"},
     {"$ref": "#/$defs/client_message"},
     {"$ref": "#/$defs/server_message"}
   ],

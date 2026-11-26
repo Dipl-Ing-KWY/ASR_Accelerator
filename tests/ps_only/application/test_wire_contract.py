@@ -146,6 +146,99 @@ class WireContractTests(unittest.TestCase):
         self.check_definition("response", {**success, "data": {"state": "STARTING"}})
         self.check_definition("response", success, False)
         self.check_definition("response", {**error, "data": {}}, False)
+        self.assertFalse(Draft202012Validator(self.schema).is_valid({**success, "data": {}}))
+
+    def test_status_declares_dependency_versions_and_test_sources(self):
+        fixture = self.fixture("start fixture")
+        uuid = fixture["request_id"]
+        data = {
+            "version": "1", "build": "mock", "config_sha256": "00" * 32,
+            "availability": "READY", "command_epoch": uuid, "journal_id": uuid,
+            "active_session": None, "active_session_id": None,
+            "low_seq": "1", "high_seq": "0", "acked_seq": "0",
+            "queues": {}, "storage": {}, "errors": [], "storage_outcome_unknown": False,
+            "network_library_version": "4.3.5", "sqlite_version": "3.46.1",
+            "runtime_bridge_version": "1",
+            "capabilities": {"sources": [{"source_id": fixture["source_id"],
+                                          "source_kind": "mock", "test": True}]},
+        }
+        envelope = {"schema_version": 1, "request_id": uuid, "data": data}
+        self.check_definition("status_response", envelope)
+        for field in ("network_library_version", "sqlite_version", "runtime_bridge_version"):
+            with self.subTest(missing=field):
+                self.check_definition("status_response", {**envelope, "data": {
+                    key: value for key, value in data.items() if key != field
+                }}, False)
+        del data["capabilities"]["sources"][0]["test"]
+        self.check_definition("status_response", envelope, False)
+
+    def test_start_response_declares_the_selected_capture_window(self):
+        start = self.fixture("start fixture")
+        identity = self.fixture("final Chinese and escaped control characters")
+        data = {
+            "request_id": start["request_id"],
+            "session_id": identity["session_id"],
+            "state": "STARTING",
+            "status_url": f"/api/v1/sessions/{identity['session_id']}",
+            "selected_window_samples": "16000",
+            "sample_rate": 16000,
+            "stop_policy": "finish_finite_window",
+            "stop_observed_sample": None,
+            "stop_pending": False,
+        }
+        response = {"schema_version": 1, "request_id": start["request_id"], "data": data}
+        self.check_definition("start_response", response)
+        self.check_definition("status_response", {**response, "data": {}}, False)
+        for field in data:
+            with self.subTest(missing=field):
+                self.check_definition("start_response", {**response, "data": {
+                    key: value for key, value in data.items() if key != field
+                }}, False)
+        for change in ({"state": "RUNNING"}, {"selected_window_samples": 16000},
+                       {"sample_rate": 0}, {"stop_pending": True, "stop_observed_sample": "8000"}):
+            with self.subTest(change=change):
+                self.check_definition("start_response", {**response, "data": {**data, **change}}, False)
+        self.check_definition("start_response", {**response, "data": {**data, "stop_pending": True}})
+
+    def test_status_and_progress_snapshot_shapes(self):
+        identity = self.fixture("final Chinese and escaped control characters")
+        device = {**identity, "type": "device.status", "session_id": None, "seq": None,
+                  "payload": {"availability": "READY", "active_session_id": None,
+                              "low_seq": "1", "high_seq": "0", "acked_seq": "0",
+                              "queues": {}, "storage": {}, "errors": []}}
+        self.check_definition("event", device)
+        for field in ("queues", "storage", "errors"):
+            with self.subTest(missing=field):
+                self.check_definition("event", {**device, "payload": {
+                    key: value for key, value in device["payload"].items() if key != field
+                }}, False)
+
+        session = {**identity, "type": "session.state", "seq": None,
+                   "payload": {"state": "RUNNING", "pending_request_id": None,
+                               "capture_stopped": False, "asr_progress": None}}
+        for value, valid in ((None, True), ({}, True), ([], False), ("RUNNING", False), (3, False)):
+            with self.subTest(asr_progress=value):
+                session["payload"]["asr_progress"] = value
+                self.check_definition("event", session, valid)
+
+    def test_wire_errors_have_bounded_retry_hint_and_required_diagnostics(self):
+        response = self.fixture("structured HTTP error")
+        response["error"]["code"] = "RATE_LIMITED"
+        self.check_definition("response", response, False)
+        for value, valid in ((0, True), (2**32 - 1, True), (2**32, False),
+                             (-1, False), ("10", False), (True, False)):
+            with self.subTest(retry_after_ms=value):
+                response["error"]["details"]["retry_after_ms"] = value
+                self.check_definition("response", response, valid)
+
+        error = {"schema_version": 1, "type": "error", "code": "INVALID_REQUEST",
+                 "message": "Unsupported message format"}
+        self.check_definition("server_message", error)
+        for field in ("code", "message"):
+            with self.subTest(missing=field):
+                self.check_definition("server_message", {
+                    key: value for key, value in error.items() if key != field
+                }, False)
 
     def test_host_limits_measure_bytes_before_and_after_serialization(self):
         profile = strict_json(PROFILE.read_bytes())

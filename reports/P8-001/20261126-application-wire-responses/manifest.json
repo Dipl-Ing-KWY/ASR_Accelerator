@@ -1,0 +1,27 @@
+{
+  "task": "P8-001",
+  "base_commit": "72f90ec28b21f19f58a276da0fe83befb413b49a",
+  "spec_version": "0.1",
+  "deployable": false,
+  "gate": {
+    "APP-G0": "PENDING"
+  },
+  "verification": {
+    "T-APP-01_static_subset": "PASS",
+    "service": "NOT_RUN",
+    "target_link_run": "NOT_RUN",
+    "board": "NOT_RUN"
+  },
+  "input_sha256": {
+    "docs/spec/09_PS_APPLICATION_SERVICE.md": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+    "docs/spec/schemas/application_v1/README.md": "c5293c8239314b511cb03aa1532ea9a460842b55fe75dbb65e6314be1e149db5",
+    "docs/spec/schemas/application_v1/wire.schema.json": "fe5b8a5a6137cdbf64ec614cfb2d707e91d7944a5679329065e189745b48b557",
+    "configs/application/host_mock_v1.json": "667f31c652ff94a4c7c73c8b3feaadbb422850aed176674e05c5f54656486452",
+    "tests/ps_only/application/fixtures/wire_cases.json": "e88a92f21e6bc111eb7d23e2dbd782c2c83c6b1efb9552bb3e152998505c1d4f",
+    "tests/ps_only/application/test_wire_contract.py": "50b3b5346f4b8bc653070ac3be75c62a920f5e176df771a2a416097114310e5e"
+  },
+  "raw_sha256": {
+    "wire-fixtures.log": "8c5082c0444b190694008535bf77aa8550849ea1d925a736ad5e87af1703a5f4"
+  },
+  "issue": "https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/7"
+}
