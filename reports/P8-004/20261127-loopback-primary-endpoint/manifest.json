@@ -1,0 +1,93 @@
+{
+  "task": "P8-004",
+  "status": "PASS",
+  "scope": "primary endpoint on host loopback; deployable=false",
+  "base_commit": "99d3df497fd301055f563cbd82fc983572763cfc",
+  "websockets_client_version": "16.0",
+  "input_sha256": {
+    "ps/app/service/event_codec.cc": "cb599b8acc39cf3c81d47a4e4c56e7e88360e0e859027e68a5fec55779d16dcf",
+    "ps/app/service/event_journal.cc": "fcbc7d7adc66575f406990d6281d44c0a07b6eea785c7b192c470d40acd3b37a",
+    "ps/app/service/runtime_bridge.cc": "159f3b5f9c3846aa76026e975aa8c104f733e4d39c44bd58590d180408e6833a",
+    "ps/app/service/ws_hub.cc": "dc907525850d563c6d444413c213507c4daf836238c92995cdd8a7449e1cb90e",
+    "ps/app/service/ws_host.cc": "98bdb2a750e55ef752e9fd1792d5c30737668780eccc4f16b529a8b284803cb0",
+    "ps/app/service/event_codec.h": "6811c3977a87fb4ef7c499f89bbe2c06e8838c91d1db6cc8c126a34a6e6cdc60",
+    "ps/app/service/event_journal.h": "ee2f4613850706dd8c08d8a20b21dc223819036088841781deb85d1923bcb526",
+    "ps/app/service/runtime_bridge.h": "c1fa6f96e1ed441124aa0ccb8c83c8f889ebb6256dc74d19ed3f13696d31e06d",
+    "ps/app/service/ws_hub.h": "8210cc3423694dc1e2f3ea9decf645b348f878e922e56d7dea40e63896e94266",
+    "ps/app/service/session_manager.h": "dbaa1b16abfb6fd438f28c7c1456ae8b4c44af827c7bb4a02e39f6339fcc605c",
+    "docs/spec/09_PS_APPLICATION_SERVICE.md": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+    "tests/end_to_end/app_service/test_ws_host.py": "05b462295cb4a5e908c2dafa02f4a8fc74b508dda19c70ba5dbbaabfdbf61a9e",
+    "scripts/verification/run_p8_004_ws_host.py": "7f245744af1ffc939e187bfbea413e3eda1b8e3fe62e59f01aed2a1aead017a9",
+    "/workspace/asr-ps-app/build/tests/p8-004-ws-hub-independent-final/sqlite-fixtures/fence.sqlite": "dcbbee5c154464260c56db65f5969d353cf8a7b0dd51621462ca530614ac3fa8",
+    "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu/libwebsockets.so.19": "bdfe5372dc10ee37d17ba2c99f8526df31dfc784b75f3b95a30068a6c2fa1302",
+    "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715",
+    "ps/app/service/Makefile": "766f738b4f5a983383d88642b0dca0de261d5b51e51e910eec3d217c0ad29992"
+  },
+  "input_unchanged": true,
+  "steps": [
+    {
+      "name": "compiler",
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ws_host_build",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-I",
+        "ps/app/service",
+        "-isystem",
+        "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/include",
+        "ps/app/service/event_codec.cc",
+        "ps/app/service/event_journal.cc",
+        "ps/app/service/runtime_bridge.cc",
+        "ps/app/service/ws_hub.cc",
+        "ps/app/service/ws_host.cc",
+        "-L",
+        "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu",
+        "-Wl,-rpath,/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu",
+        "-lwebsockets",
+        "-lsqlite3",
+        "-o",
+        "/workspace/asr-ps-app/build/tests/p8-004-ws-host-independent-final/asr_ws_host"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ws_host_run",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/end_to_end/app_service",
+        "-p",
+        "test_ws_host.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "dependency_versions": {
+    "libwebsockets": "4.3.5",
+    "sqlite": "3.46.1",
+    "nlohmann_json": "3.11.3"
+  },
+  "makefile_repeated_suites": 3,
+  "log_sha256": {
+    "loopback-1.log": "7bcc7372feffaa46e538217534b8ba384534ef4fa32191cb668f72e94fed1003",
+    "loopback-2.log": "d425a5b5ac4ac3fab5c58b5d185eaaee65412a49bbdbfd6bca98c9e59f759271",
+    "loopback-3.log": "1c439021566d441dfeaa88aef148d0cb7d7fb482d1f31fda4634e3d46cf3f152",
+    "ws_host_run.log": "17e4fdf76fe3223b0418fc8442240273a58c94531c4d1a138c9be21703f9c366"
+  }
+}
