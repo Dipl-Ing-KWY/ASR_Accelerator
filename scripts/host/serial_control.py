@@ -8,6 +8,8 @@ import re
 from time import monotonic
 from uuid import uuid4
 
+from serial_profile import LinkProfile
+
 
 IDENTIFIER = re.compile(r"[A-Za-z0-9_-]{1,64}")
 STATES = {"READY", "STARTING", "RUNNING", "DRAINING", "FAULT"}
@@ -29,6 +31,7 @@ class SummaryInput:
 class Pending:
     request_id: str
     operation: str
+    issued: float
     expires: float
 
 
@@ -113,6 +116,7 @@ class ControlSession:
     """Single-owner state. Only explicit confirm/command calls return bytes."""
 
     def __init__(self):
+        self.profile = LinkProfile()
         self.phase = "DISCONNECTED"
         self.instance = None
         self.profiles = ()
@@ -135,6 +139,7 @@ class ControlSession:
         self._summarized = set()
 
     def _forget_link(self):
+        self.profile.reset_run()
         self.instance = None
         self.profiles = ()
         self.pending = None
@@ -149,6 +154,7 @@ class ControlSession:
 
     def connect(self):
         self._forget_link()
+        self.profile = LinkProfile()
         self._must_reconnect = False
         self.phase = "WAITING_HELLO"
         self.error = ""
@@ -183,7 +189,7 @@ class ControlSession:
 
     def _request(self, op, now, **fields):
         identifier = uuid4().hex
-        self.pending = Pending(identifier, op, now + REPLY_TIMEOUT)
+        self.pending = Pending(identifier, op, now, now + REPLY_TIMEOUT)
         message = {"v": 1, "instance": self.instance, "id": identifier, "op": op, **fields}
         return json.dumps(message, separators=(",", ":")).encode("utf-8") + b"\n"
 
@@ -224,11 +230,13 @@ class ControlSession:
         self.selected_window_samples = message["selected_window_samples"]
         self.sample_rate_hz = message["sample_rate_hz"]
 
-    def _reply(self, message):
+    def _reply(self, message, now):
         if not self.pending or message["id"] != self.pending.request_id:
             return
         operation = self.pending.operation
+        issued = self.pending.issued
         self.pending = None
+        self.profile.observe(f"{operation} 回复往返", issued, now)
         if not message["ok"]:
             if message["error"] in ("INSTANCE_MISMATCH", "UNSUPPORTED_VERSION"):
                 self.lose_sync(message["error"], reconnect=True)
@@ -257,6 +265,9 @@ class ControlSession:
         self.session = new_session
         if operation == "start":
             self.outcome = None
+            self.profile.start(issued)
+        elif operation == "stop":
+            self.profile.stop(issued)
         elif operation == "status" and new_session is None:
             # A status reply may report an earlier outcome. It cannot recover
             # a result frame missed while the connection was down.
@@ -278,15 +289,16 @@ class ControlSession:
             self.lose_sync(str(exc), reconnect=True)
             return None
         kind = message["type"]
+        now = monotonic() if now is None else now
         if kind == "hello":
-            self._hello(message, monotonic() if now is None else now)
+            self._hello(message, now)
             return None
         if message["instance"] != self.instance:
             if self.instance is not None:
                 self.lose_sync("收到其他实例的数据，请核对连接。")
             return None
         if kind == "reply":
-            self._reply(message)
+            self._reply(message, now)
             return None
         if self.phase != "CONNECTED":
             return None
@@ -305,6 +317,8 @@ class ControlSession:
                 self.partial_suppressed = True
             elif self.final_identity != identity and not self._session_error:
                 self.partial = message["text"]
+                if self.partial.strip():
+                    self.profile.milestone("开始 → 首条非空预览", now)
         elif kind == "final":
             if self.final_identity == identity:
                 if self.final != message["text"]:
@@ -313,6 +327,7 @@ class ControlSession:
                 self.final = message["text"]
                 self.final_identity = identity
                 self.partial = ""
+                self.profile.milestone("开始 → 定稿", now)
         elif kind == "state":
             self._snapshot(message)
             if self.state not in ("READY", "FAULT"):
@@ -328,7 +343,9 @@ class ControlSession:
             if self.final_identity != identity:
                 self.error = "板端已结束，PC 未收到本轮定稿。"
                 self.outcome = "UNKNOWN"
-            elif self.final and self.final.strip() and identity not in self._summarized:
-                self._summarized.add(identity)
-                return SummaryInput(identity, self.final)
+            else:
+                self.profile.milestone("开始 → 成功终态", now)
+                if self.final and self.final.strip() and identity not in self._summarized:
+                    self._summarized.add(identity)
+                    return SummaryInput(identity, self.final)
         return None

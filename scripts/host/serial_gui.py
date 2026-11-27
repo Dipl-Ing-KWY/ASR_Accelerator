@@ -18,6 +18,7 @@ from time import monotonic, sleep
 import tkinter as tk
 from tkinter import filedialog, font, ttk
 
+from profile_window import ProfileWindow
 from serial_app import LineFramer, READ_BYTES, open_console, summary_stub
 from serial_control import ControlSession
 
@@ -231,6 +232,7 @@ class ControlWindow:
         self._displayed_identity = None
         self._retry = False
         self._timer = None
+        self.profile_window = None
         self.port = tk.StringVar(master=root)
         self.baud = tk.StringVar(master=root, value=str(baud))
         self.profile = tk.StringVar(master=root)
@@ -301,6 +303,8 @@ class ControlWindow:
         self.save_button.pack(side="left")
         self.retry_button = ttk.Button(actions, text="重试总结", command=self.retry)
         self.retry_button.pack(side="left", padx=6)
+        self.profile_button = ttk.Button(actions, text="性能 Profile", command=self.open_profile)
+        self.profile_button.pack(side="right")
         ttk.Label(panel, textvariable=self.error_text, wraplength=780, justify="left").grid(
             row=6, column=0, columnspan=2, sticky="w", pady=(5, 0))
 
@@ -338,7 +342,8 @@ class ControlWindow:
             if path:
                 endpoint = lambda: open_pty_console(path, baud)
             else:
-                endpoint = lambda: mock_endpoint(self.mock_binary)
+                mock_binary = self.mock_binary
+                endpoint = lambda: mock_endpoint(mock_binary)
             self.model.connect()
             self.connection = SerialConnection(endpoint)
         except ValueError as exc:
@@ -373,6 +378,17 @@ class ControlWindow:
     def retry(self):
         if self._retry and self._summary_item is not None:
             self._start_summary(self._summary_item)
+
+    def open_profile(self):
+        if self.profile_window is None:
+            self.profile_window = ProfileWindow(self.root, lambda: self.model.profile,
+                                                self._profile_closed)
+        else:
+            self.profile_window.window.lift()
+        return self.profile_window
+
+    def _profile_closed(self):
+        self.profile_window = None
 
     def save(self, filename=None):
         if self.model.final is None or self._saved is not None:
@@ -477,6 +493,9 @@ class ControlWindow:
             self.root.after_cancel(self._timer)
         if self.connection:
             self.connection.close()
+            self.connection = None
+        if self.profile_window:
+            self.profile_window.close()
         self.summaries.close()
         self._save_executor.shutdown(wait=False, cancel_futures=True)
         self.root.destroy()

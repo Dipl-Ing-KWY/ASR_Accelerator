@@ -108,12 +108,31 @@ class ControlGuiTests(unittest.TestCase):
             self.assertEqual(window.summary_view.get("1.0", "end-1c"), "正在总结…")
             self.assertTrue(enabled(window.status_button))
 
+            profile = window.open_profile()
+            event_until(lambda: len(profile.tree.get_children()) >= 4,
+                        "PC profile did not show command and result timings")
+            names = {profile.tree.item(key, "values")[0] for key in profile.tree.get_children()}
+            self.assertIn("开始 → 定稿", names)
+            self.assertIn("停止请求 → 成功终态", names)
+            ort = ROOT / "reports/P1-004/20261122-navigator-b1/profile/ort-intra1_2018-03-09_13-29-26.json"
+            profile.import_file(ort)
+
             window.status_button.invoke()
             self.assertIsNotNone(window.model.pending)
             event_until(lambda: window.model.pending is None,
                         "status reply was blocked by slow summary", timeout=2)
             self.assertFalse(release_summary.is_set())
             self.assertEqual(window.model.state, "READY")
+            event_until(lambda: profile.source.get() == str(ort), "ORT profile import did not finish")
+            self.assertEqual(profile.group.get(), "ORT 算子")
+            first = profile.tree.get_children()[0]
+            self.assertEqual(profile.tree.item(first, "values")[0], "CPUExecutionProvider / Conv")
+            profile.query.set("DynamicQuantizeMatMul")
+            self.assertEqual(len(profile.tree.get_children()), 1)
+            profile.show_live()
+            event_until(lambda: profile.group.get() == "串口观测", "could not return to live PC metrics")
+            profile.close()
+            self.assertIsNone(window.profile_window)
             release_summary.set()
             event_until(lambda: enabled(window.retry_button), "summary failure did not enable retry")
             self.assertIn("injected summary failure", window.summary_view.get("1.0", "end-1c"))

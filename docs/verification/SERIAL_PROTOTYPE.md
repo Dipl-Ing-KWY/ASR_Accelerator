@@ -65,3 +65,11 @@ python3 scripts/host/serial_app.py --control-ui \
 SERIAL_MOCK_BIN=build/tests/serial-mock/serial_app \
   python3 -m unittest discover -v -s tests/end_to_end/serial_app -p test_control_gui.py
 ```
+
+### 查看性能 Profile
+
+点击控制窗口右下角「性能 Profile」。当前连接页统计 PC 到回复的往返，以及从开始命令到首条非空预览、定稿和成功终态的间隔。PC 单调时钟包含串口传输与界面调度。按组查看并点击表头排序，可按名称筛选阶段、算子或节点。
+
+「导入 Profile」接受已有的 P1-004 基准 JSONL、ORT kernel trace JSON，以及包含 `ASR_PROFILE`、`MIC_PROFILE`、`ASR_HYBRID_OP_PROFILE`、`ASR_HYBRID_HAL_PROFILE` 或 `ASR_HYBRID PROFILE` 的诊断日志。可以直接用仓库的 [领航者 ORT 样例](../../reports/P1-004/20261122-navigator-b1/profile/ort-intra1_2018-03-09_13-29-26.json) 查看热点。现有板端程序可用 `ASR_PROFILE_STREAM=1` 或 `ASR_PROFILE_PROJECTION=1` 收集适用测点，沿用原入口将诊断写入独立日志，然后导入 PC。板端测点的启用、取证和实测口径见 [性能基准](PERFORMANCE_BENCHMARK.md)。
+
+表格显示次数、累计、平均、P95、最大值和可用的 CPU 累计时间。P95 使用最近秩法。基准 RTF 来自 utterance 行的服务时间和音频时长。M4、Custom Op、HAL、M5 和 ORT 的累计时间可能重叠，比较同一组，或使用该组的 `total`/`wall` 行。导入在后台执行，文件最大 64 MiB。串口协议继续传状态与文本，板端细分耗时通过诊断文件查看。
