@@ -1,0 +1,14 @@
+3acec228d3f5549a16a07797604eaec698d4f8d082abe7c25358c5d7c707ad4a  scripts/host/serial_app.py
+9aaef802f39f9f4ea44819151b27de7ba6a3b2a3f6f94fc4f7e0c633b2b7a788  scripts/host/serial_gui.py
+fdfb2d0a8b1d64bce21188c9b2fc4298b476d2aef107a83ff9123c0c9be66a41  scripts/host/serial_control.py
+db28c39ce9177aa5baabfea346b9f5ad8572c399b990851625c80d1ac0727018  tests/ps_only/serial_app/test_control_session.py
+e1fa8a431abc6e69afe4de90772384f44ae4d542cc341ced7b43c9ee1116da27  tests/end_to_end/serial_app/test_navigator_gui_board.py
+03c61a6ed4bace8ea8e5c9321fc79252b0a19a08d5a269766786a548411ce5a5  docs/verification/SERIAL_PROTOTYPE.md
+32d0fe4adcb7a5548d52100420d4eabe46bb2512184d896882690dfb9f6df120  reports/P8-S04/20261127-pc-gui-live/summary.md
+3f6c53084aff6f72a28b7e37224f5bb798d3560d5437cbabb40be2d5282a9a6c  reports/P8-S04/20261127-pc-gui-live/verification.json
+ed6a4ef22402a9f2c0cac8d02ad965602f14f45282db64f5501a3301eb72eab4  reports/P8-S04/20261127-pc-gui-live/raw/board-evidence.tgz
+905089e9c99a752c260ff81bee9609045e2c870c0d4c7c7ca7dd9c2644324956  reports/P8-S04/20261127-pc-gui-live/raw/gui/result.json
+be954060a0df304353fcb8823b3cba0365ab1ef140690b3c3fd63768c76ad12d  reports/P8-S04/20261127-pc-gui-live/raw/gui/gui-state.jsonl
+470ee0e53c498045252fb22c1fb7378b9eb22b90cdddeb2473124528c6a4869c  reports/P8-S04/20261127-pc-gui-live/raw/gui/wire.jsonl
+a9d6ad0803fa236a72a02244bf9000115a13a3a8d43a45c32b9ec3373c2783d5  reports/P8-S04/20261127-pc-gui-live/raw/passive-terminal.txt
+7418891d49131037a1fe67b2a4bc528ffe2ecea2d7a96e2722483afe2920a031  reports/P8-S04/20261127-pc-gui-live/raw/windows-host.log

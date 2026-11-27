@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Receive an ASR console demonstration or control the Linux PTY prototype."""
+"""Receive an ASR console demonstration or control the serial prototype."""
 
 from __future__ import annotations
 
@@ -363,8 +363,12 @@ def main(argv: list[str] | None = None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--port", help="serial port, for example COM3 or /dev/ttyUSB0")
     source.add_argument("--input", type=Path, help="replay one captured JSONL/console stream")
-    source.add_argument("--control-ui", action="store_true", help="open the Linux serial console and PTY control window")
+    source.add_argument("--control-ui", action="store_true", help="open the serial console and ASR control window")
     parser.add_argument("--baud", type=int, default=115200)
+    parser.add_argument("--ui-mode", choices=("pty", "physical", "console"),
+                        help="initial GUI mode; physical uses pySerial, e.g. COM3")
+    parser.add_argument("--ui-port", default="",
+                        help="initial GUI serial port/PTY (for example COM3 or /dev/pts/8)")
     parser.add_argument("--save", type=Path, help="save the final from --input to a new UTF-8 file")
     parser.add_argument("--mock-binary", type=Path, help="launch this local mock from the control window")
     args = parser.parse_args(argv)
@@ -378,13 +382,14 @@ def main(argv: list[str] | None = None) -> int:
     demo = None
     try:
         if args.control_ui:
-            if not sys.platform.startswith("linux"):
-                raise RuntimeError("Phase B control currently requires a Linux PTY")
             try:
-                from serial_gui import launch
+                from serial_gui import CONSOLE_MODE, CONTROL_MODE, PHYSICAL_MODE, launch
             except ModuleNotFoundError as exc:
                 raise RuntimeError("the serial window requires Python Tkinter") from exc
-            launch(args.mock_binary, args.baud)
+            selected_mode = args.ui_mode or ("pty" if args.mock_binary else "console")
+            mode = {"pty": CONTROL_MODE, "physical": PHYSICAL_MODE,
+                    "console": CONSOLE_MODE}[selected_mode]
+            launch(args.mock_binary, args.baud, initial_mode=mode, initial_port=args.ui_port)
         elif args.input is not None:
             demo = ConsoleDemo()
             demo.arm()

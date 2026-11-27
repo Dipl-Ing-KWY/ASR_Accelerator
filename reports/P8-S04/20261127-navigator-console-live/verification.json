@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "phase": "console_demo",
+  "mode": "CPU_ONLY",
+  "pcm_sha256": "006815688483a42f085081f00dbb5dd54e3230b6b4254bd7baa0b3891c81f2bc",
+  "audio_samples_48khz": 917504,
+  "asr_samples_16khz": 305835,
+  "irq_delta": {
+    "61": 0,
+    "62": 0,
+    "64": 224
+  },
+  "partial_count": 30,
+  "live_nonempty": 18,
+  "live_partial_changes": 14,
+  "final_count": 1,
+  "final_text": "对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍那么我想说的是呢大家如果对我研究感兴趣呢对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍"
+}

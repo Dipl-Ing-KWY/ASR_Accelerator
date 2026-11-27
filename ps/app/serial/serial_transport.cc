@@ -6,6 +6,7 @@
 
 #include <cerrno>
 #include <filesystem>
+#include <fstream>
 #include <utility>
 
 namespace asr::serial {
@@ -37,21 +38,33 @@ std::vector<Frame> LineFramer::Feed(std::string_view input) {
   return frames;
 }
 
-std::unique_ptr<MockPty> MockPty::Open(const std::string& path) {
+std::unique_ptr<SerialPort> SerialPort::OpenMockPty(const std::string& path) {
   std::error_code error;
   const auto resolved = std::filesystem::canonical(path, error).string();
   constexpr std::string_view prefix = "/dev/pts/";
   if (error || resolved.compare(0, prefix.size(), prefix) != 0 ||
       resolved.size() == prefix.size() ||
       resolved.find_first_not_of("0123456789", prefix.size()) != std::string::npos) return {};
-  const int fd = open(resolved.c_str(), O_RDWR | O_NOCTTY | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW);
+  return OpenTty(resolved);
+}
+
+std::unique_ptr<SerialPort> SerialPort::OpenNavigatorLabUart() {
+  std::string console, usb_state;
+  if (!std::getline(std::ifstream("/sys/class/tty/ttyPS0/console"), console) || console != "N" ||
+      !std::getline(std::ifstream("/sys/class/udc/ci_hdrc.0/state"), usb_state) ||
+      usb_state != "configured") return {};
+  return OpenTty("/dev/ttyPS0");
+}
+
+std::unique_ptr<SerialPort> SerialPort::OpenTty(const std::string& path) {
+  const int fd = open(path.c_str(), O_RDWR | O_NOCTTY | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW);
   if (fd < 0) return {};
   termios saved{};
   if (tcgetattr(fd, &saved) != 0 || ioctl(fd, TIOCEXCL) != 0) {
     close(fd);
     return {};
   }
-  auto port = std::unique_ptr<MockPty>(new MockPty(fd, saved));
+  auto port = std::unique_ptr<SerialPort>(new SerialPort(fd, saved));
   auto raw = saved;
   cfmakeraw(&raw);
   raw.c_iflag &= ~(IXON | IXOFF | IXANY);
@@ -64,7 +77,8 @@ std::unique_ptr<MockPty> MockPty::Open(const std::string& path) {
   return port;
 }
 
-MockPty::~MockPty() {
+SerialPort::~SerialPort() {
+  tcflush(fd_, TCIFLUSH);
   tcsetattr(fd_, TCSANOW, &previous_);
   ioctl(fd_, TIOCNXCL);
   close(fd_);

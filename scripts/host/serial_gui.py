@@ -1,4 +1,4 @@
-"""Tk application for manual Linux serial debugging and PTY ASR control."""
+"""Tk application for manual serial debugging and ASR control."""
 
 from __future__ import annotations
 
@@ -10,22 +10,26 @@ from pathlib import Path
 from queue import Empty, Full, Queue
 import re
 import select
+import sqlite3
 import subprocess
 from tempfile import NamedTemporaryFile
 from threading import Event, Thread
-from time import monotonic, sleep
+from time import monotonic
 
 import tkinter as tk
 from tkinter import filedialog, font, ttk
 
 from console_panel import ConsolePanel
 from profile_window import ProfileWindow
-from serial_app import LineFramer, READ_BYTES, open_console, summary_stub
+from serial_app import LineFramer, READ_BYTES, open_console
 from serial_control import ControlSession
+from serial_history import TranscriptHistory, history_path
 
 
 CONTROL_MODE = "ASR 控制（PTY）"
+PHYSICAL_MODE = "ASR 控制（实体串口）"
 CONSOLE_MODE = "Linux 串口调试"
+SOURCE_LABELS = {"navigator_mic_finite": "板载麦克风", "mock_finite_1s": "模拟音源"}
 
 
 @contextmanager
@@ -92,6 +96,13 @@ def open_pty_console(port, baud):
     if not re.fullmatch(r"/dev/pts/[0-9]+", str(resolved)):
         raise ValueError("阶段 B 控制目前只支持 Linux PTY。实机请使用阶段 A。")
     return open_console(str(resolved), baud)
+
+
+def open_physical_serial(port, baud):
+    """Open the selected pySerial endpoint without sending protocol data."""
+    if not port.strip():
+        raise ValueError("请输入实体串口，例如 Windows COM3。")
+    return open_console(port.strip(), baud)
 
 
 class SerialConnection:
@@ -178,52 +189,6 @@ class SerialConnection:
             self.stopped.set()
 
 
-def slow_summary_stub(text):
-    sleep(1.2)
-    return summary_stub(text)
-
-
-class SummaryJobs:
-    def __init__(self, summarize):
-        self._run = summarize
-        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="serial-summary")
-        self._waiting = deque()
-        self._current = None
-
-    def busy(self, identity):
-        return ((self._current is not None and self._current[0].identity == identity) or
-                any(item.identity == identity for item in self._waiting))
-
-    def submit(self, item):
-        if self.busy(item.identity):
-            return False
-        if len(self._waiting) >= 4:
-            return False
-        self._waiting.append(item)
-        self._kick()
-        return True
-
-    def _kick(self):
-        if self._current is None and self._waiting:
-            item = self._waiting.popleft()
-            self._current = item, self._executor.submit(self._run, item.text)
-
-    def poll(self):
-        if self._current is None or not self._current[1].done():
-            return None
-        item, future = self._current
-        self._current = None
-        self._kick()
-        try:
-            return item, future.result(), None
-        except Exception as exc:
-            return item, "", str(exc) or type(exc).__name__
-
-    def close(self):
-        self._waiting.clear()
-        self._executor.shutdown(wait=False, cancel_futures=True)
-
-
 def write_final(path, text):
     target = Path(path)
     with NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=target.parent) as output:
@@ -234,34 +199,49 @@ def write_final(path, text):
 
 
 class ControlWindow:
-    def __init__(self, root, *, mock_binary=None, baud=115200, summarize=slow_summary_stub):
+    def __init__(self, root, *, mock_binary=None, baud=115200, summarize=None,
+                 initial_mode=CONTROL_MODE, initial_port="", transcript_path=None):
         self.root = root
         self.model = ControlSession()
         self.connection = None
         self._closing = False
         self.mock_binary = mock_binary
-        self.summaries = SummaryJobs(summarize)
+        self._history_note = ""
+        try:
+            self.history = TranscriptHistory(transcript_path if transcript_path is not None else history_path())
+        except (OSError, sqlite3.Error) as exc:
+            self.history = TranscriptHistory(":memory:")
+            self._history_note = f"会话数据库不可用，当前记录仅保留在此窗口。{exc}"
+        self._history_entries = {}
+        self._selected_key = None
+        self._selected_text = None
         self._saved = None
         self._save_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="serial-save")
         self._save_note = ""
-        self._summary_item = None
-        self._summary_display = ""
-        self._displayed_identity = None
-        self._retry = False
+        self._started_at = None
         self._timer = None
         self.profile_window = None
-        self._active_mode = CONTROL_MODE
-        self._settings = {mode: ("", str(baud)) for mode in (CONTROL_MODE, CONSOLE_MODE)}
-        self.mode = tk.StringVar(master=root, value=CONTROL_MODE)
+        modes = (CONTROL_MODE, PHYSICAL_MODE, CONSOLE_MODE)
+        if initial_mode not in modes:
+            raise ValueError(f"unknown initial GUI mode: {initial_mode}")
+        self._active_mode = initial_mode
+        self._settings = {mode: ("", str(baud)) for mode in modes}
+        self._settings[initial_mode] = (initial_port, str(baud))
+        self.mode = tk.StringVar(master=root, value=initial_mode)
         self.mode_hint = tk.StringVar(master=root)
         self.settings_error = tk.StringVar(master=root)
         self.port = tk.StringVar(master=root)
         self.baud = tk.StringVar(master=root, value=str(baud))
+        self.port.set(initial_port)
         self.profile = tk.StringVar(master=root)
+        self.duration_text = tk.StringVar(master=root)
         self.link_text = tk.StringVar(master=root)
         self.capture_text = tk.StringVar(master=root)
+        self.status_text = tk.StringVar(master=root)
+        self.history_text = tk.StringVar(master=root)
         self.error_text = tk.StringVar(master=root)
         self._build(summarize)
+        self._refresh_history()
         self._tick()
 
     def _build(self, summarize):
@@ -285,7 +265,7 @@ class ControlWindow:
         selector.pack(fill="x", pady=(0, 6))
         ttk.Label(selector, text="模式").pack(side="left", padx=(0, 6))
         modes = ttk.Combobox(selector, textvariable=self.mode, state="readonly", width=20,
-                             values=(CONTROL_MODE, CONSOLE_MODE))
+                             values=(CONTROL_MODE, PHYSICAL_MODE, CONSOLE_MODE))
         modes.pack(side="left")
         modes.bind("<<ComboboxSelected>>", self.change_mode)
         self.profile_button = ttk.Button(selector, text="性能 Profile", command=self.open_profile)
@@ -315,11 +295,11 @@ class ControlWindow:
         controls.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(10, 2))
         self.confirm_button = ttk.Button(controls, text="确认实例并查询", command=self.confirm)
         self.confirm_button.pack(side="left")
-        ttk.Label(controls, text="录音配置").pack(side="left", padx=(12, 4))
-        self.profiles = ttk.Combobox(controls, textvariable=self.profile, width=20, state="readonly")
+        ttk.Label(controls, text="音源").pack(side="left", padx=(12, 4))
+        self.profiles = ttk.Combobox(controls, textvariable=self.profile, width=15, state="readonly")
         self.profiles.pack(side="left")
         self.start_button = ttk.Button(controls, text="开始", command=lambda: self.perform("start"))
-        self.status_button = ttk.Button(controls, text="查询状态", command=lambda: self.perform("status"))
+        self.status_button = ttk.Button(controls, text="刷新板端状态", command=lambda: self.perform("status"))
         self.stop_button = ttk.Button(controls, text="结束本轮", command=lambda: self.perform("stop"))
         for button in (self.start_button, self.status_button, self.stop_button):
             button.pack(side="left", padx=(6, 0))
@@ -327,17 +307,30 @@ class ControlWindow:
         status = ttk.Frame(panel)
         status.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(6, 8))
         ttk.Label(status, textvariable=self.link_text).pack(anchor="w")
+        ttk.Label(status, textvariable=self.duration_text).pack(anchor="w")
         ttk.Label(status, textvariable=self.capture_text).pack(anchor="w")
+        ttk.Label(status, textvariable=self.status_text).pack(anchor="w")
         self.partial_view = self._output(panel, "实时转录", 3, 0)
         self.final_view = self._output(panel, "定稿", 3, 1)
-        self.summary_view = self._output(panel, "总结", 4, 0, 2)
+        history = ttk.LabelFrame(panel, padding=4)
+        history.configure(labelwidget=ttk.Label(history, textvariable=self.history_text))
+        history.grid(row=4, column=0, columnspan=2, sticky="nsew", padx=3, pady=3)
+        self.history_tree = ttk.Treeview(history, columns=("session", "instance", "time"),
+                                         show="headings", selectmode="browse", height=4)
+        for column, name, width in (("session", "会话", 75), ("instance", "板端实例", 250),
+                                    ("time", "完成时间", 165)):
+            self.history_tree.heading(column, text=name)
+            self.history_tree.column(column, width=width)
+        scroll = ttk.Scrollbar(history, command=self.history_tree.yview)
+        self.history_tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        self.history_tree.pack(fill="both", expand=True)
+        self.history_tree.bind("<<TreeviewSelect>>", lambda _event: self._render())
 
         actions = ttk.Frame(panel)
         actions.grid(row=5, column=0, columnspan=2, sticky="ew", pady=(8, 0))
         self.save_button = ttk.Button(actions, text="保存定稿", command=self.save)
         self.save_button.pack(side="left")
-        self.retry_button = ttk.Button(actions, text="重试总结", command=self.retry)
-        self.retry_button.pack(side="left", padx=6)
         ttk.Label(panel, textvariable=self.error_text, wraplength=780, justify="left").grid(
             row=6, column=0, columnspan=2, sticky="w", pady=(5, 0))
         self.console = ConsolePanel(body, self._send_console, summarize)
@@ -347,12 +340,16 @@ class ControlWindow:
         if self._active_mode == CONSOLE_MODE:
             self.control_panel.pack_forget()
             self.console.frame.pack(fill="both", expand=True)
-            self.mode_hint.set("填写 Linux 设备路径，例如 /dev/ttyUSB0。仅在点击发送或按回车时写入。")
+            example = "COM3" if os.name == "nt" else "/dev/ttyUSB0"
+            self.mode_hint.set(f"填写串口，例如 {example}。仅在点击发送或按回车时写入。")
         else:
             self.console.frame.pack_forget()
             self.control_panel.pack(fill="both", expand=True)
-            self.mode_hint.set("填写 Linux PTY（/dev/pts/N）"
-                               + ("，留空启动本地 mock。" if self.mock_binary else "。"))
+            if self._active_mode == PHYSICAL_MODE:
+                self.mode_hint.set("实体 UART 控制；连接后等待 hello，再人工确认实例并查询状态。不会自动发送或重放命令。")
+            else:
+                self.mode_hint.set("填写 Linux PTY（/dev/pts/N）"
+                                   + ("，留空启动本地 mock。" if self.mock_binary else "。"))
 
     def change_mode(self, _event=None):
         mode = self.mode.get()
@@ -405,6 +402,11 @@ class ControlWindow:
                     raise ValueError("请输入 Linux 串口设备路径。")
                 self.console.reset()
                 self.connection = SerialConnection(lambda: open_console(path, baud), raw=True)
+            elif self._active_mode == PHYSICAL_MODE:
+                if baud != 115200:
+                    raise ValueError("ASR 控制模式的波特率固定为 115200。")
+                self.model.connect()
+                self.connection = SerialConnection(lambda: open_physical_serial(path, baud))
             else:
                 if baud != 115200:
                     raise ValueError("ASR 控制模式的波特率固定为 115200。")
@@ -441,7 +443,7 @@ class ControlWindow:
         self.connection.send(data)
 
     def _send(self, build):
-        if self._active_mode != CONTROL_MODE:
+        if self._active_mode not in (CONTROL_MODE, PHYSICAL_MODE):
             return
         try:
             if not self.connection:
@@ -456,16 +458,25 @@ class ControlWindow:
         self._send(lambda: self.model.confirm(monotonic()))
 
     def perform(self, operation):
-        self._send(lambda: self.model.command(operation, monotonic(), self.profile.get()))
+        if operation == "start" and self.model.can_command("start"):
+            self._started_at = monotonic()
+        chosen = next((key for key in self.model.profiles
+                       if SOURCE_LABELS.get(key, key) == self.profile.get()), None)
+        self._send(lambda: self.model.command(operation, monotonic(), chosen))
+        self._render()
 
-    def _start_summary(self, item):
-        self._summary_item = item
-        self._retry = not self.summaries.submit(item)
-        self._summary_display = ("总结队列已满，可重试。" if self._retry else "正在总结…")
-
-    def retry(self):
-        if self._retry and self._summary_item is not None:
-            self._start_summary(self._summary_item)
+    def _refresh_history(self, select=None):
+        rows = self.history.entries()
+        for index, (key, instance, session, stamp) in enumerate(rows):
+            if key not in self._history_entries:
+                self._history_entries[key] = (instance, session)
+                self.history_tree.insert("", index, iid=str(key),
+                                         values=(session, instance, stamp.replace("T", " ", 1)))
+        self.history_text.set(f"已完成会话 · {len(rows)}")
+        if rows:
+            key = str(select if select is not None else rows[0][0])
+            self.history_tree.selection_set(key)
+            self.history_tree.see(key)
 
     def open_profile(self):
         if self.profile_window is None:
@@ -475,21 +486,20 @@ class ControlWindow:
         return self.profile_window
 
     def _current_profile(self):
-        return self.model.profile if self._active_mode == CONTROL_MODE else None
+        return self.model.profile if self._active_mode in (CONTROL_MODE, PHYSICAL_MODE) else None
 
     def _profile_closed(self):
         self.profile_window = None
 
     def save(self, filename=None):
-        if self.model.final is None or self._saved is not None:
+        if self._selected_text is None or self._saved is not None:
             return
         if filename is None:
             filename = filedialog.asksaveasfilename(defaultextension=".txt",
                                                     filetypes=[("UTF-8 文本", "*.txt")])
         if filename:
             self._save_note = ""
-            self._saved = (self.model.final_identity,
-                           self._save_executor.submit(write_final, filename, self.model.final))
+            self._saved = self._save_executor.submit(write_final, filename, self._selected_text)
 
     def _tick(self):
         pending = self.model.pending
@@ -505,10 +515,14 @@ class ControlWindow:
                     if self._active_mode == CONSOLE_MODE:
                         self.console.receive(frame)
                     else:
-                        job = self.model.receive(frame)
-                        self._sync_final()
-                        if job:
-                            self._start_summary(job)
+                        completed = self.model.receive(frame)
+                        if completed:
+                            try:
+                                self._refresh_history(self.history.add(completed))
+                                self._save_note = ""
+                            except sqlite3.Error as exc:
+                                self._history_note = f"本轮定稿写入会话历史失败：{exc}"
+                                self.history_tree.selection_remove(self.history_tree.selection())
                 if pending and self.model.phase in ("UNKNOWN", "UNCONFIRMED"):
                     connection.drop_queued_command()
             if connection.stopped.is_set() and (self._closing or connection.overflow.is_set() or
@@ -521,66 +535,83 @@ class ControlWindow:
                     else:
                         self.model.disconnect(error)
                 self.connection = None
-        task = self.summaries.poll()
-        if task:
-            item, summary, error = task
-            if self.model.final_identity == item.identity:
-                self._retry = error is not None
-                self._summary_display = f"总结失败：{error}" if error else summary
-        if self._saved is not None and self._saved[1].done():
-            identity, saved = self._saved
+        if self._saved is not None and self._saved.done():
             try:
-                saved.result()
+                self._saved.result()
                 note = "已保存 UTF-8 定稿。"
             except OSError as exc:
                 note = f"保存失败：{exc}"
-            if self.model.final_identity == identity:
-                self._save_note = note
+            self._save_note = note
             self._saved = None
         self._render()
         self._render_connection()
         self._timer = self.root.after(40, self._tick)
 
-    def _sync_final(self):
-        if self._displayed_identity != self.model.final_identity:
-            self._displayed_identity = self.model.final_identity
-            self._summary_item = None
-            self._summary_display = ""
-            self._save_note = ""
-            self._retry = False
-
     def _render(self):
         model = self.model
-        self.profiles.configure(values=model.profiles)
-        if self.profile.get() not in model.profiles:
-            self.profile.set(model.profiles[0] if model.profiles else "")
+        sources = tuple(SOURCE_LABELS.get(key, key) for key in model.profiles)
+        self.profiles.configure(values=sources, state="readonly" if model.can_command("start") else "disabled")
+        if self.profile.get() not in sources:
+            self.profile.set(sources[0] if sources else "")
         labels = {"DISCONNECTED": "未连接", "WAITING_HELLO": "等待应用实例",
                   "UNCONFIRMED": "等待人工核对实例", "SYNCING": "查询状态中",
                   "CONNECTED": "已同步", "UNKNOWN": "状态未知"}
         instance = f" · {model.instance}" if model.instance else ""
         self.link_text.set(labels[model.phase] + instance)
-        window = (f" · {model.processed_samples}/{model.selected_window_samples} 样本"
-                  f" @ {model.sample_rate_hz} Hz" if model.sample_rate_hz else "")
+        if model.sample_rate_hz:
+            seconds = model.selected_window_samples / model.sample_rate_hz
+            limits = f"录音时长：板端固定 {seconds:.1f} 秒"
+        else:
+            limits = "录音时长：连接并确认后显示"
+        if self._active_mode == PHYSICAL_MODE:
+            limits += " · 连续录音与外部音频口待板端支持"
+        self.duration_text.set(limits)
+        window = (f" · 已转录输入 {model.processed_samples / model.sample_rate_hz:.1f}/{seconds:.1f} 秒"
+                  if model.sample_rate_hz and model.session else "")
         pending = " · 本轮结束后停止" if model.stop_pending else ""
         suppressed = " · 预览已抑制" if model.partial_suppressed else ""
-        self.capture_text.set(f"{model.state} · 会话 {model.session or '—'}{window}{pending}{suppressed}"
-                              f"{' · ' + model.outcome if model.outcome else ''}")
-        self.error_text.set("  ".join(filter(None, (model.error, self._save_note))))
+        states = {"READY": "待录音", "STARTING": "正在准备模型和音频采集，请等候",
+                  "RUNNING": "录音转录中", "DRAINING": "正在生成定稿并释放采集",
+                  "FAULT": "板端故障", "UNKNOWN": "等待确认板端状态"}
+        capture = states[model.state]
+        if model.pending and model.pending.operation == "start":
+            capture = "正在发送开始请求，等待板端确认…"
+        elif model.state == "STARTING" and self._started_at is not None:
+            capture += f"（已等候 {monotonic() - self._started_at:.0f} 秒）"
+        outcomes = {"COMPLETED": "本轮已完成", "FAILED": "本轮失败", "UNKNOWN": "定稿未确认"}
+        outcome = f" · {outcomes[model.outcome]}" if model.outcome else ""
+        self.capture_text.set(f"{capture} · 会话 {model.session or '—'}{window}{pending}{suppressed}{outcome}")
+        if model.pending and model.pending.operation == "status":
+            self.status_text.set("正在向板端查询…")
+        elif model.last_status:
+            at, state, session = model.last_status
+            age = max(0, int(monotonic() - at))
+            self.status_text.set(f"上次查询（{age} 秒前）：{states[state]} · 会话 {session or '—'}")
+        else:
+            self.status_text.set("")
+        self.error_text.set("  ".join(filter(None, (model.error, self._save_note, self._history_note))))
         self._show(self.partial_view, model.partial)
-        self._show(self.final_view, model.final or "")
-        final_label = "定稿"
-        if model.final_identity:
-            instance, session = model.final_identity
+        selection = self.history_tree.selection()
+        key = int(selection[0]) if selection else None
+        if key != self._selected_key:
+            self._selected_key = key
+            self._selected_text = self.history.get(key) if key else None
+        final_label = "会话定稿"
+        if key is not None:
+            instance, session = self._history_entries[key]
             final_label += f" · {instance[-8:]} / {session}"
+        elif model.final_identity and model.outcome == "COMPLETED":
+            self._selected_text = model.final
+        else:
+            self._selected_text = None
+        self._show(self.final_view, self._selected_text or "")
         self.final_view.master.configure(text=final_label)
-        self._show(self.summary_view, self._summary_display)
         for button, enabled in (
             (self.confirm_button, model.phase == "UNCONFIRMED"),
             (self.start_button, model.can_command("start") and bool(model.profiles)),
             (self.stop_button, model.can_command("stop")),
             (self.status_button, model.can_command("status")),
-            (self.save_button, model.final is not None and self._saved is None),
-            (self.retry_button, self._retry),
+            (self.save_button, self._selected_text is not None and self._saved is None),
         ):
             button.configure(state="normal" if enabled else "disabled")
 
@@ -608,15 +639,16 @@ class ControlWindow:
         if self.profile_window:
             self.profile_window.close()
         self.console.close()
-        self.summaries.close()
+        self.history.close()
         self._save_executor.shutdown(wait=False, cancel_futures=True)
         self.root.destroy()
 
 
-def launch(mock_binary=None, baud=115200):
+def launch(mock_binary=None, baud=115200, *, initial_mode=CONTROL_MODE, initial_port=""):
     try:
         root = tk.Tk()
     except tk.TclError as exc:
         raise RuntimeError(f"无法打开控制窗口：{exc}") from exc
-    ControlWindow(root, mock_binary=mock_binary, baud=baud)
+    ControlWindow(root, mock_binary=mock_binary, baud=baud, initial_mode=initial_mode,
+                  initial_port=initial_port)
     root.mainloop()

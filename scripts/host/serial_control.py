@@ -22,7 +22,7 @@ HELLO_TIMEOUT = 7.0
 
 
 @dataclass(frozen=True)
-class SummaryInput:
+class CompletedTranscript:
     identity: tuple[str, str]
     text: str
 
@@ -133,16 +133,17 @@ class ControlSession:
         self.final_identity = None
         self.error = ""
         self.pending: Pending | None = None
+        self.last_status = None
         self._last_hello = None
         self._must_reconnect = False
         self._session_error = False
-        self._summarized = set()
 
     def _forget_link(self):
         self.profile.reset_run()
         self.instance = None
         self.profiles = ()
         self.pending = None
+        self.last_status = None
         self.state = "UNKNOWN"
         self.session = None
         self.partial = ""
@@ -204,7 +205,7 @@ class ControlSession:
             raise ValueError("当前状态不允许该操作。")
         if op == "start":
             if profile not in self.profiles:
-                raise ValueError("请选择板端公布的录音配置。")
+                raise ValueError("请选择板端支持的音源。")
             return self._request(op, now, profile=profile)
         if op == "stop":
             return self._request(op, now, session=self.session)
@@ -221,6 +222,15 @@ class ControlSession:
         self._last_hello = now
         if self.phase in ("WAITING_HELLO", "UNKNOWN"):
             self.phase = "UNCONFIRMED"
+        # A heartbeat can refresh the active sample count. Only correlated replies
+        # and session events may change control state or complete a recording.
+        progress = message.get("processed_samples")
+        if (self.phase == "CONNECTED" and self.session is not None and
+                message["session"] == self.session and message["state"] == self.state and
+                message.get("selected_window_samples") == self.selected_window_samples and
+                message.get("sample_rate_hz") == self.sample_rate_hz and
+                type(progress) is int and self.processed_samples <= progress <= self.selected_window_samples):
+            self.processed_samples = progress
 
     def _snapshot(self, message):
         self.state = message["state"]
@@ -257,6 +267,8 @@ class ControlSession:
         self.phase = "CONNECTED"
         self.error = ""
         self._snapshot(message)
+        if operation == "status":
+            self.last_status = (now, state, new_session)
         if new_session != self.session:
             self.partial = ""
             self._session_error = False
@@ -277,7 +289,7 @@ class ControlSession:
                 self.outcome = "UNKNOWN"
                 self.error = "板端报告上轮完成，PC 未确认该轮定稿。"
 
-    def receive(self, frame, now=None) -> SummaryInput | None:
+    def receive(self, frame, now=None) -> CompletedTranscript | None:
         if self.phase == "DISCONNECTED":
             return None
         if frame.error:
@@ -330,6 +342,8 @@ class ControlSession:
                 self.profile.milestone("开始 → 定稿", now)
         elif kind == "state":
             self._snapshot(message)
+            if self.state == "RUNNING":
+                self.profile.milestone("开始 → 首条处理进度", now)
             if self.state not in ("READY", "FAULT"):
                 return None
             self.session = None
@@ -345,7 +359,6 @@ class ControlSession:
                 self.outcome = "UNKNOWN"
             else:
                 self.profile.milestone("开始 → 成功终态", now)
-                if self.final and self.final.strip() and identity not in self._summarized:
-                    self._summarized.add(identity)
-                    return SummaryInput(identity, self.final)
+                if self.final and self.final.strip():
+                    return CompletedTranscript(identity, self.final)
         return None

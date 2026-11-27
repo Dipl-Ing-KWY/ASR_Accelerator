@@ -58,7 +58,7 @@ class ConsolePanel:
         self.apply_model_settings = ttk.Button(settings, text="应用切换", state="disabled")
         self.apply_model_settings.pack(side="left")
 
-        results = ttk.LabelFrame(self.frame, text="转录与总结", padding=6)
+        results = ttk.LabelFrame(self.frame, text="转录", padding=6)
         results.grid(row=4, column=0, sticky="ew", pady=(8, 0))
         self.result_view = tk.Text(results, state="disabled", height=4, wrap="word", padx=6, pady=4)
         self.result_view.pack(fill="x")
@@ -67,7 +67,8 @@ class ConsolePanel:
         self.save_button = ttk.Button(result_actions, text="保存定稿", command=self.save)
         self.save_button.pack(side="left")
         self.summary_button = ttk.Button(result_actions, text="核对后总结", command=self.request_summary)
-        self.summary_button.pack(side="left", padx=6)
+        if summarize is not None:
+            self.summary_button.pack(side="left", padx=6)
         ttk.Label(self.frame, textvariable=self.notice, wraplength=590).grid(row=5, column=0, sticky="w")
         self.reset()
         self.render(False)
@@ -153,7 +154,7 @@ class ConsolePanel:
                 self.notice.set("已保存 UTF-8 定稿。")
 
     def request_summary(self):
-        if self.run is not None and self._summary is None:
+        if self._summarize is not None and self.run is not None and self._summary is None:
             try:
                 future = self.run.request_summary(self._executor, self._summarize)
             except ValueError as exc:
@@ -181,7 +182,8 @@ class ConsolePanel:
         for widget, enabled in (
             (self.entry, connected), (self.send_button, connected), (self.arm_button, connected),
             (self.save_button, final is not None),
-            (self.summary_button, bool(final and final.text.strip()) and self._summary is None),
+            (self.summary_button, self._summarize is not None and bool(final and final.text.strip())
+             and self._summary is None),
         ):
             widget.configure(state="normal" if enabled else "disabled")
 

@@ -30,16 +30,18 @@ class LineFramer {
   bool discarding_ = false;
 };
 
-class MockPty {
+class SerialPort {
  public:
-  // This entry point deliberately accepts only a Linux PTY slave.
-  static std::unique_ptr<MockPty> Open(const std::string& path);
-  ~MockPty();
-  MockPty(const MockPty&) = delete;
-  MockPty& operator=(const MockPty&) = delete;
+  static std::unique_ptr<SerialPort> OpenMockPty(const std::string& path);
+  // Same-boot lab mode. The maintenance operator must first release all other holders.
+  static std::unique_ptr<SerialPort> OpenNavigatorLabUart();
+  ~SerialPort();
+  SerialPort(const SerialPort&) = delete;
+  SerialPort& operator=(const SerialPort&) = delete;
   int fd() const { return fd_; }
  private:
-  MockPty(int fd, const termios& previous) : fd_(fd), previous_(previous) {}
+  static std::unique_ptr<SerialPort> OpenTty(const std::string& path);
+  SerialPort(int fd, const termios& previous) : fd_(fd), previous_(previous) {}
   int fd_;
   termios previous_;
 };

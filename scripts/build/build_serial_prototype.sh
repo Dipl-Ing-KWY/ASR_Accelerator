@@ -11,4 +11,5 @@ if [[ -n "${SERIAL_JSON_INCLUDE:-}" ]]; then
     flags+=(-isystem "$SERIAL_JSON_INCLUDE")
 fi
 "${CXX:-g++}" "${flags[@]}" "$root/ps/app/serial/serial_app.cc" \
-    "$root/ps/app/serial/serial_transport.cc" -o "$1/serial_app"
+    "$root/ps/app/serial/serial_transport.cc" "$root/ps/app/serial/serial_runtime.cc" \
+    -o "$1/serial_app"

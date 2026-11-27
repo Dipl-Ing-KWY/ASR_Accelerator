@@ -1,4 +1,4 @@
-"""Independent Stage B host control and summary-eligibility scenarios."""
+"""Independent Stage B host control and transcript-completion scenarios."""
 
 import json
 import re
@@ -121,6 +121,20 @@ class ControlSessionTests(unittest.TestCase):
         self.assertIsNone(model.final)
         self.assertEqual(model.outcome, "UNKNOWN")
 
+    def test_heartbeat_refreshes_only_confirmed_running_session_progress(self):
+        model = self.confirmed()
+        self.begin(model)
+        model.receive(status("hello", state="RUNNING", session=SESSION_ID,
+                             profiles=[PROFILE], processed_samples=8000))
+        self.assertEqual(model.processed_samples, 8000)
+        for session, progress in ((SESSION_ID, 7999), ("other-session", 12000),
+                                  (SESSION_ID, 16001)):
+            model.receive(status("hello", state="RUNNING", session=session,
+                                 profiles=[PROFILE], processed_samples=progress))
+            self.assertEqual(model.processed_samples, 8000)
+        model.receive(status("hello", profiles=[PROFILE], outcome="COMPLETED"))
+        self.assertEqual((model.state, model.session, model.outcome), ("RUNNING", SESSION_ID, None))
+
     def test_t_ser_03_disconnect_and_instance_change_invalidate_old_control(self):
         model = self.confirmed()
         self.begin(model)
@@ -166,7 +180,7 @@ class ControlSessionTests(unittest.TestCase):
         self.assertIsNone(model.receive(hello()))
         self.request(model.confirm(10.3), "status")
 
-    def test_t_ser_05_summary_only_after_ordered_final_and_success_and_only_once(self):
+    def test_t_ser_05_completion_only_after_ordered_final_and_success_and_only_once(self):
         model = self.confirmed()
         self.begin(model)
         self.assertIsNone(model.receive(frame("partial", session=SESSION_ID, text="串口")))
@@ -189,7 +203,7 @@ class ControlSessionTests(unittest.TestCase):
         for duplicate in (success, final, success):
             self.assertIsNone(model.receive(duplicate))
 
-    def test_t_ser_05_empty_fault_and_missing_final_do_not_generate_a_summary(self):
+    def test_t_ser_05_empty_fault_and_missing_final_do_not_generate_a_completion(self):
         for label, text, state, outcome in (
             ("empty", "", "READY", "COMPLETED"),
             ("cleanup-failed", FINAL_TEXT, "FAULT", "FAILED"),

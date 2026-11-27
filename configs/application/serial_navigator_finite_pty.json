@@ -1,0 +1,10 @@
+{
+  "schema": "serial-real-runtime-v1",
+  "profile": "navigator_mic_finite",
+  "helper_path": "/tmp/p8_navigator_finite/run_navigator_serial_helper.sh",
+  "helper_args": ["/tmp/p8_navigator_finite", "/tmp/p8_navigator_finite/runs"],
+  "diagnostics_path": "/tmp/p8_navigator_finite/helper.stderr",
+  "selected_window_samples": 305835,
+  "sample_rate_hz": 16000,
+  "stop_policy": "finish_finite_window"
+}
