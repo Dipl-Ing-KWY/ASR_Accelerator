@@ -18,6 +18,7 @@ struct DecodedJson {
 
 DecodedJson DecodeJson(std::string_view wire, std::size_t max_bytes);
 std::optional<std::uint64_t> DecodeUint64(std::string_view decimal);
+bool IsUuid(std::string_view value);
 
 struct EventOrigin {
   std::string device_id;

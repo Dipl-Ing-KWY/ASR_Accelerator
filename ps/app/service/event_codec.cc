@@ -48,15 +48,6 @@ bool HexDigit(char value) {
          (value >= 'A' && value <= 'F');
 }
 
-bool Uuid(std::string_view value) {
-  if (value.size() != 36) return false;
-  for (std::size_t i = 0; i < value.size(); ++i) {
-    const bool dash = i == 8 || i == 13 || i == 18 || i == 23;
-    if (dash ? value[i] != '-' : !HexDigit(value[i])) return false;
-  }
-  return true;
-}
-
 bool ConfigHash(std::string_view value) {
   if (value.size() != 64) return false;
   for (char digit : value) {
@@ -69,7 +60,7 @@ std::optional<std::string> Envelope(
     const EventOrigin& origin, const std::string& session_id, const char* type,
     std::optional<std::uint64_t> seq, Json payload, std::size_t max_bytes) {
   if ((seq && (*seq == 0 || *seq > kMaxJournalSequence)) || origin.device_id.empty() ||
-      !Uuid(origin.journal_id) || !Uuid(origin.boot_id) || !Uuid(session_id)) return std::nullopt;
+      !IsUuid(origin.journal_id) || !IsUuid(origin.boot_id) || !IsUuid(session_id)) return std::nullopt;
   try {
     auto wire = Json{
         {"schema_version", 1}, {"type", type}, {"device_id", origin.device_id},
@@ -106,6 +97,15 @@ bool ConfirmedCleanup(const TerminalEvidence& e) {
   return e.dma_quiet == expected && e.leases_released == expected;
 }
 }  // namespace
+
+bool IsUuid(std::string_view value) {
+  if (value.size() != 36) return false;
+  for (std::size_t i = 0; i < value.size(); ++i) {
+    const bool dash = i == 8 || i == 13 || i == 18 || i == 23;
+    if (dash ? value[i] != '-' : !HexDigit(value[i])) return false;
+  }
+  return true;
+}
 
 DecodedJson DecodeJson(std::string_view wire, std::size_t max_bytes) {
   if (wire.size() > max_bytes) return {JsonError::kTooLarge, nullptr};
@@ -150,7 +150,7 @@ std::optional<SerializedEvent> EncodeAccepted(
   if (!intent.new_session || record.command.kind != CommandKind::kStart ||
       record.outcome != CommandOutcome::kAccepted ||
       record.session_id != intent.new_session->session_id ||
-      !Uuid(record.command.key.request_id)) return std::nullopt;
+      !IsUuid(record.command.key.request_id)) return std::nullopt;
   const auto& config = *intent.new_session;
   const auto& source = config.source;
   if (config.max_input_ms == 0 || source.runtime_mode.empty() || source.bundle_id.empty() ||

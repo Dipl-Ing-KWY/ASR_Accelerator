@@ -44,6 +44,7 @@ class EventJournal {
   EventJournal(const EventJournal&) = delete;
   EventJournal& operator=(const EventJournal&) = delete;
 
+  const JournalIdentity& identity() const noexcept { return identity_; }
   std::optional<JournalBounds> Bounds() const;
   JournalCommand ReadCommand(const CommandKey&) const;
   JournalBatch ReadAfter(std::uint64_t cursor, std::size_t max_entries,
