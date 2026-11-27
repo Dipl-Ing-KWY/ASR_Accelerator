@@ -1,0 +1,23 @@
+{
+  "task": "P8-S03",
+  "base_commit": "f298fa6934b602abf38bb80f543ff523ec4ea36a",
+  "counts": {
+    "host_tests_passed": 22,
+    "pty_and_gui_tests_passed": 12
+  },
+  "physical_uart": "NOT_RUN",
+  "input_sha256": {
+    "docs/spec/09A_PS_SERIAL_PROTOTYPE.md": "cc2166812fd70c8eeabb92d5b64ac2f0713fdf19c018c90f6addba7f607e30e5",
+    "docs/verification/SERIAL_PROTOTYPE.md": "eaa1aa8c5900d92ab0935518a0a12f54ab35bfbf6f5020111b5e7395a8403aa4",
+    "scripts/host/serial_app.py": "38a8e76e54e775af86bad319bebefa893fd5d9b876c7b6c82831c4846925a3ee",
+    "scripts/host/serial_gui.py": "2ea9712dc1ed000c6058ca47266810bf78aa7b50466bc1bc62a044b67dc8f6e2",
+    "scripts/host/console_panel.py": "2cde4e747c644af4d9407c8f12f5ac55611307d0a25da06de9fe8c6ac5939afd",
+    "scripts/host/profile_window.py": "6046c5212aceca89c0d93a2074c3199e92ce787c15ece4694e30d2cac41f204b",
+    "tests/end_to_end/serial_app/test_linux_console_gui.py": "69aea09dbbad2ac22a2ab817e9268c4d61f94b01665073163f3600ff74d36b5e"
+  },
+  "mock_binary_sha256": "43fc1ba24cd9bbcd547ec3756b432ffbfc12621c68d9dfe87ae93b3ef48df98d",
+  "log_sha256": {
+    "host.log": "c838ab1f34464754b0706e443069c56de37ce283ffa15018da4b83b0bbd0b6a4",
+    "pty-gui.log": "751125031f79ed8c0a8400cba52d1bbbe8d9d1503b15b74b0f21443432ce134a"
+  }
+}

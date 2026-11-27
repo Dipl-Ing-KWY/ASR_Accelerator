@@ -10,7 +10,7 @@
 2. 阅读[总体设计](docs/OVERALL_DESIGN.md)、[公共接口](docs/spec/00_INTERFACE_CONTRACT.md)及对应的[子模块实现规格](docs/spec/implementation/00_IMPLEMENTATION_INDEX.md)。
 3. 按[开发计划](docs/AGENT_DEVELOPMENT_PLAN.md)的任务依赖工作，以[测试计划](docs/verification/TEST_PLAN.md)和[需求追踪](docs/verification/REQUIREMENTS_TRACEABILITY.md)交接。
 4. 开发约定见 [AGENTS.md](AGENTS.md)；未决模型、参数和板级证据见 [ADR / TBD](docs/decisions/ARCHITECTURE_DECISIONS.md)。
-5. PS 上层应用当前优先读取 [M9 串口上位机原型](docs/spec/09A_PS_SERIAL_PROTOTYPE.md)：先复用现有串口接收转录并在 PC 总结，再加入串口独占后的简单控制；P8-S01～S04 / T-SER-01～06 为当前任务与验收。[原网口方案](docs/spec/09_PS_APPLICATION_SERVICE.md)及 P8-001～008 保留为后续扩展，不要求先做 HTTP/WS、SQLite 或可靠补传。当前仅完成规格，应用实现与板测待执行。
+5. PS 上层应用优先推进串口原型。PC 串口工作台可在 Linux 串口调试和 ASR 控制（PTY）之间切换，并导入性能 Profile。实机 ASR 控制按 P8-S04 验证串口独占后启用。[串口操作指南](docs/verification/SERIAL_PROTOTYPE.md) · [M9 串口规格](docs/spec/09A_PS_SERIAL_PROTOTYPE.md) · [网口扩展规格](docs/spec/09_PS_APPLICATION_SERVICE.md)
 
 ## 目录入口
 

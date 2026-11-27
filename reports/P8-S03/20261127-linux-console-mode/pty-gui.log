@@ -1,0 +1,17 @@
+test_close_during_capture_and_reopen_requires_new_confirmation (test_control_gui.ControlGuiTests.test_close_during_capture_and_reopen_requires_new_confirmation) ... ok
+test_control_transport_rejects_non_pty (test_control_gui.ControlGuiTests.test_control_transport_rejects_non_pty) ... ok
+test_window_controls_transcript_summary_and_save (test_control_gui.ControlGuiTests.test_window_controls_transcript_summary_and_save) ... ok
+test_console_shows_partial_prompt_and_only_sends_manual_text (test_linux_console_gui.LinuxConsoleGuiTests.test_console_shows_partial_prompt_and_only_sends_manual_text) ... ok
+test_mode_switch_drops_queued_console_write_before_opening_control (test_linux_console_gui.LinuxConsoleGuiTests.test_mode_switch_drops_queued_console_write_before_opening_control) ... ok
+test_mock_binary_rejects_a_non_pty_path (test_mock_pty.MockPtyTests.test_mock_binary_rejects_a_non_pty_path) ... ok
+test_second_session_state_does_not_report_previous_completion (test_mock_pty.MockPtyTests.test_second_session_state_does_not_report_previous_completion) ... ok
+test_t_ser_02_framing_validation_and_command_size (test_mock_pty.MockPtyTests.test_t_ser_02_framing_validation_and_command_size) ... ok
+test_t_ser_03_new_process_does_not_replay_or_reuse_an_instance (test_mock_pty.MockPtyTests.test_t_ser_03_new_process_does_not_replay_or_reuse_an_instance) ... ok
+test_t_ser_03_running_stop_keeps_the_finite_window_and_final_order (test_mock_pty.MockPtyTests.test_t_ser_03_running_stop_keeps_the_finite_window_and_final_order) ... ok
+test_t_ser_04_disconnect_leaves_the_mock_source_finishing_locally (test_mock_pty.MockPtyTests.test_t_ser_04_disconnect_leaves_the_mock_source_finishing_locally) ... ok
+test_t_ser_04_errors_never_emit_completed (test_mock_pty.MockPtyTests.test_t_ser_04_errors_never_emit_completed) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 15.201s
+
+OK

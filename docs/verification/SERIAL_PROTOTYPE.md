@@ -46,9 +46,24 @@ SERIAL_MOCK_BIN=build/tests/serial-mock/serial_app \
 
 真实 UART 的应用模式以目标设备的独占与回退试验为准。当前物理串口继续使用阶段 A，实机交接见 [Issue #12](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12)。
 
-## 阶段 B PC 控制窗口
+## PC 串口工作台
 
-在有图形桌面的 Linux 主机使用支持系统字体的 Python Tkinter，并安装中文字体（例如 Noto Sans CJK SC）。使用已构建的 mock，并在窗口里留空 PTY 端口，点击「连接」启动本地有限源。
+在有图形桌面的 Linux 主机安装 Python Tkinter、pySerial 和中文字体（例如 Noto Sans CJK SC）。同一个窗口顶部可切换「Linux 串口调试」与「ASR 控制（PTY）」。切换会关闭旧连接并丢弃尚未发送的命令。待连接关闭后，点击「连接」打开所选模式的端口。
+
+```sh
+python3 -m pip install -r scripts/host/requirements-serial.txt
+python3 scripts/host/serial_app.py --control-ui
+```
+
+### Linux 串口调试（阶段 A）
+
+选择「Linux 串口调试」，输入当前 Linux 主机上的串口路径（例如 `/dev/ttyUSB0` 或 `/dev/serial/by-id/…`）和波特率，默认 115200 8N1，无流控。点击「连接」后，串口输出区域会持续显示板端日志，包括尚未换行的 shell 提示符。串口输出区保留最近 20 万字符。
+
+在「手动命令」输入一行，点击「发送」或按回车，将该行以 CR 结尾发送。要接收本轮 ASR 转录，先点击「准备接收转录」，再手动发送现有有限录音命令。收到完整定稿并核对后可保存，或点击「核对后总结」运行本地总结 stub。连接、切换模式和断开均不会发送终端命令。
+
+### ASR 控制（阶段 B PTY 原型）
+
+选择「ASR 控制（PTY）」，使用现有的 PTY 或通过启动参数提供本地 mock。指定 mock 后可留空 PTY 路径，点击「连接」启动本地有限源。
 
 ```sh
 python3 scripts/host/serial_app.py --control-ui \
@@ -57,18 +72,18 @@ python3 scripts/host/serial_app.py --control-ui \
 
 收到实例后，点击「确认实例并查询」。仅在状态同步且设备 READY 时启用「开始」。运行中可用「结束本轮」请求自然收尾，窗口显示待停和处理进度。断开、异常帧或命令超时后，界面禁用控制并要求按提示重新确认；先前未确认的定稿无法通过状态查询补回。
 
-实时转录只显示最新快照，定稿标注实例和会话。收到当前会话的完整非空定稿及成功终态后，后台运行本地总结 stub；失败可重试。使用「保存定稿」选择新的 UTF-8 文件。界面只支持固定 115200 的 Linux PTY，实机控制以 P8-S04 为准。
+实时转录只显示最新快照，定稿标注实例和会话。收到当前会话的完整非空定稿及成功终态后，后台运行本地总结 stub，失败可重试。使用「保存定稿」选择新的 UTF-8 文件。ASR 控制模式使用固定 115200 的 Linux PTY，实机控制以 P8-S04 为准。
 
 在配置好的图形桌面或 Xvfb 上复跑窗口联调：
 
 ```sh
 SERIAL_MOCK_BIN=build/tests/serial-mock/serial_app \
-  python3 -m unittest discover -v -s tests/end_to_end/serial_app -p test_control_gui.py
+  python3 -m unittest discover -v -s tests/end_to_end/serial_app
 ```
 
 ### 查看性能 Profile
 
-点击控制窗口右下角「性能 Profile」。当前连接页统计 PC 到回复的往返，以及从开始命令到首条非空预览、定稿和成功终态的间隔。PC 单调时钟包含串口传输与界面调度。按组查看并点击表头排序，可按名称筛选阶段、算子或节点。
+点击工作台顶部「性能 Profile」。ASR 控制模式的当前连接页统计 PC 到回复的往返，以及从开始命令到首条非空预览、定稿和成功终态的间隔。PC 单调时钟包含串口传输与界面调度。两种模式都可导入文件，按组查看并点击表头排序，也可按名称筛选阶段、算子或节点。
 
 「导入 Profile」接受已有的 P1-004 基准 JSONL、ORT kernel trace JSON，以及包含 `ASR_PROFILE`、`MIC_PROFILE`、`ASR_HYBRID_OP_PROFILE`、`ASR_HYBRID_HAL_PROFILE` 或 `ASR_HYBRID PROFILE` 的诊断日志。可以直接用仓库的 [领航者 ORT 样例](../../reports/P1-004/20261122-navigator-b1/profile/ort-intra1_2018-03-09_13-29-26.json) 查看热点。现有板端程序可用 `ASR_PROFILE_STREAM=1` 或 `ASR_PROFILE_PROJECTION=1` 收集适用测点，沿用原入口将诊断写入独立日志，然后导入 PC。板端测点的启用、取证和实测口径见 [性能基准](PERFORMANCE_BENCHMARK.md)。
 

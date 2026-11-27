@@ -239,7 +239,7 @@ JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/comp
 
 ### 3.9 M9 — PS 应用服务与外部接口（规划）
 
-2026-11-27 调整为[串口原型优先](spec/09A_PS_SERIAL_PROTOTYPE.md)：阶段 A 的 PC 工具规划在 `scripts/host/serial_app.py`；阶段 B 板端包装与串口适配规划在 `ps/app/serial/`；独立测试为 `tests/ps_only/serial_app/`、`tests/end_to_end/serial_app/`。P8-S01～S04 归属见串口规格 §7，尚未创建源码或空目录。M4/音频/M5 仍由原 owner 维护。
+串口 PC 工具入口为 `scripts/host/serial_app.py`，工作台、Linux 手动终端和 Profile 窗口位于 `scripts/host/serial_gui.py`、`console_panel.py`、`profile_window.py`。阶段 B 板端包装与串口适配位于 `ps/app/serial/`。独立测试位于 `tests/ps_only/serial_app/`、`tests/end_to_end/serial_app/`。P8-S01～S04 归属及实机边界见[串口规格](spec/09A_PS_SERIAL_PROTOTYPE.md)。
 
 以下 8 个 M9.S 单元属于后续网口工作包，不是串口原型必须实现的模块清单。
 

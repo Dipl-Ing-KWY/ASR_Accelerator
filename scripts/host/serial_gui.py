@@ -1,4 +1,4 @@
-"""Tk control surface for the Phase B Linux PTY prototype."""
+"""Tk application for manual Linux serial debugging and PTY ASR control."""
 
 from __future__ import annotations
 
@@ -18,9 +18,14 @@ from time import monotonic, sleep
 import tkinter as tk
 from tkinter import filedialog, font, ttk
 
+from console_panel import ConsolePanel
 from profile_window import ProfileWindow
 from serial_app import LineFramer, READ_BYTES, open_console, summary_stub
 from serial_control import ControlSession
+
+
+CONTROL_MODE = "ASR 控制（PTY）"
+CONSOLE_MODE = "Linux 串口调试"
 
 
 @contextmanager
@@ -92,14 +97,16 @@ def open_pty_console(port, baud):
 class SerialConnection:
     """Separate receive and send workers. The UI owns the protocol state."""
 
-    def __init__(self, open_endpoint):
+    def __init__(self, open_endpoint, *, raw=False):
         self.incoming = Queue(maxsize=64)
         self.outgoing = Queue(maxsize=1)
         self.closed = Event()
+        self.ready = Event()
         self.stopped = Event()
         self.overflow = Event()
         self.error = ""
         self._open = open_endpoint
+        self._raw = raw
         Thread(target=self._read, name="serial-rx", daemon=True).start()
 
     def close(self):
@@ -139,14 +146,23 @@ class SerialConnection:
             self._fail(exc)
 
     def _read(self):
-        framer = LineFramer()
+        framer = None if self._raw else LineFramer()
         try:
+            if self.closed.is_set():
+                return
             with self._open() as port:
+                if self.closed.is_set():
+                    return
                 writer = Thread(target=self._write, args=(port,), name="serial-tx", daemon=True)
                 writer.start()
+                self.ready.set()
                 try:
                     while not self.closed.is_set():
-                        for frame in framer.feed(port.read(READ_BYTES)):
+                        data = port.read(READ_BYTES)
+                        if not data:
+                            continue
+                        frames = framer.feed(data) if framer else (data,)
+                        for frame in frames:
                             try:
                                 self.incoming.put_nowait(frame)
                             except Full:
@@ -222,6 +238,7 @@ class ControlWindow:
         self.root = root
         self.model = ControlSession()
         self.connection = None
+        self._closing = False
         self.mock_binary = mock_binary
         self.summaries = SummaryJobs(summarize)
         self._saved = None
@@ -233,16 +250,21 @@ class ControlWindow:
         self._retry = False
         self._timer = None
         self.profile_window = None
+        self._active_mode = CONTROL_MODE
+        self._settings = {mode: ("", str(baud)) for mode in (CONTROL_MODE, CONSOLE_MODE)}
+        self.mode = tk.StringVar(master=root, value=CONTROL_MODE)
+        self.mode_hint = tk.StringVar(master=root)
+        self.settings_error = tk.StringVar(master=root)
         self.port = tk.StringVar(master=root)
         self.baud = tk.StringVar(master=root, value=str(baud))
         self.profile = tk.StringVar(master=root)
         self.link_text = tk.StringVar(master=root)
         self.capture_text = tk.StringVar(master=root)
         self.error_text = tk.StringVar(master=root)
-        self._build()
+        self._build(summarize)
         self._tick()
 
-    def _build(self):
+    def _build(self, summarize):
         style = ttk.Style(self.root)
         if "clam" in style.theme_names():
             style.theme_use("clam")
@@ -253,19 +275,25 @@ class ControlWindow:
         if family:
             for name in ("TkDefaultFont", "TkTextFont", "TkHeadingFont"):
                 font.nametofont(name, root=self.root).configure(family=family)
-        self.root.title("ASR 串口控制 · Linux PTY 原型")
+        self.root.title("ASR 串口工作台")
         self.root.geometry("880x610")
         self.root.minsize(650, 430)
         self.root.protocol("WM_DELETE_WINDOW", self.close)
-        panel = ttk.Frame(self.root, padding=14)
-        panel.pack(fill="both", expand=True)
-        panel.columnconfigure((0, 1), weight=1, uniform="transcripts")
-        panel.rowconfigure(3, weight=3)
-        panel.rowconfigure(4, weight=2)
+        header = ttk.Frame(self.root, padding=(14, 12, 14, 0))
+        header.pack(fill="x")
+        selector = ttk.Frame(header)
+        selector.pack(fill="x", pady=(0, 6))
+        ttk.Label(selector, text="模式").pack(side="left", padx=(0, 6))
+        modes = ttk.Combobox(selector, textvariable=self.mode, state="readonly", width=20,
+                             values=(CONTROL_MODE, CONSOLE_MODE))
+        modes.pack(side="left")
+        modes.bind("<<ComboboxSelected>>", self.change_mode)
+        self.profile_button = ttk.Button(selector, text="性能 Profile", command=self.open_profile)
+        self.profile_button.pack(side="right")
 
-        settings = ttk.Frame(panel)
-        settings.grid(row=0, column=0, columnspan=2, sticky="ew")
-        ttk.Label(settings, text="PTY 端口").pack(side="left")
+        settings = ttk.Frame(header)
+        settings.pack(fill="x")
+        ttk.Label(settings, text="串口").pack(side="left")
         ttk.Entry(settings, textvariable=self.port, width=24).pack(side="left", padx=(6, 12))
         ttk.Label(settings, text="波特率").pack(side="left")
         ttk.Entry(settings, textvariable=self.baud, width=8).pack(side="left", padx=(6, 12))
@@ -273,8 +301,15 @@ class ControlWindow:
         self.connect_button.pack(side="left")
         self.disconnect_button = ttk.Button(settings, text="断开", command=self.disconnect)
         self.disconnect_button.pack(side="left", padx=4)
-        if self.mock_binary:
-            ttk.Label(settings, text="留空启动本地 mock").pack(side="left", padx=6)
+        ttk.Label(header, textvariable=self.mode_hint).pack(anchor="w", pady=(5, 0))
+        ttk.Label(header, textvariable=self.settings_error, wraplength=590).pack(anchor="w")
+
+        body = ttk.Frame(self.root, padding=(14, 4, 14, 12))
+        body.pack(fill="both", expand=True)
+        panel = self.control_panel = ttk.Frame(body)
+        panel.columnconfigure((0, 1), weight=1, uniform="transcripts")
+        panel.rowconfigure(3, weight=3)
+        panel.rowconfigure(4, weight=2)
 
         controls = ttk.Frame(panel)
         controls.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(10, 2))
@@ -303,10 +338,35 @@ class ControlWindow:
         self.save_button.pack(side="left")
         self.retry_button = ttk.Button(actions, text="重试总结", command=self.retry)
         self.retry_button.pack(side="left", padx=6)
-        self.profile_button = ttk.Button(actions, text="性能 Profile", command=self.open_profile)
-        self.profile_button.pack(side="right")
         ttk.Label(panel, textvariable=self.error_text, wraplength=780, justify="left").grid(
             row=6, column=0, columnspan=2, sticky="w", pady=(5, 0))
+        self.console = ConsolePanel(body, self._send_console, summarize)
+        self._show_mode()
+
+    def _show_mode(self):
+        if self._active_mode == CONSOLE_MODE:
+            self.control_panel.pack_forget()
+            self.console.frame.pack(fill="both", expand=True)
+            self.mode_hint.set("填写 Linux 设备路径，例如 /dev/ttyUSB0。仅在点击发送或按回车时写入。")
+        else:
+            self.console.frame.pack_forget()
+            self.control_panel.pack(fill="both", expand=True)
+            self.mode_hint.set("填写 Linux PTY（/dev/pts/N）"
+                               + ("，留空启动本地 mock。" if self.mock_binary else "。"))
+
+    def change_mode(self, _event=None):
+        mode = self.mode.get()
+        if mode == self._active_mode or mode not in self._settings:
+            return
+        self.disconnect()
+        self._settings[self._active_mode] = (self.port.get(), self.baud.get())
+        self._active_mode = mode
+        port, baud = self._settings[mode]
+        self.port.set(port)
+        self.baud.set(baud)
+        self.settings_error.set("")
+        self._show_mode()
+        self._render_connection()
 
     @staticmethod
     def _output(parent, label, row, column, columnspan=1):
@@ -330,31 +390,59 @@ class ControlWindow:
         view.configure(state="disabled")
 
     def connect(self):
-        if self.connection and not self.connection.stopped.is_set():
+        if self.connection is not None:
             return
         try:
-            baud = int(self.baud.get())
-            if baud != 115200:
-                raise ValueError("当前阶段 B 配置固定为 115200。")
+            try:
+                baud = int(self.baud.get())
+            except ValueError:
+                raise ValueError("请输入正整数波特率。") from None
+            if baud <= 0:
+                raise ValueError("请输入正整数波特率。")
             path = self.port.get().strip()
-            if not path and not self.mock_binary:
-                raise ValueError("请输入 Linux PTY，或启动时指定 --mock-binary。")
-            if path:
-                endpoint = lambda: open_pty_console(path, baud)
+            if self._active_mode == CONSOLE_MODE:
+                if not path:
+                    raise ValueError("请输入 Linux 串口设备路径。")
+                self.console.reset()
+                self.connection = SerialConnection(lambda: open_console(path, baud), raw=True)
             else:
-                mock_binary = self.mock_binary
-                endpoint = lambda: mock_endpoint(mock_binary)
-            self.model.connect()
-            self.connection = SerialConnection(endpoint)
+                if baud != 115200:
+                    raise ValueError("ASR 控制模式的波特率固定为 115200。")
+                if not path and not self.mock_binary:
+                    raise ValueError("请输入 Linux PTY，或启动时指定 --mock-binary。")
+                if path:
+                    endpoint = lambda: open_pty_console(path, baud)
+                else:
+                    mock_binary = self.mock_binary
+                    endpoint = lambda: mock_endpoint(mock_binary)
+                self.model.connect()
+                self.connection = SerialConnection(endpoint)
+            self.settings_error.set("")
+            self._closing = False
         except ValueError as exc:
-            self.model.error = str(exc)
+            self.settings_error.set(str(exc))
+        self._render_connection()
 
     def disconnect(self):
-        if self.connection:
+        if self.connection is not None and not self._closing:
+            self._closing = True
             self.connection.close()
-        self.model.disconnect()
+            self.connection.drop_queued_command()
+            if self._active_mode == CONSOLE_MODE:
+                self.console.end()
+            else:
+                self.model.disconnect()
+        self._render_connection()
+
+    def _send_console(self, data):
+        if (self._active_mode != CONSOLE_MODE or self.connection is None or
+                not self.connection.ready.is_set()):
+            raise OSError("请先连接 Linux 串口。")
+        self.connection.send(data)
 
     def _send(self, build):
+        if self._active_mode != CONTROL_MODE:
+            return
         try:
             if not self.connection:
                 raise OSError("请先连接串口。")
@@ -381,11 +469,13 @@ class ControlWindow:
 
     def open_profile(self):
         if self.profile_window is None:
-            self.profile_window = ProfileWindow(self.root, lambda: self.model.profile,
-                                                self._profile_closed)
+            self.profile_window = ProfileWindow(self.root, self._current_profile, self._profile_closed)
         else:
             self.profile_window.window.lift()
         return self.profile_window
+
+    def _current_profile(self):
+        return self.model.profile if self._active_mode == CONTROL_MODE else None
 
     def _profile_closed(self):
         self.profile_window = None
@@ -405,24 +495,31 @@ class ControlWindow:
         pending = self.model.pending
         self.model.poll(monotonic())
         connection = self.connection
-        if connection:
-            if connection.overflow.is_set():
-                self.model.disconnect("串口接收队列溢出，请重新连接。")
-                connection.overflow.clear()
-            for _ in range(32):
-                try:
-                    frame = connection.incoming.get_nowait()
-                except Empty:
-                    break
-                job = self.model.receive(frame)
-                self._sync_final()
-                if job:
-                    self._start_summary(job)
-            if pending and self.model.phase in ("UNKNOWN", "UNCONFIRMED", "DISCONNECTED"):
-                connection.drop_queued_command()
-            if connection.stopped.is_set():
-                if connection.error:
-                    self.model.disconnect(connection.error)
+        if connection is not None:
+            if not self._closing and not connection.overflow.is_set():
+                for _ in range(32):
+                    try:
+                        frame = connection.incoming.get_nowait()
+                    except Empty:
+                        break
+                    if self._active_mode == CONSOLE_MODE:
+                        self.console.receive(frame)
+                    else:
+                        job = self.model.receive(frame)
+                        self._sync_final()
+                        if job:
+                            self._start_summary(job)
+                if pending and self.model.phase in ("UNKNOWN", "UNCONFIRMED"):
+                    connection.drop_queued_command()
+            if connection.stopped.is_set() and (self._closing or connection.overflow.is_set() or
+                                                connection.incoming.empty()):
+                error = "串口接收队列溢出，请重新连接。" if connection.overflow.is_set() else connection.error
+                if error and not self._closing:
+                    self.settings_error.set(error)
+                    if self._active_mode == CONSOLE_MODE:
+                        self.console.end()
+                    else:
+                        self.model.disconnect(error)
                 self.connection = None
         task = self.summaries.poll()
         if task:
@@ -441,6 +538,7 @@ class ControlWindow:
                 self._save_note = note
             self._saved = None
         self._render()
+        self._render_connection()
         self._timer = self.root.after(40, self._tick)
 
     def _sync_final(self):
@@ -477,8 +575,6 @@ class ControlWindow:
         self.final_view.master.configure(text=final_label)
         self._show(self.summary_view, self._summary_display)
         for button, enabled in (
-            (self.connect_button, self.connection is None),
-            (self.disconnect_button, self.connection is not None and model.phase != "DISCONNECTED"),
             (self.confirm_button, model.phase == "UNCONFIRMED"),
             (self.start_button, model.can_command("start") and bool(model.profiles)),
             (self.stop_button, model.can_command("stop")),
@@ -488,6 +584,21 @@ class ControlWindow:
         ):
             button.configure(state="normal" if enabled else "disabled")
 
+    def _render_connection(self):
+        connection = self.connection
+        active = connection is not None and not connection.closed.is_set()
+        self.connect_button.configure(state="normal" if connection is None else "disabled")
+        self.disconnect_button.configure(state="normal" if active else "disabled")
+        if self._active_mode == CONSOLE_MODE:
+            connected = active and connection.ready.is_set()
+            if connection is None:
+                self.console.link.set("未连接")
+            elif not active:
+                self.console.link.set("正在断开…")
+            else:
+                self.console.link.set("已连接" if connected else "正在打开串口…")
+            self.console.render(connected)
+
     def close(self):
         if self._timer is not None:
             self.root.after_cancel(self._timer)
@@ -496,6 +607,7 @@ class ControlWindow:
             self.connection = None
         if self.profile_window:
             self.profile_window.close()
+        self.console.close()
         self.summaries.close()
         self._save_executor.shutdown(wait=False, cancel_futures=True)
         self.root.destroy()

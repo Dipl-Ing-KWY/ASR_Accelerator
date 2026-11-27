@@ -229,6 +229,15 @@ def open_console(port: str, baud: int):
     return connection
 
 
+def manual_command(text: str) -> bytes:
+    if not text or any(not ch.isprintable() for ch in text):
+        raise ValueError("provide one explicit printable terminal command")
+    data = text.encode("utf-8") + b"\r"
+    if len(data) > 1024:
+        raise ValueError("manual terminal command exceeds 1 KiB")
+    return data
+
+
 def _print_notices(notices) -> None:
     for notice in notices:
         print(notice, flush=True)
@@ -309,12 +318,7 @@ class ConsoleDemo:
                 self.show_completed_tasks()
                 if self._manual_write is not None:
                     raise ValueError("another manual terminal write is still pending")
-                if not argument or any(not ch.isprintable() for ch in argument):
-                    raise ValueError("provide one explicit printable terminal command")
-                data = argument.encode("utf-8") + b"\r"
-                if len(data) > 1024:
-                    raise ValueError("manual terminal command exceeds 1 KiB")
-                self._manual_write = self._writer.submit(self._send_manual, data)
+                self._manual_write = self._writer.submit(self._send_manual, manual_command(argument))
             elif action == ":save" and self.run and argument:
                 self.run.save_final(Path(argument))
                 print(f"Saved final to {display_text(argument)}", flush=True)
@@ -359,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--port", help="serial port, for example COM3 or /dev/ttyUSB0")
     source.add_argument("--input", type=Path, help="replay one captured JSONL/console stream")
-    source.add_argument("--control-ui", action="store_true", help="open the Phase B Linux PTY control window")
+    source.add_argument("--control-ui", action="store_true", help="open the Linux serial console and PTY control window")
     parser.add_argument("--baud", type=int, default=115200)
     parser.add_argument("--save", type=Path, help="save the final from --input to a new UTF-8 file")
     parser.add_argument("--mock-binary", type=Path, help="launch this local mock from the control window")
@@ -379,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 from serial_gui import launch
             except ModuleNotFoundError as exc:
-                raise RuntimeError("the Phase B window requires Python Tkinter") from exc
+                raise RuntimeError("the serial window requires Python Tkinter") from exc
             launch(args.mock_binary, args.baud)
         elif args.input is not None:
             demo = ConsoleDemo()

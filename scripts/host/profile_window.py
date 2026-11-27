@@ -5,7 +5,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, ttk
 
-from serial_profile import load_profile
+from serial_profile import Report, load_profile
 
 
 MAX_VISIBLE_ROWS = 300
@@ -115,17 +115,18 @@ class ProfileWindow:
             self.import_button.configure(state="normal")
         if self._live:
             profile = self._current_profile()
-            key = profile, profile.revision
+            key = profile, profile.revision if profile else 0
             if key != self._live_key:
                 self._live_key = key
-                self._show(profile.report())
+                self._show(profile.report() if profile else Report("Linux 串口调试", ()))
         self._timer = self.window.after(200, self._update)
 
     def _show(self, report, reset_group=False):
         self._report = report
         self.source.set(report.source)
         if self._live:
-            self.detail.set("PC 计时包含串口与界面调度。可查看当前连接每项最近 128 次观测。")
+            self.detail.set("可导入板端诊断日志、基准 JSONL 或 ORT trace。" if self._live_key[0] is None
+                            else "PC 计时包含串口与界面调度。可查看当前连接每项最近 128 次观测。")
         elif report.rtf is not None:
             self.detail.set(f"RTF {report.rtf:.3f} · 音频 {report.audio_ns / 1e9:.3f} s · "
                             f"服务 {report.service_ns / 1e9:.3f} s · 跳过 {report.ignored} 条")
@@ -160,7 +161,8 @@ class ProfileWindow:
         if rows:
             self.notice.set(f"显示 {min(len(rows), MAX_VISIBLE_ROWS)}/{len(rows)} 项。点击表头排序。")
         elif self._live and not self._report.rows:
-            self.notice.set("完成一次查询或录音后即可看到 PC 计时。")
+            self.notice.set("实时命令计时适用于 ASR 控制模式。" if self._live_key and self._live_key[0] is None
+                            else "完成一次查询或录音后即可看到 PC 计时。")
         else:
             self.notice.set("当前筛选无匹配项。")
 
