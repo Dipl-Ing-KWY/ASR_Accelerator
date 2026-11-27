@@ -45,3 +45,23 @@ SERIAL_MOCK_BIN=build/tests/serial-mock/serial_app \
 `status` 回复保留最近完成一轮的 outcome。`state` 事件的 outcome 归该事件的 session，`RUNNING` 和 `DRAINING` 的 outcome 为 null。
 
 真实 UART 的应用模式以目标设备的独占与回退试验为准。当前物理串口继续使用阶段 A，实机交接见 [Issue #12](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12)。
+
+## 阶段 B PC 控制窗口
+
+在有图形桌面的 Linux 主机使用支持系统字体的 Python Tkinter，并安装中文字体（例如 Noto Sans CJK SC）。使用已构建的 mock，并在窗口里留空 PTY 端口，点击「连接」启动本地有限源。
+
+```sh
+python3 scripts/host/serial_app.py --control-ui \
+  --mock-binary build/tests/serial-mock/serial_app
+```
+
+收到实例后，点击「确认实例并查询」。仅在状态同步且设备 READY 时启用「开始」。运行中可用「结束本轮」请求自然收尾，窗口显示待停和处理进度。断开、异常帧或命令超时后，界面禁用控制并要求按提示重新确认；先前未确认的定稿无法通过状态查询补回。
+
+实时转录只显示最新快照，定稿标注实例和会话。收到当前会话的完整非空定稿及成功终态后，后台运行本地总结 stub；失败可重试。使用「保存定稿」选择新的 UTF-8 文件。界面只支持固定 115200 的 Linux PTY，实机控制以 P8-S04 为准。
+
+在配置好的图形桌面或 Xvfb 上复跑窗口联调：
+
+```sh
+SERIAL_MOCK_BIN=build/tests/serial-mock/serial_app \
+  python3 -m unittest discover -v -s tests/end_to_end/serial_app -p test_control_gui.py
+```

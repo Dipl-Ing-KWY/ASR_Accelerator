@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Receive one ASR console demonstration over UART or from a JSONL capture."""
+"""Receive an ASR console demonstration or control the Linux PTY prototype."""
 
 from __future__ import annotations
 
@@ -359,17 +359,29 @@ def main(argv: list[str] | None = None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--port", help="serial port, for example COM3 or /dev/ttyUSB0")
     source.add_argument("--input", type=Path, help="replay one captured JSONL/console stream")
+    source.add_argument("--control-ui", action="store_true", help="open the Phase B Linux PTY control window")
     parser.add_argument("--baud", type=int, default=115200)
     parser.add_argument("--save", type=Path, help="save the final from --input to a new UTF-8 file")
+    parser.add_argument("--mock-binary", type=Path, help="launch this local mock from the control window")
     args = parser.parse_args(argv)
-    if args.port and args.save:
+    if args.input is None and args.save:
         parser.error("--save requires --input; use :save with a live UART")
+    if args.mock_binary is not None and not args.control_ui:
+        parser.error("--mock-binary requires --control-ui")
     if args.baud <= 0:
         parser.error("--baud must be positive")
 
     demo = None
     try:
-        if args.input is not None:
+        if args.control_ui:
+            if not sys.platform.startswith("linux"):
+                raise RuntimeError("Phase B control currently requires a Linux PTY")
+            try:
+                from serial_gui import launch
+            except ModuleNotFoundError as exc:
+                raise RuntimeError("the Phase B window requires Python Tkinter") from exc
+            launch(args.mock_binary, args.baud)
+        elif args.input is not None:
             demo = ConsoleDemo()
             demo.arm()
             with args.input.open("rb") as captured:

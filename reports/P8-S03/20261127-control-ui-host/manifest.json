@@ -1,0 +1,39 @@
+{
+  "task": "P8-S03",
+  "base_commit": "92be0e36de7c1e02dd8affffa506a79b107868d8",
+  "spec_version": "0.1",
+  "phase": "serial_control_v1",
+  "deployable": false,
+  "results": {
+    "T-SER-03_host_and_gui": "PASS",
+    "T-SER-05_host_and_gui": "PASS",
+    "pty_gui_cli_launch": "PASS",
+    "target_uart_and_real_mic": "NOT_RUN",
+    "real_summary_model": "NOT_RUN"
+  },
+  "counts": {
+    "host_tests": 14,
+    "pty_and_gui_tests": 10
+  },
+  "input_sha256": {
+    "docs/spec/09A_PS_SERIAL_PROTOTYPE.md": "cc2166812fd70c8eeabb92d5b64ac2f0713fdf19c018c90f6addba7f607e30e5",
+    "docs/verification/SERIAL_PROTOTYPE.md": "5bb3134f0ac3b7f44df18c60a83abf583b88751b6fddffb70536764d573f37b2",
+    "ps/app/serial/serial_app.cc": "c01b5eddc0a4833675b71d13e84b58a97fdf4702599c694095b688d3d71376cd",
+    "ps/app/serial/serial_transport.cc": "f9184954bf556b830d160a36dc0cec9a1218dd651cf471ee7e32147dcaf34c26",
+    "scripts/host/requirements-serial.txt": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9",
+    "scripts/host/serial_app.py": "fcbddab43693bb2acf0fb6ef68900e3fafb99f770c3fd1e16ca4b329a5a43be0",
+    "scripts/host/serial_control.py": "4271deaca0185d348c9d6e5e8e2d22d2da0a028486b99d32683ce770c6a5b74e",
+    "scripts/host/serial_gui.py": "9034b40448cd72c8b5ecd1a625efbd5f6126f9330ea1abcf66389afac3ddd1e8",
+    "tests/end_to_end/serial_app/test_control_gui.py": "ee4f05b697c7498ba06cb50c8ef9e3724a91483efc926d7e1dab21803d446758",
+    "tests/end_to_end/serial_app/test_mock_pty.py": "b672884fa0ffdf1dad9cc458394fcaa76ce79b23c15f65be399168f4ba9cfd3a",
+    "tests/ps_only/serial_app/test_console_demo.py": "b7a02b8da13e8ba033116ae36e2143b886823f0f4a1dbe4749eb90e0e31e84ae",
+    "tests/ps_only/serial_app/test_control_session.py": "b0af6d3651521aceb84721355e2b37aff6d88efd11fae612487568bd4af9892e"
+  },
+  "mock_binary_sha256": "43fc1ba24cd9bbcd547ec3756b432ffbfc12621c68d9dfe87ae93b3ef48df98d",
+  "log_sha256": {
+    "cli-final.log": "1e9f67f5deb5a84bc3b2904587824ae88b2ec7203b0cb8746006bd08324ea347",
+    "host-final.log": "d86a416866c9acfbd330c95569d57a2c0f7d755ab31a7af4c6e747df8071486f",
+    "pty-gui-final.log": "5945f6d60d3db396440504c2e6fb842ede7c744b8517b0f51f92299086b32566"
+  },
+  "issue": "https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12"
+}
