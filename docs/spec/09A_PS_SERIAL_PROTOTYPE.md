@@ -131,3 +131,9 @@ final 不得截短或降格为 partial；最终消息超 16 KiB 时该轮传输�
 - [Linux Serial Console](https://docs.kernel.org/admin-guide/serial-console.html)：console 输出和登录进程是独立配置项。
 - [pySerial API](https://pyserial.readthedocs.io/en/latest/pyserial_api.html)及[读取说明](https://pyserial.readthedocs.io/en/latest/shortintro.html)：超时、读写和 RTS/DTR。
 - 已有 Issue [#1](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/1)、[#2](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/2)、[#3](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/3)、[#4](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/4)继续按原任务处理；串口方案不关闭底层问题。
+
+## 10. 中文 TTS 的显式协议扩展（2026-11-27）
+
+需要板端播报时，使用 [M9B 模式与 voice_serial_v2](09B_SPEECH_MODE_CONTROL.md#7-串口-voice_serial_v2-扩展) 和 [P9 增量计划](../TTS_DEVELOPMENT_PLAN.md)。本文件的 console_demo/serial_control_v1、三命令、请求中不接收模型文本及停止语义保持原义；v1 不自动接受 speak。v2 的有限 TTS 文本字段只在已完成 UART 独占、选定对应 profile 后启用，不发送给控制台 shell，也不接入 ASR 的二进制音频 stdin。
+
+后续实现复用既有串口应用/上位机，显式绑定 wire 版本与 capability；受理回复与播报终态分开，使取消和查询可以继续提交。TTS 相关实现、协议和真串口结果由 P9-T06/07 单列，不把原 v1/PTY 结果当作 TTS 闭环已通过。

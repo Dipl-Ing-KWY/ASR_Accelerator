@@ -160,3 +160,37 @@ ADR-001/003/004/005/006 保留用户确认的架构事实。ADR-002 的原模型
 | ADR-034 / 用户优先级与 Proposed | 先用 PS Linux UART/JSONL 做单板单 PC 原型，PC 显示/保存/总结；不新写 PL 串口或网络栈 | P8-S01～S04，M09S，T-SER；实际串口端到端 NOT_RUN |
 | ADR-035 / Proposed | 阶段 A 人工启动、被动接收与人工确认；阶段 B 必须隔离 getty/shell/kernel console 后启用简单控制 | 复用 COM3/ttyPS0 的已有记录，不假设第二 UART；端口移交/回退由 P8-S04 取证 |
 | ADR-036 / Proposed | 省略板端数据库/ACK/自动补传，允许断线结果未知；有限会话安全完成，真实 final 才总结 | 不隐式降级原网络合同；沿用 Issue #2 的安全停止边界，无自动重启采集 |
+
+
+## 14. 中文 TTS 与半双工模式（2026-11-27）
+
+本节为用户要求的 TTS 增量设计，输入快照 `f85812f81337460b5f8e29cd6d286bb9e441e294`。完整任务入口为 [TTS 开发计划](../TTS_DEVELOPMENT_PLAN.md)，行为权威为 [M9B](../spec/09B_SPEECH_MODE_CONTROL.md)、[M10](../spec/10_TTS_RUNTIME.md)、[M11](../spec/11_AUDIO_PLAYBACK.md) 和公共合同新增 M00-*301/302。这里的 Proposed/Fixed 是设计约束状态，所有新增实现与运行验收仍为 NOT_RUN；不据此关闭原 ASR Gate 或 Issue。
+
+| 决策 | 选择及理由 | 代价、范围与证据要求 |
+|---|---|---|
+| ADR-037 / 用户需求与 Proposed Contract | ASR 模型保持当前固定 Zipformer；新增小型中文 VITS，复用 sherpa-onnx v1.12.40 / ORT 1.24.4 CPU EP。AISHELL3 low 与 huayan x_low 同条件探索，T02 选 1 个 | 不增加通用模型切换框架或 TTS PL 算子；实际 ARM32 构建、中文前端、资产 hash 与可用性须 T01/02 证明，模型文件大小不代表峰值 RAM |
+| ADR-038 / Fixed 架构合同 | 模型驻留与执行权分开。优先验证双驻留串行，内存不足再显式评估单驻留串行；初始化/预热/推理同样互斥 | 双驻留增加内存，单驻留增加加载/恢复等待。BOOT 使用独立生命周期许可；请求期模式许可直到模型与输出分别安全。T02/05/07 记录内存、区间和切换事实 |
+| ADR-039 / Fixed 所有权 | 普通模型/PCM 用普通内存；实际 TX period 由 M5 管 coherent DMA lease。M11 管转换与播放，M1 既有 owner 管共享 Codec/时钟 | 不能把 malloc/ORT 地址当 DMA 地址，不能将 MM2S 完成当作 I²S 最后一帧发送。T03 先冻结真实 provider、格式、UAPI 与停止/复位边界，再 T04 实现 |
+| ADR-040 / Fixed 首版时序 | 有限 ASR 自然结束后播报；全请求前端预检，每短句完整生成后播放，非末片取得实际发送 ACK 后再生成下一片。M9 适配器唯一发播放 EOF | 保留句间等待，取消不能中断当前 ORT Run。恢复前分别证明 model_safe/output_safe；已授权 owner 必须真实静止，NOT_STARTED 只能由 M9 原子证明。T05/07 验证取消/迟到结果/末帧/guard |
+| ADR-041 / Proposed wire v2 | 在既有串口基础上显式选择 voice_serial_v2；新增 speak/cancel_tts，受理 reply 与业务终态分开，板内传 PCM | 保留 v1；无自动重发/重连开麦。真 UART 先满足 Issue #12 的独占/回退证据；T06/07 记录 wire fixture、队列、未知结果及真实链路 |
+
+### 14.1 TTS 开放参数唯一登记
+
+下表是 TBD-TTS-* 的唯一关闭状态记录；计划与模块只引用。当前全部 OPEN，不能以文档审查、公开模型说明或 host/mock 成功关闭板级项。允许按子项记录证据，不阻塞不依赖该子项的 PC/仿真工作。正式生产参数变更必须更新 profile、版本及关联测试，不在失败后放宽阈值。
+
+| ID / 状态 | 必须冻结的事实 | owner / 任务 | 关闭所需原始证据 | 阻塞范围 |
+|---|---|---|---|---|
+| TBD-TTS-01 / OPEN | 模型/前端必需文件、来源 revision、每文件 SHA-256、许可、speaker/speed、实际 token 预检与中文规范化策略 | M10；P9-T01/02 | 固定下载清单与校验、可复跑 PC 输出、前端 token/负例、人工预标读音与两个候选选型报告 | TTS-G0 的来源与前端子项；生产模型/输入域冻结；不阻塞独立 WAV 播放 |
+| TBD-TTS-02 / OPEN | ARM32 ABI/依赖、1/2 线程表现、两模型静止驻留/销毁后回收、整机工作集及内存余量 | M10/M4/性能；P9-T02/05/07 | 工具链/rootfs/库身份、真实 A9 日志、RSS/PSS/最低 MemAvailable/ORT arena/CMA 分类账本、互斥区间与冷/热加载数据 | TTS-G1 与对应驻留策略；host 状态机可先做 |
+| TBD-TTS-03 / OPEN | ES8388 DAC/模拟输出路由、主从/clock、I²S 引脚与 slot、PCM packing、实际帧末观测、共享配置序列 | M1/M11/板级；P9-T03/04 | 板 rev 原理图/XDC 核对、冻结配置/寄存器、MCLK/BCLK/LRCK 与 I²S/模拟输出独立测量、原采集回归 | 真实播放格式及 TTS-G2；合成 profile 可用于 host/RTL |
+| TBD-TTS-04 / OPEN | 音频 MM2S 及 Linux provider、HP/DT/IRQ/reset、TX pool/lease、32-bit UAPI、停止与回调同步及末帧握手 | M5/M11/集成；P9-T03/04 | BD/XSA/DT/IP/provider 身份、精确接口评审、lease/读界限/回调轨迹、独立串行帧观测、异常/复位范围及首个恢复事务 | 真实输出资源安全与模式恢复；不能借用采集 S2MM 成功推定 |
+| TBD-TTS-05 / OPEN | 阶段期限、prebuffer/句间策略、消响 guard、读音/首声/恢复/RTF、内存/长稳/欠载门槛 | 系统/验证，M9B/M10/M11；P9-T02/03/07 | 探索数据后在正式测试前冻结验收 profile，再提交原始分布/循环/帧数/声学记录；阈值有理由且不能事后放宽 | 对应安全、体验与长稳子项；明确功能 Gate 与性能 Gate 分开 |
+| TBD-TTS-06 / OPEN | wire v2 精确 fixture、应用 ARM32 依赖、版本迁移、UART 独占与回退 | M9/PC/板级；P9-T06/07 | 固定协议正负例、PTY 与真 UART 分层结果、端口/console 配置和可复现恢复证据 | 自动串口播报签核；本地控制/固定 WAV 可先行 |
+
+### 14.2 既有风险继承与变更纪律
+
+TTS 新增参数与部署证据缺口统一跟踪于 [Issue #14](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/14)，关闭判据对应 TBD-TTS-01～06 与分层 TTS-Gate。
+
+相关未决问题继续引用 [#1 CMA](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/1)、[#2 即时停采](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/2)、[#3 加速 DMA 恢复](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/3)、[#4 持续采集](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/4)、[#10 overlay 生命周期](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/10)、[#12 UART 独占](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12)。本增量采用有限窗口、固定联合镜像、单 owner 和分层 Gate 控制范围；没有产生这些问题已解决的新证据。
+
+禁止把内存直接映射、普通 flush/invalidate、线程退出或等待截止当作设备停止与 DMA 可回收的证据。音频实际流与 DMA 生命周期继续遵从 M5 及 Linux DMA API；通用机制来源见 [DMA API](https://docs.kernel.org/core-api/dma-api.html) 和 [DMAEngine client](https://docs.kernel.org/driver-api/dmaengine/client.html)，目标 provider 行为仍须按固定版本实证。来源和接口具体论据在 M10/M11 内链接，不新增未经读取的寄存器地址、时序值或部署保证。

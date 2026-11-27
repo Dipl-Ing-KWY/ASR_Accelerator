@@ -11,6 +11,7 @@
 3. 按[开发计划](docs/AGENT_DEVELOPMENT_PLAN.md)的任务依赖工作，以[测试计划](docs/verification/TEST_PLAN.md)和[需求追踪](docs/verification/REQUIREMENTS_TRACEABILITY.md)交接。
 4. 开发约定见 [AGENTS.md](AGENTS.md)；未决模型、参数和板级证据见 [ADR / TBD](docs/decisions/ARCHITECTURE_DECISIONS.md)。
 5. PS 上层应用当前优先读取 [M9 串口上位机原型](docs/spec/09A_PS_SERIAL_PROTOTYPE.md)：先复用现有串口接收转录并在 PC 总结，再加入串口独占后的简单控制；P8-S01～S04 / T-SER-01～06 为当前任务与验收。[原网口方案](docs/spec/09_PS_APPLICATION_SERVICE.md)及 P8-001～008 保留为后续扩展，不要求先做 HTTP/WS、SQLite 或可靠补传。当前仅完成规格，应用实现与板测待执行。
+6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。当前为设计交付，TTS 实现、模型选型、播放与切换板测均未执行；先做来源/PC 基线与可并行的播放合同，不把待测参数当成部署值。
 
 ## 目录入口
 

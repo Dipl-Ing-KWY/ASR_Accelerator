@@ -4,6 +4,8 @@
 
 导航：[项目入口](../README.md) · [开发计划](AGENT_DEVELOPMENT_PLAN.md) · [子模块实现规格](spec/implementation/00_IMPLEMENTATION_INDEX.md) · [需求追踪](verification/REQUIREMENTS_TRACEABILITY.md)
 
+2026-11-27 文档增量：新增 [P9 中文 TTS 计划](TTS_DEVELOPMENT_PLAN.md)、[M9 模式控制](spec/09B_SPEECH_MODE_CONTROL.md)、[M10 TTS](spec/10_TTS_RUNTIME.md)、[M11 播放](spec/11_AUDIO_PLAYBACK.md)。§8 登记计划源码归属；这些目标文件/目录按后续任务创建，本轮只创建设计文档。
+
 ## 1. 目录权威与边界
 
 本文负责目录、文件归属和产物流向；公共接口与模块规格继续负责行为、时序和验收，不在目录说明中重定义。沿用原计划 `ps/`、`pl/`、`model/`、`scripts/` 名称。既有 M1–M8 的 53 个 S 单元保持原归属；2026-11-26 新增 M9 的 8 个计划单元和 P8 上层应用任务，见 §3.9。
@@ -310,3 +312,22 @@ M9.S01 配置/启动，S02 会话，S03 RuntimeBridge，S04 结果分发/codec�
 4. 在 `reports/<task_id>/<run_id>/` 留存实际证据，交付源码/profile/工具/输入的身份；按任务完成判据报告。
 
 P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P0-001 环境/工具链/资料审计、依赖版本清单和 P0-003 可执行入口仍待完成；P0-002 整项及 G0～G5 不因此通过。本次没有源码/模型/驱动/RTL 实现、综合或板测，所有相关性能/资源实测值保持 TBD。
+
+## 8. P9 TTS 增量的计划位置（2026-11-27）
+
+[增量计划 §7](TTS_DEVELOPMENT_PLAN.md#7-文件归属与集成规则) 与三份规格给出具体任务归属。下表均为未来实现位置，本轮未创建空源码。
+
+| 模块 / 单元 | 计划位置 | 所有权与交接 |
+|---|---|---|
+| M10.S01～S05 | `ps/app/tts/`；`scripts/model_preparation/freeze_tts_sources.py`；`scripts/benchmark/benchmark_tts.py` | 来源/profile、前端、引擎、worker、PCM与统计；固定一个 TTS，不更换 ASR manifest |
+| M9.V01/V02 | `ps/app/voice/`，协作现有 `ps/app/runtime/` | 模式/计算许可和 ASR bridge；M4 owner 操作 stream |
+| M9.V03 | 既有 `ps/app/serial/`、`scripts/host/serial_app.py` | 同一应用的 v2 扩展；不另建重复串口栈 |
+| M11.S01～S03 | 既有 `ps/app/audio/` 中具名新增播放文件 | profile/数值/队列；共享 Codec owner 与采集侧协调 |
+| M11.S04 / M5 | `ps/pl_hal/`、`ps/driver/`、`ps/include/` | TX DMA 适配、coherent lease/UAPI；M5 单一写入者 |
+| M11.S05 | `pl/rtl/audio/`、`pl/tb/audio/` | AXIS/FIFO/I²S TX 与独立 monitor |
+| M11.S06 / 集成 | 既有 BD/DT/XDC/profile 和板测入口 | 同一匹配镜像；先固定 WAV，再真实 TTS/采集切换 |
+| M9.V04 / 验证 | `tests/ps_only/tts/`、`tests/ps_only/voice/`、`tests/end_to_end/voice/`，已有音频/DMA验证目录 | 独立数值与事件 oracle，host/RTL/ARM/Board 分层 |
+| 模型配置 | `model/metadata/tts/`、`configs/runtime/tts/` | schema/manifest/小型配置可入 Git；大权重按原规则 |
+| 运行证据 | `reports/P9-Txx/<run_id>/` | 命令、版本/hash、原始结果、指标与未决项 |
+
+`docs/spec/09B_SPEECH_MODE_CONTROL.md`、`10_TTS_RUNTIME.md`、`11_AUDIO_PLAYBACK.md` 为行为权威，`docs/TTS_DEVELOPMENT_PLAN.md` 为任务入口。跨模块公共头、BD/DT/XDC 和 codec 配置仍由单一整合者合入；不以增加新模块为由复制共享类型或绕过原 M4/M5 所有权。

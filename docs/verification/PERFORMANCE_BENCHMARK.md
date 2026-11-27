@@ -156,3 +156,24 @@ F/D/M指标与Fixed/Proposed/TBD配置状态不同：F中的“0错误”是判�
 P1-002 给出 Windows x64 上原模型的探索性 CPU 基线。固定 FLEURS 子集的 8 条语音共 105.22 秒，单线程 sherpa-onnx 完成波形提交、特征、解码和尾处理的两次 RTF 分别为 0.0441、0.0517，CER 均为 19.27%（58/301）。建模、WAV 读取和下载均在计时之外，分母不含尾补。独立 ORT `EXTENDED` CPU EP profile 记录了实际 Fbank 到原模型的 34,074 次节点调用。[PC 指标和节点调用记录](../../reports/P1-002/20261118-pc-asr-final/summary.md)
 
 P1-004 使用同一批 FLEURS 波形在领航者 ARM32 Linux 探索 B1。每档测两遍，单线程和双线程 RTF 分别为 2.0455 和 1.4101，峰值 RSS 分别为 83,708 KiB 和 84,508 KiB。每档 CER 均为 19.27%，且逐句文本与 PC 一致。另以固定 `0.wav` 采集实际 ARM32 会话的逐节点调用和耗时。完整 DMA 和 PL 配对性能由后续任务测量。[板上基线与节点 trace](../../reports/P1-004/20261122-navigator-b1/summary.md)
+
+## 10. 中文 TTS 与切换测量（2026-11-27）
+
+适用 [P9 计划](../TTS_DEVELOPMENT_PLAN.md)、M09V-NUM-003、M10-NUM-002 和 M11 指标。全部新增测量 NOT_RUN；功能完成和体验/实时目标分别判断。保持原 ASR B1/B2/B3 和全链 2× 的分母，暂停采集/播放等待不记为 ASR 加速收益。
+
+| 指标 | 边界 / 计算 / 记录要求 |
+|---|---|
+| cold init | 引擎创建开始到 profile 校验/准备完成；单列文件读取、前端、session 与预热，不能混入 warm generate |
+| 生成 RTF | 有效请求各段生成耗时之和 / 对应 native 生成音频时长之和；注明是否含前端/复制，另列纯 Run；初始化和播放/句间等待单列 |
+| 首段 PCM | 首段合成进入到完整拥有的 PCM 可交付；VITS callback 不自动代表帧级实时输出 |
+| 请求到数字首帧 | first_valid_frame_sent − request_received；单列 ASR 剩余窗口/积压、模型加载、前端、合成及预充；模拟首声未外测时明确是代理指标 |
+| 全请求体验 | 接受、首帧、最后有效帧、OUTPUT_QUIESCENT、READY 分别记时；计划句间静音单列，不从 RTF 隐去等待 |
+| 取消 | cancel 接受到 mute、MODEL_QUIESCENT、OUTPUT_QUIESCENT 分别计时；超期观察不等于真实资源回收 |
+| 恢复 ASR | 播放完成/取消到新 epoch 真正可采集；单驻留包括 ASR 重载，不以控制器先返回 READY 结束计时 |
+| 内存 | 源模型/ORT arena、暂存/深拷贝/播放转换、native PCM、TX ring、descriptor/元数据分账；RSS/PSS、MemAvailable、CmaFree 与项目实际分配分别记录，共享映射去重 |
+| 播放稳定 | 有效输出 frames、padding、计划静音、故障零填、unexpected underrun、FIFO/queue 水位、最坏提交停顿 |
+| CPU / PL | 每核与线程占用，num_threads 1/2 配对；TX FIFO/I²S 资源、CDC/实现后时序与 ASR 原系统资源对照；不是神经网络 PL 加速收益 |
+
+两个候选用同文本/前端政策、固定音色/语速和标明的线程配置分别测；波形时长可能不同，RTF/首声与音质共同报告。固定文本原始文件、模型/frontend/runtime/profile hash、板 revision、频率/系统状态、N、warm-up/重复和分位算法必须记录，数字可由 raw 数据复算。PC 时间与板单调时间不可直接相减；硬件音频域时间与 Linux 时钟必须有对齐方法或误差声明。
+
+现阶段以 P9-T02 给出目标建议，P9-T07 正式运行前冻结延迟、内存余量、guard、deadline 与稳定性门槛（TBD-TTS-02/05）。长期 RTF>1 的模型不能靠有限缓冲承诺连续实时；可保留完整有限短句先生成再播的功能 profile，明确等待时间。原 CMA Issue #1 门槛保持原义，新 TTS 内存统计不得以更宽阈值抹掉既有失败。

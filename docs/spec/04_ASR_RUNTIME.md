@@ -197,3 +197,9 @@ T-RUNTIME-03 用可控假后端延迟分别安排 RESET 在 SUBMIT 前、WAIT �
 **M04-ERR-201**：Custom Op 所有异常在注册所用ORT ABI边界内转为明确失败状态，不让C++异常穿越C ABI；保留原M5错误及raw状态。只有所有后端输出、unpack和generation检查成功才返回ORT成功。取消/异常后的run先收回所有Compute借用context的引用，再销毁stream/session；不得因某个worker已返回就释放其他worker仍使用的context。
 
 验证：T-RUNTIME-03 在与Inference不同的mock线程调用Compute，注入取消/异常/迟返回并检查context refs；T-RUNTIME-02/03检查READY空EOF、重复EOF与RESET。Golden为公开run事件账本，空流预期final text为空且Decode计数=0。
+
+## 中文 TTS 扩展的衔接（2026-11-27）
+
+新增 [M9B](09B_SPEECH_MODE_CONTROL.md) 在 M4 之上串行调度 ASR 和独立 M10 引擎；不把本模块的“运行期不得热换模型”改为任意换图。M4 只在原 owner 线程中建立/结束 stream，并向模式控制器交付真实的 Run/引用退出事实；final 与 DMA 安全仍分别判断。常驻 recognizer 跨多轮新 stream 的能力由 P9-T05 专项验证，不能从一次性 `--stdin` CLI 推断。
+
+模型初始化、预热、Decode/Custom Op 也纳入 [M00-TM-301](00_INTERFACE_CONTRACT.md#m00-tm-301) 的互斥范围；播放期间禁止新 ASR Run/采集。恢复时沿用 M2/M4/M5 的新 epoch、RESET/READY 和 EOF 合同，且满足 [M00-TM-302](00_INTERFACE_CONTRACT.md#m00-tm-302)。P9-T05/07 对旧文件/管道输入与既有锁定文本回归；本增补不改变当前 ASR 模型、算子分区或既有验证状态。

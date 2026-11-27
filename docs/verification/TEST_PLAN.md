@@ -276,3 +276,32 @@ Review通过只说明合同和追踪一致；Host Unit通过只说明该环境�
 | T-SER-06 | 实板独占串口、回退、有限实麦、拔线与安全重复 |
 
 已有 G0～G5 和 T-APP 不因串口演示自动通过。USB 拔线不等于停止录音；完整 final、资源回收、PC 接收和模型总结分别判定。
+
+## 12. 中文 TTS、播放与切换验收（2026-11-27）
+
+新增 20 项执行合同，全部 **NOT_RUN**。详细输入、独立 oracle、故障时序和失败条件只在对应规格维护，本节为入口；[逐项追踪](REQUIREMENTS_TRACEABILITY.md)绑定需求/实施单元/任务。原 T-SER、T-APP 与 ASR 测试结果保持其既有证据。
+
+| Test | 权威执行合同 | 验证范围 |
+|---|---|---|
+| T-TTS-01 | [M10 §7](../spec/10_TTS_RUNTIME.md#7-故障恢复和验收) | 来源、资产身份、负例与初始化清理 |
+| T-TTS-02 | 同上 | UTF-8、长度/token、中文前端与读音 |
+| T-TTS-03 | 同上 | PC 合成、格式/声音、PCM 所有权 |
+| T-TTS-04 | 同上 | ARM32 ABI、单/双线程、性能与互斥 |
+| T-TTS-05 | 同上 | 生命周期、Run 内取消、发布/退出竞态 |
+| T-TTS-06 | 同上 | 全局请求/片段容量、PCM峰值与背压 |
+| T-PLAY-01 | [M11 §8](../spec/11_AUDIO_PLAYBACK.md#8-验证合同) | 重采样、舍入、PCM/声道/边界 |
+| T-PLAY-02 | 同上 | 独立 I²S monitor、FIFO/CDC、末帧 |
+| T-PLAY-03 | 同上 | TX DMA/lease、停止/回调/隔离 |
+| T-PLAY-04 | 同上 | 真实 DAC/输出口、固定 WAV 与时钟 |
+| T-PLAY-05 | 同上 | EOF/cancel/排空、段级ACK、恢复 |
+| T-PLAY-06 | 同上 | 计划静音、真实欠载、压力与内存 |
+| T-SWITCH-01 | [M9B §9](../spec/09B_SPEECH_MODE_CONTROL.md#9-验收执行合同) | 初始化/Run互斥、常驻/单驻留、无资源分支 |
+| T-SWITCH-02 | 同上 | 有限 ASR 收尾、final 与资源安全分离 |
+| T-SWITCH-03 | 同上 | 取消/发布/迟到代次与唯一终态 |
+| T-SWITCH-04 | 同上 | 模型/播放 proof、guard、停钟/恢复 |
+| T-SWITCH-05 | 同上 | wire v2、长度/容量/版本/实例、控制优先 |
+| T-SWITCH-06 | 同上 | 真 ASR→TTS→ASR 及锁定输入回归 |
+| T-SWITCH-07 | 同上 | 重复切换、内存、冷热与完整性能 |
+| T-SWITCH-08 | 同上 | 断线、超期、关机、故障与安全保留 |
+
+TTS-G0～G4 的必需证据见 [P9 计划 §5](../TTS_DEVELOPMENT_PLAN.md#5-gate-与完成定义)。Host/mock/PTY、RTL、ARM32、真实数字输出、模拟播放和实麦切换分别填写状态；Board 缺失不妨碍完成有依赖证据的 host 子项，但不能签核对应真实 Gate。所有性能/稳定阈值在运行前记录，未达到如实 FAIL 或目标未达，不事后改判据。

@@ -7,6 +7,8 @@
 > **Status:** 总体设计草案，模型精度、ARM32 构建与加速收益尚待实测  
 > **Target:** 正点原子领航者 ZYNQ-7020（XC7Z020CLG400-2）
 
+> 2026-11-27 设计增量：见 [中文 TTS 开发计划](TTS_DEVELOPMENT_PLAN.md)及本文 §23。以下早期总体设计与历史状态保留；新增 TTS / 播放 / 半双工切换为 Proposed，未有本功能运行与板测证据。
+
 ## 1. 项目目标与设计范围
 
 ### 1.1 项目目标
@@ -533,3 +535,13 @@ ASR_Accelerator/
 按新增用户需求，在现有ASR执行层上方增加[M9应用服务](spec/09_PS_APPLICATION_SERVICE.md)。PS Linux用户态提供会话控制、HTTP/WebSocket、转录事件与有界持久记录；经现有网口与PC/另一块Zynq通信。外部接收服务先保存文本并确认，再异步调用总结模型，向上位机展示字幕与总结。
 
 首版是有限会话：实时partial展示、健康EOF后final、外部总结。连续分段、其他物理端口和下一块板的模型部署另行扩展。应用控制不得绕过M4流所有权或M5停写/清理证据，真实MIC按已验证有限窗口停止策略声明能力。M9 v0.1含30条规范要求、8个实施单元、15项测试执行合同和P8-001～008计划；规格交付不改变原G0～G5、运行结果或性能状态。
+
+## 23. 中文 TTS 与半双工交互扩展（2026-11-27）
+
+保持现有 Zipformer 及固定 ASR 子图架构，在 PS C/C++ 的 sherpa-onnx / ORT 上增加单一中文 VITS TTS。模型候选为 AISHELL3 low 与 Piper huayan x_low；经来源/PC/ARM32 对照后固定一个。M9 串行授予 ASR/TTS 推理执行权，播放期间不开新采集。优先验证两会话驻留，内存不足才评估单驻留加载策略；每轮 ASR stream 与模型 session 的生命周期分开。
+
+新增 [M10](spec/10_TTS_RUNTIME.md) 负责文本到拥有的 native mono f32 PCM，[M11](spec/11_AUDIO_PLAYBACK.md) 负责重采样、格式、播放队列和 PL FIFO/I²S TX，经 M5 的音频 MM2S 到 ES8388 DAC。模型权重与 ORT 中间张量在普通内存，只有实际 TX 数据进入 M5 管理的有界 coherent 缓冲。共享 Codec/时钟由原 audio profile owner 管理。
+
+[模式控制](spec/09B_SPEECH_MODE_CONTROL.md) 继承有限窗口自然 EOF；有 final 仍需等待资源安全。恢复 ASR 要同时具有模型退出与输出静默证明，DMA callback 不等于声学播完。串口使用显式 voice_serial_v2，受理与完成分开，取消不堵在满音频队列后。首个闭环以固定联合镜像运行，逐轮不切 bitstream/overlay。
+
+[TTS 增量计划](TTS_DEVELOPMENT_PLAN.md) 分派 P9-T01～T08，先来源/PC 与播放合同，再 ARM32、固定 WAV 播放、模式控制、串口与真实闭环；TTS-G0～G4 独立于原 G0～G5。全部新增运行测试 NOT_RUN，所有实际模型 hash、目标性能、DMA/provider/板级参数、阈值均由相应任务取证后冻结。
