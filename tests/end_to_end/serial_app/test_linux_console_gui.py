@@ -139,6 +139,30 @@ class LinuxConsoleGuiTests(unittest.TestCase):
             self.assertEqual(summary_calls, [final])
             self.quiet(root, master)
 
+    def test_model_settings_placeholder_is_disabled_and_confined_to_console_mode(self):
+        with self.terminal() as (root, app, master, _slave, _path):
+            console = app.console
+            selectors = (console.model_selector, console.quantization_selector)
+            apply = console.apply_model_settings
+            widgets = (*selectors, apply)
+            for widget in widgets:
+                self.assertTrue(widget.winfo_ismapped())
+                self.assertEqual(str(widget["state"]), "disabled")
+            for selector in selectors:
+                self.assertFalse(selector["values"], "placeholder offered unverified board settings")
+            apply.invoke()
+            self.quiet(root, master)
+
+            old = app.connection
+            app.mode.set(CONTROL_MODE)
+            app.change_mode()
+            self.wait(root, lambda: old.stopped.is_set() and app.connection is None,
+                      "control-mode switch did not release the console port")
+            self.assertTrue(app.start_button.winfo_ismapped())
+            for widget in widgets:
+                self.assertFalse(widget.winfo_ismapped(), "model settings appeared in control mode")
+            self.quiet(root, master)
+
     def test_mode_switch_drops_queued_console_write_before_opening_control(self):
         entered = Event()
         release = Event()
