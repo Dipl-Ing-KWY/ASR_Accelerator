@@ -13,6 +13,8 @@
 5. PS 上层应用当前优先读取 [M9 串口上位机原型](docs/spec/09A_PS_SERIAL_PROTOTYPE.md)：先复用现有串口接收转录并在 PC 总结，再加入串口独占后的简单控制；P8-S01～S04 / T-SER-01～06 为当前任务与验收。[原网口方案](docs/spec/09_PS_APPLICATION_SERVICE.md)及 P8-001～008 保留为后续扩展，不要求先做 HTTP/WS、SQLite 或可靠补传。当前仅完成规格，应用实现与板测待执行。
 6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。当前为设计交付，TTS 实现、模型选型、播放与切换板测均未执行；先做来源/PC 基线与可并行的播放合同，不把待测参数当成部署值。
 
+7. 加速核心优化从 [吞吐优化执行计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 领取 T0a/T0b、T1～T8。先冻结版本与独立判据，再并行推进 M8 控制局部化和 M7 双缓冲；实现基准位于 `codex/ps-serial-prototype` 的 `f31900ec`，按计划核对后建立隔离工作区。计划已发布，优化实施与新增板测尚未开始。
+
 ## 目录入口
 
 | 目录 | 用途 |

@@ -6,6 +6,8 @@
 
 2026-11-27 文档增量：新增 [P9 中文 TTS 计划](TTS_DEVELOPMENT_PLAN.md)、[M9 模式控制](spec/09B_SPEECH_MODE_CONTROL.md)、[M10 TTS](spec/10_TTS_RUNTIME.md)、[M11 播放](spec/11_AUDIO_PLAYBACK.md)。§8 登记计划源码归属；这些目标文件/目录按后续任务创建，本轮只创建设计文档。
 
+2026-11-29 文档增量：新增 [加速核心吞吐优化执行计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 和 [微架构与 RTL 评估依据](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)。执行计划定义 T0a/T0b、T1～T8 的写域与交接；源码沿用 M5/M6/M7/M8 归属，评估文档保留固定提交证据。
+
 ## 1. 目录权威与边界
 
 本文负责目录、文件归属和产物流向；公共接口与模块规格继续负责行为、时序和验收，不在目录说明中重定义。沿用原计划 `ps/`、`pl/`、`model/`、`scripts/` 名称。既有 M1–M8 的 53 个 S 单元保持原归属；2026-11-26 新增 M9 的 8 个计划单元和 P8 上层应用任务，见 §3.9。
@@ -21,6 +23,8 @@ ASR_Accelerator/
 ├── docs/
 │   ├── OVERALL_DESIGN.md                当前总体设计入口
 │   ├── AGENT_DEVELOPMENT_PLAN.md
+│   ├── ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md  吞吐优化任务入口
+│   ├── reviews/                        固定版本评估与设计依据
 │   ├── PROJECT_STRUCTURE.md             本文：目录与文件归属
 │   ├── spec/implementation/             公共/父规格及 53 个子模块规划
 │   ├── verification/                    测试、指标、追踪及审查
