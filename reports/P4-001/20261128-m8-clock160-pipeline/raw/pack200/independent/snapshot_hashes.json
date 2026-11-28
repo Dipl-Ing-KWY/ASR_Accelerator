@@ -1,0 +1,42 @@
+[
+  {
+    "Path": "inputs.json",
+    "Algorithm": "SHA256",
+    "Hash": "0F8DD780422738F1BDAC61CECDDB8D629E54950655211A2C6C9C7DD1D1026BAC"
+  },
+  {
+    "Path": "rtl/compute_engine_top.sv",
+    "Algorithm": "SHA256",
+    "Hash": "22707273B9D6575BAA87FE1AE83977419C67534BC1468EEA9913EB1AF5E9F4DE"
+  },
+  {
+    "Path": "rtl/m8_w4_broadcast_array.sv",
+    "Algorithm": "SHA256",
+    "Hash": "9E35B5309C831DDDACFE4A0B22A1C4A4A566B1035D05FDC839FBA60FCCD0B521"
+  },
+  {
+    "Path": "rtl/systolic_array.sv",
+    "Algorithm": "SHA256",
+    "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE"
+  },
+  {
+    "Path": "rtl/tb_m8_w4_clock_pipeline.sv",
+    "Algorithm": "SHA256",
+    "Hash": "1CD57A79B7146C2B4C63A81DEFB01070849B7C29446AA5107BB7C3CC267A1A4A"
+  },
+  {
+    "Path": "rtl/tb_m8_w4_tile190_prefetch.sv",
+    "Algorithm": "SHA256",
+    "Hash": "7DC4A075DE2644C5B5733AAA202B7A7F2D4910D34632D2452481AB6B3176520A"
+  },
+  {
+    "Path": "M8_W4A8_BROADCAST_CANDIDATE.md",
+    "Algorithm": "SHA256",
+    "Hash": "B81D19ACF9E1AB7E1AFA70C535E0569D90261AE68734FAEDC0F6B0C259A9F305"
+  },
+  {
+    "Path": "M8_SYSTOLIC_PROTOTYPE.md",
+    "Algorithm": "SHA256",
+    "Hash": "E1340D4407CC5F571A86397B0E695E6B798C22DD7C530071A050E9E564D77BBB"
+  }
+]

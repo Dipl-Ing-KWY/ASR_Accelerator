@@ -1,0 +1,62 @@
+{
+  "compile": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_projection_replay",
+    "-Ptb_projection_replay.M_ROWS=16",
+    "-Ptb_projection_replay.N_COLS=32",
+    "-Ptb_projection_replay.MAX_SLICE_K=64",
+    "-Ptb_projection_replay.MAX_TOTAL_K=4096",
+    "-Ptb_projection_replay.ACC_WIDTH=32",
+    "-Ptb_projection_replay.WEIGHT_MODE=2",
+    "-Ptb_projection_replay.DSP_ROWS=12",
+    "-Ptb_projection_replay.MAC_PIPELINE=1",
+    "-Ptb_projection_replay.BROADCAST_OPERANDS=1",
+    "-Ptb_projection_replay.W4_EXTRA_PIPELINE=1",
+    "-o",
+    "build/tests/20261128-m8-clock185-count/replay.vvp",
+    "pl/tb/compute/tb_projection_replay.sv",
+    "pl/rtl/compute/compute_engine_top.sv",
+    "pl/rtl/compute/systolic_array.sv",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv"
+  ],
+  "stressed": [
+    "vvp",
+    "build/tests/20261128-m8-clock185-count/replay.vvp",
+    "+STIM=build/tests/20261128-m8-clock-validation/vectors.txt"
+  ],
+  "steady": [
+    "vvp",
+    "build/tests/20261128-m8-clock185-count/replay.vvp",
+    "+STIM=build/tests/20261128-m8-clock-validation/vectors.txt",
+    "+STEADY"
+  ],
+  "inputs": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "A495105F77120A8BD9455BF2FC9C39769939A287FD86527ED35EE3A4513DEBE7",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "59507C97E758FABF2E16A014A8FD0F54BF844EC10A41EE4A68BF67234ADE1E31",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "26F27A79E6389F22471FD4E5C5572945E057486BA73D1F8947FEA2E990FB188F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_projection_replay.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "AA8AEFEBADAF343AB35D11008E5625F5754486EAE89A40645B29AE0DBF566071",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261128-m8-clock-validation\\vectors.txt"
+    }
+  ]
+}

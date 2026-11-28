@@ -1,8 +1,8 @@
 if {$argc != 2} {
-    error "usage: vivado -mode batch -source probe_board_smoke.tcl -tclargs <m8|audio|es8388> <build-dir>"
+    error "usage: vivado -mode batch -source probe_board_smoke.tcl -tclargs <m8|m8_w4_clock|audio|es8388> <build-dir>"
 }
 set variant [lindex $argv 0]
-set expected_signatures [dict create m8 4d385041 audio 4d315041 es8388 4d314144]
+set expected_signatures [dict create m8 4d385041 m8_w4_clock 4d385734 audio 4d315041 es8388 4d314144]
 if {![dict exists $expected_signatures $variant]} { error "unknown smoke test variant: $variant" }
 set expected [dict get $expected_signatures $variant]
 set out [file normalize [lindex $argv 1]]

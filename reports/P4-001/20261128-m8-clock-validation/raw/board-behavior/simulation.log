@@ -1,0 +1,2 @@
+PASS M8_W4_CLOCK_BOARD_SMOKE results=512 slices=2 cycles=524 signature=4d385734
+pl/tb/compute/m8_w4_clock_board_smoke_tb.sv:28: $finish called at 5285000 (1ps)

@@ -1,0 +1,257 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sat Nov 28 22:11:40 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 5 -file m8_timing_paths.rpt
+| Design       : compute_engine_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.008ns  (required time - arrival time)
+  Source:                 register_centered.array_b_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Destination:            narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[16]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.263ns  (compute rise@5.263ns - compute rise@0.000ns)
+  Data Path Delay:        2.065ns  (logic 0.665ns (32.210%)  route 1.400ns (67.790%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.011 - 5.263 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.787     0.787    clk_compute
+                         FDRE                                         r  register_centered.array_b_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 r  register_centered.array_b_reg[11]/Q
+                         net (fo=90, unplaced)        0.754     1.974    narrow_weights.array_inst/rows[4].cols[0].pair_multiply.mul/Q[2]
+                         LUT5 (Prop_lut5_I0_O)        0.232     2.206 r  narrow_weights.array_inst/rows[4].cols[0].pair_multiply.mul/product_stage.lane_source_reg_i_3__0/O
+                         net (fo=12, unplaced)        0.646     2.852    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg_0[7]
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    5.263     5.263 r  
+                                                      0.000     5.263 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.748     6.011    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/clk_compute
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/CLK
+                         clock pessimism              0.000     6.011    
+                         clock uncertainty           -0.035     5.975    
+                         DSP48E1 (Setup_dsp48e1_CLK_A[16])
+                                                     -3.132     2.843    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg
+  -------------------------------------------------------------------
+                         required time                          2.843    
+                         arrival time                          -2.852    
+  -------------------------------------------------------------------
+                         slack                                 -0.008    
+
+Slack (VIOLATED) :        -0.008ns  (required time - arrival time)
+  Source:                 register_centered.array_b_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Destination:            narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[17]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.263ns  (compute rise@5.263ns - compute rise@0.000ns)
+  Data Path Delay:        2.065ns  (logic 0.665ns (32.210%)  route 1.400ns (67.790%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.011 - 5.263 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.787     0.787    clk_compute
+                         FDRE                                         r  register_centered.array_b_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 r  register_centered.array_b_reg[12]/Q
+                         net (fo=89, unplaced)        0.754     1.974    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/Q[3]
+                         LUT5 (Prop_lut5_I0_O)        0.232     2.206 r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg_i_2__42/O
+                         net (fo=10, unplaced)        0.646     2.852    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/register_centered.array_b_reg[12][0]
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    5.263     5.263 r  
+                                                      0.000     5.263 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.748     6.011    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/clk_compute
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/CLK
+                         clock pessimism              0.000     6.011    
+                         clock uncertainty           -0.035     5.975    
+                         DSP48E1 (Setup_dsp48e1_CLK_A[17])
+                                                     -3.132     2.843    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg
+  -------------------------------------------------------------------
+                         required time                          2.843    
+                         arrival time                          -2.852    
+  -------------------------------------------------------------------
+                         slack                                 -0.008    
+
+Slack (VIOLATED) :        -0.008ns  (required time - arrival time)
+  Source:                 register_centered.array_b_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Destination:            narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[18]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.263ns  (compute rise@5.263ns - compute rise@0.000ns)
+  Data Path Delay:        2.065ns  (logic 0.665ns (32.210%)  route 1.400ns (67.790%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.011 - 5.263 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.787     0.787    clk_compute
+                         FDRE                                         r  register_centered.array_b_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 r  register_centered.array_b_reg[12]/Q
+                         net (fo=89, unplaced)        0.754     1.974    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/Q[3]
+                         LUT5 (Prop_lut5_I0_O)        0.232     2.206 r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg_i_2__42/O
+                         net (fo=10, unplaced)        0.646     2.852    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/register_centered.array_b_reg[12][0]
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[18]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    5.263     5.263 r  
+                                                      0.000     5.263 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.748     6.011    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/clk_compute
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/CLK
+                         clock pessimism              0.000     6.011    
+                         clock uncertainty           -0.035     5.975    
+                         DSP48E1 (Setup_dsp48e1_CLK_A[18])
+                                                     -3.132     2.843    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg
+  -------------------------------------------------------------------
+                         required time                          2.843    
+                         arrival time                          -2.852    
+  -------------------------------------------------------------------
+                         slack                                 -0.008    
+
+Slack (VIOLATED) :        -0.008ns  (required time - arrival time)
+  Source:                 register_centered.array_b_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Destination:            narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[19]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.263ns  (compute rise@5.263ns - compute rise@0.000ns)
+  Data Path Delay:        2.065ns  (logic 0.665ns (32.210%)  route 1.400ns (67.790%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.011 - 5.263 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.787     0.787    clk_compute
+                         FDRE                                         r  register_centered.array_b_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 r  register_centered.array_b_reg[12]/Q
+                         net (fo=89, unplaced)        0.754     1.974    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/Q[3]
+                         LUT5 (Prop_lut5_I0_O)        0.232     2.206 r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg_i_2__42/O
+                         net (fo=10, unplaced)        0.646     2.852    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/register_centered.array_b_reg[12][0]
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[19]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    5.263     5.263 r  
+                                                      0.000     5.263 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.748     6.011    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/clk_compute
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/CLK
+                         clock pessimism              0.000     6.011    
+                         clock uncertainty           -0.035     5.975    
+                         DSP48E1 (Setup_dsp48e1_CLK_A[19])
+                                                     -3.132     2.843    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg
+  -------------------------------------------------------------------
+                         required time                          2.843    
+                         arrival time                          -2.852    
+  -------------------------------------------------------------------
+                         slack                                 -0.008    
+
+Slack (VIOLATED) :        -0.008ns  (required time - arrival time)
+  Source:                 register_centered.array_b_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Destination:            narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[20]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@2.632ns period=5.263ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.263ns  (compute rise@5.263ns - compute rise@0.000ns)
+  Data Path Delay:        2.065ns  (logic 0.665ns (32.210%)  route 1.400ns (67.790%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.011 - 5.263 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.787     0.787    clk_compute
+                         FDRE                                         r  register_centered.array_b_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 r  register_centered.array_b_reg[12]/Q
+                         net (fo=89, unplaced)        0.754     1.974    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/Q[3]
+                         LUT5 (Prop_lut5_I0_O)        0.232     2.206 r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg_i_2__42/O
+                         net (fo=10, unplaced)        0.646     2.852    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/register_centered.array_b_reg[12][0]
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/A[20]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    5.263     5.263 r  
+                                                      0.000     5.263 r  clk_compute (IN)
+                         net (fo=25784, unset)        0.748     6.011    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/clk_compute
+                         DSP48E1                                      r  narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg/CLK
+                         clock pessimism              0.000     6.011    
+                         clock uncertainty           -0.035     5.975    
+                         DSP48E1 (Setup_dsp48e1_CLK_A[20])
+                                                     -3.132     2.843    narrow_weights.array_inst/rows[0].cols[0].pair_multiply.mul/product_stage.lane_source_reg
+  -------------------------------------------------------------------
+                         required time                          2.843    
+                         arrival time                          -2.852    
+  -------------------------------------------------------------------
+                         slack                                 -0.008    
+
+
+
+

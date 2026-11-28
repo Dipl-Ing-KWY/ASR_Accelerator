@@ -1,13 +1,13 @@
 `timescale 1ns/1ps
 module tb_systolic;
- parameter M_ROWS=2, N_COLS=2, MAX_SLICE_K=8, MAX_TOTAL_K=32, ACC_WIDTH=32, TEST_SEED=17;
+ parameter M_ROWS=2, N_COLS=2, MAX_SLICE_K=8, MAX_TOTAL_K=32, ACC_WIDTH=32, TEST_SEED=17, MAC_PIPELINE=0, BROADCAST_OPERANDS=0;
  reg clk_compute=0; always #5 clk_compute=~clk_compute;
  reg rst_compute=1,cancel=0;
  reg tile_req_valid=0; wire tile_req_ready; reg [31:0] tile_req_tag=32'h12345678; reg [15:0] tile_req_slice_id=0; reg tile_req_first_k=1,tile_req_last_k=0; reg [15:0] tile_req_m_valid=M_ROWS,tile_req_n_valid=N_COLS,tile_req_k_valid=3; reg [31:0] tile_req_k0=0,tile_req_batch=0,tile_req_m0=0,tile_req_n0=0,tile_req_arith_cfg=0; reg tile_req_a_signed=0,tile_req_b_signed=0; reg [7:0] tile_req_za=0,tile_req_zb=0;
  reg mac_valid=0; wire mac_ready; reg [31:0] mac_tag=32'h12345678; reg [15:0] mac_slice_id=0,mac_q=0; reg [8*M_ROWS-1:0] mac_a=0; reg [8*N_COLS-1:0] mac_b=0;
  wire result_valid; reg result_ready=0; wire [31:0] result_tag; wire [15:0] result_row,result_col; wire signed [ACC_WIDTH-1:0] result_value; wire result_last;
  wire slice_rsp_valid; reg slice_rsp_ready=0; wire [31:0] slice_rsp_tag; wire [15:0] slice_rsp_slice_id; wire slice_rsp_last_k; wire fault,quiescent; wire [15:0] accepted_count,committed_count;
- compute_engine_top #(.M_ROWS(M_ROWS),.N_COLS(N_COLS),.MAX_SLICE_K(MAX_SLICE_K),.MAX_TOTAL_K(MAX_TOTAL_K),.ACC_WIDTH(ACC_WIDTH)) dut (.*);
+ compute_engine_top #(.M_ROWS(M_ROWS),.N_COLS(N_COLS),.MAX_SLICE_K(MAX_SLICE_K),.MAX_TOTAL_K(MAX_TOTAL_K),.ACC_WIDTH(ACC_WIDTH),.MAC_PIPELINE(MAC_PIPELINE),.BROADCAST_OPERANDS(BROADCAST_OPERANDS)) dut (.*);
  integer expected[0:((M_ROWS*N_COLS<2)?2:M_ROWS*N_COLS)-1]; integer a[0:M_ROWS-1], b[0:N_COLS-1]; integer i,j,s,q,cycles,seen,got,expv; integer sa,sb,za,zb; reg [ACC_WIDTH+64:0] held; reg holding=0; integer check_enable=0;
  function integer dec8(input integer x,input integer signmode); begin dec8=(signmode && x>=128)?x-256:x; end endfunction
  task tick; begin @(posedge clk_compute); #1; end endtask
@@ -73,22 +73,24 @@ module tb_systolic;
  end
  // Edge ledger: the oldest accepted vector commits after the physical array delay,
  // even for a masked tile. Checks are sampled after nonblocking assignments.
- localparam D=M_ROWS+N_COLS-2;
- reg [D:0] ledger=0;
+ localparam D=BROADCAST_OPERANDS ? (MAC_PIPELINE ? 2 : 0) : M_ROWS+N_COLS-2+(MAC_PIPELINE ? 2 : 0);
+ localparam COMMIT_DELAY=D;
+ localparam LEDGER_WIDTH=(COMMIT_DELAY>0)?COMMIT_DELAY+1:1;
+ reg [LEDGER_WIDTH-1:0] ledger=0;
  integer ledger_accepted=0, ledger_committed=0, edge_number=0;
  reg req_fire, mac_fire, due;
  always @(posedge clk_compute) begin
   edge_number=edge_number+1;
   req_fire=tile_req_valid && tile_req_ready;
   mac_fire=mac_valid && mac_ready;
-  due=(D==0) ? mac_fire : (ledger >> (D>0 ? D-1 : 0)) & 1;
+  due=(COMMIT_DELAY==0) ? mac_fire : (ledger >> (COMMIT_DELAY-1)) & 1;
   if(rst_compute || cancel) begin ledger=0; ledger_accepted=0; ledger_committed=0; end
   else if(req_fire) begin ledger=0; ledger_accepted=0; ledger_committed=0; end
   else begin
    if(mac_fire) ledger_accepted=ledger_accepted+1;
    if(due) ledger_committed=ledger_committed+1;
    ledger=(ledger << 1) | mac_fire;
-   if(mac_fire || due) $display("TRACE edge=%0d mac_fire=%0d commit=%0d accepted=%0d committed=%0d",edge_number,mac_fire,due,ledger_accepted,ledger_committed);
+   if(mac_fire || due) $display("TRACE edge=%0d delay=%0d mac_fire=%0d commit=%0d accepted=%0d committed=%0d",edge_number,COMMIT_DELAY,mac_fire,due,ledger_accepted,ledger_committed);
   end
   #1;
   if(!fault && (accepted_count !== ledger_accepted || committed_count !== ledger_committed))
@@ -107,7 +109,8 @@ module tb_systolic;
   sa=1; sb=0; za=128; zb=255; tile_req_a_signed=sa; tile_req_b_signed=sb; tile_req_za=za; tile_req_zb=zb;
   for(i=0;i<M_ROWS*N_COLS;i=i+1) expected[i]=0;
   request(0,1,0,3); for(q=0;q<3;q=q+1) vector(0,q,q); results; response(0,1);
-  reset_dut; request(0,1,0,2); vector(0,0,0); @(negedge clk_compute); cancel=1; repeat(10) tick; if(!quiescent || result_valid || slice_rsp_valid) $fatal(1,"cancel did not drain"); @(negedge clk_compute); cancel=0; repeat(4) tick; if(result_valid || slice_rsp_valid) $fatal(1,"stale response after cancel");
+  reset_dut; request(0,1,0,2); vector(0,0,0); @(negedge clk_compute); cancel=1; tick; if(!quiescent || result_valid || slice_rsp_valid || accepted_count || committed_count) $fatal(1,"cancel failed to clear in-flight MAC"); @(negedge clk_compute); cancel=0; repeat(10) begin tick; if(result_valid || slice_rsp_valid || accepted_count || committed_count) $fatal(1,"late commit after cancel"); end
+  reset_dut; request(0,1,0,2); vector(0,0,0); @(negedge clk_compute); rst_compute=1; tick; if(!quiescent || result_valid || slice_rsp_valid || accepted_count || committed_count) $fatal(1,"reset failed to clear in-flight MAC"); @(negedge clk_compute); rst_compute=0; repeat(10) begin tick; if(result_valid || slice_rsp_valid || accepted_count || committed_count) $fatal(1,"late commit after reset"); end
   reset_dut; tile_req_slice_id=1; tile_req_first_k=0; @(negedge clk_compute); tile_req_valid=1; repeat(10) tick; @(negedge clk_compute); tile_req_valid=0; repeat(10) tick; if(!fault) $fatal(1,"invalid initial slice not faulted"); repeat(5) begin tick; if(!fault || result_valid || slice_rsp_valid) $fatal(1,"fault not sticky"); end
   @(negedge clk_compute); cancel=1; tick; if(!fault || !quiescent) $fatal(1,"cancel cleared sticky fault"); @(negedge clk_compute); cancel=0;
   // Small bounded parameter run independently isolates total-K overflow while
@@ -121,6 +124,8 @@ module tb_systolic;
   reset_dut; tile_req_arith_cfg=1; invalid_req;
   reset_dut; tile_req_k_valid=0; invalid_req;
   reset_dut; tile_req_k_valid=MAX_SLICE_K+1; invalid_req;
+  reset_dut; tile_req_k_valid=1; tile_req_k0=32'h80000000; invalid_req;
+  reset_dut; tile_req_k0=0; tile_req_k_valid=16'h8000; invalid_req;
   reset_dut; request(0,0,0,1); vector(0,0,0); response(0,0); tile_req_slice_id=1; tile_req_first_k=0; tile_req_k0=MAX_TOTAL_K; invalid_req;
   reset_dut; request(0,0,0,1); vector(0,0,0); response(0,0); tile_req_slice_id=1; tile_req_first_k=0; tile_req_k0=2; invalid_req;
   reset_dut; request(0,0,0,1); vector(0,0,0); response(0,0); tile_req_slice_id=1; tile_req_first_k=0; tile_req_k0=1; tile_req_za=tile_req_za ^ 8'h01; invalid_req;
@@ -133,7 +138,7 @@ module tb_systolic;
   for(i=0;i<M_ROWS*N_COLS;i=i+1) expected[i]=0;
   request(0,0,0,1); vector(0,0,0); cycles=0; while(!slice_rsp_valid) begin tick; cycles=cycles+1; if(cycles>500) $fatal(1,"cancel response setup timeout"); end
   @(negedge clk_compute); cancel=1; slice_rsp_ready=1; tick; if(slice_rsp_valid || result_valid || !quiescent) $fatal(1,"cancel failed at response fire"); @(negedge clk_compute); cancel=0; slice_rsp_ready=0; repeat(3) tick;
-  $display("PASS M=%0d N=%0d: signedness, zp, two slices, stalls, counts, ordering, cancel, fault",M_ROWS,N_COLS); $finish;
+  $display("PASS M=%0d N=%0d MAC_PIPELINE=%0d BROADCAST_OPERANDS=%0d delay=%0d: signedness, zp, two slices, stalls, counts, ordering, cancel, reset, fault",M_ROWS,N_COLS,MAC_PIPELINE,BROADCAST_OPERANDS,COMMIT_DELAY); $finish;
  end
  initial begin #2000000; $fatal(1,"global timeout"); end
 endmodule

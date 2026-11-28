@@ -1,0 +1,52 @@
+{
+  "git_head": "caa2be75ad100b649bf1adc4e7013982e204c8c3",
+  "baseline": "reports/P4-001/20261128-m8-clock160/raw/optimized/inputs.json",
+  "files": [
+    {
+      "path": "docs/spec/implementation/M8_SYSTOLIC_PROTOTYPE.md",
+      "sha256": "3EC08F1A268F1397A14319423317979A009A94894EAF59B4D54907BA03394E6D"
+    },
+    {
+      "path": "docs/spec/implementation/M8_W4A8_BROADCAST_CANDIDATE.md",
+      "sha256": "9345E555129AE133BAF982D53821DA8166EF47FB1F31C995F07474E4EBFF87E6"
+    },
+    {
+      "path": "configs/verification/m8_systolic_synthetic.json",
+      "sha256": "F70FAB0BCC596ECF5B1FA5EF38B42BE1EB2B19F2DD2555299CFBF2FCF9F0C392"
+    },
+    {
+      "path": "pl/rtl/compute/compute_engine_top.sv",
+      "sha256": "EF3164C14E92BF53419DB7C825691864FAA6238F0C2611A40B7C1EB06F056DF6"
+    },
+    {
+      "path": "pl/rtl/compute/m8_w4_broadcast_array.sv",
+      "sha256": "C1F39D3FA02FBDB53803D08E42C81A790A471C950E162363D5B978729A5EF3A5"
+    },
+    {
+      "path": "pl/rtl/compute/systolic_array.sv",
+      "sha256": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE"
+    },
+    {
+      "path": "pl/constraints/m8_board_smoke.xdc",
+      "sha256": "00194CF67F1B55240A3D616E2705D5BBEC45E3510E9D8A4CD3414924685AFD29"
+    },
+    {
+      "path": "pl/tb/compute/m8_w4_clock_board_smoke.sv",
+      "sha256": "EA01D2767DCDB7EBDDBCBE8F72376C79E142398B6051B0F91DEED344CF8925C1"
+    },
+    {
+      "path": "pl/tb/compute/m8_w4_clock_board_smoke_top.sv",
+      "sha256": "F25C93F69C750CFB8AA7C4E1786D259EDAEC261992E423B981C85F1A283704B0"
+    },
+    {
+      "path": "pl/tb/compute/m8_w4_clock_board_smoke_tb.sv",
+      "sha256": "FEC580DA53BF0D8EAA52B923F0B34050B60BAC8EEB0D944D530F524C24507DFE"
+    },
+    {
+      "path": "scripts/build/build_m8_w4_clock_board_smoke.tcl",
+      "sha256": "D36CFC0DDEE869C0BD2653C4995878A33296BD4C727D722A551B5F91BBE0D73A"
+    }
+  ],
+  "frozen_optimized_inputs_sha256": "A1FF1EFE04BE2D22882A63E5BA4BAC49A5F6435DC27C6FFA9193D5556968AE7C",
+  "golden_csv_sha256": "F15A8AEDE87699E0B6BCBA16A21EB06FA25E284135ADC09B8129CFC239DF4160"
+}

@@ -1,5 +1,8 @@
 `timescale 1ns/1ps
-module tb_navigator_16x16_replay;
+module tb_navigator_16x16_replay #(
+    parameter bit MAC_PIPELINE = 1'b0,
+    parameter bit BROADCAST_OPERANDS = 1'b0
+);
     import m6_control_params_pkg::*;
     localparam integer OUT_BYTES = 1024;
     reg clk_compute=0, rst_compute=1;
@@ -19,7 +22,7 @@ module tb_navigator_16x16_replay;
     wire [63:0] m_axis_tdata;
     wire [7:0] m_axis_tkeep;
     wire abort_commit, result_read_valid;
-    navigator_projection_core dut (.*);
+    navigator_projection_core #(.MAC_PIPELINE(MAC_PIPELINE), .BROADCAST_OPERANDS(BROADCAST_OPERANDS)) dut (.*);
     assign abort_commit = dut.abort_commit_active;
     assign result_read_valid = dut.projection.rd_valid;
 

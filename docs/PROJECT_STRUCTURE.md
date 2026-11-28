@@ -230,6 +230,8 @@ Navigator 16×16 双投影候选由 [M3 生成入口](../scripts/model_preparati
 
 JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/compute/`，板测约束在 `pl/constraints/`，构建与采集入口分别在 `scripts/build/`、`scripts/verification/`。[JTAG 复跑与适用范围](verification/PL_BOARD_SMOKE.md)
 
+16×32 W4A8 频率自检位于 `pl/tb/compute/m8_w4_clock_board_smoke*.sv`，构建入口为 `scripts/build/build_m8_w4_clock_board_smoke.tcl`，JTAG 探测使用 `m8_w4_clock` 变体。[频率验证记录](../reports/P4-001/20261128-m8-clock-validation/summary.md)
+
 | 子模块 | 折叠参考方案的源码目标 | 文件责任 |
 |---|---|---|
 | M8.S01 | `pl/rtl/compute/compute_context.sv` | 分片上下文与参数快照 |
