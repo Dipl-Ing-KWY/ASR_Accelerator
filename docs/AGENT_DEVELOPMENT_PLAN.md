@@ -1,6 +1,6 @@
 # ASR Accelerator — Agent Development Plan
 
-**Version:** 1.16  
+**Version:** 1.17
 **Date:** 2026-11-27  
 **Status:** M1 ES8388 到 PL 短样本板测通过，M2 本机验证，M3 双投影 PC CPU Reference 通过，M4 最小 Custom Op 与 ARM32 CPU_ONLY 探索性基线完成，M8 4×4 合成原型板测通过  
 **Target:** 领航者 XC7Z020 / 1 GB DDR3 / ES8388 / Zipformer Small CTC INT8 / ARM32 Linux  
@@ -8,6 +8,8 @@
 **修订来源：** 用户提供的 v0.1 开发计划，结合现有九份公共接口/模块规格、验证计划、性能基准及 ADR 完善。
 
 导航：[总体设计](OVERALL_DESIGN.md) · [公共接口](spec/00_INTERFACE_CONTRACT.md) · [测试计划](verification/TEST_PLAN.md) · [性能基准](verification/PERFORMANCE_BENCHMARK.md) · [架构决策与 TBD](decisions/ARCHITECTURE_DECISIONS.md)
+
+2026-11-27 增量：[中文 TTS 开发计划](TTS_DEVELOPMENT_PLAN.md) 为 P9 的任务权威入口；M9 模式扩展、M10 合成和 M11 播放按固定 ASR、互斥推理、有限窗口和 M5 DMA 所有权实施。当前只交付 Spec / 计划，P9 实现与板测均未开始，既有 ASR 任务与 Gate 状态保持各自证据。
 
 ## 1. 当前基线与计划范围
 
@@ -670,3 +672,20 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 | P8-008 | 容量/故障/长稳、配对指标与交付包 | APP-G2；T-APP-13及适用故障场景；APP-G3 |
 
 主整合者维护Spec/schema/索引，PS功能与独立验证分别领取允许路径。真实HP1即时停止、HP0恢复、CMA和持续采集继续引用Issue #1～4；网络服务不得用关闭进程或HTTP超时绕过原恢复合同。APP-G0～3仅是应用门槛，不关闭G0～G5或提升加速/实时结论。
+
+## 25. P9：中文 TTS、音频播放与模式切换（2026-11-27）
+
+用户要求保留 ASR 模型并加入中文小型 TTS，ASR/TTS 根据情况切换、暂不同时推理。详细任务包、可写范围、依赖、验收与后续 agent 入口在 [TTS_DEVELOPMENT_PLAN](TTS_DEVELOPMENT_PLAN.md)，该文件为 P9 任务权威定义，本表仅导航。
+
+| Task | 交付与依赖 | 状态 |
+|---|---|---|
+| P9-T01 | 候选来源/hash、中文前端、PC 文本到 WAV | Windows API 和 CLI 已验，人工听感待验 |
+| P9-T02 | T01 后 ARM32 兼容性、1/2线程、选型、常驻/切换内存预算 | 实板合成与对照已验，生产选型和驻留预算待冻结 |
+| P9-T03 | 播放物理/格式/时钟/DMA/停止合同；可与 T01 并行 | NOT_STARTED |
+| P9-T04 | T03 后独立固定 WAV 播放、M5 TX、FIFO/I²S、板级排空 | PS 合成配置转换已验，物理播放依赖 T03 |
+| P9-T05 | 有限 ASR 收尾、互斥许可、常驻生命周期、取消与新 epoch | 双驻留主机/ARM 仿真控制已验，真实 owner 与期限监督待集成 |
+| P9-T06 | 复用 P8 串口基础，显式 v2 的 speak/cancel/status 与 PC UI | 统一工作台与连续两轮复读已在实体 UART 验证，取消和部署验收待执行。[验证](../reports/P9-T06/20261128-voice-workbench/summary.md) |
+| P9-T07 | 匹配构建的真实 ASR→TTS→ASR、负例、内存/长期稳定与 Gate | 初始实板闭环通过，完整 Gate 待验。见 [P9-T07 实测](../reports/P9-T07/20261128-initial/summary.md)。 |
+| P9-T08 | 功能闭环后可选句间预生成/固定提示缓存/测得瓶颈优化 | NOT_STARTED / OPTIONAL |
+
+规格：[M9 模式](spec/09B_SPEECH_MODE_CONTROL.md)、[M10](spec/10_TTS_RUNTIME.md)、[M11](spec/11_AUDIO_PLAYBACK.md)。T-TTS-01～06、T-PLAY-01～06、T-SWITCH-01～08 由对应规格定义执行合同，测试追踪和 TBD-TTS-01～06 已登记。这里只完成文档；模型、软件、RTL、UART、板级与性能状态均不得自动改 PASS。继续按 §14～15 的角色、单文件 owner、单板 owner 与证据快照执行。

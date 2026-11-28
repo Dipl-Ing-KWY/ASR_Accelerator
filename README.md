@@ -11,6 +11,7 @@
 3. 按[开发计划](docs/AGENT_DEVELOPMENT_PLAN.md)的任务依赖工作，以[测试计划](docs/verification/TEST_PLAN.md)和[需求追踪](docs/verification/REQUIREMENTS_TRACEABILITY.md)交接。
 4. 开发约定见 [AGENTS.md](AGENTS.md)；未决模型、参数和板级证据见 [ADR / TBD](docs/decisions/ARCHITECTURE_DECISIONS.md)。
 5. PS 上层应用优先推进串口原型。PC 串口工作台可在 Linux 串口调试和 ASR 控制（PTY）之间切换，并导入性能 Profile。实机 ASR 控制按 P8-S04 验证串口独占后启用。[串口操作指南](docs/verification/SERIAL_PROTOTYPE.md) · [M9 串口规格](docs/spec/09A_PS_SERIAL_PROTOTYPE.md) · [网口扩展规格](docs/spec/09_PS_APPLICATION_SERVICE.md)
+6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。独立 PS 中文合成、模型准备和 ARM32 测量见 [TTS 复跑指南](docs/verification/TTS_PS_RUNTIME.md)。实板播放与半双工闭环继续按 P9 验收。
 
 ## 目录入口
 

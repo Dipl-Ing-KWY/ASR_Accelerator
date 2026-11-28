@@ -1,0 +1,14 @@
+/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source/drivers/dma/xilinx/xilinx_dma.c: OK
+make: Entering directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
+make[1]: Entering directory '/home/ubuntu/p3-002-work/kernel-6.12.40.ufFppB'
+  CC [M]  /home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/module-src/asr_audio_tx.o
+  MODPOST /home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/module-src/Module.symvers
+  CC [M]  /home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/module-src/asr_audio_tx.mod.o
+  CC [M]  /home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/module-src/.module-common.o
+  LD [M]  /home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/module-src/asr_audio_tx.ko
+make[1]: Leaving directory '/home/ubuntu/p3-002-work/kernel-6.12.40.ufFppB'
+make: Leaving directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
+/home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/asr_audio_tx.ko:             ELF 32-bit LSB relocatable, ARM, EABI5 version 1 (SYSV), BuildID[sha1]=09092dad17937bd1441803111550ca67efb248d7, not stripped
+/home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/navigator-audio-tx-wav.dtbo: Device Tree Blob version 17, size=1380, boot CPU=0, string block size=248, DT structure block size=1076
+3e5226a1cd84e176fbb3413233158f8913d2b101d3e2e51abd45f55471ca62b1  /home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/asr_audio_tx.ko
+c5325b7a02f5d4e64d16612c57739c1967650d65236a050ffde4c2e08797ebb4  /home/ubuntu/p3-002-work/p9-t04-tx-driver-r2/out-r3/navigator-audio-tx-wav.dtbo

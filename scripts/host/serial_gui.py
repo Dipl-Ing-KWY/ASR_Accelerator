@@ -24,11 +24,15 @@ from profile_window import ProfileWindow
 from serial_app import LineFramer, READ_BYTES, open_console
 from serial_control import ControlSession
 from serial_history import TranscriptHistory, history_path
+from serial_voice import VoiceSession
 
 
 CONTROL_MODE = "ASR 控制（PTY）"
 PHYSICAL_MODE = "ASR 控制（实体串口）"
 CONSOLE_MODE = "Linux 串口调试"
+TTS_MODE = "语音工作台（ASR / TTS / 半双工）"
+VOICE_MODE_LABELS = {"asr": "仅 ASR", "tts": "仅 TTS", "repeat": "半双工复读"}
+VOICE_MODE_VALUES = {label: mode for mode, label in VOICE_MODE_LABELS.items()}
 SOURCE_LABELS = {"navigator_mic_finite": "板载麦克风", "mock_finite_1s": "模拟音源"}
 
 
@@ -203,9 +207,13 @@ class ControlWindow:
                  initial_mode=CONTROL_MODE, initial_port="", transcript_path=None):
         self.root = root
         self.model = ControlSession()
+        self.voice = VoiceSession()
+        self._voice_log = deque(maxlen=300)
         self.connection = None
         self._closing = False
         self.mock_binary = mock_binary
+        self._audio_dirty = False
+        self._syncing_audio = False
         self._history_note = ""
         try:
             self.history = TranscriptHistory(transcript_path if transcript_path is not None else history_path())
@@ -221,7 +229,7 @@ class ControlWindow:
         self._started_at = None
         self._timer = None
         self.profile_window = None
-        modes = (CONTROL_MODE, PHYSICAL_MODE, CONSOLE_MODE)
+        modes = (CONTROL_MODE, PHYSICAL_MODE, CONSOLE_MODE, TTS_MODE)
         if initial_mode not in modes:
             raise ValueError(f"unknown initial GUI mode: {initial_mode}")
         self._active_mode = initial_mode
@@ -265,7 +273,7 @@ class ControlWindow:
         selector.pack(fill="x", pady=(0, 6))
         ttk.Label(selector, text="模式").pack(side="left", padx=(0, 6))
         modes = ttk.Combobox(selector, textvariable=self.mode, state="readonly", width=20,
-                             values=(CONTROL_MODE, PHYSICAL_MODE, CONSOLE_MODE))
+                             values=(CONTROL_MODE, PHYSICAL_MODE, CONSOLE_MODE, TTS_MODE))
         modes.pack(side="left")
         modes.bind("<<ComboboxSelected>>", self.change_mode)
         self.profile_button = ttk.Button(selector, text="性能 Profile", command=self.open_profile)
@@ -334,20 +342,99 @@ class ControlWindow:
         ttk.Label(panel, textvariable=self.error_text, wraplength=780, justify="left").grid(
             row=6, column=0, columnspan=2, sticky="w", pady=(5, 0))
         self.console = ConsolePanel(body, self._send_console, summarize)
+        self.voice_panel = ttk.Frame(body)
+        self.voice_panel.columnconfigure(0, weight=1)
+        self.voice_panel.columnconfigure(1, weight=1)
+        self.voice_panel.rowconfigure(4, weight=1)
+        work_mode = ttk.Frame(self.voice_panel)
+        work_mode.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(8, 4))
+        ttk.Label(work_mode, text="工作模式").pack(side="left", padx=(0, 6))
+        self.voice_mode = tk.StringVar(master=self.root, value=VOICE_MODE_LABELS["tts"])
+        self.voice_mode_select = ttk.Combobox(
+            work_mode, textvariable=self.voice_mode, state="disabled", width=16,
+            values=tuple(VOICE_MODE_LABELS.values()))
+        self.voice_mode_select.pack(side="left")
+        self.voice_mode_select.bind("<<ComboboxSelected>>", self.select_voice_mode)
+        self.voice_state_text = tk.StringVar(master=self.root, value="等待板端 v2 hello")
+        ttk.Label(work_mode, textvariable=self.voice_state_text).pack(side="left", padx=10)
+
+        audio_control = ttk.Frame(self.voice_panel)
+        audio_control.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(4, 8))
+        ttk.Label(audio_control, text="麦克风灵敏度").grid(row=0, column=0, sticky="w")
+        self.mic_sensitivity = tk.DoubleVar(master=self.root, value=50)
+        self.mic_sensitivity_scale = ttk.Scale(
+            audio_control, from_=0, to=100, variable=self.mic_sensitivity)
+        self.mic_sensitivity_scale.grid(row=0, column=1, sticky="ew", padx=8)
+        self.mic_sensitivity_text = tk.StringVar(master=self.root, value="50")
+        ttk.Label(audio_control, textvariable=self.mic_sensitivity_text, width=4).grid(
+            row=0, column=2, sticky="e")
+        ttk.Label(audio_control, text="扬声器数字电平").grid(row=0, column=3, sticky="w", padx=(12, 0))
+        self.speaker_level = tk.DoubleVar(master=self.root, value=100)
+        self.speaker_level_scale = ttk.Scale(
+            audio_control, from_=0, to=100, variable=self.speaker_level)
+        self.speaker_level_scale.grid(row=0, column=4, sticky="ew", padx=8)
+        self.speaker_level_text = tk.StringVar(master=self.root, value="100")
+        ttk.Label(audio_control, textvariable=self.speaker_level_text, width=4).grid(
+            row=0, column=5, sticky="e")
+        self.audio_apply_button = ttk.Button(audio_control, text="应用音频参数",
+                                             command=self.apply_audio_controls)
+        self.audio_apply_button.grid(row=0, column=6, sticky="e", padx=(8, 0))
+        audio_control.columnconfigure((1, 4), weight=1)
+        for variable, label in ((self.mic_sensitivity, self.mic_sensitivity_text),
+                                (self.speaker_level, self.speaker_level_text)):
+            variable.trace_add("write", lambda *_args, source=variable, target=label:
+                               self._audio_scale_changed(source, target))
+
+        self.transcript_view = self._output(self.voice_panel, "语音转录", 2, 0)
+        self.waveform_frame = ttk.Frame(self.voice_panel)
+        self.waveform_frame.grid(row=2, column=1, sticky="nsew", padx=3, pady=3)
+        self.waveform_frame.columnconfigure(0, weight=1)
+        self.waveform_frame.rowconfigure((1, 3), weight=1)
+        ttk.Label(self.waveform_frame, text="输入波形 · 板载麦克风").grid(row=0, column=0, sticky="w")
+        self.input_waveform = tk.Canvas(
+            self.waveform_frame, height=78, background="#101c29",
+            highlightthickness=1, highlightbackground="#31465a")
+        self.input_waveform.grid(row=1, column=0, sticky="nsew")
+        ttk.Label(self.waveform_frame, text="输出波形 · 送往扬声器的 PCM").grid(row=2, column=0, sticky="w")
+        self.output_waveform = tk.Canvas(
+            self.waveform_frame, height=78, background="#101c29",
+            highlightthickness=1, highlightbackground="#31465a")
+        self.output_waveform.grid(row=3, column=0, sticky="nsew")
+        self.input_waveform.bind("<Configure>", lambda _event: self._draw_waveform("input"))
+        self.output_waveform.bind("<Configure>", lambda _event: self._draw_waveform("output"))
+
+        ttk.Label(self.voice_panel, text="手动播报（最多 200 字符）").grid(
+            row=3, column=0, sticky="w", pady=(4, 2))
+        self.voice_input = tk.Text(self.voice_panel, height=5, wrap="word", undo=True)
+        self.voice_input.grid(row=4, column=0, sticky="nsew")
+        voice_actions = ttk.Frame(self.voice_panel)
+        voice_actions.grid(row=5, column=0, sticky="ew", pady=(8, 4))
+        self.voice_speak_button = ttk.Button(voice_actions, text="播报", command=self.speak)
+        self.voice_speak_button.pack(side="left")
+        ttk.Label(voice_actions, text="输入或输出波形由板端按帧发送；电平使用 0–100 软件刻度。").pack(
+            side="left", padx=10)
+        self.voice_log_view = self._output(self.voice_panel, "播报与板端事件", 6, 0)
         self._show_mode()
 
     def _show_mode(self):
         if self._active_mode == CONSOLE_MODE:
             self.control_panel.pack_forget()
+            self.voice_panel.pack_forget()
             self.console.frame.pack(fill="both", expand=True)
             example = "COM3" if os.name == "nt" else "/dev/ttyUSB0"
             self.mode_hint.set(f"填写串口，例如 {example}。仅在点击发送或按回车时写入。")
         else:
             self.console.frame.pack_forget()
-            self.control_panel.pack(fill="both", expand=True)
+            if self._active_mode == TTS_MODE:
+                self.control_panel.pack_forget()
+                self.voice_panel.pack(fill="both", expand=True)
+                self.mode_hint.set("统一 voice_serial_v2 工作台。仅在板端 hello 声明对应能力后启用操作。")
+            else:
+                self.voice_panel.pack_forget()
+                self.control_panel.pack(fill="both", expand=True)
             if self._active_mode == PHYSICAL_MODE:
                 self.mode_hint.set("实体 UART 控制；连接后等待 hello，再人工确认实例并查询状态。不会自动发送或重放命令。")
-            else:
+            elif self._active_mode == CONTROL_MODE:
                 self.mode_hint.set("填写 Linux PTY（/dev/pts/N）"
                                    + ("，留空启动本地 mock。" if self.mock_binary else "。"))
 
@@ -407,6 +494,15 @@ class ControlWindow:
                     raise ValueError("ASR 控制模式的波特率固定为 115200。")
                 self.model.connect()
                 self.connection = SerialConnection(lambda: open_physical_serial(path, baud))
+            elif self._active_mode == TTS_MODE:
+                if baud != 115200:
+                    raise ValueError("voice_serial_v2 波特率固定为 115200。")
+                if not path:
+                    raise ValueError("请输入已独占的实体串口，例如 COM3。")
+                self.voice = VoiceSession()
+                self._voice_log.clear()
+                self._voice_log.append("连接已打开；等待明确的 v2 hello，不会自动发送。")
+                self.connection = SerialConnection(lambda: open_physical_serial(path, baud))
             else:
                 if baud != 115200:
                     raise ValueError("ASR 控制模式的波特率固定为 115200。")
@@ -432,6 +528,9 @@ class ControlWindow:
             self.connection.drop_queued_command()
             if self._active_mode == CONSOLE_MODE:
                 self.console.end()
+            elif self._active_mode == TTS_MODE:
+                self.voice.disconnect()
+                self._voice_log.append(self.voice.last_event)
             else:
                 self.model.disconnect()
         self._render_connection()
@@ -456,6 +555,88 @@ class ControlWindow:
 
     def confirm(self):
         self._send(lambda: self.model.confirm(monotonic()))
+
+    def speak(self):
+        if self._active_mode != TTS_MODE:
+            return
+        text = self.voice_input.get("1.0", "end-1c")
+        try:
+            self.submit_tts(text)
+        except (ValueError, OSError) as exc:
+            self._voice_log.append(f"未发送：{exc}")
+        self._render_voice()
+
+    def select_voice_mode(self, _event=None):
+        mode = VOICE_MODE_VALUES.get(self.voice_mode.get())
+        if not mode or not self.connection or not self.connection.ready.is_set():
+            self.settings_error.set("请先连接板端 v2 工作台。")
+            return
+        try:
+            self.connection.send(self.voice.set_mode(mode))
+            self.voice.clear_display()
+            self._draw_waveform("input")
+            self._draw_waveform("output")
+        except (ValueError, OSError) as exc:
+            self.settings_error.set(str(exc))
+
+    def apply_audio_controls(self):
+        if not self.connection or not self.connection.ready.is_set():
+            self.settings_error.set("请先连接板端 v2 工作台。")
+            return
+        sensitivity = int(round(self.mic_sensitivity.get()))
+        speaker = int(round(self.speaker_level.get()))
+        try:
+            self.connection.send(self.voice.set_audio(sensitivity, speaker))
+        except (ValueError, OSError) as exc:
+            self.settings_error.set(str(exc))
+        else:
+            self._audio_dirty = True
+
+    def _audio_scale_changed(self, source, label):
+        label.set(str(int(round(source.get()))))
+        if not self._syncing_audio:
+            self._audio_dirty = True
+
+    def _draw_waveform(self, channel):
+        canvas = self.input_waveform if channel == "input" else self.output_waveform
+        canvas.delete("all")
+        width, height = canvas.winfo_width(), canvas.winfo_height()
+        if width <= 1 or height <= 1:
+            return
+        middle = height / 2
+        canvas.create_line(0, middle, width, middle, fill="#33485b")
+        bins = self.voice.waveforms[channel]
+        if not bins:
+            return
+        scale = 8192  # The TX profile caps the output to one quarter of full scale.
+        if channel == "input":
+            peak = max(abs(value) for pair in bins for value in pair)
+            scale = 1 << (max(8, peak) - 1).bit_length()
+        step = width / len(bins)
+        color = "#57c7a4" if channel == "input" else "#81a8ff"
+        for index, (low, high) in enumerate(bins):
+            x = (index + 0.5) * step
+            y_high = middle - (high / scale) * (height * 0.44)
+            y_low = middle - (low / scale) * (height * 0.44)
+            canvas.create_line(x, y_high, x, y_low, fill=color, width=max(1, step * 0.58))
+        canvas.create_text(width - 5, 4, anchor="ne", text=f"±{scale} PCM", fill="#b6c4d1")
+
+    def submit_tts(self, text):
+        """Submit model- or user-provided text from the Tk owner thread exactly once."""
+        if self._active_mode != TTS_MODE:
+            raise ValueError("请先切换到 TTS 实体串口模式。")
+        if not self.connection or not self.connection.ready.is_set():
+            raise OSError("请先连接实体串口并等待串口就绪。")
+        wire = self.voice.submit_tts(text)
+        command_id = self.voice.active["command_id"]
+        try:
+            self.connection.send(wire)
+        except OSError as exc:
+            self.voice.note_send_failure(str(exc))
+            raise
+        self._voice_log.append(f"发送播报请求 {command_id}（{len(text)} 字符）；不会自动重发。")
+        self._render_voice()
+        return command_id
 
     def perform(self, operation):
         if operation == "start" and self.model.can_command("start"):
@@ -505,6 +686,8 @@ class ControlWindow:
         pending = self.model.pending
         self.model.poll(monotonic())
         connection = self.connection
+        if self._active_mode == TTS_MODE:
+            self.voice.poll()
         if connection is not None:
             if not self._closing and not connection.overflow.is_set():
                 for _ in range(32):
@@ -514,6 +697,29 @@ class ControlWindow:
                         break
                     if self._active_mode == CONSOLE_MODE:
                         self.console.receive(frame)
+                    elif self._active_mode == TTS_MODE:
+                        event = (f"串口帧错误：{frame.error}" if frame.error else
+                                 self.voice.receive(frame.data or b""))
+                        voice_events = list(self.voice.events)
+                        self.voice.events.clear()
+                        event_types = {voice_event["type"] for voice_event in voice_events}
+                        if event and not event_types.intersection(
+                                {"hello", "asr_final", "waveform", "voice_state"}):
+                            self._voice_log.append(event)
+                        for voice_event in voice_events:
+                            if voice_event["type"] == "asr_final":
+                                continue
+                            elif voice_event["type"] == "hello" and self.voice.mode:
+                                self.voice_mode.set(VOICE_MODE_LABELS[self.voice.mode])
+                            elif voice_event["type"] == "voice_state":
+                                continue
+                            elif voice_event["type"] in ("automatic_tts_state", "automatic_tts_end"):
+                                self._voice_log.append(event)
+                            elif voice_event["type"] == "control_applied":
+                                if voice_event["op"] == "set_mode":
+                                    self.voice_mode.set(VOICE_MODE_LABELS[voice_event["mode"]])
+                                else:
+                                    self._audio_dirty = False
                     else:
                         completed = self.model.receive(frame)
                         if completed:
@@ -532,6 +738,11 @@ class ControlWindow:
                     self.settings_error.set(error)
                     if self._active_mode == CONSOLE_MODE:
                         self.console.end()
+                    elif self._active_mode == TTS_MODE:
+                        self.voice.disconnect()
+                        if error:
+                            self._voice_log.append(f"串口错误：{error}")
+                        self._voice_log.append(self.voice.last_event)
                     else:
                         self.model.disconnect(error)
                 self.connection = None
@@ -544,6 +755,7 @@ class ControlWindow:
             self._save_note = note
             self._saved = None
         self._render()
+        self._render_voice()
         self._render_connection()
         self._timer = self.root.after(40, self._tick)
 
@@ -630,6 +842,45 @@ class ControlWindow:
                 self.console.link.set("已连接" if connected else "正在打开串口…")
             self.console.render(connected)
 
+    def _render_voice(self):
+        if self._active_mode != TTS_MODE:
+            return
+        connection = self.connection
+        connected = connection is not None and connection.ready.is_set() and not connection.closed.is_set()
+        if not connected:
+            state = "未连接" if connection is None else "正在打开/断开串口…"
+        else:
+            mode = VOICE_MODE_LABELS.get(self.voice.mode, "等待工作模式")
+            voice_state = self.voice.voice_state or self.voice.state
+            state = f"{mode} · {voice_state} · {self.voice.last_event}"
+            if self.voice.instance:
+                state = f"{self.voice.instance} · {state}"
+        self.voice_state_text.set(state)
+        mode_capable = connected and bool(self.voice.voice_modes)
+        self.voice_mode_select.configure(state="readonly" if mode_capable else "disabled")
+        self.audio_apply_button.configure(
+            state="normal" if connected and self.voice.audio_controls and
+            not self.voice._pending_control else "disabled")
+        self.mic_sensitivity_scale.configure(
+            state="normal" if connected and self.voice.audio_controls else "disabled")
+        self.speaker_level_scale.configure(
+            state="normal" if connected and self.voice.audio_controls else "disabled")
+        if not self._audio_dirty:
+            self._syncing_audio = True
+            try:
+                if self.voice.mic_sensitivity is not None:
+                    self.mic_sensitivity.set(self.voice.mic_sensitivity)
+                if self.voice.speaker_level is not None:
+                    self.speaker_level.set(self.voice.speaker_level)
+            finally:
+                self._syncing_audio = False
+        speak_enabled = (connected and self.voice.can_submit and self.voice.mode == "tts")
+        self.voice_speak_button.configure(state="normal" if speak_enabled else "disabled")
+        self._show(self.voice_log_view, "\n".join(self._voice_log))
+        self._show(self.transcript_view, self.voice.transcript)
+        self._draw_waveform("input")
+        self._draw_waveform("output")
+
     def close(self):
         if self._timer is not None:
             self.root.after_cancel(self._timer)
@@ -644,11 +895,14 @@ class ControlWindow:
         self.root.destroy()
 
 
-def launch(mock_binary=None, baud=115200, *, initial_mode=CONTROL_MODE, initial_port=""):
+def launch(mock_binary=None, baud=115200, *, initial_mode=CONTROL_MODE, initial_port="",
+           auto_connect=False):
     try:
         root = tk.Tk()
     except tk.TclError as exc:
         raise RuntimeError(f"无法打开控制窗口：{exc}") from exc
-    ControlWindow(root, mock_binary=mock_binary, baud=baud, initial_mode=initial_mode,
-                  initial_port=initial_port)
+    window = ControlWindow(root, mock_binary=mock_binary, baud=baud, initial_mode=initial_mode,
+                           initial_port=initial_port)
+    if auto_connect:
+        root.after_idle(window.connect)
     root.mainloop()

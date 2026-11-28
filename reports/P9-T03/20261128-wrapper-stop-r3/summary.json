@@ -1,0 +1,47 @@
+{
+  "task": "P9-T03-wrapper-contract",
+  "run_id": "20261128-wrapper-stop-r3",
+  "bound_snapshot": {
+    "head": "cf90696c73876d43f8353c0809c93a6776dab7bd",
+    "origin_main": "68fedf9817bde693e6ac3b7ded8fa589ce3e2e50",
+    "tree_policy": "uncommitted shared-tree snapshot; exact tested source hashes are recorded below",
+    "spec_sha256": {
+      "docs\\spec\\11_AUDIO_PLAYBACK.md": "920c890e94c08919f340b5ed36220b9e20f08a55d52fb99300be773c2f601ead",
+      "docs\\spec\\implementation\\M11_P9_T03_NAVIGATOR_TX.md": "0a46598550cc2686a66349dad6abe246bf513b9ae2a197b4388073584ceaedcc",
+      "docs\\TTS_DEVELOPMENT_PLAN.md": "1bbd297ec1dd82f908fef82c6cc35f049e3ac6eef0748f0eb4765ed5fe56e424",
+      "docs\\AGENT_DEVELOPMENT_PLAN.md": "07ed70017276c26a41b3787a07eb008912d4bcd2956467ebdb5c297ae585aa1f",
+      "docs\\verification\\TEST_PLAN.md": "551c91b75f205d0f50aaad4ce9625ca0cc8014a5c6a4e7a20eaf2ad3147ebee0"
+    }
+  },
+  "model_scope": "functional FIFO stand-in; no vendor-XPM or metastability claim",
+  "contract": "navigator-tx-wav-v1; deployable=false",
+  "compile_command": [
+    "D:\\iverilog\\bin\\iverilog.EXE",
+    "-g2012",
+    "-s",
+    "tb_navigator_audio_tx",
+    "-o",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T03\\20261128-wrapper-stop-r3\\tb_navigator_audio_tx.vvp",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_navigator_audio_tx.sv",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\audio_cdc_fifo.sv",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\i2s_tx_serializer.sv",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\navigator_audio_tx.sv"
+  ],
+  "compile_exit_code": 0,
+  "simulation_command": [
+    "D:\\iverilog\\bin\\vvp.EXE",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T03\\20261128-wrapper-stop-r3\\tb_navigator_audio_tx.vvp",
+    "+TRACE=D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-wrapper-stop-r3\\wrapper_serial.csv"
+  ],
+  "simulation_exit_code": 1,
+  "status": "FAIL",
+  "stage": "simulation",
+  "sha256": {
+    "pl\\tb\\audio\\tb_navigator_audio_tx.sv": "daa7e3c6ff2085c253f3c2a45ee1e8a4cb274cd2a5512aab6b5dc50c31d25762",
+    "pl\\rtl\\audio\\audio_cdc_fifo.sv": "3698b49eeb4e9f459fca37d60d14860462e0c174b574d429e04346da05c6eec0",
+    "pl\\rtl\\audio\\i2s_tx_serializer.sv": "de2be252909f016881cec681c4fec76bc836dcd5df8ea88b1ec0414153b6b783",
+    "pl\\rtl\\audio\\navigator_audio_tx.sv": "c6f47183feaf99eec58dd581626882c7a2fafcd86ba19f2e65c88842113c5234",
+    "pl\\tb\\audio\\i2s_tx_oracle.py": "a905801dc6e5600ef53b7d2f6516be0d3ca18af5a23acf8566621b6aec82d09b",
+    "scripts\\verification\\run_navigator_audio_tx_tests.py": "7d455cec5bb3ab9ae48dcaf3d50a207f2e8a24f5d9b8f5e61ce9b82fa21fb652"
+  }
+}

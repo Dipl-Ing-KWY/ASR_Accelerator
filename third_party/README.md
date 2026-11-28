@@ -17,3 +17,12 @@ PC 原模型的 Python 依赖见 [Windows x64 lock](../scripts/build/requirement
 外部代码与 `ps/`、`pl/` 的本项目实现分开维护；通过版本清单和补丁关联。需要内核/BSP 外部工作区时同样登记准确位置和身份，不把庞大的构建输出复制到项目源码中。
 
 固定投影离线 Decode 使用同一上游 commit 的独立补丁。在一次新解包中选择该补丁或 P1 AddOne 补丁。Windows 构建随后仍使用既有 MinGW 兼容补丁。[固定投影补丁](patches/sherpa-onnx-v1.12.40-fixed-ort-decode.patch) · [构建入口](../scripts/build/build_p1_003_sherpa.py) · [验收](../reports/P6-001/20261125-m4-sherpa-fixed-decode/summary.md)
+
+P9 的独立 CPU 合成构建从同一 sherpa v1.12.40 / ORT 1.24.4 来源锁解包。前端补丁在 VITS 中导出整段预检和预检后生成接口。Windows 构建随后应用既有 MinGW 补丁。[TTS 前端补丁](patches/sherpa-onnx-v1.12.40-tts-frontend-preflight.patch) · [构建入口](../scripts/build/build_tts.py)
+
+| TTS 构建依赖 | 上游 CMake 固定 revision 和 archive SHA-256 | 许可记录 |
+|---|---|---|
+| eSpeak NG for Piper | `f6fed6c58b5e0998b8e68c6610125e2d07d595a7` · `70cbf4050e7a014aae19140b05e57249da4720f56128459fbe3a93beaf971ae6` | GPL v3 文本及随源码的附加通知。[固定源码](https://github.com/csukuangfj/espeak-ng/tree/f6fed6c58b5e0998b8e68c6610125e2d07d595a7) |
+| Piper phonemize | `78a788e0b719013401572d70fef372e77bff8e43` · `89641a46489a4898754643ce57bda9c9b54b4ca46485fdc02bf0dc84b866645d` | MIT。[固定源码](https://github.com/csukuangfj/piper-phonemize/tree/78a788e0b719013401572d70fef372e77bff8e43) |
+
+两套候选使用冻结的中文词典及共用 FST 资产。候选来源锁记录下载 revision、逐文件哈希及许可状态。Huayan 模型卡中的训练数据许可为 Unknown，候选 profile 用于本地探索。[模型来源锁](../model/metadata/tts/candidate_sources.json)

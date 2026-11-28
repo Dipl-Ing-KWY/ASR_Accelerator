@@ -1,0 +1,2 @@
+FATAL: D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_navigator_audio_tx.sv:288: expected full FIFO with zero sent before unmute: accepts=256 ready=1 occupancy=255 wp=256 rp=1 wr_full=0 pending=1 status=e8000000
+       Time: 12160000  Scope: tb_navigator_audio_tx.run_test

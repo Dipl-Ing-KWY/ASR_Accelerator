@@ -132,3 +132,35 @@ Windows 实机脚本在同一 Tk 界面上调用控制按钮，并保留串口�
 「导入 Profile」接受已有的 P1-004 基准 JSONL、ORT kernel trace JSON，以及包含 `ASR_PROFILE`、`MIC_PROFILE`、`ASR_HYBRID_OP_PROFILE`、`ASR_HYBRID_HAL_PROFILE` 或 `ASR_HYBRID PROFILE` 的诊断日志。可以直接用仓库的 [领航者 ORT 样例](../../reports/P1-004/20261122-navigator-b1/profile/ort-intra1_2018-03-09_13-29-26.json) 查看热点。现有板端程序可用 `ASR_PROFILE_STREAM=1` 或 `ASR_PROFILE_PROJECTION=1` 收集适用测点，沿用原入口将诊断写入独立日志，然后导入 PC。板端测点的启用、取证和实测口径见 [性能基准](PERFORMANCE_BENCHMARK.md)。
 
 表格显示次数、累计、平均、P95、最大值和可用的 CPU 累计时间。P95 使用最近秩法。基准 RTF 来自 utterance 行的服务时间和音频时长。M4、Custom Op、HAL、M5 和 ORT 的累计时间可能重叠，比较同一组，或使用该组的 `total`/`wall` 行。导入在后台执行，文件最大 64 MiB。串口协议继续传状态与文本，板端细分耗时通过诊断文件查看。
+
+<a id="领航者手工-tts-播报"></a>
+
+## 领航者语音工作台
+
+同一个 `voice_serial_v2` 工作台提供三种工作模式。部署沿用冻结的 CPU_ONLY ASR、Huayan x_low 双线程 TTS 和 E 标签 RX/TX 镜像。
+
+| 工作模式 | 使用方法 |
+| --- | --- |
+| 仅 ASR | 选中后自动监听。对板载麦克风说话，结果出现在「语音转录」。 |
+| 仅 TTS | 在「手动播报」输入中文并点击「播报」。 |
+| 半双工复读 | 说一句并停顿。最后检出语音约 3 秒后，板端结束收音并把本轮非空转录读出来，实际排空并静音后继续监听。 |
+
+输入波形来自板载麦克风，纵轴自动缩放并显示 PCM 刻度。输出波形来自送往扬声器的 PCM，采用固定刻度。麦克风灵敏度调节语音触发阈值，扬声器数字电平调节下一条播报的振幅。拖动滑块后点「应用音频参数」。波形与工作模式需板端 hello 宣布相应能力。断句后还需 ASR 收尾和 TTS 合成。
+
+双击 [navigator_tts_debug.cmd](../../scripts/host/navigator_tts_debug.cmd)，或从仓库根目录运行以下命令。脚本依次准备维护口、启动或复用板端服务、打开工作台并自动连接 COM3。
+
+```powershell
+& scripts/host/start_navigator_serial_lab.ps1 -Action Launch -VoiceTts
+```
+
+SD 根目录需有 [TTS 板端基础包](../../artifacts/board/20261128-p9-t06-tts-serial-r2/navigator-tts-serial.tar)，旧版验证包可由启动脚本校验后自动升级。启动脚本首次经 COM4 上传并核验 [语音工作台增量包](../../artifacts/board/20261128-navigator-voice-workbench/voice-workbench.tgz)，后续从 SD 复用。原有 `asr-lab-v1` 和 `p1-003-smoke` 负责串口移交与运行库。冷启动时先让 COM3 进入已登录的 Linux shell。USB Slave 提供独立维护口（本配置为 COM4）。若脚本提示等待 COM4，接入 USB Slave 数据线，脚本检测到端口后会继续。本次开机保留 USB Slave 连接即可反复使用工作台。
+
+USB3320 初始化超时会让维护口无法枚举。如果启动提示当前开机的探测失败，拔掉 USB Slave 数据线，彻底断电再上电。等 Linux shell 就绪后重新启动，看到等待 COM4 的提示再接线。[USB3320 初始化与恢复问题](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/13)
+
+文本最多 200 个 Unicode 字符。活动播报占用一个请求槽，断线或超时后显示结果未知并避免重复提交。退回维护模式时先断开工作台，再经 COM4 执行恢复。
+
+```powershell
+& scripts/host/start_navigator_serial_lab.ps1 -Action Restore -VoiceTts -HostTxStopped
+```
+
+后续思考模型的接入点是 GUI 所有者线程的 `ControlWindow.submit_tts(text)`。手工按钮调用同一方法，返回板端命令关联 ID。独立上位机适配器可用 `VoiceSession.submit_tts(text) -> bytes` 生成经过校验的 v2 `speak` 帧，由其串口发送器提交一次。受理回复确认板端已接收，完成以对应的 `tts_end` 为准。[协议与限值](../spec/09B_SPEECH_MODE_CONTROL.md#7-串口-voice_serial_v2-扩展)

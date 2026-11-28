@@ -257,3 +257,9 @@ submit/config guard只包围一次有界编程操作和RECOVERING检查。等待
 **M05-ERR-201**：恢复超期的监督与可能阻塞的provider停止调用不能占同一唯一工作线程。监督者可将设备/作业标DEVICE_OFFLINE且buffers_reusable=false，并保持所有DMA/executor/callback/timer引用；阻塞停止操作仍持引用，其未来返回不得改写已发布终态。只有独立证据确认停写、executor不再copy及全部回调退出才回收。重新启用设备需要显式重新探测/协调reset和新epoch，不能自动把OFFLINE改成正常SUCCESS。
 
 验证：T-DMA-04 关闭全部callback后仅推进虚拟单调时钟，必须进入RECOVERING；在最后row copy中使deadline到达则不发布SUCCESS。provider永久不返回时监督仍发布OFFLINE且pin不为0；最终停机证据到达前任何release均不得使该内存可重用。
+
+## 中文 TTS 播放扩展的衔接（2026-11-27）
+
+[M11 播放](11_AUDIO_PLAYBACK.md) 增加音频 TX 消费者，M5 仍是 DMA 唯一 owner。新 TX 通道、coherent period、lease、用户映射/UAPI、提交/完成与取消证据由 P9-T03/04 冻结；旧 Audio RX、固定加速器 work 和任意在途区域不得被播放复用覆盖。模型权重和普通 ORT 中间结果不因此迁入 DMA pool。
+
+通道绑定、provider、末 period 有效帧/对齐、复位影响与回调同步必须有明确证据。TX descriptor 完成可证明该 period 设备读结束的条件须由 provider 核验；它不证明 FIFO/移位器/DAC 已播完。M11 与 M9B 使用分别可观测的停止/输出静默证明，再允许复用内存与恢复采集。参见 [M00-IF-302](00_INTERFACE_CONTRACT.md#m00-if-302)、[M00-TM-302](00_INTERFACE_CONTRACT.md#m00-tm-302)。既有 CMA 和故障恢复 Issues 继续跟踪，不以新文档关闭。

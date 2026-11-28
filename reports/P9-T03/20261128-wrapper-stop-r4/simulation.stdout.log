@@ -1,0 +1,2 @@
+FATAL: D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_navigator_audio_tx.sv:298: expected FIFO refill/full before STOP: accepts=258 ready=1
+       Time: 13960000  Scope: tb_navigator_audio_tx.run_test

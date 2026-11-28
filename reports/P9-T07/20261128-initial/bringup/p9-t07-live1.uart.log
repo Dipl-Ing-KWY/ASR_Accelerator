@@ -1,0 +1,48 @@
+cd /tmp/p9_voice && ( printf '\nP9_VOICE_027eeedc_BEGIN\ n'; code=0; mkfifo p9-t07-live1.fifo && ( tee p9-t07-live1.events.log <p9-t07-livve1.fifo & relay=$!; sh run_navigator_voice_lab.sh /tmp/p9_voice /tmp/p9-t07-livee1 2 >p9-t07-live1.fifo 2>p9-t07-live1.stderr.log || code=$?; wait "$relay"; exitt "$code" ) || code=$?; printf '\nP9_VOICE_027eeedc_END %s\n' "$code" )
+
+P9_VOICE_027eeedc_BEGIN
+asr-sherpa-hybrid: OK
+mic-live-stream: OK
+navigator_voice_lab: OK
+run_navigator_console_capture.sh: OK
+run_navigator_voice_lab.sh: OK
+libsherpa-onnx-c-api.so: OK
+profiles/huayan-x-low/profile.t2.json: OK
+text/prompt.txt: OK
+{"asr_mode":"CPU_ONLY","cma_free_kib":14176,"cycles":2,"event":"run_start","lab_hwm_kib":6208,"lab_rss_kib":6208,"mem_available_kib":900612,"mono_ns":717933117578,"policy":"DUAL_RESIDENT_SERIAL","run_id":"p9-t07-live1","schema":"p9_t07.voice.v1","tx_profile":"navigator-tx-wav-v1/E"}
+{"asr_hwm_kib":69264,"asr_rss_kib":69264,"cma_free_kib":14176,"event":"asr_initialized","lab_hwm_kib":6276,"lab_rss_kib":6276,"mem_available_kib":841468,"mono_ns":735778742177,"pid":641,"run_id":"p9-t07-live1","schema":"p9_t07.voice.v1"}
+{"asr_hwm_kib":69264,"asr_rss_kib":69264,"cma_free_kib":14176,"elapsed_ns":30001941502,"event":"tts_initialized","lab_hwm_kib":51300,"lab_rss_kib":50664,"mem_available_kib":808432,"mono_ns":765781732287,"run_id":"p9-t07-live1","schema":"p9_t07.voice.v1"}
+{"accepted":true,"asr_hwm_kib":69264,"asr_rss_kib":69264,"cma_free_kib":14176,"directory":"mic-1","epoch":1,"event":"asr_start","lab_hwm_kib":51300,"lab_rss_kib":50664,"mem_available_kib":808432,"mono_ns":765783047175,"pcm_samples":917504,"period_samples":4096,"periods":224,"resident_pid":641,"run_id":"p9-t07-live1","schema":"p9_t07.voice.v1","source":"finite_mic"}
+P9_MIC_STARTED
+{"accepted":true,"asr_hwm_kib":69332,"asr_rss_kib":69332,"cma_free_kib":9196,"event":"tts_request","generation":1,"lab_hwm_kib":51300,"lab_rss_kib":50728,"mem_available_kib":805200,"mono_ns":768969013577,"request_id":"tts-1","run_id":"p9-t07-live1","schema":"p9_t07.voice.v1","text":"你好，欢迎使用语音合成。","waiting_for_epoch":1}
+{"observed_ns":789491294369,"type":"partial","epoch":1,"generation":1,"chunk":1,"samples":16378,"last_sample_index":16377,"monotonic_us":20540636,"text":""}
+{"observed_ns":790795111830,"type":"partial","epoch":1,"generation":1,"chunk":2,"samples":24570,"last_sample_index":24569,"monotonic_us":21844098,"text":""}
+{"observed_ns":792111531001,"type":"partial","epoch":1,"generation":1,"chunk":3,"samples":36858,"last_sample_index":36857,"monotonic_us":23160913,"text":"我做了介绍"}
+{"observed_ns":793419111782,"type":"partial","epoch":1,"generation":1,"chunk":4,"samples":45050,"last_sample_index":45049,"monotonic_us":24468468,"text":"我做了介绍"}
+{"observed_ns":794729521341,"type":"partial","epoch":1,"generation":1,"chunk":5,"samples":57338,"last_sample_index":57337,"monotonic_us":25778898,"text":"我做了介绍我想"}
+{"observed_ns":796038182644,"type":"partial","epoch":1,"generation":1,"chunk":6,"samples":65530,"last_sample_index":65529,"monotonic_us":27087563,"text":"我做了介绍我想说的是"}
+{"observed_ns":797351837057,"type":"partial","epoch":1,"generation":1,"chunk":7,"samples":77818,"last_sample_index":77817,"monotonic_us":28401221,"text":"我做了介绍我想说的是大家我"}
+{"observed_ns":798660554220,"type":"partial","epoch":1,"generation":1,"chunk":8,"samples":86010,"last_sample_index":86009,"monotonic_us":29709954,"text":"我做了介绍我想说的是大家我主要研究感"}
+{"observed_ns":799972032649,"type":"partial","epoch":1,"generation":1,"chunk":9,"samples":98298,"last_sample_index":98297,"monotonic_us":31021405,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":801276560546,"type":"partial","epoch":1,"generation":1,"chunk":10,"samples":106490,"last_sample_index":106489,"monotonic_us":32325907,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":802587881343,"type":"partial","epoch":1,"generation":1,"chunk":11,"samples":118778,"last_sample_index":118777,"monotonic_us":33637228,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":803892483328,"type":"partial","epoch":1,"generation":1,"chunk":12,"samples":126970,"last_sample_index":126969,"monotonic_us":34941861,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":805203847541,"type":"partial","epoch":1,"generation":1,"chunk":13,"samples":139258,"last_sample_index":139257,"monotonic_us":36253230,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":806512686396,"type":"partial","epoch":1,"generation":1,"chunk":14,"samples":147450,"last_sample_index":147449,"monotonic_us":37562074,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":807828664777,"type":"partial","epoch":1,"generation":1,"chunk":15,"samples":159738,"last_sample_index":159737,"monotonic_us":38878026,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":809137934228,"type":"partial","epoch":1,"generation":1,"chunk":16,"samples":167930,"last_sample_index":167929,"monotonic_us":40187284,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":810449251209,"type":"partial","epoch":1,"generation":1,"chunk":17,"samples":180218,"last_sample_index":180217,"monotonic_us":41498605,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":811758514054,"type":"partial","epoch":1,"generation":1,"chunk":18,"samples":188410,"last_sample_index":188409,"monotonic_us":42807879,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":813070510169,"type":"partial","epoch":1,"generation":1,"chunk":19,"samples":200698,"last_sample_index":200697,"monotonic_us":44119903,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":814375465566,"type":"partial","epoch":1,"generation":1,"chunk":20,"samples":208890,"last_sample_index":208889,"monotonic_us":45424843,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":815691136507,"type":"partial","epoch":1,"generation":1,"chunk":21,"samples":221178,"last_sample_index":221177,"monotonic_us":46740518,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":816995752682,"type":"partial","epoch":1,"generation":1,"chunk":22,"samples":229370,"last_sample_index":229369,"monotonic_us":48045120,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":818312238117,"type":"partial","epoch":1,"generation":1,"chunk":23,"samples":241658,"last_sample_index":241657,"monotonic_us":49361611,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":819622247524,"type":"partial","epoch":1,"generation":1,"chunk":24,"samples":249850,"last_sample_index":249849,"monotonic_us":50671625,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":820937981837,"type":"partial","epoch":1,"generation":1,"chunk":25,"samples":262138,"last_sample_index":262137,"monotonic_us":51987331,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":822245748570,"type":"partial","epoch":1,"generation":1,"chunk":26,"samples":270330,"last_sample_index":270329,"monotonic_us":53295098,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":823561931779,"type":"partial","epoch":1,"generation":1,"chunk":27,"samples":282618,"last_sample_index":282617,"monotonic_us":54611308,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":824871450260,"type":"partial","epoch":1,"generation":1,"chunk":28,"samples":290810,"last_sample_index":290809,"monotonic_us":55920829,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":826183401441,"type":"partial","epoch":1,"generation":1,"chunk":29,"samples":303098,"last_sample_index":303097,"monotonic_us":57232763,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":827497773280,"type":"partial","epoch":1,"generation":1,"chunk":30,"samples":305835,"last_sample_index":305834,"monotonic_us":58547134,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}
+{"observed_ns":827497854736,"type":"final","epoch":1,"generation":1,"chunk":30,"samples":305835,"last_sample_index":305834,"monotonic_us":58547269,"text":"我做了介绍我想说的是大家我主要研究感兴趣的"}

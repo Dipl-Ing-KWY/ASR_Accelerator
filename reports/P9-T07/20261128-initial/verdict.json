@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "run_id": "p9-t07-live2",
+  "asr_epochs": [
+    1,
+    2,
+    3
+  ],
+  "capture_samples_each": 917504,
+  "asr_samples_each": 305835,
+  "tts_cycles": [
+    {
+      "request_id": "tts-1",
+      "segments": 1,
+      "tx_frames": 96000,
+      "guard_ms": 50,
+      "guard_report_to_mic_start_ms": 3128.447
+    },
+    {
+      "request_id": "tts-2",
+      "segments": 1,
+      "tx_frames": 89088,
+      "guard_ms": 50,
+      "guard_report_to_mic_start_ms": 3131.952157
+    }
+  ],
+  "tx_frames": 185088,
+  "tx_bytes": 740352,
+  "paired_replay_comparison": false,
+  "quiet_guard_ms": 50
+}

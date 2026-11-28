@@ -109,3 +109,9 @@
 公共合同是跨模块唯一权威；父规格负责功能与验收；本目录保存可选用的 Proposed 参考实现和对应周期/容量模型。Fixed/Proposed/TBD 与编译时/运行时可变性是两个独立维度，定义见公共合同。参考实现文件名不构成已创建源码，生产配置须有冻结证据。
 
 原 `M1-001`、`IF-X01` 等编号保留为历史兼容别名；规范性编号使用 M01-FR/IF/TM/NUM/ERR 形式，逐项映射见[需求追踪](../../verification/REQUIREMENTS_TRACEABILITY.md)。叶子 S ID 保留，不新增另一套模块。没有冻结数值模型时，只可证明参数化接口原型，不能宣称真实模型可独立落地。
+
+## 8. 中文 TTS 增量实施入口（2026-11-27）
+
+原 M1～M8 的 53 个单元不重编号。新增 [M10 TTS](../10_TTS_RUNTIME.md) 定义 M10.S01～S05，[M11 播放](../11_AUDIO_PLAYBACK.md) 定义 M11.S01～S06，[M9 模式](../09B_SPEECH_MODE_CONTROL.md) 定义 M9.V01～V04；细化卡直接在这些父规格中维护，避免复制一套不同合同。[P9 开发计划](../../TTS_DEVELOPMENT_PLAN.md) 给出任务依赖、可写路径、证据及 TTS-G0～G4。
+
+P9-T03 的[领航者固定 WAV 资格接口](M11_P9_T03_NAVIGATOR_TX.md)绑定播放格式、寄存器/UAPI、provider 和 reset/停止证明，供 P9-T04 实现与独立验证使用。此实例的部署属性为 `deployable=false`。

@@ -20,18 +20,22 @@ std::vector<Frame> LineFramer::Feed(std::string_view input) {
   while (!input.empty()) {
     const auto end = input.find('\n');
     const auto piece = input.substr(0, end);
+    const auto wire_piece_size = piece.size() + (end == std::string_view::npos ? 0 : 1);
     if (!discarding_) {
-      if (pending_.size() + piece.size() + 1 > kRequestBytes) {
+      if (wire_piece_size > request_bytes_ - pending_wire_bytes_) {
         discarding_ = true;
         pending_.clear();
       } else {
         pending_.append(piece);
+        pending_wire_bytes_ += wire_piece_size;
       }
     }
     if (end == std::string_view::npos) break;
     if (!pending_.empty() && pending_.back() == '\r') pending_.pop_back();
-    frames.push_back({std::move(pending_), discarding_});
+    frames.push_back({std::move(pending_), discarding_,
+                      discarding_ ? request_bytes_ + 1 : pending_wire_bytes_});
     pending_.clear();
+    pending_wire_bytes_ = 0;
     discarding_ = false;
     input.remove_prefix(end + 1);
   }
@@ -85,7 +89,8 @@ SerialPort::~SerialPort() {
 }
 
 std::size_t OutputQueue::Count() const {
-  return urgent_.size() + active_.has_value() + hello_.has_value() + partial_.has_value();
+  return urgent_.size() + active_.has_value() + hello_.has_value() + partial_.has_value() +
+         telemetry_.has_value();
 }
 
 bool OutputQueue::CanReply() const {
@@ -94,6 +99,7 @@ bool OutputQueue::CanReply() const {
 
 bool OutputQueue::Reply(std::string frame) {
   if (frame.size() > kFrameBytes || !CanReply()) return false;
+  if (Count() >= kReplySlots) telemetry_.reset();
   if (Count() >= kReplySlots) partial_.reset();
   if (Count() >= kReplySlots) hello_.reset();
   urgent_.push_back(std::move(frame));
@@ -112,9 +118,15 @@ void OutputQueue::Partial(std::string frame) {
   }
 }
 
+void OutputQueue::Telemetry(std::string frame) {
+  if (frame.size() <= 1024 && (telemetry_ || Count() < kReplySlots))
+    telemetry_ = std::move(frame);
+}
+
 bool OutputQueue::Terminal(std::vector<std::string> frames) {
   partial_.reset();
   hello_.reset();
+  telemetry_.reset();
   if (frames.size() > kQueueFrames - Count()) return false;
   for (const auto& frame : frames) {
     if (frame.size() > kFrameBytes) return false;
@@ -135,6 +147,11 @@ bool OutputQueue::Pump(int fd, Clock::time_point now) {
       active_ = std::move(partial_);
       partial_.reset();
       last_partial_ = now;
+    } else if (telemetry_ &&
+               (!last_telemetry_ || now - *last_telemetry_ >= std::chrono::milliseconds(150))) {
+      active_ = std::move(telemetry_);
+      telemetry_.reset();
+      last_telemetry_ = now;
     }
     if (!active_) return true;
     offset_ = 0;

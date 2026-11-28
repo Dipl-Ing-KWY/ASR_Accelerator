@@ -1,0 +1,34 @@
+{
+  "task": "P9-T01",
+  "run_id": "20261127-contract-ready",
+  "spec_baseline": "68fedf9817bde693e6ac3b7ded8fa589ce3e2e50",
+  "workspace_head": "cf90696c73876d43f8353c0809c93a6776dab7bd",
+  "harness_self_test": {
+    "status": "PASS",
+    "command": "python -m unittest discover -s tests/ps_only/tts -p \"test_*.py\" -v",
+    "exit_code": 0,
+    "tests_passed": 14,
+    "evidence": "oracle-tests.log"
+  },
+  "cpp_contract": "NOT_RUN_PENDING_PARENT_CMAKE_LINK_AND_REPAIRED_BUILD",
+  "cli_acceptance": "NOT_RUN_CURRENT_BINARY_STALE_TO_SOURCE",
+  "current_unbound_binary": {
+    "path": "build/host/tts_win01/runtime/tts_demo.exe",
+    "sha256": "2b9057b2e6772dfb8c986daefbf14862701bc7dfad819df0bce5038ae688a96a"
+  },
+  "profiles": {
+    "aishell3-low": {
+      "sha256": "3e3730a9a657a2619fd1635d07354b7c996c60b983934bb165f6f175ec4f0571",
+      "deployable": false
+    },
+    "huayan-x-low": {
+      "sha256": "beee14a9aa38462c39bfb75ba789c6c32188b68e942fc4655923cfc5e488814c",
+      "deployable": false
+    }
+  },
+  "blockers": [
+    "Owner reports strict OOV handling in the AISHELL3 base lexicon blocks the current source snapshot.",
+    "The available binary predates the latest source edits and is not eligible for binding.",
+    "CMake target/link and C++ runner are owned by the parent agent and remain pending."
+  ]
+}

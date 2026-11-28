@@ -21,6 +21,9 @@
 | M6 | GP 控制寄存器、本地工作流、PL 状态/中断 | [加速控制](06_ACCELERATOR_CONTROL.md) |
 | M7 | AXIS 包、BRAM、固定 Tile 调度、数据重组 | [数据流与缓冲](07_DATAFLOW_BUFFER.md) |
 | M8 | 数学运算、累加、已确认的量化语义 | [计算引擎](08_COMPUTE_ENGINE.md) |
+| M9 扩展 | 有限 ASR/TTS 模式、请求、执行许可和上位机交互 | [模式切换](09B_SPEECH_MODE_CONTROL.md) |
+| M10 | 固定中文 TTS 前端、会话、短句合成与源 PCM 所有权 | [TTS Runtime](10_TTS_RUNTIME.md) |
+| M11 | 播放格式/重采样、TX FIFO/I²S 与输出收尾；DMA 仍归 M5 | [音频播放](11_AUDIO_PLAYBACK.md) |
 
 <a id="m00-fr-001"></a>
 **M00-FR-001**（兼容别名 `IF-001`）：目标为领航者 XC7Z020CLG400-2、1 GB DDR3、ES8388 I²S、ARM32 Linux SMP、双核 Cortex-A9。当前候选为 Zipformer Small CTC INT8，具体产物及 revision 尚未冻结。1 GB 是板级容量，不是应用可用内存。
@@ -300,3 +303,21 @@ START 等待完整边界、SNAPSHOT 等待 BCLK 的超期由 M5 控制期限管�
 当前应用原型采用 [M9 串口规格](09A_PS_SERIAL_PROTOTYPE.md)：单板/单 PC、有限会话、JSONL、简单控制与外部总结；需求 M09S、测试 T-SER、任务 P8-S01～S04。[M9 网口规格](09_PS_APPLICATION_SERVICE.md)作为后续网络 profile，包含版本化网络事件、命令幂等、设备级 journal 和 ACK/补传，沿用 M09 / T-APP / P8-001～008。两种 profile 分别绑定规格，不能把网络可靠性要求隐式施加到串口原型，也不能将串口通过当作网口验收。M00～M08 原定义保持有效。
 
 M9消费M4.S06的不可变结果，控制经M4.S07/音频owner转交；InferenceWorker仍是唯一stream owner，M5仍拥有ASR AXI DMA与资源恢复。普通PS GEM网络DMA由Linux网卡驱动管理。M9的session/journal/command标识不替代capture_epoch、stream_generation或M5 job身份。首版采用EOF-only final和显式有限窗口能力，不隐式启用endpoint或即时硬件停采；相关已知问题见M9 §15。
+
+## 14. TTS、播放与模式切换增量（2026-11-27）
+
+适用新增 [M9 模式控制](09B_SPEECH_MODE_CONTROL.md)、[M10](10_TTS_RUNTIME.md)、[M11](11_AUDIO_PLAYBACK.md)。当前为 Proposed Contract，既有 M00～M08、M09/M09S 编号保持原义。本文将源波形类型的字段权威委托给 M10、播放证据的细节委托给 M11，不重复定义不同结构。
+
+<a id="m00-if-301"></a>
+**M00-IF-301 — TTS 身份与拥有音频。** M9 分配 request_id/generation 并与 ASR session/epoch 分别关联；M10 按 [OwnedAudioBlock](10_TTS_RUNTIME.md) 交付有独立寿命的 native mono f32 波形。M11 在容量与身份验证通过的接受点获取移动或显式复制后的所有权，拒绝不夺权。旧代回调不发布到新请求，借用的 sherpa callback 指针不得跨回调排队；精确字段、限值及语义由 M10/M9B 单一维护。
+
+<a id="m00-tm-301"></a>
+**M00-TM-301 — 计算互斥与模式。** M9 唯一仲裁 ASR/TTS 的模型初始化、预热与 Run。M4 仍是 ASR stream 唯一 owner，M10 是 TTS session 唯一 owner。归还单次 Run 借用不解除 TTS 播放阶段对新 ASR 的封闭；BOOT 生命周期许可与未启动资源证明按 M9B 定义。两会话驻留须有内存证据，不等于允许同时推理；单驻留必须记录销毁/加载时延。
+
+<a id="m00-tm-302"></a>
+**M00-TM-302 — 切换安全门。** ASR 切出保留真实有限窗口自然 EOF、M4 尾处理及 M5 停止/引用证明；播放切出分别核对 MODEL_QUIESCENT 与 OUTPUT_QUIESCENT（或 M9B 明确允许、与当前身份绑定的未启动证明）。模型返回、DMA callback、FIFO empty、mute、软件等待、进程退出分别只证明其有限事实。缺任一切换所需证明则不开放新采集，并保留仍可能被对应 owner 访问的资源；已有独立停读/无引用证据的单个 TX period 或已消费源 PCM 可及时退役，不必等全请求结束。独立监督可以报告 FAULT/OFFLINE，并保留未安全对象的所有权。单驻留还须由各模型 owner 按 M9B 完成卸载、回收验证和 ASR 重载后才公布 READY。
+
+<a id="m00-if-302"></a>
+**M00-IF-302 — TX 数据与共享配置。** 模型/ORT 中间张量留普通内存；共享 TX pool、DMA channel/地址/descriptor/cache/屏障/停止归 M5。Audio RX/TX 与加速器按用途分区并分别持 lease，不覆盖在途数据；M11 管播放数据面和 FIFO/I²S TX，M1 既有 audio profile owner 唯一协调共享 Codec/时钟。新 TX profile/UAPI/BD/DT 必须同源冻结，未知物理字段不能用 ADC 或加速器默认值替代。
+
+上述四条对应 T-TTS、T-PLAY、T-SWITCH，逐项映射见[追踪表](../verification/REQUIREMENTS_TRACEABILITY.md)。TTS 输出设备不是自动存在的 ALSA 声卡；首版使用已经验证或按 P9-T03/04 明确建立的输出通路，运行时不通过反复重配 FPGA 实现切换。

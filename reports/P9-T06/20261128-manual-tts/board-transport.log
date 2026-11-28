@@ -1,0 +1,3 @@
+PASS serial transport short writes, timeout, queue reserve, partial rate and v1 frame cap
+P9_SERIAL_TRANSPORT_PASS
+

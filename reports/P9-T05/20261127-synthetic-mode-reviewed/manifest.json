@@ -1,0 +1,49 @@
+{
+  "scope": "M9.V01 synthetic dual-resident mode and owner events",
+  "deployable": false,
+  "results": [
+    {
+      "label": "build",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++17",
+        "-O2",
+        "-pthread",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\voice",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\voice\\test_voice_mode_controller.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\voice\\voice_mode_controller.cc",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\tts_voice_reviewed\\test_voice_mode_controller.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-27T22:53:20.539053+00:00",
+      "finished_utc": "2026-11-27T22:53:23.657533+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "build.stdout.txt",
+      "stderr_file": "build.stderr.txt"
+    },
+    {
+      "label": "run",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\tts_voice_reviewed\\test_voice_mode_controller.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-27T22:53:23.657533+00:00",
+      "finished_utc": "2026-11-27T22:53:24.273140+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "run.stdout.txt",
+      "stderr_file": "run.stderr.txt"
+    }
+  ],
+  "sources_sha256": {
+    "scripts/verification/run_voice_mode_tests.py": "f0679e8213cd507a5f3792532f9e33f3c2f014a24c763d94fdcc293c2e63608e",
+    "tests/ps_only/voice/test_voice_mode_controller.cc": "2495d1f19f9080d5e80405e5215f14383f374bd0e7d0d8f842fd2a7c27fa7c0e",
+    "ps/app/voice/voice_mode_controller.cc": "5ea614e283ee2af175c430a96fdc780241fa83abed04208f1eeb604619efe2f5",
+    "ps/app/voice/voice_mode_controller.h": "eb7608a8ecba6666ebd0591f73c1708dcf3ed7094af6810fae6106621b708e06"
+  }
+}

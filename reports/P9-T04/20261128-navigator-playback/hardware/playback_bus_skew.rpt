@@ -1,0 +1,522 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sat Nov 28 11:43:36 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_bus_skew -file D:/Github_Project/ASR_Accelerator/build/board/p9_t04_hw05/playback_bus_skew.rpt
+| Design       : navigator_audio_mic_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+Table of Contents
+-----------------
+1. Bus Skew Report Summary
+2. Bus Skew Report Per Constraint
+
+1. Bus Skew Report Summary
+--------------------------
+
+Id  Position  From                            To                              Corner  Requirement(ns)  Actual(ns)  Slack(ns)
+--  --------  ------------------------------  ------------------------------  ------  ---------------  ----------  ---------
+1   37        [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[8]}]]
+                                              [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][8]}]]
+                                                                              Slow             10.000       0.952      9.048
+2   43        [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[8]}]]
+                                              [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][8]}]]
+                                                                              Slow             10.000       0.772      9.228
+3   49        [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[7]}]]
+                                              [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][7]}]]
+                                                                              Slow             10.000       0.927      9.073
+4   51        [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[7]}]]
+                                              [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]}]]
+                                                                              Slow             10.000       0.690      9.310
+5   88        [get_cells -hier -filter {NAME =~ "tx/gray_bclk_reg*"}]
+                                              [get_cells -hier -filter {NAME =~ "tx/gray_meta_reg*"}]
+                                                                              Slow             10.000       1.115      8.885
+
+
+2. Bus Skew Report Per Constraint
+---------------------------------
+
+Id: 1
+set_bus_skew -from [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[8]}]] -to [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][8]}]] 10.000
+Requirement: 10.000ns
+Endpoints: 9
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk_fpga_0            adc_bclk              mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][8]/D
+                                                                            mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]/D
+                                                                                                            Slow         0.952      9.048
+
+
+Slack (MET) :             9.048ns  (requirement - actual skew)
+  Endpoint Source:        mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Endpoint Destination:   mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][8]/D
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Reference Source:       mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Reference Destination:  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]/D
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            10.000ns
+  Endpoint Relative Delay:   -1.831ns
+  Reference Relative Delay:  -3.727ns
+  Relative CRPR:              0.944ns
+  Actual Bus Skew:            0.952ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.994     0.994    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     1.079 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.673     2.752    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_clk
+                  SLICE_X91Y104        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[8]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X91Y104        FDRE (Prop_fdre_C_Q)         0.348     3.100 r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[8]/Q
+                                       net (fo=1, routed)           0.806     3.906    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/async_path[8]
+    Routing       SLICE_X92Y104        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][8]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  adc_clock_pad/O
+                                       net (fo=1, routed)           2.914     4.322    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.077     4.399 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.502     5.901    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_clk
+                  SLICE_X92Y104        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][8]/C
+                                       clock pessimism              0.000     5.901    
+                  SLICE_X92Y104        FDRE (Setup_fdre_C_D)       -0.164     5.737    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][8]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           3.906    
+                                       clock arrival                          5.737    
+  ---------------------------------------------------------------------------------
+                                       relative delay                        -1.831    
+
+Reference path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.905     0.905    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.982 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.500     2.482    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_clk
+                  SLICE_X91Y105        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[0]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X91Y105        FDRE (Prop_fdre_C_Q)         0.304     2.786 r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[0]/Q
+                                       net (fo=1, routed)           0.346     3.132    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/async_path[0]
+    Routing       SLICE_X94Y105        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.475     1.475 r  adc_clock_pad/O
+                                       net (fo=1, routed)           3.431     4.906    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.085     4.991 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.678     6.669    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_clk
+                  SLICE_X94Y105        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]/C
+                                       clock pessimism              0.000     6.669    
+                  SLICE_X94Y105        FDRE (Hold_fdre_C_D)         0.191     6.860    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           3.132    
+                                       clock arrival                          6.860    
+  ---------------------------------------------------------------------------------
+                                       relative delay                        -3.727    
+
+
+
+Id: 2
+set_bus_skew -from [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[8]}]] -to [get_cells [list {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]} {mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][8]}]] 10.000
+Requirement: 10.000ns
+Endpoints: 9
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+adc_bclk              clk_fpga_0            mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
+                                                                            mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/D
+                                                                                                            Slow         0.772      9.228
+
+
+Slack (MET) :             9.228ns  (requirement - actual skew)
+  Endpoint Source:        mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Endpoint Destination:   mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Reference Source:       mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Reference Destination:  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            10.000ns
+  Endpoint Relative Delay:    5.421ns
+  Reference Relative Delay:   3.705ns
+  Relative CRPR:              0.944ns
+  Actual Bus Skew:            0.772ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.475     1.475 r  adc_clock_pad/O
+                                       net (fo=1, routed)           3.431     4.906    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.085     4.991 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.674     6.665    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_clk
+                  SLICE_X90Y107        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X90Y107        FDRE (Prop_fdre_C_Q)         0.398     7.063 r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]/Q
+                                       net (fo=1, routed)           0.589     7.652    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/async_path[5]
+    Routing       SLICE_X88Y108        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.905     0.905    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.982 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.448     2.430    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_clk
+                  SLICE_X88Y108        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/C
+                                       clock pessimism              0.000     2.430    
+                  SLICE_X88Y108        FDRE (Setup_fdre_C_D)       -0.200     2.230    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           7.652    
+                                       clock arrival                          2.230    
+  ---------------------------------------------------------------------------------
+                                       relative delay                         5.421    
+
+Reference path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  adc_clock_pad/O
+                                       net (fo=1, routed)           2.914     4.322    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.077     4.399 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.502     5.901    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_clk
+                  SLICE_X90Y104        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X90Y104        FDRE (Prop_fdre_C_Q)         0.347     6.248 r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]/Q
+                                       net (fo=1, routed)           0.398     6.646    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/async_path[2]
+    Routing       SLICE_X90Y105        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.994     0.994    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     1.079 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.673     2.752    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_clk
+                  SLICE_X90Y105        FDRE                                         r  mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/C
+                                       clock pessimism              0.000     2.752    
+                  SLICE_X90Y105        FDRE (Hold_fdre_C_D)         0.189     2.941    mic_source/capture/fifo_link/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           6.646    
+                                       clock arrival                          2.941    
+  ---------------------------------------------------------------------------------
+                                       relative delay                         3.705    
+
+
+
+Id: 3
+set_bus_skew -from [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[7]}]] -to [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][7]}]] 10.000
+Requirement: 10.000ns
+Endpoints: 8
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+adc_bclk              clk_fpga_0            tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
+                                                                            tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]/D
+                                                                                                            Slow         0.927      9.073
+
+
+Slack (MET) :             9.073ns  (requirement - actual skew)
+  Endpoint Source:        tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Endpoint Destination:   tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Reference Source:       tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Reference Destination:  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            10.000ns
+  Endpoint Relative Delay:    5.370ns
+  Reference Relative Delay:   3.585ns
+  Relative CRPR:              0.858ns
+  Actual Bus Skew:            0.927ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.475     1.475 r  adc_clock_pad/O
+                                       net (fo=1, routed)           3.431     4.906    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.085     4.991 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.558     6.549    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_clk
+                  SLICE_X48Y107        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[5]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X48Y107        FDRE (Prop_fdre_C_Q)         0.348     6.897 r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[5]/Q
+                                       net (fo=1, routed)           0.728     7.625    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/async_path[5]
+    Routing       SLICE_X54Y104        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.905     0.905    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.982 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.438     2.420    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_clk
+                  SLICE_X54Y104        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]/C
+                                       clock pessimism              0.000     2.420    
+                  SLICE_X54Y104        FDRE (Setup_fdre_C_D)       -0.166     2.254    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][5]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           7.625    
+                                       clock arrival                          2.254    
+  ---------------------------------------------------------------------------------
+                                       relative delay                         5.370    
+
+Reference path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  adc_clock_pad/O
+                                       net (fo=1, routed)           2.914     4.322    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.077     4.399 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.382     5.781    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_clk
+                  SLICE_X53Y105        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[6]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X53Y105        FDRE (Prop_fdre_C_Q)         0.304     6.085 r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/src_gray_ff_reg[6]/Q
+                                       net (fo=1, routed)           0.377     6.462    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/async_path[6]
+    Routing       SLICE_X54Y105        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.994     0.994    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     1.079 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.609     2.688    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_clk
+                  SLICE_X54Y105        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]/C
+                                       clock pessimism              0.000     2.688    
+                  SLICE_X54Y105        FDRE (Hold_fdre_C_D)         0.189     2.877    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.rd_pntr_cdc_inst/dest_graysync_ff_reg[0][6]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           6.462    
+                                       clock arrival                          2.877    
+  ---------------------------------------------------------------------------------
+                                       relative delay                         3.585    
+
+
+
+Id: 4
+set_bus_skew -from [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[7]}]] -to [get_cells [list {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][0]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][1]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][3]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][4]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][5]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][6]} {tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]}]] 10.000
+Requirement: 10.000ns
+Endpoints: 8
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk_fpga_0            adc_bclk              tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]/D
+                                                                            tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/D
+                                                                                                            Slow         0.690      9.310
+
+
+Slack (MET) :             9.310ns  (requirement - actual skew)
+  Endpoint Source:        tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Endpoint Destination:   tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]/D
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Reference Source:       tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Reference Destination:  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/D
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            10.000ns
+  Endpoint Relative Delay:   -2.077ns
+  Reference Relative Delay:  -3.709ns
+  Relative CRPR:              0.942ns
+  Actual Bus Skew:            0.690ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.994     0.994    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     1.079 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.558     2.637    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_clk
+                  SLICE_X44Y109        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[7]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X44Y109        FDRE (Prop_fdre_C_Q)         0.348     2.985 r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[7]/Q
+                                       net (fo=1, routed)           0.521     3.506    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/async_path[7]
+    Routing       SLICE_X45Y109        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  adc_clock_pad/O
+                                       net (fo=1, routed)           2.914     4.322    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.077     4.399 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.390     5.789    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_clk
+                  SLICE_X45Y109        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]/C
+                                       clock pessimism              0.000     5.789    
+                  SLICE_X45Y109        FDRE (Setup_fdre_C_D)       -0.206     5.583    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][7]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           3.506    
+                                       clock arrival                          5.583    
+  ---------------------------------------------------------------------------------
+                                       relative delay                        -2.077    
+
+Reference path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.905     0.905    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.982 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.388     2.370    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_clk
+                  SLICE_X43Y110        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X43Y110        FDRE (Prop_fdre_C_Q)         0.304     2.674 r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/src_gray_ff_reg[2]/Q
+                                       net (fo=1, routed)           0.302     2.976    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/async_path[2]
+    Routing       SLICE_X44Y110        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.475     1.475 r  adc_clock_pad/O
+                                       net (fo=1, routed)           3.431     4.906    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.085     4.991 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.559     6.550    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_clk
+                  SLICE_X44Y110        FDRE                                         r  tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]/C
+                                       clock pessimism              0.000     6.550    
+                  SLICE_X44Y110        FDRE (Hold_fdre_C_D)         0.136     6.686    tx/frames/use_vendor_fifo.fifo/gnuram_async_fifo.xpm_fifo_base_inst/gen_cdc_pntr.wr_pntr_cdc_inst/dest_graysync_ff_reg[0][2]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           2.976    
+                                       clock arrival                          6.686    
+  ---------------------------------------------------------------------------------
+                                       relative delay                        -3.709    
+
+
+
+Id: 5
+set_bus_skew -from [get_cells -hier -filter {NAME =~ "tx/gray_bclk_reg*"}] -to [get_cells -hier -filter {NAME =~ "tx/gray_meta_reg*"}] 10.000
+Requirement: 10.000ns
+Endpoints: 24
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+adc_bclk              clk_fpga_0            tx/gray_meta_reg[17]/D          tx/gray_meta_reg[18]/D          Slow         1.115      8.885
+
+
+Slack (MET) :             8.885ns  (requirement - actual skew)
+  Endpoint Source:        tx/gray_bclk_reg[17]/C
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Endpoint Destination:   tx/gray_meta_reg[17]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Reference Source:       tx/gray_bclk_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by adc_bclk)
+  Reference Destination:  tx/gray_meta_reg[18]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            10.000ns
+  Endpoint Relative Delay:    5.459ns
+  Reference Relative Delay:   3.632ns
+  Relative CRPR:              0.712ns
+  Actual Bus Skew:            1.115ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.475     1.475 r  adc_clock_pad/O
+                                       net (fo=1, routed)           3.431     4.906    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.085     4.991 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.446     6.437    tx/adc_bclk
+                  SLICE_X60Y99         FDRE                                         r  tx/gray_bclk_reg[17]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X60Y99         FDRE (Prop_fdre_C_Q)         0.348     6.785 r  tx/gray_bclk_reg[17]/Q
+                                       net (fo=1, routed)           0.784     7.568    tx/gray_bclk[17]
+    Routing       SLICE_X61Y99         FDRE                                         r  tx/gray_meta_reg[17]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.905     0.905    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.982 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.286     2.269    tx/audio_clk
+                  SLICE_X61Y99         FDRE                                         r  tx/gray_meta_reg[17]/C
+                                       clock pessimism              0.000     2.269    
+                  SLICE_X61Y99         FDRE (Setup_fdre_C_D)       -0.159     2.110    tx/gray_meta_reg[17]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           7.568    
+                                       clock arrival                          2.110    
+  ---------------------------------------------------------------------------------
+                                       relative delay                         5.459    
+
+Reference path:
+    Pin Reuse     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  ---------------------------------------------------------------------------------    -------------------
+                                       (clock adc_bclk rise edge)
+                                                                    0.000     0.000 r  
+                  M18                                               0.000     0.000 r  aud_bclk (IN)
+                                       net (fo=0)                   0.000     0.000    aud_bclk
+                  M18                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  adc_clock_pad/O
+                                       net (fo=1, routed)           2.914     4.322    adc_bclk_pad
+                  BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.077     4.399 r  adc_clock_buffer/O
+                                       net (fo=792, routed)         1.443     5.842    tx/adc_bclk
+                  SLICE_X61Y101        FDRE                                         r  tx/gray_bclk_reg[18]/C
+  ---------------------------------------------------------------------------------    -------------------
+    Routing       SLICE_X61Y101        FDRE (Prop_fdre_C_Q)         0.304     6.146 r  tx/gray_bclk_reg[18]/Q
+                                       net (fo=1, routed)           0.335     6.481    tx/gray_bclk[18]
+    Routing       SLICE_X61Y102        FDRE                                         r  tx/gray_meta_reg[18]/D
+  ---------------------------------------------------------------------------------    -------------------
+
+                                       (clock clk_fpga_0 rise edge)
+                                                                    0.000     0.000 r  
+                  PS7_X0Y0             PS7                          0.000     0.000 r  ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+                                       net (fo=1, routed)           0.994     0.994    ps_bd/ps7/inst/FCLK_CLK_unbuffered[0]
+                  BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.085     1.079 r  ps_bd/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                                       net (fo=22866, routed)       1.614     2.693    tx/audio_clk
+                  SLICE_X61Y102        FDRE                                         r  tx/gray_meta_reg[18]/C
+                                       clock pessimism              0.000     2.693    
+                  SLICE_X61Y102        FDRE (Hold_fdre_C_D)         0.156     2.849    tx/gray_meta_reg[18]
+  ---------------------------------------------------------------------------------
+                                       data arrival                           6.481    
+                                       clock arrival                          2.849    
+  ---------------------------------------------------------------------------------
+                                       relative delay                         3.632    
+
+
+

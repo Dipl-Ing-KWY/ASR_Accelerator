@@ -1,0 +1,4 @@
+ps/app/tts/tts_engine.cc: In member function 'const char* asr::tts::TtsEngine::BuildPlan(const asr::tts::TtsRequest&, std::vector<asr::tts::TtsSegment>*)':
+ps/app/tts/tts_engine.cc:190:41: warning: comparison of integer expressions of different signedness: 'const int' and 'const size_t' {aka 'const unsigned int'} [-Wsign-compare]
+  190 |         if (!ids || count <= 0 || count > kTokenIds) return "FRONTEND_ERROR";
+      |                                   ~~~~~~^~~~~~~~~~~

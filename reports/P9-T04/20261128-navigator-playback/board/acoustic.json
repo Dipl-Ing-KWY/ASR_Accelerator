@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "rate_hz": 48000,
+  "matches": [
+    {
+      "hz": 631,
+      "onset_s": 0.6826666666666666,
+      "windows": 12,
+      "peak_over_control": 50.79384140383903
+    },
+    {
+      "hz": 1187,
+      "onset_s": 1.5786666666666667,
+      "windows": 13,
+      "peak_over_control": 7585.996161019711
+    },
+    {
+      "hz": 853,
+      "onset_s": 2.474666666666667,
+      "windows": 13,
+      "peak_over_control": 5606.536636974823
+    }
+  ],
+  "playback_peak_s24": 27425,
+  "quiet_peak_s24": 9306,
+  "tail_windows": 41,
+  "tail_over_control": [
+    1.2343871654009049,
+    1.63195843255359,
+    0.8182222221583063
+  ]
+}

@@ -84,6 +84,17 @@ void PartialIsLatestAndRateLimited() {
   Check(queue.Pump(pipe.writer(), now + 500ms) && pipe.Read() == "latest\n",
         "partial slot did not keep the latest snapshot");
 }
+
+void DefaultFramerStillEnforcesV1Bound() {
+  asr::serial::LineFramer framer;
+  Check(framer.Feed(std::string(1022, 'x') + '\r').empty(), "CR without LF emitted a frame");
+  auto at_limit = framer.Feed("\n");
+  Check(at_limit.size() == 1 && !at_limit[0].oversized && at_limit[0].json.size() == 1022 &&
+            at_limit[0].wire_bytes == 1024,
+        "default v1 framer rejected or miscounted legal CRLF frame");
+  auto over_limit = framer.Feed(std::string(1024, 'x') + '\n');
+  Check(over_limit.size() == 1 && over_limit[0].oversized, "default v1 frame cap changed");
+}
 }  // namespace
 
 int main() {
@@ -91,7 +102,8 @@ int main() {
     ShortWritePreservesFrameBoundariesAndTerminalOrder();
     FullPipeEnforcesTimeoutAndReservesTerminalSpace();
     PartialIsLatestAndRateLimited();
-    std::cout << "PASS serial transport short writes, timeout, queue reserve and partial rate\n";
+    DefaultFramerStillEnforcesV1Bound();
+    std::cout << "PASS serial transport short writes, timeout, queue reserve, partial rate and v1 frame cap\n";
     return 0;
   } catch (const std::exception& error) {
     std::cerr << "FAIL serial transport: " << error.what() << '\n';

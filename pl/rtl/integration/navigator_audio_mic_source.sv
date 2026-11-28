@@ -7,7 +7,8 @@ module navigator_audio_mic_source #(
     parameter logic [31:0] FIXTURE_ID = 32'h4d49434d,
     parameter integer PERIOD_SAMPLES = 4096,
     parameter integer MAX_PERIODS = 224,
-    parameter integer FIFO_DEPTH = 512
+    parameter integer FIFO_DEPTH = 512,
+    parameter bit ENABLE_PLAYBACK = 0
 ) (
     input  wire logic clk_sample,
     input  wire logic clk_audio,
@@ -23,7 +24,9 @@ module navigator_audio_mic_source #(
     output logic [3:0] m_axis_tkeep,
     output logic m_axis_tlast,
     output logic m_axis_tvalid,
-    input  wire logic m_axis_tready
+    input  wire logic m_axis_tready,
+    input  wire logic dac_play,
+    output wire logic codec_busy, codec_fault, dac_unmuted
 );
     logic init_start_consumed;
     logic init_start_valid;
@@ -60,6 +63,8 @@ module navigator_audio_mic_source #(
 
     assign aud_scl = scl_drive_low ? 1'b0 : 1'bz;
     assign aud_sda = sda_drive_low ? 1'b0 : 1'bz;
+    assign codec_busy = init_busy;
+    assign codec_fault = init_fault;
     assign cap_rst_n = !rst_audio && !(|(gpio_control & CONTROL_RESET));
     assign init_start_valid = mclk_locked && !rst_audio && !init_start_consumed &&
                               !init_done && !init_fault;
@@ -79,7 +84,7 @@ module navigator_audio_mic_source #(
         .BUS_FREE_TIMEOUT_CYCLES(5000000),
         .SCL_HIGH_TIMEOUT_CYCLES(50000),
         .STOP_TIMEOUT_CYCLES(50000),
-        .TOTAL_TIMEOUT_CYCLES(100000000)
+        .TOTAL_TIMEOUT_CYCLES(100000000), .ENABLE_PLAYBACK(ENABLE_PLAYBACK)
     ) codec_init (
         .clk(clk_audio), .rst_n(!rst_audio), .start_valid(init_start_valid),
         .scl_in(aud_scl), .sda_in(aud_sda), .start_ready(init_start_ready),
@@ -88,7 +93,7 @@ module navigator_audio_mic_source #(
         .fault(init_fault), .stop_completed(init_stop_completed),
         .fault_code(init_fault_code), .ack_count(init_ack_count),
         .write_count(init_write_count), .write_index(init_write_index),
-        .byte_index(init_byte_index), .last_write(init_last_write), .phase(init_phase)
+        .byte_index(init_byte_index), .last_write(init_last_write), .phase(init_phase), .dac_play(dac_play), .dac_unmuted(dac_unmuted)
     );
 
     always_ff @(posedge clk_audio or posedge rst_audio) begin

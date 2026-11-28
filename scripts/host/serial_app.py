@@ -365,10 +365,12 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--input", type=Path, help="replay one captured JSONL/console stream")
     source.add_argument("--control-ui", action="store_true", help="open the serial console and ASR control window")
     parser.add_argument("--baud", type=int, default=115200)
-    parser.add_argument("--ui-mode", choices=("pty", "physical", "console"),
+    parser.add_argument("--ui-mode", choices=("pty", "physical", "console", "tts"),
                         help="initial GUI mode; physical uses pySerial, e.g. COM3")
     parser.add_argument("--ui-port", default="",
                         help="initial GUI serial port/PTY (for example COM3 or /dev/pts/8)")
+    parser.add_argument("--ui-auto-connect", action="store_true",
+                        help="connect the TTS workbench to its configured serial port on startup")
     parser.add_argument("--save", type=Path, help="save the final from --input to a new UTF-8 file")
     parser.add_argument("--mock-binary", type=Path, help="launch this local mock from the control window")
     args = parser.parse_args(argv)
@@ -376,6 +378,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--save requires --input; use :save with a live UART")
     if args.mock_binary is not None and not args.control_ui:
         parser.error("--mock-binary requires --control-ui")
+    if args.ui_auto_connect and not (args.control_ui and args.ui_mode == "tts" and args.ui_port):
+        parser.error("--ui-auto-connect requires --control-ui --ui-mode tts --ui-port")
     if args.baud <= 0:
         parser.error("--baud must be positive")
 
@@ -383,13 +387,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.control_ui:
             try:
-                from serial_gui import CONSOLE_MODE, CONTROL_MODE, PHYSICAL_MODE, launch
+                from serial_gui import CONSOLE_MODE, CONTROL_MODE, PHYSICAL_MODE, TTS_MODE, launch
             except ModuleNotFoundError as exc:
                 raise RuntimeError("the serial window requires Python Tkinter") from exc
             selected_mode = args.ui_mode or ("pty" if args.mock_binary else "console")
             mode = {"pty": CONTROL_MODE, "physical": PHYSICAL_MODE,
-                    "console": CONSOLE_MODE}[selected_mode]
-            launch(args.mock_binary, args.baud, initial_mode=mode, initial_port=args.ui_port)
+                    "console": CONSOLE_MODE, "tts": TTS_MODE}[selected_mode]
+            launch(args.mock_binary, args.baud, initial_mode=mode, initial_port=args.ui_port,
+                   auto_connect=args.ui_auto_connect)
         elif args.input is not None:
             demo = ConsoleDemo()
             demo.arm()

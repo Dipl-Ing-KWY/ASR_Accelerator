@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "contract": {
+    "id": "i2s_tx_serializer_v1",
+    "source": "Root-agent frozen leaf contract, 2026-11-28",
+    "slot_count": 2,
+    "slot_bits": 32,
+    "valid_bits": 16,
+    "frame_data_layout": "low16=left, high16=right; each is signed two's complement",
+    "lrck_left": 0,
+    "lrck_right": 1,
+    "bclk_launch_edge": "falling",
+    "bclk_sample_edge": "rising",
+    "i2s_delay_rising_samples": 1,
+    "padding_after_valid_bits": "zero",
+    "sent_done_drain_boundary": "subsequent left LRCK transition tick, one BCLK after final right-slot pad sample",
+    "serializer_only": true,
+    "axis_byte_packing": "TBD; this fixture begins at frame_data and does not freeze AXIS TDATA/TKEEP packing",
+    "board_deployable": false
+  },
+  "frames": [
+    {"seq": 0, "left": -32768, "right": 32767, "frame_data_hex": "7fff8000", "last": false},
+    {"seq": 1, "left": 4660, "right": -9029, "frame_data_hex": "dcbb1234", "last": false},
+    {"seq": 2, "left": -1, "right": 0, "frame_data_hex": "0000ffff", "last": false},
+    {"seq": 3, "left": 21930, "right": -21930, "frame_data_hex": "aa5655aa", "last": true}
+  ],
+  "post_tlast_poison": {
+    "frame_data_hex": "24681357",
+    "left": 4951,
+    "right": 9320,
+    "expected_acceptance": false,
+    "expected_serialization": false
+  },
+  "expected_edge_accounting": {
+    "rising_samples_per_slot": 32,
+    "rising_samples_per_frame": 64,
+    "final_pad_sample_index": 255,
+    "natural_done_and_sent_final_index": 256,
+    "sent_increment_indices": [64, 128, 192, 256]
+  },
+  "scenarios": {
+    "normal": {"frames": [0, 1, 2, 3], "terminal": "done", "terminal_count": 1},
+    "empty_before_tlast": {"frames": [0], "terminal": "fault", "terminal_count": 1},
+    "stop_wins_on_final": {"frames": [0], "mark_last": true, "terminal": "stopped", "done_count": 0}
+  }
+}
