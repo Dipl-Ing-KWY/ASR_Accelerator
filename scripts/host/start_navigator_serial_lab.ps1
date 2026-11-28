@@ -137,7 +137,7 @@ function Invoke-VoiceLaunch {
         throw "Close the existing serial workbench for $AppPort before the first one-click launch."
     }
     $python = Resolve-SerialPython
-    $extension = Join-Path $repo 'artifacts\board\20261128-navigator-voice-workbench\voice-workbench.tgz'
+    $extension = Join-Path $repo 'artifacts\board\20261128-navigator-voice-workbench-r3\voice-workbench.tgz'
     if (!(Test-Path -LiteralPath $extension -PathType Leaf)) {
         throw "Missing voice workbench board extension: $extension"
     }

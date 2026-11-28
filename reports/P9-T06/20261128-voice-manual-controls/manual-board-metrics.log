@@ -1,0 +1,15 @@
+REPEAT_MANUAL_START sample=0 pre_roll=480 sensitivity=50 threshold_rms=0.00050119 noise_floor_rms=0.00031623
+REPEAT_MANUAL_START sample=0 pre_roll=480 sensitivity=50 threshold_rms=0.00050119 noise_floor_rms=0.00031623
+REPEAT_VAD_END captured_samples=212992 utterance_samples=212992 quiet_samples=212512 quiet_wall_ns=6784880074 windows=26 natural_eof=26 window_service_ns=6752048646 inter_window_gap_ns=2357546758 max_inter_window_gap_ns=111005371 reason=manual_stop
+REPEAT_NOISE_CALIBRATION bins=40 floor_rms=0.00021901 floor_dbfs=-73.2 sensitivity=50
+REPEAT_VAD_START sample=60736 pre_roll=9600 sensitivity=50 threshold_rms=0.00044815 noise_floor_rms=0.00028276
+REPEAT_VAD_END captured_samples=278528 utterance_samples=209600 quiet_samples=91104 quiet_wall_ns=3032159366 windows=34 natural_eof=34 window_service_ns=8729846306 inter_window_gap_ns=2991950900 max_inter_window_gap_ns=109647169 reason=three_seconds_wall_quiet
+REPEAT_NOISE_CALIBRATION bins=40 floor_rms=0.00015391 floor_dbfs=-76.3 sensitivity=50
+REPEAT_VAD_START sample=117120 pre_roll=9600 sensitivity=50 threshold_rms=0.00042171 noise_floor_rms=0.00026608
+REPEAT_VAD_END captured_samples=344064 utterance_samples=218752 quiet_samples=90624 quiet_wall_ns=3061937362 windows=42 natural_eof=42 window_service_ns=10803607010 inter_window_gap_ns=3726338863 max_inter_window_gap_ns=114796362 reason=three_seconds_wall_quiet
+ASR_WARM_SESSION end_ns=989590278870 stream_seq=1 status=failure
+ASR_WARM_SESSION end_ns=999856812966 stream_seq=2 status=success
+ASR_WARM_SESSION end_ns=1012109109242 stream_seq=3 status=success
+ASR_WARM_SESSION end_ns=1030711904364 stream_seq=4 status=success
+6f9373f531be2d33130dabb8708ffb89ae14dae6d7da0403d8e3434347fac817
+

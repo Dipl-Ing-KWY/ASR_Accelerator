@@ -91,14 +91,17 @@ class Worker {
   ~Worker() { Stop(); }
 
   void Start() { thread_ = std::thread(&Worker::Run, this); }
-  bool Submit(asr::tts::TtsRequest request) {
+  const char* Submit(asr::tts::TtsRequest request) {
     std::lock_guard<std::mutex> lock(mutex_);
-    if (!ready_ || busy_ || capturing_ || mode_ != "tts" || fault_ || stopping_) return false;
+    if (!ready_ || fault_ || stopping_) return "NOT_READY";
+    if (busy_ || capturing_ || capture_armed_) return "BUSY";
+    if (mode_ == "asr" && (last_transcript_.empty() || request.utf8_text != last_transcript_))
+      return "REPLAY_TEXT_MISMATCH";
     busy_ = true;
     phase_ = voice_state_ = "SYNTHESIZING";
     request_ = std::move(request);
     cv_.notify_one();
-    return true;
+    return nullptr;
   }
   std::vector<Event> Drain() {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -125,9 +128,35 @@ class Worker {
     if (!capture_ || !ready_ || busy_ || stopping_ || fault_) return false;
     if (mode_ == mode) return true;
     mode_ = mode;
+    capture_armed_ = false;
+    finish_capture_ = false;
     ++mode_generation_;
+    ClearCaptureResult();
     waveform_.reset();
-    voice_state_ = capturing_ ? "TRANSCRIBING" : (mode == "tts" ? "IDLE" : "LISTENING");
+    voice_state_ = capturing_ ? "TRANSCRIBING" : "IDLE";
+    cv_.notify_one();
+    return true;
+  }
+  bool ControlCapture(const std::string& operation) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!capture_ || !ready_ || mode_ == "tts" || busy_ || stopping_ || fault_ ||
+        voice_state_ == "TRANSCRIBING") return false;
+    if (operation == "capture_stop") {
+      if (!capture_armed_) return false;
+      capture_armed_ = false;
+      finish_capture_ = capturing_;
+      voice_state_ = capturing_ ? "TRANSCRIBING" : "IDLE";
+    } else {
+      if (operation == "capture_start" && capture_armed_) return false;
+      if (operation == "capture_restart") {
+        ++mode_generation_;
+        waveform_.reset();
+      }
+      capture_armed_ = true;
+      finish_capture_ = false;
+      ClearCaptureResult();
+      if (operation == "capture_restart" && capturing_) voice_state_ = "TRANSCRIBING";
+    }
     cv_.notify_one();
     return true;
   }
@@ -138,16 +167,13 @@ class Worker {
     speaker_level_ = speaker;
     return true;
   }
-  bool manual_ready() const {
-    std::lock_guard<std::mutex> lock(mutex_);
-    return mode_ == "tts" && !capturing_;
-  }
   void Snapshot(Json* wire) const {
     std::lock_guard<std::mutex> lock(mutex_);
     (*wire)["mode"] = mode_;
     (*wire)["voice_state"] = fault_ ? "FAULT" : voice_state_;
     (*wire)["mic_sensitivity"] = mic_sensitivity_;
     (*wire)["speaker_level"] = speaker_level_;
+    (*wire)["capture_armed"] = capture_armed_;
   }
   void Stop() {
     {
@@ -159,6 +185,14 @@ class Worker {
   }
 
  private:
+  void ClearCaptureResult() {
+    last_transcript_.clear();
+    const auto stale = [](const Event& event) {
+      return event.wire.value("type", std::string()) == "asr_final";
+    };
+    events_.erase(std::remove_if(events_.begin(), events_.end(), stale), events_.end());
+  }
+
   void Push(Json event, bool terminal = false, bool fault = false) {
     std::lock_guard<std::mutex> lock(mutex_);
     const auto type = event.value("type", std::string());
@@ -181,7 +215,7 @@ class Worker {
     if (events_.size() < 16 || terminal) events_.push_back({std::move(event), terminal, fault});
     if (terminal) {
       busy_ = false;
-      voice_state_ = fault ? "FAULT" : (mode_ == "tts" ? "IDLE" : "LISTENING");
+      voice_state_ = fault ? "FAULT" : "IDLE";
     }
     if (fault) fault_ = true;
   }
@@ -195,33 +229,44 @@ class Worker {
                  {"seq", ++wave_sequence_[input ? 0 : 1]}, {"bins", bins}};
   }
 
-  void CaptureOne(std::uint64_t generation, asr::tts::TtsEngine* engine,
-                  asr::audio::NavigatorPlayback* playback) {
+  void CaptureOne(std::uint64_t generation) {
     std::string text, error;
-    const auto keep = [&] {
+    using Directive = asr::voice::CaptureDirective;
+    const auto control = [&] {
       std::lock_guard<std::mutex> lock(mutex_);
-      return !stopping_ && mode_generation_ == generation;
+      if (stopping_ || mode_generation_ != generation) return Directive::kCancel;
+      if (finish_capture_) return Directive::kFinish;
+      return Directive::kRecord;
     };
-    const bool healthy = capture_->Capture(keep, [&] {
+    const bool healthy = capture_->Capture(control, [&](const char* state) {
       std::lock_guard<std::mutex> lock(mutex_);
-      return mic_sensitivity_;
-    }, [&](const char* state) {
-      std::lock_guard<std::mutex> lock(mutex_);
-      if (mode_generation_ == generation) voice_state_ = state;
+      if (mode_generation_ == generation && std::string_view(state) != "LISTENING" &&
+          (!finish_capture_ || std::string_view(state) == "FAULT"))
+        voice_state_ = state;
     }, [&](const auto& bins) {
       std::lock_guard<std::mutex> lock(mutex_);
       if (mode_generation_ == generation) Wave(true, bins);
     }, &text, &error);
-    std::optional<asr::tts::TtsRequest> echo;
     {
       std::lock_guard<std::mutex> lock(mutex_);
       capturing_ = false;
       if (!healthy) {
         if (!error.empty()) std::cerr << "ASR capture fault: " << error << '\n';
+        capture_armed_ = false;
+        finish_capture_ = false;
+        ClearCaptureResult();
         fault_ = true;
       }
-      if (!healthy || stopping_ || mode_generation_ != generation || text.empty()) {
-        if (!fault_ && mode_ == "tts") voice_state_ = "IDLE";
+      if (!healthy || stopping_ || mode_generation_ != generation) {
+        if (!fault_ && !capture_armed_) voice_state_ = "IDLE";
+        return;
+      }
+      capture_armed_ = false;
+      finish_capture_ = false;
+      voice_state_ = "IDLE";
+      if (text.empty()) {
+        if (events_.size() < 16)
+          events_.push_back({Json{{"type", "error"}, {"v", 2}, {"error", "NO_SPEECH"}}});
         return;
       }
       const auto epoch = ++capture_epoch_;
@@ -231,20 +276,10 @@ class Worker {
         fault_ = true;
         return;
       }
+      last_transcript_ = std::move(text);
       events_.push_back({Json{{"v", 2}, {"type", "asr_final"}, {"epoch", std::to_string(epoch)},
-                              {"text", text}}});
-      if (mode_ == "repeat") {
-        asr::tts::TtsRequest request{"echo-" + std::to_string(epoch), epoch, std::move(text)};
-        if (asr::tts::ValidateRequest(request) == nullptr) {
-          echo = std::move(request);
-          busy_ = true;
-          phase_ = voice_state_ = "SYNTHESIZING";
-        } else {
-          events_.push_back({Json{{"type", "error"}, {"v", 2}, {"error", "ECHO_TEXT_LIMIT"}}});
-        }
-      }
+                              {"text", last_transcript_}}});
     }
-    if (echo) Speak(*echo, *engine, *playback);
   }
 
   void EmitOutput(const asr::audio::NavigatorPreparedPlayback& pcm, unsigned first) {
@@ -295,7 +330,7 @@ class Worker {
       {
         std::unique_lock<std::mutex> lock(mutex_);
         cv_.wait(lock, [&] {
-          return stopping_ || request_ || (capture_ && ready_ && !fault_ && mode_ != "tts");
+          return stopping_ || request_ || (capture_ && ready_ && !fault_ && capture_armed_);
         });
         if (stopping_ && !request_) return;
         request = std::move(request_);
@@ -306,7 +341,7 @@ class Worker {
         }
       }
       if (request) Speak(*request, engine, playback);
-      else CaptureOne(capture_generation, &engine, &playback);
+      else CaptureOne(capture_generation);
     }
   }
 
@@ -391,6 +426,7 @@ class Worker {
   std::uint64_t mode_generation_ = 1;
   std::uint64_t capture_epoch_ = 0;
   std::string mode_ = "tts";
+  std::string last_transcript_;
   std::string voice_state_ = "IDLE";
   unsigned mic_sensitivity_ = 50;
   unsigned speaker_level_ = 100;
@@ -401,6 +437,8 @@ class Worker {
   bool ready_ = false;
   bool busy_ = false;
   bool capturing_ = false;
+  bool capture_armed_ = false;
+  bool finish_capture_ = false;
   bool fault_ = false;
   bool stopping_ = false;
 };
@@ -441,7 +479,8 @@ class App {
       Send(std::move(reply), kStatusFrameBytes);
       return;
     }
-    if (op == "set_mode" || op == "set_audio") {
+    if (op == "set_mode" || op == "set_audio" || op == "capture_start" ||
+        op == "capture_stop" || op == "capture_restart") {
       Configure(*request, frame, id, op);
       return;
     }
@@ -450,17 +489,18 @@ class App {
         frame.wire_bytes > kSpeakFrameBytes) { Reject(id, "INVALID_REQUEST"); return; }
     if (seen_ids_.count(id.get<std::string>())) { Reject(id, "INVALID_REQUEST"); return; }
     if (fault_ || worker_.fault()) { Reject(id, "NOT_READY"); return; }
-    if (active_ || !worker_.manual_ready()) { Reject(id, "BUSY"); return; }
+    if (active_) { Reject(id, "BUSY"); return; }
     if (!worker_.ready()) { Reject(id, "NOT_READY"); return; }
     asr::tts::TtsRequest tts_request{"tts-" + std::to_string(++tts_counter_), generation_++,
                                     request->at("text").get<std::string>()};
     if (const char* invalid = asr::tts::ValidateRequest(tts_request)) {
       Reject(id, std::string_view(invalid) == "TEXT_TOO_LARGE" ? "TEXT_LIMIT" : "INVALID_REQUEST"); return;
     }
-    if (!worker_.Submit(tts_request)) { Reject(id, worker_.fault() ? "NOT_READY" : "BUSY"); return; }
+    const auto request_id = tts_request.request_id;
+    if (const char* error = worker_.Submit(std::move(tts_request))) { Reject(id, error); return; }
     Remember(id.get<std::string>());
     active_ = true;
-    active_request_ = tts_request.request_id;
+    active_request_ = request_id;
     auto reply = Base("reply");
     reply["id"] = id; reply["ok"] = true; reply["accepted"] = true;
     reply["request_id"] = active_request_;
@@ -515,9 +555,10 @@ class App {
         hello["voice_modes"] = Json::array();
         hello["audio_controls"] = false;
         if (worker_.ready() && !worker_.fault() && !fault_) {
-          for (const auto* capability : {"voice_modes", "audio_controls", "waveform"})
+          for (const auto* capability : {"voice_modes", "audio_controls", "waveform",
+                                         "capture_controls", "manual_replay"})
             hello["capabilities"].push_back(capability);
-          hello["voice_modes"] = {"asr", "tts", "repeat"};
+          hello["voice_modes"] = {"asr", "tts"};
           hello["audio_controls"] = true;
         } else {
           hello["capabilities"] = Json::array();
@@ -569,11 +610,11 @@ class App {
         Reject(id, "INVALID_REQUEST"); return;
       }
       const auto mode = request["mode"].get<std::string>();
-      if (mode != "asr" && mode != "tts" && mode != "repeat") {
+      if (mode != "asr" && mode != "tts") {
         Reject(id, "INVALID_REQUEST"); return;
       }
       success = worker_.SetMode(mode);
-    } else {
+    } else if (op == "set_audio") {
       const auto level = [](const Json& object, const char* name) -> std::optional<unsigned> {
         const auto field = object.find(name);
         if (field == object.end() || !field->is_number_integer()) return std::nullopt;
@@ -592,6 +633,9 @@ class App {
         Reject(id, "INVALID_REQUEST"); return;
       }
       success = worker_.SetAudio(*mic, *speaker);
+    } else {
+      if (request.size() != 4) { Reject(id, "INVALID_REQUEST"); return; }
+      success = worker_.ControlCapture(op);
     }
     if (!success) { Reject(id, "BUSY"); return; }
     Remember(id.get<std::string>());

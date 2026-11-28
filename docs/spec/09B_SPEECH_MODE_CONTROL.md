@@ -186,13 +186,15 @@ tts_end 必须带 `confirmed_output_frames`（完整内容 frame 在数字输出
 
 | 能力 | 命令或事件 | 约定 |
 | --- | --- | --- |
-| `voice_modes` | `set_mode`，`mode: "asr"\|"tts"\|"repeat"` | ASR 与复读均自动监听；ASR 只发布 `asr_final`；复读只使用本轮健康的非空 final；TTS 使用 `speak`。活动 TTS 拒绝切换。监听中的切换等待当前有限采集安全结束，并丢弃旧模式的未完成文本。 |
-| `audio_controls` | `set_audio`，`mic_sensitivity`、`speaker_level` | 两字段为 0–100 整数，默认 50 和 100。灵敏度映射软件语音检测阈值。扬声器电平是下一条播报的数字衰减，100 保持原固定 0.25 满量程增益。板端无扬声器功率读回。 |
+| `voice_modes` | `set_mode`，`mode: "asr"\|"tts"` | ASR 进入待录状态，手动录制后发布 `asr_final`。TTS 通过 `speak` 播报用户提供的文本。活动 TTS 拒绝切换。录制中的切换等待当前有限采集安全结束，并丢弃旧模式的未完成文本。 |
+| `capture_controls` | `capture_start`、`capture_stop`、`capture_restart`，无附加字段 | 开始与重录直接进入手动采集，由停止或句长上限结束。停止让当前有限窗安全结束，转录已有音频，随后回到待录状态。重录丢弃旧轮结果并开启新采集。收尾及播报期间拒绝录制命令。 |
+| `manual_replay` | ASR 模式使用 `speak` | 只有待录状态下的显式命令可播报本轮非空定稿。`text` 必须和板端最后一次 ASR 定稿一致。开始、重录和切换模式清除板端定稿，过期或不匹配的复读返回 `REPLAY_TEXT_MISMATCH`。排空后保持待录。 |
+| `audio_controls` | `set_audio`，`mic_sensitivity`、`speaker_level` | 两字段为 0–100 整数，默认 50 和 100。手动采集 profile 仅使用扬声器数字电平，保留灵敏度字段供协议兼容。扬声器电平是下一条播报的数字衰减，100 保持原固定 0.25 满量程增益。 |
 | `waveform` | `waveform`，`channel: "input"\|"output"`、`seq`、`bins` | 每帧最多 24 对有符号 16 位 PCM 最小值和最大值。输入来自 ADC，输出来自衰减后提交的数字 PCM。每路序号按本实例递增。可覆盖旧预览，最高约 7 帧/秒。控制回复及终态优先，预览不负责声音实发证明。 |
 
-hello 公布 `voice_modes` 列表和布尔 `audio_controls`。hello 和成功调参/切模回复带 `mode`、`voice_state`、`mic_sensitivity`、`speaker_level`。状态变化可独立发送 `voice_state`，其 `state` 包括 IDLE、LISTENING、RECORDING、TRANSCRIBING、SYNTHESIZING、PLAYING、DRAINING 和 FAULT。定稿 `asr_final` 带 `text` 和十进制字符串 `epoch`。
+hello 公布 `voice_modes` 列表、布尔 `audio_controls` 和能力集合。hello、状态广播和成功控制回复带 `mode`、`voice_state`、`capture_armed`、`mic_sensitivity`、`speaker_level`。状态包括 IDLE、LISTENING、RECORDING、TRANSCRIBING、SYNTHESIZING、PLAYING、DRAINING 和 FAULT。定稿 `asr_final` 带 `text` 和十进制字符串 `epoch`。停止时没有可公布的转录，板端报告 `NO_SPEECH`。
 
-复读演示复用 E 镜像同一套 RX 和 TX。RX 按 2×4096 样本安全排空及重臂，语音检测、ASR 流和重采样相位跨窗保留。语音起点前保留一小段预录。以板端单调时钟计时。最后检出语音满 3 秒后，需采到新的静音数据才结束本轮。采样时间在提交 ASR 输入前记录，短窗之间有未采样间隙。达到有限句长上限时也可结束本轮。断句、ASR 定稿和首帧播放分别计时。ASR 流关闭和 RX 退出后才能播报，TX 确认实际末帧、安全排空、静音消响后才能开启新一轮监听。原始 PCM 留在板内。
+手动采集复用 E 镜像同一套 RX 和 TX。RX 按 2×4096 样本安全排空及重臂，ASR 流与重采样相位跨窗保留。待录时 RX 资源关闭。ASR 流关闭和 RX 退出后才受理手动复读，TX 确认实际末帧、安全排空和静音消响后回到待录。短窗之间仍有未采样间隙，原始 PCM 留在板内。
 
 ## 8. 参数与测量
 

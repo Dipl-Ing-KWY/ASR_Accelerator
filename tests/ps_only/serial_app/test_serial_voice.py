@@ -92,20 +92,20 @@ class VoiceSessionTests(unittest.TestCase):
 
     def test_v2_work_modes_and_audio_controls_require_capabilities(self):
         session = VoiceSession()
-        hello(session, voice_modes=["asr", "tts", "repeat"], audio_controls=True,
+        hello(session, voice_modes=["asr", "tts"], audio_controls=True,
               mode="tts", voice_state="IDLE", mic_sensitivity=50, speaker_level=100)
-        frame = json.loads(session.set_mode("repeat"))
+        frame = json.loads(session.set_mode("asr"))
         self.assertEqual(frame["op"], "set_mode")
         receive(session, "reply", id=frame["id"], ok=True, accepted=True,
-                mode="repeat", voice_state="LISTENING",
+                mode="asr", voice_state="LISTENING",
                 mic_sensitivity=50, speaker_level=100)
-        self.assertEqual(session.mode, "repeat")
+        self.assertEqual(session.mode, "asr")
         self.assertEqual(session.voice_state, "LISTENING")
 
         frame = json.loads(session.set_audio(65, 40))
         self.assertEqual((frame["mic_sensitivity"], frame["speaker_level"]), (65, 40))
         receive(session, "reply", id=frame["id"], ok=True, accepted=True,
-                mode="repeat", voice_state="LISTENING",
+                mode="asr", voice_state="LISTENING",
                 mic_sensitivity=64, speaker_level=40)
         self.assertEqual(session.mic_sensitivity, 64)
         self.assertEqual(session.speaker_level, 40)
@@ -117,7 +117,7 @@ class VoiceSessionTests(unittest.TestCase):
 
     def test_asr_final_waveform_sequence_and_instance_are_checked(self):
         session = VoiceSession()
-        hello(session, voice_modes=["asr", "tts", "repeat"], mode="asr",
+        hello(session, voice_modes=["asr", "tts"], mode="asr",
               voice_state="LISTENING")
         receive(session, "asr_final", text="你好。", epoch="2")
         self.assertEqual(session.transcript, "你好。")
@@ -140,18 +140,105 @@ class VoiceSessionTests(unittest.TestCase):
         self.assertEqual(session.transcript, "")
         self.assertEqual(session.waveforms["input"], ())
 
-    def test_repeat_mode_accepts_automatic_tts_progress_without_manual_request(self):
+    def test_legacy_repeat_mode_is_not_a_supported_command_or_automatic_playback(self):
         session = VoiceSession()
         hello(session, voice_modes=["asr", "tts", "repeat"], mode="repeat",
               voice_state="LISTENING")
         receive(session, "tts_state", request_id="repeat-1", state="PLAYING")
-        self.assertFalse(session.error)
-        self.assertEqual(session.events[-1]["type"], "automatic_tts_state")
+        self.assertIn("无匹配请求", session.error)
+        self.assertFalse(any(event["type"].startswith("automatic_tts") for event in session.events))
+        with self.assertRaises(ValueError):
+            session.set_mode("repeat")
         receive(session, "tts_end", request_id="repeat-1", outcome="COMPLETED",
                 resources_safe=True, partial_played=False,
                 confirmed_output_frames="48000")
-        self.assertEqual(session.voice_state, "LISTENING")
-        self.assertEqual(session.events[-1]["type"], "automatic_tts_end")
+        self.assertNotEqual(session.voice_state, "IDLE")
+
+    def test_no_speech_error_suggests_manual_retry(self):
+        session = VoiceSession()
+        hello(session, capabilities=["tts_speak", "capture_controls"],
+              voice_modes=["asr", "tts"], mode="asr",
+              voice_state="LISTENING", capture_armed=True)
+        receive(session, "error", error="NO_SPEECH")
+        self.assertEqual(session.last_event, "未检测到有效语音，请按「重新录制」再说一遍。")
+        self.assertIsNone(session.active)
+
+    def test_manual_capture_controls_require_advertised_capability_and_snapshot(self):
+        session = VoiceSession()
+        hello(session, voice_modes=["asr", "tts"], mode="asr",
+              voice_state="LISTENING")
+        with self.assertRaisesRegex(ValueError, "尚未公布"):
+            session.capture_control("capture_start")
+
+        hello(session, capabilities=["tts_speak", "capture_controls"],
+              voice_modes=["asr", "tts"], mode="asr",
+              voice_state="LISTENING", capture_armed=True)
+        self.assertTrue(session.capture_armed)
+        frame = json.loads(session.capture_control("capture_stop"))
+        self.assertEqual(frame["op"], "capture_stop")
+        self.assertEqual(set(frame), {"v", "id", "instance", "op"})
+        receive(session, "reply", id=frame["id"], ok=True, accepted=True,
+                mode="asr", voice_state="TRANSCRIBING", capture_armed=False)
+        self.assertEqual(session.voice_state, "TRANSCRIBING")
+        self.assertFalse(session.capture_armed)
+
+        with self.assertRaisesRegex(ValueError, "不能开始录音"):
+            session.capture_control("capture_start")
+        with self.assertRaisesRegex(ValueError, "不能重新录音"):
+            session.capture_control("capture_restart")
+
+        receive(session, "voice_state", mode="asr", state="LISTENING", capture_armed=True)
+        frame = json.loads(session.capture_control("capture_restart"))
+        receive(session, "reply", id=frame["id"], ok=True, accepted=True,
+                mode="asr", voice_state="RECORDING", capture_armed=True)
+        self.assertEqual(session.voice_state, "RECORDING")
+        self.assertTrue(session.capture_armed)
+
+    def test_capture_armed_must_be_a_boolean_and_only_with_capability(self):
+        session = VoiceSession()
+        hello(session, voice_modes=["asr"], mode="asr", voice_state="LISTENING",
+              capture_armed=True)
+        self.assertIsNone(session.instance)
+        hello(session, capabilities=["tts_speak", "capture_controls"], voice_modes=["asr"],
+              mode="asr", voice_state="LISTENING", capture_armed=1)
+        self.assertIsNone(session.instance)
+
+    def test_manual_replay_requires_current_final_idle_asr_and_capability(self):
+        session = VoiceSession()
+        hello(session, capabilities=["tts_speak", "capture_controls", "manual_replay"],
+              voice_modes=["asr", "tts"], mode="asr", voice_state="IDLE")
+        self.assertFalse(session.can_replay)
+        receive(session, "asr_final", text="手动复读这一句。", epoch="1")
+        self.assertTrue(session.can_replay)
+        frame = json.loads(session.submit_replay())
+        self.assertEqual((frame["op"], frame["text"]), ("speak", "手动复读这一句。"))
+        self.assertFalse(session.can_replay)
+
+    def test_manual_replay_is_blocked_while_armed_busy_or_unsupported(self):
+        session = VoiceSession()
+        hello(session, capabilities=["tts_speak", "capture_controls", "manual_replay"],
+              voice_modes=["asr", "tts"], mode="asr", voice_state="IDLE")
+        receive(session, "asr_final", text="本轮定稿。")
+        self.assertTrue(session.can_replay)
+        session.capture_armed = True
+        self.assertFalse(session.can_replay)
+        session.capture_armed = False
+        session.voice_state = "TRANSCRIBING"
+        self.assertFalse(session.can_replay)
+        session.voice_state = "IDLE"
+        session.capabilities = frozenset({"tts_speak", "capture_controls"})
+        self.assertFalse(session.can_replay)
+
+    def test_accepted_new_recording_clears_previous_final(self):
+        session = VoiceSession()
+        hello(session, capabilities=["tts_speak", "capture_controls", "manual_replay"],
+              voice_modes=["asr", "tts"], mode="asr", voice_state="IDLE")
+        receive(session, "asr_final", text="旧定稿。")
+        frame = json.loads(session.capture_control("capture_start"))
+        receive(session, "reply", id=frame["id"], ok=True, accepted=True,
+                mode="asr", voice_state="LISTENING", capture_armed=True)
+        self.assertEqual(session.transcript, "")
+        self.assertFalse(session.can_replay)
 
 
 if __name__ == "__main__":

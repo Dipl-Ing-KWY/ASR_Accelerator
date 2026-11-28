@@ -16,7 +16,8 @@ VOICE_STATES = {"BOOT", "READY", "SYNTHESIZING", "PLAYING", "DRAINING", "FAULT"}
 TTS_STATES = {"QUEUED", "SYNTHESIZING", "PLAYING", "DRAINING"}
 TERMINAL = {"COMPLETED", "CANCELLED", "ERROR"}
 MAX_REMEMBERED_REQUEST_IDS = 256
-WORK_MODES = {"asr", "tts", "repeat"}
+WORK_MODES = {"asr", "tts"}
+LEGACY_HELLO_MODES = WORK_MODES | {"repeat"}
 VOICE_STATES_V2 = {"IDLE", "LISTENING", "RECORDING", "TRANSCRIBING",
                    "SYNTHESIZING", "PLAYING", "DRAINING", "FAULT"}
 AUDIO_CHANNELS = {"input", "output"}
@@ -63,6 +64,9 @@ class VoiceSession:
         self.validation_mode = None
         self.deployable = None
         self.voice_modes = frozenset()
+        self.capture_controls = False
+        self.capture_armed = False
+        self.manual_replay = False
         self.audio_controls = False
         self.mode = None
         self.voice_state = None
@@ -88,13 +92,37 @@ class VoiceSession:
                 (not self.voice_modes or self.voice_state == "IDLE") and (self.active is None or
                 self.active["phase"] in ("COMPLETED", "CANCELLED", "ERROR")))
 
+    @property
+    def can_replay(self):
+        return (self.instance is not None and self.state == "READY" and
+                {"manual_replay", "tts_speak"} <= self.capabilities and self.mode == "asr" and
+                self.voice_state == "IDLE" and not self.capture_armed and
+                bool(self.transcript.strip()) and
+                (self.active is None or self.active["phase"] in
+                 ("COMPLETED", "CANCELLED", "ERROR")))
+
     def submit_tts(self, text: str) -> bytes:
         """Validate and return one wire frame; caller must send it exactly once."""
+        if self.mode != "tts":
+            raise ValueError("请先切换到仅 TTS 工作模式。")
+        return self._submit_speak(text)
+
+    def submit_replay(self) -> bytes:
+        """Submit the current ASR final once through the normal TTS terminal path."""
+        if not self.can_replay:
+            raise ValueError("复读需要板端 READY、ASR 空闲、录音停止且已有本轮转录。")
+        return self._submit_speak(self.transcript)
+
+    def _submit_speak(self, text: str) -> bytes:
         text = _valid_tts_text(text)
         if self.instance is None or "tts_speak" not in self.capabilities:
             raise ValueError("板端尚未公布 tts_speak 能力，不能发送文本。")
-        if self.mode != "tts":
-            raise ValueError("请先切换到仅 TTS 工作模式。")
+        if self.mode == "asr":
+            if ("manual_replay" not in self.capabilities or self.voice_state != "IDLE" or
+                    self.capture_armed):
+                raise ValueError("当前 ASR 录音或语音处理尚未结束，不能复读。")
+        elif self.mode != "tts":
+            raise ValueError("当前工作模式不支持手动播报。")
         if self.state != "READY":
             raise ValueError("板端当前不处于 READY，不能播报。")
         if self.voice_modes and self.voice_state != "IDLE":
@@ -138,6 +166,24 @@ class VoiceSession:
             "speaker_level": speaker_level,
         })
 
+    def capture_control(self, operation: str) -> bytes:
+        """Arm, finalize, or restart microphone capture on capable v2 boards."""
+        if operation not in ("capture_start", "capture_stop", "capture_restart"):
+            raise ValueError("录音操作无效。")
+        if not self.capture_controls:
+            raise ValueError("板端尚未公布手动录音控制能力。")
+        if self.mode != "asr":
+            raise ValueError("手动录音控制仅适用于 ASR 模式。")
+        state = self.voice_state
+        if operation == "capture_start" and state not in ("IDLE", "LISTENING"):
+            raise ValueError("板端正在处理语音，当前不能开始录音。")
+        if operation == "capture_stop" and (not self.capture_armed or
+                                              state not in ("LISTENING", "RECORDING")):
+            raise ValueError("当前没有可停止的录音。")
+        if operation == "capture_restart" and state not in ("IDLE", "LISTENING", "RECORDING"):
+            raise ValueError("板端正在处理语音，当前不能重新录音。")
+        return self._control_frame(operation, {})
+
     def _control_frame(self, operation: str, values: dict) -> bytes:
         if self.instance is None or self.state == "DISCONNECTED":
             raise ValueError("请先连接并等待板端 v2 hello。")
@@ -165,6 +211,9 @@ class VoiceSession:
         self.instance = None
         self.capabilities = frozenset()
         self.voice_modes = frozenset()
+        self.capture_controls = False
+        self.capture_armed = False
+        self.manual_replay = False
         self.audio_controls = False
         self._pending_control.clear()
         self.clear_display()
@@ -222,16 +271,20 @@ class VoiceSession:
                 any(not isinstance(x, str) for x in caps) or not isinstance(profile, str)):
             return self._reject("忽略字段不完整的 v2 hello。")
         raw_modes = m.get("voice_modes", [])
-        if (not isinstance(raw_modes, list) or any(mode not in WORK_MODES for mode in raw_modes)):
+        if (not isinstance(raw_modes, list) or any(mode not in LEGACY_HELLO_MODES for mode in raw_modes)):
             return self._reject("忽略字段无效的工作模式能力。")
         capabilities = frozenset(caps)
         voice_modes = frozenset(raw_modes)
         audio_controls = m.get("audio_controls") is True
+        capture_controls = "capture_controls" in capabilities
+        capture_armed = m.get("capture_armed", False)
+        if type(capture_armed) is not bool or (capture_armed and not capture_controls):
+            return self._reject("忽略无效录音控制状态。")
         selected_mode = m.get("mode", "tts" if "tts_speak" in caps else None)
         voice_state = m.get("voice_state")
         mic_sensitivity = m.get("mic_sensitivity")
         speaker_level = m.get("speaker_level")
-        if selected_mode is not None and selected_mode not in WORK_MODES:
+        if selected_mode is not None and selected_mode not in LEGACY_HELLO_MODES:
             return self._reject("忽略无效工作模式状态。")
         if voice_state is not None and voice_state not in VOICE_STATES_V2:
             return self._reject("忽略无效语音状态。")
@@ -251,6 +304,9 @@ class VoiceSession:
         self.capabilities = capabilities
         self.voice_modes = voice_modes
         self.audio_controls = audio_controls
+        self.capture_controls = capture_controls
+        self.manual_replay = "manual_replay" in capabilities
+        self.capture_armed = capture_armed
         self.mode, self.voice_state = selected_mode, voice_state
         self.mic_sensitivity, self.speaker_level = mic_sensitivity, speaker_level
         self.validation_mode = m.get("validation_mode")
@@ -286,6 +342,14 @@ class VoiceSession:
                     self.mode = mode if mode is not None else pending["mode"]
                     self.voice_state = state if state is not None else self.voice_state
                     self.clear_display()
+                elif pending["op"].startswith("capture_"):
+                    mode, state, armed = m.get("mode"), m.get("voice_state"), m.get("capture_armed")
+                    if (mode not in self.voice_modes or state not in VOICE_STATES_V2 or
+                            type(armed) is not bool):
+                        return self._reject("录音控制确认缺少板端状态快照。")
+                    self.mode, self.voice_state, self.capture_armed = mode, state, armed
+                    if pending["op"] in ("capture_start", "capture_restart"):
+                        self.clear_display()
                 else:
                     sensitivity = m.get("mic_sensitivity")
                     speaker = m.get("speaker_level")
@@ -324,20 +388,12 @@ class VoiceSession:
             code = "请求被板端拒绝"
         active["phase"] = "ERROR"
         self.error = code
-        self.last_event = f"板端拒绝播报：{code}。"
+        self.last_event = ("本轮转录已失效，请重新录制并等待定稿。"
+                           if code == "REPLAY_TEXT_MISMATCH" else f"板端拒绝播报：{code}。")
         return self.last_event
 
     def _tts_state(self, m):
         active = self.active
-        if active is None and self.mode == "repeat":
-            request_id = m.get("request_id")
-            state = m.get("state")
-            if not isinstance(request_id, str) or not ID_RE.fullmatch(request_id) or state not in TTS_STATES:
-                return self._reject("忽略无效复读播报状态。")
-            self.events.append({"type": "automatic_tts_state", "request_id": request_id,
-                                "state": state})
-            self.last_event = f"复读播报：{state}。"
-            return self.last_event
         if not active or active["phase"] != "ACCEPTED" or m.get("request_id") != active["request_id"]:
             return self._reject("忽略无匹配请求的 tts_state。")
         state = m.get("state")
@@ -351,25 +407,6 @@ class VoiceSession:
 
     def _tts_end(self, m):
         active = self.active
-        if active is None and self.mode == "repeat":
-            request_id = m.get("request_id")
-            outcome = m.get("outcome")
-            safe = m.get("resources_safe")
-            if (not isinstance(request_id, str) or not ID_RE.fullmatch(request_id) or
-                    outcome not in TERMINAL or type(safe) is not bool or
-                    m.get("partial_played") not in (True, False, "unknown")):
-                return self._reject("忽略无效复读播报终态。")
-            if outcome == "COMPLETED" and (m["partial_played"] is not False or
-                    not isinstance(m.get("confirmed_output_frames"), str) or
-                    not m["confirmed_output_frames"].isascii() or
-                    not m["confirmed_output_frames"].isdecimal() or
-                    int(m["confirmed_output_frames"]) <= 0 or not safe):
-                return self._reject("忽略缺少完整排空证明的复读终态。")
-            self.voice_state = "LISTENING" if safe else "FAULT"
-            self.events.append({"type": "automatic_tts_end", "request_id": request_id,
-                                "outcome": outcome, "resources_safe": safe})
-            self.last_event = "复读播报结束，已恢复监听。" if safe else "复读播报结束，板端资源需要检查。"
-            return self.last_event
         if not active or active["phase"] != "ACCEPTED" or m.get("request_id") != active["request_id"]:
             return self._reject("忽略无匹配请求的 tts_end。")
         outcome = m.get("outcome")
@@ -398,10 +435,15 @@ class VoiceSession:
     def _error(self, m):
         active = self.active
         command_id, request_id = m.get("id"), m.get("request_id")
+        code = str(m.get("error", "板端错误"))
+        if (code == "NO_SPEECH" and command_id is None and request_id is None and
+                self.capture_controls and self.mode == "asr"):
+            self.last_event = "未检测到有效语音，请按「重新录制」再说一遍。"
+            return self.last_event
         if active and ((command_id is not None and command_id == active["command_id"]) or
                        (request_id is not None and request_id == active["request_id"])):
             active["phase"] = "ERROR"
-            self.error = str(m.get("error", "板端错误"))
+            self.error = code
             self.last_event = f"板端错误：{self.error}。"
             return self.last_event
         return self._reject("收到板端错误事件。")
@@ -444,8 +486,14 @@ class VoiceSession:
         state = message.get("state")
         if state not in VOICE_STATES_V2:
             return self._reject("忽略无效语音工作状态。")
+        armed = self.capture_armed
+        if "capture_armed" in message:
+            armed = message["capture_armed"]
+            if type(armed) is not bool or (armed and not self.capture_controls):
+                return self._reject("忽略无效录音控制状态。")
         self.voice_state = state
-        if message.get("mode") in WORK_MODES:
+        self.capture_armed = armed
+        if message.get("mode") in LEGACY_HELLO_MODES:
             self.mode = message["mode"]
         self.events.append({"type": "voice_state", "state": state})
         self.last_event = f"板端语音状态：{state}。"

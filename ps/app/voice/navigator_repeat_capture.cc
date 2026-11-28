@@ -49,10 +49,7 @@ constexpr std::size_t kWindowSamples = kPeriodSamples * kPeriodsPerWindow;
 constexpr std::size_t kWindowBytes = kWindowSamples * sizeof(std::uint32_t);
 constexpr std::size_t kWaveBins = 24;
 constexpr std::uint64_t kSampleRate = 48000;
-constexpr std::uint64_t kVadFrameSamples = 480;
-constexpr std::uint64_t kQuietNs = 3000000000ULL;
 constexpr std::uint64_t kMaximumUtteranceSamples = 15 * kSampleRate;
-constexpr std::uint64_t kPreRollSamples = 9600;
 constexpr const char* kMicModule = "/sys/module/asr_mic_live_probe";
 constexpr const char* kMicDevice = "/dev/asr-mic-live";
 constexpr const char* kMicModuleFile = "asr_mic_live_probe.ko";
@@ -323,11 +320,6 @@ class BoundedWarmInputWriter {
   std::thread thread_;
 };
 
-std::uint64_t MonotonicNs() {
-  timespec now{};
-  if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) return 0;
-  return static_cast<std::uint64_t>(now.tv_sec) * 1000000000ULL + now.tv_nsec;
-}
 
 }  // namespace
 
@@ -451,7 +443,7 @@ struct NavigatorRepeatCapture::Impl {
   }
 
   bool CaptureWindow(std::array<std::vector<std::uint8_t>, kPeriodsPerWindow>* periods,
-                     std::uint64_t* data_end_ns, std::string* error) {
+                     std::string* error) {
     if (access(kMicModule, F_OK) == 0 || access(kMicDevice, F_OK) == 0) {
       *error = "MIC_DEVICE_ALREADY_OWNED";
       return false;
@@ -475,7 +467,6 @@ struct NavigatorRepeatCapture::Impl {
         break;
       }
     }
-    if (ok) *data_end_ns = MonotonicNs();
     std::uint8_t byte = 0;
     ssize_t eof;
     do { eof = read(microphone, &byte, 1); } while (eof < 0 && errno == EINTR);
@@ -606,19 +597,17 @@ bool NavigatorRepeatCapture::Prepare(std::string* error) {
 }
 
 bool NavigatorRepeatCapture::Capture(
-    const std::function<bool()>& keep_listening,
-    const std::function<unsigned()>& sensitivity,
+    const std::function<CaptureDirective()>& directive,
     const std::function<void(const char*)>& state,
     const std::function<void(const std::vector<std::array<int, 2>>&)>& wave,
     std::string* transcript,
     std::string* error) {
-  if (!keep_listening || !sensitivity || !state || !wave || !transcript || !error) {
+  if (!directive || !state || !wave || !transcript || !error) {
     if (error) *error = "INVALID_CAPTURE_CALLBACK";
     return false;
   }
   transcript->clear();
-  std::deque<float> pre_roll;
-  std::unique_ptr<audio::StreamResampler> resampler;
+  audio::StreamResampler resampler;
 
   int control = -1, input = -1, results = -1, ready = -1;
   std::thread result_reader;
@@ -627,13 +616,8 @@ bool NavigatorRepeatCapture::Capture(
   unsigned final_count = 0;
   std::string final_text;
   bool active = false;
-  std::uint64_t quiet_samples = 0, utterance_samples = 0;
-  std::uint64_t captured_samples = 0, total_window_time_ns = 0;
-  std::uint64_t previous_data_end_ns = 0, total_gap_ns = 0, maximum_gap_ns = 0;
-  std::uint64_t last_voiced_ns = 0;
-  std::uint64_t decision_ns = 0;
-  unsigned window_count = 0, natural_eof_count = 0;
-  unsigned consecutive_voiced_bins = 0;
+  std::uint64_t recorded = 0;
+  unsigned window_count = 0;
 
   auto finish_session = [&](bool canceled) -> bool {
     bool safe = true;
@@ -662,39 +646,48 @@ bool NavigatorRepeatCapture::Capture(
     return safe;
   };
 
-  while (keep_listening()) {
-    std::array<std::vector<std::uint8_t>, kPeriodsPerWindow> periods;
-    const std::uint64_t window_begin_ns = MonotonicNs();
-    std::uint64_t data_end_ns = 0;
-    if (!impl_->CaptureWindow(&periods, &data_end_ns, error)) {
+  auto complete_active = [&]() -> bool {
+    if (!active) return true;
+    state("TRANSCRIBING");
+    std::vector<float> tail;
+    const bool flush_ok = resampler.Finish(&tail) == audio::AudioStatus::kOk;
+    const bool tail_sent = flush_ok && input_writer.Append(tail);
+    const bool ended = finish_session(!tail_sent);
+    if (!flush_ok || !tail_sent || !ended || final_count != 1) {
+      *error = "ASR_FINAL_FAILED";
+      state("FAULT");
+      return false;
+    }
+    *transcript = final_text;
+    active = false;
+    return true;
+  };
+  auto cancel_active = [&]() -> bool {
+    if (!active || finish_session(true)) return true;
+    *error = "ASR_CANCEL_FAILED";
+    state("FAULT");
+    return false;
+  };
+
+  std::array<std::vector<std::uint8_t>, kPeriodsPerWindow> periods;
+  std::vector<std::uint8_t> bytes(kWindowBytes);
+  std::vector<float> normalized(kWindowSamples), resampled;
+  while (recorded < kMaximumUtteranceSamples) {
+    const auto before = directive();
+    if (before == CaptureDirective::kCancel) return cancel_active();
+    if (before == CaptureDirective::kFinish) break;
+
+    if (!impl_->CaptureWindow(&periods, error)) {
       if (active) finish_session(true);
       state("FAULT");
       return false;
     }
-    const std::uint64_t window_end_ns = MonotonicNs();
-    const std::uint64_t window_start_ns = data_end_ns -
-        kWindowSamples * 1000000000ULL / kSampleRate;
     ++window_count;
-    ++natural_eof_count;
-    captured_samples += kWindowSamples;
-    total_window_time_ns += window_end_ns - window_begin_ns;
-    const std::uint64_t gap_ns = previous_data_end_ns && window_start_ns > previous_data_end_ns
-        ? window_start_ns - previous_data_end_ns : 0;
-    total_gap_ns += gap_ns;
-    maximum_gap_ns = std::max(maximum_gap_ns, gap_ns);
-    previous_data_end_ns = data_end_ns;
-    if (window_count <= 5) {
-      std::fprintf(stderr,
-                   "REPEAT_WINDOW seq=%u samples=%zu natural_eof=1 service_ns=%llu gap_ns=%llu\n",
-                   window_count, kWindowSamples,
-                   static_cast<unsigned long long>(window_end_ns - window_begin_ns),
-                   static_cast<unsigned long long>(gap_ns));
-    }
-    if (!keep_listening()) break;
-    std::vector<std::uint8_t> bytes;
-    bytes.reserve(kWindowBytes);
-    for (auto& period : periods) bytes.insert(bytes.end(), period.begin(), period.end());
-    std::vector<float> normalized(kWindowSamples);
+    const auto after = directive();
+    if (after == CaptureDirective::kCancel) return cancel_active();
+
+    std::copy(periods[0].begin(), periods[0].end(), bytes.begin());
+    std::copy(periods[1].begin(), periods[1].end(), bytes.begin() + periods[0].size());
     if (audio::NormalizePcm32Le(bytes.data(), bytes.size(), 24,
                                normalized.data(), normalized.size()) != audio::PcmNormalizeStatus::kOk) {
       *error = "MIC_PCM_INVALID";
@@ -702,145 +695,43 @@ bool NavigatorRepeatCapture::Capture(
       state("FAULT");
       return false;
     }
-    wave(MakeWave(normalized.data(), normalized.size()));
 
-    bool ended_by_wall_silence = false;
-    for (std::size_t offset = 0; offset < normalized.size(); offset += kVadFrameSamples) {
-      const auto amount = std::min<std::size_t>(kVadFrameSamples, normalized.size() - offset);
-      double mean = 0.0;
-      for (std::size_t i = 0; i < amount; ++i) mean += normalized[offset + i];
-      mean /= static_cast<double>(amount);
-      double square = 0.0;
-      for (std::size_t i = 0; i < amount; ++i) {
-        const double centered = normalized[offset + i] - mean;
-        square += centered * centered;
+    if (!active) {
+      if (!Prepare(error) ||
+          !impl_->BeginSession(&control, &input, &results, &ready, error, &result_reader,
+                               &final_text, &result_ok, &final_count)) {
+        state("FAULT");
+        return false;
       }
-      const float rms = static_cast<float>(std::sqrt(square / static_cast<double>(amount)));
-      const unsigned level = std::min(100U, sensitivity());
-      const float threshold = std::pow(10.0f, (-54.0f - 0.32f * level) / 20.0f);
-      const bool voiced = rms >= threshold;
-      consecutive_voiced_bins = voiced ? consecutive_voiced_bins + 1 : 0;
-      const bool confirmed_voice = voiced && consecutive_voiced_bins >= 2;
-      const std::uint64_t bin_end_ns = window_start_ns +
-          (offset + amount) * 1000000000ULL / kSampleRate;
-      if (!active) {
-        for (std::size_t i = 0; i < amount; ++i) pre_roll.push_back(normalized[offset + i]);
-        while (pre_roll.size() > kPreRollSamples) pre_roll.pop_front();
-        if (confirmed_voice) {
-          if (!Prepare(error)) {
-            state("FAULT");
-            return false;
-          }
-          if (!impl_->BeginSession(&control, &input, &results, &ready, error, &result_reader,
-                                   &final_text, &result_ok, &final_count)) {
-            state("FAULT");
-            return false;
-          }
-          resampler = std::make_unique<audio::StreamResampler>();
-          if (resampler->Reset({48000, 16000, 7600.0f, 6}) != audio::AudioStatus::kOk) {
-            *error = "RESAMPLER_INIT_FAILED";
-            finish_session(true);
-            state("FAULT");
-            return false;
-          }
-          active = true;
-          utterance_samples = pre_roll.size();
-          const auto window_start_sample = captured_samples - kWindowSamples + offset;
-          const auto start_sample = window_start_sample >= pre_roll.size()
-              ? window_start_sample - pre_roll.size() : 0;
-          std::fprintf(stderr,
-                       "REPEAT_VAD_START sample=%llu pre_roll=%zu sensitivity=%u threshold_rms=%.8f\n",
-                       static_cast<unsigned long long>(start_sample), pre_roll.size(), level, threshold);
-          state("RECORDING");
-          std::vector<float> history(pre_roll.begin(), pre_roll.end());
-          std::vector<float> resampled;
-          if (!input_writer.Start(input)) {
-            *error = "ASR_STREAM_WRITER_START_FAILED";
-            finish_session(true);
-            state("FAULT");
-            return false;
-          }
-          input = -1;
-          if (resampler->Push(history.data(), history.size(), &resampled) != audio::AudioStatus::kOk ||
-              !input_writer.Append(resampled)) {
-            *error = "ASR_STREAM_WRITE_FAILED";
-            finish_session(true);
-            state("FAULT");
-            return false;
-          }
-          last_voiced_ns = bin_end_ns;
-          pre_roll.clear();
-          continue;
-        }
-        continue;
+      active = true;
+      if (resampler.Reset({48000, 16000, 7600.0f, 6}) != audio::AudioStatus::kOk ||
+          !input_writer.Start(input)) {
+        *error = "ASR_STREAM_INIT_FAILED";
+        finish_session(true);
+        state("FAULT");
+        return false;
       }
-      if (active) {
-        std::vector<float> resampled;
-        if (resampler->Push(normalized.data() + offset, amount, &resampled) != audio::AudioStatus::kOk ||
-            !input_writer.Append(resampled)) {
-          *error = "ASR_STREAM_WRITE_FAILED";
-          finish_session(true);
-          state("FAULT");
-          return false;
-        }
-        utterance_samples += amount;
-        if (confirmed_voice) {
-          last_voiced_ns = bin_end_ns;
-          quiet_samples = 0;
-        } else {
-          quiet_samples += amount;
-        }
-        if (!voiced && bin_end_ns >= last_voiced_ns &&
-            bin_end_ns - last_voiced_ns >= kQuietNs) {
-          ended_by_wall_silence = true;
-          decision_ns = bin_end_ns;
-          break;
-        }
-        if (utterance_samples >= kMaximumUtteranceSamples) {
-          decision_ns = bin_end_ns;
-          break;
-        }
-      }
+      input = -1;
+      state("RECORDING");
     }
-    if (active) {
-      if (utterance_samples >= kMaximumUtteranceSamples || ended_by_wall_silence) {
-        state("TRANSCRIBING");
-        std::fprintf(stderr,
-                     "REPEAT_VAD_END captured_samples=%llu utterance_samples=%llu quiet_samples=%llu quiet_wall_ns=%llu windows=%u natural_eof=%u window_service_ns=%llu inter_window_gap_ns=%llu max_inter_window_gap_ns=%llu reason=%s\n",
-                     static_cast<unsigned long long>(captured_samples),
-                     static_cast<unsigned long long>(utterance_samples),
-                     static_cast<unsigned long long>(quiet_samples),
-                     static_cast<unsigned long long>(decision_ns - last_voiced_ns), window_count,
-                     natural_eof_count,
-                     static_cast<unsigned long long>(total_window_time_ns),
-                     static_cast<unsigned long long>(total_gap_ns),
-                     static_cast<unsigned long long>(maximum_gap_ns),
-                     ended_by_wall_silence ? "three_seconds_wall_quiet" : "utterance_limit");
-        std::vector<float> tail;
-        const bool flush_ok = resampler->Finish(&tail) == audio::AudioStatus::kOk;
-        const bool tail_sent = flush_ok && input_writer.Append(tail);
-        const bool ended = finish_session(!tail_sent);
-        if (!flush_ok || !tail_sent || !ended || final_count != 1) {
-          *error = "ASR_FINAL_FAILED";
-          state("FAULT");
-          return false;
-        }
-        *transcript = final_text;
-        if (transcript->empty()) state("LISTENING");
-        return true;
-      }
-    }
-    if (!active) state("LISTENING");
-    else state("RECORDING");
-  }
 
-  if (active && !finish_session(true)) {
-    *error = "ASR_CANCEL_FAILED";
-    state("FAULT");
-    return false;
+    const auto count = static_cast<std::size_t>(
+        std::min<std::uint64_t>(normalized.size(), kMaximumUtteranceSamples - recorded));
+    wave(MakeWave(normalized.data(), count));
+    if (resampler.Push(normalized.data(), count, &resampled) != audio::AudioStatus::kOk ||
+        !input_writer.Append(resampled)) {
+      *error = "ASR_STREAM_WRITE_FAILED";
+      finish_session(true);
+      state("FAULT");
+      return false;
+    }
+    recorded += count;
+    if (after == CaptureDirective::kFinish) break;
   }
-  state("LISTENING");
-  return true;
+  if (directive() == CaptureDirective::kCancel) return cancel_active();
+  std::fprintf(stderr, "MANUAL_CAPTURE_END samples=%llu natural_eof_windows=%u\n",
+               static_cast<unsigned long long>(recorded), window_count);
+  return complete_active();
 }
 
 }  // namespace asr::voice

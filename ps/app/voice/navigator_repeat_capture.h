@@ -8,6 +8,8 @@
 
 namespace asr::voice {
 
+enum class CaptureDirective { kRecord, kFinish, kCancel };
+
 class NavigatorRepeatCapture {
  public:
   explicit NavigatorRepeatCapture(std::string bundle);
@@ -17,8 +19,7 @@ class NavigatorRepeatCapture {
   NavigatorRepeatCapture& operator=(const NavigatorRepeatCapture&) = delete;
 
   bool Prepare(std::string* error);
-  bool Capture(const std::function<bool()>& keep_listening,
-               const std::function<unsigned()>& sensitivity,
+  bool Capture(const std::function<CaptureDirective()>& directive,
                const std::function<void(const char*)>& state,
                const std::function<void(const std::vector<std::array<int, 2>>&)>& wave,
                std::string* transcript,

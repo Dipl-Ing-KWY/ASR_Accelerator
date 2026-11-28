@@ -137,15 +137,14 @@ Windows 实机脚本在同一 Tk 界面上调用控制按钮，并保留串口�
 
 ## 领航者语音工作台
 
-同一个 `voice_serial_v2` 工作台提供三种工作模式。部署沿用冻结的 CPU_ONLY ASR、Huayan x_low 双线程 TTS 和 E 标签 RX/TX 镜像。
+同一个 `voice_serial_v2` 工作台提供手动录制与复读、手动 TTS 两种工作模式。部署沿用冻结的 CPU_ONLY ASR、Huayan x_low 双线程 TTS 和 E 标签 RX/TX 镜像。
 
 | 工作模式 | 使用方法 |
 | --- | --- |
-| 仅 ASR | 选中后自动监听。对板载麦克风说话，结果出现在「语音转录」。 |
+| ASR / 手动复读 | 点击「开始录制」后对麦克风说话，再点「停止并转录」。读到定稿后，可点「复读转录」播报。播完后回到待录。点击「重新录制」会丢弃旧轮结果并开始下一轮。 |
 | 仅 TTS | 在「手动播报」输入中文并点击「播报」。 |
-| 半双工复读 | 说一句并停顿。最后检出语音约 3 秒后，板端结束收音并把本轮非空转录读出来，实际排空并静音后继续监听。 |
 
-输入波形来自板载麦克风，纵轴自动缩放并显示 PCM 刻度。输出波形来自送往扬声器的 PCM，采用固定刻度。麦克风灵敏度调节语音触发阈值，扬声器数字电平调节下一条播报的振幅。拖动滑块后点「应用音频参数」。波形与工作模式需板端 hello 宣布相应能力。断句后还需 ASR 收尾和 TTS 合成。
+输入波形来自板载麦克风，纵轴自动缩放并显示 PCM 刻度。输出波形来自送往扬声器的 PCM，采用固定刻度。扬声器数字电平调节下一条播报的振幅，拖动滑块后点「应用音频参数」。工作台在手动录制版本中停用语音检测灵敏度控件。
 
 双击 [navigator_tts_debug.cmd](../../scripts/host/navigator_tts_debug.cmd)，或从仓库根目录运行以下命令。脚本依次准备维护口、启动或复用板端服务、打开工作台并自动连接 COM3。
 
@@ -153,7 +152,7 @@ Windows 实机脚本在同一 Tk 界面上调用控制按钮，并保留串口�
 & scripts/host/start_navigator_serial_lab.ps1 -Action Launch -VoiceTts
 ```
 
-SD 根目录需有 [TTS 板端基础包](../../artifacts/board/20261128-p9-t06-tts-serial-r2/navigator-tts-serial.tar)，旧版验证包可由启动脚本校验后自动升级。启动脚本首次经 COM4 上传并核验 [语音工作台增量包](../../artifacts/board/20261128-navigator-voice-workbench/voice-workbench.tgz)，后续从 SD 复用。原有 `asr-lab-v1` 和 `p1-003-smoke` 负责串口移交与运行库。冷启动时先让 COM3 进入已登录的 Linux shell。USB Slave 提供独立维护口（本配置为 COM4）。若脚本提示等待 COM4，接入 USB Slave 数据线，脚本检测到端口后会继续。本次开机保留 USB Slave 连接即可反复使用工作台。
+SD 根目录需有 [TTS 板端基础包](../../artifacts/board/20261128-p9-t06-tts-serial-r2/navigator-tts-serial.tar)，旧版验证包可由启动脚本校验后自动升级。启动脚本首次经 COM4 上传并核验 [语音工作台增量包](../../artifacts/board/20261128-navigator-voice-workbench-r3/voice-workbench.tgz)，后续从 SD 复用。原有 `asr-lab-v1` 和 `p1-003-smoke` 负责串口移交与运行库。冷启动时先让 COM3 进入已登录的 Linux shell。USB Slave 提供独立维护口（本配置为 COM4）。若脚本提示等待 COM4，接入 USB Slave 数据线，脚本检测到端口后会继续。本次开机保留 USB Slave 连接即可反复使用工作台。
 
 USB3320 初始化超时会让维护口无法枚举。如果启动提示当前开机的探测失败，拔掉 USB Slave 数据线，彻底断电再上电。等 Linux shell 就绪后重新启动，看到等待 COM4 的提示再接线。[USB3320 初始化与恢复问题](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/13)
 

@@ -1,0 +1,33 @@
+7c105642f13e45e065aa2a926b2e17549cfbf4bfd7b14024f1725280334ece0c  artifacts\board\20261128-navigator-voice-workbench-r3\voice-workbench.tgz
+
+Verified upload: 7c105642f13e45e065aa2a926b2e17549cfbf4bfd7b14024f1725280334ece0c  /tmp/p9-voice-workbench-0e32d11689084ef8b3900df0bb925de7.tgz
+/run/media/mmcblk0p1/voice-workbench-7c105642f13e45e0.tgz.part: OK
+
+/run/media/mmcblk0p1/voice-workbench-7c105642f13e45e0.tgz: OK
+navigator_tts_pty: OK
+navigator_tts_serial: OK
+libsherpa-onnx-c-api.so: OK
+profiles/huayan-x-low/profile.t2.json: OK
+navigator_tts_serial_lab.sh: OK
+P9_VOICE_EXTENSION_STAGED
+
+Board action 'start' through COM4 (115200 8N1).
+navigator_tts_pty: OK
+navigator_tts_serial: OK
+libsherpa-onnx-c-api.so: OK
+profiles/huayan-x-low/profile.t2.json: OK
+navigator_tts_serial_lab.sh: OK
+/run/media/mmcblk0p1/p1-003-smoke/runtime/libonnxruntime.so: OK
+/run/media/mmcblk0p1/p1-003-smoke/model.int8.onnx: OK
+/run/media/mmcblk0p1/p1-003-smoke/tokens.txt: OK
+asr-p9-audio-tx-wav.bin: OK
+asr_mic_live_probe.ko: OK
+navigator-mic-live-test.dtbo: OK
+asr_audio_tx.ko: OK
+navigator-audio-tx-wav.dtbo: OK
+playback_fixed_wav: OK
+run_navigator_audio_tx.sh: OK
+fixed-stereo.wav: OK
+P8_UART_EXCLUSIVE_READY
+P9_TTS_SERIAL_STARTED pid=6497
+
