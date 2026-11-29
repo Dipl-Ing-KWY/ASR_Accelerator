@@ -27,3 +27,6 @@ W8 的 PARAM/A/B 为 384 / 1,179,648 / 1,179,648 B。64 位输入理想下界为
 - W4 QUALITY 为 BLOCKED，冻结语料、转录规范与可接受 CER 退化仍为 TBD。只放行整数 RTL。
 - T0a 开工门 PASS，T1、T3 主机工作放行。T0b 与板级收益仍单列。[工具矩阵](raw/tool-probes.txt) · [Vivado 探针](raw/vivado-version.log) · [默认 M8](raw/m8-default-manifest.json)
 
+
+归一化账本 checker 已通过含 AXIS stall、装载与 MAC 重叠及 drop-only 的正向样例。篡改 stall 中 payload 的反例以退出码 1 拒绝。[正向结果](raw/checker-output.json) · [反例](raw/checker-bad-stall.log)
+
