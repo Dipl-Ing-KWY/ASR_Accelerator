@@ -25,14 +25,14 @@ def words_hex(data: bytes, word_bytes: int, destination: Path) -> int:
     return count
 
 
-def make_directed_fixture() -> tuple[bytes, bytes, dict]:
-    """Independent synthetic odd-N31/K65 packet including signed -8 and +7."""
-    k_total, m_valid, n_valid, za = 65, 5, 31, 123
+def make_directed_fixture(k_total: int, poison_padding: bool) -> tuple[bytes, bytes, dict]:
+    """Independent synthetic odd-N31 packet including signed -8 and +7."""
+    m_valid, n_valid, za = 5, 31, 123
     packet = bytearray(bytes([za]) + bytes(7))
     for k0 in range(0, k_total, 64):
         kv = min(64, k_total - k0)
-        a = bytearray([za] * 1024)
-        b = bytearray(1024)
+        a = bytearray([0x9B if poison_padding else za] * 1024)
+        b = bytearray([0xDD if poison_padding else 0] * 1024)
         for row in range(m_valid):
             for q in range(kv):
                 a[row * 64 + q] = (row * 29 + (k0 + q) * 17 + 31) & 0xFF
@@ -40,7 +40,10 @@ def make_directed_fixture() -> tuple[bytes, bytes, dict]:
             for col in range(n_valid):
                 code = (col * 5 + (k0 + q) * 3 + 8) & 0xF
                 offset = q * 16 + col // 2
-                b[offset] |= code << 4 if col & 1 else code
+                if col & 1:
+                    b[offset] = (b[offset] & 0x0F) | (code << 4)
+                else:
+                    b[offset] = (b[offset] & 0xF0) | code
         packet += a + b
     golden = bytearray()
     for row in range(m_valid):
@@ -52,7 +55,7 @@ def make_directed_fixture() -> tuple[bytes, bytes, dict]:
                 weight = code - 16 if code & 8 else code
                 total += (a - za) * weight
             golden += int(total).to_bytes(4, "little", signed=True)
-    if len(packet) != 4_104 or len(golden) != 620:
+    if len(packet) != 8 + 2048 * ((k_total + 63)//64) or len(golden) != 620:
         raise AssertionError("bad directed fixture lengths")
     codes = {(col * 5 + q * 3 + 8) & 0xF for col in range(n_valid) for q in range(k_total)}
     if not {0x8, 0x7}.issubset(codes):
@@ -72,6 +75,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--stress", action="store_true")
     ap.add_argument("--directed-only", action="store_true")
+    ap.add_argument("--directed-k", type=int, choices=(1,63,64,65), action="append")
+    ap.add_argument("--poison-padding", action="store_true")
     args = ap.parse_args()
     root = args.source_root.resolve()
     input_path, golden_path, ledger_path = (p.resolve() for p in (args.input, args.golden, args.ledger))
@@ -87,10 +92,16 @@ def main() -> int:
         raise ValueError("unexpected frozen T4 fixture dimensions")
 
     if args.directed_only:
-        tx, gold, directed = make_directed_fixture()
-        rows = [directed]
-        golden_for_hex = gold + bytes((-len(gold)) % 8)
-        fixture_mode = "synthetic K65 N31 M5 W4 extrema and odd output tail"
+        tx, golden_for_hex, rows = bytearray(), bytearray(), []
+        ks = args.directed_k or [65]
+        for work_id, k_total in enumerate(ks, start=1):
+            payload, expected, row = make_directed_fixture(k_total, args.poison_padding)
+            row.update(work_id=work_id, tx_offset=len(tx), rx_offset=len(golden_for_hex))
+            rows.append(row)
+            tx.extend(payload)
+            golden_for_hex.extend(expected)
+            golden_for_hex.extend(bytes((-len(expected)) % 8))
+        fixture_mode = f"synthetic K{ks} N31 M5, extrema and odd tail; poison_padding={args.poison_padding}"
     else:
         rows = ledger["works"]
         golden_for_hex = gold

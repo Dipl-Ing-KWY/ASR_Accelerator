@@ -12,3 +12,7 @@ W4 质量门需要多语料及预先冻结的 CER 退化门槛，当前 BLOCKED�
 
 
 Vivado 2025.2 的 100 MHz M6/M7/M8 OOC 综合完成。映射 28,326 LUT、27,254 FF、194 DSP、2 RAMB36E1 和 2 RAMB18E1。综合估计 WNS −0.087 ns、TNS −0.956 ns、WHS +0.179 ns。该结果未经过布局布线，系统时序归 T8。[综合时序](raw/core-synth/synth_timing.rpt) · [综合资源](raw/core-synth/utilization_hier.rpt)
+
+## 关闭主机与 RTL 门
+
+独立 Xsim 的 24 work 在稳态 180,048 拍、带背压 198,396 拍均逐字匹配 Golden。5×31 tile 的 poison-padding 回放通过 K=1/63/64/65，含符号扩展极值、无效列和尾行数据屏蔽，奇数 155 个 INT32 只在末 beat 用 0x0f。全 24 work 的整数/字节与 M6 联合验证门 PASS。ROUTE 为 NOT_RUN，BOARD/PERF 和识别质量仍按报告所述 BLOCKED。[独立 RTL 报告](rtl-validation.md) · [四种 K 边界](raw/xsim-tail-poison/xsim.log)
