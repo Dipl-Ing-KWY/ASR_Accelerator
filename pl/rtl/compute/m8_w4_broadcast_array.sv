@@ -51,6 +51,8 @@ module m8_w4_broadcast_array #(
     parameter integer M_ROWS = 16,
     parameter integer N_COLS = 16,
     parameter integer ACC_WIDTH = 32,
+    parameter bit NARROW_ACC = 1'b0,
+    parameter integer MAX_TOTAL_K = 4096,
     parameter DSP_MAPPING = "no",
     parameter integer DSP_ROWS = -1,
     parameter bit PAIR_DSP = 1'b0,
@@ -64,6 +66,13 @@ module m8_w4_broadcast_array #(
     input wire logic [N_COLS-1:0] col_mask,
     output logic [M_ROWS*N_COLS*ACC_WIDTH-1:0] accumulators
 );
+    // The W4 centered-A / S4 range is bounded by 255*8 per K step.
+    // Only use the 24-bit accumulator when the caller opts in and its
+    // configured full-work K bound is within the proven 4096 limit.
+    localparam bit USE_NARROW_ACC = NARROW_ACC && (MAX_TOTAL_K > 0) &&
+        (MAX_TOTAL_K <= 4096) && (ACC_WIDTH == 32);
+    localparam integer INTERNAL_ACC_WIDTH = USE_NARROW_ACC ? 24 : ACC_WIDTH;
+
     logic product_valid, accum_valid;
     localparam bit PREPACK_WEIGHTS = PAIR_DSP && REGISTER_CONTRIBUTION;
     wire signed [17:0] pair_weights [0:((N_COLS+1)/2)-1];
@@ -121,13 +130,13 @@ module m8_w4_broadcast_array #(
             end else begin : direct_contribution
                 assign contribution = contributions[n];
             end
-            (* use_dsp = ACC_USE_DSP *) logic signed [ACC_WIDTH-1:0] acc;
+            (* use_dsp = ACC_USE_DSP *) logic signed [INTERNAL_ACC_WIDTH-1:0] acc;
             always_ff @(posedge clk) begin
                 if (rst_compute || clear_acc) acc <= '0;
                 else if (!flush && accum_valid && row_mask[m] && col_mask[n])
                     acc <= acc + contribution;
             end
-            assign accumulators[(m*N_COLS+n)*ACC_WIDTH +: ACC_WIDTH] = acc;
+            assign accumulators[(m*N_COLS+n)*ACC_WIDTH +: ACC_WIDTH] = $signed(acc);
         end
     end
 endmodule
