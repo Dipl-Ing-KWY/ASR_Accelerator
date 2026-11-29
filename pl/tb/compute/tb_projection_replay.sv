@@ -1,6 +1,9 @@
 `timescale 1ns/1ps
 module tb_projection_replay;
  parameter M_ROWS=4, N_COLS=4, MAX_SLICE_K=64, MAX_TOTAL_K=4096, ACC_WIDTH=32, DSP_ROWS=-1, MAC_PIPELINE=0, BROADCAST_OPERANDS=0, WEIGHT_MODE=0, W4_EXTRA_PIPELINE=0, W4_TILE_PIPELINE=0;
+ localparam ARRAY_DELAY=(BROADCAST_OPERANDS || WEIGHT_MODE!=0) ? 0 : M_ROWS+N_COLS-2;
+ localparam COMMIT_DELAY=ARRAY_DELAY+((MAC_PIPELINE || WEIGHT_MODE!=0) ? 2 : 0)+
+                         ((WEIGHT_MODE!=0 && W4_EXTRA_PIPELINE) ? 1 : 0);
  reg clk_compute=0;
   always #5 clk_compute=~clk_compute;
  reg rst_compute=1,cancel=0;
@@ -161,9 +164,6 @@ module tb_projection_replay;
  end
  // Independent edge ledger checks the selected M8 commit latency on every
  // accepted vector in real OUT/FFN work replay, including continuous traffic.
- localparam ARRAY_DELAY=(BROADCAST_OPERANDS || WEIGHT_MODE!=0) ? 0 : M_ROWS+N_COLS-2;
- localparam COMMIT_DELAY=ARRAY_DELAY+((MAC_PIPELINE || WEIGHT_MODE!=0) ? 2 : 0)+
-                         ((WEIGHT_MODE!=0 && W4_EXTRA_PIPELINE) ? 1 : 0);
  localparam LEDGER_WIDTH=(COMMIT_DELAY>0)?COMMIT_DELAY+1:1;
  reg [LEDGER_WIDTH-1:0] commit_ledger=0;
  integer ledger_accepted=0, ledger_committed=0, edge_id=0;

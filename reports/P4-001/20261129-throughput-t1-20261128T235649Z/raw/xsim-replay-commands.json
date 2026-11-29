@@ -1,0 +1,79 @@
+{
+  "source_commit": "76d38ffb023fca97944b9beb1637b5a29e4d5ae5",
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\build\\t1-xsim",
+  "compile": [
+    "xvlog",
+    "-sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\tb\\compute\\tb_projection_replay.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\compute_engine_top.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\systolic_array.sv"
+  ],
+  "steady": [
+    "xsim",
+    "t1_replay",
+    "--runall",
+    "--testplusarg",
+    "STIM=w4-vectors.txt",
+    "--testplusarg",
+    "STEADY"
+  ],
+  "elaborate": [
+    "xelab",
+    "tb_projection_replay",
+    "-s",
+    "t1_replay",
+    "-timescale",
+    "1ns/1ps",
+    "-generic_top",
+    "M_ROWS=16",
+    "-generic_top",
+    "N_COLS=32",
+    "-generic_top",
+    "MAX_SLICE_K=64",
+    "-generic_top",
+    "MAX_TOTAL_K=4096",
+    "-generic_top",
+    "DSP_ROWS=12",
+    "-generic_top",
+    "WEIGHT_MODE=2",
+    "-generic_top",
+    "BROADCAST_OPERANDS=1",
+    "-generic_top",
+    "MAC_PIPELINE=1",
+    "-generic_top",
+    "W4_EXTRA_PIPELINE=1",
+    "-generic_top",
+    "W4_TILE_PIPELINE=1"
+  ],
+  "vector_sha256": "AA8AEFEBADAF343AB35D11008E5625F5754486EAE89A40645B29AE0DBF566071",
+  "source_sha256": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "A4BB2AE15B4F2D969176F8BCB7C26ECEB07791F07316CBD3760DCE68F4186797",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\tb\\compute\\tb_projection_replay.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "689586091E4BBB5FBDA13D21F5BCC895A10A70806FF6F78F6CA016767B0C905F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\compute_engine_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "515941F22E0CD0F6ABE9089985420DBD05E91EFACFCACC30DC6E8BFDECD77F47",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\systolic_array.sv"
+    }
+  ],
+  "stressed": [
+    "xsim",
+    "t1_replay",
+    "--runall",
+    "--testplusarg",
+    "STIM=w4-vectors.txt"
+  ]
+}
