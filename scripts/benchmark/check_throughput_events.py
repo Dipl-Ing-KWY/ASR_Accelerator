@@ -23,8 +23,7 @@ def tally(samples):
             if previous and not reset and not previous.get("reset", False):
                 prior = previous.get("axis", {}).get(channel, {})
                 if prior.get("valid") and not prior.get("ready"):
-                    can_retract = channel == "input" and drop
-                    if not can_retract and (not valid or item["payload"] != prior["payload"]):
+                    if not valid or item["payload"] != prior["payload"]:
                         raise ValueError(f"{channel} changed under stall at edge {edge}")
             if valid and ready:
                 keep = item["payload"]["keep"]
@@ -57,4 +56,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
