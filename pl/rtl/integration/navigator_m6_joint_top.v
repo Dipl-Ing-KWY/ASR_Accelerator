@@ -3,7 +3,8 @@
 module navigator_m6_joint_top #(
     parameter [31:0] AXIL_BASE_ADDR = 32'h0,
     parameter [31:0] FIXTURE_ID = 32'h0,
-    parameter PROJECTION_REPLAY = 0
+    parameter PROJECTION_REPLAY = 0,
+    parameter OVERLAP_LOAD = 0
 ) (
     inout wire [14:0] DDR_addr,
     inout wire [2:0]  DDR_ba,
@@ -52,7 +53,7 @@ module navigator_m6_joint_top #(
     );
 
     navigator_m6_joint_probe #(.AXIL_BASE_ADDR(AXIL_BASE_ADDR), .FIXTURE_ID(FIXTURE_ID),
-                               .PROJECTION_REPLAY(PROJECTION_REPLAY)) fixture (
+                               .PROJECTION_REPLAY(PROJECTION_REPLAY), .OVERLAP_LOAD(OVERLAP_LOAD)) fixture (
         .clk_compute(clk_compute), .rst_compute(rst_compute), .local_reset(local_reset),
         .probe_status(probe_status), .irq(irq),
         .s_axi_awaddr(awaddr), .s_axi_awprot(awprot), .s_axi_awvalid(awvalid), .s_axi_awready(awready),

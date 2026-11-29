@@ -4,7 +4,8 @@
 module navigator_m6_joint_probe #(
     parameter [31:0] AXIL_BASE_ADDR = 32'h0,
     parameter [31:0] FIXTURE_ID = 32'h0,
-    parameter PROJECTION_REPLAY = 0
+    parameter PROJECTION_REPLAY = 0,
+    parameter OVERLAP_LOAD = 0
 ) (
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk_compute CLK" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk_compute, ASSOCIATED_BUSIF S_AXI:S_AXIS:M_AXIS, ASSOCIATED_RESET rst_compute" *)
@@ -83,7 +84,7 @@ module navigator_m6_joint_probe #(
     assign probe_status = {FIXTURE_ID[31:1], local_reset};
 
     generate if (PROJECTION_REPLAY) begin : projection_replay
-    navigator_projection_core core (
+    navigator_projection_core #(.OVERLAP_LOAD(OVERLAP_LOAD)) core (
         .clk_compute(clk_compute), .rst_compute(reset_local), .irq(irq),
         .s_axi_awaddr(s_axi_awaddr - AXIL_BASE_ADDR), .s_axi_awprot(s_axi_awprot),
         .s_axi_awvalid(s_axi_awvalid), .s_axi_awready(s_axi_awready),

@@ -1,8 +1,10 @@
 # Build the non-deployable DMA + M6 + AXIS prefix-copy fixture.
-if {$argc < 4 || $argc > 5} {
-    error {usage: build_navigator_m6_joint_probe.tcl <new-dir> <validated-dma-bd> <m6-package.sv> <generated-board.tcl> ?projection-constants.sv?}
+if {$argc < 4 || $argc > 6} {
+    error {usage: build_navigator_m6_joint_probe.tcl <new-dir> <validated-dma-bd> <m6-package.sv> <generated-board.tcl> ?projection-constants.sv? ?--overlap-load?}
 }
-lassign $argv out input_bd m6_package board_config projection_package
+lassign $argv out input_bd m6_package board_config projection_package mode
+set overlap_load [expr {$mode eq {--overlap-load}}]
+if {$mode ne {} && !$overlap_load} { error {unknown projection mode} }
 set out [file normalize $out]
 set input_bd [file normalize $input_bd]
 set m6_package [file normalize $m6_package]
@@ -16,6 +18,9 @@ foreach input [list $input_bd $m6_package $board_config] {
 set projection_replay 0
 set projection_btt_bits 16
 source $board_config
+if {$overlap_load && (!$projection_replay || $projection_btt_bits != 17 || [format 0x%08x $fixture_id] ne {0xf6001000})} {
+    error {overlap load requires the frozen W8 16x16 projection profile}
+}
 if {$projection_replay != ($projection_package ne {})} { error {board profile and projection package disagree} }
 if {$projection_btt_bits ni {16 17} ||
     ($projection_btt_bits == 17 && (!$projection_replay || $fixture_id ni {0xf6001000 0xf7001000}))} {
@@ -65,6 +70,7 @@ if {$projection_replay} {
     foreach name {tile_ram operand_reader m7_projection_feed result_store axis_tx_packer m7_projection_work} {
         add_files -norecurse [file join $rtl dataflow ${name}.sv]
     }
+    if {$overlap_load} { add_files -norecurse [file join $rtl dataflow m7_projection_feed_overlap.sv] }
     foreach name {systolic_array compute_engine_top} {
         add_files -norecurse [file join $rtl compute ${name}.sv]
     }
@@ -154,6 +160,7 @@ set_param general.maxThreads [expr {$projection_replay ? 1 : 2}]
 report_compile_order -file [file join $out compile_order.txt]
 set params [list "AXIL_BASE_ADDR=32'h[format %08x $m6_base]" "FIXTURE_ID=32'h[format %08x $fixture_id]"]
 if {$projection_replay} { lappend params PROJECTION_REPLAY=1 }
+if {$overlap_load} { lappend params OVERLAP_LOAD=1 }
 synth_design -top navigator_m6_joint_top -part $part -generic $params
 if {$projection_replay} { write_checkpoint -force [file join $out synthesized.dcp] }
 opt_design
@@ -175,7 +182,8 @@ if {![llength $setup] || ![llength $hold] || [get_property SLACK $setup] < 0.0 |
     error {fixture has a timing violation or no constrained path}
 }
 if {$projection_btt_bits == 17} {
-    set_property BITSTREAM.CONFIG.USERID [format 0x%08X $fixture_id] [current_design]
+    set bit_userid [expr {$overlap_load ? 0xF6031000 : $fixture_id}]
+    set_property BITSTREAM.CONFIG.USERID [format 0x%08X $bit_userid] [current_design]
 }
 write_bitstream [file join $out ${bitstream}.bit]
 if {$projection_replay} {
