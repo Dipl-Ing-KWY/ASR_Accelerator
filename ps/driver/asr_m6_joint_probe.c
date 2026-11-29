@@ -1179,7 +1179,9 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 #ifdef ASR_PROJECTION_EXEC
 	phase_ns = ktime_get_ns();
 #endif
+#ifndef ASR_P4_FULL_T5_PANEL_CACHE
 	memset(p.txbuf, 0xa5, p.txbuf_bytes);
+#endif
 	memset(p.rxbuf, 0xa5, p.rxbuf_bytes);
 #if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
 		if (!projection_tx(w) ||
@@ -1190,6 +1192,17 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 		ret = -EINVAL;
 		goto stop;
 	}
+#ifdef ASR_P4_FULL_T5_PANEL_CACHE
+	/* The payload copy initializes every submitted byte. Keep the full
+	 * leading and trailing guard, including bytes left by a longer work.
+	 */
+	if (p.txbuf_bytes < GUARD || w->in_len > p.txbuf_bytes - GUARD) {
+		ret = -EINVAL;
+		goto stop;
+	}
+	memset(p.txbuf, 0xa5, GUARD);
+	memset(p.txbuf + GUARD + w->in_len, 0xa5, p.txbuf_bytes - GUARD - w->in_len);
+#endif
 	memcpy(p.txbuf + GUARD, projection_tx(w), w->in_len);
 #else
 	for (i = 0; i < w->in_len; i++) p.txbuf[GUARD + i] = pattern(i, w->tag);
