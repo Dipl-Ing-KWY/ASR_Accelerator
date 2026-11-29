@@ -3,7 +3,7 @@
 - Task: P4-001 throughput T2; verifier scope: independent W4 narrow accumulator functional evidence only.
 - Verification status: functional directed checks PASS on the frozen functional snapshot; T2 overall remains pending the separate SYNTH/ROUTE comparison owned by the main agent.
 - Code snapshot: `540a3ab2faab09cbb803d2655d2981ec618910dc` (requested T2 functional snapshot). No RTL was modified by this verification task.
-- Frozen plan: `991af3d7bc8865ea46f7a1d227a4ef09f8a557be`, `docs/AGENT_DEVELOPMENT_PLAN.md` §7 and §14; plan blob `d16cc80c7d20c565d41d3bc00698d5eaa04b64f8`.
+- Frozen plan: `991af3d7bc8865ea46f7a1d227a4ef09f8a557be`, `docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md` §7 and §14; plan blob `d16cc80c7d20c565d41d3bc00698d5eaa04b64f8`.
 - M8 contract: `docs/spec/implementation/08_COMPUTE_ENGINE_IMPL.md`, M8.S04 and verification/acceptance sections; behavior cross-checked against `docs/spec/08_COMPUTE_ENGINE.md` M08-NUM-002/003/006 and M08-FR-001.
 - Implementation source SHA-256: `compute_engine_top.sv` 701D974CDF840930F31EB4CF0948B44305230F8F4552CB001833A0758CF5388D; `m8_w4_broadcast_array.sv` F847B4321ACCFBCBEEE7107BAC0B3FB00C16976FEA546C0C9D6157371D5938D9.
 - Verification source SHA-256: `tb_t2_w4_narrow_independent.sv` 13F253C9EE2B6E4142071BECFA0FBBD625CABC0F815BB19A9E114385886748DB; `tb_t2_w4_fallback_elab.sv` 81DC1122D858AEB658BE0508E1029C2C2FA31B72886C234C17DC01C7AFCD42F1; `int64_oracle.py` 9B025F6478CB325D26FF327138938F6E589BC1DD1CEBECB4AC2C39C5102BB8C3.
