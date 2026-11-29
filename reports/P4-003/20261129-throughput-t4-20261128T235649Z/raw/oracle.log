@@ -1,0 +1,1 @@
+{"work_count": 24, "tx_bytes": 1179840, "rx_bytes": 49152, "input_sha256": "5ac0154171ae112679e74d5bbb983e8389c402ac433d29d8523b1256a7b93fc7", "golden_sha256": "8951491d2d7bed6009382d3082fce97266b096d65c0d5dc55e4c70251f4aeb26", "fixtures": ["K65", "odd_N31", "nonzero_Za", "signed_W4_-8", "last_nibble", "zero_masked_lanes", "missing_byte", "extra_beat", "reserved_PARAM"]}
