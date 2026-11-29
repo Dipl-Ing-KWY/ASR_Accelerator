@@ -3,12 +3,20 @@
 module m7_projection_feed_overlap #(
     parameter integer MAX_TOTAL_K = 4096,
     parameter integer M_ROWS = p1006_reference_constants::TILE_M,
-    parameter integer N_COLS = p1006_reference_constants::TILE_N
+    parameter integer N_COLS = p1006_reference_constants::TILE_N,
+    parameter bit T5_PANEL_CACHE = 1'b0
 ) (
     input wire logic clk_compute, rst_compute, cancel,
     input wire logic work_valid, output logic work_ready,
     input wire logic [31:0] work_tag, work_m0, work_n0,
     input wire logic [15:0] work_m_valid, work_n_valid, work_k_total,
+    input wire logic [1:0] panel_cache_cmd,
+    input wire logic [63:0] panel_job_gen,
+    input wire logic [7:0] panel_block_id, panel_shape_id,
+    input wire logic panel_job_last,
+    input wire logic panel_retire_ok,
+    input wire logic [31:0] panel_retire_tag,
+    input wire logic panel_invalidate,
     input wire logic s_axis_tvalid, input wire logic [63:0] s_axis_tdata,
     input wire logic [7:0] s_axis_tkeep, input wire logic s_axis_tlast,
     output logic s_axis_tready,
@@ -36,6 +44,7 @@ module m7_projection_feed_overlap #(
     localparam integer B_SEGMENT_BEATS = TILE_K * B_WORDS_PER_K;
     localparam integer MAX_SEGMENT_BEATS = (A_SEGMENT_BEATS > B_SEGMENT_BEATS) ? A_SEGMENT_BEATS : B_SEGMENT_BEATS;
     localparam integer WORD_W = (MAX_SEGMENT_BEATS < 2) ? 1 : $clog2(MAX_SEGMENT_BEATS);
+    localparam logic [1:0] PANEL_BYPASS = 2'b00, PANEL_FILL = 2'b01, PANEL_HIT = 2'b10;
     localparam logic [15:0] SLICE_K = 16'(TILE_K);
     localparam logic [15:0] TWO_SLICES_K = SLICE_K + SLICE_K;
     localparam logic [1:0] SLOT_FREE = 2'd0, SLOT_FILL = 2'd1,
@@ -53,19 +62,53 @@ module m7_projection_feed_overlap #(
     logic fill_last_q, compute_last_q;
     logic [WORD_W-1:0] word_q;
     logic [15:0] kv;
-    logic reset_done, active, axis_fire, bad_axis, bad_work, bad_rsp, rsp_error_fire;
+    logic reset_done, active, axis_fire, bad_axis, bad_work, bad_work_base, bad_rsp, rsp_error_fire;
     logic stop_event, reader_drained, reader_last_fire;
     logic wr_a, wr_b, reader_rd_en;
     logic [5:0] rd_q;
     logic [M_ROWS*64-1:0] rd_a_words;
     logic [((N_COLS*8 < 128) ? 128 : N_COLS*8)-1:0] rd_b_words;
     logic compute_bank, fill_bank, fill_bank_available;
+    logic panel_bad_desc, panel_static_hit;
+    logic panel_invalidate_active, panel_invalidate_event;
+    logic [1:0] panel_cmd_q;
+    logic [63:0] panel_committed_gen_q;
+    logic [7:0] panel_committed_block_q, panel_committed_shape_q;
+    logic panel_committed_valid_q, panel_committed_za_valid_q;
+    logic [31:0] panel_committed_m0_q;
+    logic [15:0] panel_committed_mv_q, panel_committed_k_q;
+    logic [7:0] panel_committed_za_q;
+    logic panel_owner_valid_q, panel_owner_rsp_q, panel_owner_wait_retire_q, panel_owner_param_valid_q;
+    logic panel_owner_fill_q, panel_owner_job_last_q;
+    logic [31:0] panel_owner_tag_q, panel_owner_m0_q;
+    logic [63:0] panel_owner_gen_q;
+    logic [7:0] panel_owner_block_q, panel_owner_shape_q, panel_owner_za_q;
+    logic [15:0] panel_owner_mv_q, panel_owner_k_q;
+    logic panel_rsp_fire, panel_retire_match, panel_fill_publish;
+    logic [8:0] panel_wr_addr, panel_rd_addr;
+    logic [3:0] panel_wr_row;
 
     assign active = reset_done && !rst_compute && !cancel && !fault &&
                     fill_state != F_STOP && compute_state != C_STOP;
-    assign bad_work = work_m_valid == 0 || work_m_valid > M_ROWS ||
+    assign panel_static_hit = panel_committed_valid_q && panel_committed_za_valid_q &&
+        panel_committed_gen_q == panel_job_gen && panel_committed_block_q == panel_block_id &&
+        panel_committed_shape_q == panel_shape_id && panel_committed_m0_q == work_m0 &&
+        panel_committed_mv_q == work_m_valid && panel_committed_k_q == work_k_total;
+    assign panel_bad_desc = M_ROWS != 16 || N_COLS != 16 ||
+        (panel_cache_cmd != PANEL_FILL && panel_cache_cmd != PANEL_HIT) ||
+        panel_job_gen == 0 || (panel_block_id != 8'd1 && panel_block_id != 8'd2) ||
+        panel_shape_id != 8'd1 || (work_m0 != 0 && work_m0 != 16) ||
+        work_n0 > 176 || (work_n0 % 16) != 0 || work_m_valid != 16 || work_n_valid != 16 ||
+        ((panel_block_id == 8'd1) ? work_k_total != 2432 : work_k_total != 640) ||
+        (panel_cache_cmd == PANEL_FILL && work_n0 != 0) ||
+        (panel_cache_cmd == PANEL_HIT && work_n0 == 0) ||
+        (panel_job_last != (work_m0 == 16 && work_n0 == 176)) ||
+        (panel_cache_cmd == PANEL_HIT && !panel_static_hit);
+    assign bad_work_base = work_m_valid == 0 || work_m_valid > M_ROWS ||
         work_n_valid == 0 || work_n_valid > N_COLS || work_k_total == 0 || work_k_total > MAX_TOTAL_K;
-    assign work_ready = active && fill_state == F_IDLE && compute_state == C_IDLE;
+    assign bad_work = bad_work_base || (T5_PANEL_CACHE && panel_bad_desc);
+    assign work_ready = active && fill_state == F_IDLE && compute_state == C_IDLE &&
+        (!T5_PANEL_CACHE || (!panel_owner_valid_q && !panel_owner_wait_retire_q && !panel_invalidate));
     assign fill_bank = fill_slice_q[0];
     assign compute_bank = compute_slice_q[0];
     assign fill_bank_available = fill_bank ? (slot1_q == SLOT_FREE || slot1_q == SLOT_FILL) :
@@ -76,9 +119,11 @@ module m7_projection_feed_overlap #(
     assign axis_fire = s_axis_tvalid && s_axis_tready && active;
     assign bad_axis = s_axis_tkeep != {BYTE_LANES{1'b1}} ||
         (s_axis_tlast != (fill_state == F_B && word_q == B_SEGMENT_BEATS-1 && fill_last_q)) ||
-        (fill_state == F_PARAM && s_axis_tdata[63:8] != 0);
-    assign wr_a = axis_fire && fill_state == F_A && !bad_axis && !rsp_error_fire;
-    assign wr_b = axis_fire && fill_state == F_B && !bad_axis && !rsp_error_fire;
+        (fill_state == F_PARAM && s_axis_tdata[63:8] != 0) ||
+        (T5_PANEL_CACHE && fill_state == F_PARAM && panel_cmd_q == PANEL_HIT &&
+         s_axis_tdata[7:0] != panel_committed_za_q);
+    assign wr_a = axis_fire && fill_state == F_A && !bad_axis && !rsp_error_fire && !stop_event;
+    assign wr_b = axis_fire && fill_state == F_B && !bad_axis && !rsp_error_fire && !stop_event;
     assign tile_req_valid = active && compute_state == C_ISSUE &&
         !stop_event &&
         (compute_bank ? slot1_q == SLOT_READY : slot0_q == SLOT_READY);
@@ -104,19 +149,45 @@ module m7_projection_feed_overlap #(
     assign slice_rsp_ready = active && compute_state == C_WAIT_RSP && !(axis_fire && bad_axis);
     assign bad_rsp = slice_rsp_tag != tag_q || slice_rsp_slice_id != compute_slice_q || slice_rsp_last_k != compute_last_q;
     assign rsp_error_fire = slice_rsp_valid && slice_rsp_ready && bad_rsp;
-    assign feed_done_valid = active && compute_state == C_DONE;
+    assign feed_done_valid = active && compute_state == C_DONE && !stop_event;
     assign feed_done_tag = tag_q;
     assign quiescent = reset_done && !rst_compute &&
         ((fill_state == F_IDLE && compute_state == C_IDLE) ||
          ((fill_state == F_STOP || compute_state == C_STOP) && reader_drained));
     assign stop_event = cancel || fill_state == F_STOP || compute_state == C_STOP ||
         (fill_state == F_IDLE && compute_state == C_IDLE && work_valid && work_ready && bad_work) ||
-        (axis_fire && bad_axis) || rsp_error_fire;
+        (axis_fire && bad_axis) || rsp_error_fire || panel_invalidate_active;
 
-    m7_overlap_tile_ram #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) storage (.clk(clk_compute), .wr_a(wr_a), .wr_b(wr_b),
-        .wr_bank(fill_bank), .wr_index(word_q), .wr_data(s_axis_tdata),
-        .rd_en(reader_rd_en), .rd_bank(compute_bank), .rd_q(rd_q),
-        .rd_a_words(rd_a_words), .rd_b_words(rd_b_words));
+    assign panel_invalidate_active = T5_PANEL_CACHE && panel_invalidate &&
+        (fill_state != F_IDLE || compute_state != C_IDLE);
+    assign panel_invalidate_event = T5_PANEL_CACHE && (panel_invalidate || cancel || fault || stop_event);
+    assign panel_rsp_fire = feed_done_valid && feed_done_ready;
+    assign panel_retire_match = panel_owner_valid_q && panel_retire_ok &&
+        panel_retire_tag == panel_owner_tag_q && (panel_owner_rsp_q || panel_rsp_fire);
+    assign panel_fill_publish = panel_retire_match && panel_owner_fill_q &&
+        panel_owner_param_valid_q && !panel_owner_job_last_q;
+
+    assign panel_wr_addr = {fill_slice_q[5:0], word_q[2:0]};
+    assign panel_wr_row = word_q >> 3;
+    assign panel_rd_addr = {compute_slice_q[5:0], rd_q[5:3]};
+
+    generate if (T5_PANEL_CACHE) begin : t5_panel_storage
+        m7_a_panel_cache #(.M_ROWS(M_ROWS), .PANEL_WORDS(304)) panel_ram (
+            .clk(clk_compute), .wr_en(wr_a), .wr_row(panel_wr_row), .wr_addr(panel_wr_addr),
+            .wr_data(s_axis_tdata), .rd_en(reader_rd_en), .rd_addr(panel_rd_addr), .rd_rows(rd_a_words)
+        );
+        m7_overlap_tile_ram #(.M_ROWS(M_ROWS), .N_COLS(N_COLS), .STORE_A(1'b0)) storage (
+            .clk(clk_compute), .wr_a(1'b0), .wr_b(wr_b), .wr_bank(fill_bank), .wr_index(word_q),
+            .wr_data(s_axis_tdata), .rd_en(reader_rd_en), .rd_bank(compute_bank), .rd_q(rd_q),
+            .rd_a_words(), .rd_b_words(rd_b_words)
+        );
+    end else begin : t3_dual_page_storage
+        m7_overlap_tile_ram #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) storage (
+            .clk(clk_compute), .wr_a(wr_a), .wr_b(wr_b), .wr_bank(fill_bank), .wr_index(word_q),
+            .wr_data(s_axis_tdata), .rd_en(reader_rd_en), .rd_bank(compute_bank), .rd_q(rd_q),
+            .rd_a_words(rd_a_words), .rd_b_words(rd_b_words)
+        );
+    end endgenerate
     operand_reader #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) reader (.clk(clk_compute), .rst(rst_compute),
         .start(tile_req_valid && tile_req_ready), .enable(active && compute_state == C_FEED),
         .stop(stop_event), .k_valid(kv), .m_valid(mv_q), .n_valid(nv_q),
@@ -158,7 +229,8 @@ module m7_projection_feed_overlap #(
             slot1_q <= SLOT_FREE;
             if (!cancel && fill_state != F_STOP && compute_state != C_STOP) fault <= 1;
         end else begin
-            if (wr_a && (fill_bank ? slot1_q == SLOT_FREE : slot0_q == SLOT_FREE)) begin
+            if ((wr_a || (T5_PANEL_CACHE && panel_cmd_q == PANEL_HIT && wr_b)) &&
+                (fill_bank ? slot1_q == SLOT_FREE : slot0_q == SLOT_FREE)) begin
                 if (fill_bank) slot1_q <= SLOT_FILL;
                 else slot0_q <= SLOT_FILL;
             end
@@ -183,7 +255,7 @@ module m7_projection_feed_overlap #(
                 F_PARAM: if (axis_fire) begin
                     za_q <= s_axis_tdata[7:0];
                     word_q <= 0;
-                    fill_state <= F_A;
+                    fill_state <= (T5_PANEL_CACHE && panel_cmd_q == PANEL_HIT) ? F_B : F_A;
                 end
                 F_A: if (axis_fire) begin
                     if (word_q == A_SEGMENT_BEATS-1) begin
@@ -201,7 +273,7 @@ module m7_projection_feed_overlap #(
                             fill_remaining_k_q <= fill_remaining_k_q - SLICE_K;
                             fill_last_q <= fill_remaining_k_q <= TWO_SLICES_K;
                             fill_slice_q <= fill_slice_q + 1'b1;
-                            fill_state <= F_A;
+                            fill_state <= (T5_PANEL_CACHE && panel_cmd_q == PANEL_HIT) ? F_B : F_A;
                         end
                     end else word_q <= word_q + 1'b1;
                 end
@@ -234,13 +306,99 @@ module m7_projection_feed_overlap #(
             endcase
         end
     end
+
+    always_ff @(posedge clk_compute) begin
+        if (rst_compute) begin
+            panel_cmd_q <= PANEL_BYPASS;
+            panel_committed_valid_q <= 1'b0;
+            panel_committed_za_valid_q <= 1'b0;
+            panel_committed_gen_q <= '0;
+            panel_committed_block_q <= '0;
+            panel_committed_shape_q <= '0;
+            panel_committed_m0_q <= '0;
+            panel_committed_mv_q <= '0;
+            panel_committed_k_q <= '0;
+            panel_committed_za_q <= '0;
+            panel_owner_valid_q <= 1'b0;
+            panel_owner_rsp_q <= 1'b0;
+            panel_owner_wait_retire_q <= 1'b0;
+            panel_owner_param_valid_q <= 1'b0;
+            panel_owner_fill_q <= 1'b0;
+            panel_owner_job_last_q <= 1'b0;
+            panel_owner_tag_q <= '0;
+            panel_owner_m0_q <= '0;
+            panel_owner_gen_q <= '0;
+            panel_owner_block_q <= '0;
+            panel_owner_shape_q <= '0;
+            panel_owner_mv_q <= '0;
+            panel_owner_k_q <= '0;
+            panel_owner_za_q <= '0;
+        end else if (T5_PANEL_CACHE && panel_invalidate_event) begin
+            panel_committed_valid_q <= 1'b0;
+            panel_committed_za_valid_q <= 1'b0;
+            panel_owner_valid_q <= 1'b0;
+            panel_owner_rsp_q <= 1'b0;
+            panel_owner_wait_retire_q <= 1'b0;
+            panel_owner_param_valid_q <= 1'b0;
+        end else if (T5_PANEL_CACHE) begin
+            if (work_valid && work_ready) begin
+                panel_cmd_q <= panel_cache_cmd;
+                panel_owner_valid_q <= 1'b1;
+                panel_owner_rsp_q <= 1'b0;
+                panel_owner_wait_retire_q <= 1'b0;
+                panel_owner_param_valid_q <= 1'b0;
+                panel_owner_fill_q <= panel_cache_cmd == PANEL_FILL;
+                panel_owner_job_last_q <= panel_job_last;
+                panel_owner_tag_q <= work_tag;
+                panel_owner_m0_q <= work_m0;
+                panel_owner_gen_q <= panel_job_gen;
+                panel_owner_block_q <= panel_block_id;
+                panel_owner_shape_q <= panel_shape_id;
+                panel_owner_mv_q <= work_m_valid;
+                panel_owner_k_q <= work_k_total;
+                if (panel_cache_cmd == PANEL_FILL) begin
+                    panel_committed_valid_q <= 1'b0;
+                    panel_committed_za_valid_q <= 1'b0;
+                end
+            end
+            if (axis_fire && fill_state == F_PARAM && !bad_axis) begin
+                panel_owner_param_valid_q <= 1'b1;
+                panel_owner_za_q <= s_axis_tdata[7:0];
+            end
+            if (panel_rsp_fire) begin
+                panel_owner_rsp_q <= 1'b1;
+                panel_owner_wait_retire_q <= 1'b1;
+            end
+            if (panel_retire_match) begin
+                panel_owner_valid_q <= 1'b0;
+                panel_owner_rsp_q <= 1'b0;
+                panel_owner_wait_retire_q <= 1'b0;
+                panel_owner_param_valid_q <= 1'b0;
+                if (panel_owner_job_last_q) begin
+                    panel_committed_valid_q <= 1'b0;
+                    panel_committed_za_valid_q <= 1'b0;
+                end else if (panel_fill_publish) begin
+                    panel_committed_valid_q <= 1'b1;
+                    panel_committed_za_valid_q <= 1'b1;
+                    panel_committed_gen_q <= panel_owner_gen_q;
+                    panel_committed_block_q <= panel_owner_block_q;
+                    panel_committed_shape_q <= panel_owner_shape_q;
+                    panel_committed_m0_q <= panel_owner_m0_q;
+                    panel_committed_mv_q <= panel_owner_mv_q;
+                    panel_committed_k_q <= panel_owner_k_q;
+                    panel_committed_za_q <= panel_owner_za_q;
+                end
+            end
+        end
+    end
 endmodule
 
 // Each A row and the B array has two pages. The page bit is the address MSB,
 // preserving the original in-page mapping while allowing opposite-page R/W.
 module m7_overlap_tile_ram #(
     parameter integer M_ROWS = p1006_reference_constants::TILE_M,
-    parameter integer N_COLS = p1006_reference_constants::TILE_N
+    parameter integer N_COLS = p1006_reference_constants::TILE_N,
+    parameter bit STORE_A = 1'b1
 ) (
     input wire logic clk, wr_a, wr_b, wr_bank,
     input wire logic [$clog2(((M_ROWS*p1006_reference_constants::TILE_K/8) > (N_COLS*p1006_reference_constants::TILE_K/8)) ? (M_ROWS*p1006_reference_constants::TILE_K/8) : (N_COLS*p1006_reference_constants::TILE_K/8))-1:0] wr_index,
@@ -257,14 +415,15 @@ module m7_overlap_tile_ram #(
     logic [B_INDEX_W-1:0] b_wr_k_index;
     assign b_wr_k_index = wr_index / B_WORDS_PER_K;
     genvar g;
-    generate for (g=0; g<M_ROWS; g=g+1) begin: rows
+    generate if (STORE_A) begin: a_storage
+    for (g=0; g<M_ROWS; g=g+1) begin: rows
         (* ram_style = "distributed" *) logic [63:0] mem [0:2*A_WORDS_PER_ROW-1];
         always_ff @(posedge clk) begin
             if (wr_a && wr_index / A_WORDS_PER_ROW == g)
                 mem[{wr_bank, wr_index[$clog2(A_WORDS_PER_ROW)-1:0]}] <= wr_data;
             if (rd_en) rd_a_words[g*64 +: 64] <= mem[{rd_bank, rd_q[5:3]}];
         end
-    end endgenerate
+    end end endgenerate
     generate for (g=0; g<B_WORDS_PER_K; g=g+1) begin: b_groups
         (* ram_style = "block" *) logic [63:0] mem [0:2*TILE_K-1];
         always_ff @(posedge clk) begin
