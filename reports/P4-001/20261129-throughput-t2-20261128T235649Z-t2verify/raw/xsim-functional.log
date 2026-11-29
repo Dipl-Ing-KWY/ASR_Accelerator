@@ -1,0 +1,380 @@
+COMMAND: xvlog -sv pl/rtl/compute/m8_w4_broadcast_array.sv pl/rtl/compute/systolic_array.sv pl/rtl/compute/compute_engine_top.sv pl/tb/compute/tb_t2_w4_narrow_independent.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" into library work_t2
+INFO: [VRFC 10-311] analyzing module m8_w4_pack_pair
+INFO: [VRFC 10-311] analyzing module m8_w4_packed_product
+INFO: [VRFC 10-311] analyzing module m8_w4_pair_product
+INFO: [VRFC 10-311] analyzing module m8_w4_broadcast_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/systolic_array.sv" into library work_t2
+INFO: [VRFC 10-311] analyzing module systolic_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/compute_engine_top.sv" into library work_t2
+INFO: [VRFC 10-311] analyzing module compute_engine_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/tb/compute/tb_t2_w4_narrow_independent.sv" into library work_t2
+INFO: [VRFC 10-311] analyzing module tb_t2_w4_narrow_independent
+XVLOG_EXIT=0
+COMMAND: xelab tb_t2_w4_narrow_independent -s t2_narrow_sim --debug typical --work work_t2
+ERROR: [XSIM 43-3985] Problem with usage of options: unrecognised option '--work'. Please see the usage below.
+Usage: xelab [options] [libname.]unitname...
+(Switches with double dash '--' can also be used with a single dash '-')
+
+Vivado Simulator xelab options:
+******************************:
+  -a [ --standalone ]                   Generates a standalone non-interactive 
+                                        simulation executable that performs 
+                                        run-all.
+  -d [ --define ] arg                   Define Verilog macros. Use -d|--define 
+                                        for each Verilog macro. The format of 
+                                        the macro is <name>[=<val>] where 
+                                        <name> is name of the macro and <value>
+                                        is an optional value of the macro
+  --debug arg                           Compile with specified HDL debugging 
+                                        ability turned on. Choices are:
+                                          line: HDL breakpoint
+                                          wave: waveform generation, 
+                                                conditional execution, force 
+                                                value
+                                          drivers: signal driver value probing
+                                          readers: signal reader (load) probing
+                                          xlibs: visibility into libraries 
+                                                 precompiled by xilinx
+                                          all: all the above
+                                          typical: line, wave and drivers
+                                          subprogram: subprogram variable value
+                                                      probing
+                                          off: turn off all debugging abilities
+                                        (Default: off)
+  -f [ --file ] arg                     Read additional options from the 
+                                        specified file
+  -h [ --help ]                         Print this help message
+  --incr                                Enable incremental parsing and 
+                                        compilation check point
+  -i [ --include ] arg                  Specify directories to be searched for 
+                                        files included using Verilog `include. 
+                                        Use -i|--include for each specified 
+                                        search directory
+  --initfile arg                        Use user defined simulator init file to
+                                        add to or override the settings 
+                                        provided by the default xsim.ini file
+  --log arg                             Specify the log file name. Default is 
+                                        <application name>.log
+  -L [ --lib ] arg                      Specify search libraries for the 
+                                        instantiated design units in a Verilog 
+                                        or Mixed language design. Use -L|--lib 
+                                        for each search library. The format of 
+                                        the argument is <name>[=<dir>] where 
+                                        <name> is the logical name of the 
+                                        library and <dir> is an optional 
+                                        physical directory of the library
+  --nolog                               Suppress log file generation
+  --override_timeunit                   Override timeunit for all Verilog 
+                                        modules, with the specified time unit 
+                                        in -timescale option
+  --prj arg                             Specify Vivado Simulator  project file 
+                                        containing one or more entries of 
+                                        'vhdl|verilog <work lib> <HDL file 
+                                        name>'
+  --ccExclusionFile arg                 Specify Vivado SimulatorElaboration 
+                                        time code coverage exclusion file
+  -r [ --run ]                          Run the generated executable
+  --relax                               Relax strict HDL language checking 
+                                        rules
+  -R [ --runall ]                       Run the generated executable till end 
+                                        of simulation (xsim -runall)
+  -s [ --snapshot ] arg                 Specify the name of design snapshot
+  --timescale arg                       Specify default timescale for Verilog 
+                                        modules( Default: 1ns/1ps )
+  --version                             Print the compiler version
+  -v [ --verbose ] arg                  Specify verbosity level for printing 
+                                        messages. Allowed values are: 0, 1, 2 
+                                        (Default:0)
+  --uvm_version arg                     Specify the uvm version(default: 1.2)
+  --vhdl arg                            Specify VHDL input files. Use --vhdl 
+                                        for each input file specified
+  --vhdl2008 arg                        Specify VHDL-2008 input files. Use 
+                                        --vhdl2008 for each input file 
+                                        specified
+  --vhdl2019 arg                        Specify VHDL-2019 input files. Use 
+                                        --vhdl2019 for each input file 
+                                        specified
+  --vlog arg                            Specify Verilog input files. Use --vlog
+                                        for each input file specified
+  --svlog arg                           Specify System Verilog input files. Use
+                                        --svlog for each input file specified
+
+ Advance options:
+ ***************:
+  --driver_display_limit arg            Set the maximum number of elements a 
+                                        signal may contain for driver 
+                                        information to be recorded for the 
+                                        signal (Default: arg = 65536 elements)
+  --generic_top arg                     Override generic or parameter of a top 
+                                        level design unit with specified value(
+                                        Example: -generic_top "P1=10" 
+  --ignore_assertions                   Ignore System Verilog Concurrent 
+                                        Assertions
+  --report_assertion_pass               Report System Verilog Concurrent 
+                                        Assertions Pass, even if there is no 
+                                        pass action block
+  --ignore_coverage                     Ignore System Verilog Functional 
+                                        Coverage
+  --maxarraysize arg                    Set the maximum VHDL array size, beyond
+                                        which an array declaration will 
+                                        generate an error, to be 2**arg 
+                                        elements (Default: arg = 28, which is 
+                                        2**28 elements)
+  --mt arg (=auto)                      Specifies the number of sub-compilation
+                                        jobs which can be run in parallel. 
+                                        Choices are:
+                                          auto: automatic
+                                          n: where n is an integer greater than
+                                             1
+                                          off: turn off multi-threading
+                                        (Default:auto)
+  --maxdesigndepth arg                  Override maximum design hierarchy depth
+                                        allowed by the elaborator (Default: 
+                                        5000)
+  --noname_unnamed_generate             Generate name for an unnamed generate 
+                                        block
+  --override_timeprecision              Override time precision for all Verilog
+                                        modules, with the specified time 
+                                        precision in -timescale option
+  --rangecheck                          Enable runtime value range check for 
+                                        VHDL
+  --sourcelibdir arg                    Directory for Verilog source files of 
+                                        uncompiled modules. Use 
+                                        -sourcelibdir|--sourcelibdir <dirname> 
+                                        for each source directory.
+  --sourcelibext arg                    File extension for Verilog source files
+                                        of uncompiled modules. Use 
+                                        -sourcelibext|--sourcelibext <file 
+                                        extension> for source file extension.
+  --sourcelibfile arg                   Filename of a Verilog source file which
+                                        has uncompiled modules. Use 
+                                        -sourcelibfile|--sourcelibfile 
+                                        <filename>.
+  --stats                               Print tool CPU and memory usages, and 
+                                        design statistics
+  --timeprecision_vhdl arg (=1ps)       Specify time precision for vhdl 
+                                        designs( Default: 1ps)
+  --transform_timing_checkers           Transform timing checkers to Verilog 
+                                        processes
+  --suppress_localparam_override_error  Suppress error due to override of 
+                                        localparam during module instantiation,
+                                        the override will be ignored
+
+ timing simulation:
+ *****************:
+  --maxdelay                            Compile Verilog design units with 
+                                        maximum delays
+  --mindelay                            Compile Verilog design units with 
+                                        minimum delays
+  --nosdfinterconnectdelays             Ignore SDF port and interconnect delay 
+                                        constructs in SDF
+  --nospecify                           Ignore Verilog path delays and timing 
+                                        checks
+  --notimingchecks                      Ignore timing check constructs in 
+                                        Verilog specify block(s)
+  --pulse_int_e arg                     Interconnect pulse error limit as 
+                                        percentage of  delay. Allowed values 
+                                        are 0 to 100 (Default: 100)
+  --pulse_int_r arg                     Interconnect pulse reject limit as 
+                                        percentage of  delay. Allowed values 
+                                        are 0 to 100 (Default: 100)
+  --pulse_e arg                         Path pulse error limit as percentage of
+                                        path delay. Allowed values are 0 to 100
+                                        (Default: 100)
+  --pulse_r arg                         Path pulse reject limit as percentage 
+                                        of path delay. Allowed values are 0 to 
+                                        100 (Default: 100)
+  --pulse_e_style arg (=onevent)        Specify when error about pulse being 
+                                        shorter than module path delay should 
+                                        be handled. Choices are:
+                                          ondetect: report error right when 
+                                                    violation is detected
+                                          onevent:  report error after the 
+                                                    module path delay
+                                        (Default: onevent)
+  --sdfmax arg                          <root=file> Sdf annotate <file> at 
+                                        <root> with maximum delay
+  --sdfmin arg                          <root=file> Sdf annotate <file> at 
+                                        <root> with minimum delay
+  --sdfnoerror                          Treat errors found in sdf file as 
+                                        warning
+  --sdfnowarn                           Do not emit sdf warnings
+  --sdfroot arg                         <root_path> Default design hierarchy at
+                                        which sdf annotation is applied
+  --sdftyp arg                          <root=file> Sdf annotate <file> at 
+                                        <root> with typical delay
+  --transport_int_delays                Use transport model for interconnect 
+                                        delays
+  --typdelay                            Compile Verilog design units with 
+                                        typical delays (Default)
+
+ Optimization:
+ ************:
+  --O0                                  Disable all optimizations
+
+ Mixed Language:
+ ************:
+  --dup_entity_as_module                Enable support for hierarchical 
+                                        references inside the Verilog hierarchy
+                                        in mixed language designs. Warning: 
+                                        this may cause significant slow down of
+                                        compilation
+
+ SystemC/DPI options:
+ *******************:
+  --dpi_absolute                        Use absolute paths instead of 
+                                        LD_LIBRARY_PATH on Linux for DPI 
+                                        libraries that are formatted as 
+                                        lib<libname>.so
+  --dpiheader arg                       Header filename for the exported and 
+                                        imported functions.
+  --dpi_stacksize arg                   User-defined stack size for DPI tasks
+  --sc_lib arg                          Shared library name for SystemC 
+                                        functions; (.dll/.so) without the file 
+                                        extension 
+  --sv_lib arg                          Shared library name for DPI imported 
+                                        functions; (.dll/.so) without the file 
+                                        extension 
+  --sv_liblist arg                      Bootstrap file pointing to DPI shared 
+                                        libraries.
+  --sc_root arg                         Root directory off which SystemC 
+                                        libraries are to be found. Default: 
+                                        <current_directory>/xsim.dir/work/xsc
+  --sv_root arg                         Root directory off which DPI libraries 
+                                        are to be found. Default: 
+                                        <current_directory>/xsim.dir/work/xsc
+
+ Coverage options:
+ *******************:
+  --cov_db_dir arg                      Directory where the Functional/Code 
+                                        Coverage database will be saved. The 
+                                        functional coverage data will be 
+                                        present under <cov_db_dir_argvalue>/xsi
+                                        m.covdb/<cov_db_name_argvalue> 
+                                        directory. Code coverage data will be 
+                                        present under <cov_db_dir_argvalue>/xsi
+                                        m.codecov/<cov_db_argvalue>.  Default 
+                                        is ./ 
+  --cov_db_name arg                     Database name under which 
+                                        Functional/Code Coverage database will 
+                                        be saved. The functional coverage data 
+                                        will be present under 
+                                        <cov_db_dir_argvalue>/xsim.covdb/<cov_d
+                                        b_name_argvalue> directory. Code 
+                                        coverage data will be present under 
+                                        <cov_db_dir_argvalue>/xsim.codecov/<cov
+                                        _db_argvalue>. Default is snapshot name
+
+ Code Coverage options:
+ *******************:
+  --cc_celldefines                      Specify if code coverage information 
+                                        needs to be captured for libs/modules 
+                                        with cell define attribute set. OFF by 
+                                        default.
+  --cc_libs                             Specify if code coverage information 
+                                        needs to be captured for all the 
+                                        libraries specified. OFF by default.
+  --cc_type arg                         Specify options for generating Code 
+                                        Coverage Statistics -sbct. 
+                                        (s)Statement, (b)Branch, (c)Condition 
+                                        and (t)Toggle are supported 
+
+Examples:
+  xelab top1 top2
+  xelab lib1.top1 lib2.top2
+  xelab top1 top2 -prj files.prj
+  xelab lib1.top1 lib2.top2 -prj files.prj
+XELAB_EXIT=1
+--- RETRY: library-qualified top after usage error ---
+COMMAND: xelab work_t2.tb_t2_w4_narrow_independent -s t2_narrow_sim --debug typical
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe work_t2.tb_t2_w4_narrow_independent -s t2_narrow_sim --debug typical 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/compute_engine_top.sv" Line 3. Module compute_engine_top(M_ROWS=2,DSP_ROWS=2,WEIGHT_MODE=2) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 50. Module m8_w4_broadcast_array(M_ROWS=2,N_COLS=4,DSP_ROWS=2,PAIR_DSP=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/compute_engine_top.sv" Line 3. Module compute_engine_top(M_ROWS=2,DSP_ROWS=2,WEIGHT_MODE=2,W4_NARROW_ACC=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 50. Module m8_w4_broadcast_array(M_ROWS=2,N_COLS=4,NARROW_ACC=1'b1,DSP_ROWS=2,PAIR_DSP=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 35. Module m8_w4_pair_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 3. Module m8_w4_pack_pair doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 15. Module m8_w4_packed_product(REGISTER_PRODUCT=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/compute_engine_top.sv" Line 3. Module compute_engine_top(M_ROWS=2,DSP_ROWS=0,WEIGHT_MODE=2) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 50. Module m8_w4_broadcast_array(M_ROWS=2,N_COLS=4,DSP_ROWS=0,PAIR_DSP=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/compute_engine_top.sv" Line 3. Module compute_engine_top(M_ROWS=2,DSP_ROWS=0,WEIGHT_MODE=2,W4_NARROW_ACC=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+ERROR: [XSIM 43-4099] "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/rtl/compute/m8_w4_broadcast_array.sv" Line 50. Module m8_w4_broadcast_array(M_ROWS=2,N_COLS=4,NARROW_ACC=1'b1,DSP_ROWS=0,PAIR_DSP=1'b1) doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+XELAB_EXIT=1
+--- RETRY: normalize inherited time units for mixed RTL/TB design ---
+COMMAND: xelab work_t2.tb_t2_w4_narrow_independent -s t2_narrow_sim --debug typical --timescale 1ns/1ps --override_timeunit --override_timeprecision
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe work_t2.tb_t2_w4_narrow_independent -s t2_narrow_sim --debug typical --timescale 1ns/1ps --override_timeunit --override_timeprecision 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work_t2.m8_w4_pack_pair
+Compiling module work_t2.m8_w4_packed_product(REGISTER_PR...
+Compiling module work_t2.m8_w4_pair_product(REGISTER_PROD...
+Compiling module work_t2.m8_w4_broadcast_array(M_ROWS=2,N...
+Compiling module work_t2.compute_engine_top(M_ROWS=2,DSP_...
+Compiling module work_t2.m8_w4_broadcast_array(M_ROWS=2,N...
+Compiling module work_t2.compute_engine_top(M_ROWS=2,DSP_...
+Compiling module work_t2.m8_w4_broadcast_array(M_ROWS=2,N...
+Compiling module work_t2.compute_engine_top(M_ROWS=2,DSP_...
+Compiling module work_t2.m8_w4_broadcast_array(M_ROWS=2,N...
+Compiling module work_t2.compute_engine_top(M_ROWS=2,DSP_...
+Compiling module work_t2.tb_t2_w4_narrow_independent
+Built simulation snapshot t2_narrow_sim
+XELAB_EXIT=0
+COMMAND: xsim t2_narrow_sim -runall
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:28:39 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/t2_narrow_sim/xsim_script.tcl
+# xsim {t2_narrow_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS T2 W4 narrow independent: works=4 output_checks=78336 variants=DSP32,DSP24,LUT32,LUT24
+$finish called at time : 135980 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/tb/compute/tb_t2_w4_narrow_independent.sv" Line 198
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 01:28:42 2026...
+XSIM_EXIT=0
