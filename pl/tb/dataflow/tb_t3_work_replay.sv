@@ -18,7 +18,8 @@ module tb_t3_work_replay #(parameter OVERLAP_LOAD=0);
     logic work_rsp_ready=0;
     wire [31:0] work_rsp_tag;
     wire [10:0] work_rsp_bytes;
-    m7_projection_work #(.OVERLAP_LOAD(OVERLAP_LOAD)) dut (.*);
+    m7_projection_work #(.OVERLAP_LOAD(OVERLAP_LOAD)) dut (.panel_cache_cmd(2'b0), .panel_job_gen(64'b0), .panel_block_id(8'b0), .panel_shape_id(8'b0),
+        .panel_job_last(1'b0), .panel_retire_ok(1'b0), .panel_invalidate(1'b0), .panel_retire_tag(32'b0), .*);
 
     logic [63:0] packet[0:294959];
     logic [31:0] golden[0:12287];

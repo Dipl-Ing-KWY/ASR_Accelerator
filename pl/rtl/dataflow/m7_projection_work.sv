@@ -4,7 +4,8 @@ module m7_projection_work #(
     parameter integer MAX_TOTAL_K = 4096,
     parameter bit OVERLAP_LOAD = 1'b0,
     parameter bit MAC_PIPELINE = 1'b0,
-    parameter bit BROADCAST_OPERANDS = 1'b0
+    parameter bit BROADCAST_OPERANDS = 1'b0,
+    parameter bit T5_PANEL_CACHE = 1'b0
 ) (
     input wire logic clk_compute, rst_compute, cancel, abort_commit_active,
     input wire logic work_valid, output logic work_ready,
@@ -20,7 +21,12 @@ module m7_projection_work #(
     output logic [31:0] work_rsp_tag,
     output logic [$clog2(p1006_reference_constants::TILE_M*p1006_reference_constants::TILE_N*4+1)-1:0] work_rsp_bytes,
     output logic fault, quiescent,
-    output logic [1:0] fault_class
+    output logic [1:0] fault_class,
+    input wire logic [1:0] panel_cache_cmd,
+    input wire logic [63:0] panel_job_gen,
+    input wire logic [7:0] panel_block_id, panel_shape_id,
+    input wire logic panel_job_last, panel_retire_ok, panel_invalidate,
+    input wire logic [31:0] panel_retire_tag
 );
     import p1006_reference_constants::*;
     logic tile_req_valid, tile_req_ready, tile_req_first_k, tile_req_last_k;
@@ -96,8 +102,9 @@ module m7_projection_work #(
         end
     end
 
-    generate if (OVERLAP_LOAD) begin : parallel_feed
-        m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_TOTAL_K), .M_ROWS(TILE_M), .N_COLS(TILE_N)) feed (
+    generate if (OVERLAP_LOAD || T5_PANEL_CACHE) begin : parallel_feed
+        m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_TOTAL_K), .M_ROWS(TILE_M), .N_COLS(TILE_N),
+                                     .T5_PANEL_CACHE(T5_PANEL_CACHE)) feed (
             .cancel(cancel_all), .fault(feed_fault), .quiescent(feed_quiet), .*
         );
     end else begin : serial_feed

@@ -18,7 +18,8 @@ module tb_control_top;
  reg [7:0] m7_in_keep=0,m7_out_keep=0;
  reg [31:0] val;
  integer n;
- accelerator_control_top dut(.abort_commit_active(), .*);
+ accelerator_control_top dut(.abort_commit_active(), .panel_gen_lo_addr(32'b0), .panel_gen_hi_addr(32'b0),
+     .panel_job_last(1'b0), .panel_job_gen(), .panel_retire_ok(), .panel_invalidate(), .*);
  task step; begin @(posedge clk_compute); #1; end endtask
  task check(input condition,input [8*100-1:0] msg); if(!condition) begin $display("FAIL %0s at %0t",msg,$time); $fatal(1); end endtask
  task wr(input [31:0] addr,input [31:0] data,input [3:0] strb,input [1:0] resp);

@@ -1,0 +1,2 @@
+PASS T5 M6 generation pair, full identity, retire and invalidation
+pl/tb/control/tb_t5_control_generation.sv:128: $finish called at 2350000 (1ps)
