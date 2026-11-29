@@ -1,0 +1,26 @@
+{
+  "classification": "SYNTHETIC_FIXTURE_NOT_BOARD_EVIDENCE",
+  "source_t3_root": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\reports\\P7-001\\20261129-t3-board-validation\\raw\\t3-ab-01",
+  "runs": {
+    "overlap-out": {
+      "terminal.log": "7a81a143371f312a7082e9fe09c9ce5c5cdf4812b3c3ab49ef82ab05af0a301e",
+      "full.log": "5730caaec7b75b08b170ac421bbf2bc4badfefa13854b201ddf470a03ef3b685"
+    },
+    "panel-out": {
+      "derived_from": "overlap-out",
+      "classification": "synthetic T5 substitutions",
+      "terminal.log": "0f944a40d885716bb55076f10333ecbc2fae5152334e014698e4be4c34ec66df",
+      "full.log": "130a4f6c661a43c929b6247d44ddae2cf654ed306f14d7c400c333b42583945b"
+    },
+    "overlap-ffn3": {
+      "terminal.log": "e01ed39e6efda2eba463a524b7b62cd871a59d1661fe37e25ee6c06d0f6de2b9",
+      "full.log": "d0c16028044ee943f73ed5d510572f5b4b5e39b8c6fa6fcf13102279aa96998e"
+    },
+    "panel-ffn3": {
+      "derived_from": "overlap-ffn3",
+      "classification": "synthetic T5 substitutions",
+      "terminal.log": "ebbd95c594bc2002f55b0ccc2e23409b90213d4f4b36f3800abcf4a96eba6e56",
+      "full.log": "908ba0d5d5d9c96b6fb47edd61356e8746b4589b5f1f05d1e87f0be6ad689a17"
+    }
+  }
+}

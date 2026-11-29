@@ -1,0 +1,6 @@
+{
+  "case": "aggregate_digest_corruption",
+  "expected_exit": 1,
+  "actual_exit": 1,
+  "stderr": "FAIL: panel-ffn3: aggregate count/bytes/hash/GOLDEN mismatch\n"
+}

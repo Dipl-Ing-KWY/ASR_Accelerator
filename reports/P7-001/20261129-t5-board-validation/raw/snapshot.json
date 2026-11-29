@@ -1,0 +1,31 @@
+{
+  "repository_head": "f6a95ba7fa6172e9631dd98e2ebac0f52ba08540",
+  "formal_validation_subject": "host parser against archived T3-overlap traces and explicitly synthetic T5-derived traces, plus frozen EDGE_ONLY XSim run; no T5 board validation",
+  "checker": {
+    "path": "tests/dma/board/check_t5_navigator_board_pair.py",
+    "sha256": "adacd096b53e35b40644f48b44d0c8bee6029355746b0035dcba39f0e286c4c9"
+  },
+  "reference": {
+    "path": "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate/manifest.json",
+    "sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde"
+  },
+  "task_contract": {
+    "path": "reports/P4-003/20261129-throughput-t5-20261128T235649Z/contract.md",
+    "sha256": "124ae005dc2791a7c742a93fefdfe194149c719956cb99305cbe4918ada3f193"
+  },
+  "task_package": {
+    "path": "reports/P4-003/20261129-throughput-t5-20261128T235649Z/task.md",
+    "sha256": "707b070768c62a303fcf0dac127f580cc73f9c5b047e2ec11d01c553fb09aaee"
+  },
+  "fixture_manifest_sha256": "2fcdea71a72f557a58bc213da6087c3dde6db060671e5ac8b7481070b4f33e4e",
+  "checker_result_sha256": "351cc4f2780d902311ed7da977670bb970c4316836e6a42922248f21fa3d079b",
+  "positive_log_sha256": "4d6c329b712984f72f185cc8c7fb8f2ca75f419847821f1b5181cb3cbf055777",
+  "negative_log_sha256": "1b37fe67536b26d0ff5a2c41128a4ab0140567d37c2be3c972bccbe7cdd8b38b",
+  "edge_only": {
+    "source_commit": "f6a95ba7fa6172e9631dd98e2ebac0f52ba08540",
+    "pass": "PASS T5_EDGE cold HIT, wrong Za counts PARAM only, same-low fresh generation rebuild",
+    "sim_log": "raw/edge-only/sim.log",
+    "execution_json_sha256": "2a3ec1ab42168170d827e5b4a27d8d1924f0c459d793e0ccf0c97b5364faf6ef",
+    "sim_log_sha256": "8ab6cdbb65b185e6b312bb4dccf0df920e20bf69b0561d38a6e96eedd25d9ea4"
+  }
+}

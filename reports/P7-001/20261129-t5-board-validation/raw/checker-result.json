@@ -1,0 +1,144 @@
+{
+  "overlap-out": {
+    "run_id": "T3_overlap_out",
+    "work_count": 24,
+    "aggregate_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+    "identity": {
+      "fixture": "f6001000",
+      "ip": "4d365359",
+      "abi": "80000001",
+      "build": "f6000010",
+      "config": "f6000310"
+    },
+    "fill_count": 0,
+    "hit_count": 0,
+    "tx_bytes": 1867968,
+    "rx_bytes": 24576,
+    "m6_cycles": 0,
+    "m6_cycles_per_work": []
+  },
+  "overlap-ffn3": {
+    "run_id": "T3_overlap_ffn3",
+    "work_count": 24,
+    "aggregate_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+    "identity": {
+      "fixture": "f6001000",
+      "ip": "4d365359",
+      "abi": "80000001",
+      "build": "f6000010",
+      "config": "f6000310"
+    },
+    "fill_count": 0,
+    "hit_count": 0,
+    "tx_bytes": 491712,
+    "rx_bytes": 24576,
+    "m6_cycles": 0,
+    "m6_cycles_per_work": []
+  },
+  "panel-out": {
+    "run_id": "T5_panel_out",
+    "work_count": 24,
+    "aggregate_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+    "identity": {
+      "fixture": "f6051000",
+      "ip": "4d365359",
+      "abi": "80000002",
+      "build": "f6050001",
+      "config": "f6050301"
+    },
+    "fill_count": 2,
+    "hit_count": 22,
+    "tx_bytes": 1011904,
+    "rx_bytes": 24576,
+    "m6_cycles": 156000,
+    "m6_cycles_per_work": [
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500
+    ]
+  },
+  "panel-ffn3": {
+    "run_id": "T5_panel_ffn3",
+    "work_count": 24,
+    "aggregate_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+    "identity": {
+      "fixture": "f6051000",
+      "ip": "4d365359",
+      "abi": "80000002",
+      "build": "f6050001",
+      "config": "f6050301"
+    },
+    "fill_count": 2,
+    "hit_count": 22,
+    "tx_bytes": 266432,
+    "rx_bytes": 24576,
+    "m6_cycles": 156000,
+    "m6_cycles_per_work": [
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500,
+      6500
+    ]
+  },
+  "t5_m6_engineering_window": {
+    "cycles": 312000,
+    "limit_cycles": 300000,
+    "clock_hz": 100000000,
+    "status": "NOT_MET",
+    "functional_status": "PASS",
+    "timestamp_window_status": "NOT_EVALUATED",
+    "arithmetic_golden_status": "PASS",
+    "scope": "sum of physical per-work M6_CYCLES over OUT and FFN3; separate from wall-clock timestamp window and arithmetic Golden status"
+  },
+  "package_hashes": {
+    "status": "NOT_PROVIDED",
+    "reason": "synthetic fixtures do not include board package checksum records"
+  },
+  "source": {
+    "bundle": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate",
+    "manifest_sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+    "profile": "P1-006 16x16 schedule / Golden; aggregate independently rebuilt"
+  },
+  "board_payload_scope": "raw RX bytes are not present in logs; actual byte count and three completions plus board golden flags are checked"
+}

@@ -1,0 +1,5 @@
+Negative checker tests use copied SYNTHETIC fixtures; no board access.
+CASE unexpected_fill_on_hit expected_exit=1 actual_exit=1
+FAIL: panel-out[1]: T5 TABLE does not match the frozen row/action/packet contract
+CASE aggregate_digest_corruption expected_exit=1 actual_exit=1
+FAIL: panel-ffn3: aggregate count/bytes/hash/GOLDEN mismatch
