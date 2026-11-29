@@ -72,18 +72,15 @@ module m7_projection_feed_overlap #(
     logic panel_bad_desc, panel_static_hit;
     logic panel_invalidate_active, panel_invalidate_event;
     logic [1:0] panel_cmd_q;
-    logic [63:0] panel_committed_gen_q;
-    logic [7:0] panel_committed_block_q, panel_committed_shape_q;
+    logic [63:0] panel_key_gen_q;
+    logic [7:0] panel_key_block_q, panel_key_shape_q;
     logic panel_committed_valid_q, panel_committed_za_valid_q;
-    logic [31:0] panel_committed_m0_q;
-    logic [15:0] panel_committed_mv_q, panel_committed_k_q;
-    logic [7:0] panel_committed_za_q;
+    logic [31:0] panel_key_m0_q;
+    logic [15:0] panel_key_mv_q, panel_key_k_q;
+    logic [7:0] panel_key_za_q;
     logic panel_owner_valid_q, panel_owner_rsp_q, panel_owner_wait_retire_q, panel_owner_param_valid_q;
     logic panel_owner_fill_q, panel_owner_job_last_q;
-    logic [31:0] panel_owner_tag_q, panel_owner_m0_q;
-    logic [63:0] panel_owner_gen_q;
-    logic [7:0] panel_owner_block_q, panel_owner_shape_q, panel_owner_za_q;
-    logic [15:0] panel_owner_mv_q, panel_owner_k_q;
+    logic [31:0] panel_owner_tag_q;
     logic panel_rsp_fire, panel_retire_match, panel_fill_publish;
     logic [8:0] panel_wr_addr, panel_rd_addr;
     logic [3:0] panel_wr_row;
@@ -91,9 +88,9 @@ module m7_projection_feed_overlap #(
     assign active = reset_done && !rst_compute && !cancel && !fault &&
                     fill_state != F_STOP && compute_state != C_STOP;
     assign panel_static_hit = panel_committed_valid_q && panel_committed_za_valid_q &&
-        panel_committed_gen_q == panel_job_gen && panel_committed_block_q == panel_block_id &&
-        panel_committed_shape_q == panel_shape_id && panel_committed_m0_q == work_m0 &&
-        panel_committed_mv_q == work_m_valid && panel_committed_k_q == work_k_total;
+        panel_key_gen_q == panel_job_gen && panel_key_block_q == panel_block_id &&
+        panel_key_shape_q == panel_shape_id && panel_key_m0_q == work_m0 &&
+        panel_key_mv_q == work_m_valid && panel_key_k_q == work_k_total;
     assign panel_bad_desc = M_ROWS != 16 || N_COLS != 16 ||
         (panel_cache_cmd != PANEL_FILL && panel_cache_cmd != PANEL_HIT) ||
         panel_job_gen == 0 || (panel_block_id != 8'd1 && panel_block_id != 8'd2) ||
@@ -121,7 +118,7 @@ module m7_projection_feed_overlap #(
         (s_axis_tlast != (fill_state == F_B && word_q == B_SEGMENT_BEATS-1 && fill_last_q)) ||
         (fill_state == F_PARAM && s_axis_tdata[63:8] != 0) ||
         (T5_PANEL_CACHE && fill_state == F_PARAM && panel_cmd_q == PANEL_HIT &&
-         s_axis_tdata[7:0] != panel_committed_za_q);
+         s_axis_tdata[7:0] != panel_key_za_q);
     assign wr_a = axis_fire && fill_state == F_A && !bad_axis && !rsp_error_fire && !stop_event;
     assign wr_b = axis_fire && fill_state == F_B && !bad_axis && !rsp_error_fire && !stop_event;
     assign tile_req_valid = active && compute_state == C_ISSUE &&
@@ -310,18 +307,38 @@ module m7_projection_feed_overlap #(
         end
     end
 
+    // Key payload has an independent enable: retire and invalidate control
+    // validity only, so their timing does not fan into the wide G register.
+    always_ff @(posedge clk_compute) begin
+        if (rst_compute) begin
+            panel_key_gen_q <= '0;
+            panel_key_block_q <= '0;
+            panel_key_shape_q <= '0;
+            panel_key_m0_q <= '0;
+            panel_key_mv_q <= '0;
+            panel_key_k_q <= '0;
+            panel_key_za_q <= '0;
+        end else begin
+            if (T5_PANEL_CACHE && work_valid && work_ready && !bad_work &&
+                panel_cache_cmd == PANEL_FILL) begin
+                panel_key_gen_q <= panel_job_gen;
+                panel_key_block_q <= panel_block_id;
+                panel_key_shape_q <= panel_shape_id;
+                panel_key_m0_q <= work_m0;
+                panel_key_mv_q <= work_m_valid;
+                panel_key_k_q <= work_k_total;
+            end
+            if (T5_PANEL_CACHE && axis_fire && fill_state == F_PARAM &&
+                !bad_axis && !panel_invalidate_event && panel_owner_fill_q)
+                panel_key_za_q <= s_axis_tdata[7:0];
+        end
+    end
+
     always_ff @(posedge clk_compute) begin
         if (rst_compute) begin
             panel_cmd_q <= PANEL_BYPASS;
             panel_committed_valid_q <= 1'b0;
             panel_committed_za_valid_q <= 1'b0;
-            panel_committed_gen_q <= '0;
-            panel_committed_block_q <= '0;
-            panel_committed_shape_q <= '0;
-            panel_committed_m0_q <= '0;
-            panel_committed_mv_q <= '0;
-            panel_committed_k_q <= '0;
-            panel_committed_za_q <= '0;
             panel_owner_valid_q <= 1'b0;
             panel_owner_rsp_q <= 1'b0;
             panel_owner_wait_retire_q <= 1'b0;
@@ -329,13 +346,6 @@ module m7_projection_feed_overlap #(
             panel_owner_fill_q <= 1'b0;
             panel_owner_job_last_q <= 1'b0;
             panel_owner_tag_q <= '0;
-            panel_owner_m0_q <= '0;
-            panel_owner_gen_q <= '0;
-            panel_owner_block_q <= '0;
-            panel_owner_shape_q <= '0;
-            panel_owner_mv_q <= '0;
-            panel_owner_k_q <= '0;
-            panel_owner_za_q <= '0;
         end else if (T5_PANEL_CACHE && panel_invalidate_event) begin
             panel_committed_valid_q <= 1'b0;
             panel_committed_za_valid_q <= 1'b0;
@@ -353,12 +363,6 @@ module m7_projection_feed_overlap #(
                 panel_owner_fill_q <= panel_cache_cmd == PANEL_FILL;
                 panel_owner_job_last_q <= panel_job_last;
                 panel_owner_tag_q <= work_tag;
-                panel_owner_m0_q <= work_m0;
-                panel_owner_gen_q <= panel_job_gen;
-                panel_owner_block_q <= panel_block_id;
-                panel_owner_shape_q <= panel_shape_id;
-                panel_owner_mv_q <= work_m_valid;
-                panel_owner_k_q <= work_k_total;
                 if (panel_cache_cmd == PANEL_FILL) begin
                     panel_committed_valid_q <= 1'b0;
                     panel_committed_za_valid_q <= 1'b0;
@@ -366,7 +370,6 @@ module m7_projection_feed_overlap #(
             end
             if (axis_fire && fill_state == F_PARAM && !bad_axis) begin
                 panel_owner_param_valid_q <= 1'b1;
-                panel_owner_za_q <= s_axis_tdata[7:0];
             end
             if (panel_rsp_fire) begin
                 panel_owner_rsp_q <= 1'b1;
@@ -383,13 +386,6 @@ module m7_projection_feed_overlap #(
                 end else if (panel_fill_publish) begin
                     panel_committed_valid_q <= 1'b1;
                     panel_committed_za_valid_q <= 1'b1;
-                    panel_committed_gen_q <= panel_owner_gen_q;
-                    panel_committed_block_q <= panel_owner_block_q;
-                    panel_committed_shape_q <= panel_owner_shape_q;
-                    panel_committed_m0_q <= panel_owner_m0_q;
-                    panel_committed_mv_q <= panel_owner_mv_q;
-                    panel_committed_k_q <= panel_owner_k_q;
-                    panel_committed_za_q <= panel_owner_za_q;
                 end
             end
         end
