@@ -253,6 +253,9 @@ module m7_overlap_tile_ram #(
     import p1006_reference_constants::*;
     localparam integer A_WORDS_PER_ROW = TILE_K / 8;
     localparam integer B_WORDS_PER_K = N_COLS / 8;
+    localparam integer B_INDEX_W = $clog2(TILE_K);
+    logic [B_INDEX_W-1:0] b_wr_k_index;
+    assign b_wr_k_index = wr_index / B_WORDS_PER_K;
     genvar g;
     generate for (g=0; g<M_ROWS; g=g+1) begin: rows
         (* ram_style = "distributed" *) logic [63:0] mem [0:2*A_WORDS_PER_ROW-1];
@@ -266,7 +269,7 @@ module m7_overlap_tile_ram #(
         (* ram_style = "block" *) logic [63:0] mem [0:2*TILE_K-1];
         always_ff @(posedge clk) begin
             if (wr_b && wr_index % B_WORDS_PER_K == g)
-                mem[{wr_bank, wr_index / B_WORDS_PER_K}] <= wr_data;
+                mem[{wr_bank, b_wr_k_index}] <= wr_data;
             if (rd_en) rd_b_words[g*64 +: 64] <= mem[{rd_bank, rd_q}];
         end
     end endgenerate

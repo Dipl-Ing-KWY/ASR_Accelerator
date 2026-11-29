@@ -20,3 +20,9 @@ The complete command outputs and exact commands/input hashes are in `raw/compile
 ## Handoff
 
 The overlap feeder defaults remain 8x8. The integration owner must select `.M_ROWS(16), .N_COLS(16)` for the 16x16 candidate; the root integration change passes `TILE_M/TILE_N`. The independent T3 replay remains the functional authority for package bytes, all 48 Golden outputs, stress behavior, and cycle comparison.
+
+## Focused B-bank address fix
+
+The independent T3 replay found bank 0 matched while bank 1 B reads returned X. Root cause: the quotient in `{wr_bank, wr_index / B_WORDS_PER_K}` was 32 bits, placing `wr_bank` at bit 32 instead of bit 6. The write address now uses an explicit `$clog2(TILE_K)`-bit `b_wr_k_index` before concatenation. The pre-fix failure log is `focused-run/focused-simulation.log`.
+
+After the fix, compile-only checks again passed for overlap 8x8, overlap 16x16 and the serial feeder (exit 0 each). Icarus emitted its existing constant-select notices from `operand_reader.sv`; no elaboration errors occurred. Fresh outputs and SHA-256 values are in `raw/focused-compile-*.log` and `raw/focused-compile-manifest.json`. Functional replay was not rerun by the implementation agent; the independent verifier owns that rerun.
