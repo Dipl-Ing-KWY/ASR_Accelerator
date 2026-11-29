@@ -6,9 +6,9 @@
 
 2026-11-27 文档增量：新增 [P9 中文 TTS 计划](TTS_DEVELOPMENT_PLAN.md)、[M9 模式控制](spec/09B_SPEECH_MODE_CONTROL.md)、[M10 TTS](spec/10_TTS_RUNTIME.md)、[M11 播放](spec/11_AUDIO_PLAYBACK.md)。§8 登记计划源码归属；这些目标文件/目录按后续任务创建，本轮只创建设计文档。
 
-2026-11-29 文档增量：新增 [加速核心吞吐优化执行计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 和 [微架构与 RTL 评估依据](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)。执行计划定义 T0a/T0b、T1～T8 的写域与交接；源码沿用 M5/M6/M7/M8 归属，评估文档保留固定提交证据。
+2026-11-29 文档增量：[加速核心吞吐优化执行计划 v2.0](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 为当前 INT8 任务入口（U0～U8），先解决 PS 调度、数据供给及利用率。源码沿用 M3/M4/M5/M6/M7/M8 归属，历史 [微架构与 RTL 评估依据](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md) 保留固定提交证据。
 
-2026-11-29 后续增量：新增 [INT4 下一阶段计划](ACCELERATOR_INT4_NEXT_PHASE_PLAN.md)，为当前加速核执行入口；I0～I7 复用原模块归属并细化紧凑 W4 权重、固定组和端到端验收。上一轮吞吐计划保留技术依据，当前优先级由 INT4 计划定义。
+2026-11-29 排程变更：取消此前 INT4 I0～I7；旧计划撤回，不再列入任务入口，已存在实验和报告作为历史保留。当前以 INT8 U0～U8 及主开发计划 §26/27 为准。
 
 ## 1. 目录权威与边界
 
@@ -25,8 +25,7 @@ ASR_Accelerator/
 ├── docs/
 │   ├── OVERALL_DESIGN.md                当前总体设计入口
 │   ├── AGENT_DEVELOPMENT_PLAN.md
-│   ├── ACCELERATOR_INT4_NEXT_PHASE_PLAN.md  当前 INT4 加速核任务入口
-│   ├── ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md  前一轮吞吐技术细项
+│   ├── ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md  当前 INT8 U0～U8 任务入口
 │   ├── reviews/                        固定版本评估与设计依据
 │   ├── PROJECT_STRUCTURE.md             本文：目录与文件归属
 │   ├── spec/implementation/             公共/父规格及 53 个子模块规划
