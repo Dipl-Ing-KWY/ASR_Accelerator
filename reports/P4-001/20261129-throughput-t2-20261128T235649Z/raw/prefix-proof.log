@@ -1,0 +1,1 @@
+PASS products=[-2040,2040] K=0..4096 exact in signed24; extrema=-8355840,8355840; signed23 fails
