@@ -56,7 +56,9 @@ module accelerator_control_top #(
     assign abort_commit_active = busy && abort;
     assign panel_retire_ok = T5_PANEL_CACHE && done_set;
     assign panel_drop_binding = T5_PANEL_CACHE && (abort || error_set || (done_set && panel_job_last));
-    assign panel_invalidate = T5_PANEL_CACHE && (abort || error_set || panel_rebind);
+    // Response-derived errors revoke the binding above. STOPPING conveys
+    // their cancellation without driving a combinational response loop.
+    assign panel_invalidate = T5_PANEL_CACHE && (abort || cancel_req || panel_rebind);
     always_ff @(posedge clk_compute)
         if (rst_compute)
             panel_job_gen <= 0;

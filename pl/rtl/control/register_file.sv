@@ -39,7 +39,7 @@ module register_file #(
     assign panel_wr_hi = T5_PANEL_CACHE && wr_addr == panel_gen_hi_addr;
     assign panel_rd_lo = T5_PANEL_CACHE && rd_addr == panel_gen_lo_addr;
     assign panel_rd_hi = T5_PANEL_CACHE && rd_addr == panel_gen_hi_addr;
-    assign panel_rebind = wr_commit && write_ok && panel_wr_lo;
+    assign panel_rebind = wr_commit && panel_wr_lo && !busy && wr_strb == 4'hf;
     always_comb begin
         byte_mask = {{8{wr_strb[3]}}, {8{wr_strb[2]}}, {8{wr_strb[1]}}, {8{wr_strb[0]}}};
         write_ok = 1'b0;
