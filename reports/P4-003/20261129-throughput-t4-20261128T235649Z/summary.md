@@ -9,3 +9,6 @@ M7 两个 bank 各装 1,024 B A + 1,024 B 紧凑 B。每个 q 将 16 B 紧凑 B 
 [架构合同](contract.md) · [M3 逐包核对](raw/m3-compare.log) · [ORT 参考](raw/cpu-graph.log) · [M7 实现](m7-implementation.md) · [M6 联合 Xsim](raw/m6-core/xsim.log)
 
 W4 质量门需要多语料及预先冻结的 CER 退化门槛，当前 BLOCKED。真实 M5 DMA、板测、系统性能和 T8 完整系统布线未验收。W4 精度影响和硬件收益需要分开归账。
+
+
+Vivado 2025.2 的 100 MHz M6/M7/M8 OOC 综合完成。映射 28,326 LUT、27,254 FF、194 DSP、2 RAMB36E1 和 2 RAMB18E1。综合估计 WNS −0.087 ns、TNS −0.956 ns、WHS +0.179 ns。该结果未经过布局布线，系统时序归 T8。[综合时序](raw/core-synth/synth_timing.rpt) · [综合资源](raw/core-synth/utilization_hier.rpt)
