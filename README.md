@@ -13,7 +13,7 @@
 5. PS 上层应用当前优先读取 [M9 串口上位机原型](docs/spec/09A_PS_SERIAL_PROTOTYPE.md)：先复用现有串口接收转录并在 PC 总结，再加入串口独占后的简单控制；P8-S01～S04 / T-SER-01～06 为当前任务与验收。[原网口方案](docs/spec/09_PS_APPLICATION_SERVICE.md)及 P8-001～008 保留为后续扩展，不要求先做 HTTP/WS、SQLite 或可靠补传。当前仅完成规格，应用实现与板测待执行。
 6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。当前为设计交付，TTS 实现、模型选型、播放与切换板测均未执行；先做来源/PC 基线与可并行的播放合同，不把待测参数当成部署值。
 
-7. 下一阶段加速核从 [INT4 优化设计与执行计划](docs/ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) 领取 I0～I7。以 W4A8 为主线，比较 16×16/16×32 的资源与完整调用收益，完成紧凑权重、M7 复用、结果通路和固定组执行；W8 保留对照，W4A4 单独评估。实现锚点更新为吞吐分支的 `53c32086`，直接复用已上板的 T3/T5，开工时重新核对最新源码。前一轮 [吞吐计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 的技术细项继续复用，当前优先级以 INT4 计划为准；本次仅交付设计，新增实现和板测尚未执行。
+7. 当前加速器优化从 [INT8 供数、调度与利用率优化执行计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) v2.0 领取 U0～U8。保持 16×16、100 MHz、原 INT8 数值合同，继承已板测 T3/T5；先做 U0a 计数/CPU 参考冻结、并行 U1 M5 轻量化与 U2 权重池/buffer 复用，再推进 U3 固定组自主执行、U4 A/B 复用、U5 连续 K、U6 结果流水；U7 物理带宽扩展依测量决定，U8 以同精度完整 ASR CPU 净加速验收。实现锚点为吞吐分支 `53c32086`，领取时核对后代。此前 INT4 I0～I7 已撤销，不领取精度切换、扩大阵列或 M8 提频任务。新增实现与板测待执行。
 
 ## 目录入口
 
