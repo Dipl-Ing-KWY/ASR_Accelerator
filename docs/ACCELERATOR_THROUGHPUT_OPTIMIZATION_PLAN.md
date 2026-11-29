@@ -1,307 +1,199 @@
-# 加速核心吞吐优化执行计划
+# INT8 加速器供数、调度与利用率优化执行计划
 
-**版本：** 1.1  
-**发布日期：** 2026-11-29（Europe/Berlin）  
-**范围：** M8 时序与计算、M7 供数和复用、M5/M6 固定 work 执行、完整加速路径验收。  
-**任务状态：** 本计划 v1.0 发布后的最新 53c 分支已完成 T0a 主机冻结、T3/T5 及对应 W8 系统/板测增量。分层进展见 §1.3；其余工作按实际证据判断，新 INT4 任务仍未开始。
+**版本：** 2.0 · 2026-11-29（Europe/Berlin）  
+**状态：** 当前 P4/P7 唯一加速器优化执行入口；U0～U8 为新增工作，尚未实现或验收。  
+**范围：** 固定 Zipformer Small CTC INT8、16×16 输出驻留阵列、100 MHz、U8 A/动态 Za、S8 B/Zb=0、INT32 累加/输出；继承 T3/T5。先解决 PS 热路径、M5/M6 组调度、M7 数据供给与结果回收，取得可重复的完整 ASR CPU 净加速。  
+**排程决定：** 取消此前 I0～I7 INT4 开发计划；本轮不领取 INT4 量化/紧凑格式/新阵列、W4A4、M8 提频或扩大 DSP 阵列任务。历史实验与规格保留，不改变其证据状态。恢复精度切换必须由用户另行决定，不能由 agent 自动启动。
 
-导航：[主开发计划](AGENT_DEVELOPMENT_PLAN.md) · [微架构与 RTL 评估依据](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md) · [性能口径](verification/PERFORMANCE_BENCHMARK.md) · [项目约定](../AGENTS.md)
+导航：[主开发计划](AGENT_DEVELOPMENT_PLAN.md) · [项目约定](../AGENTS.md) · [目录归属](PROJECT_STRUCTURE.md) · [性能基准](verification/PERFORMANCE_BENCHMARK.md) · [历史微架构评估](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)
 
-**当前排程：** 用户已明确下一阶段重点为 INT4。[INT4 优化设计与执行计划](ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) 的 I0～I7 为当前执行入口。本文件保留 T0～T8 的详细技术判据，按新计划映射复用；W8 是对照，不再作为 W4 开发必须先取得系统加速的前置。
+## 1. 领取与身份
 
-## 1 执行入口与版本边界
-
-### 1.1 先确认计划和实现分别来自哪里
-
-本计划发布在默认分支 `main`。**当前实现基准更新为 `codex/throughput-t5-20261128T235649Z` 的 `53c3208664c4cd798eaae8079f2c6589ed9feb2d`，或经差异审阅的后代提交。** 初版从 `f31900ec87253cde0116c096d45abaf54305257a` 开始；53c 已包含 T3/T5 及 M5/HAL 和板测进展。 初版发布前的 main 为 `68fedf9817bde693e6ac3b7ded8fa589ce3e2e50`，不包含最新 W4A8 提频实现。不要直接在旧 main 上重做已经完成的流水优化，也不要把计划提交当作 RTL 基线。
-
-允许新建隔离分支/worktree；保留用户和其他 agent 的工作区。计划、源码、模型和验证结果分别记录身份：
-
-- `plan_commit`、`plan_blob`：实际领取的本文件版本。
-- `source_commit`、补丁/源文件 SHA-256：本轮实现与验证快照。
-- `spec_hashes`、`profile_hash`、`model/input/golden_hashes`。
-- 工具版本、器件、时钟、显式参数、约束、生成表和 bitstream/driver 身份。
-
-从实现分支建立的 worktree 可能没有这份新计划。始终可以从已固定的 plan_commit 用 `git show` 读取；无需为取得计划而合入整个 main。以下是 Bash 领取示例，在现有仓库中运行；不同 shell 使用等价命令：
+本文件在 main；实现基线是 `codex/throughput-t5-20261128T235649Z` 的 `53c3208664c4cd798eaae8079f2c6589ed9feb2d`（本次核对该分支与此 SHA 一致）。计划提交不是 RTL 基线。开工前重新检查分支尖端及后代差异、工作区状态、板包/工具能力；仅采用明确审阅并冻结的源码 SHA。建立隔离 worktree，不覆盖其他 agent 的修改，不为取得文档而把旧 main RTL 合入实现分支。可从固定 plan_commit 用 git show 读取本文件。
 
 ```bash
 (
 set -eu
-git status --short
 git fetch origin refs/heads/main:refs/remotes/origin/main refs/heads/codex/throughput-t5-20261128T235649Z:refs/remotes/origin/codex/throughput-t5-20261128T235649Z
-asr_plan_commit=$(git rev-parse origin/main)
-asr_plan_blob=$(git rev-parse "$asr_plan_commit:docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md")
-asr_impl_base=53c3208664c4cd798eaae8079f2c6589ed9feb2d
-git cat-file -e "$asr_impl_base^{commit}"
-git merge-base --is-ancestor "$asr_impl_base" origin/codex/throughput-t5-20261128T235649Z
-git show "$asr_plan_commit:docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md"
-printf '%s\n' "plan_commit=$asr_plan_commit" "plan_blob=$asr_plan_blob" "source_commit=$asr_impl_base"
-asr_run_id=$(date -u +%Y%m%dT%H%M%SZ)
-git worktree add -b "codex/throughput-$asr_run_id" "../ASR_Accelerator-throughput-$asr_run_id" "$asr_impl_base"
+plan_commit=$(git rev-parse origin/main)
+plan_blob=$(git rev-parse "$plan_commit:docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md")
+source_commit=53c3208664c4cd798eaae8079f2c6589ed9feb2d
+git cat-file -e "$source_commit^{commit}"
+git merge-base --is-ancestor "$source_commit" origin/codex/throughput-t5-20261128T235649Z
+git show "$plan_commit:docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md"
+printf '%s\n' "plan_commit=$plan_commit" "plan_blob=$plan_blob" "source_commit=$source_commit"
+run_id=$(date -u +%Y%m%dT%H%M%SZ)
+git worktree add -b "codex/int8-util-$run_id" "../ASR_Accelerator-int8-util-$run_id" "$source_commit"
 )
 ```
 
-脚本默认使用精确 53c 基线，并在任一步失败时退出子 shell。若祖先检查失败，先解析真实来源。若要采用更新后代，先单独审阅 53c 到候选的差异、冻结具体 source SHA，再将脚本中的 asr_impl_base 改为已核对的 SHA，并重建受影响基线；不要自动选择未审阅的分支尖端。保存输出的计划和源码身份，切换到新 worktree 后重新读取该源码版本的 AGENTS、角色配置和相关规格。分支/目录已存在时使用新的 run ID，禁止覆盖。
+如需采用新后代，先审阅差异并显式替换 source_commit，再重建受影响基线。任何领取检查失败即停止该脚本。记录 plan_commit/plan_blob、source_commit、规格/模型/输入/Golden/工作表/bitstream/driver hash、器件和工具版本；在新工作区重新读取其 AGENTS.md。没有板卡或 Vivado 仅阻塞对应门，主机、独立参考和可运行的 RTL 工作继续。新候选标记 deployable=false，不能用旧板测代替新版本的验收。
 
-### 1.2 先做什么
+## 2. 已有证据与瓶颈预算
 
-按 [INT4 计划](ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) 完成 I0 主机部分，随后并行 I1 数值/紧凑产物与 I2 W4A8 微架构。T1/T2 归入 I2；T3/T4/T5/T7 归入 I3；T6 按 I4 的包界、DMA 能力和有界组合同细化；T0/T8 对应 I0/I7。先冻结共享规格，再由单一当前 owner 整合 M7、生成表和顶层。
+T0a 主机冻结、T3 16×16 双缓冲和 T5 A panel FILL/HIT（4 FILL/44 HIT）、64-bit generation 与退休、变长 HAL 直接提交及 TX 初始化/日志优化已取得证据；不重做。T5 R2 整机 100 MHz WNS +0.077 ns、WHS +0.020 ns、TNS/THS=0，15130 LUT、11027 FF、20 RAMB36、4 RAMB18、192 DSP。R3 的宽 key 试验时序失败并已退回 R2，不自动采用。正式多语料、实麦并发与发布门未因此关闭。[板级集成][E2] [T5 RTL][E3]
 
-没有 Vivado 或开发板时，继续完成可运行的量化、数学模型、独立 Golden、RTL、字节模型、checker 和故障场景；依赖缺失环境的门分别标 BLOCKED/NOT_RUN，不阻塞无依赖的工作。
+当前同源码配对 02：19.114667 s 固定 PCM、30 次 Decode、ORT 双线程；T5 与 CPU 的 partial/final/样本边界一致。[流式报告][E0] [原始 profile][E1]
 
-### 1.3 53c 分支的已完成增量
-
-- T0a：独立主机/INT64/FP64 W4 及字节判据已完成。
-- T3：W8 16×16 overlap 已完成主机/RTL/综合，并作为后续板测对照。
-- T5：4 FILL/44 HIT 的 A panel 复用、全64位generation、M6退休、M5/HAL变长输入已集成。R2 100 MHz 完整route WNS +0.077 ns / WHS +0.020 ns，真实板级恢复及流式同源码配对有证据。
-- 最新流式CPU/T3/T5 Decode为26.095/28.304/27.234 s；T5仍未取得CPU净加速。其完整Custom Op为1.253 s、M6累计64.152 ms/30次Decode，三路IRQ仍各1440。
-- 阶段性旧报告中的BLOCKED被后续相同范围证据补齐，正式质量/多语料/并发/发布门仍按合同；不能将W8结果直接升级为W4。
-
-[当前系统与后续INT4安排](ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) · [同源码配对](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-streaming-profile/summary.md)
-
-## 2 固定设计原则与目标
-
-- 保持固定模型/子图/work 表架构，不建立动态算子调度器。
-- M5 独占 DMA 编程，M6 控制本地计算；保持现有音频/推理所有权约定。
-- 保留已板测 16×16 W8A8、100 MHz 配置作为系统对照；16×32 W4A8 为独立候选。
-- W4 引入量化变化：整数实现与 W4 Golden 精确一致、识别质量相对 W8 的可接受退化是两个独立门。
-- 当前 W4 核为 16×32、12 行 DSP/4 行 LUT、192 DSP、K64、总 K≤4096；新 INT4 计划同时比较 16×16 的资源候选与 16×32 的吞吐候选。
-- 保留的 W8 对照实验目标（不是 W4 前置）：**T3+T5 后，W8 双投影 M6 窗口以≤3.0 ms@100 MHz 为工程目标**，对照历史约4.567 ms；若新基线不同，固定同条件目标约≥1.5×。这不是已测收益，也不要求 T3 单独达到。
-- M8 保持连续合法向量 II=1；比较完整 work 的 cycles/frequency，不只看峰值或 WNS。
-- 新 INT4 候选先以100 MHz完整系统对照，再按实际资源与收益评估150/160 MHz；200 MHz综合通过不等于部署通过。
-- 所有候选最终以完整 Custom Op 与同 PCM/线程的系统配对收益判断，不把 MAC-only 加速比代替全链结果。
-
-已有基础证据：
-
-| 证据 | 数字与适用范围 | 来源 |
-|---|---|---|
-| 当前W4最佳160 MHz路由 | WNS −0.310 ns，TNS −22.151 ns，288个失败端点；关键路径73.2%为布线 | [原始时序](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/reports/P4-001/20261128-m8-clock160-pipeline/raw/lut205/routed160/routed_timing.rpt)、[路径](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/reports/P4-001/20261128-m8-clock160-pipeline/raw/lut205/routed160/routed_paths.rpt) |
-| W4代表work | 4 work、6144个K向量、2048个结果、9151仿真拍；按100 MHz折算34.38 GMAC/s | [各轮报告](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/reports/P4-001/20261128-m8-clock160-pipeline/summary.md) |
-| 历史W8两投影实板（T5之前） | 18,874,368 MAC/Decode；48 work；M6窗口约4.567 ms；完整HAL/ORT开销另外统计 | [配对报告](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/reports/P4-006/20261126-issue9-streaming/summary.md) |
-| 既有8×8双缓冲 | OUT 8151→5117拍、FFN3 2271→1533拍；该配置100 MHz OOC通过 | [双缓冲报告](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/reports/P4-003/20261125-gemm-overlap-eval/summary.md) |
-| 仅ioctl批量化 | 1140→30次ioctl，物理三路IRQ仍各28800，端到端未改善 | [Conv1批量报告](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/reports/P7-002/20261126-conv1-batch/summary.md) |
-
-上述历史结果只能用于选择实验和检查账本；新源码必须取得与其身份相符的新证据。详细推导见评估依据。
-
-## 3 状态、依赖和报告归属
-
-T0～T8 是前一轮任务编号，与现有 P4/P7 任务对应；下表保留技术退出条件并更新已取得证据，不覆盖其他 Gate 的状态。
-
-| 任务 | 直接前置 | 主归属 | 当前证据状态 | 主要退出条件 |
-|---|---|---|---|---|
-| T0a 主机基线 | 本计划、源码和输入可读 | P4-001；关联P7-001 | HOST_PASS（53c） | 冻结身份、判据、周期/字节模型和工具矩阵 |
-| T0b 板级基线 | T0a、匹配板卡与部署包 | P7-001 | 单录音配对已取得；正式扩充待验 | 同条件CPU/W8板级基线与原始日志 |
-| T1 控制局部化 | T0a | P4-001 | NOT_STARTED | 功能/事件回归；同约束OOC布局布线对照 |
-| T2 24位累加 | T0a、冻结W4数值合同 | P4-001 | NOT_STARTED | 精确等价与24/32位PPA对照 |
-| T3 双缓冲 | T0a、冻结W8/M7合同 | P4-003 | W8主机/RTL/综合及板测对照已取得 | 全work正确、恢复通过、同频周期下降 |
-| T4 W4紧凑入口 | T0a、M7参数/布局合同；通常复用T3 | P4-003；关联P1-006/P4-004 | NOT_STARTED | 完整紧凑传输、W4 Golden、质量门分列 |
-| T5 A panel复用 | T3、缓存/工作表合同 | P4-003；关联P1-006/P7-002 | W8系统/板测/流式证据已取得 | cache身份、实际字节及完整work收益 |
-| T6 work分组 | T0a；实现前需组合同与DMA能力冻结 | P7-002；关联P3-004/P4-004 | NOT_STARTED | 组执行与整job原子发布、实际启动/IRQ减少 |
-| T7 结果输出 | T0a计数证据、稳定M7/M8接口 | P4-003 | NOT_STARTED | 连续输出及外部AXIS判据、可量化收益 |
-| T8 联合验收 | 相应候选已通过下层门；板级增益依赖T0b | P7-001/P7-002；发布关联P7-003 | W8部分门已有证据；W4/正式发布待验 | 完整route、板测、同条件完整路径收益 |
-
-报告路径使用现有规则：`reports/<主归属task_id>/<YYYYMMDD>-throughput-t<编号>-<run_id>/`。T0a可使用`throughput-t0a`，T0b使用`throughput-t0b`。run ID不可复用，日期按Europe/Berlin记在报告中，单调计时和UTC运行标识另列。
-
-## 4 写入范围与角色
-
-遵循 AGENTS 和主计划§14～15的现行具名角色/模型。架构角色先确定新增合同，功能与验证分别负责；常规最多两个子agent，评审使用空槽。不要因每个任务都重读全仓库而浪费上下文，首先读本任务卡及直接依赖。
-
-| 资源 | 实现负责人 | 验证负责人 | 集成负责人 |
-|---|---|---|---|
-| M8 RTL | T1/T2同一当前写入者，或独立A/B worktree后串行整合 | 独立算术、边沿谓词、TB/参考 | 统一参数和顶层接线 |
-| M7 RAM/reader/feeder/store | T3/T4/T5/T7共享文件同一当前写入者 | 独立包/缓存/AXIS scoreboard | 顶层、工作表与共享filelist |
-| M5 UAPI/driver/HAL | M5角色，T6限定具体文件 | mock/ARM32/物理完成与恢复验证 | ABI和部署包协调 |
-| M3生成表/pack | M3角色维护源生成器 | 独立字节/数值参考，不能调用被测packer作oracle | 同源PS/RTL/验证常量与hash |
-| BD、DT、XDC、公共头、manifest | 各模块提交具体需求 | 约束、兼容性与恢复审查 | 唯一整合写入者 |
-
-任何任务的共享合同、顶层、生成器、BD/DT/XDC修改必须在派工包指定写入者。验证者不替功能方修改被测RTL。连续两轮同类修改无新增证据、合同歧义或越过写域时，把该局部问题交给技术裁决；存在架构取舍时再进入架构评审，独立任务继续。
-
-## 5 T0 冻结基线与独立判据
-
-### T0a 主机侧开工门
-
-**实现/分析范围：** `scripts/benchmark/`、任务专属配置和报告；新增RTL计数器先明确可观察边界，由对应模块负责人实现。不得为诊断随意改变现行UAPI/寄存器偏移。
-
-**验证范围：** 独立计数模型、事件账本和日志checker、输入/Golden身份核对。
-
-至少固定三个profile：已板测W8系统对照、f319当前W4独立核、每轮新候选。记录阵列尺寸、DSP行数、K上限、signedness/zero point、流水开关、频率/时钟域、DMA宽度/模式/BTT、pack/layout和work表。
-
-计数至少覆盖：
-
-- AXIS输入有效字节/beat，`valid&&!ready`与`ready&&!valid`；参数、A、B分别统计。
-- 合法MAC fire、提交、片边界、纯装载、装载与MAC重叠、结果收集、输出停顿。
-- work启动/退休、缓存装载/命中/失效、结果字节。
-- 软件构包、复制、提交、等待、组装；物理MM2S/S2MM/M6 IRQ分别统计。
-
-把互斥状态周期和可重叠事件计数分开，不将嵌套时间相加。独立重算W8两投影18,874,368 MAC、48 work、TX 2,359,680 B、RX 49,152 B。保存W4四代表work及完整job两种口径，不能混用。
-
-**Oracle：** 冻结ONNX/激活与独立INT64运算；冻结原规格的握手和故障谓词；字节模型从布局合同推导。旧RTL输出只作A/B诊断。
-
-**退出：** 已保存source/plan/spec/input哈希、可复跑命令、工具缺口、独立预期和计数口径，即可放行T1/T3主机工作。W4质量评估需在运行前固定多语料、转录归一化、CER允许退化；未定阈值保留TBD，阻塞W4质量/部署门而不阻塞整数RTL工作。
-
-### T0b 同版本板级基线
-
-由板卡唯一操作者运行相同PCM、ORT线程和明确部署profile的CPU/W8配对，记录每个完整Custom Op、M6周期窗口、DMA实际长度、IRQ、积压/首条/final和内存恢复。重测历史报告已经优化过的软件路径，不能继续套用旧的整缓冲校验开销。
-
-**退出：** 以当前真实配置取得原始板级数据和独立checker结果。未取得时，新候选只能报告host/RTL/route结果，不声称板级或端到端加速。
-
-## 6 T1 M8控制局部化
-
-**目标：** 缩短MAC合法性检查经flush到全阵列accumulator CE的关键路径，保持连续输入II=1。
-
-**首读：** [M8 W4合同](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/docs/spec/implementation/M8_W4A8_BROADCAST_CANDIDATE.md)、[M8原型合同](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/docs/spec/implementation/M8_SYSTOLIC_PROTOTYPE.md)、当前路由top paths及Issue [#17](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/17)/[#18](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/18)。
-
-**实现可写：** `pl/rtl/compute/compute_engine_top.sv`、`pl/rtl/compute/m8_w4_broadcast_array.sv`，及必要的新局部计算模块。共有约束/综合脚本由整合负责人维护。
-
-**验证可写：** `pl/tb/compute/`的任务用例、`scripts/verification/`对应独立检查、任务报告。
-
-**步骤：**
-
-1. 以f319显式D3/descriptor pipeline参数重放，不重复实现已完成的预检、预打包和计数器缩宽。
-2. 比较局部PE bank控制（优先4×8或4×16试验），使valid/clear/mask及CE末级驱动靠近负载；检查复制是否被合并。
-3. 首轮保留同拍fault/cancel禁止旧贡献写入的行为。按ctrl→CE/R、A/B→DSP、贡献、反馈、输出mux分别报告路径。
-4. 若仍受限，先由架构角色冻结“已校验输入/代际隔离/本地注册失效”的候选合同，再修改行为。中央结果屏蔽、旧RAM返回/乘积排空及quiescent必须被证明。
-5. 逐MAC tag关闭仅限有身份和排空证明的固定直连profile；通用配置完整检查保留。单删tag不等于解决slice/q/W4 lane/cancel路径。
-
-**Oracle/验收：** 独立INT64和逐拍事件谓词；首MAC与clear、续片、K=1/63/64/65、每字段高位错误、旧贡献与fault/cancel同拍、背压末结果/response、新tag立即重试。以同part/约束实际OOC route评估WNS/TNS/WHS/THS与周期；完整系统签核归T8。
-
-**升级：** 改变故障边沿、ready/valid、提交延迟或quiescent须更新候选规格及验证判据。不得用false path/multicycle掩盖真实单周期逻辑，也不得仅凭综合扫频判PASS。
-
-## 7 T2 W4内部24位累加
-
-**目标：** 在W4固定范围内精确缩窄内部累加和选择网络，降低面积/布线负担。
-
-**实现可写：** W4 array的内部宽度及最终符号扩展；与T1共享文件由同一写入者或独立A/B分支整合。外部INT32与通用W8接口保持原合同。
-
-**验证可写：** 独立极值/前缀证明、24/32位结果比较和PPA汇总。
-
-**前提与判据：** A中心化范围[-255,255]、W4[-8,7]、无bias、累计K≤4096，故所有前缀绝对值≤8,355,840<2^23。使用24位有符号内部值，最后一级扩展到INT32；不得把通用ACC_WIDTH、较大K或新bias配置静默套用同一宽度。
-
-证明量`committed_work_K`是自本work首片清零以来、含所有前片的有效贡献累计数；现有每片重置的`committed_count`不能直接作为该不变量。
-
-**验收：** K=4096全正/全负、中途换号、非零Za、signed/unsigned A、跨片、DSP/LUT行、奇数/无效lane、新work与取消；所有合法输出精确相等。比较真实24/32位LUT/FF、CE负载、反馈和mux路径。4096个理论寄存器位减少只是估算，报告实际工具结果。
-
-若缩宽后反馈成为已证瓶颈，再评估交错部分和；普通插拍不能破坏逐K依赖和II=1。
-
-## 8 T3 参数化16×16双缓冲
-
-**目标：** 将已验证8×8的装载/计算重叠扩展到W8 16×16，同100 MHz降低完整work周期。
-
-**实现可写：** `m7_projection_feed_overlap.sv`、`tile_ram.sv`、`operand_reader.sv`；`m7_projection_work.sv`中的接入由整合负责人统一。标准feeder保留作A/B参考。
-
-**验证可写：** `pl/tb/dataflow/`与对应集成TB、独立包/向量/结果scoreboard及回放脚本。不存在的任务测试文件按既有目录归属创建。
-
-**步骤/判据：**
-
-- 参数化向量宽度、写地址、每段长度、端口与bank位；不能仅打开当前8×8专用OVERLAP_LOAD。
-- 两个K64片的A/B原始总容量为4 KiB，物理RAM资源按实际端口映射确认。
-- 明确FREE→FILL→READY→COMPUTE→FREE与两个状态机各自片号；计算消费完成之前不得重写bank。
-- 独立oracle覆盖48个冻结work、源/汇背压、两bank满后第三片等待、释放边沿、响应错误与输入同拍、取消和在途RAM返回。
-- 与串行版本相同包字节、Golden和频率；报告输入/MAC重叠与完整work周期，要求有效下降，不能只缩短TB等待。
-
-T3单独不承诺≤3.0 ms：当前TX的理想输入时间已2.9496 ms，保持独占work时结果收集/发送还约0.3072 ms。该目标在T5复用后考核。
-
-## 9 T4 W4紧凑传输与完整接入
-
-**目标：** 让W4的权重字节节省体现到MM2S/M7，完成16×32真实数据路径。
-
-**实现可写：** M3 pack/work表的源生成器（M3负责人）；M7 parser、RAM和reader（M7负责人）。顶层W4/D3/预检参数贯穿、共享常量、身份与配置由整合负责人维护。
-
-**验证可写：** 独立pack/unpack、INT64参考、M7/M8/完整core TB、host图一致性和质量评估。Oracle不得调用本轮被测packer。
-
-**固定合同：**
-
-- 每字节低nibble对应较小列号；解包后符号扩展到M8的每权重字节。
-- 16×32/K64满片为A 128 beat+B 128 beat；PARAM另计。
-- 两投影M=32,N=192,K=2432/640，共24 work；原模板含8 B PARAM/work时TX=1,179,840 B，RX=49,152 B。
-- 检查尾K、奇数有效列、最后nibble、屏蔽列、TKEEP/TLAST、缺字节/重复数据和取消后残留。
-- 新配置完整绑定M3表、M6身份、M7布局、M8参数、DMA长度与manifest。
-
-**退出分层：** W4整数/字节Golden精确一致；完整100 MHz route/板级验收交T8；相对原W8的流式CER按T0预冻结门槛验收。门槛仍TBD或未通过时，保留实验性能，不启用W4部署。不得将较低精度带来的收益计入同精度硬件A/B结论。
-
-## 10 T5 A panel复用
-
-本节的 W8 双投影复用已由 53c 完成并上板；新任务继承其 FILL/HIT 与 generation/退休合同，按 INT4 I3 扩展，最新系统对照见 §1.3。
-
-**目标：** 在相同M tile的多个N tile间复用A，减少DDR输入，先在W8验证再移植W4。
-
-**实现可写：** M7 A缓存/reader（M7负责人）；M3工作表源生成器（M3负责人）；缓存命令/身份及M6推进合同由整合负责人协调。
-
-**验证可写：** 从冻结输入独立构造装载/命中/失效序列和预期字节，覆盖不同work、节点、M坐标与Za的交错访问。
-
-**合同先定：** 缓存key至少能区分模型/节点或明确绑定的job、输入代际、M panel、K范围及必要量化上下文；容量、覆盖、reset/cancel/fault失效、请求完成与所有权均明确。缓存命中时不得重新取旧输入地址假装命中。
-
-**目标账本：**
-
-| 配置 | A panel容量 | 原TX | 只装一次A后的TX |
+| 指标 | CPU_ONLY | T3 W8 | T5 W8 |
 |---|---:|---:|---:|
-| W8 16×16两投影 | OUT 38 KiB，FFN3 10 KiB | 2,359,680 B | 1,278,336 B |
-| W4 16×32紧凑两投影 | 同上 | 1,179,840 B | 688,320 B |
+| Decode 累计 | 26.094596 s | 28.304014 s | 27.234301 s |
+| 两投影完整 Custom Op | 未同边界单测 | 2.244176 s | 1.253411 s |
+| M6 窗口累计 | — | 104.754 ms | 64.152 ms |
+| 每路物理 IRQ | — | 1440 | 1440 |
+| 双投影 TX / Decode | — | 2,359,680 B | 1,278,336 B |
 
-表内保持原work数量和每work 8 B PARAM；新缓存协议头另计并更新模型。完整job输出不变，实际命中数/传输字节可由日志复算。
+固定 OUT、FFN3 分别为 M=32、N=192、K=2432/640；各 24 个 work。一次 MAC 记一个运算。每 Decode 18,874,368 MAC，48 work，RX 49,152 B。峰值 16×16×100 MHz=25.6 GMAC/s，理想 K 接收 73,728 拍=0.73728 ms。
 
-先以100 MHz的T3+T5考核完整M6窗口≤3.0 ms目标及完整Custom Op收益。进一步A/B各读一次属于后续候选：原始输入下界W8 688,128 B、W4 393,216 B；跨两个M panel同时保存全N INT32部分和需24 KiB或等价缓存调度，还要计入部分和带宽，不能直接宣称已达到该下界。
+| 同一工作量的窗口 | 时间/Decode | 有效吞吐/利用率 |
+|---|---:|---:|
+| T5 无背压联合 RTL M6 | 195,696 拍 / 1.957 ms | 9.64 GMAC/s / 37.7% |
+| T5 流式实板 M6 | 2.138 ms | 8.83 GMAC/s / 34.5% |
+| T5 完整 Custom Op | 41.780 ms | 0.452 GMAC/s / 1.76% |
 
-## 11 T6 固定work分组执行
+利用率指有效 MAC/对应窗口的理论算力，不是测得的 DSP toggle 占空比。M6 START→输出握手含 DMA/控制等待，不能称为纯 MAC 执行。诊断 A/B 的约 3.1 ms M6 与此流式窗口不同，不混用。T5 仍比 CPU 慢 1.139705 s（37.99 ms/Decode）；若其他时间完全固定，则两投影需降至约 3.79 ms/Decode 才达到旧配对 break-even；此为反事实预算，不是实测 CPU 同边界时间。即使理想消除 M6，也只追回差距的 5.63%。
 
-**目标：** 减少实际启动、完成等待与物理中断，保留逐work核对和整个job的原子发布。
+| T5 分项（两投影/Decode） | 时间 | 归因 |
+|---|---:|---|
+| M5 全量 buffer 校验 | 15.497 ms | 512 B scratch 复制、TX memcmp、前后 guard 扫描 |
+| Custom Op pack | 10.483 ms | 其中 init 6.641 ms、lookup 2.288 ms、weight 1.028 ms、dynamic 0.499 ms |
+| M5 等待与状态 | 6.824 ms | 含 M6 运行；不可重复相加 |
+| M5 copy/aggregate | 2.916 ms | staging、聚合 |
+| M5 用户输入快照 | 2.794 ms | vmemdup_user |
+| HAL 提交前连续性检查 | 0.006 ms | gather 已解决，不重新优化旧瓶颈 |
 
-**实现可写：** M5负责人维护`ps/driver/asr_m6_joint_probe.c`、实际引用它的projection executor入口、M5公共UAPI和`ps/pl_hal/linux_projection_backend.cc`的必要部分；M6负责人维护`work_sequencer.sv`。BD、DT、寄存器协议与发布manifest归整合负责人。
+来源：[E1]、[M5 driver][E4]、[Custom Op][E5]、[HAL][E6]。分项有嵌套/重叠，禁止直接求和。必须测 CPU 原图优化 kernel、同改图/同边界优化 CPU 与真实 PL；不能把 ORT 融合破坏误算为硬件速度。
 
-**验证可写：** host/mock/ARM32/board恢复用例、外部输出哨兵、DMA/M6物理完成和长度checker。
+### 2.1 Roofline 与数据账本
 
-**先设计、后实现：**
+每个有效 K 向量从片上送 16 B A + 16 B B，要求 3.2 GB/s 内部带宽。当前单 64-bit AXIS @100 MHz 理论 0.8 GB/s；T5 HIT 即使 A 驻留仍需 16 B B/拍（1.6 GB/s）。按有效 TX 字节、不含 DDR 仲裁、RX、阵列排空及调度：
 
-1. 按INT4计划I4先评估有界Simple组合包及匹配BTT profile；仅在容量/吞吐证据需要时选择有限SG链。两者都核对provider、IP/DT/driver及包界能力；M5继续独占DMA。
-2. 按冻结profile固定组表；原2～4 work试验可复用，Conv1按M panel组合。明确输入/输出包界、S2MM预置、Simple包或MM2S链、每work实际长度和身份。
-3. M6只按固定表推进本地work，不接管DDR DMA。
-4. 成功组退休到job私有聚合；所有组成功后才向HAL/ORT发布整投影。中间任何组失败，调用方输出保持未修改，不能暴露前组部分结果。
-5. 异常及时报告，取消/超时后的停写与回调隔离有证据后才回收/重用；按组和整个job分别记录状态。
+| 布局 | TX/Decode | 理想 TX 下界 | 带宽吞吐上限 | 峰值比例 |
+|---|---:|---:|---:|---:|
+| T3 A/B 重复 | 2,359,680 B | 2.9496 ms | 6.40 GMAC/s | 25.0% |
+| T5 A 复用 | 1,278,336 B | 1.59792 ms | 11.81 GMAC/s | 46.1% |
+| A/B 各加载一次 | 688,128 B 原始有效数据 | 0.86016 ms | 21.94 GMAC/s | 85.7% |
 
-17-bit BTT单次上限131,071 B，而两个OUT W8 work为155,664 B；禁止在原profile直接拼成一笔Simple传输。可经完整IP/DT/driver版本升级采用更宽BTT的有界组合包，或采用已核验的多BD链。新INT4计划另给W4分组字节预算；任何方案都需版本化包界和恢复合同。
+末行 A=32×(2432+640)=98,304 B，B=192×(2432+640)=589,824 B；若仍保留每 work 8 B PARAM 则总计 688,512 B，实际新协议头/对齐另记。T5 观测总窗口推算 0.598 GB/s 是 TX/M6 窗口平均值，不是 DDR/DMA 峰值。64-bit HP/DDR 真实读写和音频并发带宽需独立测量。只加深 FIFO 或提升 M8 时钟不能突破当前复用布局的带宽上限。
 
-**验收：** 错长度、预取消、在途取消、组中间work失败、最后组失败、旧IRQ迟到、恢复后同fd重试；每worktag和actual length可追溯。分别统计每work逻辑BD数、M5链提交/doorbell、M6组START和三路物理IRQ，SG可以保留同样的逻辑BD数；要求实际提交/通知开销及完整job墙钟降低，不强求BD数下降。已有ioctl批量化不能当成本任务完成。关联[#3](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/3)、[#11](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/11)。
+## 3. 任务顺序与责任
 
-## 12 T7 结果读出与AXIS流水
+| 任务 | 优先级 | 前置/归属 | 退出证据 |
+|---|---|---|---|
+| U0 性能观测与同边界 CPU | P0 | 领取；P7-001/P4-003/P3-001 | HOST 账本、板级测点/计数器和带宽微基准 |
+| U1 轻量化 PS 执行 | P0 | U0 主机冻结；M5/P7-002 | 安全合同与正负例；正常校验开销目标下降≥90% |
+| U2 权重池与 buffer 复用 | P0 | U0 主机冻结；M3/M4，HAL 边界由 M5 | 构包目标下降≥80%；字节/内存/所有权证据 |
+| U3 固定组自主调度 | P0 | U0、组合同；M5/M6/M7/P7-002 | 实际启动/三路物理 IRQ 减少≥6×，目标12× |
+| U4 A/B 双复用 | P1 | U3 稳定合同；M3/M7/P4-003 | 双投影 TX 约0.69 MB，独立数值/字节/缓存判据 |
+| U5 连续 K 计算 | P1 | U0 计数；M7/M8/P4-001/P4-003 | 非末片不强制排空；II=1 与完整 work 正确 |
+| U6 结果流水 | P1 | U0 计数；M7/M8/P4-003 | 常 ready 时 AXIS II=1；跨 work 输出/计算重叠候选 |
+| U7 带宽扩展 | P2/CONDITIONAL | U4～U6 后瓶颈证据；P3-001/P4-005 | 实际带宽和完整性能收益；CDC/route/板级验证 |
+| U8 白名单与整机验收 | P2 | 候选局部净收益及完整门；P7-001/P7-002/P7-003 | 同精度原图 CPU 多轮净加速；资源/功能/恢复 |
 
-**前置决策：** T0表明该阶段仍占有意义的时间，且不会推迟更高收益任务。
+全部新增 U 项初始 NOT_STARTED；旧 T0a/T3/T5 按已有范围 PASS，T0b 已有单录音配对、需扩充。旧 T6→U3、T7→U6、T8→U8；T1 高频控制、T2/T4 低精度专用任务不在当前排程。U0a 先冻结主机判据，再并行 U1/U2 的独立写域；U0b 板测可并行，U3 设计可提前、实施需冻结接口并与 U1/U2 的共享文件串行整合。U4/U5/U6 可独立工作区试验，同一共享 RTL/生成表只能一个当前 owner，最终以单因素 A/B 再集成。遵循主计划 §14–15 的角色策略，通常最多两个子 agent；功能与独立验证分开。
 
-**实现可写：** `axis_tx_packer.sv`、`result_store.sv`；必要的M8结果mux/双lane输出由相应负责人维护，接口改变先版本化。
+## 4. U0：可归因的性能计数与基线
 
-**第一步：** 带credit的顺序RAM预读，使持续ready时可一拍一beat；保留all_results_ready、最后写提交和取消时已承诺beat的行为。
+**写域：** scripts/benchmark、configs/verification、各模块对应的新增只读诊断计数及测试。先冻结计数边界和寄存器版本，不直接修改原 UAPI 偏移。
 
-**第二步候选：** M8分层选择+弹性寄存；需要降低周期时再支持两项INT32/拍。仅增加选择网络寄存不会自动把输出吞吐翻倍。
+- U0a：独立 INT64 Golden 与原 ONNX 固定权重/激活、M3 schedule、输出行优先顺序、字节和 K 向量账本，保持现有 U8−Za/S8/INT32 合同。固定模型、PCM、线程、频率、DMA/BTT 和部署身份。复用已有 T0a 主机证据。
+- 按 work/group/job 分别观测 RX valid&&ready、valid&&!ready、ready&&!valid；A/B/参数字节；MAC valid/ready/fire、有效 lane MAC、提交、纯装载、重叠、排空、结果收集、TX fire/阻塞；记录 work 之间空闲及 group 内间隙。互斥状态账本闭合，重叠事件另列；64 bit 计数器快照原子性、清零和 wrap 规则明示。M6 总周期不得冒充纯计算时间。
+- PS 记录 Custom Op lookup/init/weight/dynamic/pack、HAL、快照/复制/verify、DMA prepare/submit/issue、IRQ、回调、readback、ACK、reorder；每路物理 IRQ 与逻辑 BD/实际 doorbell 单独计。
+- U0b：在真实加速 HP0 通路做 MM2S、S2MM、双向、不同包长/burst、连续大包、空载与音频/CPU 并发测试，测 payload GB/s、p50/p95/抖动、有效 beat、停顿；不能用 loopback 峰值代替完整 feeder 带宽。CPU_ORIGINAL 原图优化路径、CPU_CUSTOM 同改图同边界优化 CPU kernel、PL_T5 同精度路径同时保留，保存优化图和输入哈希。独立标量 Golden 不是性能分母。冻结多语料、预热、至少多轮交错 A/B、trace-off 主结果和 trace-on 归因，CPU 频率/线程/温度/音频节奏一致。
 
-**Oracle/验收：** 外部S2MM AXIS只携带TDATA/TKEEP/TLAST和握手；scoreboard按固定work行优先布局推导预期坐标，核对字节顺序、TKEEP/TLAST、背压稳定和取消时已承诺beat。使用同形状不同向量防止换序漏检。另在M8→ResultStore接口监视result_tag/row/col，在M6工作响应核对work_rsp_tag与active_tag，不要求新增AXIS sideband。取消/最后beat/response边沿必须符合合同。对四个满tile，双lane在其余开销不变时9151→8127拍只是估算，实际比较新周期、PPA和完整路径。
+退出：主机账本与工具/测试矩阵可复算后 U1/U2 开工；实板计数对真实事件账本与独立微基准通过，才可宣称物理瓶颈。缺板标 BLOCKED，不以估算代替。
 
-## 13 T8 集成、频率与系统签核
+## 5. U1：分离诊断与正常执行（先做软件）
 
-每个候选按层推进，相关代码改变后更新快照并重跑受影响检查：
+**写域：** ps/driver/asr_m6_joint_probe.c、实际 projection executor、M5 公共 UAPI/后端；测试在 tests/dma/。现有 projection_exec_verify_buffers 每 work 全量读 TX 和 padding，512 B scratch 复制再比对。先测实际 DMA buffer 类型、cache 属性及 guard 扫描字节；用单因素 A/B 找主要成本。
 
-1. **HOST_PASS：** 独立数学/包/接口oracle与输入身份通过。
-2. **RTL_PASS：** 正向与负向协议、全部指定工作和恢复通过；记录实际周期。
-3. **ROUTE_PASS：** 完整M6/M7/M8/DMA/时钟配置的setup/hold通过，WNS≥0、TNS=0、WHS≥0、THS=0，功能路径约束完整，全部可布线网络已路由、路由错误为0、必需时钟和跨域检查有效；保存原始报告、器件和clock信息。推荐争取+0.2 ns setup余量，不用它替代完整检查。
-4. **BOARD_PASS：** 匹配bitstream、模型、工作表、driver和DT，真实长度/完成/Golden及恢复通过。
-5. **PERF_ACCEPTED：** T0b同条件配对；每节点完整Custom Op和系统首条/积压/final/离线RTF分别判断收益。按预冻结warm-up、重复次数、语料与分位口径报告。
-6. **QUALITY_ACCEPTED：** W4相对W8的质量门独立通过。
-7. **RELEASE_READY：** 只有所选部署profile全部必要门通过，才进入P7-003发布；主机或OOC候选始终单独标识。
+1. 先保持检查行为，评估更高效的批次比较、精确分配、减少无效初始化和重复扫描；再设计明确版本的 DIAGNOSTIC/PERFORMANCE 合同。
+2. 正常模式保留受控 DMA 地址、不可变输入所有权、长度/边界、合法 tag/generation、三方完成及实际长度、DMA 屏障、必要边界保护、超时/取消/停止证明。只有证明全量 TX 重读属于诊断冗余且替代措施满足现行安全合同后，才可在性能候选中移除；不能通过删除必须检测的 guard、数据损坏或迟到事件验收来取得性能。诊断模式保留原检查及故障注入；如果安全边界有变化先评审并版本化，发布门单列。
+3. 在 M5 安全 copy/snapshot 语义未被替代之前保留 vmemdup_user，不直接信任可被用户修改或释放的指针。DMA buffer 缓存/屏障及 provider 所有权一致。
+4. 保留整 job 成功才发布；任何中间错误、超时、信号、错误长度、迟到 IRQ、缓冲越界、恢复失败都不得返回部分输出/过早回收；不得弱化停写与 quarantine。
 
-现有顶层为同域配置。若核心与AXIS一起提频，DMA/互连/M7共同验时序；若采用不同频率，必须明确CDC、跨域reset/cancel/完成握手与计数口径。不能把100 MHz AXIS的0.8 GB/s输入能力随核心频率自动放大。
+验收：主机/ARM32 构建、独立故障注入与实板回归；同条件全量校验时间基线 15.497 ms/Decode，正常路径目标≤1.55 ms，诊断模式单列；报告完整 Custom Op 改善和实际新增内存，不声称本项必然达到 CPU break-even。
 
-实板由一位操作者占有，记录原配置、测试期间状态和恢复结果。与音频并行时验证HP1连续性，不能为HP0性能破坏现有采集。仅修改文档无需执行RTL/板测回归。
+## 6. U2：静态权重池和动态 buffer 复用
 
-## 14 每个任务必须交付什么
+**写域：** ps/ort_custom_op/fixed_projection_op.cc、M3 打包/工作表生成器、M4 运行时；ps/pl_hal/linux_projection_backend.cc 由 M5 owner 整合。
 
-沿用主计划§15模板，至少提供：
+- 查清 pack 中 init/lookup/weight/dynamic 的真实工作，模型加载时验证节点 ID、shape、权重 hash/布局、scale 与表身份，复用已存在预排模板；以单个可信静态权重 backing、预分配动态 A、descriptor/结果 buffer 降低逐调用初始化、查表、复制。保持当前 T5 FILL/HIT 变长合同和 HAL 直接提交，不回退至 T3 重复搬 A。
+- 首版保留受控连续包，明确需要填充/更新的动态区和固定区；不让旧激活泄漏到下一 job。比较模板常驻、精确初始化与整包复制；统计 CPU copy/DDR 字节、冷启动、稳态 RSS/PSS/CMA 和并发占用。静态 DDR 预布局不等于 PL 权重缓存，不把减少 CPU copy 算成实际 AXIS 字节减少。
+- 如需一次安全复制或复用 mmap/coherent buffer，先冻结 buffer handle、映射、引用计数、所有权、cache 同步与 DMA 完成后归还；不直接使用不受控用户虚拟地址。后续 SG 可引用独立 A/B 段，但不是 U2 前置。
+- 验收：独立字节 oracle（禁止用被测 packer 作为参考），相同固定权重与动态 Za、交替输入、不同节点同形状、失败/取消/重试、并发/生命周期；INT32 输出及 ORT 状态等价。构包基线 10.483 ms/Decode，目标≤2.10 ms，记录实际分项；每次提交 TX/RX 与冻结账本一致。
 
-- 任务ID、实现/验证/集成角色、各自可写范围与本次变更；
-- plan_commit/plan_blob、source commit或patch哈希、规格/模型/profile/工具/输入/Golden身份；
-- 独立oracle的来源、算法/事件判据，及与被测实现的独立性说明；
-- 每条实际命令、工作目录、环境、退出码、原始日志；
-- HOST、RTL、SYNTH、ROUTE、BOARD、PERF、QUALITY分别为PASS/FAIL/NOT_RUN/BLOCKED/N/A；
-- 周期、字节、有效MAC、频率、LUT/FF/DSP/BRAM、完整调用和端到端指标，区分实测/仿真/估算/目标；
-- 当前失败、已排除假设、下一项可执行实验、未运行原因和所需环境；
-- 已有Issue关联与新增风险去重，禁止凭推测关闭#17/#18；
-- 交接时的文件归属、worktree/分支和开发板状态。
+## 7. U3：由 work 往返变为固定组执行
 
-当前首次执行的最小交付是INT4计划I0报告与I1/I2任务包；本文件T项作为其技术子项引用。随后依门继续，无需为已授权的常规实现选择反复等待用户确认；涉及真实访问/资源能力缺口时，准确记录受影响门并继续独立工作。
+**写域：** M5 executor/UAPI/HAL；M6 pl/rtl/control/work_sequencer.sv；M7 parser/feed/store/packer；M3 同源表、BD/DT/manifest 由唯一集成 owner。固定工作表，不引入通用 scheduler，M5 仍独占 DMA，M6 只自主推进本地计算。
+
+当前每 work：准备 buffer→配置→S2MM arm→M6 START→MM2S issue→等待 MM2S/S2MM/M6→状态/长度/guard→ACK。当前 48 work/Decode、三路物理 IRQ 各48；仅 ioctl 批量化已证明不能自动减少 IRQ。[历史 Conv1 批量][E10]
+
+| T5 W8 输入 | OUT | FFN3 |
+|---|---:|---:|
+| FILL work | 77,832 B | 20,488 B |
+| HIT work | 38,920 B | 10,248 B |
+| 一组 FILL+HIT | 116,752 B | 30,736 B |
+| 一 M panel，FILL+11 HIT | 505,952 B | 133,216 B |
+| 一 M panel RX 有效结果 | 12,288 B | 12,288 B |
+
+先用 BTT17（131,071 B）验证两个 OUT work、含真实 FILL→HIT 的有界 Simple group。上表为旧 8 B PARAM/work 布局，不含新组头；实际容量重新核对。下一候选 BTT19（524,287 B）容纳每个 M panel 一组，目标每 Decode 四组、48 个内部 work、外部 START 与各路成功 IRQ 48→4。FFN3 完整 panel 已超 BTT17。IP/BTT、DT、provider/驱动、地址对齐、无 DRE、RX 提交容量与实际长度、DMA 可用内存同步核验；组最后一个 work 才送外部 TLAST，不可直接拼接旧 TLAST 包。仅在 Simple 组合包容量/复制/并行性有证据不足时引入有限 SG（核验 BD SOF/EOF、实际长度、provider 与恢复）；SG 的逻辑 BD 数和物理 IRQ 是不同指标。
+
+先冻结 group descriptor、work/包界/长度、M6 状态、S2MM→START→MM2S 顺序、group 本地退休与整 job 结果发布。组内 A FILL 可以在明确的内部 work 完成规则下允许后续 HIT，不能伪造外部 DMA 成功；整组 DMA 失败使同 job 缓存、所有暂存结果无效。group 成功仅进入 job 私有聚合；所有组成功才向 HAL/ORT 原子发布。正常通知合并，异常及时报告；旧 callback/IRQ、RAM 返回、输出在途停写证明后才能回收。预取下一 work 与当前计算/结果回收解耦，先实现正确自主推进，再比较跨 work overlap。
+
+验收：独立包/输出/状态 scoreboard；短包/过长、错误 TKEEP/TLAST、错误 tag/长度、首/中/末 work fault、最后组失败、任意边沿 cancel、迟到事件、复位恢复与同 fd 重试；实板物理 IRQ/doorbell、M6 START、完整 job 墙钟。两 work 只作为初步验证，阶段目标≤8组/Decode、进一步4组；不以减少 ioctl 或仅内部 work 数变化宣告通过。
+
+## 8. U4：A/B 双操作数复用
+
+**写域：** M3 工作表/布局、M7 feeder/RAM/reader/cache；共享 M6 接口、HAL 组表与顶层由集成 owner。已通过 T5 A 缓存/64 bit generation/匹配退休证据直接继承。
+
+首选评估 N→M→K 调度：保留两个 A panel，加载一个完整 B panel，连续完成 M0×B 和 M1×B 的完整 K，再换 B；输出 tile 各自累加完整 K，不需要同时保存全部 N 部分和。OUT 两个 A panel 76 KiB、一个 B panel 38 KiB（共114 KiB 原始容量）；FFN3 分别20/10 KiB。若 B 全 panel 双缓冲 OUT 原始容量152 KiB。现有 20 RAMB36+4 RAMB18 不代表新缓存映射，逐 bank 计算端口、深度、BRAM/LUTRAM、读带宽、初次装载、B 预取与物理路由。按单完整 B panel、双 B panel 或小 K slice B 复用对照；K 外循环方案必须明确多组部分和（若同时保持两个完整 M×N panel 为24 KiB，若仅当前 N tile 的两个部分和则2 KiB，另计读写/上下文），不得混用不同方案的预算。
+
+冻结 A/B key（节点/shape/模型权重/输入 generation/M/N/K/Za）、bank ownership/读写端口、部分和生命周期、错包和 reset/cancel/abort/迟到 RAM 返回处理；B 可在同 job 两 M tile 间复用，禁止无身份跨 job 使用。固定输出顺序变更同步 HAL 独立重排。先仿真完整 48 work 再 route 和实板。目标有效数据 688,128 B，若保持旧 PARAM 则 688,512 B，新头另记；相对 T5 输入减少约46%。检查 actual TX、命中次数、每项 INT32、故障恢复、M6 时间、资源。不能只用理论字节收益宣称板测 PASS。
+
+## 9. U5：计算分片和装载分片解耦
+
+**写域：** M7 feeder/operand_reader、M8 compute_engine_top 与 systolic array 相关 RTL；共享接口先冻结。当前 M8 每 K64 slice 进入 DRAIN→RESP，16×16 最远 PE 传播 30 拍；共1152 slice/48 work。连续 K 的理论名义排空从34,560拍降至1,440拍（最多省33,120拍=0.3312 ms 的阵列阶段，装载重叠会减少系统收益）。首选保持 K64 ping-pong 装载、一次完整 work 连续 K 向量，只有最后有效 K 后排空；另可比较 K128/K256 合法 buffer 候选。连续供数时 II=1，缺数时正确传播 valid/bubble 或按定义停顿，禁止重复/丢失贡献。保持同 tile 累加、严格 K 次序、首清零/尾 mask、tag/合法性、K=1/63/64/65/4096、尾 tile、跨 bank、任意背压和 cancel/fault 同边沿。逐片数据完整性与 bank 释放条件仍保留，不能在旧贡献未完成时开始错误上下文；对 INT64 与独立逐事件参考精确一致。记录 MAC fire、drain、ready_without_valid、完整窗口和同100 MHz PPA；不以减去理论排空直接估算实际 M6。
+
+## 10. U6：结果预读与跨 work 重叠
+
+**写域：** pl/rtl/dataflow/axis_tx_packer.sv、result_store.sv、必要的 M7/M8 结果读出接口。当前 rd_en 需 !read_pending && !m_axis_tvalid，常 ready 下约3拍/64-bit beat。先加有 credit 的2～4 entry FIFO，RAM 同步返回、队列在途和 AXIS stall 均计入；稳定 ready 下 II=1、TDATA/TKEEP/TLAST 在停顿时稳定。49,152 B 共6,144 beat，理论 packer 阶段可省12,288拍=0.12288 ms；Conv 等大输出节点收益需另测。保留 INT32 不截位。再以计数证据决定 result 双缓冲和每拍两个 INT32 的 M8 读出；当前单结果/拍收集与 AXIS 打包是不同阶段。work n+1 清累加不得污染 n 的未退休结果；group 末尾 TLAST、奇数尾项、cancel 时已经承诺 beat、旧 RAM 返回和整 job 发布均独立验证。
+
+## 11. U7：物理带宽决策（有证据再做）
+
+在 U4～U6 已测试后，按 U0 计数判断 DDR/DMA 饥饿是否仍主导、实际 DDR/HP 可用余量、音频并发。比较 64-bit AXIS @100 MHz 基线、独立数据时钟 150/200 MHz（理论1.2/1.6 GB/s）、双64-bit HP/数据通道@100 MHz（理论1.6 GB/s），先做最小独立实验。Zynq-7000 HP 最终共享 DDR；128-bit PL 侧不等于 HP0 带宽翻倍，不引用 ZCU104 数字。新时钟/CDC、async FIFO credit/复位、IP 时钟及 AXI/DDR 仲裁、DT/provider、真实持续吞吐、音频掉样、完整约束/PPA 和板级恢复各自验收。若计算/输出/调度仍主导或实际收益不足，标 NOT_NEEDED/DEFERRED 并保留100 MHz，不盲目增宽、加速 M8 或增加 DSP。
+
+## 12. U8：端到端验收与有收益的静态扩展
+
+固定同一模型、权重、量化、PCM、chunk、ORT 线程、CPU/PL 环境；CPU 原图优化分母始终保留，同改图优化 CPU 用于归因，独立 INT64 只用于正确性。对每一候选记录完整 Custom Op（构包、复制、DMA、计算、完成、重排、反量化等同一边界）、完整 Decode、首条、final、RTF、样本积压、实际资源与内存；trace-off 配对为主，trace-on 用于分析。INT32 精确一致；固定的 FP32 规则、logits/全部流式 state、token、partial/final 和样本边界分别核对；不得把更换模型/精度或弱化 CPU 分母当成加速。
+
+先在 OUT/FFN3 获得局部 break-even，再以新 CPU profile 按完整成本和几何利用率选静态白名单。历史两节点仅占 CPU kernel 累计时间1.32%，218 个整数矩阵乘约22.45%（该 trace 的理想 kernel 上界约1.29×，不等于 ASR 墙钟上界）。优先评估同形状新 FFN 节点、规则大 M 的 Conv1 等；Conv1 的实际权重复用、结果流量和旧 Conv1 回退证据必须重新核验，不直接启用。每个新节点完整调用目标比同边界优化 CPU 至少1.25×，且原图系统不能回退；小 M/尾 tile 可留 CPU。全链2×、RTF≤1 保留长期目标，按实测覆盖率重新预算，不承诺仅 GEMM 达到。
+
+| 指标（固定双投影/Decode） | T5 实测 | 第一阶段目标（U1/U2/U3） | 第二阶段目标（U4/U5/U6） |
+|---|---:|---:|---:|
+| M6 有效利用率 | 34.5% | ≥40%（条件：去除启动/间隙等） | ≥65%，进阶80%需证据 |
+| M6 窗口 | 2.138 ms | ≤1.8432 ms | ≤1.1343 ms |
+| 完整 Custom Op | 41.780 ms | ≤10 ms | 低于同边界优化 CPU；原图系统净加速 |
+| TX | 1,278,336 B | 不增加（新协议头单列） | 约0.69 MB |
+| 各路物理成功 IRQ | 48 | ≤8 | ≤4 |
+
+目标为工程预算，非保证或已测数据；若 U1～U3 单独无法达到40%/10 ms，继续按计数器分析，不以失败指标掩盖收益，也不自动切换 INT4。第一阶段可分别验收子任务。最终必须有完整 route WNS/WHS≥0、TNS/THS=0、无未约束功能路径、真实 bitstream/driver/DT/profile 绑定；板测和恢复通过；多轮、多语料同条件配对显示端到端净收益超过测量噪声且无功能回退。原模型 CPU 的净收益是关键发布条件，单核峰值、OOC 综合、单录音或同边界替换结果不能代替。达不到时汇报主导瓶颈和后续 INT8 选择，不恢复 INT4 排程。
+
+## 13. 每项报告与交接
+
+按主计划 §15，在 reports/<主归属task_id>/<YYYYMMDD>-int8-u<编号>-<run_id>/ 保存 summary.md、manifest、原始 profile/计数/测试/综合/route/board、独立 checker、复跑命令与 source/plan/spec/input/deploy hash；HOST_FUNCTIONAL/RTL/SYNTH/ROUTE/BOARD/PERF/QUALITY 各自 PASS/FAIL/NOT_RUN/BLOCKED/N/A。保存互斥周期、重叠计数、有效 MAC、TX/RX 和实际 IRQ 的可核对账本。所有共享协议/规格先冻结后实现；验证者独立，不用被测 packer/旧 RTL 充当唯一 oracle。连续两轮无新增证据或合同歧义交技术裁决；单一集成 owner 管 UAPI/BD/DT/生成表及部署包。Issue #3/#11 继续跟踪恢复和完整调用；#17/#18 属历史提频问题，当前不领取、不关闭。
+
+**第一批领取指令：** 读取本文件、AGENTS 和直接依赖。固定 53c 或明确审阅的后代，完成 U0a 并行 U1/U2，U0b 按板卡能力执行，随后冻结 U3 group 合同并集成。U4～U6 以单因素 A/B 继续；U7 只有测量支持才启动；U8 以同精度完整 ASR 净收益决定发布。不开发 INT4、不提升 M8 主频、不扩大阵列。旧 T3/T5、HAL 优化和回归证据复用，不重做。此版计划只修改文档，没有新增硬件/软件功能或测试通过。
+
+## 证据索引
+
+[E0]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-streaming-profile/summary.md
+[E1]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-streaming-profile/raw/paired-profile-02.json
+[E2]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-board-integration/summary.md
+[E3]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P4-003/20261129-throughput-t5-20261128T235649Z/summary.md
+[E4]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/ps/driver/asr_m6_joint_probe.c
+[E5]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/ps/ort_custom_op/fixed_projection_op.cc
+[E6]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/ps/pl_hal/linux_projection_backend.cc
+[E10]: https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/f31900ec87253cde0116c096d45abaf54305257a/reports/P7-002/20261126-conv1-batch/summary.md
+
+历史版本（非任务领取入口）：[吞吐计划 v1.1](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/bc74c535f90da9f5e925373b85eb7cabe045e1e1/docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md)；旧 INT4 设计与报告留在其固定提交，已撤销执行资格。
