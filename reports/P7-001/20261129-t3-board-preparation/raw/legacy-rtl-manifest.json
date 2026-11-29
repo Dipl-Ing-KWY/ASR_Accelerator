@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "tools": {
+    "iverilog": {
+      "command": [
+        "iverilog",
+        "-V"
+      ],
+      "exit_code": 0,
+      "output": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 2000-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Preprocessor version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 1999-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Parser/Elaborator version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 1998-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\n FLAGS DLL vvp.tgt\nvvp.tgt: Icarus Verilog VVP Code Generator 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 2001-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
+    },
+    "vvp": {
+      "command": [
+        "vvp",
+        "-V"
+      ],
+      "exit_code": 0,
+      "output": "Icarus Verilog runtime version 12.0 (devel) (s20150603-1539-g2693dd32b)\n\nCopyright (c) 2001-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
+    }
+  },
+  "inputs": {
+    "model\\prepared\\20261123-navigator-8x8-reference\\manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "configs\\model_preparation\\navigator_dma_8x8_reference.json": "b57a812b8490c9d95a31e9ef7398dd5f2a1fb3ba55a8e9a0fd324ac852eb1a5e",
+    "model\\prepared\\20261123-navigator-8x8-reference\\out\\schedule.json": "9411f16a2b893158d97107a4073be5f1222c09ece3a33c5a22f141ab9f8c5488",
+    "model\\prepared\\20261123-navigator-8x8-reference\\out\\input_packets.bin": "7faca77e7cb3ae8b83b173efa925e85d5a375dbe58f5931505dff2a9e9763d4a",
+    "model\\prepared\\20261123-navigator-8x8-reference\\out\\output_packets.bin": "74ffbe2058793f58a94945067f27293c6e947b313875cc80114b9fb924e472e8",
+    "model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\schedule.json": "8e5377eada64db053b501c5b234721ad0d02da5e6c8d0bca88478bb506694fd6",
+    "model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\input_packets.bin": "bb4d35d5457fd759fd5bc67f1f30eabadf8876d20dc5d3c5b684157b5b42ee7f",
+    "model\\prepared\\20261123-navigator-8x8-reference\\ffn3\\output_packets.bin": "9a96ab8a4236ac3002c2a1d634aa04033c87155fb4f93a23c6539ca2a31a10a8",
+    "scripts\\model_preparation\\generate_projection_control_profile.py": "70d7f073109ba2223283785149dbe24afa9960292a463277bc53827caac32cc3",
+    "scripts\\model_preparation\\generate_m6_control_profile.py": "cf4d3f89d021bec5b94045bd53021613405fa2babc5d28c66cf641a96f7c0b65",
+    "scripts\\model_preparation\\validate_bundle.py": "e998e059c496c23d4c6b84348c5aa0b0e5046964d9b524836af4f71f3b9b6a39",
+    "configs\\verification\\m6_control_synthetic.json": "5ca9194b32e69e2fbd140ebc377d3fa39ad5098bac44acd79589b44951db2919",
+    "docs\\spec\\implementation\\06_ACCELERATOR_CONTROL_IMPL.md": "71fc6cc797630d4ae0f507a9f1e98fee9da784d78e23454feaed370bcd933933",
+    "docs\\spec\\implementation\\M6_P4_004_PROJECTION_CORE.md": "94262395c258ab921d1df931167ec8c1d789a3984e6e120dcabadfedd2ffde1e",
+    "docs\\spec\\implementation\\M7_8X8_RESULT_TX.md": "5d2bbe4e532b8036b91002d67eaab512a14d6c4c8bbaf581e39988137a3989e0",
+    "docs\\spec\\implementation\\07_DATAFLOW_BUFFER_IMPL.md": "e2afa561dc15b1a6278fd999770ea247174c2c8ee0aca4e72aaf8ff00f275f20",
+    "model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv": "03407234b1ed8da22723826155cc926580309c427a921d61863ec37f649c4936",
+    "pl\\tb\\integration\\tb_navigator_projection_core.sv": "f4c7e29d893789b298761625b1a5f6ec5f28731c9426508abd27a396d93d10e7",
+    "pl\\rtl\\dataflow\\m7_projection_feed.sv": "481f547d3a0989180f4f1781539b769d517294e19a7d450b9f15a8206d158a91",
+    "pl\\rtl\\dataflow\\tile_ram.sv": "f4f7e872e52124438a3609623d7211f0f896c649b30dbe0738aba0fc078838f5",
+    "pl\\rtl\\dataflow\\operand_reader.sv": "fbe1109a2e6ef95576456f49118dc0e5cd381538629d1f59edc5e53d950e571f",
+    "pl\\rtl\\compute\\compute_engine_top.sv": "29f9c6653092decb1af16d7ae3d1d3eb71340f3195951c132ff78aa68b9be672",
+    "pl\\rtl\\compute\\systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl\\rtl\\dataflow\\result_store.sv": "3bf6f9242b5b44805d09de517da7b125601105f8824d72424247678315a1eee4",
+    "pl\\rtl\\dataflow\\axis_tx_packer.sv": "55f316716e0f9a0469adadb23017bb15a009915bfdbe5cf783780c3a4f564aa0",
+    "pl\\rtl\\dataflow\\m7_projection_work.sv": "46fdc5ab051a0e1620f3c5a8b0474b76044822f56af58991c385bea813f72834",
+    "pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl\\rtl\\control\\register_file.sv": "cb681bd8e4aafee7fd17283f6a272784ab999656ffce2910dfef3787583c7d03",
+    "pl\\rtl\\control\\control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+    "pl\\rtl\\control\\work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+    "pl\\rtl\\control\\work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+    "pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "pl\\rtl\\control\\accelerator_control_top.sv": "a2d659282b2ba876bf4b8793686aeeb810692ed719e982ddd322e712d1ca9579",
+    "pl\\rtl\\integration\\navigator_projection_core.sv": "bcecfc619640ca8372e85910ac22b1f087e8446062e05dadbb189f901a61ce15",
+    "pl\\rtl\\integration\\navigator_m6_joint_probe.v": "9150147923f495a36ed9b2ea2f0cbd38b61916a73a0bbbff99ac7c650167f299",
+    "scripts\\verification\\run_m7_projection_feed.py": "8044948d858fd8fcf5c5a713983b9af9f38591f08db9d7b71f087088aebb2417"
+  },
+  "outputs": {
+    "packet.hex": "0c86bc35795520a37fcd54b7cb1006d14394137bac39642dc85ed713ef4390e2",
+    "gold.hex": "5a3c7ae72c60fb5842442c83edb7f37eef087dfe92477f8adab064cdce0c25fb",
+    "simulation.log": "7ea1dfd47740a99657a4d3c501912a9b5f749841ba311883d25654c22e08d152",
+    "control_profile.json": "b1c85f015d7abd6d049e6e61237248f2cb65624d526b2902291a22e841e5771c",
+    "generated/m6_control_params_pkg.sv": "426ea307a29228a1952bc7740a7633de30b4490f07ca9bc1d4d55e76f079d995",
+    "generated/asr_m6_control_generated.h": "48f99812c627043b16fa0195ddaa319a2a30561bd5f0065cb36591f1541661ac",
+    "simulation.vvp": "29f2f412969b34bdc9833d2c3e696dd359a2a353972c478083dfdab97ef0b46b"
+  },
+  "runs": [
+    {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\scripts\\model_preparation\\generate_projection_control_profile.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\control_profile.json"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "D:\\anaconda3\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\scripts\\model_preparation\\generate_m6_control_profile.py",
+        "--profile",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\control_profile.json",
+        "--output-dir",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\generated"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-DTEST_NAVIGATOR_BOARD_BRIDGE",
+        "-s",
+        "tb_navigator_projection_core",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\simulation.vvp",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\generated\\m6_control_params_pkg.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\model\\prepared\\20261123-navigator-8x8-reference\\reference_constants.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\tb\\integration\\tb_navigator_projection_core.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\tile_ram.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\operand_reader.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\result_store.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\axis_tx_packer.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\m7_projection_work.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\axil_frontend.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\control_counters.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\work_validator.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\work_sequencer.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\event_irq.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\accelerator_control_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\integration\\navigator_projection_core.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\integration\\navigator_m6_joint_probe.v"
+      ],
+      "exit_code": 0,
+      "output": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\control\\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\operand_reader.sv:45: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\n"
+    },
+    {
+      "command": [
+        "vvp",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\simulation.vvp",
+        "+packet=D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\packet.hex",
+        "+gold=D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-legacy-regression\\gold.hex"
+      ],
+      "exit_code": 0,
+      "output": "PASS physical base and alias rejection, fixture and GPIO reset readback\nPASS joint real out and ffn3, sequential work and physical byte counts\nPASS joint abort, actual drain, coordinated reset and first work\nPASS joint abort commit suppresses new beat on RAM response edge\nPASS joint malformed packet and invalid schedule selection\nPASS Navigator projection core\nD:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\tb\\integration\\tb_navigator_projection_core.sv:217: $finish called at 177710000 (1ps)\n"
+    }
+  ],
+  "coverage": {
+    "test_ids": [
+      "T-CTRL-01",
+      "T-CTRL-02",
+      "T-CTRL-03",
+      "T-DATA-01",
+      "T-DATA-02",
+      "T-COMPUTE-01",
+      "T-INTEG-01"
+    ],
+    "units": [
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "scenario": "real out and ffn3, AXI-Lite setup and completion IRQ, abort with stalled beat, reset, malformed packet and selection, full AXI address relocation and GPIO local reset"
+  },
+  "limitations": [
+    "Representative real works only",
+    "No PS/BD, DMA, board or physical implementation validation"
+  ]
+}
