@@ -1,0 +1,43 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:55:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/t4_replay/xsim_script.tcl
+# xsim {t4_replay} -testplusarg "packet=packet.hex" -testplusarg "gold=golden.hex" -testplusarg "schedule=works.txt" -testplusarg "work_count=24" -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS T4_WORK id=1 m0=0 n0=0 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=2 m0=0 n0=32 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=3 m0=0 n0=64 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=4 m0=0 n0=96 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=5 m0=0 n0=128 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=6 m0=0 n0=160 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=7 m0=16 n0=0 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=8 m0=16 n0=32 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=9 m0=16 n0=64 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=10 m0=16 n0=96 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=11 m0=16 n0=128 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=12 m0=16 n0=160 extent=16x32 K=2432 tx_bytes=77832 rx_bytes=2048 cycles=11086 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=13 m0=0 n0=0 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=14 m0=0 n0=32 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=15 m0=0 n0=64 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=16 m0=0 n0=96 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=17 m0=0 n0=128 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=18 m0=0 n0=160 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=19 m0=16 n0=0 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=20 m0=16 n0=32 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=21 m0=16 n0=64 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=22 m0=16 n0=96 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=23 m0=16 n0=128 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=24 m0=16 n0=160 extent=16x32 K=640 tx_bytes=20488 rx_bytes=2048 cycles=3918 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_COMPLETE works=24 cycles=180048 tx_bytes=1179840 rx_bytes=49152 src_stall=0 dst_stall=0 stress=0
+$finish called at time : 1800540 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/tb/dataflow/tb_t4_compact_work_replay.sv" Line 117
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:25 . Memory (MB): peak = 223.652 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 18492 KB (Peak: 18492 KB), Simulation CPU Usage: 24015 ms
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 01:56:11 2026...
