@@ -1,5 +1,5 @@
 param([string] $Candidate='build/t5-board-candidate', [string] $ImplementationRun='build/t5-board-candidate-run',
-      [string] $Arm='build/t5-arm-r3', [string] $Vectors='build/t5-full-replay-r3',
+      [string] $Arm='build/t5-arm-r4', [string] $Vectors='build/t5-full-replay-r3',
       [string] $Out='build/t5-navigator-board-pair')
 $ErrorActionPreference='Stop'
 $t3='D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3'

@@ -1,0 +1,10 @@
+uid=0(root) gid=0(root) groups=0(root)
+Linux navigator-linux 6.12.40-xilinx-g31626ef92ff1 #1 SMP PREEMPT Fri Nov  7 15:28:23 UTC 2025 armv7l GNU/Linux
+28f3d269-bbbe-4f99-beb3-35bf7e8f116f
+operating
+asr-mic-live          asr-projection-joint
+lo    sit0
+uio_pdrv_genirq 12288 0 - Live 0xbf000000
+c277465bec4809c829b48137f2590e5d8911c6cd2f034e8729392f793fe77ba9  /tmp/t5-arm-prestage-01.tgz
+f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce  /lib/firmware/asr/asr-navigator-joint-probe.bin
+04aed241621cb9c13f2697ad2a67845859efc59c13c6f109815f77810dc6c712  /lib/firmware/asr/asr-t3-overlap16.bin
