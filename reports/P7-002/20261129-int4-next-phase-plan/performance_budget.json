@@ -1,0 +1,280 @@
+{
+  "schema": "asr.int4.planning_budget.v1",
+  "date": "2026-11-29",
+  "source_commit": "53c3208664c4cd798eaae8079f2c6589ed9feb2d",
+  "evidence_class": "DERIVED_NOT_MEASURED",
+  "assumptions": {
+    "MT": 16,
+    "KT": 64,
+    "activation_bits": 8,
+    "weight_bits": 4,
+    "public_result_bits": 32,
+    "internal_accumulator_bits_candidate": 24,
+    "dsp_rows": 12,
+    "header_bytes_per_work_legacy": 8,
+    "clock_hz_for_stage_conversion": 100000000,
+    "all_example_dimensions_tile_aligned": true,
+    "raw_unique_bytes_exclude_new_headers_padding_guards_and_protocol_metadata": true,
+    "group_rx_excludes_capacity_plus32_and_guards": true
+  },
+  "shapes": {
+    "out": {
+      "M": 32,
+      "K": 2432,
+      "N": 192
+    },
+    "ffn3": {
+      "M": 32,
+      "K": 640,
+      "N": 192
+    },
+    "conv1": {
+      "M": 608,
+      "K": 128,
+      "N": 384
+    }
+  },
+  "formulae": {
+    "works": "ceil(M/16)*ceil(N/NT)",
+    "legacy_compact_tx": "works*(K*(16+NT/2)+8)",
+    "a_panel_reuse_tx": "M*K + (M/16)*K*N/2 + works*8",
+    "raw_unique_input": "M*K+K*N/2",
+    "rx": "M*N*4",
+    "mapped_pair_dsp": "12*NT/2"
+  },
+  "candidates": {
+    "16": {
+      "NT": 16,
+      "mapped_pair_dsp_budget": 96,
+      "lut_product_lanes": 64,
+      "internal_accumulator_logical_bits": 6144,
+      "peak_gmac_s_at100mhz": 25.6,
+      "nodes": {
+        "out": {
+          "works": 24,
+          "macs": 14942208,
+          "per_work_tx": 58376,
+          "per_work_rx": 1024,
+          "legacy_compact_tx": 1401024,
+          "a_reuse_tx": 544960,
+          "raw_unique_input_bytes": 311296,
+          "rx": 24576,
+          "group_internal_works": 4,
+          "group_count": 6,
+          "max_group_tx": 233504,
+          "max_group_rx": 4096
+        },
+        "ffn3": {
+          "works": 24,
+          "macs": 3932160,
+          "per_work_tx": 15368,
+          "per_work_rx": 1024,
+          "legacy_compact_tx": 368832,
+          "a_reuse_tx": 143552,
+          "raw_unique_input_bytes": 81920,
+          "rx": 24576,
+          "group_internal_works": 4,
+          "group_count": 6,
+          "max_group_tx": 61472,
+          "max_group_rx": 4096
+        },
+        "conv1": {
+          "works": 912,
+          "macs": 29884416,
+          "per_work_tx": 3080,
+          "per_work_rx": 1024,
+          "legacy_compact_tx": 2808960,
+          "a_reuse_tx": 1019008,
+          "raw_unique_input_bytes": 102400,
+          "rx": 933888,
+          "group_internal_works": 96,
+          "group_count": 10,
+          "max_group_tx": 295680,
+          "max_group_rx": 98304
+        }
+      },
+      "dual_projection": {
+        "works": 48,
+        "macs": 18874368,
+        "legacy_compact_tx": 1769856,
+        "a_reuse_tx": 688512,
+        "raw_unique_input_bytes": 393216,
+        "rx": 49152,
+        "group_count": 12,
+        "delta_no_reuse_vs_t5_w8_bytes": 491520,
+        "a_reuse_reduction_vs_t5_w8_fraction": 0.46139981976569544
+      },
+      "with_conv1": {
+        "works": 960,
+        "groups": 22
+      }
+    },
+    "32": {
+      "NT": 32,
+      "mapped_pair_dsp_budget": 192,
+      "lut_product_lanes": 128,
+      "internal_accumulator_logical_bits": 12288,
+      "peak_gmac_s_at100mhz": 51.2,
+      "nodes": {
+        "out": {
+          "works": 12,
+          "macs": 14942208,
+          "per_work_tx": 77832,
+          "per_work_rx": 2048,
+          "legacy_compact_tx": 933984,
+          "a_reuse_tx": 544864,
+          "raw_unique_input_bytes": 311296,
+          "rx": 24576,
+          "group_internal_works": 4,
+          "group_count": 3,
+          "max_group_tx": 311328,
+          "max_group_rx": 8192
+        },
+        "ffn3": {
+          "works": 12,
+          "macs": 3932160,
+          "per_work_tx": 20488,
+          "per_work_rx": 2048,
+          "legacy_compact_tx": 245856,
+          "a_reuse_tx": 143456,
+          "raw_unique_input_bytes": 81920,
+          "rx": 24576,
+          "group_internal_works": 4,
+          "group_count": 3,
+          "max_group_tx": 81952,
+          "max_group_rx": 8192
+        },
+        "conv1": {
+          "works": 456,
+          "macs": 29884416,
+          "per_work_tx": 4104,
+          "per_work_rx": 2048,
+          "legacy_compact_tx": 1871424,
+          "a_reuse_tx": 1015360,
+          "raw_unique_input_bytes": 102400,
+          "rx": 933888,
+          "group_internal_works": 48,
+          "group_count": 10,
+          "max_group_tx": 196992,
+          "max_group_rx": 98304
+        }
+      },
+      "dual_projection": {
+        "works": 24,
+        "macs": 18874368,
+        "legacy_compact_tx": 1179840,
+        "a_reuse_tx": 688320,
+        "raw_unique_input_bytes": 393216,
+        "rx": 49152,
+        "group_count": 6,
+        "delta_no_reuse_vs_t5_w8_bytes": -98496,
+        "a_reuse_reduction_vs_t5_w8_fraction": 0.4615500150195254
+      },
+      "with_conv1": {
+        "works": 480,
+        "groups": 16
+      }
+    }
+  },
+  "conv1_stage_quantities": {
+    "result_values": 233472,
+    "scalar_m8_result_cycles": 233472,
+    "axis_output_beats_64": 116736,
+    "scalar_m8_result_ms_at100": 2.33472,
+    "axis_output_ideal_ms_at100": 1.16736,
+    "legacy_packer_approx_ms_at100": 3.50208,
+    "w4_16x32_k_vector_cycles": 58368,
+    "w4_16x32_k_vector_ms_at100": 0.58368,
+    "note": "Per-stage quantities only. No summed job latency; overlap and all other phases require trace."
+  },
+  "arithmetic_bounds": {
+    "w4a8_abs_prefix_max": 8355840,
+    "w4a8_signed24_max": 8388607,
+    "w4a4_u4_centered_abs_prefix_max": 491520,
+    "w4a4_signed20_max": 524287,
+    "external_result_bits": 32,
+    "conditions": [
+      "symmetric signed W4 Zb=0",
+      "cumulative K<=4096",
+      "no internal bias/residual",
+      "all valid input prefix terms within stated bounds"
+    ]
+  },
+  "coverage_illustrations": [
+    {
+      "historical_kernel_fraction": 0.0132,
+      "ideal_kernel_only_ceiling": 1.0133765707336846
+    },
+    {
+      "historical_kernel_fraction": 0.1582,
+      "ideal_kernel_only_ceiling": 1.1879306248515087
+    },
+    {
+      "historical_kernel_fraction": 0.2245,
+      "ideal_kernel_only_ceiling": 1.2894906511927788
+    }
+  ],
+  "global_quantization_scratch": {
+    "elements": 233472,
+    "fp32_bytes": 933888,
+    "fp32_kib": 912,
+    "device_nominal_total_bram_kib": 630,
+    "scope": "Conv1->activation->Conv2 exact whole-tensor DQL candidate; not on-chip allocation approval."
+  },
+  "w4_core_prior_unchanged_source": "f31900ec87253cde0116c096d45abaf54305257a",
+  "historical_pre_t5_diagnostic": {
+    "cpu_decode_s": 26.097,
+    "hybrid16_decode_s": 29.184,
+    "deficit_s": 3.087,
+    "m6_window_s": 0.137,
+    "m6_vanish_deficit_fraction": 0.04437965662455459,
+    "n_decode": 30,
+    "scope": "Historical same-PCM W8 board pair. Counterfactual diagnostic, not an INT4 performance prediction."
+  },
+  "latest_t5_matched_diagnostic": {
+    "source_url": "https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-streaming-profile/raw/paired-profile-02.json",
+    "trace_scope": "same-source pair 02, one paced PCM recording, 30 decodes; nested times",
+    "decode_s": {
+      "cpu": 26.094596,
+      "t3": 28.304014,
+      "t5": 27.234301
+    },
+    "custom_op_s": {
+      "t3": 2.24417619,
+      "t5": 1.253411407
+    },
+    "m6_cycles": 6415226,
+    "m6_s": 0.06415226,
+    "cpu_gap_s": 1.1397049999999993,
+    "gap_ms_per_decode": 37.990166666666646,
+    "m6_vanish_fraction_of_gap": 0.05628847815882184,
+    "conditional_break_even_full_two_op_s": 0.11370640700000068,
+    "conditional_break_even_ms_per_decode": 3.790213566666689,
+    "note": "Hold non-CustomOp time invariant only for diagnostic. Not native CPU op measurement or predicted speed."
+  },
+  "w8_t5_incumbent": {
+    "tx_per_decode": 1278336,
+    "rx_per_decode": 49152,
+    "works_per_decode": 48,
+    "fill_per_decode": 4,
+    "hit_per_decode": 44,
+    "clock_hz": 100000000,
+    "btt_bits": 17,
+    "full_system_route": {
+      "WNS_ns": 0.077,
+      "WHS_ns": 0.02,
+      "LUT": 15130,
+      "FF": 11027,
+      "RAMB36": 20,
+      "RAMB18": 4,
+      "DSP": 192
+    },
+    "source_url": "https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-board-integration/summary.md"
+  },
+  "with_a_reuse_four_work_cold_out_group": {
+    "W4_16x16_tx": 116768,
+    "W4_16x32_tx": 194592,
+    "BTT17_max": 131071,
+    "scope": "FILL plus 3 HIT, legacy 8-byte per-work parameter; new group metadata separately"
+  }
+}

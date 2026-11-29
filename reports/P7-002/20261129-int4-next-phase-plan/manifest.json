@@ -1,0 +1,71 @@
+{
+  "schema": "asr.int4_next_phase_plan.release.v1",
+  "date": "2026-11-29",
+  "timezone": "Europe/Berlin",
+  "documentation_only": true,
+  "deployable": false,
+  "main_parent": "991af3d7bc8865ea46f7a1d227a4ef09f8a557be",
+  "implementation_reviewed": "53c3208664c4cd798eaae8079f2c6589ed9feb2d",
+  "implementation_branch": "codex/throughput-t5-20261128T235649Z",
+  "previous_w4_core_anchor": "f31900ec87253cde0116c096d45abaf54305257a",
+  "plan_path": "docs/ACCELERATOR_INT4_NEXT_PHASE_PLAN.md",
+  "review": {
+    "architecture": {
+      "role": "asr_architecture",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "status": "PASS",
+      "scope": "INT4 design, latest 53c delta, budgets, quality, grouping, global dynamic quantization"
+    },
+    "technical": {
+      "role": "asr_technical_review",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "status": "PASS",
+      "scope": "Current RTL/PS, FP64 quantization, width/sign, TKEEP, cache retirement, DMA ownership/start sequence and latest baseline"
+    }
+  },
+  "validation": {
+    "relative_file_paths_checked": 294,
+    "immutable_source_links_checked": 35,
+    "unique_immutable_source_links": 31,
+    "reference_labels_checked": 31,
+    "balanced_fences": "PASS",
+    "bash_syntax_only": [
+      {
+        "file": "docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md",
+        "syntax_exit": 0,
+        "executed": false
+      }
+    ],
+    "budget_recalculation": "PASS",
+    "missing_paths": 0,
+    "scope": "Markdown file targets and pinned repository tree paths; external webpage anchors/rendering not exhaustively tested."
+  },
+  "new_implementation_gates": {
+    "HOST_FUNCTIONAL": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "SYNTH": "NOT_RUN",
+    "ROUTE": "NOT_RUN",
+    "BOARD": "NOT_RUN",
+    "PERF": "NOT_RUN",
+    "QUALITY": "NOT_RUN"
+  },
+  "preserved_prior_evidence": [
+    "T0a host oracle",
+    "T3 W8 overlap host/RTL/synth and board comparator",
+    "T5 W8 cache and R2 complete-route evidence",
+    "T5 same-source streaming pair 02",
+    "T5 M5/HAL hot-path optimization"
+  ],
+  "artifact_sha256": {
+    "README.md": "9f47d3a23aea490c8d39a22ef0d767cb5f4e6f94e8500fefd11d4002026c1fb6",
+    "docs/ACCELERATOR_INT4_NEXT_PHASE_PLAN.md": "242df890d6a902a82879036d6c2b8f435944b997fe20a222582bdff6b242d9a4",
+    "docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md": "7d76e962b20bdb3f0170849f92bf40685ee0ca28ea3a92b8d292e1633a37b916",
+    "docs/AGENT_DEVELOPMENT_PLAN.md": "e68329eaa40b6c4e4b02456d2e95320b163ebf4516b66fda224544be20a53283",
+    "docs/PROJECT_STRUCTURE.md": "24c9ed50d1ff5b1c6feb701b9ec47cfeb6878e1850e32395b53a157bd7bb1600",
+    "reports/P7-002/20261129-int4-next-phase-plan/performance_budget.json": "a56f761f94b043700b25a418b75a4f5050dc749ac6aae9d9f501b5b2481091e7",
+    "reports/P7-002/20261129-int4-next-phase-plan/summary.md": "deb4172eb1f7051b224750c363cfc2136fb44956fd5cb2c79e1e96af4e2d862d"
+  },
+  "manifest_self_hash_excluded": true
+}

@@ -1,6 +1,6 @@
 # ASR Accelerator — Agent Development Plan
 
-**Version:** 1.18  
+**Version:** 1.19  
 **Date:** 2026-11-29  
 **Status:** M1 ES8388 到 PL 短样本板测通过，M2 本机验证，M3 双投影 PC CPU Reference 通过，M4 最小 Custom Op 与 ARM32 CPU_ONLY 探索性基线完成，M8 4×4 合成原型板测通过  
 **Target:** 领航者 XC7Z020 / 1 GB DDR3 / ES8388 / Zipformer Small CTC INT8 / ARM32 Linux  
@@ -11,7 +11,7 @@
 
 2026-11-27 增量：[中文 TTS 开发计划](TTS_DEVELOPMENT_PLAN.md) 为 P9 的任务权威入口；M9 模式扩展、M10 合成和 M11 播放按固定 ASR、互斥推理、有限窗口和 M5 DMA 所有权实施。当前只交付 Spec / 计划，P9 实现与板测均未开始，既有 ASR 任务与 Gate 状态保持各自证据。
 
-2026-11-29 增量：[加速核心吞吐优化执行计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 为本轮 P4/P7 优化任务入口。T0a 冻结主机基线后，可并行执行 T1 M8 控制局部化与 T3 M7 双缓冲；T0b 板测基线另行验收。计划与实现分支分别绑定，历史与新测证据分开，详见 §26。
+2026-11-29 最新增量：[INT4 加速核下一阶段计划](ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) 为当前 P4/P7 优化入口。I0 冻结后并行推进 I1 W4 数值/紧凑产物与 I2 W4A8 16×16/16×32 微架构，随后按共享文件归属整合 I3/I4 数据通路与固定组执行。W8 为对照，W4A4 单独验收；完整 ASR 与原图优化 CPU 的净收益是系统目标。前一轮吞吐细项保留于 §26，当前排程与新增任务见 §27。
 
 ## 1. 当前基线与计划范围
 
@@ -566,7 +566,7 @@ Review Rounds / Usage (when visible) / Escaped Findings:
 
 ## 17. 当前下一任务与排期方式
 
-**2026-11-29 吞吐优化工作流：** 用户本轮要求优化加速核心，优先按 [执行计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 完成 T0a，随后并行 T1/T3。T0b 及 T8 的板级门按硬件可用性推进。本节其余条目保留各原任务的历史状态和依赖，不把旧 main 的 RTL 当作 f319 高频候选。
+**2026-11-29 当前优化工作流：** 按用户最新 INT4 方向执行 [I0～I7 计划](ACCELERATOR_INT4_NEXT_PHASE_PLAN.md)，先固定计划/源码/判据，再并行 I1/I2。I3/I4 的包界、控制、缓存、输出与 DMA 由明确 owner 串行整合；缺板只阻塞对应实板门。前一轮 T0～T8 按新计划映射复用。本节其他条目保留其历史证据，不把 main 的计划提交当作最新 RTL。
 
 按 PS 推理优先级，先交付了文件和 stdin 流式推理。两种模式能在 EOF 前发布非空 partial，正常结束与锁定语音基线一致。领航者实板的 CPU_ONLY 管道重放已通过，接入 M2 的真实采集输出和验证板端实时性仍待完成。[流式推理验收](../reports/P6-001/20261125-m4-stdin-streaming/summary.md) · [领航者实板重放](../reports/P6-001/20261125-m4-stdin-navigator-b1/summary.md)
 
@@ -696,7 +696,7 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 
 ## 26. 加速核心吞吐优化（2026-11-29）
 
-任务权威入口为 [加速核心吞吐优化执行计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md)，分析依据为 [微架构与 RTL 评估](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)。本轮承接 P4-001/P4-003/P4-004 与 P7-001/P7-002，保留现有模块边界和 M5 DMA 所有权。
+本节保留前一轮 [吞吐优化计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 的技术工作项及 [微架构与 RTL 评估](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)。用户随后明确 INT4 为主线，当前权威排程已转至 §27；不删除既有任务或其验证条件。继续承接 P4-001/P4-003/P4-004 与 P7-001/P7-002，并保留 M5 DMA 所有权。
 
 - T0a/T0b：分别冻结主机判据与同条件板级基线；缺板不阻塞已满足主机前置的任务。
 - T1/T2：M8 控制局部化与 W4 内部24位累加；功能、故障边沿、参数范围及实际route分别验收。
@@ -704,4 +704,19 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 - T6/T7：固定work组执行与结果输出流水；保持整job成功后才向HAL/ORT发布。
 - T8：完整实现和实板配对，分列时序、整数正确性、W4质量和端到端收益。
 
-当前仅完成计划发布及静态文档评审；各优化任务 NOT_STARTED，新增综合、布线、板测与性能均 NOT_RUN。后续依据具体任务报告更新状态，不以历史证据升级新源码。Issue #17/#18 继续跟踪提频问题，M5 恢复和完整路径风险关联 #3/#11；本轮文档发布不关闭这些问题。
+上一计划发布后的 53c 分支已完成 T0a、T3/T5 和对应系统/板测增量，详见新 INT4 计划的证据表。剩余旧 T 项及本轮新增 INT4 任务按各自报告验收，不把既有 W8 通过项当作 W4 PASS。Issue #17/#18 继续跟踪提频问题，M5 恢复和完整路径风险关联 #3/#11；本轮文档发布不关闭这些问题。
+
+## 27. INT4 加速核与端侧净收益（2026-11-29）
+
+任务、数值/包界方案、文件归属、配对口径和验收以 [ACCELERATOR_INT4_NEXT_PHASE_PLAN](ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) 为准。本轮把 W4A8 作为主线，比较 16×16 的资源压力与 16×32 的吞吐，优先完成真正的 nibble 产物/存储/传输、固定组执行和可测的完整调用收益。W4A4 与高频配置各自设置精度/时序门，不作为 W4A8 开工前置。
+
+| 任务 | 主要交付 | 初始状态 |
+|---|---|---|
+| I0/I1 | 版本、完整 CPU/PL 配对、W4 量化/packed 产物与质量门 | NOT_STARTED |
+| I2 | 16×16/16×32 W4A8，24/32 bit 内部累加与控制局部化 | NOT_STARTED |
+| I3/I4 | 紧凑 M7、A/B 复用、结果流水、有界组执行及整 job 发布 | NOT_STARTED |
+| I5 | 完整算子 break-even、静态收益白名单与原图 CPU 净收益 | NOT_STARTED |
+| I6 | 有证据后进入子图融合或 W4A4 的独立候选 | NOT_STARTED / CONDITIONAL |
+| I7 | 整机 route、board、quality、perf、资源及部署身份验收 | NOT_STARTED |
+
+本次仅重新评估最新 53c T5 系统与内容未变的 f319 W4 核并发布计划；没有新增 RTL/驱动实现、综合、布线或板测。主分支和实现分支的身份分别固定。已完成的 T0a/T3/T5、M5/HAL 热路径和 M8 流水优化不重复安排，已有报告不自动升级新候选状态。独立评审、计算与链接检查见 [设计发布记录](../reports/P7-002/20261129-int4-next-phase-plan/summary.md)。
