@@ -17,6 +17,8 @@ For a 4x4 systolic array, the specification sets the due contribution edge at ac
 
 ## Results
 
+**Scope note:** this bench instantiates `WEIGHT_MODE=0` on a 4×4 array. Its PASS is W8 generic-array regression evidence only; it does not validate the W4 candidate, W4 bank architecture, or W4-specific latency. The separate W4 evidence is in [focused-w4/report.md](../focused-w4/report.md).
+
 | Verification class | Status | Evidence |
 |---|---|---|
 | Focused RTL simulation | PASS | K=1, 63, 64, and K=65 across 64+1 slices; all 96 normal result elements matched the independent oracle. Cancellation and malformed-MAC due-edge all-PE checks passed. |
