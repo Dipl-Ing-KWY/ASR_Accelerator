@@ -1,0 +1,545 @@
+{
+  "timing_scope": "M6 START trace to kernel IRQ/completions; no hardware cycle conversion",
+  "results": {
+    "serial-out": {
+      "work_count": 24,
+      "samples": [
+        {
+          "tag": 1,
+          "start_to_pl_irq_ns": 329250,
+          "start_to_all_completions_ns": 434034
+        },
+        {
+          "tag": 2,
+          "start_to_pl_irq_ns": 356418,
+          "start_to_all_completions_ns": 436974
+        },
+        {
+          "tag": 3,
+          "start_to_pl_irq_ns": 356448,
+          "start_to_all_completions_ns": 434994
+        },
+        {
+          "tag": 4,
+          "start_to_pl_irq_ns": 356766,
+          "start_to_all_completions_ns": 436008
+        },
+        {
+          "tag": 5,
+          "start_to_pl_irq_ns": 354888,
+          "start_to_all_completions_ns": 432768
+        },
+        {
+          "tag": 6,
+          "start_to_pl_irq_ns": 353334,
+          "start_to_all_completions_ns": 431382
+        },
+        {
+          "tag": 7,
+          "start_to_pl_irq_ns": 358914,
+          "start_to_all_completions_ns": 436884
+        },
+        {
+          "tag": 8,
+          "start_to_pl_irq_ns": 355134,
+          "start_to_all_completions_ns": 431382
+        },
+        {
+          "tag": 9,
+          "start_to_pl_irq_ns": 354450,
+          "start_to_all_completions_ns": 429738
+        },
+        {
+          "tag": 10,
+          "start_to_pl_irq_ns": 353454,
+          "start_to_all_completions_ns": 431646
+        },
+        {
+          "tag": 11,
+          "start_to_pl_irq_ns": 355698,
+          "start_to_all_completions_ns": 433074
+        },
+        {
+          "tag": 12,
+          "start_to_pl_irq_ns": 355254,
+          "start_to_all_completions_ns": 430746
+        },
+        {
+          "tag": 13,
+          "start_to_pl_irq_ns": 355884,
+          "start_to_all_completions_ns": 432126
+        },
+        {
+          "tag": 14,
+          "start_to_pl_irq_ns": 356634,
+          "start_to_all_completions_ns": 433404
+        },
+        {
+          "tag": 15,
+          "start_to_pl_irq_ns": 397272,
+          "start_to_all_completions_ns": 486444
+        },
+        {
+          "tag": 16,
+          "start_to_pl_irq_ns": 355998,
+          "start_to_all_completions_ns": 434382
+        },
+        {
+          "tag": 17,
+          "start_to_pl_irq_ns": 356874,
+          "start_to_all_completions_ns": 432396
+        },
+        {
+          "tag": 18,
+          "start_to_pl_irq_ns": 353520,
+          "start_to_all_completions_ns": 429570
+        },
+        {
+          "tag": 19,
+          "start_to_pl_irq_ns": 355638,
+          "start_to_all_completions_ns": 432666
+        },
+        {
+          "tag": 20,
+          "start_to_pl_irq_ns": 356442,
+          "start_to_all_completions_ns": 433626
+        },
+        {
+          "tag": 21,
+          "start_to_pl_irq_ns": 355422,
+          "start_to_all_completions_ns": 431376
+        },
+        {
+          "tag": 22,
+          "start_to_pl_irq_ns": 354594,
+          "start_to_all_completions_ns": 430848
+        },
+        {
+          "tag": 23,
+          "start_to_pl_irq_ns": 356748,
+          "start_to_all_completions_ns": 431418
+        },
+        {
+          "tag": 24,
+          "start_to_pl_irq_ns": 354300,
+          "start_to_all_completions_ns": 429006
+        }
+      ],
+      "metrics": {
+        "start_to_pl_irq_ns": {
+          "sum_ns": 8549334,
+          "median_ns": 355668.0
+        },
+        "start_to_all_completions_ns": {
+          "sum_ns": 10436892,
+          "median_ns": 432531.0
+        }
+      }
+    },
+    "serial-ffn3": {
+      "work_count": 24,
+      "samples": [
+        {
+          "tag": 1,
+          "start_to_pl_irq_ns": 134130,
+          "start_to_all_completions_ns": 245028
+        },
+        {
+          "tag": 2,
+          "start_to_pl_irq_ns": 155838,
+          "start_to_all_completions_ns": 231750
+        },
+        {
+          "tag": 3,
+          "start_to_pl_irq_ns": 154194,
+          "start_to_all_completions_ns": 226950
+        },
+        {
+          "tag": 4,
+          "start_to_pl_irq_ns": 155196,
+          "start_to_all_completions_ns": 229098
+        },
+        {
+          "tag": 5,
+          "start_to_pl_irq_ns": 154050,
+          "start_to_all_completions_ns": 227298
+        },
+        {
+          "tag": 6,
+          "start_to_pl_irq_ns": 153858,
+          "start_to_all_completions_ns": 227040
+        },
+        {
+          "tag": 7,
+          "start_to_pl_irq_ns": 155664,
+          "start_to_all_completions_ns": 228570
+        },
+        {
+          "tag": 8,
+          "start_to_pl_irq_ns": 156474,
+          "start_to_all_completions_ns": 230196
+        },
+        {
+          "tag": 9,
+          "start_to_pl_irq_ns": 155532,
+          "start_to_all_completions_ns": 230484
+        },
+        {
+          "tag": 10,
+          "start_to_pl_irq_ns": 155874,
+          "start_to_all_completions_ns": 229776
+        },
+        {
+          "tag": 11,
+          "start_to_pl_irq_ns": 156048,
+          "start_to_all_completions_ns": 229554
+        },
+        {
+          "tag": 12,
+          "start_to_pl_irq_ns": 154470,
+          "start_to_all_completions_ns": 226752
+        },
+        {
+          "tag": 13,
+          "start_to_pl_irq_ns": 157872,
+          "start_to_all_completions_ns": 231354
+        },
+        {
+          "tag": 14,
+          "start_to_pl_irq_ns": 156222,
+          "start_to_all_completions_ns": 229830
+        },
+        {
+          "tag": 15,
+          "start_to_pl_irq_ns": 156840,
+          "start_to_all_completions_ns": 230154
+        },
+        {
+          "tag": 16,
+          "start_to_pl_irq_ns": 155568,
+          "start_to_all_completions_ns": 228654
+        },
+        {
+          "tag": 17,
+          "start_to_pl_irq_ns": 155844,
+          "start_to_all_completions_ns": 230376
+        },
+        {
+          "tag": 18,
+          "start_to_pl_irq_ns": 156774,
+          "start_to_all_completions_ns": 228984
+        },
+        {
+          "tag": 19,
+          "start_to_pl_irq_ns": 155436,
+          "start_to_all_completions_ns": 228492
+        },
+        {
+          "tag": 20,
+          "start_to_pl_irq_ns": 155766,
+          "start_to_all_completions_ns": 228774
+        },
+        {
+          "tag": 21,
+          "start_to_pl_irq_ns": 138654,
+          "start_to_all_completions_ns": 217878
+        },
+        {
+          "tag": 22,
+          "start_to_pl_irq_ns": 155094,
+          "start_to_all_completions_ns": 228354
+        },
+        {
+          "tag": 23,
+          "start_to_pl_irq_ns": 156306,
+          "start_to_all_completions_ns": 230580
+        },
+        {
+          "tag": 24,
+          "start_to_pl_irq_ns": 155376,
+          "start_to_all_completions_ns": 228396
+        }
+      ],
+      "metrics": {
+        "start_to_pl_irq_ns": {
+          "sum_ns": 3697080,
+          "median_ns": 155616.0
+        },
+        "start_to_all_completions_ns": {
+          "sum_ns": 5504322,
+          "median_ns": 229041.0
+        }
+      }
+    },
+    "overlap-out": {
+      "work_count": 24,
+      "samples": [
+        {
+          "tag": 1,
+          "start_to_pl_irq_ns": 262644,
+          "start_to_all_completions_ns": 354474
+        },
+        {
+          "tag": 2,
+          "start_to_pl_irq_ns": 288048,
+          "start_to_all_completions_ns": 348552
+        },
+        {
+          "tag": 3,
+          "start_to_pl_irq_ns": 287148,
+          "start_to_all_completions_ns": 346656
+        },
+        {
+          "tag": 4,
+          "start_to_pl_irq_ns": 288024,
+          "start_to_all_completions_ns": 393678
+        },
+        {
+          "tag": 5,
+          "start_to_pl_irq_ns": 288270,
+          "start_to_all_completions_ns": 389472
+        },
+        {
+          "tag": 6,
+          "start_to_pl_irq_ns": 288630,
+          "start_to_all_completions_ns": 391434
+        },
+        {
+          "tag": 7,
+          "start_to_pl_irq_ns": 288144,
+          "start_to_all_completions_ns": 348366
+        },
+        {
+          "tag": 8,
+          "start_to_pl_irq_ns": 287802,
+          "start_to_all_completions_ns": 389088
+        },
+        {
+          "tag": 9,
+          "start_to_pl_irq_ns": 286614,
+          "start_to_all_completions_ns": 388140
+        },
+        {
+          "tag": 10,
+          "start_to_pl_irq_ns": 260094,
+          "start_to_all_completions_ns": 399048
+        },
+        {
+          "tag": 11,
+          "start_to_pl_irq_ns": 259356,
+          "start_to_all_completions_ns": 393750
+        },
+        {
+          "tag": 12,
+          "start_to_pl_irq_ns": 288078,
+          "start_to_all_completions_ns": 395292
+        },
+        {
+          "tag": 13,
+          "start_to_pl_irq_ns": 289698,
+          "start_to_all_completions_ns": 393066
+        },
+        {
+          "tag": 14,
+          "start_to_pl_irq_ns": 288846,
+          "start_to_all_completions_ns": 390816
+        },
+        {
+          "tag": 15,
+          "start_to_pl_irq_ns": 287952,
+          "start_to_all_completions_ns": 391920
+        },
+        {
+          "tag": 16,
+          "start_to_pl_irq_ns": 288582,
+          "start_to_all_completions_ns": 390954
+        },
+        {
+          "tag": 17,
+          "start_to_pl_irq_ns": 259878,
+          "start_to_all_completions_ns": 395586
+        },
+        {
+          "tag": 18,
+          "start_to_pl_irq_ns": 259932,
+          "start_to_all_completions_ns": 394992
+        },
+        {
+          "tag": 19,
+          "start_to_pl_irq_ns": 287016,
+          "start_to_all_completions_ns": 392286
+        },
+        {
+          "tag": 20,
+          "start_to_pl_irq_ns": 260040,
+          "start_to_all_completions_ns": 396510
+        },
+        {
+          "tag": 21,
+          "start_to_pl_irq_ns": 288300,
+          "start_to_all_completions_ns": 392412
+        },
+        {
+          "tag": 22,
+          "start_to_pl_irq_ns": 261798,
+          "start_to_all_completions_ns": 398880
+        },
+        {
+          "tag": 23,
+          "start_to_pl_irq_ns": 260436,
+          "start_to_all_completions_ns": 397722
+        },
+        {
+          "tag": 24,
+          "start_to_pl_irq_ns": 289326,
+          "start_to_all_completions_ns": 392352
+        }
+      ],
+      "metrics": {
+        "start_to_pl_irq_ns": {
+          "sum_ns": 6694656,
+          "median_ns": 287877.0
+        },
+        "start_to_all_completions_ns": {
+          "sum_ns": 9265446,
+          "median_ns": 392319.0
+        }
+      }
+    },
+    "overlap-ffn3": {
+      "work_count": 24,
+      "samples": [
+        {
+          "tag": 1,
+          "start_to_pl_irq_ns": 117258,
+          "start_to_all_completions_ns": 209292
+        },
+        {
+          "tag": 2,
+          "start_to_pl_irq_ns": 142518,
+          "start_to_all_completions_ns": 249090
+        },
+        {
+          "tag": 3,
+          "start_to_pl_irq_ns": 142686,
+          "start_to_all_completions_ns": 199608
+        },
+        {
+          "tag": 4,
+          "start_to_pl_irq_ns": 142080,
+          "start_to_all_completions_ns": 198594
+        },
+        {
+          "tag": 5,
+          "start_to_pl_irq_ns": 140916,
+          "start_to_all_completions_ns": 197442
+        },
+        {
+          "tag": 6,
+          "start_to_pl_irq_ns": 141786,
+          "start_to_all_completions_ns": 244710
+        },
+        {
+          "tag": 7,
+          "start_to_pl_irq_ns": 141480,
+          "start_to_all_completions_ns": 198312
+        },
+        {
+          "tag": 8,
+          "start_to_pl_irq_ns": 139104,
+          "start_to_all_completions_ns": 237516
+        },
+        {
+          "tag": 9,
+          "start_to_pl_irq_ns": 141672,
+          "start_to_all_completions_ns": 240162
+        },
+        {
+          "tag": 10,
+          "start_to_pl_irq_ns": 142386,
+          "start_to_all_completions_ns": 242352
+        },
+        {
+          "tag": 11,
+          "start_to_pl_irq_ns": 145614,
+          "start_to_all_completions_ns": 244674
+        },
+        {
+          "tag": 12,
+          "start_to_pl_irq_ns": 140736,
+          "start_to_all_completions_ns": 239382
+        },
+        {
+          "tag": 13,
+          "start_to_pl_irq_ns": 143196,
+          "start_to_all_completions_ns": 241008
+        },
+        {
+          "tag": 14,
+          "start_to_pl_irq_ns": 144600,
+          "start_to_all_completions_ns": 200130
+        },
+        {
+          "tag": 15,
+          "start_to_pl_irq_ns": 142404,
+          "start_to_all_completions_ns": 199164
+        },
+        {
+          "tag": 16,
+          "start_to_pl_irq_ns": 141636,
+          "start_to_all_completions_ns": 241176
+        },
+        {
+          "tag": 17,
+          "start_to_pl_irq_ns": 141858,
+          "start_to_all_completions_ns": 239688
+        },
+        {
+          "tag": 18,
+          "start_to_pl_irq_ns": 142656,
+          "start_to_all_completions_ns": 243666
+        },
+        {
+          "tag": 19,
+          "start_to_pl_irq_ns": 144012,
+          "start_to_all_completions_ns": 240816
+        },
+        {
+          "tag": 20,
+          "start_to_pl_irq_ns": 143934,
+          "start_to_all_completions_ns": 243276
+        },
+        {
+          "tag": 21,
+          "start_to_pl_irq_ns": 141666,
+          "start_to_all_completions_ns": 239634
+        },
+        {
+          "tag": 22,
+          "start_to_pl_irq_ns": 142650,
+          "start_to_all_completions_ns": 242940
+        },
+        {
+          "tag": 23,
+          "start_to_pl_irq_ns": 143748,
+          "start_to_all_completions_ns": 240690
+        },
+        {
+          "tag": 24,
+          "start_to_pl_irq_ns": 143136,
+          "start_to_all_completions_ns": 242298
+        }
+      ],
+      "metrics": {
+        "start_to_pl_irq_ns": {
+          "sum_ns": 3393732,
+          "median_ns": 142395.0
+        },
+        "start_to_all_completions_ns": {
+          "sum_ns": 5515620,
+          "median_ns": 240426.0
+        }
+      }
+    }
+  }
+}

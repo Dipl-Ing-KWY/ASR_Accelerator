@@ -1,0 +1,9 @@
+ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=24 block=2 shape=1 work=23 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=23 block=2 shape=1 work_id=23 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 STOP tx_cr=00010002 tx_sr=00000001 rx_cr=00017002 rx_sr=00000001 terminate_tx=0 terminate_rx=0
+ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 RESET before=f6001000 asserted=f6001001 released=f6001000
+ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 RESET_STATE ip=4d365359 abi=80000001 build=f6000010 config=f6000310 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+ASR_P6_002_FULL_REPLAY T3_serial_ffn3 AGGREGATE projection=ffn3 works=24 bytes=24576 sha256=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb golden_sha256=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb golden=1 pass=1
+ASR_P6_002_FULL_REPLAY T3_serial_ffn3 FINAL_STOP projection=ffn3 works=24 mm2s_halted=1 s2mm_halted=1 callbacks_drained=1 irq_drained=1 m6_reset=1 buffers_freed=1 channels_released=1 firmware_released=1 pass=1
+ASR_P6_002_FULL_REPLAY T3_serial_ffn3 PASS
+PASS: ffn3 safe unload

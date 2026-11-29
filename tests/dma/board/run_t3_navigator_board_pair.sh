@@ -1,8 +1,9 @@
 #!/bin/sh
 # Apply only with exclusive ownership of the Navigator and its live PL.
 set -eu
-if [ "$#" != 2 ] || [ "$2" != --run-t3-board-pair ]; then
-    echo "usage: $0 /tmp/NEW_EVIDENCE_DIRECTORY --run-t3-board-pair" >&2
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ] || [ "$2" != --run-t3-board-pair ] ||
+   { [ "$#" = 3 ] && [ "$3" != --bootstrap-idle-joint ]; }; then
+    echo "usage: $0 /tmp/NEW_EVIDENCE_DIRECTORY --run-t3-board-pair [--bootstrap-idle-joint]" >&2
     exit 2
 fi
 out=$1
@@ -45,7 +46,8 @@ verify() {
     grep -qx operating "$mgr/state" &&
     grep -qx applied "$projection/status" &&
     test "$(basename "$(readlink "$dma/driver")")" = xilinx-vdma &&
-    test "$(od -An -tx1 "$dma/of_node/xlnx,sg-length-width" | tr -d ' \n')" = "$1"
+    od -b "$dma/of_node/xlnx,sg-length-width" |
+        awk -v width="$1" 'NR==1 {ok=(NF==5 && $2=="000" && $3=="000" && $4=="000" && $5==width)} END {exit !ok}'
 }
 switch() {
     unowned || return 1
@@ -57,7 +59,7 @@ switch() {
     cat "$2" > "$projection/dtbo" && verify "$3"
 }
 restore() {
-    switch "$original" joint.dtbo 00000010 && mkdir "$audio" &&
+    switch "$original" joint.dtbo 020 && mkdir "$audio" &&
     cat mic.dtbo > "$audio/dtbo" && grep -qx applied "$audio/status" && unowned
 }
 finish() {
@@ -82,12 +84,24 @@ install_verified() {
     fi
 }
 unowned
-verify 00000010
-grep -qx applied "$audio/status"
-cmp -s "$original" "$fw/$original"
 test "$(modinfo -F vermagic asr_projection_full_replay.ko | cut -d ' ' -f1)" = "$(uname -r)"
-mkdir "$out"
-record initial
+if [ "$#" = 3 ]; then
+    grep -qx unknown "$mgr/state"
+    test ! -d "$audio" && test ! -d "$projection"
+    test ! -e "$dma" && test ! -e /sys/bus/platform/devices/40410000.dma
+    mkdir "$out"
+    record initial
+    mkdir -p "$fw"
+    install_verified "$original" "$original"
+    restore
+    record bootstrapped
+else
+    verify 020
+    grep -qx applied "$audio/status"
+    cmp -s "$original" "$fw/$original"
+    mkdir "$out"
+    record initial
+fi
 install_verified serial16.bin asr-t3-serial16.bin
 install_verified overlap16.bin asr-t3-overlap16.bin
 install_verified "$vectors" "$vectors"
@@ -98,7 +112,7 @@ trap 'exit 143' TERM
 changed=1
 for mode in serial overlap; do
     image=asr-t3-${mode}16.bin
-    switch "$image" array16.dtbo 00000011
+    switch "$image" array16.dtbo 021
     sha256sum "$fw/$image" > "$out/$mode.image.sha256"
     record "$mode-before"
     for projection_name in out ffn3; do
