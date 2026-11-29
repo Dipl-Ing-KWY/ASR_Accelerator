@@ -98,10 +98,10 @@ def emit(bundle, oracle, out):
                      f"static const struct asr_full_replay_record asr_p4_full_{name}_records[] = {{"])
         defs.extend("    {"+", ".join(f"{v}u" for v in row)+"}," for row in work_rows)
         defs.append("};")
-    (out/"asr_projection_full_replay_vectors_generated.h").write_text("\n".join(defs)+"\n",encoding="ascii")
+    (out/"asr_projection_full_replay_vectors_generated.h").write_text("\n".join(defs)+"\n",encoding="ascii",newline="\n")
     data={"firmware":fw,"sha256":sha(image),"bytes":len(image),"aggregate":aggregate_meta,
           "tx_bytes":len(tx_stream),"rx_bytes":len(rx_stream),"control_sha256":sha(control_bytes)}
-    (out/"projection_full_replay_vectors.json").write_text(json.dumps(data,indent=2)+"\n")
+    (out/"projection_full_replay_vectors.json").write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8",newline="\n")
     print(json.dumps(data))
 
 
