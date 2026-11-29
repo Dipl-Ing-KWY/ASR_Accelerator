@@ -1,0 +1,59 @@
+{
+  "exit": {
+    "elaborate": 0,
+    "compile": 0,
+    "simulate": 0
+  },
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\build\\throughput-t1-focus-dsp12",
+  "sha": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "4F3E748D90EC5067AA79E3A388C61A9FF54838DC89B30D80F3C3F7A8A7028326",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\tb\\compute\\tb_m8_t1_w4_bank.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "85FFFF3DA435B495911CF40B234939F9725B4E6C84545EB296C28726D8B782B3",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\build\\throughput-t1-focus-dsp12\\tb_w4_dsp12.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\systolic_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "515941F22E0CD0F6ABE9089985420DBD05E91EFACFCACC30DC6E8BFDECD77F47",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "689586091E4BBB5FBDA13D21F5BCC895A10A70806FF6F78F6CA016767B0C905F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\compute_engine_top.sv"
+    }
+  ],
+  "commands": [
+    "xvlog",
+    "-sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1/pl/rtl/compute/systolic_array.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1/pl/rtl/compute/m8_w4_broadcast_array.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1/pl/rtl/compute/compute_engine_top.sv",
+    [
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\build\\throughput-t1-focus-dsp12\\tb_w4_dsp12.sv"
+    ],
+    [
+      "xelab",
+      "tb_m8_t1_w4_bank",
+      "-s",
+      "t1_w4_dsp12",
+      "-timescale",
+      "1ns/1ps"
+    ],
+    [
+      "xsim",
+      "t1_w4_dsp12",
+      "-runall"
+    ]
+  ],
+  "source_commit": "76d38ffb023fca97944b9beb1637b5a29e4d5ae5"
+}
