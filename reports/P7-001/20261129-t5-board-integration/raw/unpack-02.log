@@ -1,0 +1,8 @@
+manifest.json: OK
+asr_projection_full_replay.ko: OK
+navigator_t5_projection_full_replay_v1.bin: OK
+panel16.bin: OK
+panel16.dtbo: OK
+run_p6_002_full_projection.sh: OK
+run_t5_navigator_board_pair.sh: OK
+manifest.json: OK
