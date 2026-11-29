@@ -898,7 +898,7 @@ static int run_full_projection(void)
 #endif
 	u32 block, expected_count = ASR_P4_FULL_OUT_WORK_COUNT;
 	unsigned int i;
-#if !defined(ASR_PROJECTION_EXEC) || defined(ASR_P4_FULL_T5_PANEL_CACHE)
+#ifndef ASR_PROJECTION_EXEC
 	unsigned int row;
 #endif
 	unsigned long overall_deadline = jiffies + msecs_to_jiffies(FULL_REPLAY_TIMEOUT_MS);
@@ -1026,21 +1026,8 @@ static int run_full_projection(void)
 		    (size_t)i * ASR_P4_EXEC_TILE_BYTES + r->out_len > p.aggregate_bytes)
 			return -EPROTO;
 		aggregate_begin_ns = ktime_get_ns();
-#ifdef ASR_P4_FULL_T5_PANEL_CACHE
-		for (row = 0; row < r->m_valid; row++) {
-			size_t src = (size_t)row * r->n_valid * 4u;
-			size_t dst = ((size_t)r->m0 + row) * ASR_P4_FULL_N_COLS * 4u +
-				(size_t)r->n0 * 4u;
-			size_t len = (size_t)r->n_valid * 4u;
-			if (src > r->out_len || len > r->out_len - src ||
-			    dst > p.aggregate_bytes || len > p.aggregate_bytes - dst)
-				return -EPROTO;
-			memcpy(p.aggregate + dst, p.rxbuf + GUARD + src, len);
-		}
-#else
 		memcpy(p.aggregate + (size_t)i * ASR_P4_EXEC_TILE_BYTES,
 		       p.rxbuf + GUARD, r->out_len);
-#endif
 		aggregate_end_ns = ktime_get_ns();
 		p.work_profile.aggregate_ns = aggregate_end_ns - aggregate_begin_ns;
 		p.profile_cycles[i] = p.work_profile.m6_cycles;
@@ -1181,6 +1168,10 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	int ret;
 #ifdef ASR_PROJECTION_EXEC
 	u64 phase_ns, phase_end_ns, start_when_ns = 0, wait_loop_begin_ns;
+#endif
+#if defined(ASR_P4_FULL_T5_PANEL_CACHE) && !defined(ASR_PROJECTION_EXEC)
+	u64 diagnostic_cycles, diagnostic_complete_ns;
+	u32 diagnostic_cycles_lo, diagnostic_cycles_hi;
 #endif
 
 	trace_info(TRACE_PREFIX " %s CASE epoch=%u tag=%u in=%u out=%u begin_ns=%llu budget_ms=%u\n",
@@ -1374,6 +1365,17 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	phase_ns = phase_end_ns;
 #endif
 	if (!ret) {
+#if defined(ASR_P4_FULL_T5_PANEL_CACHE) && !defined(ASR_PROJECTION_EXEC)
+		/* Timestamp completion before the read-only M6 cycle snapshot. */
+		diagnostic_complete_ns = ktime_get_ns();
+		diagnostic_cycles_lo = readl(p.m6 + ASR_M6_REG_ELAPSED_CYCLES_LO);
+		diagnostic_cycles_hi = readl(p.m6 + ASR_M6_REG_ELAPSED_CYCLES_HI);
+		diagnostic_cycles = ((u64)diagnostic_cycles_hi << 32) | diagnostic_cycles_lo;
+		pr_info(TRACE_PREFIX " %s M6_CYCLES tag=%u cycles=%llu complete_ns=%llu lo=%08x hi=%08x\n",
+			run_id, w->tag, (unsigned long long)diagnostic_cycles,
+			(unsigned long long)diagnostic_complete_ns,
+			diagnostic_cycles_lo, diagnostic_cycles_hi);
+#endif
 		#ifdef ASR_PROJECTION_EXEC
 		phase_end_ns = ktime_get_ns();
 		#endif
