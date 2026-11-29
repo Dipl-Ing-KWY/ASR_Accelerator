@@ -1,0 +1,26 @@
+{
+  "source_sha256": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv"
+    }
+  ],
+  "source_commit": "719cab39242109db5f00b61f4539ac0cc2c2086d",
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\throughput-t5-ram",
+  "command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\vivado25-host\\2025.2\\Vivado\\bin\\unwrapped\\win64.o\\vivado.exe",
+    "-mode",
+    "batch",
+    "-source",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-005\\20261125-projection-core-ooc\\raw\\native-env.tcl",
+    "-journal",
+    "vivado.jou",
+    "-log",
+    "vivado.log",
+    "-tclargs",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-003\\20261129-throughput-t5-20261128T235649Z\\raw\\t5_ram_ooc.tcl",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-003\\20261129-throughput-t5-20261128T235649Z\\raw\\ram"
+  ]
+}

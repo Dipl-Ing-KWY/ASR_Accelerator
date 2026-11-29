@@ -1,0 +1,47 @@
+{
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\throughput-t5-feeder",
+  "command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\vivado25-host\\2025.2\\Vivado\\bin\\unwrapped\\win64.o\\vivado.exe",
+    "-mode",
+    "batch",
+    "-source",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-005\\20261125-projection-core-ooc\\raw\\native-env.tcl",
+    "-journal",
+    "vivado.jou",
+    "-log",
+    "vivado.log",
+    "-tclargs",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-003\\20261129-throughput-t5-20261128T235649Z\\raw\\t5_feeder_ooc.tcl",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-003\\20261129-throughput-t5-20261128T235649Z\\raw\\feeder-synth",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\generated\\p1006_reference_constants.sv"
+  ],
+  "source_sha256": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "995A50CCD9E7F138EB268B1E379738F4F3CB7D162CE4744FEC52448945323C4F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\generated\\p1006_reference_constants.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "F4F7E872E52124438A3609623D7211F0F896C649B30DBE0738ABA0FC078838F5",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\tile_ram.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "FBE1109A2E6EF95576456F49118DC0E5CD381538629D1F59EDC5E53D950E571F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\operand_reader.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "9F578C646DC947A89E6CEEC5556B7554DD87502A9F34587CE7086B32B453EBDF",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv"
+    }
+  ],
+  "source_commit": "cf5551ee50e80e39fd8a6bb4d985ddb6290fcbc7"
+}

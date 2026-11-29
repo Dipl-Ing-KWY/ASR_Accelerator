@@ -1,0 +1,99 @@
+{
+  "fixture": {
+    "source_commit": "718c65477f1d5e1896d61a6733ed1232a93ac182",
+    "sources": {
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\generated\\p1006_reference_constants.sv": "995a50ccd9e7f138eb268b1e379738f4f3cb7d162ce4744fec52448945323c4f",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\control\\m6_control_params_pkg.sv": "cbc7826f0306b6f104f0868b70e97a069f6842aa0bc70fa86255ab21a1fd439b",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\control\\m6_t5_cache_rom.sv": "8f9ba1cc7ed118afa27d898ff0539a0ae7e55ca70bcea534b310fd805f02f4b9",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\accelerator_control_top.sv": "292f6d361b7bad789aa7ae506e0a8261f57c2f65c196916d6b5d777da7b4cf73",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\register_file.sv": "0bdb6bce8abc742d2efa589673da4c1099e4ed1bf457964d65c83a15c95efd59",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\axis_tx_packer.sv": "55f316716e0f9a0469adadb23017bb15a009915bfdbe5cf783780c3a4f564aa0",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed.sv": "481f547d3a0989180f4f1781539b769d517294e19a7d450b9f15a8206d158a91",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv": "9f578c646dc947a89e6ceec5556b7554dd87502a9f34587ce7086b32b453ebdf",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_work.sv": "91bfee0ef42c7b253d78ec365a8ec1b13824ef2c0ae258b0f2bbb9838342f924",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\operand_reader.sv": "fbe1109a2e6ef95576456f49118dc0e5cd381538629d1f59edc5e53d950e571f",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\result_store.sv": "3bf6f9242b5b44805d09de517da7b125601105f8824d72424247678315a1eee4",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\tile_ram.sv": "f4f7e872e52124438a3609623d7211f0f896c649b30dbe0738aba0fc078838f5",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\compute_engine_top.sv": "29f9c6653092decb1af16d7ae3d1d3eb71340f3195951c132ff78aa68b9be672",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv": "9e35b5309c831dddacfe4a0b22a1c4a4a566b1035d05fdc839fba60fccd0b521",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\integration\\navigator_projection_core.sv": "525cabe2c2c3bce92e1f8fa08f5a95e434446c964f574f42e1253c77cb261569",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\tb\\integration\\tb_t5_projection_m6.sv": "576c2ae70b848e200c5eedcb037bd4793947125975195e695f145d5d36d3d76d"
+    },
+    "input_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132",
+    "golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487",
+    "oracle_ledger_sha256": "e512fb14d47c37224d6eaf7527696ef6705ca8af9b4b639ccbfdac3afd31932c"
+  },
+  "exit": {
+    "elab": 0,
+    "sim": 0,
+    "compile": 0
+  },
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-final-stress",
+  "command": {
+    "prepare": [
+      "python",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-003\\20261129-throughput-t5-20261128T235649Z\\raw/prepare_t5_xsim.py",
+      "--oracle",
+      "build/t5-panel-oracle",
+      "--bundle",
+      "build/t5-product-final",
+      "--out",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-final-stress"
+    ],
+    "elab": [
+      "xelab",
+      "tb_t5_projection_m6",
+      "-s",
+      "t5_m6",
+      "-timescale",
+      "1ns/1ps"
+    ],
+    "sim": [
+      "xsim",
+      "t5_m6",
+      "--runall",
+      "--testplusarg",
+      "packet=packet.hex",
+      "--testplusarg",
+      "gold=golden.hex",
+      "--testplusarg",
+      "schedule=schedule.txt",
+      "--testplusarg",
+      "STRESS"
+    ],
+    "compile": [
+      "xvlog",
+      "-sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\generated\\p1006_reference_constants.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\control\\m6_control_params_pkg.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\control\\m6_t5_cache_rom.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\accelerator_control_top.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\axil_frontend.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\control_counters.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\event_irq.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\register_file.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_sequencer.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_validator.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\axis_tx_packer.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_work.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\operand_reader.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\result_store.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\tile_ram.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\compute_engine_top.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\systolic_array.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\integration\\navigator_projection_core.sv",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\tb\\integration\\tb_t5_projection_m6.sv"
+    ]
+  }
+}
