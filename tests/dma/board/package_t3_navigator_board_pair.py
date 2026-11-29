@@ -121,6 +121,18 @@ def main():
             dest.write_text(path.read_text(encoding="utf-8"),encoding="utf-8",newline="\n")
         else:
             shutil.copyfile(path,dest)
+    if args.candidate:
+        readme = (
+            "Navigator T3 W8 16x16 diagnostic pair. Use this bundle in an idle board session.\n"
+            "Starting image: 8x8 joint with mic overlay. Kernel: 6.12.40-xilinx-g31626ef92ff1.\n"
+            "From the bundle directory in the board root shell:\n"
+            "  sh ./run_t3_navigator_board_pair.sh /tmp/t3-ab-01 --run-t3-board-pair\n"
+            "Return the entire evidence directory. Run on the host:\n"
+            "  python check_t3_navigator_board_pair.py EVIDENCE --package .\n"
+            "On STOP, save the serial log, preserve the live state, and use coordinated recovery.\n"
+        )
+        (out/"README.txt").write_text(readme,encoding="ascii",newline="\n")
+        files["README.txt"] = out/"README.txt"
     metadata["files"] = {name:digest(out/name) for name in sorted(files)}
     (out/"manifest.json").write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8")
     names = sorted(files) + ["manifest.json"]
