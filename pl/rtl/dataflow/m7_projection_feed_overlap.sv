@@ -63,7 +63,7 @@ module m7_projection_feed_overlap #(
     logic [WORD_W-1:0] word_q;
     logic [15:0] kv;
     logic reset_done, active, axis_fire, bad_axis, bad_work, bad_work_base, bad_rsp, rsp_error_fire;
-    logic stop_event, reader_drained, reader_last_fire;
+    logic reject_idle_work, stop_event, reader_drained, reader_last_fire;
     logic wr_a, wr_b, reader_rd_en;
     logic [5:0] rd_q;
     logic [M_ROWS*64-1:0] rd_a_words;
@@ -154,13 +154,16 @@ module m7_projection_feed_overlap #(
     assign quiescent = reset_done && !rst_compute &&
         ((fill_state == F_IDLE && compute_state == C_IDLE) ||
          ((fill_state == F_STOP || compute_state == C_STOP) && reader_drained));
+    // An idle work reject stops the controller and invalidates the cache.
+    // It need not reach the active reader or the array MAC inputs in T5.
+    assign reject_idle_work = work_valid && work_ready && bad_work;
     assign stop_event = cancel || fill_state == F_STOP || compute_state == C_STOP ||
-        (fill_state == F_IDLE && compute_state == C_IDLE && work_valid && work_ready && bad_work) ||
+        (!T5_PANEL_CACHE && reject_idle_work) ||
         (axis_fire && bad_axis) || rsp_error_fire || panel_invalidate_active;
 
     assign panel_invalidate_active = T5_PANEL_CACHE && panel_invalidate &&
         (fill_state != F_IDLE || compute_state != C_IDLE);
-    assign panel_invalidate_event = T5_PANEL_CACHE && (panel_invalidate || cancel || fault || stop_event);
+    assign panel_invalidate_event = T5_PANEL_CACHE && (panel_invalidate || fault || stop_event || reject_idle_work);
     assign panel_rsp_fire = feed_done_valid && feed_done_ready;
     assign panel_retire_match = panel_owner_valid_q && panel_retire_ok &&
         panel_retire_tag == panel_owner_tag_q && (panel_owner_rsp_q || panel_rsp_fire);
@@ -222,7 +225,7 @@ module m7_projection_feed_overlap #(
             fill_last_q <= 0;
             compute_last_q <= 0;
             word_q <= 0;
-        end else if (stop_event) begin
+        end else if (stop_event || reject_idle_work) begin
             fill_state <= F_STOP;
             compute_state <= C_STOP;
             slot0_q <= SLOT_FREE;
