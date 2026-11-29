@@ -1,16 +1,19 @@
 `default_nettype none
 // Two credits cover one synchronous RAM response and buffered MAC vectors.
-module operand_reader (
+module operand_reader #(
+    parameter integer M_ROWS = p1006_reference_constants::TILE_M,
+    parameter integer N_COLS = p1006_reference_constants::TILE_N
+) (
     input wire logic clk, rst, start, enable, stop,
     input wire logic [15:0] k_valid, m_valid, n_valid,
     output logic rd_en,
     output logic [$clog2(p1006_reference_constants::TILE_K)-1:0] rd_q,
-    input wire logic [p1006_reference_constants::TILE_M*64-1:0] rd_a_words,
-    input wire logic [127:0] rd_b_words,
+    input wire logic [M_ROWS*64-1:0] rd_a_words,
+    input wire logic [((N_COLS*8 < 128) ? 128 : N_COLS*8)-1:0] rd_b_words,
     output logic mac_valid, input wire logic mac_ready,
     output logic [15:0] mac_q,
-    output logic [8*p1006_reference_constants::TILE_M-1:0] mac_a,
-    output logic [8*p1006_reference_constants::TILE_N-1:0] mac_b,
+    output logic [8*M_ROWS-1:0] mac_a,
+    output logic [8*N_COLS-1:0] mac_b,
     output logic last_fire, drained
 );
     import p1006_reference_constants::*;
@@ -18,14 +21,14 @@ module operand_reader (
     logic [Q_W:0] next_q;
     logic [Q_W-1:0] pending_q;
     logic rd_pending, stopping;
-    logic [8*TILE_M-1:0] fifo_a [0:1];
-    logic [8*TILE_N-1:0] fifo_b [0:1];
+    logic [8*M_ROWS-1:0] fifo_a [0:1];
+    logic [8*N_COLS-1:0] fifo_b [0:1];
     logic [15:0] fifo_q [0:1];
     logic fifo_head, fifo_tail;
     logic [1:0] fifo_count;
     logic pop, push;
-    logic [8*TILE_M-1:0] assembled_a;
-    logic [8*TILE_N-1:0] assembled_b;
+    logic [8*M_ROWS-1:0] assembled_a;
+    logic [8*N_COLS-1:0] assembled_b;
 
     assign mac_valid = enable && !stop && fifo_count != 0;
     assign mac_q = fifo_q[fifo_head];
@@ -42,10 +45,10 @@ module operand_reader (
     always_comb begin
         assembled_a = '0;
         assembled_b = '0;
-        for (integer i=0; i<TILE_M; i=i+1)
+        for (integer i=0; i<M_ROWS; i=i+1)
             if (i < m_valid)
                 assembled_a[i*8 +: 8] = rd_a_words[i*64 + pending_q[2:0]*8 +: 8];
-        for (integer i=0; i<TILE_N; i=i+1)
+        for (integer i=0; i<N_COLS; i=i+1)
             if (i < n_valid)
                 assembled_b[i*8 +: 8] = rd_b_words[i*8 +: 8];
     end
