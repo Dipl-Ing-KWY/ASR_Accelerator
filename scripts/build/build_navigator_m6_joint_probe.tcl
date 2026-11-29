@@ -18,9 +18,10 @@ set projection_btt_bits 16
 source $board_config
 if {$projection_replay != ($projection_package ne {})} { error {board profile and projection package disagree} }
 if {$projection_btt_bits ni {16 17} ||
-    ($projection_btt_bits == 17 && (!$projection_replay || $fixture_id ni {0xf6001000 0xf7001000}))} {
+    ($projection_btt_bits == 17 && (!$projection_replay || $fixture_id ni {0xf6001000 0xf7001000 0xf6051000}))} {
     error {unexpected projection DMA length profile}
 }
+set t5_panel [expr {$fixture_id == 0xf6051000}]
 if {$projection_replay} {
     set tile_file [open [file normalize $projection_package] r]
     set tile_source [read $tile_file]
@@ -29,7 +30,7 @@ if {$projection_replay} {
     set m6_source [read $m6_file]
     close $m6_file
     if {$projection_btt_bits == 17} {
-        lassign [dict get {0xf6001000 {f6000010 f6000310} 0xf7001000 {f7000011 f7000311}} [format 0x%08x $fixture_id]] build config
+        lassign [dict get {0xf6001000 {f6000010 f6000310} 0xf7001000 {f7000011 f7000311} 0xf6051000 {f6050001 f6050301}} [format 0x%08x $fixture_id]] build config
         if {![regexp {TILE_M\s*=\s*16\s*,\s*TILE_N\s*=\s*16\s*,\s*TILE_K\s*=\s*64\s*,\s*AXIS_BYTES\s*=\s*8\s*;} $tile_source] ||
             ![regexp [format {BUILD_ID\s*=\s*32'h%s;} $build] $m6_source] ||
             ![regexp [format {CONFIG_ID\s*=\s*32'h%s;} $config] $m6_source]} {
@@ -64,6 +65,14 @@ if {$projection_replay} {
     add_files -norecurse [file normalize $projection_package]
     foreach name {tile_ram operand_reader m7_projection_feed result_store axis_tx_packer m7_projection_work} {
         add_files -norecurse [file join $rtl dataflow ${name}.sv]
+    }
+    if {$t5_panel} {
+        set cache_rom [file join [file dirname $m6_package] m6_t5_cache_rom.sv]
+        if {![file isfile $cache_rom]} { error {missing generated T5 cache ROM} }
+        add_files -norecurse $cache_rom
+        foreach name {m7_projection_feed_overlap m7_a_panel_cache} {
+            add_files -norecurse [file join $rtl dataflow ${name}.sv]
+        }
     }
     foreach name {systolic_array compute_engine_top} {
         add_files -norecurse [file join $rtl compute ${name}.sv]
@@ -154,6 +163,7 @@ set_param general.maxThreads [expr {$projection_replay ? 1 : 2}]
 report_compile_order -file [file join $out compile_order.txt]
 set params [list "AXIL_BASE_ADDR=32'h[format %08x $m6_base]" "FIXTURE_ID=32'h[format %08x $fixture_id]"]
 if {$projection_replay} { lappend params PROJECTION_REPLAY=1 }
+if {$t5_panel} { lappend params T5_PANEL_CACHE=1 }
 synth_design -top navigator_m6_joint_top -part $part -generic $params
 if {$projection_replay} { write_checkpoint -force [file join $out synthesized.dcp] }
 opt_design
