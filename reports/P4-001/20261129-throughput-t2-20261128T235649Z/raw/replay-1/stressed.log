@@ -1,0 +1,25 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:24:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/t2_replay/xsim_script.tcl
+# xsim {t2_replay} -testplusarg STIM=w4-vectors.txt -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS work tag=1 m0=0 n0=0 za=114 slices=38
+CYCLE_METRIC work=0 cycles=7441 mode=                  stressed
+PASS work tag=2 m0=16 n0=160 za=114 slices=38
+CYCLE_METRIC work=1 cycles=7442 mode=                  stressed
+PASS work tag=3 m0=0 n0=0 za=1 slices=10
+CYCLE_METRIC work=2 cycles=3466 mode=                  stressed
+PASS work tag=4 m0=16 n0=160 za=1 slices=10
+CYCLE_METRIC work=3 cycles=3466 mode=                  stressed
+PASS projection replay works=4 MAC_PIPELINE=1 BROADCAST_OPERANDS=1 delay=3
+$finish called at time : 218220 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/pl/tb/compute/tb_projection_replay.sv" Line 240
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 01:24:25 2026...
