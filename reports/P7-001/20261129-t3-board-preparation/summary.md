@@ -14,3 +14,13 @@
 本轮所有操作在主机完成。JTAG 下载、Linux FPGA Manager 切换、SD 写入和实板验收均未运行。T4 与 T5 继续保留在各自分支，首次上板前各需匹配 ARM32 HAL/驱动和部署配置。
 
 [诊断脚本](../../../tests/dma/board/run_t3_navigator_board_pair.sh) · [独立检查器](../../../tests/dma/board/check_t3_navigator_board_pair.py) · [历史串行 Golden 复核](raw/historical-golden-recheck.log) · [Vivado 启动脚本](raw/build-board.ps1) · [打包入口](raw/package-board.ps1)
+
+## 准备完成
+
+候选板级源码为 `3ccecfc0ee544f6142f417022a476ef1af08361f`。Vivado 2025.2 在 XC7Z020 完成 100 MHz 整系统布线并输出 bitstream 和 XSA。Final setup WNS +0.283 ns，hold WHS +0.057 ns，TNS/THS 均为零。34,790 个可布线网络全部完成，路由错误为 0。时序约束检查和 DRC 发布门通过。Bootgen 生成 Linux FPGA Manager 的候选镜像，压缩包已独立解包并验证全部 SHA-256 和 shell 语法。
+
+包内含串行与双缓冲镜像、PetaLinux ARM32 诊断模块、冻结 48-work 输入与 Golden、恢复镜像及 overlay、运行与校验脚本。放行状态为 READY_FOR_BOARD_DIAGNOSTIC，BOARD 为 NOT_RUN。
+
+另外冻结了 66 个 period 的统一流式 PCM、两线程设置、模型和 ARM32 运行时，供另一次 T0b 的 CPU/W8 配对。PCM 来自原模型附带的 16 kHz 样例，转换为 48 kHz、符号扩展 24 位的 PCM32LE。[PCM 输入清单](raw/matched-pcm.json)
+
+[最终时序](raw/physical/implemented_timing.rpt) · [布线状态](raw/physical/route_status.rpt) · [包清单](raw/generated-package-manifest.json) · [解包校验](raw/archive-check.log) · [产物指纹](raw/artifact-sha256.json)
