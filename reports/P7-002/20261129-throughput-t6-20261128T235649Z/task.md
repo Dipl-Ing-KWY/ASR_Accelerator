@@ -22,3 +22,6 @@
 
 
 主机 Python oracle 在冻结 24-work 每节点账本上通过分组大小 2、3、4，覆盖首组、中组、尾组失败、旧 epoch 回调及预取消，并验证输出哨兵没有改变和重试。账本保留逻辑 BD 数，物理中断和 doorbell 留 NOT_MEASURED。[分组执行](raw/group-oracle-execution.json) · [原始账本](raw/group-oracle.json)
+
+
+主归属为 P7-002。最初命令日志保留执行时的 P4-003 归档目录，复跑脚本见本目录 raw。
