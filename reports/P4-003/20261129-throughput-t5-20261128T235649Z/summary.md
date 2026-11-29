@@ -27,3 +27,6 @@ Vivado 2025.2、XC7Z020-2、100 MHz 约束的 feeder OOC 综合为 1,120 LUT、6
 PS 端现有 Linux 投影 executor 与 HAL 仍按旧版 profile 装载；T5 新 ABI 的构建/DT、可信 job generation 写入和真实 DMA 绑定仍待整合。当前联合仿真由 TB 通过同一 AXI-Lite 接口编程 M6，未代替 ARM32 执行。累积周期及硬件合成不足以证明最终发布或系统加速。
 
 [冻结合同](contract.md) · [M3 比较](raw/m3-comparison.log) · [M6 定向](raw/m6/simulation.log) · [稳态联合](raw/xsim-steady/sim.log) · [压力联合](raw/xsim-stress/sim.log) · [内存映射](raw/feeder-synth/utilization_hier.rpt)
+
+
+联合负例验证冷 HIT 在接收前报错、错 Za 只统计 8 B PARAM、禁止输出、复位后相同低 32 位但新高 32 位 G 的 FILL→HIT 正确。T5 默认关闭时，48 work T3 回归精确复现 330,624 拍。[联合负例](raw/m6-edge/sim.log) · [T3 回归](raw/t3-regression/simulation.log)

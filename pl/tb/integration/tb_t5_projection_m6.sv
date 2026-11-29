@@ -154,6 +154,46 @@ module tb_t5_projection_m6;
         if (!schedule_fd) $fatal(1,"could not open schedule");
         stress=$test$plusargs("STRESS");
 
+        if ($test$plusargs("EDGE_ONLY")) begin
+            write_reg(REG_JOB_GEN_LO,97);
+            write_reg(REG_JOB_GEN_HI,5);
+            start_work(1,1,600,38920);
+            while (!irq) @(negedge clk_compute);
+            check_reg(REG_ERROR_CODE,ERR_M7_INPUT);
+            check_reg(REG_IN_BYTES_ACCEPTED,0);
+            check_reg(REG_OUT_BYTES_ACCEPTED,0);
+            reset_core();
+
+            write_reg(REG_JOB_GEN_LO,97);
+            write_reg(REG_JOB_GEN_HI,6);
+            start_work(1,0,601,77832);
+            send_packet(0,77832,0);
+            complete_work(0,77832);
+            start_work(1,1,602,38920);
+            @(negedge clk_compute);
+            s_axis_tdata={56'b0, (packet[9729][7:0] ^ 8'h1)};
+            s_axis_tvalid=1;
+            s_axis_tlast=0;
+            do @(posedge clk_compute); while (!s_axis_tready);
+            @(negedge clk_compute);
+            s_axis_tvalid=0;
+            while (!irq) @(negedge clk_compute);
+            check_reg(REG_ERROR_CODE,ERR_M7_INPUT);
+            check_reg(REG_IN_BYTES_ACCEPTED,8);
+            check_reg(REG_OUT_BYTES_ACCEPTED,0);
+            reset_core();
+
+            write_reg(REG_JOB_GEN_LO,97);
+            write_reg(REG_JOB_GEN_HI,7);
+            start_work(1,0,603,77832);
+            send_packet(0,77832,0);
+            complete_work(0,77832);
+            start_work(1,1,604,38920);
+            send_packet(9729,38920,0);
+            complete_work(256,38920);
+            $display("PASS T5_EDGE cold HIT, wrong Za counts PARAM only, same-low fresh generation rebuild");
+            $finish;
+        end
         for (integer index=0; index<48; index++) begin
             if ($fscanf(schedule_fd,"%d %d %d %d %d",b,w,tx_beat,packet_bytes,first_word)!=5)
                 $fatal(1,"invalid schedule at work %0d",index);
