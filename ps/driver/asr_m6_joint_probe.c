@@ -1272,7 +1272,9 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	p.work_profile.start_when_ns = start_when_ns;
 	phase_ns = phase_end_ns;
 #endif
+#ifdef ASR_PROJECTION_EXEC
 	wait_loop_begin_ns = ktime_get_ns();
+#endif
 	while (time_before(jiffies, deadline)) {
 #ifdef ASR_PROJECTION_EXEC
 		if (signal_pending(current)) { ret = -ERESTARTSYS; break; }
