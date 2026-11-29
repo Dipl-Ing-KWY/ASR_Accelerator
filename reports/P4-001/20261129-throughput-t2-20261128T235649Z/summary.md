@@ -28,3 +28,17 @@
 [独立定向验收](../20261129-throughput-t2-20261128T235649Z-t2verify/report.md) · [32 位综合](raw/synth-0/synth_utilization.rpt) · [24 位综合](raw/synth-1/synth_utilization.rpt) · [24 位路由](raw/route-1/routed_timing.rpt) · [16×32 稳态](raw/replay-1/steady.log) · [16×32 背压](raw/replay-1/stressed.log)
 
 T2 供后续候选系统整合优先评估。T4 冻结合同要求 32 位累加，待其自身验证完成后可另设组合快照。关联 #17、#18 保持记录，需系统证据支持关闭。
+
+## 160 MHz 核内分类路径
+
+| 路径 | 32 位 | 24 位 |
+|---|---:|---:|
+| ctrl_to_ce_r | -0.310ns | 0.034ns |
+| axis_operand_to_dsp | 5.830ns data path (unconstrained OOC) | 5.976ns data path (unconstrained OOC) |
+| dsp_to_contribution | 2.027ns | 3.478ns |
+| contribution_to_acc | 0.891ns | 1.888ns |
+| feedback | 3.659ns | 3.683ns |
+| result_mux_select | 20.944ns data path (unconstrained OOC) | 18.994ns data path (unconstrained OOC) |
+| result_mux_data | 8.225ns data path (unconstrained OOC) | 9.208ns data path (unconstrained OOC) |
+
+[24 位路径分类](raw/narrow-path-classes/class_counts.txt)
