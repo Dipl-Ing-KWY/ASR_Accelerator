@@ -19,3 +19,6 @@
 6. 分别观测每 work 逻辑 BD、两路物理 DMA IRQ、M6 IRQ 和 START，以及 M5 doorbell 和端到端墙钟。任何合并收益取自实际计数而非 ABI 调用次数。
 
 实现 owner 为 M5、M6，集成 owner 维护 BD、DT、profile 和 UAPI。独立审查包含错长度、预取消、在途取消、组中部和尾部失败、迟到旧 IRQ、同 fd 恢复重试、所有失败出口输出哨兵。当前 HOST 仅完成源码能力勘查与 BTT 账本。RTL/SYNTH/ROUTE/BOARD/PERF 均未运行。
+
+
+主机 Python oracle 在冻结 24-work 每节点账本上通过分组大小 2、3、4，覆盖首组、中组、尾组失败、旧 epoch 回调及预取消，并验证输出哨兵没有改变和重试。账本保留逻辑 BD 数，物理中断和 doorbell 留 NOT_MEASURED。[分组执行](raw/group-oracle-execution.json) · [原始账本](raw/group-oracle.json)
