@@ -1,0 +1,67 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:14:59 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/t3_replay/xsim_script.tcl
+# xsim {t3_replay} -testplusarg packet=packet.hex -testplusarg gold=golden.hex -testplusarg schedule=works.txt -testplusarg STRESS -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS T3_WORK tag=1 cycles=16098 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=508
+PASS T3_WORK tag=2 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=3 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=4 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=5 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=6 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=7 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=8 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=9 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=10 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=11 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=12 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=13 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=14 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=15 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=16 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=17 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=18 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=19 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=20 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=21 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=22 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=23 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=24 cycles=16100 tx=9729 rx=128 mac=2432 overlap=0 src_stall=3620 src_empty=1492 dst_stall=510
+PASS T3_WORK tag=25 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=26 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=27 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=28 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=29 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=30 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=31 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=32 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=33 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=34 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=35 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=36 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=37 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=38 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=39 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=40 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=41 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=42 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=43 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=44 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=45 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=46 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=47 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_WORK tag=48 cycles=5089 tx=2561 rx=128 mac=640 overlap=0 src_stall=880 src_empty=392 dst_stall=511
+PASS T3_COMPLETE works=48 cycles=508534 overlap=0
+$finish called at time : 5085390 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/pl/tb/dataflow/tb_t3_work_replay.sv" Line 127
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:45 . Memory (MB): peak = 222.918 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 20888 KB (Peak: 20888 KB), Simulation CPU Usage: 44139 ms
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 01:15:46 2026...

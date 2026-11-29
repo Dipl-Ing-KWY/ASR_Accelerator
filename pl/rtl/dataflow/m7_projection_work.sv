@@ -97,7 +97,7 @@ module m7_projection_work #(
     end
 
     generate if (OVERLAP_LOAD) begin : parallel_feed
-        m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_TOTAL_K)) feed (
+        m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_TOTAL_K), .M_ROWS(TILE_M), .N_COLS(TILE_N)) feed (
             .cancel(cancel_all), .fault(feed_fault), .quiescent(feed_quiet), .*
         );
     end else begin : serial_feed

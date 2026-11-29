@@ -1,0 +1,24 @@
+{
+  "issue": "16x16 B bank index width",
+  "fix": "Size divided within-bank K index to $clog2(TILE_K) bits before concatenating wr_bank",
+  "compiler": "Icarus Verilog 12.0",
+  "fixture": "compile_constants_stub.sv, TILE_K=64",
+  "commands": [
+    "iverilog -g2012 -s m7_projection_feed_overlap -o build/t3-20261129-sanity-compile/focused-compile-8x8.vvp <fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv",
+    "iverilog -g2012 -s m7_projection_feed_overlap -Pm7_projection_feed_overlap.M_ROWS=16 -Pm7_projection_feed_overlap.N_COLS=16 -o build/t3-20261129-sanity-compile/focused-compile-16x16.vvp <fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv",
+    "iverilog -g2012 -s m7_projection_feed -o build/t3-20261129-sanity-compile/focused-compile-serial.vvp <fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv"
+  ],
+  "exit_codes": {
+    "compile_8x8": 0,
+    "compile_serial": 0,
+    "compile_16x16": 0
+  },
+  "independent_pre_fix_failure": "reports/P4-003/20261129-throughput-t3-20261128T235649Z/focused-run/focused-simulation.log",
+  "hashes": {
+    "pl/rtl/dataflow/m7_projection_feed_overlap.sv": "e76ddc2e06797aaebc209029ace121e3310a0ae7c56c886a4036a1a0ce848725",
+    "reports/P4-003/20261129-throughput-t3-20261128T235649Z/raw/compile_constants_stub.sv": "4efb97ca1b7d9abc7b537b0fad7ba7d0adbae10d423f619291c797745b8cc32b",
+    "reports/P4-003/20261129-throughput-t3-20261128T235649Z/raw/focused-compile-8x8.log": "945008d499e109bd1213539c7899b042b5d1345c619cd11fbc9072a9dd5dfa8f",
+    "reports/P4-003/20261129-throughput-t3-20261128T235649Z/raw/focused-compile-16x16.log": "945008d499e109bd1213539c7899b042b5d1345c619cd11fbc9072a9dd5dfa8f",
+    "reports/P4-003/20261129-throughput-t3-20261128T235649Z/raw/focused-compile-serial.log": "945008d499e109bd1213539c7899b042b5d1345c619cd11fbc9072a9dd5dfa8f"
+  }
+}

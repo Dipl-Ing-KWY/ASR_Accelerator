@@ -1,6 +1,10 @@
 `default_nettype none
 // Experimental two-bank feeder. Input loading and one-slice compute overlap.
-module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
+module m7_projection_feed_overlap #(
+    parameter integer MAX_TOTAL_K = 4096,
+    parameter integer M_ROWS = p1006_reference_constants::TILE_M,
+    parameter integer N_COLS = p1006_reference_constants::TILE_N
+) (
     input wire logic clk_compute, rst_compute, cancel,
     input wire logic work_valid, output logic work_ready,
     input wire logic [31:0] work_tag, work_m0, work_n0,
@@ -16,7 +20,8 @@ module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
     output logic tile_req_a_signed, tile_req_b_signed, output logic [7:0] tile_req_za, tile_req_zb,
     output logic mac_valid, input wire logic mac_ready,
     output logic [31:0] mac_tag, output logic [15:0] mac_slice_id, mac_q,
-    output logic [63:0] mac_a, mac_b,
+    output logic [8*M_ROWS-1:0] mac_a,
+    output logic [8*N_COLS-1:0] mac_b,
     input wire logic slice_rsp_valid, input wire logic [31:0] slice_rsp_tag,
     input wire logic [15:0] slice_rsp_slice_id, input wire logic slice_rsp_last_k,
     output logic slice_rsp_ready,
@@ -24,6 +29,13 @@ module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
     input wire logic feed_done_ready, output logic fault, quiescent
 );
     import p1006_reference_constants::*;
+    localparam integer BYTE_LANES = 8;
+    localparam integer A_WORDS_PER_ROW = TILE_K / BYTE_LANES;
+    localparam integer B_WORDS_PER_K = N_COLS / BYTE_LANES;
+    localparam integer A_SEGMENT_BEATS = M_ROWS * A_WORDS_PER_ROW;
+    localparam integer B_SEGMENT_BEATS = TILE_K * B_WORDS_PER_K;
+    localparam integer MAX_SEGMENT_BEATS = (A_SEGMENT_BEATS > B_SEGMENT_BEATS) ? A_SEGMENT_BEATS : B_SEGMENT_BEATS;
+    localparam integer WORD_W = (MAX_SEGMENT_BEATS < 2) ? 1 : $clog2(MAX_SEGMENT_BEATS);
     localparam logic [15:0] SLICE_K = 16'(TILE_K);
     localparam logic [15:0] TWO_SLICES_K = SLICE_K + SLICE_K;
     localparam logic [1:0] SLOT_FREE = 2'd0, SLOT_FILL = 2'd1,
@@ -39,20 +51,20 @@ module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
     logic [15:0] fill_slice_q, compute_slice_q;
     logic [7:0] za_q;
     logic fill_last_q, compute_last_q;
-    logic [5:0] word_q;
+    logic [WORD_W-1:0] word_q;
     logic [15:0] kv;
     logic reset_done, active, axis_fire, bad_axis, bad_work, bad_rsp, rsp_error_fire;
     logic stop_event, reader_drained, reader_last_fire;
     logic wr_a, wr_b, reader_rd_en;
     logic [5:0] rd_q;
-    logic [511:0] rd_a_words;
-    logic [63:0] rd_b_word;
+    logic [M_ROWS*64-1:0] rd_a_words;
+    logic [((N_COLS*8 < 128) ? 128 : N_COLS*8)-1:0] rd_b_words;
     logic compute_bank, fill_bank, fill_bank_available;
 
     assign active = reset_done && !rst_compute && !cancel && !fault &&
                     fill_state != F_STOP && compute_state != C_STOP;
-    assign bad_work = work_m_valid == 0 || work_m_valid > TILE_M ||
-        work_n_valid == 0 || work_n_valid > TILE_N || work_k_total == 0 || work_k_total > MAX_TOTAL_K;
+    assign bad_work = work_m_valid == 0 || work_m_valid > M_ROWS ||
+        work_n_valid == 0 || work_n_valid > N_COLS || work_k_total == 0 || work_k_total > MAX_TOTAL_K;
     assign work_ready = active && fill_state == F_IDLE && compute_state == C_IDLE;
     assign fill_bank = fill_slice_q[0];
     assign compute_bank = compute_slice_q[0];
@@ -62,13 +74,13 @@ module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
         (cancel || fill_state == F_STOP || compute_state == C_STOP || fault ||
          (active && (fill_state == F_PARAM || ((fill_state == F_A || fill_state == F_B) && fill_bank_available))));
     assign axis_fire = s_axis_tvalid && s_axis_tready && active;
-    assign bad_axis = s_axis_tkeep != {AXIS_BYTES{1'b1}} ||
-        (s_axis_tlast != (fill_state == F_B && word_q == TILE_K-1 && fill_last_q)) ||
+    assign bad_axis = s_axis_tkeep != {BYTE_LANES{1'b1}} ||
+        (s_axis_tlast != (fill_state == F_B && word_q == B_SEGMENT_BEATS-1 && fill_last_q)) ||
         (fill_state == F_PARAM && s_axis_tdata[63:8] != 0);
     assign wr_a = axis_fire && fill_state == F_A && !bad_axis && !rsp_error_fire;
     assign wr_b = axis_fire && fill_state == F_B && !bad_axis && !rsp_error_fire;
     assign tile_req_valid = active && compute_state == C_ISSUE &&
-        !(axis_fire && bad_axis) &&
+        !stop_event &&
         (compute_bank ? slot1_q == SLOT_READY : slot0_q == SLOT_READY);
     assign tile_req_tag = tag_q;
     assign tile_req_slice_id = compute_slice_q;
@@ -101,15 +113,15 @@ module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
         (fill_state == F_IDLE && compute_state == C_IDLE && work_valid && work_ready && bad_work) ||
         (axis_fire && bad_axis) || rsp_error_fire;
 
-    m7_overlap_tile_ram storage (.clk(clk_compute), .wr_a(wr_a), .wr_b(wr_b),
+    m7_overlap_tile_ram #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) storage (.clk(clk_compute), .wr_a(wr_a), .wr_b(wr_b),
         .wr_bank(fill_bank), .wr_index(word_q), .wr_data(s_axis_tdata),
         .rd_en(reader_rd_en), .rd_bank(compute_bank), .rd_q(rd_q),
-        .rd_a_words(rd_a_words), .rd_b_word(rd_b_word));
-    operand_reader reader (.clk(clk_compute), .rst(rst_compute),
+        .rd_a_words(rd_a_words), .rd_b_words(rd_b_words));
+    operand_reader #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) reader (.clk(clk_compute), .rst(rst_compute),
         .start(tile_req_valid && tile_req_ready), .enable(active && compute_state == C_FEED),
         .stop(stop_event), .k_valid(kv), .m_valid(mv_q), .n_valid(nv_q),
         .rd_en(reader_rd_en), .rd_q(rd_q), .rd_a_words(rd_a_words),
-        .rd_b_words({64'b0, rd_b_word}),
+        .rd_b_words(rd_b_words),
         .mac_valid(mac_valid), .mac_ready(mac_ready), .mac_q(mac_q), .mac_a(mac_a), .mac_b(mac_b),
         .last_fire(reader_last_fire), .drained(reader_drained));
 
@@ -174,13 +186,13 @@ module m7_projection_feed_overlap #(parameter integer MAX_TOTAL_K = 4096) (
                     fill_state <= F_A;
                 end
                 F_A: if (axis_fire) begin
-                    if (word_q == TILE_K-1) begin
+                    if (word_q == A_SEGMENT_BEATS-1) begin
                         word_q <= 0;
                         fill_state <= F_B;
                     end else word_q <= word_q + 1'b1;
                 end
                 F_B: if (axis_fire) begin
-                    if (word_q == TILE_K-1) begin
+                    if (word_q == B_SEGMENT_BEATS-1) begin
                         word_q <= 0;
                         if (fill_bank) slot1_q <= SLOT_READY;
                         else slot0_q <= SLOT_READY;
@@ -226,28 +238,44 @@ endmodule
 
 // Each A row and the B array has two pages. The page bit is the address MSB,
 // preserving the original in-page mapping while allowing opposite-page R/W.
-module m7_overlap_tile_ram (
+module m7_overlap_tile_ram #(
+    parameter integer M_ROWS = p1006_reference_constants::TILE_M,
+    parameter integer N_COLS = p1006_reference_constants::TILE_N
+) (
     input wire logic clk, wr_a, wr_b, wr_bank,
-    input wire logic [5:0] wr_index,
+    input wire logic [$clog2(((M_ROWS*p1006_reference_constants::TILE_K/8) > (N_COLS*p1006_reference_constants::TILE_K/8)) ? (M_ROWS*p1006_reference_constants::TILE_K/8) : (N_COLS*p1006_reference_constants::TILE_K/8))-1:0] wr_index,
     input wire logic [63:0] wr_data,
     input wire logic rd_en, rd_bank,
     input wire logic [5:0] rd_q,
-    output logic [511:0] rd_a_words,
-    output logic [63:0] rd_b_word
+    output logic [M_ROWS*64-1:0] rd_a_words,
+    output logic [((N_COLS*8 < 128) ? 128 : N_COLS*8)-1:0] rd_b_words
 );
     import p1006_reference_constants::*;
+    localparam integer A_WORDS_PER_ROW = TILE_K / 8;
+    localparam integer B_WORDS_PER_K = N_COLS / 8;
+    localparam integer B_INDEX_W = $clog2(TILE_K);
+    logic [B_INDEX_W-1:0] b_wr_k_index;
+    assign b_wr_k_index = wr_index / B_WORDS_PER_K;
     genvar g;
-    generate for (g=0; g<TILE_M; g=g+1) begin: rows
-        (* ram_style = "distributed" *) logic [63:0] mem [0:15];
+    generate for (g=0; g<M_ROWS; g=g+1) begin: rows
+        (* ram_style = "distributed" *) logic [63:0] mem [0:2*A_WORDS_PER_ROW-1];
         always_ff @(posedge clk) begin
-            if (wr_a && wr_index[5:3] == g) mem[{wr_bank, wr_index[2:0]}] <= wr_data;
+            if (wr_a && wr_index / A_WORDS_PER_ROW == g)
+                mem[{wr_bank, wr_index[$clog2(A_WORDS_PER_ROW)-1:0]}] <= wr_data;
             if (rd_en) rd_a_words[g*64 +: 64] <= mem[{rd_bank, rd_q[5:3]}];
         end
     end endgenerate
-    (* ram_style = "block" *) logic [63:0] b_mem [0:127];
-    always_ff @(posedge clk) begin
-        if (wr_b) b_mem[{wr_bank, wr_index}] <= wr_data;
-        if (rd_en) rd_b_word <= b_mem[{rd_bank, rd_q}];
-    end
+    generate for (g=0; g<B_WORDS_PER_K; g=g+1) begin: b_groups
+        (* ram_style = "block" *) logic [63:0] mem [0:2*TILE_K-1];
+        always_ff @(posedge clk) begin
+            if (wr_b && wr_index % B_WORDS_PER_K == g)
+                mem[{wr_bank, b_wr_k_index}] <= wr_data;
+            if (rd_en) rd_b_words[g*64 +: 64] <= mem[{rd_bank, rd_q}];
+        end
+    end endgenerate
+    generate if (B_WORDS_PER_K == 1) begin: single_b_group
+        always_ff @(posedge clk)
+            if (rd_en) rd_b_words[127:64] <= '0;
+    end endgenerate
 endmodule
 `default_nettype wire

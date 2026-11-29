@@ -1,0 +1,42 @@
+{
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\throughput-t3-ram",
+  "source_commit": "6cc173be83dc515ed55a8232c5f380316f827edf",
+  "command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\vivado25-host\\2025.2\\Vivado\\bin\\unwrapped\\win64.o\\vivado.exe",
+    "-mode",
+    "batch",
+    "-source",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\reports\\P4-005\\20261125-projection-core-ooc\\raw\\native-env.tcl",
+    "-journal",
+    "vivado.jou",
+    "-log",
+    "vivado.log",
+    "-tclargs",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\reports\\P4-003\\20261129-throughput-t3-20261128T235649Z\\raw\\t3_ram_ooc.tcl",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\reports\\P4-003\\20261129-throughput-t3-20261128T235649Z\\raw\\ram",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\generated\\p1006_reference_constants.sv"
+  ],
+  "source_sha256": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "995A50CCD9E7F138EB268B1E379738F4F3CB7D162CE4744FEC52448945323C4F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\generated\\p1006_reference_constants.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "F4F7E872E52124438A3609623D7211F0F896C649B30DBE0738ABA0FC078838F5",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\tile_ram.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "FBE1109A2E6EF95576456F49118DC0E5CD381538629D1F59EDC5E53D950E571F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\operand_reader.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "E76DDC2E06797AAEBC209029ACE121E3310A0AE7C56C886A4036A1A0CE848725",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv"
+    }
+  ]
+}
