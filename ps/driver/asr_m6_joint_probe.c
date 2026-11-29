@@ -881,7 +881,7 @@ static int t5_program_job_generation(void)
 	hi = readl(p.m6 + ASR_M6_REG_JOB_GEN_HI);
 	if (lo != lower_32_bits(p.job_gen) || hi != upper_32_bits(p.job_gen))
 		return -EIO;
-	pr_info(TRACE_PREFIX " %s JOB_GEN job_id=%llu value=%08x%08x lo=%08x hi=%08x writes=1 readback=1 pass=1\n",
+	trace_info(TRACE_PREFIX " %s JOB_GEN job_id=%llu value=%08x%08x lo=%08x hi=%08x writes=1 readback=1 pass=1\n",
 		run_id, (unsigned long long)p.job_gen, hi, lo, lo, hi);
 	return 0;
 }
@@ -1014,7 +1014,7 @@ static int run_full_projection(void)
 		    r->n0 + r->n_valid > ASR_P4_FULL_N_COLS)
 			return -EPROTO;
 #ifdef ASR_P4_FULL_T5_PANEL_CACHE
-		pr_info(TRACE_PREFIX " %s TABLE projection=%s index=%u block=%u shape=%u work=%u cache_cmd=%u job_last=%u m0=%u n0=%u in=%u out=%u pass=1\n",
+		trace_info(TRACE_PREFIX " %s TABLE projection=%s index=%u block=%u shape=%u work=%u cache_cmd=%u job_last=%u m0=%u n0=%u in=%u out=%u pass=1\n",
 			run_id, projection, i, r->block, r->shape, r->work,
 			r->cache_cmd, r->job_last, r->m0, r->n0, r->in_len, r->out_len);
 #endif
