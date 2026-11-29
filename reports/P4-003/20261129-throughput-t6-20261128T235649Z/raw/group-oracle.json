@@ -1,0 +1,50 @@
+{
+  "p1/2": {
+    "groups": 12,
+    "tx_logical_bd": 24,
+    "rx_logical_bd": 24,
+    "max_group_tx_bytes": 155664,
+    "single_btt_limit": 131071,
+    "physical_irq_and_doorbell": "NOT_MEASURED"
+  },
+  "p1/3": {
+    "groups": 8,
+    "tx_logical_bd": 24,
+    "rx_logical_bd": 24,
+    "max_group_tx_bytes": 233496,
+    "single_btt_limit": 131071,
+    "physical_irq_and_doorbell": "NOT_MEASURED"
+  },
+  "p1/4": {
+    "groups": 6,
+    "tx_logical_bd": 24,
+    "rx_logical_bd": 24,
+    "max_group_tx_bytes": 311328,
+    "single_btt_limit": 131071,
+    "physical_irq_and_doorbell": "NOT_MEASURED"
+  },
+  "p2/2": {
+    "groups": 12,
+    "tx_logical_bd": 24,
+    "rx_logical_bd": 24,
+    "max_group_tx_bytes": 40976,
+    "single_btt_limit": 131071,
+    "physical_irq_and_doorbell": "NOT_MEASURED"
+  },
+  "p2/3": {
+    "groups": 8,
+    "tx_logical_bd": 24,
+    "rx_logical_bd": 24,
+    "max_group_tx_bytes": 61464,
+    "single_btt_limit": 131071,
+    "physical_irq_and_doorbell": "NOT_MEASURED"
+  },
+  "p2/4": {
+    "groups": 6,
+    "tx_logical_bd": 24,
+    "rx_logical_bd": 24,
+    "max_group_tx_bytes": 81952,
+    "single_btt_limit": 131071,
+    "physical_irq_and_doorbell": "NOT_MEASURED"
+  }
+}
