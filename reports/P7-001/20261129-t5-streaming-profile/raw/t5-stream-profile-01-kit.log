@@ -1,0 +1,6 @@
+asr-t3: OK
+mic-live-stream: OK
+exec-t3.ko: OK
+asr-t5: OK
+exec-t5.ko: OK
+run.sh: OK
