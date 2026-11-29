@@ -9,7 +9,8 @@ module compute_engine_top #(
     parameter bit BROADCAST_OPERANDS=1'b0,
     parameter integer WEIGHT_MODE=0,
     parameter bit W4_EXTRA_PIPELINE=1'b0,
-    parameter bit W4_TILE_PIPELINE=1'b0
+    parameter bit W4_TILE_PIPELINE=1'b0,
+    parameter bit W4_NARROW_ACC=1'b0
 ) (
     input wire logic clk_compute, rst_compute, cancel,
     input wire logic tile_req_valid, output logic tile_req_ready,
@@ -199,6 +200,7 @@ module compute_engine_top #(
         // A bad descriptor is accepted from IDLE/BETWEEN after MAC drain.
         m8_w4_broadcast_array #(.M_ROWS(M_ROWS), .N_COLS(N_COLS), .ACC_WIDTH(ACC_WIDTH),
                                 .DSP_MAPPING(DSP_MAPPING), .DSP_ROWS(DSP_ROWS), .PAIR_DSP(WEIGHT_MODE == 2),
+                                .NARROW_ACC(W4_NARROW_ACC), .MAX_TOTAL_K(MAX_TOTAL_K),
                                 .REGISTER_CONTRIBUTION(PIPE_W4_RESULT)) array_inst (
             .clk(clk_compute), .rst_compute(rst_compute),
             .clear_acc(clear_acc_q), .flush(flush_mac),
