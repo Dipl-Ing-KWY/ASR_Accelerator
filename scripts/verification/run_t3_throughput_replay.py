@@ -16,6 +16,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--overlap", action="store_true")
     ap.add_argument("--stress", action="store_true")
+    ap.add_argument("--prepare-only", action="store_true")
     args = ap.parse_args()
     frozen = json.loads(args.ledger.read_text())["inputs_and_golden_sha256"]
     args.out.mkdir(parents=True, exist_ok=False)
@@ -55,7 +56,7 @@ def main():
     dataflow = [rtl/"dataflow"/f"{part}.sv" for part in ("tile_ram","operand_reader","m7_projection_feed",
         "m7_projection_feed_overlap","result_store","axis_tx_packer","m7_projection_work")]
     compute = list(sorted((rtl/"compute").glob("*.sv")))
-    tb = Path("pl/tb/dataflow/tb_t3_work_replay.sv")
+    tb = Path("pl/tb/dataflow/tb_t3_work_replay.sv").resolve()
     image = args.out/"sim.vvp"
     compile_cmd = ["iverilog","-g2012","-s","tb_t3_work_replay",
         f"-Ptb_t3_work_replay.OVERLAP_LOAD={int(args.overlap)}","-o",str(image),
@@ -68,6 +69,9 @@ def main():
               "commit":subprocess.check_output(["git","-C",str(args.source_root),"rev-parse","HEAD"],text=True).strip(),
               "source_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [constants,*dataflow,*compute,tb]},
               "steps":[]}
+    if args.prepare_only:
+        (args.out/"execution.json").write_text(json.dumps(result,indent=2)+"\n")
+        return 0
     for cmd, name in [(compile_cmd,"compile"),(run_cmd,"simulation")]:
         with (args.out/f"{name}.log").open("w") as log:
             run = subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)

@@ -1,0 +1,34 @@
+{
+  "serial-steady": {
+    "works": 48,
+    "cycles": 438816,
+    "overlap_cycles": 0,
+    "tx_bytes": 2359680,
+    "rx_bytes": 49152,
+    "macs": 18874368
+  },
+  "serial-stressed": {
+    "works": 48,
+    "cycles": 508534,
+    "overlap_cycles": 0,
+    "tx_bytes": 2359680,
+    "rx_bytes": 49152,
+    "macs": 18874368
+  },
+  "overlap-steady": {
+    "works": 48,
+    "cycles": 330624,
+    "overlap_cycles": 70656,
+    "tx_bytes": 2359680,
+    "rx_bytes": 49152,
+    "macs": 18874368
+  },
+  "overlap-stressed": {
+    "works": 48,
+    "cycles": 400510,
+    "overlap_cycles": 61200,
+    "tx_bytes": 2359680,
+    "rx_bytes": 49152,
+    "macs": 18874368
+  }
+}
