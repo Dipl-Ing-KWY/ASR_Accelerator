@@ -14,17 +14,19 @@ $baseline='/tmp/t3-board-run-01/t3-navigator-board-pair'
 $archive="$Package.tgz"
 if($UsePrestage){
     $archive="$Package-bit-delta.tgz"
-    & tar.exe -czf $archive -C $Package panel16.bin manifest.json SHA256SUMS run_t5_navigator_board_pair.sh run_p6_002_full_projection.sh
+    & tar.exe -czf $archive -C $Package panel16.bin asr_projection_full_replay.ko manifest.json SHA256SUMS run_t5_navigator_board_pair.sh run_p6_002_full_projection.sh
     if($LASTEXITCODE){exit $LASTEXITCODE}
 }
 & $uart -Action Send -LocalFile $archive -RemoteFile $remotePackage -TimeoutSeconds 500 |
     Tee-Object "$report/upload-$number.log"
-$unpack="set -e; mkdir $stage; tar -xzf $remotePackage -C $stage"
+$unpack="set -e; mkdir $stage"
 if($UsePrestage){
-    $unpack+="; tar -xzf /tmp/t5-arm-prestage-01.tgz -C $stage"
+    $unpack+="; tar -xzf /tmp/t5-arm-prestage-01.tgz -C $stage; tar -xzf $remotePackage -C $stage"
 }else{
-    $unpack+="; cd $stage/t5-navigator-board-pair"
-    $stage+='/t5-navigator-board-pair'
+    $leaf=Split-Path -Leaf $Package
+    if($leaf -notmatch '^[A-Za-z0-9_-]+$'){throw 'Invalid package name for UART extraction.'}
+    $unpack+="; tar -xzf $remotePackage -C $stage"
+    $stage+="/$leaf"
 }
 $unpack+="; cd $stage; sha256sum -c SHA256SUMS"
 & $uart -Action Run -TimeoutSeconds 30 -RemoteCommand $unpack -PassThru |
