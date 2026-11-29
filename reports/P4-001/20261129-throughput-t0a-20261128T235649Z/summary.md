@@ -30,3 +30,5 @@ W8 的 PARAM/A/B 为 384 / 1,179,648 / 1,179,648 B。64 位输入理想下界为
 
 归一化账本 checker 已通过含 AXIS stall、装载与 MAC 重叠及 drop-only 的正向样例。篡改 stall 中 payload 的反例以退出码 1 拒绝。[正向结果](raw/checker-output.json) · [反例](raw/checker-bad-stall.log)
 
+
+四个 W4 冻结样本的 f319 RTL 回放通过，稳态总计 9,151 拍。 [命令](raw/w4-replay-command.json) · [日志](raw/w4-replay.log)
