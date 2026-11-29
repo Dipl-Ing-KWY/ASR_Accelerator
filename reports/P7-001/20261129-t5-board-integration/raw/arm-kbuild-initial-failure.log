@@ -1,0 +1,17 @@
+private_sha256_source=cc3015fcda67da7fca79a4ca4f1128617e177b70192c20035ee5f3222c2747c3
+command: make -C /home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source O=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build ARCH=arm CROSS_COMPILE=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/recipe-sysroot-native/usr/bin/arm-amd-linux-gnueabi/arm-amd-linux-gnueabi- M=/home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic W=1 modules
+make: Entering directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
+make[1]: Entering directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build'
+  CC [M]  /home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic/asr_projection_full_replay.o
+In file included from /home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic/asr_projection_full_replay.c:4:
+/home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic/asr_m6_joint_probe.c: In function 'run_work':
+/home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic/asr_m6_joint_probe.c:1275:9: error: 'wait_loop_begin_ns' undeclared (first use in this function)
+ 1275 |         wait_loop_begin_ns = ktime_get_ns();
+      |         ^~~~~~~~~~~~~~~~~~
+/home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic/asr_m6_joint_probe.c:1275:9: note: each undeclared identifier is reported only once for each function it appears in
+make[3]: *** [/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source/scripts/Makefile.build:229: /home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic/asr_projection_full_replay.o] Error 1
+make[2]: *** [/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source/Makefile:1945: /home/ubuntu/t5-panel-board.HP5SGDqC/diagnostic] Error 2
+make[1]: *** [/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source/Makefile:224: __sub-make] Error 2
+make[1]: Leaving directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build'
+make: *** [Makefile:224: __sub-make] Error 2
+make: Leaving directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
