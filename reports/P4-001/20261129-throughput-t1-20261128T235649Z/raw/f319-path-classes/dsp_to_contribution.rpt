@@ -1,0 +1,191 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 01:31:32 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 3 -from [get_cells -hier -quiet -filter {REF_NAME == DSP48E1}] -to [get_cells -hier -quiet -filter {IS_SEQUENTIAL && NAME =~ *contribution*reg*}] -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t1/reports/P4-001/20261129-throughput-t1-20261128T235649Z/raw/f319-path-classes/dsp_to_contribution.rpt
+| Design       : compute_engine_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             2.027ns  (required time - arrival time)
+  Source:                 narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Destination:            narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.250ns  (compute rise@6.250ns - compute rise@0.000ns)
+  Data Path Delay:        4.208ns  (logic 1.292ns (30.706%)  route 2.916ns (69.294%))
+  Logic Levels:           5  (CARRY4=4 LUT2=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.998 - 6.250 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25629, unset)        0.787     0.787    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/clk_compute
+    DSP48_X0Y16          DSP48E1                                      r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X0Y16          DSP48E1 (Prop_dsp48e1_CLK_P[13])
+                                                      0.370     1.157 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/P[13]
+                         net (fo=2, routed)           2.916     4.073    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg_n_92
+    SLICE_X78Y44         LUT2 (Prop_lut2_I0_O)        0.105     4.178 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution[3]_i_2/O
+                         net (fo=1, routed)           0.000     4.178    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution[3]_i_2_n_0
+    SLICE_X78Y44         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.440     4.618 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.618    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[3]_i_1_n_0
+    SLICE_X78Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.098     4.716 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.716    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[7]_i_1_n_0
+    SLICE_X78Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.098     4.814 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.814    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[11]_i_1_n_0
+    SLICE_X78Y47         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.181     4.995 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[12]_i_1/O[0]
+                         net (fo=1, routed)           0.000     4.995    narrow_weights.array_inst/rows[5].contributions[13]_74[12]
+    SLICE_X78Y47         FDRE                                         r  narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    6.250     6.250 r  
+                                                      0.000     6.250 r  clk_compute (IN)
+                         net (fo=25629, unset)        0.748     6.998    narrow_weights.array_inst/clk_compute
+    SLICE_X78Y47         FDRE                                         r  narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[12]/C
+                         clock pessimism              0.000     6.998    
+                         clock uncertainty           -0.035     6.962    
+    SLICE_X78Y47         FDRE (Setup_fdre_C_D)        0.059     7.021    narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[12]
+  -------------------------------------------------------------------
+                         required time                          7.021    
+                         arrival time                          -4.995    
+  -------------------------------------------------------------------
+                         slack                                  2.027    
+
+Slack (MET) :             2.041ns  (required time - arrival time)
+  Source:                 narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Destination:            narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.250ns  (compute rise@6.250ns - compute rise@0.000ns)
+  Data Path Delay:        4.194ns  (logic 1.278ns (30.475%)  route 2.916ns (69.525%))
+  Logic Levels:           4  (CARRY4=3 LUT2=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.998 - 6.250 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25629, unset)        0.787     0.787    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/clk_compute
+    DSP48_X0Y16          DSP48E1                                      r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X0Y16          DSP48E1 (Prop_dsp48e1_CLK_P[13])
+                                                      0.370     1.157 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/P[13]
+                         net (fo=2, routed)           2.916     4.073    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg_n_92
+    SLICE_X78Y44         LUT2 (Prop_lut2_I0_O)        0.105     4.178 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution[3]_i_2/O
+                         net (fo=1, routed)           0.000     4.178    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution[3]_i_2_n_0
+    SLICE_X78Y44         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.440     4.618 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.618    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[3]_i_1_n_0
+    SLICE_X78Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.098     4.716 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.716    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[7]_i_1_n_0
+    SLICE_X78Y46         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.265     4.981 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[11]_i_1/O[1]
+                         net (fo=1, routed)           0.000     4.981    narrow_weights.array_inst/rows[5].contributions[13]_74[9]
+    SLICE_X78Y46         FDRE                                         r  narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    6.250     6.250 r  
+                                                      0.000     6.250 r  clk_compute (IN)
+                         net (fo=25629, unset)        0.748     6.998    narrow_weights.array_inst/clk_compute
+    SLICE_X78Y46         FDRE                                         r  narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[9]/C
+                         clock pessimism              0.000     6.998    
+                         clock uncertainty           -0.035     6.962    
+    SLICE_X78Y46         FDRE (Setup_fdre_C_D)        0.059     7.021    narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[9]
+  -------------------------------------------------------------------
+                         required time                          7.021    
+                         arrival time                          -4.981    
+  -------------------------------------------------------------------
+                         slack                                  2.041    
+
+Slack (MET) :             2.046ns  (required time - arrival time)
+  Source:                 narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Destination:            narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Path Group:             compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.250ns  (compute rise@6.250ns - compute rise@0.000ns)
+  Data Path Delay:        4.189ns  (logic 1.273ns (30.392%)  route 2.916ns (69.608%))
+  Logic Levels:           4  (CARRY4=3 LUT2=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 6.998 - 6.250 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25629, unset)        0.787     0.787    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/clk_compute
+    DSP48_X0Y16          DSP48E1                                      r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X0Y16          DSP48E1 (Prop_dsp48e1_CLK_P[13])
+                                                      0.370     1.157 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg/P[13]
+                         net (fo=2, routed)           2.916     4.073    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/product_stage.lane_source_reg_n_92
+    SLICE_X78Y44         LUT2 (Prop_lut2_I0_O)        0.105     4.178 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution[3]_i_2/O
+                         net (fo=1, routed)           0.000     4.178    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution[3]_i_2_n_0
+    SLICE_X78Y44         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.440     4.618 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.618    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[3]_i_1_n_0
+    SLICE_X78Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.098     4.716 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.716    narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[7]_i_1_n_0
+    SLICE_X78Y46         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.260     4.976 r  narrow_weights.array_inst/rows[5].cols[12].pair_multiply.prepacked.mul/rows[5].cols[13].contribution_stage.contribution_reg[11]_i_1/O[3]
+                         net (fo=1, routed)           0.000     4.976    narrow_weights.array_inst/rows[5].contributions[13]_74[11]
+    SLICE_X78Y46         FDRE                                         r  narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    6.250     6.250 r  
+                                                      0.000     6.250 r  clk_compute (IN)
+                         net (fo=25629, unset)        0.748     6.998    narrow_weights.array_inst/clk_compute
+    SLICE_X78Y46         FDRE                                         r  narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[11]/C
+                         clock pessimism              0.000     6.998    
+                         clock uncertainty           -0.035     6.962    
+    SLICE_X78Y46         FDRE (Setup_fdre_C_D)        0.059     7.021    narrow_weights.array_inst/rows[5].cols[13].contribution_stage.contribution_reg[11]
+  -------------------------------------------------------------------
+                         required time                          7.021    
+                         arrival time                          -4.976    
+  -------------------------------------------------------------------
+                         slack                                  2.046    
+
+
+
+

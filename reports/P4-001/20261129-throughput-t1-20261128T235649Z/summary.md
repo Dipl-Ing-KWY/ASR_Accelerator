@@ -28,3 +28,17 @@
 [候选路径](raw/ooc/routed_paths.rpt) · [基线路由报告](raw/f319-160/routed_timing.rpt) · [候选路径分类](raw/path-classes/class_counts.txt) · [真实 work 命令](raw/xsim-replay-commands.json) · [稳态](raw/xsim-w4-steady.log) · [压力](raw/xsim-w4-stressed.log)
 
 关联 #17、#18。下一次架构评审聚焦同拍错误逻辑和逐 PE 物理提交之间的耦合。若采用已校验输入、注册失效或 generation 隔离，须先冻结撤销、排空和结果发布语义。当前保留完整 tag 检查。
+
+## 同一分类口径的路径
+
+| 路径 | f319 | 4×8 |
+|---|---:|---:|
+| ctrl_to_ce_r | -0.310ns | -0.971ns |
+| axis_operand_to_dsp | 5.830ns 数据路径（OOC 未约束） | 8.150ns 数据路径（OOC 未约束） |
+| dsp_to_contribution | 2.027ns | 2.176ns |
+| contribution_to_acc | 0.891ns | 0.036ns |
+| feedback | 3.659ns | 3.784ns |
+| result_mux_select | 20.944ns 数据路径（OOC 未约束） | 20.851ns 数据路径（OOC 未约束） |
+| result_mux_data | 8.225ns 数据路径（OOC 未约束） | 8.906ns 数据路径（OOC 未约束） |
+
+[基线路径分类](raw/f319-path-classes/class_counts.txt) · [候选路径分类](raw/path-classes/class_counts.txt)
