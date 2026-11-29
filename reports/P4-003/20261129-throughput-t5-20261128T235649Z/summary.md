@@ -18,7 +18,7 @@ Vivado 2025.2、XC7Z020-2、100 MHz 约束的 feeder OOC 综合为 1,120 LUT、6
 | 门 | 状态 |
 |---|---|
 | HOST | PASS，固定 M3 包和独立 INT64/身份账本 |
-| RTL | 联合 48 work 的稳态/背压均 PASS。独立故障/命中边沿另见同 run 的定向记录 |
+| RTL | PASS，联合 48 work 稳态/背压及独立故障/命中边沿 |
 | SYNTH | PASS，16 行独立 BRAM 与 B 双页实图 |
 | ROUTE | NOT_RUN，尚无包含 DMA 的 T8 系统布线 |
 | BOARD / PERF | BLOCKED，开发板目标未枚举，仍需 ARM32 M5/HAL 绑定上线并与 T0b 配对 |
@@ -30,3 +30,6 @@ PS 端现有 Linux 投影 executor 与 HAL 仍按旧版 profile 装载；T5 新 
 
 
 联合负例验证冷 HIT 在接收前报错、错 Za 只统计 8 B PARAM、禁止输出、复位后相同低 32 位但新高 32 位 G 的 FILL→HIT 正确。T5 默认关闭时，48 work T3 回归精确复现 330,624 拍。[联合负例](raw/m6-edge/sim.log) · [T3 回归](raw/t3-regression/simulation.log)
+
+
+独立 feeder 验证确认 FILL 等待匹配退休，错误 tag 不发布、空闲失效和 reset 清除、错 Za 仅消费 PARAM。四次 K640 的完整 lane 跟踪核对 2,560 个 MAC 向量及 81,920 个 A/B 字节。 [独立证据](m7-cache-edges-20261129T/report.md)
