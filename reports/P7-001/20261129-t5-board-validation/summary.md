@@ -27,17 +27,17 @@ W8 16×16 表为每节点 24 work，block 1/2、shape 1、每个输出 tile 1,02
 | 类别 | 状态 | 证据 / 边界 |
 |---|---|---|
 | P1-006 schedule/Golden 输入身份 | PASS | manifest、schedule、Golden 文件 hash 均由 checker 核对；聚合通过独立 copy-plan 构造 |
-| T3 overlap 历史板端记录 | PASS（历史记录重检） | `raw/campaign-fixtures/overlap-{out,ffn3}/{terminal,full}.log`，来源为既有 T3 板测；不重新宣称新增板测 |
-| T5 parser 正向组合 | PASS（合成 fixture） | `raw/campaign-fixtures/panel-{out,ffn3}/{terminal,full}.log`；T5 ID/短包/FILL-HIT 字段由转换脚本修改，不是硬件输出 |
+| T3 overlap 历史板端记录 | PASS（历史记录重检） | `raw/campaign-fixtures/overlap-{out,ffn3}/{terminal,full}.log`，来源为既有 T3 板测；此次真实双 profile campaign 由 T5 镜像再次跑 overlap 与 panel 两组，保存在 integration `raw/t5-ab-01/` |
+| T5 parser 正向组合 | PASS（合成 fixture + 实际板端） | `raw/campaign-fixtures/panel-{out,ffn3}/` 继续作为清晰标记的合成负载；实板结果见 `raw/real-board-host-check.json`，四个 run 标签均从实际包模式解析为 `T5_{overlap,panel}_{out,ffn3}` |
 | Checker 负例 | PASS | `raw/negative-tests.log`：T5 work table 将 HIT 错标 FILL、篡改 aggregate digest 均按预期 exit 1；显式 package 模式缺少恢复记录也 exit 1；`raw/timing-restoration-negative-tests.log` 检查缺失 RX、PL 输入长度不匹配、完成早于 START、boot ID 不同和 restore 失败 |
-| 时间戳与恢复判据 | PASS（合成 predicate cases） | 每个 run 保留 24 work 的 START 与 PL/TX/RX 原始 ns、START→PL IRQ / START→最后完成的逐项时延和总和；另报 OUT+FFN3 双路和。生命周期校验仅在实际 package 标记出现时强制；当前未有实际 T5 package campaign |
+| 时间戳与恢复判据 | PASS（合成 predicate cases） | 每个 run 保留 24 work 的 START 与 PL/TX/RX 原始 ns、START→PL IRQ / START→最后完成的逐项时延和总和；另报 OUT+FFN3 双路和。生命周期校验仅在实际 package 标记出现时强制；实板 same-boot/恢复已通过，合成错配反例按预期拒绝 |
 | Python 语法检查 | PASS | `raw/checker-positive.log` 记录 `py_compile` 与正向命令；命令从 T5 隔离工作树目录执行 |
 | 冻结 T5 EDGE_ONLY XSim | PASS | `f6a95ba7fa6172e9631dd98e2ebac0f52ba08540` 和更新快照 `2820bea74ec1554f15edfbea53a5cd1a8dc223af` 均通过 cold HIT、Za 错误仅计 PARAM、同低 32 位的新 generation FILL 重建。最新命令/日志/输入快照见 `raw/edge-only-r3-command.log` 与 `raw/edge-only-r3/`；前次证据保留在 `raw/edge-only/`。 |
-| T5 实际板端 RX/三完成/最终停机 | NOT_RUN | 当前没有 T5 实板日志；本次未访问开发板或 VM。不可将 T3 历史或 T5 合成 fixture 作为 T5 board PASS |
-| T5 same-boot 配对与联合恢复 | NOT_RUN（无真实 T5 package campaign） | checker 已冻结约束：六个 runner 状态快照必须有同一 UUID boot ID，且 `restore.result=RESTORED_JOINT_IDLE`；当前未有真实 campaign 证据 |
+| T5 实际板端 RX/三完成/最终停机 | PASS（T5 双 profile campaign） | 主 Agent 完成 COM3 campaign，runner `EXIT=0`；四 run 的实际 RX 1024 B、TX/RX/M6 完成、Golden/guard、聚合 digest、FINAL_STOP 均通过。原始日志在 `../20261129-t5-board-integration/raw/t5-ab-01/`，host checker 全量结果在 `raw/real-board-host-check.json` |
+| T5 same-boot 配对与联合恢复 | PASS | 六个状态快照 boot UUID 均为 `28f3d269-bbbe-4f99-beb3-35bf7e8f116f`；`restore.result=RESTORED_JOINT_IDLE`。证据在 integration `raw/t5-ab-01/`，判据结果在 `raw/real-board-host-check.json` |
 | T5 ARM32 modules / DT | PASS | [P7-001 integration report](../20261129-t5-board-integration/summary.md) 中 ARM32 Kbuild 与 DTBO 记录 |
 | T5 系统 route | IN_PROGRESS | [Vivado execution record](../20261129-t5-board-integration/raw/vivado-execution.json)；route 当前仍在运行 |
-| T5 M6-cycle 目标 | 合成 fixture 为 NOT_MET；实板 NOT_RUN | Fixture 中每 work 6,500 周期，48 work 合计 312,000，故 JSON 报 `NOT_MET`，但功能检查仍 exit 0。真实周期须由 T5 `M6_CYCLES` 记录计算。Cycle gate 与 timestamp window、Golden arithmetic 状态分开记录。 |
+| T5 M6-cycle 目标 | NOT_MET；功能结果 PASS | 实际 panel 两 projection 共 310,640 M6 cycles，目标 300,000；Checker 保留功能 PASS。双 profile 诊断时间总和：overlap START→PL/all=`9,868,872/14,532,984 ns`，panel=`7,059,606/11,120,190 ns`。周期、Linux 诊断时间及 Golden arithmetic 分开报告。 |
 | 在线 Custom Op / 正式端到端性能 | NOT_RUN | HAL/ORT 接入和同 PCM 实板性能配对仍需后续证据 |
 
 Board logs expose actual RX length and a board-side `golden=1` check, but do not contain raw RX bytes. This checker independently compares the logged aggregate digest against a schedule-derived oracle and verifies all 1,024-byte RX completions; it cannot independently byte-compare individual raw hardware RX payloads absent a payload dump. That evidence limitation is explicit and the report does not claim raw-byte capture.
@@ -45,7 +45,8 @@ Board logs expose actual RX length and a board-side `golden=1` check, but do not
 ## 文件与命令
 
 - 新增 checker: [`check_t5_navigator_board_pair.py`](../../../tests/dma/board/check_t5_navigator_board_pair.py)
-- 完整正向命令输出: `raw/checker-positive.log`
+- 完整正向命令输出: `raw/checker-positive.log`（合成 host fixture）
+- 实际板端 checker 结果与 stdout: `raw/real-board-host-check.json`、`raw/real-board-host-check.log`；板端原始输入在 integration report `raw/t5-ab-01/`
 - 完整负向命令输出: `raw/negative-tests.log` 与 `raw/timing-restoration-negative-tests.log`
 - EDGE_ONLY 新快照 `2820bea`: `raw/edge-only-r3/`；命令输出 `raw/edge-only-r3-command.log`
 - 四组逐行完整 fixture 和 SHA-256: `raw/campaign-fixtures/`
@@ -76,10 +77,22 @@ python tests/dma/board/check_t5_navigator_board_pair.py `
   --result-json <evidence-dir>/host-check.json
 ```
 
-每个 run 的时间统计来自 `START` 和 `EVENT kind=PL/TX/RX` 原始日志；按 tag 绑定到已通过 `WORK_COMPLETE`/summary 长度检查的 work，并要求 PL IRQ `in` 字节数一致。JSON 保留绝对时间与逐 work duration，报告 OUT+FFN3 每组总和；这些诊断纳秒值不折算或替代 M6 周期。实际包模式还必须包含 `initial.txt`、`overlap-before.txt`、`overlap-after.txt`、`panel-before.txt`、`panel-after.txt`、`restored.txt`，boot UUID 一致，并且 `restore.result` 精确为 `RESTORED_JOINT_IDLE`。T5 记录还需包含每 run 的 24 条 `TABLE`（cache_cmd 1/2）、非零 64-bit `JOB_GEN`、复位清零读回，以及 24 条 `M6_CYCLES tag=... cycles=... complete_ns=... lo=... hi=...`。M6 cycle 总量只报告实际硬件计数；超过 300,000 周期会标为 `NOT_MET`，但不会抹除 TX/RX/M6、Golden 和安全停止的功能结果。
+此次真实板端验收实际命令（campaign raw 保持原样；报告存档的是独立 host checker 输出）：
+
+```powershell
+python tests/dma/board/check_t5_navigator_board_pair.py `
+  --campaign-dir reports/P7-001/20261129-t5-board-integration/raw/t5-ab-01 `
+  --bundle D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate `
+  --t3-kit D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/build/t3-navigator-board-pair-r2 `
+  --t5-package build/t5-navigator-board-pair `
+  --result-json reports/P7-001/20261129-t5-board-validation/raw/real-board-host-check.json
+```
+
+
+每个 run 的时间统计来自 `START` 和 `EVENT kind=PL/TX/RX` 原始日志；按 tag 绑定到已通过 `WORK_COMPLETE`/summary 长度检查的 work，并要求 PL IRQ `in` 字节数一致。JSON 保留绝对时间与逐 work duration，报告 OUT+FFN3 每组总和；这些诊断纳秒值不折算或替代 M6 周期。实际 package mode 的 overlap run label 为 `T5_overlap_*`，合成历史 T3 fixture 使用 `T3_overlap_*`；checker 根据 package hashes/包参数切换精确标签，两个模式共享其余完整判据。实际包模式还必须包含 `initial.txt`、`overlap-before.txt`、`overlap-after.txt`、`panel-before.txt`、`panel-after.txt`、`restored.txt`，boot UUID 一致，并且 `restore.result` 精确为 `RESTORED_JOINT_IDLE`。T5 记录还需包含每 run 的 24 条 `TABLE`（cache_cmd 1/2）、非零 64-bit `JOB_GEN`、复位清零读回，以及 24 条 `M6_CYCLES tag=... cycles=... complete_ns=... lo=... hi=...`。M6 cycle 总量只报告实际硬件计数；超过 300,000 周期会标为 `NOT_MET`，但不会抹除 TX/RX/M6、Golden 和安全停止的功能结果。
 
 Fixtures 由 `python reports/P7-001/20261129-t5-board-validation/raw/synthesize_t5_pair_fixtures.py` 在 T5 task workspace 中产生。负例由 `python reports/P7-001/20261129-t5-board-validation/raw/run_checker_negative_cases.py` 运行。完整输出保存在报告 raw 目录。
 
 ## 后续交接
 
-检查器适用于四个目录 `overlap-out`、`overlap-ffn3`、`panel-out`、`panel-ffn3`，每个包含板端的 `terminal.log` 与 `full.log`。真正的 T5 板端记录就绪后，使用相同 bundle 与命令重跑；只有 T5 两路真实记录、host checker 的 same-boot 与安全恢复检查都通过后才能关闭板测项。整机性能结论另按 P7-001/T-PERF-01 记录，不能由本诊断包的每 work 结果推导。
+检查器适用于四个目录 `overlap-out`、`overlap-ffn3`、`panel-out`、`panel-ffn3`，每个包含板端的 `terminal.log` 与 `full.log`。T5 实际双 profile board checker 已对 `../20261129-t5-board-integration/raw/t5-ab-01/` 完成复核并 PASS。M6 cycle 工程目标 300,000 未达成；整机性能结论仍按 P7-001/T-PERF-01 的同 PCM 实验单独记录，不能由该诊断包的每 work 指标推导。

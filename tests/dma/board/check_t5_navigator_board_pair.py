@@ -293,9 +293,10 @@ def verify_lifecycle(campaign: Path) -> dict:
             "states": {state: str((campaign / f"{state}.txt").resolve()) for state in LIFECYCLE_STATES}}
 
 
-def verify_run(folder: Path, key: str, expected: dict) -> dict:
+def verify_run(folder: Path, key: str, expected: dict, actual_package_mode: bool = False) -> dict:
     profile = PROFILES[key]
-    label = "T3_overlap" if profile["mode"] == "overlap" else "T5_panel"
+    label = ("T5_" if actual_package_mode else
+             ("T3_" if profile["mode"] == "overlap" else "T5_")) + profile["mode"]
     expected_tag = f"{label}_{profile['projection']}"
     terminal = (folder / "terminal.log").read_text(encoding="utf-8").splitlines()
     full = (folder / "full.log").read_text(encoding="utf-8").splitlines()
@@ -496,8 +497,15 @@ def main() -> int:
     ap.add_argument("--result-json", type=Path, help="optional machine-readable result output")
     args = ap.parse_args()
     try:
+        lifecycle_markers = {"restore.result", *(f"{state}.txt" for state in LIFECYCLE_STATES)}
+        package_markers = {"overlap.image.sha256", "overlap.software.sha256",
+                           "panel.image.sha256", "panel.software.sha256"}
+        lifecycle_present = any((args.campaign_dir / name).exists() for name in lifecycle_markers)
+        actual_package_mode = bool(args.t3_kit or args.t5_package) or any(
+            (args.campaign_dir / name).exists() for name in package_markers
+        )
         references = {p: load_reference(args.bundle, p) for p in ("out", "ffn3")}
-        result = {key: verify_run(args.campaign_dir / key, key, references[spec["projection"]])
+        result = {key: verify_run(args.campaign_dir / key, key, references[spec["projection"]], actual_package_mode)
                   for key, spec in PROFILES.items()}
         t5_cycles = result["panel-out"]["m6_cycles"] + result["panel-ffn3"]["m6_cycles"]
         result["t5_m6_engineering_window"] = {"cycles": t5_cycles, "limit_cycles": 300000,
@@ -506,13 +514,6 @@ def main() -> int:
              "arithmetic_golden_status": "PASS",
              "scope": "sum of physical per-work M6_CYCLES over OUT and FFN3; separate from wall-clock timestamp window and arithmetic Golden status"}
         result["package_hashes"] = verify_package_hashes(args.campaign_dir, args.t3_kit, args.t5_package)
-        lifecycle_markers = {"restore.result", *(f"{state}.txt" for state in LIFECYCLE_STATES)}
-        package_markers = {"overlap.image.sha256", "overlap.software.sha256",
-                           "panel.image.sha256", "panel.software.sha256"}
-        lifecycle_present = any((args.campaign_dir / name).exists() for name in lifecycle_markers)
-        actual_package_mode = bool(args.t3_kit or args.t5_package) or any(
-            (args.campaign_dir / name).exists() for name in package_markers
-        )
         if actual_package_mode:
             result["restoration"] = verify_lifecycle(args.campaign_dir)
         elif lifecycle_present:

@@ -1,9 +1,9 @@
 {
   "repository_head": "2820bea74ec1554f15edfbea53a5cd1a8dc223af",
-  "formal_validation_subject": "host parser against archived T3 traces and explicitly synthetic T5 traces, synthetic timing/restoration predicate cases, plus frozen EDGE_ONLY XSim run on 2820bea; no T5 board validation",
+  "formal_validation_subject": "actual archived T5 overlap/panel board campaign rechecked with package-bound identity, same-boot restore and trace timing, plus synthetic parser predicates and frozen EDGE_ONLY XSim; raw board logs are in the integration report",
   "checker": {
     "path": "tests/dma/board/check_t5_navigator_board_pair.py",
-    "sha256": "424bdadd6a851cd2be9bb797b17cfe1e2ed7cd9b0f69f0cd83514af758e084ed"
+    "sha256": "1b46635ea633a674a3c15740868ff87a9f4f3d42121a9802dd2b9b41cd228009"
   },
   "reference": {
     "path": "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate/manifest.json",
@@ -50,5 +50,29 @@
     }
   },
   "timing_restoration_test_script_sha256": "7b8a34af4c646c7470662245f5cb24ea6c28ef07ab66c380764692ac4fc8e5fc",
-  "commands_json_sha256": "68d5eb112e171b1b00da837ad51475b45beeeb6c351e83e072f05ab144cea5ab"
+  "commands_json_sha256": "68d5eb112e171b1b00da837ad51475b45beeeb6c351e83e072f05ab144cea5ab",
+  "checker_patch_parent": "00819733c1191318c5ab52079a7eb781efbe6050",
+  "real_board_campaign": {
+    "classification": "ACTUAL_T5_COM3_CAMPAIGN_ARCHIVE_RECHECKED_BY_HOST_CHECKER",
+    "evidence_dir": "reports/P7-001/20261129-t5-board-integration/raw/t5-ab-01",
+    "mode": "actual packages; all four run labels use T5_{overlap,panel}_{out,ffn3}",
+    "checker_command_log": "raw/real-board-host-check-command.log",
+    "checker_command_log_sha256": "dd1cc4073bb78c6b42249801e1c68b57bd1adaf5d6dcfc2033d214d8af874724",
+    "checker_stdout": "raw/real-board-host-check.log",
+    "checker_stdout_sha256": "3b71fc3cc3f8707edb9235ba46dbe0e932ba7b631891bb505457af14f5ca724f",
+    "checker_result": "raw/real-board-host-check.json",
+    "checker_result_sha256": "cad45f59889489b1d43157b75f5bc051c1831b2c0ad58a647eeaed05b47e67a8",
+    "exit_code": 0,
+    "package_hashes": "PASS",
+    "restoration": "PASS: RESTORED_JOINT_IDLE",
+    "boot_id": "28f3d269-bbbe-4f99-beb3-35bf7e8f116f",
+    "aggregate_golden": "PASS for OUT and FFN3",
+    "t5_m6_cycles": 310640,
+    "m6_cycle_limit": 300000,
+    "engineering_gate": "NOT_MET; functional status PASS",
+    "pair_trace_sums_ns": {
+      "start_to_pl_irq": 16928478,
+      "start_to_all_completions": 25653174
+    }
+  }
 }

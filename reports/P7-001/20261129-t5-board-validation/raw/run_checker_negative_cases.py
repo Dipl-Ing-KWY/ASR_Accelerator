@@ -55,7 +55,13 @@ lines.extend([f"CASE {name} expected_exit=1 actual_exit={proc.returncode}", proc
    "actual_exit": proc.returncode, "stderr": proc.stderr}, indent=2) + "\n", encoding="utf-8")
 # Supplying a board package explicitly activates actual-campaign lifecycle requirements.
 name = "package_mode_missing_restore"
-proc = subprocess.run(["python", str(CHECKER), "--campaign-dir", str(SOURCE), "--bundle", str(BUNDLE),
+actual_mode_root = OUT / name / "campaign"
+shutil.copytree(SOURCE, actual_mode_root)
+for projection in ("out", "ffn3"):
+    for filename in ("terminal.log", "full.log"):
+        path = actual_mode_root / f"overlap-{projection}" / filename
+        path.write_text(path.read_text(encoding="utf-8").replace("T3_overlap_", "T5_overlap_"), encoding="utf-8", newline="\n")
+proc = subprocess.run(["python", str(CHECKER), "--campaign-dir", str(actual_mode_root), "--bundle", str(BUNDLE),
                       "--t5-package", str(OUT / "nonexistent-package")], text=True, capture_output=True, check=False)
 if proc.returncode != 1 or "actual campaign lacks restore.result=RESTORED_JOINT_IDLE" not in proc.stderr:
     raise SystemExit(f"{name}: expected actual-campaign lifecycle rejection; got {proc.returncode}\n{proc.stderr}")
