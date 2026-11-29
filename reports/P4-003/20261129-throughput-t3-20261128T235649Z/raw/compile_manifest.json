@@ -1,0 +1,28 @@
+{
+  "task": "T3",
+  "base_commit": "736b404f9651495d10f4a63f62b5924e3900dec8",
+  "spec_commit": "991af3d7bc8865ea46f7a1d227a4ef09f8a557be",
+  "implementation_identity": "f31900ec87253cde0116c096d45abaf54305257a",
+  "compile_fixture": "minimal package constants: TILE_M=8,TILE_N=8,TILE_K=64,AXIS_BYTES=8; not a frozen model package",
+  "compiler": "Icarus Verilog",
+  "version_exit": 0,
+  "commands": [
+    "iverilog -g2012 -s m7_projection_feed_overlap -o build/t3-20261129-sanity-compile/overlap8.vvp <compile-fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv",
+    "iverilog -g2012 -s m7_projection_feed_overlap -Pm7_projection_feed_overlap.M_ROWS=16 -Pm7_projection_feed_overlap.N_COLS=16 -o build/t3-20261129-sanity-compile/overlap16.vvp <compile-fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv",
+    "iverilog -g2012 -s m7_projection_feed -o build/t3-20261129-sanity-compile/serial.vvp <compile-fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv"
+  ],
+  "exit_codes": {
+    "overlap8": 0,
+    "serial": 0,
+    "overlap16": 0
+  },
+  "sha256": {
+    "pl/rtl/dataflow/m7_projection_feed_overlap.sv": "d159a43e072ce8b5ff6dd73193c0be5eb665bc202566ac204ea29e3ed5018dd9",
+    "pl/rtl/dataflow/operand_reader.sv": "fbe1109a2e6ef95576456f49118dc0e5cd381538629d1f59edc5e53d950e571f",
+    "build/t3-20261129-sanity-compile/p1006_reference_constants.sv": "4efb97ca1b7d9abc7b537b0fad7ba7d0adbae10d423f619291c797745b8cc32b",
+    "reports\\P4-003\\20261129-throughput-t3-20261128T235649Z\\raw\\compile-8x8.log": "945008d499e109bd1213539c7899b042b5d1345c619cd11fbc9072a9dd5dfa8f",
+    "reports\\P4-003\\20261129-throughput-t3-20261128T235649Z\\raw\\compile-16x16.log": "945008d499e109bd1213539c7899b042b5d1345c619cd11fbc9072a9dd5dfa8f",
+    "reports\\P4-003\\20261129-throughput-t3-20261128T235649Z\\raw\\compile-serial.log": "945008d499e109bd1213539c7899b042b5d1345c619cd11fbc9072a9dd5dfa8f",
+    "reports\\P4-003\\20261129-throughput-t3-20261128T235649Z\\raw\\iverilog-version.log": "afe39246ebea2fc44b4de97450548f6e0b4281f87666efc2d35d2cf11968b282"
+  }
+}
