@@ -8,4 +8,5 @@ PASS: panel-out run=T5_panel_out works=24 tx=1011904 rx=24576 aggregate=8c57825c
 PASS: panel-ffn3 run=T5_panel_ffn3 works=24 tx=266432 rx=24576 aggregate=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb fill=2 hit=22
 PASS: T3 overlap vs T5 panel pair; each work has TX/RX/M6 completion, RX length, Golden/guards, aggregate and FINAL_STOP
 T5 M6_CYCLES: 312000/300000 cycles @100MHz; engineering gate NOT_MET (functional result retained regardless)
+Trace timing sums (diagnostic ns; START-to-PL / START-to-all): overlap=10088388/14781066 panel=10088388/14781066 pair=20176776/29562132 (not M6 cycles)
 Package hashes: NOT_PROVIDED

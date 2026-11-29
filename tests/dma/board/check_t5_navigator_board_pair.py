@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -57,6 +58,8 @@ TABLE = re.compile(r"projection=(out|ffn3) index=(\d+) block=(\d+) shape=(\d+) w
 JOB_GEN = re.compile(r"JOB_GEN job_id=(\d+) value=([0-9a-f]{16}) lo=([0-9a-f]{8}) hi=([0-9a-f]{8}) writes=1 readback=1 pass=1$")
 RESET_JOB_GEN = re.compile(r"RESET_JOB_GEN lo=([0-9a-f]{8}) hi=([0-9a-f]{8})$")
 M6_CYCLES = re.compile(r"M6_CYCLES tag=(\d+) cycles=(\d+) complete_ns=(\d+) lo=([0-9a-f]{8}) hi=([0-9a-f]{8})$")
+BOOT_ID = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
+LIFECYCLE_STATES = ("initial", "overlap-before", "overlap-after", "panel-before", "panel-after", "restored")
 
 
 def sha(data: bytes) -> str:
@@ -205,6 +208,91 @@ def parse_work_summary(line: str, expected: dict, index: int, profile: dict) -> 
     return v
 
 
+def parse_timings(lines: list[str], run_id: str, input_lengths: dict[int, int]) -> dict:
+    """Bind raw START/EVENT timestamps to work lengths already proven by completions."""
+    starts: dict[int, int] = {}
+    epochs: dict[int, str] = {}
+    events: dict[int, dict[str, int]] = {}
+    event_fields: dict[int, dict[str, dict[str, str]]] = {}
+    for line in lines:
+        words = line.split()
+        if len(words) < 3 or words[:2] != [f"{PREFIX}_TRACE", run_id]:
+            continue
+        kind = words[2]
+        if kind not in ("START", "EVENT"):
+            continue
+        values = fields(" ".join(words[3:]))
+        try:
+            tag = int(values["tag"])
+            timestamp = int(values["ns"])
+        except (KeyError, ValueError) as exc:
+            raise ValueError(f"{run_id}: malformed {kind} timing record") from exc
+        if tag not in input_lengths or timestamp <= 0:
+            raise ValueError(f"{run_id}: timing tag outside completed-work set or invalid timestamp")
+        if kind == "START":
+            if tag in starts or values.get("status") != "00000001" or not values.get("epoch"):
+                raise ValueError(f"{run_id}: duplicate or invalid START")
+            starts[tag] = timestamp
+            epochs[tag] = values["epoch"]
+            continue
+        event = values.get("kind")
+        if event not in ("PL", "TX", "RX") or event in events.setdefault(tag, {}):
+            raise ValueError(f"{run_id}: invalid or duplicate completion event")
+        if values.get("epoch") != epochs.get(tag):
+            raise ValueError(f"{run_id}[{tag}]: completion event belongs to another epoch or has no START")
+        if event in ("TX", "RX"):
+            if (values.get("valid"), values.get("result"), values.get("duplicate")) != ("1", "0", "0"):
+                raise ValueError(f"{run_id}[{tag}]: DMA timing event reports failure")
+        elif (values.get("irq"), values.get("status"), values.get("error"), values.get("out")) != (
+            "00000001", "00000002", "00000000", "1024"
+        ):
+            raise ValueError(f"{run_id}[{tag}]: PL timing event status/output mismatch")
+        if event == "PL" and values.get("in") != str(input_lengths[tag]):
+            raise ValueError(f"{run_id}[{tag}]: PL IRQ length differs from validated per-work length")
+        events[tag][event] = timestamp
+        event_fields.setdefault(tag, {})[event] = values
+    tags = set(input_lengths)
+    if set(starts) != tags or set(events) != tags:
+        raise ValueError(f"{run_id}: missing paired START/EVENT timing records")
+    samples = []
+    for tag in sorted(tags):
+        row = events[tag]
+        start = starts[tag]
+        if set(row) != {"PL", "TX", "RX"} or min(row.values()) < start:
+            raise ValueError(f"{run_id}[{tag}]: incomplete or non-monotonic completion timestamps")
+        if event_fields[tag]["PL"].get("in") != str(input_lengths[tag]):
+            raise ValueError(f"{run_id}[{tag}]: PL IRQ length is unbound")
+        samples.append({"tag": tag, "input_bytes": input_lengths[tag], "start_ns": start,
+                        "pl_irq_ns": row["PL"], "tx_completion_ns": row["TX"],
+                        "rx_completion_ns": row["RX"],
+                        "start_to_pl_irq_ns": row["PL"] - start,
+                        "start_to_all_completions_ns": max(row.values()) - start})
+    metrics = {key: {"sum_ns": sum(row[key] for row in samples),
+                     "median_ns": statistics.median(row[key] for row in samples)}
+               for key in ("start_to_pl_irq_ns", "start_to_all_completions_ns")}
+    return {"work_count": len(samples), "samples": samples, "metrics": metrics}
+
+
+def verify_lifecycle(campaign: Path) -> dict:
+    """Validate runner state snapshots and automatic joint-idle restoration."""
+    restore_path = campaign / "restore.result"
+    if not restore_path.is_file() or restore_path.read_text(encoding="utf-8").strip() != "RESTORED_JOINT_IDLE":
+        raise ValueError("actual campaign lacks restore.result=RESTORED_JOINT_IDLE")
+    boot_ids = {}
+    for state in LIFECYCLE_STATES:
+        path = campaign / f"{state}.txt"
+        if not path.is_file():
+            raise ValueError(f"actual campaign is missing lifecycle snapshot {path.name}")
+        ids = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if BOOT_ID.fullmatch(line.strip())]
+        if len(ids) != 1:
+            raise ValueError(f"{path.name}: expected exactly one UUID boot ID, found {len(ids)}")
+        boot_ids[state] = ids[0].lower()
+    if len(set(boot_ids.values())) != 1:
+        raise ValueError("actual paired runs/restoration do not share one uninterrupted boot ID")
+    return {"status": "PASS", "restore_result": "RESTORED_JOINT_IDLE", "boot_id": next(iter(boot_ids.values())),
+            "states": {state: str((campaign / f"{state}.txt").resolve()) for state in LIFECYCLE_STATES}}
+
+
 def verify_run(folder: Path, key: str, expected: dict) -> dict:
     profile = PROFILES[key]
     label = "T3_overlap" if profile["mode"] == "overlap" else "T5_panel"
@@ -347,13 +435,15 @@ def verify_run(folder: Path, key: str, expected: dict) -> dict:
         row_spec = expected["rows"][i]
         fill = i in (0, 12)
         in_bytes = profile["input"] if profile["mode"] == "overlap" or fill else 8 + row_spec["slice_count"] * 1024
-        for name, want in {"projection": profile["projection"], "work": i, "block": profile["block"],
+        for name, want in {"projection": profile["projection"], "tag": i + 1, "work": i, "block": profile["block"],
                            "shape": 1, "in": in_bytes, "out": 1024, "actual": 1024,
                            "armed": 1, "start": 1, "tx": 1, "rx": 1, "m6": 1,
                            "golden": 1, "guards": 1, "pass": 1}.items():
             got = v.get(name)
             if got != str(want):
                 raise ValueError(f"{key}[{i}] WORK_COMPLETE {name}: got {got}, expected {want}")
+    timing_lengths = {i + 1: int(fields(line)["in"]) for i, line in enumerate(trace_work_complete)}
+    timing = parse_timings(full, run_id, timing_lengths)
     for i, line in enumerate(trace_complete):
         v = fields(line)
         # Each matching completion reports real MM2S, S2MM, and M6 terminal state.
@@ -391,7 +481,8 @@ def verify_run(folder: Path, key: str, expected: dict) -> dict:
             "identity": identity, "fill_count": 0 if profile["mode"] == "overlap" else 2,
             "hit_count": 0 if profile["mode"] == "overlap" else 22,
             "tx_bytes": sum(int(w["input"]) for w in parsed), "rx_bytes": 24576,
-            "m6_cycles": sum(cycles), "m6_cycles_per_work": cycles}
+            "m6_cycles": sum(cycles), "m6_cycles_per_work": cycles,
+            "timing": timing}
 
 
 def main() -> int:
@@ -411,10 +502,38 @@ def main() -> int:
         t5_cycles = result["panel-out"]["m6_cycles"] + result["panel-ffn3"]["m6_cycles"]
         result["t5_m6_engineering_window"] = {"cycles": t5_cycles, "limit_cycles": 300000,
              "clock_hz": 100000000, "status": "PASS" if t5_cycles <= 300000 else "NOT_MET",
-             "functional_status": "PASS", "timestamp_window_status": "NOT_EVALUATED",
+             "functional_status": "PASS", "timestamp_window_status": "REPORTED_DIAGNOSTIC",
              "arithmetic_golden_status": "PASS",
              "scope": "sum of physical per-work M6_CYCLES over OUT and FFN3; separate from wall-clock timestamp window and arithmetic Golden status"}
         result["package_hashes"] = verify_package_hashes(args.campaign_dir, args.t3_kit, args.t5_package)
+        lifecycle_markers = {"restore.result", *(f"{state}.txt" for state in LIFECYCLE_STATES)}
+        package_markers = {"overlap.image.sha256", "overlap.software.sha256",
+                           "panel.image.sha256", "panel.software.sha256"}
+        lifecycle_present = any((args.campaign_dir / name).exists() for name in lifecycle_markers)
+        actual_package_mode = bool(args.t3_kit or args.t5_package) or any(
+            (args.campaign_dir / name).exists() for name in package_markers
+        )
+        if actual_package_mode:
+            result["restoration"] = verify_lifecycle(args.campaign_dir)
+        elif lifecycle_present:
+            raise ValueError("synthetic fixture must not mix partial actual-package lifecycle evidence")
+        else:
+            result["restoration"] = {"status": "NOT_PROVIDED",
+                                      "reason": "synthetic host fixtures are kept separate from actual board lifecycle evidence"}
+        result["timing_scope"] = {
+            "status": "PASS", "clock_domain": "diagnostic Linux trace nanoseconds",
+            "metrics": "per-work START to PL IRQ and START to the latest of PL/TX/RX completion",
+            "dual_profile_sums_ns": {
+                mode: {metric: sum(result[f"{mode}-{projection}"]["timing"]["metrics"][metric]["sum_ns"]
+                                   for projection in ("out", "ffn3"))
+                      for metric in ("start_to_pl_irq_ns", "start_to_all_completions_ns")}
+                for mode in ("overlap", "panel")
+            },
+            "pair_sums_ns": {metric: sum(result[f"{mode}-{projection}"]["timing"]["metrics"][metric]["sum_ns"]
+                                         for mode in ("overlap", "panel") for projection in ("out", "ffn3"))
+                              for metric in ("start_to_pl_irq_ns", "start_to_all_completions_ns")},
+            "separation": "raw diagnostic timestamps are independent of M6_CYCLES and aggregate arithmetic Golden checks"
+        }
         result["source"] = {"bundle": str(args.bundle.resolve()), "manifest_sha256": EXPECTED_16_MANIFEST_SHA256,
                             "profile": "P1-006 16x16 schedule / Golden; aggregate independently rebuilt"}
         result["board_payload_scope"] = "raw RX bytes are not present in logs; actual byte count and three completions plus board golden flags are checked"
@@ -430,6 +549,12 @@ def main() -> int:
               f"aggregate={item['aggregate_sha256']} fill={item['fill_count']} hit={item['hit_count']}")
     print("PASS: T3 overlap vs T5 panel pair; each work has TX/RX/M6 completion, RX length, Golden/guards, aggregate and FINAL_STOP")
     print(f"T5 M6_CYCLES: {t5_cycles}/300000 cycles @100MHz; engineering gate {result['t5_m6_engineering_window']['status']} (functional result retained regardless)")
+    sums = result["timing_scope"]["dual_profile_sums_ns"]
+    pair = result["timing_scope"]["pair_sums_ns"]
+    print("Trace timing sums (diagnostic ns; START-to-PL / START-to-all): "
+          f"overlap={sums['overlap']['start_to_pl_irq_ns']}/{sums['overlap']['start_to_all_completions_ns']} "
+          f"panel={sums['panel']['start_to_pl_irq_ns']}/{sums['panel']['start_to_all_completions_ns']} "
+          f"pair={pair['start_to_pl_irq_ns']}/{pair['start_to_all_completions_ns']} (not M6 cycles)")
     print(f"Package hashes: {result['package_hashes']['status']}")
     return 0
 

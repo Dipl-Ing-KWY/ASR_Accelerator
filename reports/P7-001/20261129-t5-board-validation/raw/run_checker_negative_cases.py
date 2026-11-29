@@ -36,4 +36,32 @@ for name, (folder, old, new) in cases.items():
     (OUT / name / "result.json").write_text(json.dumps({"case": name, "expected_exit": 1,
        "actual_exit": proc.returncode, "stderr": proc.stderr}, indent=2) + "\n", encoding="utf-8")
 (HERE / "negative-tests.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
+# Tag/work binding is checked separately because only the full trace is mutated.
+name = "work_complete_tag_mismatch"
+case_root = OUT / name / "campaign"
+shutil.copytree(SOURCE, case_root)
+path = case_root / "panel-out/full.log"
+text = path.read_text(encoding="utf-8")
+needle = " WORK_COMPLETE projection=out epoch=1 tag=1 "
+if needle not in text:
+    raise SystemExit("synthetic fixture lacks the expected first WORK_COMPLETE record")
+path.write_text(text.replace(needle, " WORK_COMPLETE projection=out epoch=1 tag=2 ", 1), encoding="utf-8", newline="\n")
+proc = subprocess.run(["python", str(CHECKER), "--campaign-dir", str(case_root), "--bundle", str(BUNDLE)],
+                      text=True, capture_output=True, check=False)
+if proc.returncode != 1 or proc.stdout:
+    raise SystemExit(f"{name}: expected checker exit 1; got {proc.returncode}\n{proc.stdout}\n{proc.stderr}")
+lines.extend([f"CASE {name} expected_exit=1 actual_exit={proc.returncode}", proc.stderr.rstrip()])
+(OUT / name / "result.json").write_text(json.dumps({"case": name, "expected_exit": 1,
+   "actual_exit": proc.returncode, "stderr": proc.stderr}, indent=2) + "\n", encoding="utf-8")
+# Supplying a board package explicitly activates actual-campaign lifecycle requirements.
+name = "package_mode_missing_restore"
+proc = subprocess.run(["python", str(CHECKER), "--campaign-dir", str(SOURCE), "--bundle", str(BUNDLE),
+                      "--t5-package", str(OUT / "nonexistent-package")], text=True, capture_output=True, check=False)
+if proc.returncode != 1 or "actual campaign lacks restore.result=RESTORED_JOINT_IDLE" not in proc.stderr:
+    raise SystemExit(f"{name}: expected actual-campaign lifecycle rejection; got {proc.returncode}\n{proc.stderr}")
+lines.extend([f"CASE {name} expected_exit=1 actual_exit={proc.returncode}", proc.stderr.rstrip()])
+(OUT / name).mkdir(parents=True, exist_ok=True)
+(OUT / name / "result.json").write_text(json.dumps({"case": name, "expected_exit": 1,
+   "actual_exit": proc.returncode, "stderr": proc.stderr}, indent=2) + "\n", encoding="utf-8")
+(HERE / "negative-tests.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))

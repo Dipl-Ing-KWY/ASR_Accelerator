@@ -1,9 +1,9 @@
 {
-  "repository_head": "f6a95ba7fa6172e9631dd98e2ebac0f52ba08540",
-  "formal_validation_subject": "host parser against archived T3-overlap traces and explicitly synthetic T5-derived traces, plus frozen EDGE_ONLY XSim run; no T5 board validation",
+  "repository_head": "2820bea74ec1554f15edfbea53a5cd1a8dc223af",
+  "formal_validation_subject": "host parser against archived T3 traces and explicitly synthetic T5 traces, synthetic timing/restoration predicate cases, plus frozen EDGE_ONLY XSim run on 2820bea; no T5 board validation",
   "checker": {
     "path": "tests/dma/board/check_t5_navigator_board_pair.py",
-    "sha256": "adacd096b53e35b40644f48b44d0c8bee6029355746b0035dcba39f0e286c4c9"
+    "sha256": "424bdadd6a851cd2be9bb797b17cfe1e2ed7cd9b0f69f0cd83514af758e084ed"
   },
   "reference": {
     "path": "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate/manifest.json",
@@ -18,14 +18,37 @@
     "sha256": "707b070768c62a303fcf0dac127f580cc73f9c5b047e2ec11d01c553fb09aaee"
   },
   "fixture_manifest_sha256": "2fcdea71a72f557a58bc213da6087c3dde6db060671e5ac8b7481070b4f33e4e",
-  "checker_result_sha256": "351cc4f2780d902311ed7da977670bb970c4316836e6a42922248f21fa3d079b",
-  "positive_log_sha256": "4d6c329b712984f72f185cc8c7fb8f2ca75f419847821f1b5181cb3cbf055777",
-  "negative_log_sha256": "1b37fe67536b26d0ff5a2c41128a4ab0140567d37c2be3c972bccbe7cdd8b38b",
+  "checker_result_sha256": "3f996465b31dd8fd141f41bb482b9f3ab3308a97429242815e4774daa33f4b27",
+  "positive_log_sha256": "e47dc1a7a3da83038e71927a83e67e7722d4df4aab1657113f928773cf6f8d6d",
+  "negative_log_sha256": "7843c1b7467d786d9de351fa1904433cce9f2869fc4655aa1ab646386c70d5e4",
   "edge_only": {
     "source_commit": "f6a95ba7fa6172e9631dd98e2ebac0f52ba08540",
     "pass": "PASS T5_EDGE cold HIT, wrong Za counts PARAM only, same-low fresh generation rebuild",
     "sim_log": "raw/edge-only/sim.log",
     "execution_json_sha256": "2a3ec1ab42168170d827e5b4a27d8d1924f0c459d793e0ccf0c97b5364faf6ef",
     "sim_log_sha256": "8ab6cdbb65b185e6b312bb4dccf0df920e20bf69b0561d38a6e96eedd25d9ea4"
-  }
+  },
+  "timing_restoration_negative_log_sha256": "26aee5b2fef844fcae2a91fb00cdca66134327b6d93a5204f4654d479566c4c4",
+  "edge_only_r3": {
+    "source_commit": "2820bea74ec1554f15edfbea53a5cd1a8dc223af",
+    "pass": "PASS T5_EDGE cold HIT, wrong Za counts PARAM only, same-low fresh generation rebuild",
+    "command_log": "raw/edge-only-r3-command.log",
+    "command_log_sha256": "aa37c1da748e0b083dc2c909d703623d340e6d0da9abbab89378859b001e1282",
+    "snapshot": "raw/edge-only-r3/snapshot.json",
+    "snapshot_sha256": "9bbbb4f8949a7919c0852425696eb3d4e3f2a69be1de61e7de4197ed69219fb4",
+    "sim_log": "raw/edge-only-r3/sim.log",
+    "sim_log_sha256": "adc7c8a7a501ee7a803b7b21f4e293b114c7b1d19c47955e1e9a0711c3b1951a",
+    "archived_files": {
+      "execution.json": "b037def014a9788950ae929a453f55285de81f1e3ec1960c3442d2d6424278cb",
+      "fixture.json": "b1f84c1a6e9939b2719db4292b94389870c3c4ac9c1312a567fd69c89e538049",
+      "compile.log": "231b70b0c1ea46215aceb5dbea040320058210e5b83f994cc83d9b30f90ee180",
+      "elab.log": "03fd370242abad7a6fedb877a1fcdf30731a8b7bd9c6a57e16d4a1ce5a5e843c",
+      "sim.log": "adc7c8a7a501ee7a803b7b21f4e293b114c7b1d19c47955e1e9a0711c3b1951a",
+      "xvlog.log": "e5edd6bec0926f0640f63d303473fb9a4d1b493578b208d70790c01403d78240",
+      "xelab.log": "54bea476d3a95a28c7dd14d14c2f873a06cf811895aebc80c0f818b5ea7a5b36",
+      "xsim.log": "a7dde9ca49e285df3327baaf9dac93c13fcd68aaac5ca88825e95ca2a2e4afd1"
+    }
+  },
+  "timing_restoration_test_script_sha256": "7b8a34af4c646c7470662245f5cb24ea6c28ef07ab66c380764692ac4fc8e5fc",
+  "commands_json_sha256": "68d5eb112e171b1b00da837ad51475b45beeeb6c351e83e072f05ab144cea5ab"
 }
