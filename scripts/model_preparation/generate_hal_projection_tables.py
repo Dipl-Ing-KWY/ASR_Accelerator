@@ -163,6 +163,143 @@ def render_adapter(root, manifest):
     return "\n".join(lines)
 
 
+def validate_t5_bundle(root):
+    """Validate the frozen, opt-in T5 generated profile before table emission."""
+    root = Path(root)
+    manifest_bytes = (root / "manifest.json").read_bytes()
+    if hashlib.sha256(manifest_bytes).hexdigest() != \
+            "e7867aadeefe61af95fc46571c69d587199f6db37bb298c80e98cc0923eb0ab2":
+        raise ValueError("unexpected frozen T5 manifest identity")
+    manifest = json.loads(manifest_bytes)
+    if (manifest.get("schema_version") != 1 or
+            manifest.get("profile_id") != "navigator-xc7z020-w8-16x16-k64-apanel-v1" or
+            manifest.get("layout_version") != 3 or manifest.get("deployable") is not False or
+            manifest.get("hardware_validation") != "NOT_RUN" or
+            manifest.get("state") != "REFERENCE_READY" or
+            manifest.get("tx_bytes") != 1278336 or manifest.get("rx_bytes") != 49152):
+        raise ValueError("unexpected T5 reference bundle identity")
+    if manifest.get("source_w8_bundle", {}).get("sha256") != \
+            "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde":
+        raise ValueError("unexpected T5 source candidate identity")
+    table_path = root / "work_table.json"
+    if hashlib.sha256(table_path.read_bytes()).hexdigest() != manifest.get("work_table_sha256"):
+        raise ValueError("T5 work table identity mismatch")
+    required = {
+        "out": ("p1", 2432, 1011904,
+                "935fbd406ef993f29ecdce89ce03bb647729c72545170b401942358507dc08eb"),
+        "ffn3": ("p2", 640, 266432,
+                 "508a120bb11d391d30a38849b7aa637bd09511d76747417a29b8cac0b17c7aa4"),
+    }
+    total_tx = total_rx = total_fills = 0
+    for name, (source, expected_k, expected_tx, expected_schedule_hash) in required.items():
+        relative = source + "/schedule.json"
+        entry = manifest.get("generated_files", {}).get(relative)
+        path = root / relative
+        if (not entry or entry.get("sha256") != expected_schedule_hash or
+                not path.is_file() or path.stat().st_size != entry.get("bytes") or
+                hashlib.sha256(path.read_bytes()).hexdigest() != entry.get("sha256")):
+            raise ValueError("T5 schedule identity mismatch: " + relative)
+        schedule = json.loads(path.read_text(encoding="utf-8"))
+        if (schedule.get("layout_version") != 3 or
+                schedule.get("gemm") != {"m": 32, "k": expected_k, "n": 192} or
+                schedule.get("tile") != {"m": 16, "k": 64, "n": 16} or
+                len(schedule.get("works", [])) != 24):
+            raise ValueError("T5 schedule dimensions mismatch: " + relative)
+        tx = 0
+        for index, work in enumerate(schedule["works"]):
+            expected_cache = 1 if index % 12 == 0 else 2
+            if (work.get("work_id") != index or work.get("cache_cmd") != expected_cache or
+                    work.get("job_last") != (index == 23) or
+                    work.get("m0") != (index // 12) * 16 or
+                    work.get("n0") != (index % 12) * 16 or
+                    work.get("m_valid") != 16 or work.get("n_valid") != 16 or
+                    work.get("output_bytes") != 1024):
+                raise ValueError("T5 fixed work row mismatch: " + relative)
+            segments = work.get("segments", [])
+            if (not segments or segments[0].get("role") != "PARAM" or
+                    segments[0].get("byte_offset") != 0 or
+                    segments[0].get("storage_bytes") != 8 or
+                    segments[0].get("payload_bytes") != 1):
+                raise ValueError("T5 PARAM layout mismatch: " + relative)
+            expected_offset = 8
+            roles = []
+            for segment in segments[1:]:
+                role = segment.get("role")
+                if role not in ("A", "B") or segment.get("byte_offset") != expected_offset:
+                    raise ValueError("T5 segment packing is not contiguous: " + relative)
+                if segment.get("storage_bytes") != segment.get("payload_bytes"):
+                    raise ValueError("T5 segment contains unsupported padding: " + relative)
+                dims = segment.get("valid_dims", [])
+                kval = dims[1] if role == "A" and len(dims) == 2 else (
+                    dims[0] if role == "B" and len(dims) == 2 else 0)
+                if (segment.get("physical_dims") != ([16, 64] if role == "A" else [64, 16]) or
+                        not kval or segment.get("payload_bytes") != 16 * kval or
+                        segment.get("slice_id") != len([r for r in roles if r == "B"])):
+                    raise ValueError("T5 operand segment shape mismatch: " + relative)
+                roles.append(role)
+                expected_offset += segment["payload_bytes"]
+            if (expected_offset != work["input_bytes"] or
+                    ("A" in roles) != (expected_cache == 1) or
+                    (expected_cache == 1 and roles.count("A") != roles.count("B")) or
+                    not roles.count("B")):
+                raise ValueError("T5 work input length or cache phase mismatch: " + relative)
+            tx += work["input_bytes"]
+            total_rx += work["output_bytes"]
+            total_fills += expected_cache == 1
+        if tx != expected_tx:
+            raise ValueError("T5 effective TX total mismatch: " + relative)
+        total_tx += tx
+    if (total_tx, total_rx, total_fills) != (1278336, 49152, 4):
+        raise ValueError("T5 projection totals mismatch")
+    return manifest
+
+
+def render_t5(root, manifest):
+    lines = ["// Generated from the validated frozen T5 bundle; do not edit.",
+             "// Manifest SHA-256: " + hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest(),
+             "// Work table SHA-256: " + manifest["work_table_sha256"]]
+    for name, source in (("out", "p1"), ("ffn3", "p2")):
+        schedule_path = source + "/schedule.json"
+        schedule = json.loads((root / schedule_path).read_text(encoding="utf-8"))
+        dims, tile = schedule["gemm"], schedule["tile"]
+        works = schedule["works"]
+        lines.append("static const Phase %s_phases[] = {" % name)
+        phases = []
+        work_phase_ranges = []
+        tx_offset = 0
+        for work in works:
+            first = len(phases)
+            for segment in work["segments"][1:]:
+                role = segment["role"]
+                kv = segment["valid_dims"][1 if role == "A" else 0]
+                phases.append((role == "A", segment["k0"], kv,
+                               segment["byte_offset"], segment["payload_bytes"]))
+            work_phase_ranges.append((first, len(phases) - first, tx_offset))
+            tx_offset += work["input_bytes"]
+        for is_a, k0, kv, offset, payload in phases:
+            lines.append("    {%s, %d, %d, %d, %d}," %
+                         ("true" if is_a else "false", k0, kv, offset, payload))
+        lines.append("};")
+        lines.append("static const WorkPhases %s_work_phases[] = {" % name)
+        for phase_first, phase_count, _ in work_phase_ranges:
+            lines.append("    {%d, %d}," % (phase_first, phase_count))
+        lines.append("};")
+        lines.append("static const Work %s_works[] = {" % name)
+        for work, (_, _, compact_offset) in zip(works, work_phase_ranges):
+            lines.append("    {%d, %d, %d, %d, %d, %d, %d}," % (
+                compact_offset, work["input_bytes"], work["output_bytes"],
+                work["m0"], work["n0"], work["m_valid"], work["n_valid"]))
+        lines.append("};")
+        schedule_hash = manifest["generated_files"][schedule_path]["sha256"]
+        lines.append('static const Profile %s_profile = {%d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %s_works, sizeof(%s_works)/sizeof(%s_works[0]), %s_phases, sizeof(%s_phases)/sizeof(%s_phases[0]), "%s", %s_work_phases, true};' % (
+            name, dims["m"], dims["k"], dims["n"], dims["m"] * dims["k"], dims["k"] * dims["n"],
+            tile["k"], tile["n"], works[0]["segments"][0]["fields"][0]["byte_offset"],
+            tx_offset, schedule["staging"]["rx_bytes"],
+            schedule["staging"]["logical_output_bytes"],
+            name, name, name, name, name, name, schedule_hash, name))
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle", type=Path, default=ROOT / "model/prepared/20261123-navigator-8x8-reference")
@@ -172,7 +309,16 @@ def main():
     parser.add_argument("--adapter", action="store_true", help="Generate shape-to-projection mapping")
     parser.add_argument("--navigator-16x16", action="store_true",
                         help="Generate legacy dual-projection dispatch tables for the locked 16x16 candidate")
+    parser.add_argument("--t5-panel-cache", action="store_true",
+                        help="Generate opt-in variable-length T5 FILL/HIT tables from the frozen T5 bundle")
     args = parser.parse_args()
+    if args.t5_panel_cache:
+        if args.navigator_16x16 or any((args.kernel, args.codec, args.adapter)):
+            parser.error("--t5-panel-cache generates only HAL projection tables")
+        manifest = validate_t5_bundle(args.bundle)
+        with args.output.open("x", encoding="ascii", newline="\n") as stream:
+            stream.write(render_t5(args.bundle, manifest))
+        return
     if args.navigator_16x16:
         if any((args.kernel, args.codec, args.adapter)):
             parser.error("--navigator-16x16 emits only dual-projection HAL tables")
