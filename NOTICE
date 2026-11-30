@@ -1,0 +1,18 @@
+ASR Accelerator
+Copyright 2026 Dipl-Ing-KWY
+https://github.com/Dipl-Ing-KWY/ASR_Accelerator
+
+The original ASR Accelerator project source code and documentation are
+licensed under Apache-2.0 (see LICENSE), subject to the scope below.
+
+- Files carrying an explicit SPDX license identifier retain that license.
+  This includes the GPL-2.0-only Linux driver files, the two UAPI headers
+  in ps/include/ with the Linux-syscall-note exception, and the MIT-licensed
+  tests/dma/board/p6_003_projection_cma.c. See LICENSES/ for those texts.
+- The Linux kernel test fixture tests/dma/mock/asr_mic_archive_fixture.c is
+  licensed under GPL-2.0-only. Original project-generated code compiled into
+  the GPL-2.0-only kernel modules may also be used under GPL-2.0-only.
+- Third-party code, patches to third-party code, models, datasets, audio,
+  vendor IP and material derived from them remain subject to their
+  applicable terms. See third_party/README.md and the source manifests.
+  The project license does not grant rights in third-party materials.

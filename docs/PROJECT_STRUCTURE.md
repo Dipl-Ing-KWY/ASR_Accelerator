@@ -21,6 +21,8 @@
 ```text
 ASR_Accelerator/
 ├── README.md / AGENTS.md / .gitignore
+├── LICENSE / NOTICE / CITATION.cff     项目许可、署名与研究引用
+├── LICENSES/                           适用于指定文件的其他许可文本
 ├── OVERALL_DESIGN.md                    历史原文，保留
 ├── docs/
 │   ├── OVERALL_DESIGN.md                当前总体设计入口
