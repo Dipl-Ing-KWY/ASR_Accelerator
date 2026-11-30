@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use ASR Accelerator in published research, please cite this repository and identify the commit you used."
+title: "ASR Accelerator"
+type: software
+authors:
+  - name: "Dipl-Ing-KWY"
+repository-code: "https://github.com/Dipl-Ing-KWY/ASR_Accelerator"

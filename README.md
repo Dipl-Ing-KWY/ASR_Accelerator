@@ -1,8 +1,12 @@
 # ASR Accelerator
 
-领航者 XC7Z020 / 1 GB DDR3 / ES8388 / ARM32 Linux 语音识别加速器项目。
+面向领航者 Zynq-7020（XC7Z020、1 GB DDR3、ES8388）的 FPGA 语音识别加速器。ARM32 Linux 在处理系统（PS）上运行 Sherpa-ONNX 和流式 Zipformer Small CTC INT8。可编程逻辑（PL）实现 I²S 采集和矩阵运算，PS 与 PL 通过 AXI DMA 交换数据。
 
-音频接收 M1 和前处理 M2 已实现合成输入的本机整链。I²S 样本经过 XPM 异步 FIFO 和 AXIS 分包，再由 C++ 进行租约复制、PCM 归一化、流式重采样及 WaveBlock/EOF 发布。M3 采用固定的 Zipformer Small CTC INT8 原模型，已有 Windows x64 PC 流式识别基线和 WAV 经 M2 到 sherpa-onnx 的验证。M4 最小 Custom Op 已通过 Windows 和领航者 ARM32 实板的会话验证。真实 MIC 经 DMA 到 WAV 的整链待验。PS 与 PL 规划通过共享 DMA Buffer、AXI DMA HP 数据通路和 GP 控制通路协作。
+- **软件基线**已验证 Windows x64 文件及流式推理，并在 ARM32 实板完成原模型和最小 Custom Op 会话验证。[推理复跑](#文件和流式推理) · [ARM32 烟测](reports/P1-003/20261122-arm32-board-smoke/summary.md)
+- **采集与加速**已有 ES8388 ADC、AXI DMA 回环及脉动阵列的分项板测。当前优化以 16×16 INT8、100 MHz 为基准，以同精度完整 ASR 对比 CPU 为验收目标。[ADC 板测](reports/P2-001/20261121-es8388-adc-diagnostics/summary.md) · [吞吐优化计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md)
+- **使用入口**可在 PC 复跑原模型、音频前处理及 RTL 仿真，也可按板测指南在 XC7Z020 上复现相应验证。[PC 原模型](#复跑原模型-pc-基线) · [RTL 原型](#复跑-m8-pl-矩阵原型) · [板测指南](docs/verification/PL_BOARD_SMOKE.md)
+
+[许可与署名](#许可与署名) · [贡献](#贡献)
 
 ## 从这里开始
 
@@ -14,6 +18,19 @@
 6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。当前为设计交付，TTS 实现、模型选型、播放与切换板测均未执行；先做来源/PC 基线与可并行的播放合同，不把待测参数当成部署值。
 
 7. 当前加速器优化从 [INT8 供数、调度与利用率优化执行计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) v2.0 领取 U0～U8。保持 16×16、100 MHz、原 INT8 数值合同，继承已板测 T3/T5；先做 U0a 计数/CPU 参考冻结、并行 U1 M5 轻量化与 U2 权重池/buffer 复用，再推进 U3 固定组自主执行、U4 A/B 复用、U5 连续 K、U6 结果流水；U7 物理带宽扩展依测量决定，U8 以同精度完整 ASR CPU 净加速验收。实现锚点为吞吐分支 `53c32086`，领取时核对后代。此前 INT4 I0～I7 已撤销，不领取精度切换、扩大阵列或 M8 提频任务。新增实现与板测待执行。
+
+## 许可与署名
+
+项目原创代码和文档采用 [Apache License 2.0](LICENSE)，允许商业与研究使用、修改及再分发。再分发时须附上许可证，保留适用的版权与 [NOTICE](NOTICE) 署名，并对改过的文件作显著标记。Linux 驱动、UAPI 头文件及其他明确标注的文件沿用各自条款。模型、数据集、样例录音及第三方依赖按各自的来源和许可使用。[许可范围](NOTICE) · [第三方来源](third_party/README.md) · [固定模型来源](configs/model_preparation/fixed_source.json)
+
+论文、学位论文或研究报告使用本项目时，请在参考文献中引用仓库，并记录实验所用的 Git commit SHA。GitHub 的 **Cite this repository** 可导出引用。[CITATION.cff](CITATION.cff)
+
+> Dipl-Ing-KWY (2026). *ASR Accelerator* [Software]. [GitHub](https://github.com/Dipl-Ing-KWY/ASR_Accelerator).
+
+## 贡献
+
+- 使用 [GitHub Issues](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues) 报告问题或讨论变更，附上 commit、工具版本、板卡配置与可复跑的证据。
+- 从工作分支向 `main` 提交 Pull Request，写明变更范围、影响的模块或接口，以及已运行的验证结果。[开发约定](AGENTS.md) · [测试计划](docs/verification/TEST_PLAN.md)
 
 ## 目录入口
 
