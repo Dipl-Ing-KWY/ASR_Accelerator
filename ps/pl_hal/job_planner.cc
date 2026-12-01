@@ -112,6 +112,16 @@ void pack_dynamic(std::vector<std::uint8_t> &tx, const Profile &p,
         }
     }
 }
+std::size_t count_dynamic_bytes(const Profile &p) {
+    std::size_t total = p.work_count;
+    for (std::size_t wi = 0; wi < p.work_count; ++wi) {
+        const std::size_t first = p.variable_packets ? p.work_phases[wi].first : 0;
+        const std::size_t count = p.variable_packets ? p.work_phases[wi].count : p.phase_count;
+        for (std::size_t pi = 0; pi < count; ++pi)
+            if (p.phases[first + pi].is_a) total += p.phases[first + pi].payload;
+    }
+    return total;
+}
 } // namespace
 
 PacketTemplate BuildPacketTemplate(Projection projection,
@@ -128,7 +138,13 @@ PacketTemplate BuildPacketTemplate(Projection projection,
     const std::uint64_t weight_start = timing ? now_ns() : 0;
     pack_weights(tx, p, b);
     if (timing) timing->weight_ns = now_ns() - weight_start;
-    return PacketTemplate(projection, std::move(tx));
+    std::vector<std::int8_t> weights(b, b + b_bytes);
+    return PacketTemplate(projection, std::move(tx), std::move(weights), p.schedule_sha256);
+}
+
+bool PacketTemplate::matches_weights(const std::int8_t *b, std::size_t bytes) const noexcept {
+    return b && bytes == weights_.size() &&
+           (bytes == 0 || std::memcmp(weights_.data(), b, bytes) == 0);
 }
 
 PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs)
@@ -178,18 +194,30 @@ PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
     output_bytes_ = p.output_bytes;
     cols_ = p.n;
     schedule_sha256_ = p.schedule_sha256;
+    dynamic_bytes_ = timing ? count_dynamic_bytes(p) : 0;
 }
 
 PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
                          const PacketTemplate &packet_template,
                          PackTiming *timing)
+    : PreparedJob(projection, inputs, packet_template,
+                  PacketTemplate::WeightValidation(), timing) {}
+
+PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
+                         const PacketTemplate &packet_template,
+                         const PacketTemplate::WeightValidation &validation, PackTiming *timing)
     : works_(nullptr), count_(0), rx_bytes_(0), output_bytes_(0), cols_(0), schedule_sha256_(nullptr),
       projection_(projection), variable_packets_(false) {
     if (timing) *timing = PackTiming{};
     const Profile &p = get_profile(projection);
     validate_inputs(p, inputs);
     variable_packets_ = p.variable_packets;
-    if (packet_template.projection_ != projection || packet_template.bytes_.size() != p.tx_bytes)
+    const bool validated = validation.identity_ &&
+                           validation.identity_ == packet_template.identity_ &&
+                           validation.data_ == inputs.b && validation.bytes_ == inputs.b_bytes;
+    if (packet_template.projection_ != projection || packet_template.bytes_.size() != p.tx_bytes ||
+        std::strcmp(packet_template.schedule_sha256_, p.schedule_sha256) != 0 ||
+        (!validated && !packet_template.matches_weights(inputs.b, inputs.b_bytes)))
         throw std::invalid_argument("packet template byte length mismatch");
     const std::uint64_t init_start = timing ? now_ns() : 0;
     tx_ = packet_template.bytes_;
@@ -203,6 +231,68 @@ PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
     output_bytes_ = p.output_bytes;
     cols_ = p.n;
     schedule_sha256_ = p.schedule_sha256;
+    dynamic_bytes_ = timing ? count_dynamic_bytes(p) : 0;
+}
+
+PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
+                         const PacketTemplate &packet_template,
+                         std::shared_ptr<ReusablePacketBuffer> buffer, PackTiming *timing)
+    : PreparedJob(projection, inputs, packet_template, std::move(buffer),
+                  PacketTemplate::WeightValidation(), timing) {}
+
+PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
+                         const PacketTemplate &packet_template,
+                         std::shared_ptr<ReusablePacketBuffer> buffer,
+                         const PacketTemplate::WeightValidation &validation, PackTiming *timing)
+    : works_(nullptr), count_(0), rx_bytes_(0), output_bytes_(0), cols_(0), schedule_sha256_(nullptr),
+      projection_(projection), variable_packets_(false) {
+    if (timing) *timing = PackTiming{};
+    const Profile &p = get_profile(projection);
+    validate_inputs(p, inputs);
+    variable_packets_ = p.variable_packets;
+    if (!buffer) throw std::invalid_argument("reusable packet buffer is required");
+    const bool validated = validation.identity_ &&
+                           validation.identity_ == packet_template.identity_ &&
+                           validation.data_ == inputs.b && validation.bytes_ == inputs.b_bytes;
+    if (packet_template.projection_ != projection || packet_template.bytes_.size() != p.tx_bytes ||
+        std::strcmp(packet_template.schedule_sha256_, p.schedule_sha256) != 0 ||
+        (!validated && !packet_template.matches_weights(inputs.b, inputs.b_bytes)))
+        throw std::invalid_argument("packet template identity or weight mismatch");
+    bool expected = false;
+    if (!buffer->leased_.compare_exchange_strong(expected, true))
+        throw std::logic_error("reusable packet buffer already has a live PreparedJob");
+    try {
+        if (buffer->template_identity_ && buffer->template_identity_ != packet_template.identity_)
+            throw std::invalid_argument("reusable packet buffer is leased to another template");
+        const std::uint64_t init_start = timing ? now_ns() : 0;
+        if (!buffer->template_identity_) {
+            buffer->bytes_ = packet_template.bytes_;
+            buffer->template_identity_ = packet_template.identity_;
+        }
+        if (buffer->bytes_.size() != p.tx_bytes)
+            throw std::invalid_argument("reusable packet buffer length mismatch");
+        if (timing) timing->init_ns = now_ns() - init_start;
+        const std::uint64_t dynamic_start = timing ? now_ns() : 0;
+        pack_dynamic(buffer->bytes_, p, inputs);
+        if (timing) timing->dynamic_ns = now_ns() - dynamic_start;
+        borrowed_buffer_ = std::move(buffer);
+        borrowed_lease_ = true;
+    } catch (...) {
+        buffer->leased_.store(false);
+        throw;
+    }
+    works_ = p.works;
+    count_ = p.work_count;
+    rx_bytes_ = p.rx_bytes;
+    output_bytes_ = p.output_bytes;
+    cols_ = p.n;
+    schedule_sha256_ = p.schedule_sha256;
+    dynamic_bytes_ = timing ? count_dynamic_bytes(p) : 0;
+}
+
+PreparedJob::~PreparedJob() {
+    if (borrowed_lease_ && borrowed_buffer_)
+        borrowed_buffer_->leased_.store(false);
 }
 
 const Work &PreparedJob::work(std::size_t index) const {

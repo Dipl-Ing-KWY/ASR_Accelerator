@@ -89,6 +89,8 @@ def main() -> int:
     parser.add_argument("--baseline", type=Path, required=True,
                         help="frozen T0a input/GOLDEN ledger.json")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--oracle", type=Path, default=ORACLE,
+                        help="independent frozen T5 panel oracle script")
     args = parser.parse_args()
     try:
         root = args.bundle.resolve()
@@ -108,7 +110,7 @@ def main() -> int:
             (args.out / f"{node}.b.bin").write_bytes(b)
             (args.out / f"{node}.za.txt").write_text(f"{za}\n", encoding="ascii")
         oracle_dir = args.out / "oracle"
-        command = [sys.executable, str(ORACLE), "--bundle", str(root), "--baseline",
+        command = [sys.executable, str(args.oracle.resolve()), "--bundle", str(root), "--baseline",
                    str(args.baseline.resolve()), "--out", str(oracle_dir)]
         result = subprocess.run(command, capture_output=True, text=True)
         (args.out / "oracle-command.log").write_text(

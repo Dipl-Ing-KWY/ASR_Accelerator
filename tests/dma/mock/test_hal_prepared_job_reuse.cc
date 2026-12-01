@@ -106,6 +106,39 @@ static void verify(const std::string &dir, const Fixture &f) {
     check(PreparedJob(f.projection, same_in, packet_template).tx() == golden,
           "template did not retain owned B bytes after source storage mutation");
 
+    // A caller-owned slot is initialized once and then reused for alternating
+    // A/Za snapshots. Every dynamic byte must be overwritten on each lease.
+    std::shared_ptr<ReusablePacketBuffer> slot(new ReusablePacketBuffer());
+    const std::uint8_t *slot_address = nullptr;
+    {
+        const PreparedJob first(f.projection, same_in, packet_template, slot);
+        check(first.tx() == golden, "first reusable slot packet differs from frozen oracle");
+        slot_address = first.tx().data();
+        rejects([&] { PreparedJob overlap(f.projection, same_in, packet_template, slot); });
+        rejects([&] { (void)slot->capacity(); });
+        check(first.tx() == golden, "rejected overlapping lease modified active packet bytes");
+    }
+    MatrixInputs changed_dynamic = changed_a_in;
+    changed_dynamic.b = b_copy.data();
+    changed_dynamic.b_bytes = b_copy.size();
+    changed_dynamic.za = static_cast<std::uint8_t>(f.za ^ 0xa5);
+    {
+        const PreparedJob second(f.projection, changed_dynamic, packet_template, slot);
+        check(second.tx().data() == slot_address,
+              "reusable packet storage was reallocated for the same template");
+        check(second.tx() == PreparedJob(f.projection, changed_dynamic).tx(),
+              "reused slot leaked stale A or Za bytes");
+    }
+    {
+        const PreparedJob third(f.projection, same_in, packet_template, slot);
+        check(third.tx().data() == slot_address && third.tx() == golden,
+              "alternating back to original A/Za retained stale dynamic bytes");
+    }
+    rejects([&] { PreparedJob wrong(f.projection, same_in, same_template, slot); });
+    std::shared_ptr<ReusablePacketBuffer> replacement(new ReusablePacketBuffer());
+    check(PreparedJob(f.projection, same_in, same_template, replacement).tx() == golden,
+          "replacement reusable slot did not bind an equal-byte template");
+
     MatrixInputs invalid = in;
     ++invalid.k;
     rejects([&] { PreparedJob bad(f.projection, invalid, same_template); });

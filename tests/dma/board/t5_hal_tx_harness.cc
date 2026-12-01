@@ -27,8 +27,8 @@ static void write_bytes(const std::string &path, const std::vector<std::uint8_t>
 
 int main(int argc, char **argv) {
     try {
-        if (argc != 8) throw std::runtime_error(
-            "usage: t5_hal_tx_harness projection a.bin b.bin za direct.bin template.bin works.tsv");
+        if (argc != 8 && argc != 9) throw std::runtime_error(
+            "usage: t5_hal_tx_harness projection a.bin b.bin za direct.bin template.bin works.tsv [reuse.bin]");
         const std::string projection_name = argv[1];
         const Projection projection = projection_name == "out" ? Projection::out :
             projection_name == "ffn3" ? Projection::ffn3 : throw std::runtime_error("bad projection");
@@ -54,6 +54,30 @@ int main(int argc, char **argv) {
             templated.aggregate_bytes() != 24576)
             throw std::runtime_error("direct/template T5 preparation contract mismatch");
 
+        std::shared_ptr<ReusablePacketBuffer> slot(new ReusablePacketBuffer());
+        std::vector<std::uint8_t> original;
+        {
+            PreparedJob first(projection, inputs, packet_template, slot);
+            original = first.tx();
+        }
+        std::vector<std::uint8_t> alternate_a = a;
+        for (std::size_t i = 0; i < alternate_a.size(); ++i)
+            alternate_a[i] ^= static_cast<std::uint8_t>(i * 13U + 0x5aU);
+        const MatrixInputs alternate = {32, k, 192, alternate_a.data(), alternate_a.size(),
+                                        b.data(), b.size(), static_cast<std::uint8_t>(za ^ 0xa5U)};
+        {
+            PreparedJob second(projection, alternate, packet_template, slot);
+            const PreparedJob direct_alternate(projection, alternate);
+            if (second.tx() != direct_alternate.tx())
+                throw std::runtime_error("reused T5 slot leaked prior A or Za bytes");
+        }
+        {
+            PreparedJob third(projection, inputs, packet_template, slot);
+            if (third.tx() != original || third.tx() != direct.tx())
+                throw std::runtime_error("reused T5 slot failed to restore original A or Za");
+            if (argc == 9) write_bytes(argv[8], third.tx());
+        }
+
         std::ofstream works(argv[7], std::ios::out | std::ios::trunc);
         if (!works) throw std::runtime_error("cannot write work ledger");
         works << "index tx_offset tx_bytes rx_bytes m0 n0 m_valid n_valid\n";
@@ -74,8 +98,8 @@ int main(int argc, char **argv) {
         if (sum != direct.tx().size()) throw std::runtime_error("TX table does not cover compact TX image");
         write_bytes(argv[5], direct.tx());
         write_bytes(argv[6], templated.tx());
-        std::cout << "PASS " << projection_name << " direct/template bytes=" << sum
-                  << " works=24\n";
+        std::cout << "PASS " << projection_name << " direct/template/reuse bytes=" << sum
+                  << " dynamic_bytes=" << templated.dynamic_bytes() << " works=24\n";
         return 0;
     } catch (const std::exception &error) {
         std::cerr << "FAIL: " << error.what() << '\n';
