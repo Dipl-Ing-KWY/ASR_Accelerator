@@ -34,4 +34,3 @@ Bound r3 identities:
 No BTT17 production RTL, UAPI, HAL, board, COM, JTAG or serial files were changed or accessed. The BTT19 configuration remains test-only and `deployable=false`. This is an offline RTL baseline; BTT19 physical route/device-tree/provider and board evidence remain separate tasks. Verifier-owned negative cases remain with the independent verifier.
 
 Implementation history: `d620331e52d3f4065fdb2e3ded874297039c5785` added the initial candidate; `9d73a45d8cc7e27bb6d6d2d81e6c63b9a71d1a3e` reset job offsets per node; `bc0781fcc4b88be0cf6dd9130405a4891effdce2` blocks response on a same-edge trailing beat.
-
