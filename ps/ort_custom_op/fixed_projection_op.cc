@@ -247,8 +247,9 @@ struct FixedProjectionKernel {
                     std::lock_guard<std::mutex> guard(packet_lock_);
                     if (!reusable_slot_busy_) {
                         if (reusable_slot_owner_ != cached) {
+                            auto replacement = std::make_shared<hal::ReusablePacketBuffer>();
                             reusable_slot_owner_ = cached;
-                            reusable_slot_.reset(new hal::ReusablePacketBuffer());
+                            reusable_slot_ = std::move(replacement);
                         }
                         buffer_reused = reusable_slot_->initialized_for(cached->packet_template);
                         reusable_slot_busy_ = true;
