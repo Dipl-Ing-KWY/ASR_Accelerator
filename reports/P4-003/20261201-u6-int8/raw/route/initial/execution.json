@@ -1,0 +1,55 @@
+{
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\u6-board-route-run",
+  "image": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\u6-board-route",
+  "command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\vivado25-host\\2025.2\\Vivado\\bin\\unwrapped\\win64.o\\vivado.exe",
+    "-mode",
+    "batch",
+    "-source",
+    "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201/reports/P4-005/20261125-projection-core-ooc/raw/native-env.tcl",
+    "-log",
+    "vivado.log",
+    "-journal",
+    "vivado.jou",
+    "-tclargs",
+    "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201/scripts/build/build_navigator_m6_joint_probe.tcl",
+    "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\u6-board-route",
+    "D:/Github_Project/ASR_Accelerator/build/board/navigator_dma_probe_reset_fix_20261124/project/navigator_dma_probe.srcs/sources_1/bd/navigator_ps/navigator_ps.bd",
+    "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201/build/t5-product-final/control/m6_control_params_pkg.sv",
+    "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201/build/t5-board-profile/m6_joint_board.tcl",
+    "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201/build/t5-product-final/generated/p1006_reference_constants.sv"
+  ],
+  "commit": "5c7dafe63828cab04e67d692c79104a30db2dcfa",
+  "files": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "FB28BC58B9240739569A9CD9CA4D06DD2BAA94163CA204A035FC580F55A398C0",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\board\\navigator_dma_probe_reset_fix_20261124\\project\\navigator_dma_probe.srcs\\sources_1\\bd\\navigator_ps\\navigator_ps.bd"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "CBC7826F0306B6F104F0868B70E97A069F6842AA0BC70FA86255AB21A1FD439B",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\t5-product-final\\control\\m6_control_params_pkg.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "33574FAA6080415479F6FDFEF2D9ED65E60095053BE6E900E95FC8C1FB2D4634",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\t5-board-profile\\m6_joint_board.tcl"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "995A50CCD9E7F138EB268B1E379738F4F3CB7D162CE4744FEC52448945323C4F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\t5-product-final\\generated\\p1006_reference_constants.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "607540E87E98FBC9821B328160CB69294AA79C946475CC3B04BC39ECB3F83ACB",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\reports\\P4-005\\20261125-projection-core-ooc\\raw\\native-env.tcl"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "5051D0E823435B5BC38FA9C1107C9B806EBCEE1D4245689942B7503B918FA025",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\scripts\\build\\build_navigator_m6_joint_probe.tcl"
+    }
+  ]
+}

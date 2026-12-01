@@ -1,0 +1,20 @@
+{
+  "compute_hz": 100000000,
+  "files": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "88AD58A49E02D6359EC594060590DD8ADA35BDE887AC2920F5AC49279C7CBB64",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\u6-board-refined\\navigator_projection_system.bit"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "DD9E4472B8EEB4BD03B438200609F59CA92DF7171E966C02753544BBC20F417D",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u6-20261201\\build\\u6-board-refined\\routed.dcp"
+    }
+  ],
+  "deployable": false,
+  "exit": "0",
+  "part": "xc7z020clg400-2",
+  "source": "5c7dafe",
+  "deployment_state": "test_only"
+}
