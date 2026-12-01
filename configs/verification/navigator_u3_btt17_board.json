@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "profile_id": "navigator-u3-btt17-diagnostic-v1",
+  "deployable": false,
+  "part": "xc7z020clg400-2",
+  "clocks": {"fclk_index": 15, "compute_hz": 100000000},
+  "dma": {
+    "mode": "Simple",
+    "address_bits": 32,
+    "stream_bytes": 8,
+    "btt_bits": 17,
+    "dre": false,
+    "mm2s_descriptors_per_channel": 1,
+    "s2mm_descriptors_per_channel": 1,
+    "register_base": "0x40400000",
+    "window_bytes": "0x10000",
+    "hp_port": 0
+  },
+  "m6": {
+    "register_base": "0x43c00000",
+    "window_bytes": "0x10000",
+    "gpio_base": "0x43c10000",
+    "gpio_reset_data_offset": "0x00",
+    "gpio_status_data_offset": "0x08",
+    "gpio_fixture_status_id": "0xf6060300",
+    "interrupt_spi": 31,
+    "abi_version": "0x80000003",
+    "build_id": "0xF6060001",
+    "config_id": "0xF6060301",
+    "group_selector": "0x80000000",
+    "tx_bytes": 116752,
+    "rx_bytes": 2048
+  },
+  "dma_interrupt_spi": {"mm2s": 29, "s2mm": 30},
+  "ownership": "M5-only",
+  "local_reset": {
+    "active_level": 1,
+    "effective_fixture_reset": "global_rst_compute OR gpio_local_reset",
+    "status_bit_reports_effective_reset": true
+  },
+  "board_execution": "parent-owned; not run by offline preparation"
+}
