@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "host packet-template reuse; source tensors and immutable template ownership; no ORT/device/DMA",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "compile_command": [
+    "C:\\MinGW\\bin\\g++.exe",
+    "-static",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\ps\\pl_hal",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\build\\tests\\u2-host-14\\fixture",
+    "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\tests\\dma\\mock\\test_hal_prepared_job_reuse.cc",
+    "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\ps\\pl_hal\\job_planner.cc",
+    "-o",
+    "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\build\\tests\\u2-host-14\\test_hal_prepared_job_reuse.exe"
+  ],
+  "compile_exit": 0,
+  "test_exit": 0,
+  "test_stdout": "PASS out template reuse, ownership, dynamic overlay, B change, padding, invalid shape\nPASS ffn3 template reuse, ownership, dynamic overlay, B change, padding, invalid shape\n",
+  "source_sha256": {
+    "tests\\dma\\mock\\test_hal_prepared_job_reuse.cc": "f638910dfa46bbc7082896768e57e926f3c866b1648721347cf24c8683cd395c",
+    "ps\\pl_hal\\job_planner.cc": "7cd940542e928e618b72e40539af6de783bc3e8b3709333326eea1362a2f692e"
+  },
+  "header_sha256": "f2c6b21973c94eae19cf3d11c55d43cf464053e3be9ba6b17698fc724b127171",
+  "fixture_result_sha256": "a84ecd40bfcf2e922f8418b40ebe94fe49fe1c8ababb3faa6acce6085b55db96",
+  "fixture_setup_test_exit": 0,
+  "fixture_setup_retry_exit": null,
+  "fixture_setup_note": "P3 fixture generator and legacy test passed",
+  "generated_table_sha256": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27",
+  "fixture_header_sha256": "163a41e00ebca2f51f78869118bf425c054b6e6d3d5ba9bade4e28c69c9b25b2"
+}
