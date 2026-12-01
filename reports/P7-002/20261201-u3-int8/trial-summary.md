@@ -10,3 +10,9 @@
 ## 复跑
 
 从原 T5 生成包运行 raw/prepare_group_profile.py，生成 build/u3-trial 中的 C/SV 常量、manifest 和 group 描述。raw/make_group_tb.py 从原 T5 AXI-Lite driver 与 raw/group_scenario.svfrag 生成测试顶层。取 U0a 独立向量转成 XSim packet.hex/golden.hex，复用 U0b 工具。xvlog -sv 编译 raw/trial-source-hashes.json 的源清单，更新文件见 raw/trial-final-delta-hashes.json。xelab tb_u3_group -s u3_group_abort -timescale 1ns/1ps，xsim --runall 并传 packet=packet.hex、gold=golden.hex，压力再加 STRESS。逻辑组发布独立检查为 python raw/publication_oracle.py。
+
+## 评审和续跑
+
+Astra 架构评审接受 30a0c1e 对指定双 work 的离线可行性。公共接口 M00-IF-009/M00-TM-003 的每 work packet/三方完成语义需要另立版本组合同，M5 不得当作已经满足。评审指出首版 STOP 不接收丢弃输入，且组内共用 tag。在独立试验中修正 STOP/ABORT 的接收丢弃、保留外部已呈现输出、为两个叶 work 使用可区分 tag，并增加上游迟到数据的负例。M6 状态/读回仍使用外层 tag，同 fd 重试和 DMA 物理停机尚待。
+
+30a0c1e 的 100 MHz OOC 负例 WNS −1.458 ns，主要路径从 AXI 写命令经 abort、AXIS ready 及宽字节计数到 M6 状态。候选顶层把外部 fire 与 TKEEP 在输入计数前寄存一拍，状态终止前要求没有在途计数事件。保持真实握手计数，对应控制/算术和错帧复跑保存在 raw/trial-staged*。原 30a0c1e 的 PPA 见 raw/unpipelined-trial-*.rpt。系统路由、物理 IRQ、DMA stop/旧回调以及末组失败零发布均需后续独立证据。

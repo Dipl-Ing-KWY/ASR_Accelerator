@@ -38,7 +38,9 @@ module m7_u3_group_trial (
     logic [31:0] leaf_rsp_tag;
     logic [OUT_W-1:0] leaf_rsp_bytes;
     logic [1:0] leaf_fault_class;
-    logic physical_in_fire, physical_out_fire, bad_in, bad_out, bad_rsp;
+    logic input_ready, discard_input, input_fire, physical_out_fire;
+    logic bad_in, bad_out, bad_rsp;
+    logic [31:0] leaf_work_tag;
     logic leaf_req_valid, leaf_rsp_fire, local_retire;
     logic [31:0] expected_out;
 
@@ -59,23 +61,29 @@ module m7_u3_group_trial (
     assign leaf_rsp_ready = state_q == WORK && !cancel_req && !abort_commit_active;
     assign leaf_rsp_fire = leaf_rsp_valid && leaf_rsp_ready;
     assign expected_out = second_q ? U3_WORK1_RX_BYTES : U3_WORK0_RX_BYTES;
-    assign bad_rsp = leaf_rsp_tag != tag_q || in_left_q != 0 || out_left_q != 0 ||
+    // Keep distinct internal tags within the group. The public status uses
+    // the original tag and only reissues after an idle leaf.
+    assign leaf_work_tag = tag_q ^ (second_q ? 32'h8000_0000 : 32'd0);
+    assign bad_rsp = leaf_rsp_tag != leaf_work_tag || in_left_q != 0 || out_left_q != 0 ||
                      32'(leaf_rsp_bytes) != expected_out;
     assign local_retire = leaf_rsp_fire && !bad_rsp;
     assign leaf_cancel = cancel_req || abort_commit_active || fault_code_q != ERR_NONE;
 
     // The boundary of each internal packet is regenerated from the ROM
     // length. The only legal external TLAST is the end of the second work.
-    assign s_axis_tready = state_q == WORK && in_left_q != 0 &&
-                           leaf_in_ready && !cancel_req && !abort_commit_active;
-    assign physical_in_fire = s_axis_tvalid && s_axis_tready;
+    assign discard_input = state_q == STOP || cancel_req || abort_commit_active || m7_fault_valid;
+    assign input_ready = state_q == WORK && in_left_q != 0 && leaf_in_ready && !discard_input;
+    assign s_axis_tready = !rst_compute && (discard_input || input_ready);
+    // M6 counts all external fires, including beats dropped during stopping.
+    // The local work ledger and the leaf only observe the live input window.
+    assign input_fire = s_axis_tvalid && input_ready && !rst_compute;
     assign leaf_in_last = in_left_q == IN_GROUP_W'(8);
     assign bad_in = s_axis_tkeep != 8'hff || s_axis_tlast != (leaf_in_last && second_q);
     assign m_axis_tlast = leaf_out_last && second_q;
     // Do not mask an already presented output when entering STOP.
     assign physical_out_fire = m_axis_tvalid && m_axis_tready;
-    assign bad_out = m_axis_tkeep != 8'hff || out_left_q == 0 ||
-                     leaf_out_last != (out_left_q == OUT_GROUP_W'(8));
+    assign bad_out = state_q == WORK && (m_axis_tkeep != 8'hff || out_left_q == 0 ||
+                     leaf_out_last != (out_left_q == OUT_GROUP_W'(8)));
 
     always_ff @(posedge clk_compute) begin
         if (rst_compute) begin
@@ -87,9 +95,9 @@ module m7_u3_group_trial (
             out_left_q <= '0;
             in_total_q <= '0;
             out_total_q <= '0;
-        end else if ((physical_in_fire && bad_in) || (physical_out_fire && bad_out) ||
+        end else if ((input_fire && bad_in) || (physical_out_fire && bad_out) ||
                      (leaf_rsp_fire && bad_rsp)) begin
-            fault_code_q <= (physical_in_fire && bad_in) ? ERR_M7_INPUT : ERR_M7_OUTPUT;
+            fault_code_q <= (input_fire && bad_in) ? ERR_M7_INPUT : ERR_M7_OUTPUT;
             state_q <= STOP;
         end else if (cancel_req || abort_commit_active || leaf_fault) begin
             state_q <= STOP;
@@ -106,7 +114,7 @@ module m7_u3_group_trial (
                 end
                 REQUEST: if (leaf_req_valid && leaf_ready) state_q <= WORK;
                 WORK: begin
-                    if (physical_in_fire) begin
+                    if (input_fire) begin
                         in_left_q <= in_left_q - IN_GROUP_W'(8);
                         in_total_q <= in_total_q + IN_GROUP_W'(8);
                     end
@@ -133,14 +141,14 @@ module m7_u3_group_trial (
 
     m7_projection_work #(.T5_PANEL_CACHE(1'b1)) work_leaf (
         .clk_compute, .rst_compute, .cancel(leaf_cancel), .abort_commit_active,
-        .work_valid(leaf_req_valid), .work_ready(leaf_ready), .work_tag(tag_q),
+        .work_valid(leaf_req_valid), .work_ready(leaf_ready), .work_tag(leaf_work_tag),
         .work_m0(second_q ? U3_WORK1_M0 : U3_WORK0_M0),
         .work_n0(second_q ? U3_WORK1_N0 : U3_WORK0_N0),
         .work_m_valid(second_q ? 16'(U3_WORK1_MV) : 16'(U3_WORK0_MV)),
         .work_n_valid(second_q ? 16'(U3_WORK1_NV) : 16'(U3_WORK0_NV)),
         .work_k_total(second_q ? 16'(U3_WORK1_K) : 16'(U3_WORK0_K)),
         .s_axis_tvalid(s_axis_tvalid && state_q == WORK && in_left_q != 0 &&
-                       !bad_in && !cancel_req && !abort_commit_active),
+                       !bad_in && !discard_input),
         .s_axis_tdata, .s_axis_tkeep, .s_axis_tlast(leaf_in_last), .s_axis_tready(leaf_in_ready),
         .m_axis_tvalid, .m_axis_tready, .m_axis_tdata, .m_axis_tkeep, .m_axis_tlast(leaf_out_last),
         .work_rsp_valid(leaf_rsp_valid), .work_rsp_ready(leaf_rsp_ready), .work_rsp_tag(leaf_rsp_tag),
@@ -148,7 +156,7 @@ module m7_u3_group_trial (
         .panel_cache_cmd(second_q ? 2'(U3_WORK1_CACHE_CMD) : 2'(U3_WORK0_CACHE_CMD)),
         .panel_job_gen, .panel_block_id(work_req_block_id[7:0]), .panel_shape_id(work_req_shape_id[7:0]),
         .panel_job_last(second_q ? 1'(U3_WORK1_JOB_LAST) : 1'(U3_WORK0_JOB_LAST)),
-        .panel_retire_ok(local_retire), .panel_retire_tag(tag_q),
+        .panel_retire_ok(local_retire), .panel_retire_tag(leaf_work_tag),
         .panel_invalidate(panel_invalidate || state_q == CLEAR_CACHE)
     );
 endmodule

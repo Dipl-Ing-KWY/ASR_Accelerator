@@ -1,0 +1,47 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec  1 22:03:41 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/Github_Project/ASR_Accelerator-int8-u3-20261201/reports/P7-002/20261201-u3-int8/raw/trial-utilization.rpt
+| Design       : navigator_u3_group_trial
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|               Instance              |           Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| navigator_u3_group_trial            |                      (top) |      12706 |      12260 |     176 |  270 | 7157 |     18 |      2 |        192 |
+|   (navigator_u3_group_trial)        |                      (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   control                           |    accelerator_control_top |        827 |        827 |       0 |    0 |  870 |      0 |      0 |          0 |
+|     (control)                       |    accelerator_control_top |         32 |         32 |       0 |    0 |   64 |      0 |      0 |          0 |
+|     counters                        |           control_counters |        191 |        191 |       0 |    0 |  160 |      0 |      0 |          0 |
+|     frontend                        |              axil_frontend |        232 |        232 |       0 |    0 |  106 |      0 |      0 |          0 |
+|     registers                       |              register_file |        162 |        162 |       0 |    0 |  293 |      0 |      0 |          0 |
+|     sequencer                       |             work_sequencer |        143 |        143 |       0 |    0 |  201 |      0 |      0 |          0 |
+|     validator                       |             work_validator |         59 |         59 |       0 |    0 |   36 |      0 |      0 |          0 |
+|   group_trial                       |          m7_u3_group_trial |      11879 |      11433 |     176 |  270 | 6287 |     18 |      2 |        192 |
+|     (group_trial)                   |          m7_u3_group_trial |         72 |         72 |       0 |    0 |   84 |      0 |      0 |          0 |
+|     work_leaf                       |         m7_projection_work |      11807 |      11361 |     176 |  270 | 6203 |     18 |      2 |        192 |
+|       store                         |               result_store |         75 |         75 |       0 |    0 |  131 |      0 |      2 |          0 |
+|       compute                       |         compute_engine_top |      10341 |      10071 |       0 |  270 | 5705 |      0 |      0 |        192 |
+|         (compute)                   |         compute_engine_top |        113 |        113 |       0 |    0 |  193 |      0 |      0 |          0 |
+|         standard_weights.array_inst |             systolic_array |      10228 |       9958 |       0 |  270 | 5512 |      0 |      0 |        192 |
+|       parallel_feed.feed            | m7_projection_feed_overlap |       1348 |       1172 |     176 |    0 |  336 |     18 |      0 |          0 |
+|         (parallel_feed.feed)        | m7_projection_feed_overlap |        276 |        276 |       0 |    0 |  315 |      0 |      0 |          0 |
+|         reader                      |             operand_reader |        665 |        489 |     176 |    0 |   21 |      0 |      0 |          0 |
+|         t5_panel_storage.panel_ram  |           m7_a_panel_cache |        405 |        405 |       0 |    0 |    0 |     16 |      0 |          0 |
++-------------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+
+

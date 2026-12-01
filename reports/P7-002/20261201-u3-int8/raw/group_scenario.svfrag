@@ -86,6 +86,15 @@
         disable aborted_transfer;
         @(negedge clk_compute);
         s_axis_tvalid=0; s_axis_tlast=0;
+        // Model the upstream DMA still offering beats while termination is pending.
+        s_axis_tvalid=1; s_axis_tdata=64'hfeedfeed; s_axis_tlast=1;
+        repeat (3) begin
+            @(posedge clk_compute);
+            if (!s_axis_tready || m_axis_tvalid)
+                $fatal(1,"stopped input was not discarded or created new output");
+            @(negedge clk_compute);
+        end
+        s_axis_tvalid=0; s_axis_tlast=0;
         wait_terminal(IRQ_ABORTED,ERR_NONE);
         if (m_axis_tvalid) $fatal(1,"new output was committed after abort");
     endtask

@@ -36,14 +36,30 @@ module navigator_u3_group_trial (
     logic abort_commit_active, panel_invalidate;
     logic [63:0] panel_job_gen;
 
-    assign m7_in_fire = s_axis_tvalid && s_axis_tready;
-    assign m7_out_fire = m_axis_tvalid && m_axis_tready;
+    logic [7:0] in_keep_q, out_keep_q;
+    logic trial_quiescent;
+    // Register the external event lanes before wide M6 counting. The group
+    // response follows the last output and one idle cache-clear cycle.
+    always_ff @(posedge clk_compute) begin
+        if (rst_compute) begin
+            m7_in_fire <= 1'b0;
+            m7_out_fire <= 1'b0;
+            in_keep_q <= '0;
+            out_keep_q <= '0;
+        end else begin
+            m7_in_fire <= s_axis_tvalid && s_axis_tready;
+            m7_out_fire <= m_axis_tvalid && m_axis_tready;
+            in_keep_q <= s_axis_tkeep;
+            out_keep_q <= m_axis_tkeep;
+        end
+    end
+    assign m7_quiescent = trial_quiescent && !m7_in_fire && !m7_out_fire;
 
     accelerator_control_top #(.REQUIRE_M7_READY_FOR_START(1'b1), .T5_PANEL_CACHE(1'b1)) control (
-        .m7_in_keep(s_axis_tkeep), .m7_out_keep(m_axis_tkeep),
+        .m7_in_keep(in_keep_q), .m7_out_keep(out_keep_q),
         .panel_gen_lo_addr(REG_JOB_GEN_LO), .panel_gen_hi_addr(REG_JOB_GEN_HI),
         .panel_job_last(1'b1), .panel_retire_ok(), .*
     );
-    m7_u3_group_trial group_trial (.*);
+    m7_u3_group_trial group_trial (.m7_quiescent(trial_quiescent), .*);
 endmodule
 `default_nettype wire
