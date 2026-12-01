@@ -1,0 +1,2 @@
+PASS U4 RAM 2432 consecutive vector reads, both A panels and B halves
+reports/P4-003/20261201-u4-int8/raw/tb_u4_panel_ram_probe.sv:48: $finish called at 73300000 (1ps)

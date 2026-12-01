@@ -1,0 +1,338 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec  1 21:45:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp: port 9999 busy, exiting (not sliding to another port)
+source {D:\Github_Project\ASR_Accelerator-int8-util-20261201\reports\P4-003\20261201-u4-int8\raw/synth-ram.tcl}
+# lassign $argv cache probe output
+# set part xc7z020clg400-2
+# create_project -in_memory -part $part
+create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:06 . Memory (MB): peak = 543.805 ; gain = 222.000
+# read_verilog -sv [list $cache $probe]
+# read_xdc u4.xdc
+# synth_design -top u4_panel_ram_probe -part $part -mode out_of_context
+Command: synth_design -top u4_panel_ram_probe -part xc7z020clg400-2 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 8496
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1315.012 ; gain = 539.938
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'u4_panel_ram_probe' [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'm7_a_panel_cache' [D:/Github_Project/ASR_Accelerator-int8-util-20261201/pl/rtl/dataflow/m7_a_panel_cache.sv:3]
+	Parameter M_ROWS bound to: 16 - type: integer 
+	Parameter PANEL_WORDS bound to: 608 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'm7_a_panel_cache' (0#1) [D:/Github_Project/ASR_Accelerator-int8-util-20261201/pl/rtl/dataflow/m7_a_panel_cache.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'u4_panel_ram_probe' (0#1) [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:3]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1436.781 ; gain = 661.707
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1436.781 ; gain = 661.707
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1436.781 ; gain = 661.707
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1436.781 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u4-ram/u4.xdc]
+Finished Parsing XDC File [D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u4-ram/u4.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1514.566 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1514.566 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 1514.566 ; gain = 739.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 1514.566 ; gain = 739.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 1514.566 ; gain = 739.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1514.566 ; gain = 739.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Registers : 
+	               64 Bit    Registers := 18    
++---RAMs : 
+	             152K Bit	(2432 X 64 bit)          RAMs := 2     
+	              38K Bit	(608 X 64 bit)          RAMs := 16    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 1514.566 ; gain = 739.492
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++-------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name        | RTL Object                    | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|u4_panel_ram_probe | a_panels/row_bank[0].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[1].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[2].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[3].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[4].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[5].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[6].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[7].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[8].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[9].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[10].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[11].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[12].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[13].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[14].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[15].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | b_half[0].mem_reg             | 2 K x 64(READ_FIRST)   | W |   | 2 K x 64(WRITE_FIRST)  |   | R | Port A and B     | 1      | 7      | 
+|u4_panel_ram_probe | b_half[1].mem_reg             | 2 K x 64(READ_FIRST)   | W |   | 2 K x 64(WRITE_FIRST)  |   | R | Port A and B     | 1      | 7      | 
++-------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 1641.746 ; gain = 866.672
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 1646.656 ; gain = 871.582
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++-------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name        | RTL Object                    | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|u4_panel_ram_probe | a_panels/row_bank[0].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[1].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[2].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[3].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[4].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[5].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[6].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[7].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[8].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[9].mem_reg  | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[10].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[11].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[12].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[13].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[14].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | a_panels/row_bank[15].mem_reg | 608 x 64(READ_FIRST)   | W |   | 608 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|u4_panel_ram_probe | b_half[0].mem_reg             | 2 K x 64(READ_FIRST)   | W |   | 2 K x 64(WRITE_FIRST)  |   | R | Port A and B     | 1      | 7      | 
+|u4_panel_ram_probe | b_half[1].mem_reg             | 2 K x 64(READ_FIRST)   | W |   | 2 K x 64(WRITE_FIRST)  |   | R | Port A and B     | 1      | 7      | 
++-------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[0].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[0].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[1].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[1].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[2].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[2].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[3].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[3].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[4].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[4].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[5].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[5].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[6].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[6].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[7].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[7].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[8].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[8].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[9].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[9].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[10].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[10].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[11].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[11].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[12].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[12].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[13].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[13].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[14].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[14].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[15].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance a_panels/row_bank[15].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[0].mem_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance b_half[1].mem_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 1658.617 ; gain = 883.543
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.012 ; gain = 1130.938
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.012 ; gain = 1130.938
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.012 ; gain = 1130.938
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.012 ; gain = 1130.938
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.980 ; gain = 1131.906
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.980 ; gain = 1131.906
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |LUT1     |     1|
+|2     |LUT5     |    16|
+|3     |RAMB18E1 |     2|
+|4     |RAMB36E1 |    46|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.980 ; gain = 1131.906
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:27 . Memory (MB): peak = 1906.980 ; gain = 1054.121
+Synthesis Optimization Complete : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1906.980 ; gain = 1131.906
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.014 . Memory (MB): peak = 1916.125 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 48 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u4-ram/u4.xdc]
+Finished Parsing XDC File [D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u4-ram/u4.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1919.758 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 8868738a
+INFO: [Common 17-83] Releasing license: Synthesis
+66 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1919.758 ; gain = 1375.953
+# report_utilization -hierarchical -file [file join $output ram-utilization.rpt]
+# report_timing_summary -file [file join $output ram-timing.rpt]
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1919.758 ; gain = 0.000
+# puts "PASS U4_RAM_SYNTH"
+PASS U4_RAM_SYNTH
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 21:46:26 2026...
