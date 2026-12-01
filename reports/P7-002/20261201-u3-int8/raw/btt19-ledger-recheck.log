@@ -1,0 +1,6 @@
+Snapshot: 3c3a5b492d0c33d01520f64e7b30366cad164c7e
+Command: python reports/P7-002/20261201-u3-int8/raw/group_oracle.py D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u0a-int8-oracle
+Result: all four BTT19 rows match the frozen group ledger, exit 0.
+Command: python reports/P7-002/20261201-u3-int8/raw/publication_oracle.py
+PASS independent U3 ordered submission and whole-job publication predicate
+Scope: publication oracle covers OUT on the host. RTL, board fault paths and production UAPI are pending.
