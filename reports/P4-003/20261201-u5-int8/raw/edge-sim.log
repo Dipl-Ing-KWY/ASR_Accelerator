@@ -1,0 +1,7 @@
+PASS U5_EDGE M=3 N=5 K=1 vectors=1 drain=30
+PASS U5_EDGE M=3 N=5 K=63 vectors=63 drain=30
+PASS U5_EDGE M=16 N=16 K=64 vectors=64 drain=30
+PASS U5_EDGE M=3 N=5 K=65 vectors=65 drain=30
+PASS U5_CANCEL vectors=17
+PASS U5_EDGE M=3 N=5 K=4096 vectors=4096 drain=30
+reports/P4-003/20261201-u5-int8/raw/tb_u5_work.sv:169: $finish called at 193930000 (1ps)
