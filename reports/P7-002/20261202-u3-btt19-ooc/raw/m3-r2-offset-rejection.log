@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator-int8-btt19-20261202\reports\P7-002\20261202-u3-btt19-ooc\raw\check_m3_group_table.py", line 31, in <module>
+    assert group[f"job_{direction}_offset_bytes"] == start - job_start
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit_code=1

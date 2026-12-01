@@ -1,0 +1,3 @@
+Initial r2 used one concatenated offset space for both projections. FFN3 first node-local TX/RX offsets were 1011904/24576 instead of 0/0.
+Corrected r3 passed all 4 group and 48 leaf descriptors including each job-local/group-local offset, output continuity, bytes, valid tile geometry and source identity.
+Generated table and manifest: build/u3-btt19/profile-r3/group_profile.json, manifest.json. Source fix 9d73a45.

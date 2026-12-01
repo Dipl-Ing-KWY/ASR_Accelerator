@@ -1,0 +1,106 @@
+{
+  "rtl_commit": "bc0781fcc4b88be0cf6dd9130405a4891effdce2",
+  "spec": "73641b4042d0d92febca550663d44b4c79880ac2abfd0938c5276d4d1c40eb8c",
+  "source": [
+    {
+      "path": "pl/rtl/control/axil_frontend.sv",
+      "sha256": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c"
+    },
+    {
+      "path": "pl/rtl/control/register_file.sv",
+      "sha256": "0bdb6bce8abc742d2efa589673da4c1099e4ed1bf457964d65c83a15c95efd59"
+    },
+    {
+      "path": "pl/rtl/control/work_validator.sv",
+      "sha256": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862"
+    },
+    {
+      "path": "pl/rtl/control/work_sequencer.sv",
+      "sha256": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14"
+    },
+    {
+      "path": "pl/rtl/control/event_irq.sv",
+      "sha256": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2"
+    },
+    {
+      "path": "pl/rtl/control/control_counters.sv",
+      "sha256": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8"
+    },
+    {
+      "path": "pl/rtl/control/accelerator_control_top.sv",
+      "sha256": "292f6d361b7bad789aa7ae506e0a8261f57c2f65c196916d6b5d777da7b4cf73"
+    },
+    {
+      "path": "pl/rtl/dataflow/tile_ram.sv",
+      "sha256": "f4f7e872e52124438a3609623d7211f0f896c649b30dbe0738aba0fc078838f5"
+    },
+    {
+      "path": "pl/rtl/dataflow/operand_reader.sv",
+      "sha256": "fbe1109a2e6ef95576456f49118dc0e5cd381538629d1f59edc5e53d950e571f"
+    },
+    {
+      "path": "pl/rtl/dataflow/axis_tx_packer.sv",
+      "sha256": "55f316716e0f9a0469adadb23017bb15a009915bfdbe5cf783780c3a4f564aa0"
+    },
+    {
+      "path": "pl/rtl/dataflow/result_store.sv",
+      "sha256": "3bf6f9242b5b44805d09de517da7b125601105f8824d72424247678315a1eee4"
+    },
+    {
+      "path": "pl/rtl/dataflow/m7_projection_feed.sv",
+      "sha256": "481f547d3a0989180f4f1781539b769d517294e19a7d450b9f15a8206d158a91"
+    },
+    {
+      "path": "pl/rtl/dataflow/m7_projection_feed_overlap.sv",
+      "sha256": "18481b49e31aaa77026ba1a7b153f740f2951ab807553524fac06ec459fd0e00"
+    },
+    {
+      "path": "pl/rtl/dataflow/m7_a_panel_cache.sv",
+      "sha256": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5"
+    },
+    {
+      "path": "pl/rtl/compute/systolic_array.sv",
+      "sha256": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae"
+    },
+    {
+      "path": "pl/rtl/compute/compute_engine_top.sv",
+      "sha256": "29f9c6653092decb1af16d7ae3d1d3eb71340f3195951c132ff78aa68b9be672"
+    },
+    {
+      "path": "pl/rtl/integration/navigator_projection_core.sv",
+      "sha256": "525cabe2c2c3bce92e1f8fa08f5a95e434446c964f574f42e1253c77cb261569"
+    },
+    {
+      "path": "pl/rtl/dataflow/m7_projection_work.sv",
+      "sha256": "91bfee0ef42c7b253d78ec365a8ec1b13824ef2c0ae258b0f2bbb9838342f924"
+    },
+    {
+      "path": "pl/rtl/dataflow/m7_u3_btt19_group_trial.sv",
+      "sha256": "4fc7ff1bb5bba4d1417ad41585c8a6f4b1c3be5e6e343493e393eb4ca5dc30ca"
+    },
+    {
+      "path": "pl/rtl/integration/navigator_u3_btt19_group_trial.sv",
+      "sha256": "a4bf14a6fa22633a18742ceda2e0ff17ff44fc93b2b573ab7c0d05bd393fc43f"
+    }
+  ],
+  "packages": [
+    {
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\generated\\p1006_reference_constants.sv",
+      "Hash": "995A50CCD9E7F138EB268B1E379738F4F3CB7D162CE4744FEC52448945323C4F"
+    },
+    {
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-btt19-20261202\\build\\u3-btt19\\profile-r3\\control\\m6_control_params_pkg.sv",
+      "Hash": "12EDDF16F6EAA239B791F0F67D1A016E2B52F461581ABEAA75188E9419557FA2"
+    },
+    {
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-btt19-20261202\\build\\u3-btt19\\profile-r3\\control\\m7_u3_btt19_group_params_pkg.sv",
+      "Hash": "2FFB6914E69082584DEC3B3500B8C50E3E9FC5271029A375690A613D1D5C9607"
+    },
+    {
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-btt19-20261202\\build\\u3-btt19\\profile-r3\\manifest.json",
+      "Hash": "2B8D2294891209ECC12953144E7E561CC15DA4036235D9695C68AC7F92447CD2"
+    }
+  ],
+  "xdc": "21913199D640E9CE5755872A818C1DA174F7B47FE9464F0C2F838729B07CAC82",
+  "flow": "60769F7B6B5E03E06EFC8216032A8A44D50E1A732DDBCFCF1442E6DF1036B686"
+}
