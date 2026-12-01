@@ -13,6 +13,6 @@
 | U5 | 隔离候选 19e664b 覆盖 K=1/63/64/65/4096、尾 tile、取消重试及 T5 全作业。排空 34,560→1,440 拍；原 T5 供数下 M6 窗口持平。 |
 | U6 | 隔离候选 5c7dafe 完成 II=1 结果回收，100 MHz 整机时序通过，板上 48 work 的 INT32 和三路 IRQ 通过。实板 M6 周期下降 5.57%。 |
 | U7 | 暂缓扩带宽。待 U3/U4 集成及真实 HP0 并发测量确定瓶颈。 |
-| U8 | Navigator 单录音 trace-off 原图 CPU 28.093 s、T5 29.165 s、U6 29.171 s，转录事件逐条一致。当前未达到净加速门。 |
+| U8 | Navigator 单录音 trace-off 原图 CPU 28.093 s、T5 29.165 s、U6 29.171 s，转录事件逐条一致。额外三段录音双序测试中，U1+U2 的六个配对比纯 CPU 多用 0.097–0.637 s。当前未达到净加速门。 |
 
 U0a、U0b、U2、U4、U7、U8 在此 worktree 的任务报告。U1 精确槽、U3、U5、U6 在对应 codex/int8-util 隔离 worktree。U6 原始回传位于 reports/P4-003/20261201-u6-int8/raw/u6-int8-live-01.tgz。生产 UAPI 和已批准白名单未扩展，试验候选 deployable=false。
