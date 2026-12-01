@@ -41,3 +41,5 @@ ARM32 优化 ORT 单节点真实测试每点 100 个稳态样本。OUT p50/p95 �
 真实 HP0 MM2S/S2MM、不同 BTT、实麦及 CPU 并发矩阵仍待测。[CPU_CUSTOM 流式对照](cpu-custom-board-result.md)与初始多录音复跑已记录。
 
 实板相同 30 Decode、38,350,080 B TX 和 1,474,560 B RX，按同启动实读 50 MHz M6 窗口归一化的聚合 payload 速率为 T5 0.311 GB/s、U6 0.329 GB/s。该区间包含计算与等待，只有成对全窗口数据。两方向分测、突发与有效 beat、音频/CPU 争用仍待测。账本见 [配对 payload 速率](raw/paired-m6-payload-rate.json)。
+
+实读 100 MHz 的独立回放记录 T5 422,361 拍、U6 402,294 拍，同为 TX 1,278,336 B 和 RX 49,152 B，按整个 M6 窗口归一化的聚合 payload 速率分别为 0.314 和 0.330 GB/s。此窗口包含 PS 启动后等待输入、计算和排空。HP0 带宽结论仍以单向/双向实际有效 beat 和有压力场景为准。详见 [100 MHz 独立回放](../../P7-003/20261201-u8-int8-100mhz/summary.md)。
