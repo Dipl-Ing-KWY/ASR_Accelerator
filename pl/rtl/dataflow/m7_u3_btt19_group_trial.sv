@@ -77,7 +77,8 @@ module m7_u3_btt19_group_trial (
     // The parent tag is retained for M6; internal leaf tags are parent+j.
     assign leaf_child_tag = parent_tag_q + {28'd0, leaf_index_q};
     assign work_req_ready = (state_q == IDLE) && leaf_ready && !cancel_req && !abort_commit_active;
-    assign work_rsp_valid = (state_q == RESPONSE) && !abort_commit_active && !cancel_req && !m7_fault_valid;
+    assign work_rsp_valid = (state_q == RESPONSE) && !abort_commit_active && !cancel_req &&
+                            !m7_fault_valid && !post_group_input_fire;
     assign work_rsp_tag = parent_tag_q;
     assign work_rsp_in_bytes = {{(32-GROUP_TX_W){1'b0}}, group_tx_total_q};
     assign work_rsp_out_bytes = {{(32-GROUP_RX_W){1'b0}}, group_rx_total_q};
