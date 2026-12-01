@@ -27,10 +27,11 @@ Bound r3 identities:
 - Profile generation and offset assertions passed. Command and full logs: `reports/P7-002/20261202-u3-btt19/raw/profile-generation/`; manifest: `build/u3-btt19/profile-r3/manifest.json`.
 - Vivado 2025.2 xvlog and xelab both passed on the final RTL and r3 generated profile. Exact source file list and commands: `reports/P7-002/20261202-u3-btt19/raw/xsim-r2/filelist.f` and `command.txt`; full logs are `xvlog.log`, `xelab.log`, and `exit.log`. Elaborated snapshot: `build/u3-btt19/xsim-r2/u3_btt19_top_elab`.
 - Parent-owned Vivado OOC on the same candidate/profile passed at 100 MHz: WNS +0.593 ns, WHS +0.179 ns. Evidence: `reports/P7-002/20261202-u3-btt19-ooc/raw/`.
-- Independent verifier reports positive XSim PASS for all four selectors / 48 leaves. Its testbench, driver and evidence are owned by the verifier under `reports/P7-002/20261202-u3-btt19-verify/`; they were not edited by this task. Negative fault/cancel cases were still in progress at report creation.
+- Independent verifier reports full XSim PASS for all four selectors / 48 leaves, byte totals/DONE, malformed first TKEEP, a same-edge trailing beat during pending response, and cancellation with output stalled. Its testbench, driver and evidence are owned by the verifier under `reports/P7-002/20261202-u3-btt19-verify/`; they were not edited by this task.
 
 ## Scope and remaining work
 
 No BTT17 production RTL, UAPI, HAL, board, COM, JTAG or serial files were changed or accessed. The BTT19 configuration remains test-only and `deployable=false`. This is an offline RTL baseline; BTT19 physical route/device-tree/provider and board evidence remain separate tasks. Verifier-owned negative cases remain with the independent verifier.
 
 Implementation history: `d620331e52d3f4065fdb2e3ded874297039c5785` added the initial candidate; `9d73a45d8cc7e27bb6d6d2d81e6c63b9a71d1a3e` reset job offsets per node; `bc0781fcc4b88be0cf6dd9130405a4891effdce2` blocks response on a same-edge trailing beat.
+
