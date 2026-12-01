@@ -26,3 +26,4 @@
 - [数值回放解析](raw/check_numeric_100mhz.py) · [逐作业和周期数据](raw/numeric-result.json) · [执行器](raw/run-numeric-100mhz.sh)。
 - [完整流式回传](raw/u8-int8-100mhz-01.tgz)，SHA-256 e176d52ba3508f62bc60d970d2b4bdd1049523a3e0c50d0b91cc68f7598af996。
 - [独立数值回传](raw/u6-numeric-100mhz-01.tgz)，SHA-256 91dd10bc30316dd56005d32d7490cab21e15fca856297b9c45a229cd568f0cbb。
+- [最终闲置复查](raw/final-board-idle.log)。T5 镜像处于 operating，测试模块和 DMA 子设备均已卸载，FCLK0 恢复 50 MHz 分频及闲置门控。
