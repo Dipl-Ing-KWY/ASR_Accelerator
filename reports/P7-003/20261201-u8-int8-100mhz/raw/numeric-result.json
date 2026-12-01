@@ -1,0 +1,1201 @@
+{
+  "reference_manifest_sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+  "full_replay": {
+    "t5": {
+      "out": {
+        "run_id": "T5_panel_out",
+        "work_count": 24,
+        "aggregate_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+        "identity": {
+          "fixture": "f6051000",
+          "ip": "4d365359",
+          "abi": "80000002",
+          "build": "f6050001",
+          "config": "f6050301"
+        },
+        "fill_count": 2,
+        "hit_count": 22,
+        "tx_bytes": 1011904,
+        "rx_bytes": 24576,
+        "m6_cycles": 254559,
+        "m6_cycles_per_work": [
+          15043,
+          10263,
+          10125,
+          10175,
+          10054,
+          10172,
+          10163,
+          10122,
+          10180,
+          10149,
+          10615,
+          10173,
+          15002,
+          10151,
+          10229,
+          10228,
+          10208,
+          10291,
+          10295,
+          10239,
+          10145,
+          10219,
+          10143,
+          10175
+        ],
+        "timing": {
+          "work_count": 24,
+          "samples": [
+            {
+              "tag": 1,
+              "input_bytes": 77832,
+              "start_ns": 5980531164177,
+              "pl_irq_ns": 5980531327323,
+              "tx_completion_ns": 5980531387047,
+              "rx_completion_ns": 5980531419237,
+              "start_to_pl_irq_ns": 163146,
+              "start_to_all_completions_ns": 255060
+            },
+            {
+              "tag": 2,
+              "input_bytes": 38920,
+              "start_ns": 5980557263847,
+              "pl_irq_ns": 5980557375033,
+              "tx_completion_ns": 5980557428265,
+              "rx_completion_ns": 5980557459465,
+              "start_to_pl_irq_ns": 111186,
+              "start_to_all_completions_ns": 195618
+            },
+            {
+              "tag": 3,
+              "input_bytes": 38920,
+              "start_ns": 5980582055901,
+              "pl_irq_ns": 5980582162599,
+              "tx_completion_ns": 5980582216023,
+              "rx_completion_ns": 5980582247379,
+              "start_to_pl_irq_ns": 106698,
+              "start_to_all_completions_ns": 191478
+            },
+            {
+              "tag": 4,
+              "input_bytes": 38920,
+              "start_ns": 5980606848621,
+              "pl_irq_ns": 5980606955253,
+              "tx_completion_ns": 5980607007729,
+              "rx_completion_ns": 5980607038869,
+              "start_to_pl_irq_ns": 106632,
+              "start_to_all_completions_ns": 190248
+            },
+            {
+              "tag": 5,
+              "input_bytes": 38920,
+              "start_ns": 5980631569432,
+              "pl_irq_ns": 5980631695342,
+              "tx_completion_ns": 5980631746678,
+              "rx_completion_ns": 5980631778508,
+              "start_to_pl_irq_ns": 125910,
+              "start_to_all_completions_ns": 209076
+            },
+            {
+              "tag": 6,
+              "input_bytes": 38920,
+              "start_ns": 5980656292846,
+              "pl_irq_ns": 5980656401392,
+              "tx_completion_ns": 5980656453352,
+              "rx_completion_ns": 5980656484558,
+              "start_to_pl_irq_ns": 108546,
+              "start_to_all_completions_ns": 191712
+            },
+            {
+              "tag": 7,
+              "input_bytes": 38920,
+              "start_ns": 5980681068628,
+              "pl_irq_ns": 5980681175020,
+              "tx_completion_ns": 5980681227196,
+              "rx_completion_ns": 5980681258678,
+              "start_to_pl_irq_ns": 106392,
+              "start_to_all_completions_ns": 190050
+            },
+            {
+              "tag": 8,
+              "input_bytes": 38920,
+              "start_ns": 5980705859302,
+              "pl_irq_ns": 5980705965676,
+              "tx_completion_ns": 5980706018428,
+              "rx_completion_ns": 5980706049808,
+              "start_to_pl_irq_ns": 106374,
+              "start_to_all_completions_ns": 190506
+            },
+            {
+              "tag": 9,
+              "input_bytes": 38920,
+              "start_ns": 5980730616071,
+              "pl_irq_ns": 5980730722019,
+              "tx_completion_ns": 5980730775533,
+              "rx_completion_ns": 5980730806595,
+              "start_to_pl_irq_ns": 105948,
+              "start_to_all_completions_ns": 190524
+            },
+            {
+              "tag": 10,
+              "input_bytes": 38920,
+              "start_ns": 5980755289241,
+              "pl_irq_ns": 5980755394997,
+              "tx_completion_ns": 5980755447695,
+              "rx_completion_ns": 5980755478469,
+              "start_to_pl_irq_ns": 105756,
+              "start_to_all_completions_ns": 189228
+            },
+            {
+              "tag": 11,
+              "input_bytes": 38920,
+              "start_ns": 5980780068113,
+              "pl_irq_ns": 5980780197809,
+              "tx_completion_ns": 5980780248299,
+              "rx_completion_ns": 5980780279805,
+              "start_to_pl_irq_ns": 129696,
+              "start_to_all_completions_ns": 211692
+            },
+            {
+              "tag": 12,
+              "input_bytes": 38920,
+              "start_ns": 5980805088479,
+              "pl_irq_ns": 5980805196305,
+              "tx_completion_ns": 5980805249027,
+              "rx_completion_ns": 5980805281145,
+              "start_to_pl_irq_ns": 107826,
+              "start_to_all_completions_ns": 192666
+            },
+            {
+              "tag": 13,
+              "input_bytes": 77832,
+              "start_ns": 5980829876712,
+              "pl_irq_ns": 5980830060702,
+              "tx_completion_ns": 5980830109782,
+              "rx_completion_ns": 5980830141528,
+              "start_to_pl_irq_ns": 183990,
+              "start_to_all_completions_ns": 264816
+            },
+            {
+              "tag": 14,
+              "input_bytes": 38920,
+              "start_ns": 5980855986276,
+              "pl_irq_ns": 5980856096028,
+              "tx_completion_ns": 5980856148324,
+              "rx_completion_ns": 5980856179380,
+              "start_to_pl_irq_ns": 109752,
+              "start_to_all_completions_ns": 193104
+            },
+            {
+              "tag": 15,
+              "input_bytes": 38920,
+              "start_ns": 5980880718378,
+              "pl_irq_ns": 5980880826594,
+              "tx_completion_ns": 5980880880408,
+              "rx_completion_ns": 5980880911170,
+              "start_to_pl_irq_ns": 108216,
+              "start_to_all_completions_ns": 192792
+            },
+            {
+              "tag": 16,
+              "input_bytes": 38920,
+              "start_ns": 5980905435264,
+              "pl_irq_ns": 5980905545742,
+              "tx_completion_ns": 5980905597954,
+              "rx_completion_ns": 5980905629220,
+              "start_to_pl_irq_ns": 110478,
+              "start_to_all_completions_ns": 193956
+            },
+            {
+              "tag": 17,
+              "input_bytes": 38920,
+              "start_ns": 5980930276093,
+              "pl_irq_ns": 5980930402027,
+              "tx_completion_ns": 5980930456123,
+              "rx_completion_ns": 5980930488085,
+              "start_to_pl_irq_ns": 125934,
+              "start_to_all_completions_ns": 211992
+            },
+            {
+              "tag": 18,
+              "input_bytes": 38920,
+              "start_ns": 5980955172769,
+              "pl_irq_ns": 5980955281405,
+              "tx_completion_ns": 5980955334817,
+              "rx_completion_ns": 5980955365837,
+              "start_to_pl_irq_ns": 108636,
+              "start_to_all_completions_ns": 193068
+            },
+            {
+              "tag": 19,
+              "input_bytes": 38920,
+              "start_ns": 5980979913757,
+              "pl_irq_ns": 5980980056761,
+              "tx_completion_ns": 5980980104407,
+              "rx_completion_ns": 5980980135067,
+              "start_to_pl_irq_ns": 143004,
+              "start_to_all_completions_ns": 221310
+            },
+            {
+              "tag": 20,
+              "input_bytes": 38920,
+              "start_ns": 5981004933007,
+              "pl_irq_ns": 5981005043401,
+              "tx_completion_ns": 5981005095355,
+              "rx_completion_ns": 5981005126213,
+              "start_to_pl_irq_ns": 110394,
+              "start_to_all_completions_ns": 193206
+            },
+            {
+              "tag": 21,
+              "input_bytes": 38920,
+              "start_ns": 5981029584608,
+              "pl_irq_ns": 5981029693106,
+              "tx_completion_ns": 5981029745888,
+              "rx_completion_ns": 5981029777568,
+              "start_to_pl_irq_ns": 108498,
+              "start_to_all_completions_ns": 192960
+            },
+            {
+              "tag": 22,
+              "input_bytes": 38920,
+              "start_ns": 5981054436830,
+              "pl_irq_ns": 5981054546342,
+              "tx_completion_ns": 5981054598254,
+              "rx_completion_ns": 5981054628890,
+              "start_to_pl_irq_ns": 109512,
+              "start_to_all_completions_ns": 192060
+            },
+            {
+              "tag": 23,
+              "input_bytes": 38920,
+              "start_ns": 5981079143984,
+              "pl_irq_ns": 5981079252896,
+              "tx_completion_ns": 5981079305960,
+              "rx_completion_ns": 5981079337244,
+              "start_to_pl_irq_ns": 108912,
+              "start_to_all_completions_ns": 193260
+            },
+            {
+              "tag": 24,
+              "input_bytes": 38920,
+              "start_ns": 5981103928934,
+              "pl_irq_ns": 5981104035356,
+              "tx_completion_ns": 5981104085954,
+              "rx_completion_ns": 5981104117100,
+              "start_to_pl_irq_ns": 106422,
+              "start_to_all_completions_ns": 188166
+            }
+          ],
+          "metrics": {
+            "start_to_pl_irq_ns": {
+              "sum_ns": 2817858,
+              "median_ns": 108774.0
+            },
+            "start_to_all_completions_ns": {
+              "sum_ns": 4828548,
+              "median_ns": 193014.0
+            }
+          }
+        }
+      },
+      "ffn3": {
+        "run_id": "T5_panel_ffn3",
+        "work_count": 24,
+        "aggregate_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+        "identity": {
+          "fixture": "f6051000",
+          "ip": "4d365359",
+          "abi": "80000002",
+          "build": "f6050001",
+          "config": "f6050301"
+        },
+        "fill_count": 2,
+        "hit_count": 22,
+        "tx_bytes": 266432,
+        "rx_bytes": 24576,
+        "m6_cycles": 167802,
+        "m6_cycles_per_work": [
+          7935,
+          6622,
+          6613,
+          6703,
+          6616,
+          6659,
+          6650,
+          6573,
+          6688,
+          6575,
+          6694,
+          6559,
+          7866,
+          6653,
+          6711,
+          6682,
+          6670,
+          6730,
+          12172,
+          6704,
+          6641,
+          6755,
+          6660,
+          6671
+        ],
+        "timing": {
+          "work_count": 24,
+          "samples": [
+            {
+              "tag": 1,
+              "input_bytes": 20488,
+              "start_ns": 5981546446369,
+              "pl_irq_ns": 5981546535085,
+              "tx_completion_ns": 5981546585059,
+              "rx_completion_ns": 5981546623705,
+              "start_to_pl_irq_ns": 88716,
+              "start_to_all_completions_ns": 177336
+            },
+            {
+              "tag": 2,
+              "input_bytes": 10248,
+              "start_ns": 5981570615479,
+              "pl_irq_ns": 5981570687395,
+              "tx_completion_ns": 5981570746939,
+              "rx_completion_ns": 5981570784421,
+              "start_to_pl_irq_ns": 71916,
+              "start_to_all_completions_ns": 168942
+            },
+            {
+              "tag": 3,
+              "input_bytes": 10248,
+              "start_ns": 5981594434435,
+              "pl_irq_ns": 5981594501653,
+              "tx_completion_ns": 5981594591533,
+              "rx_completion_ns": 5981594634937,
+              "start_to_pl_irq_ns": 67218,
+              "start_to_all_completions_ns": 200502
+            },
+            {
+              "tag": 4,
+              "input_bytes": 10248,
+              "start_ns": 5981618505595,
+              "pl_irq_ns": 5981618576653,
+              "tx_completion_ns": 5981618658307,
+              "rx_completion_ns": 5981618700841,
+              "start_to_pl_irq_ns": 71058,
+              "start_to_all_completions_ns": 195246
+            },
+            {
+              "tag": 5,
+              "input_bytes": 10248,
+              "start_ns": 5981642651750,
+              "pl_irq_ns": 5981642718758,
+              "tx_completion_ns": 5981642805998,
+              "rx_completion_ns": 5981642848622,
+              "start_to_pl_irq_ns": 67008,
+              "start_to_all_completions_ns": 196872
+            },
+            {
+              "tag": 6,
+              "input_bytes": 10248,
+              "start_ns": 5981666745416,
+              "pl_irq_ns": 5981666816162,
+              "tx_completion_ns": 5981666895320,
+              "rx_completion_ns": 5981666939384,
+              "start_to_pl_irq_ns": 70746,
+              "start_to_all_completions_ns": 193968
+            },
+            {
+              "tag": 7,
+              "input_bytes": 10248,
+              "start_ns": 5981690776304,
+              "pl_irq_ns": 5981690844044,
+              "tx_completion_ns": 5981690928626,
+              "rx_completion_ns": 5981690972156,
+              "start_to_pl_irq_ns": 67740,
+              "start_to_all_completions_ns": 195852
+            },
+            {
+              "tag": 8,
+              "input_bytes": 10248,
+              "start_ns": 5981714868674,
+              "pl_irq_ns": 5981714938724,
+              "tx_completion_ns": 5981715018938,
+              "rx_completion_ns": 5981715062396,
+              "start_to_pl_irq_ns": 70050,
+              "start_to_all_completions_ns": 193722
+            },
+            {
+              "tag": 9,
+              "input_bytes": 10248,
+              "start_ns": 5981738904891,
+              "pl_irq_ns": 5981738972895,
+              "tx_completion_ns": 5981739036597,
+              "rx_completion_ns": 5981739073599,
+              "start_to_pl_irq_ns": 68004,
+              "start_to_all_completions_ns": 168708
+            },
+            {
+              "tag": 10,
+              "input_bytes": 10248,
+              "start_ns": 5981762720121,
+              "pl_irq_ns": 5981762787057,
+              "tx_completion_ns": 5981762876079,
+              "rx_completion_ns": 5981762922207,
+              "start_to_pl_irq_ns": 66936,
+              "start_to_all_completions_ns": 202086
+            },
+            {
+              "tag": 11,
+              "input_bytes": 10248,
+              "start_ns": 5981786753547,
+              "pl_irq_ns": 5981786825361,
+              "tx_completion_ns": 5981786904747,
+              "rx_completion_ns": 5981786947599,
+              "start_to_pl_irq_ns": 71814,
+              "start_to_all_completions_ns": 194052
+            },
+            {
+              "tag": 12,
+              "input_bytes": 10248,
+              "start_ns": 5981810936079,
+              "pl_irq_ns": 5981811005751,
+              "tx_completion_ns": 5981811082641,
+              "rx_completion_ns": 5981811125775,
+              "start_to_pl_irq_ns": 69672,
+              "start_to_all_completions_ns": 189696
+            },
+            {
+              "tag": 13,
+              "input_bytes": 20488,
+              "start_ns": 5981835028804,
+              "pl_irq_ns": 5981835113362,
+              "tx_completion_ns": 5981835180934,
+              "rx_completion_ns": 5981835224020,
+              "start_to_pl_irq_ns": 84558,
+              "start_to_all_completions_ns": 195216
+            },
+            {
+              "tag": 14,
+              "input_bytes": 10248,
+              "start_ns": 5981859323044,
+              "pl_irq_ns": 5981859390994,
+              "tx_completion_ns": 5981859478822,
+              "rx_completion_ns": 5981859523096,
+              "start_to_pl_irq_ns": 67950,
+              "start_to_all_completions_ns": 200052
+            },
+            {
+              "tag": 15,
+              "input_bytes": 10248,
+              "start_ns": 5981883473452,
+              "pl_irq_ns": 5981883544810,
+              "tx_completion_ns": 5981883626710,
+              "rx_completion_ns": 5981883670312,
+              "start_to_pl_irq_ns": 71358,
+              "start_to_all_completions_ns": 196860
+            },
+            {
+              "tag": 16,
+              "input_bytes": 10248,
+              "start_ns": 5981907504634,
+              "pl_irq_ns": 5981907572782,
+              "tx_completion_ns": 5981907661858,
+              "rx_completion_ns": 5981907706786,
+              "start_to_pl_irq_ns": 68148,
+              "start_to_all_completions_ns": 202152
+            },
+            {
+              "tag": 17,
+              "input_bytes": 10248,
+              "start_ns": 5981931686398,
+              "pl_irq_ns": 5981931754060,
+              "tx_completion_ns": 5981931841684,
+              "rx_completion_ns": 5981931887152,
+              "start_to_pl_irq_ns": 67662,
+              "start_to_all_completions_ns": 200754
+            },
+            {
+              "tag": 18,
+              "input_bytes": 10248,
+              "start_ns": 5981955785363,
+              "pl_irq_ns": 5981955857675,
+              "tx_completion_ns": 5981955942101,
+              "rx_completion_ns": 5981955985691,
+              "start_to_pl_irq_ns": 72312,
+              "start_to_all_completions_ns": 200328
+            },
+            {
+              "tag": 19,
+              "input_bytes": 10248,
+              "start_ns": 5981979973919,
+              "pl_irq_ns": 5981980100339,
+              "tx_completion_ns": 5981980143137,
+              "rx_completion_ns": 5981980180601,
+              "start_to_pl_irq_ns": 126420,
+              "start_to_all_completions_ns": 206682
+            },
+            {
+              "tag": 20,
+              "input_bytes": 10248,
+              "start_ns": 5982003811373,
+              "pl_irq_ns": 5982003883127,
+              "tx_completion_ns": 5982003963131,
+              "rx_completion_ns": 5982004006967,
+              "start_to_pl_irq_ns": 71754,
+              "start_to_all_completions_ns": 195594
+            },
+            {
+              "tag": 21,
+              "input_bytes": 10248,
+              "start_ns": 5982027813563,
+              "pl_irq_ns": 5982027884525,
+              "tx_completion_ns": 5982027964541,
+              "rx_completion_ns": 5982028009403,
+              "start_to_pl_irq_ns": 70962,
+              "start_to_all_completions_ns": 195840
+            },
+            {
+              "tag": 22,
+              "input_bytes": 10248,
+              "start_ns": 5982052039476,
+              "pl_irq_ns": 5982052111386,
+              "tx_completion_ns": 5982052187088,
+              "rx_completion_ns": 5982052231194,
+              "start_to_pl_irq_ns": 71910,
+              "start_to_all_completions_ns": 191718
+            },
+            {
+              "tag": 23,
+              "input_bytes": 10248,
+              "start_ns": 5982076209342,
+              "pl_irq_ns": 5982076280220,
+              "tx_completion_ns": 5982076357062,
+              "rx_completion_ns": 5982076401276,
+              "start_to_pl_irq_ns": 70878,
+              "start_to_all_completions_ns": 191934
+            },
+            {
+              "tag": 24,
+              "input_bytes": 10248,
+              "start_ns": 5982100391784,
+              "pl_irq_ns": 5982100463388,
+              "tx_completion_ns": 5982100538898,
+              "rx_completion_ns": 5982100582896,
+              "start_to_pl_irq_ns": 71604,
+              "start_to_all_completions_ns": 191112
+            }
+          ],
+          "metrics": {
+            "start_to_pl_irq_ns": {
+              "sum_ns": 1766394,
+              "median_ns": 70920.0
+            },
+            "start_to_all_completions_ns": {
+              "sum_ns": 4645224,
+              "median_ns": 195420.0
+            }
+          }
+        }
+      }
+    },
+    "u6": {
+      "out": {
+        "run_id": "T5_panel_out",
+        "work_count": 24,
+        "aggregate_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+        "identity": {
+          "fixture": "f6051000",
+          "ip": "4d365359",
+          "abi": "80000002",
+          "build": "f6050001",
+          "config": "f6050301"
+        },
+        "fill_count": 2,
+        "hit_count": 22,
+        "tx_bytes": 1011904,
+        "rx_bytes": 24576,
+        "m6_cycles": 248407,
+        "m6_cycles_per_work": [
+          14909,
+          10000,
+          9964,
+          9907,
+          9968,
+          10023,
+          9947,
+          9859,
+          9943,
+          9942,
+          9899,
+          10007,
+          14764,
+          9930,
+          9943,
+          9970,
+          9960,
+          9912,
+          10007,
+          9891,
+          9908,
+          9950,
+          9889,
+          9915
+        ],
+        "timing": {
+          "work_count": 24,
+          "samples": [
+            {
+              "tag": 1,
+              "input_bytes": 77832,
+              "start_ns": 5983123360582,
+              "pl_irq_ns": 5983123521220,
+              "tx_completion_ns": 5983123577584,
+              "rx_completion_ns": 5983123609552,
+              "start_to_pl_irq_ns": 160638,
+              "start_to_all_completions_ns": 248970
+            },
+            {
+              "tag": 2,
+              "input_bytes": 38920,
+              "start_ns": 5983149816035,
+              "pl_irq_ns": 5983149928331,
+              "tx_completion_ns": 5983149981677,
+              "rx_completion_ns": 5983150047917,
+              "start_to_pl_irq_ns": 112296,
+              "start_to_all_completions_ns": 231882
+            },
+            {
+              "tag": 3,
+              "input_bytes": 38920,
+              "start_ns": 5983174603127,
+              "pl_irq_ns": 5983174712327,
+              "tx_completion_ns": 5983174766285,
+              "rx_completion_ns": 5983174797749,
+              "start_to_pl_irq_ns": 109200,
+              "start_to_all_completions_ns": 194622
+            },
+            {
+              "tag": 4,
+              "input_bytes": 38920,
+              "start_ns": 5983199405801,
+              "pl_irq_ns": 5983199513885,
+              "tx_completion_ns": 5983199565833,
+              "rx_completion_ns": 5983199597027,
+              "start_to_pl_irq_ns": 108084,
+              "start_to_all_completions_ns": 191226
+            },
+            {
+              "tag": 5,
+              "input_bytes": 38920,
+              "start_ns": 5983224090647,
+              "pl_irq_ns": 5983224198665,
+              "tx_completion_ns": 5983224250655,
+              "rx_completion_ns": 5983224281711,
+              "start_to_pl_irq_ns": 108018,
+              "start_to_all_completions_ns": 191064
+            },
+            {
+              "tag": 6,
+              "input_bytes": 38920,
+              "start_ns": 5983248828564,
+              "pl_irq_ns": 5983248937032,
+              "tx_completion_ns": 5983248989604,
+              "rx_completion_ns": 5983249021512,
+              "start_to_pl_irq_ns": 108468,
+              "start_to_all_completions_ns": 192948
+            },
+            {
+              "tag": 7,
+              "input_bytes": 38920,
+              "start_ns": 5983273622304,
+              "pl_irq_ns": 5983273730706,
+              "tx_completion_ns": 5983273783980,
+              "rx_completion_ns": 5983273816266,
+              "start_to_pl_irq_ns": 108402,
+              "start_to_all_completions_ns": 193962
+            },
+            {
+              "tag": 8,
+              "input_bytes": 38920,
+              "start_ns": 5983298247804,
+              "pl_irq_ns": 5983298353536,
+              "tx_completion_ns": 5983298406372,
+              "rx_completion_ns": 5983298437854,
+              "start_to_pl_irq_ns": 105732,
+              "start_to_all_completions_ns": 190050
+            },
+            {
+              "tag": 9,
+              "input_bytes": 38920,
+              "start_ns": 5983322956152,
+              "pl_irq_ns": 5983323063708,
+              "tx_completion_ns": 5983323116604,
+              "rx_completion_ns": 5983323147960,
+              "start_to_pl_irq_ns": 107556,
+              "start_to_all_completions_ns": 191808
+            },
+            {
+              "tag": 10,
+              "input_bytes": 38920,
+              "start_ns": 5983347667555,
+              "pl_irq_ns": 5983347776311,
+              "tx_completion_ns": 5983347829363,
+              "rx_completion_ns": 5983347860131,
+              "start_to_pl_irq_ns": 108756,
+              "start_to_all_completions_ns": 192576
+            },
+            {
+              "tag": 11,
+              "input_bytes": 38920,
+              "start_ns": 5983372453537,
+              "pl_irq_ns": 5983372562203,
+              "tx_completion_ns": 5983372615417,
+              "rx_completion_ns": 5983372646695,
+              "start_to_pl_irq_ns": 108666,
+              "start_to_all_completions_ns": 193158
+            },
+            {
+              "tag": 12,
+              "input_bytes": 38920,
+              "start_ns": 5983397271883,
+              "pl_irq_ns": 5983397380993,
+              "tx_completion_ns": 5983397433697,
+              "rx_completion_ns": 5983397465239,
+              "start_to_pl_irq_ns": 109110,
+              "start_to_all_completions_ns": 193356
+            },
+            {
+              "tag": 13,
+              "input_bytes": 77832,
+              "start_ns": 5983422119311,
+              "pl_irq_ns": 5983422274591,
+              "tx_completion_ns": 5983422328663,
+              "rx_completion_ns": 5983422360517,
+              "start_to_pl_irq_ns": 155280,
+              "start_to_all_completions_ns": 241206
+            },
+            {
+              "tag": 14,
+              "input_bytes": 38920,
+              "start_ns": 5983447997576,
+              "pl_irq_ns": 5983448107220,
+              "tx_completion_ns": 5983448160380,
+              "rx_completion_ns": 5983448191700,
+              "start_to_pl_irq_ns": 109644,
+              "start_to_all_completions_ns": 194124
+            },
+            {
+              "tag": 15,
+              "input_bytes": 38920,
+              "start_ns": 5983472689220,
+              "pl_irq_ns": 5983472797688,
+              "tx_completion_ns": 5983472852372,
+              "rx_completion_ns": 5983472883992,
+              "start_to_pl_irq_ns": 108468,
+              "start_to_all_completions_ns": 194772
+            },
+            {
+              "tag": 16,
+              "input_bytes": 38920,
+              "start_ns": 5983497365420,
+              "pl_irq_ns": 5983497474332,
+              "tx_completion_ns": 5983497525722,
+              "rx_completion_ns": 5983497557090,
+              "start_to_pl_irq_ns": 108912,
+              "start_to_all_completions_ns": 191670
+            },
+            {
+              "tag": 17,
+              "input_bytes": 38920,
+              "start_ns": 5983522143332,
+              "pl_irq_ns": 5983522250270,
+              "tx_completion_ns": 5983522304426,
+              "rx_completion_ns": 5983522336340,
+              "start_to_pl_irq_ns": 106938,
+              "start_to_all_completions_ns": 193008
+            },
+            {
+              "tag": 18,
+              "input_bytes": 38920,
+              "start_ns": 5983546846125,
+              "pl_irq_ns": 5983546952433,
+              "tx_completion_ns": 5983547005377,
+              "rx_completion_ns": 5983547036769,
+              "start_to_pl_irq_ns": 106308,
+              "start_to_all_completions_ns": 190644
+            },
+            {
+              "tag": 19,
+              "input_bytes": 38920,
+              "start_ns": 5983571651259,
+              "pl_irq_ns": 5983571758509,
+              "tx_completion_ns": 5983571811903,
+              "rx_completion_ns": 5983571843505,
+              "start_to_pl_irq_ns": 107250,
+              "start_to_all_completions_ns": 192246
+            },
+            {
+              "tag": 20,
+              "input_bytes": 38920,
+              "start_ns": 5983596397383,
+              "pl_irq_ns": 5983596502719,
+              "tx_completion_ns": 5983596553767,
+              "rx_completion_ns": 5983596584445,
+              "start_to_pl_irq_ns": 105336,
+              "start_to_all_completions_ns": 187062
+            },
+            {
+              "tag": 21,
+              "input_bytes": 38920,
+              "start_ns": 5983621168317,
+              "pl_irq_ns": 5983621276275,
+              "tx_completion_ns": 5983621327383,
+              "rx_completion_ns": 5983621359129,
+              "start_to_pl_irq_ns": 107958,
+              "start_to_all_completions_ns": 190812
+            },
+            {
+              "tag": 22,
+              "input_bytes": 38920,
+              "start_ns": 5983645877284,
+              "pl_irq_ns": 5983645985242,
+              "tx_completion_ns": 5983646038348,
+              "rx_completion_ns": 5983646069404,
+              "start_to_pl_irq_ns": 107958,
+              "start_to_all_completions_ns": 192120
+            },
+            {
+              "tag": 23,
+              "input_bytes": 38920,
+              "start_ns": 5983670659594,
+              "pl_irq_ns": 5983670767042,
+              "tx_completion_ns": 5983670820454,
+              "rx_completion_ns": 5983670851510,
+              "start_to_pl_irq_ns": 107448,
+              "start_to_all_completions_ns": 191916
+            },
+            {
+              "tag": 24,
+              "input_bytes": 38920,
+              "start_ns": 5983695253408,
+              "pl_irq_ns": 5983695362674,
+              "tx_completion_ns": 5983695416386,
+              "rx_completion_ns": 5983695447862,
+              "start_to_pl_irq_ns": 109266,
+              "start_to_all_completions_ns": 194454
+            }
+          ],
+          "metrics": {
+            "start_to_pl_irq_ns": {
+              "sum_ns": 2695692,
+              "median_ns": 108435.0
+            },
+            "start_to_all_completions_ns": {
+              "sum_ns": 4759656,
+              "median_ns": 192762.0
+            }
+          }
+        }
+      },
+      "ffn3": {
+        "run_id": "T5_panel_ffn3",
+        "work_count": 24,
+        "aggregate_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+        "identity": {
+          "fixture": "f6051000",
+          "ip": "4d365359",
+          "abi": "80000002",
+          "build": "f6050001",
+          "config": "f6050301"
+        },
+        "fill_count": 2,
+        "hit_count": 22,
+        "tx_bytes": 266432,
+        "rx_bytes": 24576,
+        "m6_cycles": 153887,
+        "m6_cycles_per_work": [
+          7764,
+          6308,
+          6293,
+          6283,
+          6295,
+          6349,
+          6222,
+          6179,
+          6235,
+          6387,
+          6296,
+          6374,
+          7523,
+          6273,
+          6322,
+          6319,
+          6298,
+          6270,
+          6323,
+          6434,
+          6249,
+          6372,
+          6307,
+          6212
+        ],
+        "timing": {
+          "work_count": 24,
+          "samples": [
+            {
+              "tag": 1,
+              "input_bytes": 20488,
+              "start_ns": 5984151521685,
+              "pl_irq_ns": 5984151637299,
+              "tx_completion_ns": 5984151691461,
+              "rx_completion_ns": 5984151723627,
+              "start_to_pl_irq_ns": 115614,
+              "start_to_all_completions_ns": 201942
+            },
+            {
+              "tag": 2,
+              "input_bytes": 10248,
+              "start_ns": 5984175606885,
+              "pl_irq_ns": 5984175677571,
+              "tx_completion_ns": 5984175713907,
+              "rx_completion_ns": 5984175744183,
+              "start_to_pl_irq_ns": 70686,
+              "start_to_all_completions_ns": 137298
+            },
+            {
+              "tag": 3,
+              "input_bytes": 10248,
+              "start_ns": 5984199362475,
+              "pl_irq_ns": 5984199431619,
+              "tx_completion_ns": 5984199468015,
+              "rx_completion_ns": 5984199498495,
+              "start_to_pl_irq_ns": 69144,
+              "start_to_all_completions_ns": 136020
+            },
+            {
+              "tag": 4,
+              "input_bytes": 10248,
+              "start_ns": 5984223070341,
+              "pl_irq_ns": 5984223139323,
+              "tx_completion_ns": 5984223176805,
+              "rx_completion_ns": 5984223207387,
+              "start_to_pl_irq_ns": 68982,
+              "start_to_all_completions_ns": 137046
+            },
+            {
+              "tag": 5,
+              "input_bytes": 10248,
+              "start_ns": 5984246889063,
+              "pl_irq_ns": 5984246957961,
+              "tx_completion_ns": 5984246995305,
+              "rx_completion_ns": 5984247026517,
+              "start_to_pl_irq_ns": 68898,
+              "start_to_all_completions_ns": 137454
+            },
+            {
+              "tag": 6,
+              "input_bytes": 10248,
+              "start_ns": 5984270639806,
+              "pl_irq_ns": 5984270708518,
+              "tx_completion_ns": 5984270744674,
+              "rx_completion_ns": 5984270774986,
+              "start_to_pl_irq_ns": 68712,
+              "start_to_all_completions_ns": 135180
+            },
+            {
+              "tag": 7,
+              "input_bytes": 10248,
+              "start_ns": 5984294375686,
+              "pl_irq_ns": 5984294443360,
+              "tx_completion_ns": 5984294478760,
+              "rx_completion_ns": 5984294509162,
+              "start_to_pl_irq_ns": 67674,
+              "start_to_all_completions_ns": 133476
+            },
+            {
+              "tag": 8,
+              "input_bytes": 10248,
+              "start_ns": 5984318117080,
+              "pl_irq_ns": 5984318184310,
+              "tx_completion_ns": 5984318221258,
+              "rx_completion_ns": 5984318252038,
+              "start_to_pl_irq_ns": 67230,
+              "start_to_all_completions_ns": 134958
+            },
+            {
+              "tag": 9,
+              "input_bytes": 10248,
+              "start_ns": 5984341826188,
+              "pl_irq_ns": 5984341894288,
+              "tx_completion_ns": 5984341931086,
+              "rx_completion_ns": 5984341961722,
+              "start_to_pl_irq_ns": 68100,
+              "start_to_all_completions_ns": 135534
+            },
+            {
+              "tag": 10,
+              "input_bytes": 10248,
+              "start_ns": 5984365587653,
+              "pl_irq_ns": 5984365657433,
+              "tx_completion_ns": 5984365694825,
+              "rx_completion_ns": 5984365725191,
+              "start_to_pl_irq_ns": 69780,
+              "start_to_all_completions_ns": 137538
+            },
+            {
+              "tag": 11,
+              "input_bytes": 10248,
+              "start_ns": 5984389360835,
+              "pl_irq_ns": 5984389430639,
+              "tx_completion_ns": 5984389467317,
+              "rx_completion_ns": 5984389498115,
+              "start_to_pl_irq_ns": 69804,
+              "start_to_all_completions_ns": 137280
+            },
+            {
+              "tag": 12,
+              "input_bytes": 10248,
+              "start_ns": 5984413102847,
+              "pl_irq_ns": 5984413173227,
+              "tx_completion_ns": 5984413209503,
+              "rx_completion_ns": 5984413240385,
+              "start_to_pl_irq_ns": 70380,
+              "start_to_all_completions_ns": 137538
+            },
+            {
+              "tag": 13,
+              "input_bytes": 20488,
+              "start_ns": 5984436864659,
+              "pl_irq_ns": 5984436962117,
+              "tx_completion_ns": 5984437013675,
+              "rx_completion_ns": 5984437045139,
+              "start_to_pl_irq_ns": 97458,
+              "start_to_all_completions_ns": 180480
+            },
+            {
+              "tag": 14,
+              "input_bytes": 10248,
+              "start_ns": 5984460920448,
+              "pl_irq_ns": 5984460989466,
+              "tx_completion_ns": 5984461025034,
+              "rx_completion_ns": 5984461056072,
+              "start_to_pl_irq_ns": 69018,
+              "start_to_all_completions_ns": 135624
+            },
+            {
+              "tag": 15,
+              "input_bytes": 10248,
+              "start_ns": 5984484596562,
+              "pl_irq_ns": 5984484665790,
+              "tx_completion_ns": 5984484701796,
+              "rx_completion_ns": 5984484732288,
+              "start_to_pl_irq_ns": 69228,
+              "start_to_all_completions_ns": 135726
+            },
+            {
+              "tag": 16,
+              "input_bytes": 10248,
+              "start_ns": 5984508312498,
+              "pl_irq_ns": 5984508381420,
+              "tx_completion_ns": 5984508417498,
+              "rx_completion_ns": 5984508448146,
+              "start_to_pl_irq_ns": 68922,
+              "start_to_all_completions_ns": 135648
+            },
+            {
+              "tag": 17,
+              "input_bytes": 10248,
+              "start_ns": 5984532029052,
+              "pl_irq_ns": 5984532098076,
+              "tx_completion_ns": 5984532134298,
+              "rx_completion_ns": 5984532165234,
+              "start_to_pl_irq_ns": 69024,
+              "start_to_all_completions_ns": 136182
+            },
+            {
+              "tag": 18,
+              "input_bytes": 10248,
+              "start_ns": 5984555722303,
+              "pl_irq_ns": 5984555790979,
+              "tx_completion_ns": 5984555827297,
+              "rx_completion_ns": 5984555857345,
+              "start_to_pl_irq_ns": 68676,
+              "start_to_all_completions_ns": 135042
+            },
+            {
+              "tag": 19,
+              "input_bytes": 10248,
+              "start_ns": 5984579457649,
+              "pl_irq_ns": 5984579526079,
+              "tx_completion_ns": 5984579562025,
+              "rx_completion_ns": 5984579592355,
+              "start_to_pl_irq_ns": 68430,
+              "start_to_all_completions_ns": 134706
+            },
+            {
+              "tag": 20,
+              "input_bytes": 10248,
+              "start_ns": 5984603207083,
+              "pl_irq_ns": 5984603278087,
+              "tx_completion_ns": 5984603314771,
+              "rx_completion_ns": 5984603345167,
+              "start_to_pl_irq_ns": 71004,
+              "start_to_all_completions_ns": 138084
+            },
+            {
+              "tag": 21,
+              "input_bytes": 10248,
+              "start_ns": 5984626944133,
+              "pl_irq_ns": 5984627013109,
+              "tx_completion_ns": 5984627049949,
+              "rx_completion_ns": 5984627080471,
+              "start_to_pl_irq_ns": 68976,
+              "start_to_all_completions_ns": 136338
+            },
+            {
+              "tag": 22,
+              "input_bytes": 10248,
+              "start_ns": 5984650676978,
+              "pl_irq_ns": 5984650746464,
+              "tx_completion_ns": 5984650782866,
+              "rx_completion_ns": 5984650813058,
+              "start_to_pl_irq_ns": 69486,
+              "start_to_all_completions_ns": 136080
+            },
+            {
+              "tag": 23,
+              "input_bytes": 10248,
+              "start_ns": 5984674364528,
+              "pl_irq_ns": 5984674432034,
+              "tx_completion_ns": 5984674467968,
+              "rx_completion_ns": 5984674498628,
+              "start_to_pl_irq_ns": 67506,
+              "start_to_all_completions_ns": 134100
+            },
+            {
+              "tag": 24,
+              "input_bytes": 10248,
+              "start_ns": 5984698091144,
+              "pl_irq_ns": 5984698158488,
+              "tx_completion_ns": 5984698194830,
+              "rx_completion_ns": 5984698225478,
+              "start_to_pl_irq_ns": 67344,
+              "start_to_all_completions_ns": 134334
+            }
+          ],
+          "metrics": {
+            "start_to_pl_irq_ns": {
+              "sum_ns": 1730076,
+              "median_ns": 69000.0
+            },
+            "start_to_all_completions_ns": {
+              "sum_ns": 3373608,
+              "median_ns": 136050.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
