@@ -817,13 +817,26 @@ static const u8 *projection_tx(const struct work_case *w)
 }
 
 #ifdef ASR_PROJECTION_EXEC
+#define EXEC_VERIFY_CHUNK_BYTES 512u
 static bool projection_exec_span_matches(const u8 *src, const u8 *expected,
 					 size_t len, u8 fill)
 {
-	/* DMA buffers are coherent; dma_rmb() precedes this full-span check. */
-	if (expected)
-		return !memcmp(src, expected, len);
-	return !memchr_inv(src, fill, len);
+	u8 scratch[EXEC_VERIFY_CHUNK_BYTES] __aligned(64);
+	size_t offset = 0;
+
+	while (offset < len) {
+		size_t count = min_t(size_t, len - offset, sizeof(scratch));
+
+		memcpy(scratch, src + offset, count);
+		if (expected) {
+			if (memcmp(scratch, expected + offset, count))
+				return false;
+		} else if (memchr_inv(scratch, fill, count)) {
+			return false;
+		}
+		offset += count;
+	}
+	return true;
 }
 
 static bool projection_exec_verify_buffers(const struct work_case *w)
@@ -840,6 +853,7 @@ static bool projection_exec_verify_buffers(const struct work_case *w)
 		projection_exec_span_matches(p.rxbuf, NULL, GUARD, 0xa5) &&
 		projection_exec_span_matches(p.rxbuf + rx_end, NULL, p.rxbuf_bytes - rx_end, 0xa5);
 }
+#undef EXEC_VERIFY_CHUNK_BYTES
 #endif
 
 #ifndef ASR_PROJECTION_EXEC
