@@ -1,10 +1,10 @@
 # U3 BTT19 RTL candidate report
 
-Task: P7-002, isolated BTT19 first candidate  
-State: Four-group functional baseline implemented; physical board work is out of scope.  
-Worktree: `D:/Github_Project/ASR_Accelerator-int8-btt19-20261202`  
-Input commit: `9438d460fb6733fafe298fa98379715a158efd73`  
-Frozen contract: `reports/P7-002/20261201-u3-int8/btt19-contract-draft.md`, SHA-256 `73641b4042d0d92febca550663d44b4c79880ac2abfd0938c5276d4d1c40eb8c`  
+Task: P7-002, isolated BTT19 first candidate
+State: Four-group functional baseline implemented; physical board work is out of scope.
+Worktree: `D:/Github_Project/ASR_Accelerator-int8-btt19-20261202`
+Input commit: `9438d460fb6733fafe298fa98379715a158efd73`
+Frozen contract: `reports/P7-002/20261201-u3-int8/btt19-contract-draft.md`, SHA-256 `73641b4042d0d92febca550663d44b4c79880ac2abfd0938c5276d4d1c40eb8c`
 Final implementation commit: `bc0781fcc4b88be0cf6dd9130405a4891effdce2`
 
 ## RTL and generated profile
