@@ -56,7 +56,8 @@ def sys_counts(path):
 
 require((root / "diagnostic.exit").read_text().strip() == "0", "diagnostic exit")
 require((root / "restore.result").read_text().strip() == "RESTORED_T5_IDLE", "board restoration")
-require(not markers("QUARANTINE") and not markers("FAIL"), "unexpected failure or quarantine")
+require(not markers("QUARANTINE") and not markers("FAIL") and
+        not markers("IRQ_(?:BAD|DUP)"), "unexpected failure, quarantine, or late IRQ")
 vector = single("VECTOR")
 require(vector["group_tx_sha256"] == vectors["tx_sha256"] and
         vector["group_rx_sha256"] == vectors["rx_golden_sha256"] and

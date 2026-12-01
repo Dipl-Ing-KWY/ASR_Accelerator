@@ -17,7 +17,7 @@ test_fw=/lib/firmware/asr/asr-u3-btt17-diagnostic.bin
 vector_fw=/lib/firmware/asr/u3_btt17_group_v1.bin
 module=asr_u3_btt17_diag_test
 no_consumer() {
-    for name in "$module" asr_projection_exec asr_projection_full_replay asr_mic_live_probe; do
+    for name in "$module" asr_projection_exec asr_projection_replay asr_projection_full_replay asr_mic_live_probe; do
         test ! -d "/sys/module/$name" || return 1
     done
     test ! -e /dev/asr-projection-exec
@@ -41,9 +41,9 @@ finish() {
     if [ "$installed" = 1 ]; then
         if no_consumer && { [ ! -d "$slot" ] || rmdir "$slot"; } &&
             [ ! -e "$dma" ] && [ ! -e /sys/bus/platform/devices/43c00000.u3_m6 ]; then
-            echo 0 > "$mgr/flags"
-            echo asr/asr-u6-reference-t5.bin > "$mgr/firmware"
-            if grep -qx operating "$mgr/state"; then
+            if echo 0 > "$mgr/flags" &&
+                echo asr/asr-u6-reference-t5.bin > "$mgr/firmware" &&
+                grep -qx operating "$mgr/state"; then
                 echo RESTORED_T5_IDLE > "$out/restore.result"
             else
                 echo STOP_T5_RESTORE_FAILED > "$out/restore.result"
