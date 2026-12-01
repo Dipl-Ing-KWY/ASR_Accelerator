@@ -55,3 +55,10 @@ Earlier diagnostic attempt `arm-build-r4-failed-crlf-argument.log` compiled and 
 - `generated/hal_projection_tables.inc`: exact frozen T5 HAL include.
 - `generated/fixed_projection_op_shapes.inc`: M4 node/shape/weight/schedule identities used in the ARM build.
 - Host/T5 result JSON and logs remain under their run-specific `reports/P7-001/20261201-u2-*` directories.
+## 06db1b7 修正快照
+
+在技术复核中，5a2c918 被判为未通过。独立真实 ORT 复现同地址修改 B 被误拒，另有槽构造抛错后 owner 先发布与公开校验 token 的生命周期缺口。7571a3b 修正槽发布和重试，06db1b7 移除 token 并将严格身份/复用限制到 T5 生成标记和两节点。通用固定算子和 Conv1 保留原 B 逐字节缓存规则、自有构包和计时。只有 T5 快路径由受控 runtime 检查完整已批准改图与 token SHA，构包端核对生成权重/工作表。原 scale 随图身份绑定。
+
+- 修正后 P5-001a 的真实 ORT 变量 B 与 INT64 参照通过，原失效快照的日志保留。
+- 独立 06db T5 双投影原始和交替 A/Za 包、独占、异常后重试通过。
+- 独立报告见 ../20261201-u2-validation-final/summary.md。ARM32 r9 T5 和 r10 通用 adapter 均构建通过，候选物料见 final-arm-identities.json。r9 用于本轮板级 U2 单因素资格测试。

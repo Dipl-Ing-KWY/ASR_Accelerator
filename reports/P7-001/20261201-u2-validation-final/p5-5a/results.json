@@ -1,0 +1,141 @@
+{
+  "scope": "true ORT CPU session with explicit synthetic HAL backend, deployable=false",
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.5"
+  },
+  "sources": {
+    "ps/ort_custom_op/fixed_projection_op.cc": "e7f02a385b019cde0350f5197e9ad956cb44c5d1faaa0f95649c01158f416677",
+    "ps/pl_hal/job_planner.cc": "7cd940542e928e618b72e40539af6de783bc3e8b3709333326eea1362a2f692e",
+    "ps/pl_hal/host_projection_backend.cc": "1fc93c17d13739885bceb9ec5869f6cc5c2a4ebaa1392ca44d796e9d93e8e659",
+    "ps/app/runtime/inference_worker.cc": "bc9fbc575e49ef20ece57f2e844f319d84995deba98e1a849d48b0d6ab31aeb8",
+    "ps/app/audio/wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+    "tests/ps_only/runtime/custom_op/test_fixed_projection_backend.cc": "61fc36737fc5990e8a37dfd95eae3775d2a400da9a17fa8e85d48c4c29f8c686",
+    "tests/ps_only/runtime/custom_op/make_fixed_projection_backend_fixtures.py": "e2b3baa0b729d7ae581c57eace15b6fef9ea0a80ee6e234d82e9f8f410506174",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "19b519576c3d1948393e447711d34311c45ca3c0589925e7811265c3e90eea49",
+    "configs/model_preparation/fixed_projection_reference.json": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4",
+    "model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+    "ps/include/asr_fixed_projection_backend.h": "8c8b39f41b32fb722f8958c26003766acabc0544dff02211929b79963d0f87ba",
+    "ps/ort_custom_op/fixed_projection_op.h": "d544c0385b65addbc3ef09ed9dfe7454d575dad7dcf647eaf161647c6c51d415",
+    "ps/pl_hal/job_planner.h": "f2c6b21973c94eae19cf3d11c55d43cf464053e3be9ba6b17698fc724b127171",
+    "ps/pl_hal/host_projection_backend.h": "860f680de5d93561458ec94ea7ef1e7436da0e3cbf66185df081a1001faeb906",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "ps/app/runtime/inference_worker.h": "50e8f3787d158057a66b78e9b7145b0a9ad3d80a1fb887a70d45427ff2607e43",
+    "ps/app/audio/wave_queue.h": "95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4",
+    "docs/spec/implementation/M4_FIXED_ORT_RUN_BINDING.md": "7ae1a417c2a8d76f3f3acf13b0364cba69e17c1de15ba167d740654f7f52c46d",
+    "docs/spec/implementation/M4_RUN_CONTEXT_CANCEL.md": "447a316806986a44a00172d19b094499693e4606dbd2b045aea648ed73fc96b3",
+    "docs/spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md": "da174f85d359db1a9422b0501759dbd835e61e38a0d745befe3e09ef07e225f8",
+    "scripts/verification/run_p5_001_fixed_projection_backend.py": "c964384557aac71bddfc73c009000de5633d5b31d43f474fc73a205fba4a8edf"
+  },
+  "ort_runtime": {
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+  },
+  "steps": [
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\tests\\ps_only\\runtime\\custom_op\\make_fixed_projection_backend_fixtures.py",
+        "--output-dir",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a\\fixtures"
+      ],
+      "exit_code": 0,
+      "log": "fixtures.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a\\hal_projection_tables.inc"
+      ],
+      "exit_code": 0,
+      "log": "generate.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--codec",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a\\host_projection_codec.inc"
+      ],
+      "exit_code": 0,
+      "log": "generate_codec.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\m3_pc_venv\\Scripts\\python.exe",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\scripts\\model_preparation\\generate_hal_projection_tables.py",
+        "--bundle",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\model\\prepared\\20261123-navigator-8x8-reference",
+        "--adapter",
+        "--output",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a\\fixed_projection_op_shapes.inc"
+      ],
+      "exit_code": 0,
+      "log": "generate_adapter.log"
+    },
+    {
+      "command": [
+        "D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "log": "compiler.log"
+    },
+    {
+      "command": [
+        "D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-isystem",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\ort_custom_op",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\pl_hal",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\app\\runtime",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\app\\audio",
+        "-static",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\ort_custom_op\\fixed_projection_op.cc",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\pl_hal\\job_planner.cc",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\pl_hal\\host_projection_backend.cc",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\app\\runtime\\inference_worker.cc",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\ps\\app\\audio\\wave_queue.cc",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\source-5a\\tests\\ps_only\\runtime\\custom_op\\test_fixed_projection_backend.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime.lib",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a\\test_fixed_projection_backend.exe"
+      ],
+      "exit_code": 0,
+      "log": "compile.log"
+    },
+    {
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a\\test_fixed_projection_backend.exe",
+        "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-validation-final\\p5-5a\\fixtures"
+      ],
+      "exit_code": 1,
+      "log": "test.log"
+    }
+  ],
+  "generated_table_sha256": "4293a5af2fe7e8e3abcabe8704362c057c8a483af179a767531a5ed073f8fe27",
+  "generated_codec_sha256": "d823664d6631202cffd9ea34bba2009288a7dccce10ac9507aadea3621184bec",
+  "generated_adapter_sha256": "dfc705cc10b5b2a43610b63bb54d4b9814feb56606c017845811ca731d62d98a",
+  "status": "FAIL"
+}

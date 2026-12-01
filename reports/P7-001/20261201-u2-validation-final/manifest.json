@@ -1,0 +1,173 @@
+{
+  "task_id": "P7-001/U2",
+  "run_id": "20261201-u2-validation-final",
+  "candidate_commit": "06db1b7e3f45a6fdff496fda555b02afb5a485e0",
+  "plan_commit": "55d0b34d2f488c1f41025359708531b45d8c530e",
+  "plan_blob": "d15d1529ce9067fba5e7e573ad63723e09020a06",
+  "plan_section": "v2 \u00a76; development plan \u00a7\u00a714\u201315",
+  "head_after_test": "06db1b7e3f45a6fdff496fda555b02afb5a485e0",
+  "snapshot_sources": {
+    "ps/ort_custom_op/fixed_projection_op.cc": {
+      "sha256": "8cdf9e5b38e4db1183c784563fb275a91e90ce0633a3d7a302a171c4c969b3f1",
+      "snapshot_match": true
+    },
+    "ps/pl_hal/job_planner.cc": {
+      "sha256": "17399bbb62625afbe0f9abef388093b365c56333f56f63b0286f658835961445",
+      "snapshot_match": true
+    },
+    "ps/pl_hal/job_planner.h": {
+      "sha256": "ced00474dee07c4927328d0689825504ef25b64ea8c07f7ebdc28d993609366e",
+      "snapshot_match": true
+    },
+    "ps/pl_hal/linux_projection_backend.cc": {
+      "sha256": "b9fa48c8de82b809d0032db423332717733dcf488e7894f7b86c93a1831dd341",
+      "snapshot_match": true
+    },
+    "scripts/model_preparation/generate_hal_projection_tables.py": {
+      "sha256": "d5036e111b0e053d02e2dd6ef8b6ecadbf254993d7de4a744642c0681b937d42",
+      "snapshot_match": true
+    },
+    "scripts/verification/run_p5_001_fixed_projection_backend.py": {
+      "sha256": "c964384557aac71bddfc73c009000de5633d5b31d43f474fc73a205fba4a8edf",
+      "snapshot_match": true
+    },
+    "tests/ps_only/runtime/custom_op/test_fixed_projection_backend.cc": {
+      "sha256": "61fc36737fc5990e8a37dfd95eae3775d2a400da9a17fa8e85d48c4c29f8c686",
+      "snapshot_match": true
+    },
+    "scripts/verification/run_u2_reusable_buffer.py": {
+      "sha256": "6c80129183383a525378c37cd11832796d4a1ecb58c72ea7a6332a0305431eb6",
+      "snapshot_match": true
+    },
+    "tests/dma/mock/test_u2_reusable_buffer.cc": {
+      "sha256": "93f71efd4784c38fc9c3f39dffcad96fb3fdd84f449a3a798c25cc3d1550fbfd",
+      "snapshot_match": true
+    }
+  },
+  "p5_001a": {
+    "status": "PASS",
+    "output": "p5-06db/results.json",
+    "test_log": "p5-06db/test.log",
+    "command_file": "p5-06db-command.txt",
+    "source_sha256": {
+      "ps/ort_custom_op/fixed_projection_op.cc": "8cdf9e5b38e4db1183c784563fb275a91e90ce0633a3d7a302a171c4c969b3f1",
+      "ps/pl_hal/job_planner.cc": "17399bbb62625afbe0f9abef388093b365c56333f56f63b0286f658835961445",
+      "ps/pl_hal/host_projection_backend.cc": "1fc93c17d13739885bceb9ec5869f6cc5c2a4ebaa1392ca44d796e9d93e8e659",
+      "ps/app/runtime/inference_worker.cc": "bc9fbc575e49ef20ece57f2e844f319d84995deba98e1a849d48b0d6ab31aeb8",
+      "ps/app/audio/wave_queue.cc": "ff68cf9bad6e4ab26ccde437349f65442322865f01a3f3a8ef86ddbe8496f273",
+      "tests/ps_only/runtime/custom_op/test_fixed_projection_backend.cc": "61fc36737fc5990e8a37dfd95eae3775d2a400da9a17fa8e85d48c4c29f8c686",
+      "tests/ps_only/runtime/custom_op/make_fixed_projection_backend_fixtures.py": "e2b3baa0b729d7ae581c57eace15b6fef9ea0a80ee6e234d82e9f8f410506174",
+      "scripts/model_preparation/generate_hal_projection_tables.py": "d5036e111b0e053d02e2dd6ef8b6ecadbf254993d7de4a744642c0681b937d42",
+      "configs/model_preparation/fixed_projection_reference.json": "c60e9260f25a103a252e0fe692832813090f9213ca90aeb2604ef5a332da79b4",
+      "model/prepared/20261123-navigator-8x8-reference/manifest.json": "ad58e50dc22b4897a67967891cf25d81377b791c6397ebb6269431a634c075fd",
+      "ps/include/asr_fixed_projection_backend.h": "8c8b39f41b32fb722f8958c26003766acabc0544dff02211929b79963d0f87ba",
+      "ps/ort_custom_op/fixed_projection_op.h": "d544c0385b65addbc3ef09ed9dfe7454d575dad7dcf647eaf161647c6c51d415",
+      "ps/pl_hal/job_planner.h": "ced00474dee07c4927328d0689825504ef25b64ea8c07f7ebdc28d993609366e",
+      "ps/pl_hal/host_projection_backend.h": "860f680de5d93561458ec94ea7ef1e7436da0e3cbf66185df081a1001faeb906",
+      "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+      "ps/app/runtime/inference_worker.h": "50e8f3787d158057a66b78e9b7145b0a9ad3d80a1fb887a70d45427ff2607e43",
+      "ps/app/audio/wave_queue.h": "95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4",
+      "docs/spec/implementation/M4_FIXED_ORT_RUN_BINDING.md": "7ae1a417c2a8d76f3f3acf13b0364cba69e17c1de15ba167d740654f7f52c46d",
+      "docs/spec/implementation/M4_RUN_CONTEXT_CANCEL.md": "447a316806986a44a00172d19b094499693e4606dbd2b045aea648ed73fc96b3",
+      "docs/spec/implementation/M4_P5_001_FIXED_PROJECTION_BACKEND.md": "da174f85d359db1a9422b0501759dbd835e61e38a0d745befe3e09ef07e225f8",
+      "scripts/verification/run_p5_001_fixed_projection_backend.py": "c964384557aac71bddfc73c009000de5633d5b31d43f474fc73a205fba4a8edf"
+    },
+    "runtime_identity": {
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_003_downloads\\onnxruntime-win-x64-MD-Release-1.24.4\\lib\\onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+    }
+  },
+  "lease_api": {
+    "status": "PASS",
+    "compile_exit": 0,
+    "test_exit": 0,
+    "result": "lease-06db/result.json",
+    "log": "lease-06db-run.log",
+    "source_sha256": {
+      "tests\\dma\\mock\\test_u2_reusable_buffer.cc": "93f71efd4784c38fc9c3f39dffcad96fb3fdd84f449a3a798c25cc3d1550fbfd",
+      "ps\\pl_hal\\job_planner.cc": "17399bbb62625afbe0f9abef388093b365c56333f56f63b0286f658835961445"
+    },
+    "header_sha256": "ced00474dee07c4927328d0689825504ef25b64ea8c07f7ebdc28d993609366e"
+  },
+  "t5_independent_rebind": {
+    "status": "PASS",
+    "fixture": {
+      "snapshot_commit": "06db1b7e3f45a6fdff496fda555b02afb5a485e0",
+      "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "capture_sha256": "fe479ea21b88e16ebbf665dc101e4892a6f6e9c790ccb666e744d8013cf438a3",
+      "candidate_manifest_sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+      "u0a_ledger_sha256": "817dc2e6ed89bf4940c14723941d5ba639398893ca748e2a919337463c1b4232",
+      "u0a_input_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132",
+      "t5_hal_table_sha256": "fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674",
+      "work_count": 48,
+      "fill_count": 4,
+      "hit_count": 44,
+      "tx_bytes": 1278336,
+      "rx_bytes": 49152,
+      "projections": {
+        "p1": {
+          "za": 114,
+          "a_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "b_sha256": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+          "expected_sha256": "44a7a962c2cabfacf600c927d18f894dcff6222b4dcaac0187dcc95f5d271d17",
+          "alternate_expected_sha256": "70eb601c82fd40cb1ee8ff35816f831f4c4dd56e221ffe639a769dddd4c24853",
+          "tx_bytes": 1011904
+        },
+        "p2": {
+          "za": 1,
+          "a_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "b_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+          "expected_sha256": "d187f737507a5d94867713b8e2ad1c4bebfcfbf5b56beeed9ddd3c12eb5bb4a9",
+          "alternate_expected_sha256": "e6ab7857cf316451396eb6f5a8d8fadba3b76693ffa73f690c33923519543fb2",
+          "tx_bytes": 266432
+        }
+      }
+    },
+    "compile_log": "t5-case-06db/compile.log",
+    "test_log": "t5-case-06db/test.log",
+    "independent_expected_source": "reports/P7-001/20261201-u2-t5-byte-02/oracle/input.bin; hash locked to U0a ledger and P1-006 manifest",
+    "outputs": {
+      "p1.candidate-original.bin": {
+        "sha256": "44a7a962c2cabfacf600c927d18f894dcff6222b4dcaac0187dcc95f5d271d17",
+        "bytes": 1011904
+      },
+      "p1.candidate-alternate.bin": {
+        "sha256": "70eb601c82fd40cb1ee8ff35816f831f4c4dd56e221ffe639a769dddd4c24853",
+        "bytes": 1011904
+      },
+      "p2.candidate-original.bin": {
+        "sha256": "d187f737507a5d94867713b8e2ad1c4bebfcfbf5b56beeed9ddd3c12eb5bb4a9",
+        "bytes": 266432
+      },
+      "p2.candidate-alternate.bin": {
+        "sha256": "e6ab7857cf316451396eb6f5a8d8fadba3b76693ffa73f690c33923519543fb2",
+        "bytes": 266432
+      }
+    }
+  },
+  "prior_5a_variable_weight_regression": {
+    "status": "FAIL_AS_EXPECTED",
+    "commit": "5a2c91813939b79d7fb999b9145ec79c4570bf57",
+    "log": "p5-5a-run.log",
+    "reason": "same-shape variable B in stock P5-001a was rejected as fixed weight identity mismatch"
+  },
+  "pre_u2_53_reference": {
+    "status": "BLOCKED",
+    "log": "p5-pre-u2-run.log",
+    "reason": "original model absent in that worktree; no compile/test executed"
+  },
+  "board": "NOT_RUN_BY_THIS_AGENT; parent handling separately",
+  "performance": "NOT_RUN_BY_THIS_AGENT",
+  "deployable": false,
+  "evidence_sha256": {
+    "p5-06db/results.json": "9b5d5a46a8c60a1240095c726f7e60ca38e9f7e17f4e3ddcad2c0a2499f3c7fe",
+    "p5-06db-run.log": "831cb83b779a143034c19c71dfc4a93197a332c416d6e4247060307704339954",
+    "lease-06db/result.json": "442dad3a74460373c3ce18ec28130a4348592a8b0c1f19d3d05b2548ec7daad7",
+    "lease-06db-run.log": "5cf2a1f9ebe83260212ac78557bd8c94e845b9e86af9d6ee6564b1dcc01a3e47",
+    "t5-case-prepare-03.log": "80521bada833b4be5b7a16d17a7b9a8aa2e207cedbbf6db803c471309c7767fd",
+    "t5-case-06db/compile.log": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb",
+    "t5-case-06db/test.log": "99ec90ff27f3a419dd6977783c9efc6d1555352d4a015216adbe11f5503fea3e",
+    "prepare_t5_case.py": "342d5c2fe6c691c0e8dd98516a614b570b0b06345dc032ac286311b1788db0b1",
+    "test_t5_reusable_packet.cc": "0397d256fe50e27ee5186f9f1e78a37e3c5d01bfc778120e05b0faa42a364def"
+  }
+}
