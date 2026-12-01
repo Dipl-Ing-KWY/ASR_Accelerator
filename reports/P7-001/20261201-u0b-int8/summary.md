@@ -12,3 +12,21 @@ U0a eca2d54 固定的原始 ONNX 与两节点激活输入。用原图 MatMulInte
 $src='D:/Github_Project/ASR_Accelerator'
 & "$src/build/host/m3_pc_venv/Scripts/python.exe" reports/P7-001/20261201-u0b-int8/raw/cpu_projection_probe.py --model "$src/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx" --bundle "$src/build/tests/navigator-16x16-candidate" --out build/u0b-cpu-probe
 ~~~
+
+## 100 MHz T5 联合仿真周期账本
+
+Vivado 2025.2 联合 RTL steady/stress 各 48 work，通过独立数据文件的逐 beat 对照。bind 监控不改 RTL 和原 UAPI，按 START 后首拍至 DONE（含）采样。每 work 互斥相位闭合，复算为 195,696/244,703 拍，与 M6 报数逐项独立核对。现有工作窗之间另有 2,419 拍模拟寄存器操作间隔。每组/每作业的物理硬件测量仍待新候选和实板。
+
+| 排他相位 | steady | stress |
+|---|---:|---:|
+| 仅装载 | 56,064 | 80,660 |
+| 装载和 MAC 共同握手 | 70,656 | 61,156 |
+| 仅 MAC 握手 | 3,072 | 12,572 |
+| 排空 | 34,560 | 34,560 |
+| 结果收集 | 12,288 | 12,288 |
+| 回传（其余有 TX ready 或 valid） | 18,720 | 42,892 |
+| 其余控制周期 | 336 | 575 |
+
+两个窗口均 73,728 MAC vector fire 和 commit、18,874,368 有效 lane MAC。独立通道计数含 TX/RX/MAC 的 fire、背压与等待，具体见 raw/cycles.json。装载和排空可能同时发生，该表优先把这类周期归入排空。USB 串口为空且 Vivado 报 JTAG 目标 0，实板带宽、硬件快照及事件归因保持 BLOCKED。
+
+复跑沿用 T5 的 prepare_t5_xsim.py，build/u0a-int8-oracle 与原 T5 生成包，额外编译 raw/u0_t5_monitor.sv。用 raw/joint-fixture.json 的源清单执行 xvlog -sv、xelab tb_t5_projection_m6 -s u0b_t5 -timescale 1ns/1ps，然后 xsim --runall 传入生成的 packet=packet.hex、gold=golden.hex、schedule=schedule.txt，背压重复时追加 STRESS。连接 XSim 的首次监控尝试在 TX 字节采样断言失败，最终采用 T5 固定帧逐 beat 的 0xff 检查和 8 B 累计，并在全新仿真目录消除 bind 缓存。复算执行 python raw/check_t5_cycles.py ../20261201-u0a-int8/raw/ledger.json raw/steady.log raw/stress.log。

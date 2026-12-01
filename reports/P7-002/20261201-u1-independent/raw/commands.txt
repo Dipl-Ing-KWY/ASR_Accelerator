@@ -1,0 +1,7 @@
+git cat-file -t 0498de13dcd61bdc4745e3cbbb67f8b23a7f0006
+git show --stat --oneline 0498de13dcd61bdc4745e3cbbb67f8b23a7f0006
+git diff --unified=0 0498de13dcd61bdc4745e3cbbb67f8b23a7f0006^ 0498de13dcd61bdc4745e3cbbb67f8b23a7f0006 -- ps/driver/asr_m6_joint_probe.c
+gcc -std=c11 -O2 -Wall -Wextra -Werror tests/dma/u1_verify_scan_test.c -o build/tests/u1_verify_scan_test.exe
+build/tests/u1_verify_scan_test.exe
+git rev-parse 0498de13dcd61bdc4745e3cbbb67f8b23a7f0006:ps/driver/asr_m6_joint_probe.c
+git hash-object ps/driver/asr_m6_joint_probe.c
