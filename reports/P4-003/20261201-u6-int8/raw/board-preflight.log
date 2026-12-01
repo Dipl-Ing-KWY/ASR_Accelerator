@@ -1,0 +1,107 @@
+PRECHECK
+unknown
+drwxr-xr-x    2 root     root             0 Jan  1  1970 .
+drwxr-xr-x    3 root     root             0 Jan  1  1970 ..
+drwxrwx---   22 root     disk         32768 Jan  1  1970 .
+drwxr-xr-x    3 root     root            60 Jan  1  1970 ..
+drwxrwx---    2 root     disk         32768 Oct  5  2026 .android_secure
+drwxrwx---    2 root     disk         32768 Oct  5  2026 .trash-storage
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Alarms
+drwxrwx---    5 root     disk         32768 Oct  5  2026 Android
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Audiobooks
+-rwxrwx---    1 root     disk       1180400 Nov 22  2026 BOOT.BIN
+drwxrwx---    2 root     disk         32768 Oct  5  2026 DCIM
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Documents
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Download
+drwxrwx---    2 root     disk         32768 Oct  5  2026 LOST.DIR
+drwxrwx---    3 root     disk         32768 Oct  5  2026 Movies
+drwxrwx---    3 root     disk         32768 Oct  5  2026 Music
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Notifications
+drwxrwx---    3 root     disk         32768 Oct  5  2026 Pictures
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Podcasts
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Recordings
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Ringtones
+drwxrwx---    2 root     disk         32768 Nov 21  2026 System Volume Information
+drwxrwx---    2 root     disk         32768 Mar  9  2018 asr-lab-v1
+drwxrwx---    2 root     disk         32768 Mar  9 12:37 asr-lab-v1-cold-backup
+-rwxrwx---    1 root     disk          3830 Nov 22  2026 boot.scr
+-rwxrwx---    1 root     disk      20636264 Mar  9 12:46 image.ub
+-rwxrwx---    1 root     disk      20635675 Mar  9 12:46 image.ub.pre-serial-autologin
+-rwxrwx---    1 root     disk      30833152 Mar  9 12:36 navigator-tts-serial.tar
+-rwxrwx---    1 root     disk      22135053 Mar  9  2018 navigator-tts-serial.tgz
+drwxrwx---    3 root     disk         32768 Nov 22  2026 p1-003-smoke
+-rwxrwx---    1 root     disk        210129 Mar  9  2018 voice-workbench-3cf30eb62325f275.tgz
+-rwxrwx---    1 root     disk        205023 Mar  9 12:50 voice-workbench-6f9373f531be2d33.tgz
+-rwxrwx---    1 root     disk        198516 Mar  9 12:39 voice-workbench-7400e332bc38a242.tgz
+-rwxrwx---    1 root     disk        200741 Mar  9  2018 voice-workbench-7c105642f13e45e0.tgz
+-rwxrwx---    1 root     disk        203017 Mar  9 12:48 voice-workbench-daba10f23ab7f6ce.tgz
+              total        used        free      shared  buff/cache   available
+Mem:        1028268       15688      976828         136       35752      963932
+Swap:             0           0           0
+e33bcd6d-0a1d-4240-9c8d-2f0048b56c3f
+/usr/bin/sha256sum
+/bin/tar
+mmc0: new high speed SDHC card at address 0001
+mmcblk0: mmc0:0001 SD16G 29.1 GiB
+ mmcblk0: p1
+udevd[83]: starting version 3.2.14
+random: crng init done
+udevd[84]: starting eudev-3.2.14
+ext3: Unknown parameter 'umask'
+ext2: Unknown parameter 'umask'
+ext4: Unknown parameter 'umask'
+FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+
+PRECHECK
+unknown
+drwxr-xr-x    2 root     root             0 Jan  1  1970 .
+drwxr-xr-x    3 root     root             0 Jan  1  1970 ..
+drwxrwx---   22 root     disk         32768 Jan  1  1970 .
+drwxr-xr-x    3 root     root            60 Jan  1  1970 ..
+drwxrwx---    2 root     disk         32768 Oct  5  2026 .android_secure
+drwxrwx---    2 root     disk         32768 Oct  5  2026 .trash-storage
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Alarms
+drwxrwx---    5 root     disk         32768 Oct  5  2026 Android
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Audiobooks
+-rwxrwx---    1 root     disk       1180400 Nov 22  2026 BOOT.BIN
+drwxrwx---    2 root     disk         32768 Oct  5  2026 DCIM
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Documents
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Download
+drwxrwx---    2 root     disk         32768 Oct  5  2026 LOST.DIR
+drwxrwx---    3 root     disk         32768 Oct  5  2026 Movies
+drwxrwx---    3 root     disk         32768 Oct  5  2026 Music
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Notifications
+drwxrwx---    3 root     disk         32768 Oct  5  2026 Pictures
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Podcasts
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Recordings
+drwxrwx---    2 root     disk         32768 Oct  5  2026 Ringtones
+drwxrwx---    2 root     disk         32768 Nov 21  2026 System Volume Information
+drwxrwx---    2 root     disk         32768 Mar  9  2018 asr-lab-v1
+drwxrwx---    2 root     disk         32768 Mar  9 12:37 asr-lab-v1-cold-backup
+-rwxrwx---    1 root     disk          3830 Nov 22  2026 boot.scr
+-rwxrwx---    1 root     disk      20636264 Mar  9 12:46 image.ub
+-rwxrwx---    1 root     disk      20635675 Mar  9 12:46 image.ub.pre-serial-autologin
+-rwxrwx---    1 root     disk      30833152 Mar  9 12:36 navigator-tts-serial.tar
+-rwxrwx---    1 root     disk      22135053 Mar  9  2018 navigator-tts-serial.tgz
+drwxrwx---    3 root     disk         32768 Nov 22  2026 p1-003-smoke
+-rwxrwx---    1 root     disk        210129 Mar  9  2018 voice-workbench-3cf30eb62325f275.tgz
+-rwxrwx---    1 root     disk        205023 Mar  9 12:50 voice-workbench-6f9373f531be2d33.tgz
+-rwxrwx---    1 root     disk        198516 Mar  9 12:39 voice-workbench-7400e332bc38a242.tgz
+-rwxrwx---    1 root     disk        200741 Mar  9  2018 voice-workbench-7c105642f13e45e0.tgz
+-rwxrwx---    1 root     disk        203017 Mar  9 12:48 voice-workbench-daba10f23ab7f6ce.tgz
+              total        used        free      shared  buff/cache   available
+Mem:        1028268       15688      976828         136       35752      963932
+Swap:             0           0           0
+e33bcd6d-0a1d-4240-9c8d-2f0048b56c3f
+/usr/bin/sha256sum
+/bin/tar
+mmc0: new high speed SDHC card at address 0001
+mmcblk0: mmc0:0001 SD16G 29.1 GiB
+ mmcblk0: p1
+udevd[83]: starting version 3.2.14
+random: crng init done
+udevd[84]: starting eudev-3.2.14
+ext3: Unknown parameter 'umask'
+ext2: Unknown parameter 'umask'
+ext4: Unknown parameter 'umask'
+FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
