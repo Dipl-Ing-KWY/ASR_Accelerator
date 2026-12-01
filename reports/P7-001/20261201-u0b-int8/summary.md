@@ -38,6 +38,6 @@ Vivado 2025.2 联合 RTL steady/stress 各 48 work，通过独立数据文件的
 
 ARM32 优化 ORT 单节点真实测试每点 100 个稳态样本。OUT p50/p95 为 5.808/5.921 ms，FFN3 为 1.542/1.591 ms，INT32 与冻结 Golden 逐项一致。优化图、原始纳秒值、IRQ 和流式结果保存在隔离 U6 worktree 的 reports/P4-003/20261201-u6-int8/raw/u6-int8-live-01.tgz，归档 SHA-256 0d75a3a97824223a5ea6f561194c5ab1ee5f877ca17751369251208f985cfb34。本报告 raw 保存测量程序、构建命令、串口和 JTAG 复查。
 
-真实 HP0 MM2S/S2MM 不同 BTT 与音频和 CPU 并发的完整矩阵、CPU_CUSTOM 完整改图流式、多语料重复仍待测。
+真实 HP0 MM2S/S2MM、不同 BTT、实麦及 CPU 并发矩阵仍待测。[CPU_CUSTOM 流式对照](cpu-custom-board-result.md)与初始多录音复跑已记录。
 
-实板相同 30 Decode、38,350,080 B TX 和 1,474,560 B RX，以 100 MHz M6 窗口归一化的聚合 payload 速率为 T5 0.621 GB/s、U6 0.658 GB/s。该区间包含计算与等待，只有成对全窗口数据。两方向分测、突发与有效 beat、音频/CPU 争用仍待测。账本见 [配对 payload 速率](raw/paired-m6-payload-rate.json)。
+实板相同 30 Decode、38,350,080 B TX 和 1,474,560 B RX，按同启动实读 50 MHz M6 窗口归一化的聚合 payload 速率为 T5 0.311 GB/s、U6 0.329 GB/s。该区间包含计算与等待，只有成对全窗口数据。两方向分测、突发与有效 beat、音频/CPU 争用仍待测。账本见 [配对 payload 速率](raw/paired-m6-payload-rate.json)。

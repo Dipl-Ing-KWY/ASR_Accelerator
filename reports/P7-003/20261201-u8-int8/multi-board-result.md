@@ -1,6 +1,6 @@
 # Navigator 三段录音双序配对
 
-同一个 Navigator Linux 启动，保持 16×16、100 MHz、BTT17 和 T5 镜像。各运行关闭 stream/projection trace，由运行时日志验证实际 ORT 线程数为 2。运行原图纯 CPU、T5、U2、U1 精确槽加 U2。每段先预热 CPU 和 T5 各一次，再依次运行正序 A 与反序 B。采集墙钟为第一批输入开始至 final 输出。录音来自项目板上 PCM 及原始模型 0.wav、1.wav 转换。输入和物料 SHA 见 [重放身份](raw/replay-fixtures.json) 与 [命令](raw/prepare-command.txt)。
+同一个 Navigator Linux 启动，保持 16×16、BTT17 和 T5 镜像。Vivado 按 100 MHz 实现，同启动回读确认旧 overlay 下实际 FCLK0 为 50 MHz。各运行关闭 stream/projection trace，由运行时日志验证实际 ORT 线程数为 2。运行原图纯 CPU、T5、U2、U1 精确槽加 U2。每段先预热 CPU 和 T5 各一次，再依次运行正序 A 与反序 B。计时为回放开始至 final 输出。录音来自项目板上 PCM 及原始模型 0.wav、1.wav 转换。输入和物料 SHA 见 [重放身份](raw/replay-fixtures.json) 与 [命令](raw/prepare-command.txt)。
 
 | 输入 | Decode | 纯 CPU | T5 | U2 | U1+U2 | U1+U2 相对 CPU，两轮 |
 |---|---:|---:|---:|---:|---:|---:|
