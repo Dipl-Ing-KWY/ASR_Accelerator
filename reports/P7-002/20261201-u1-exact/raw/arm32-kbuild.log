@@ -1,0 +1,15 @@
+ca2780a946649a645210a0a591c79bd86f10a6518ea91ae0218d12ff765940de  asr_m6_control_generated.h
+5af2e0007030f2e98301dd1279f27281fc3aacce337253684669b714de9250a6  asr_m6_joint_board_generated.h
+74c1688e537ff4cbf388024f2fd47b3c5d40746507a31bb6222f2dfcd50493d8  asr_projection_full_replay_vectors_generated.h
+efe11f82273251ddc655119cb45ee1a85db907f1c635a1b0960edfbd92c45a03  control_profile.json
+command: make -C /home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source O=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build ARCH=arm CROSS_COMPILE=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/recipe-sysroot-native/usr/bin/arm-amd-linux-gnueabi/arm-amd-linux-gnueabi- M=/home/ubuntu/p3-002-work/u1-exact-20261201/output W=1 modules
+make: Entering directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
+make[1]: Entering directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build'
+  CC [M]  /home/ubuntu/p3-002-work/u1-exact-20261201/output/asr_projection_exec.o
+  MODPOST /home/ubuntu/p3-002-work/u1-exact-20261201/output/Module.symvers
+  CC [M]  /home/ubuntu/p3-002-work/u1-exact-20261201/output/asr_projection_exec.mod.o
+  CC [M]  /home/ubuntu/p3-002-work/u1-exact-20261201/output/.module-common.o
+  LD [M]  /home/ubuntu/p3-002-work/u1-exact-20261201/output/asr_projection_exec.ko
+make[1]: Leaving directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build'
+make: Leaving directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
+f01bf0a91c139577f4d2229292cc5324bf1aa17e772e7bb374d5a52bed427d7e  asr_projection_exec.ko
