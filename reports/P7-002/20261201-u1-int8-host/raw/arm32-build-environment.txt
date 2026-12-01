@@ -1,0 +1,6 @@
+host=Linux navigator-petalinux 5.15.0-204-generic #214-Ubuntu SMP Fri Nov 6 00:52:52 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+kernel_source_commit=31626ef92ff11f9d3dee01926720572666fcc65a
+kernel_output_config_sha256=486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486  /home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build/.config
+module_symvers_sha256=5ecd00489905f2c56a59cfa9ed4ee1b97ee5928b157de9a6d3b9be1e45b4ee96  /home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build/Module.symvers
+cross_compiler=arm-amd-linux-gnueabi-gcc (GCC) 13.4.0
+cross_target=arm-amd-linux-gnueabi

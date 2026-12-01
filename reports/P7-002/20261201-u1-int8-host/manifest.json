@@ -1,0 +1,42 @@
+{
+  "task_id": "P7-002-U1",
+  "run_id": "20261201-u1-int8-host",
+  "status": "candidate",
+  "deployable": false,
+  "base_commit": "dc5dc52e934d5825425d86250ee38384beaf823a",
+  "workspace_head_at_evidence": "dad7e37723a365154aa8179d13fd031da2d90903",
+  "input_source_blob": "3090c7ce06b483e5692d794f995d5b46c7b5af43",
+  "plan_commit": "55d0b34d2f488c1f41025359708531b45d8c530e",
+  "plan_section": "ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md §5",
+  "spec": {
+    "path": "docs/spec/05_SHARED_MEMORY_DMA.md",
+    "version": "v0.4",
+    "sha256": "C9008C2D73E0206394B882AE453BE3C949B5074ACE60C7AF355B796CAEA67039"
+  },
+  "modified_paths": [
+    "ps/driver/asr_m6_joint_probe.c",
+    "tests/dma/u1_verify_scan_test.c",
+    "reports/P7-002/20261201-u1-int8-host/summary.md",
+    "reports/P7-002/20261201-u1-int8-host/manifest.json",
+    "reports/P7-002/20261201-u1-int8-host/raw/*"
+  ],
+  "candidate_source_sha256": "DBB8B56BACB898A7528E2484522959466FB1359440F22E77C1DE3BEAC459F93C",
+  "host_test_sha256": "C6A8BC0BAE2813DDAC16E72BCBA35252E63E39BDAFA6BD65EF20CB4F8C2A98B7",
+  "checks": {
+    "host_test": "PASS",
+    "arm32_kbuild_w1": "PASS",
+    "board": "NOT_RUN",
+    "performance_ab": "NOT_RUN"
+  },
+  "arm32_module_sha256": "4a4654e1e7ebf6fd0929759c1ad2e929c2cc3ed2b26996efd51a5d46cc75750d",
+  "raw_evidence": [
+    "raw/host-build-command.txt",
+    "raw/host-build.log",
+    "raw/host-run.log",
+    "raw/arm32-build-command.sh",
+    "raw/arm32-build-environment.txt",
+    "raw/arm32-kbuild.log",
+    "raw/arm32-module.sha256",
+    "raw/source-hashes.sha256"
+  ]
+}
