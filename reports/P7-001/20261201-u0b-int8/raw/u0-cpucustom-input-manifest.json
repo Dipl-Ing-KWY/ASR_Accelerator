@@ -1,0 +1,70 @@
+{
+  "task": "P7-001/U0b CPU_CUSTOM exact dual-node stream probe",
+  "code_snapshot": "e6e18088acae58312605aca106722795019330d8",
+  "full_graph_sha256": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6",
+  "source_model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "tokens_sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+  "onnxruntime_arm32": "1.24.4",
+  "requested_intra_op_threads": 2,
+  "test_source_base_sha256": {
+    "main": "df743afcc116d845ef5d020f78b46e13bd9b0aad5bdc47b497f1d346722354b2",
+    "fixed_projection_op": "8cdf9e5b38e4db1183c784563fb275a91e90ce0633a3d7a302a171c4c969b3f1"
+  },
+  "test_source_sha256": {
+    "u0_cpu_custom_main.cc": "ca934e7b80f134e35fa2385fb8bb9b209a44da7e339611aae14a732bb6f17291",
+    "u0_fixed_projection_op.cc": "a76570ce1a1fc624f1c480fc5e35a76b99dd0d676bec67f8144813d03d0edc08"
+  },
+  "projection_sessions": {
+    "out.onnx": {
+      "sha256": "d9e445997a4a04d94a8bc61c0d23af3a15009499d6a38b4daa9d8738be808a87",
+      "bytes": 467388
+    },
+    "ffn3.onnx": {
+      "sha256": "ad4e72b1d04ab637475c27136a66052f0f86baf9f79c24d0ca2b653d4b380ade",
+      "bytes": 123465
+    }
+  },
+  "files": {
+    "model.int8.onnx": {
+      "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+      "bytes": 26342340
+    },
+    "model.offline.onnx": {
+      "sha256": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6",
+      "bytes": 26342396
+    },
+    "tokens.txt": {
+      "sha256": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+      "bytes": 13366
+    },
+    "out.onnx": {
+      "sha256": "d9e445997a4a04d94a8bc61c0d23af3a15009499d6a38b4daa9d8738be808a87",
+      "bytes": 467388
+    },
+    "ffn3.onnx": {
+      "sha256": "ad4e72b1d04ab637475c27136a66052f0f86baf9f79c24d0ca2b653d4b380ade",
+      "bytes": 123465
+    }
+  },
+  "samples": [
+    {
+      "source": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\0.wav",
+      "source_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+      "f32le": "sample-0.f32le",
+      "f32le_sha256": "d734f9b8b8754d08cce19d1536f33b1968a1ea7c4b43f3105458ea50c2e90518",
+      "sample_count": 89784,
+      "rate_hz": 16000
+    },
+    {
+      "source": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\test_wavs\\1.wav",
+      "source_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+      "f32le": "sample-1.f32le",
+      "f32le_sha256": "732d63891d961f0c1efa728a871f70f3e097e5c5c7c2b107a9662c97df725972",
+      "sample_count": 82449,
+      "rate_hz": 16000
+    }
+  ],
+  "boundary": "U8 A, U8 scalar Za, original S8 B, MatMulInteger INT32 output",
+  "optimized_projection_models_are_generated_on_ARM32": true,
+  "full_graph_deployable": false
+}
