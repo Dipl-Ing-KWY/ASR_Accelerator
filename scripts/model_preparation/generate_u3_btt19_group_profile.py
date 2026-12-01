@@ -129,7 +129,13 @@ def main():
     ledger_rows = ledger["candidate_btt19"]
     job_tx_offset = 0
     job_rx_offset = 0
+    current_node = None
     for (selector, block, m0, node, first, tx_total, rx_total), lrow in zip(GROUPS, ledger_rows):
+        if node != current_node:
+            # Each node is one fixed-projection ioctl; its compact buffers start at byte zero.
+            job_tx_offset = 0
+            job_rx_offset = 0
+            current_node = node
         if (lrow["node"], lrow["m0"], lrow["tx_bytes"], lrow["rx_bytes"]) != (node, m0, tx_total, rx_total):
             raise SystemExit(f"selector {selector:#x} ledger binding mismatch")
         node_id, shape_id, k_total, _, _ = BASE_REQUIRED[node]
