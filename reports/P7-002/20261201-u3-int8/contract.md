@@ -21,3 +21,11 @@
 主机算术下界四个完整 M panel 组，BTT19 容量 524,287 B。每 Decode 4 次 START、每路预计 4 次成功 IRQ，实测尚待。构包/重排按独立 ledger 精确核对。BTT17 双 work 用于固定诊断，证明最小组合包。BTT19 必须独立验证 IP、BD、DT、provider、CMA、地址、实际 RX 长度和恢复。尾组失败、首中尾错误、任意边沿 cancel、迟到 IRQ/RAM、复位及同 fd 重试是发布前验收。
 
 M6 work_sequencer、M7 m7_projection_feed_overlap、m7_projection_work 与 axis_tx_packer 需核对末尾语义。配置和验证需要与 U1/U2 的共享 HAL/M5 文件串行集成。当前无 U3 RTL / ARM32 / PPA / BOARD PASS。
+
+## 拟采用的模块接缝
+
+复用既有 M6 AXI-Lite 和外层 work_sequencer，将一组定义为一个受 ROM 校验的外部响应。新配置中 REG_WORK_ID 选择固定 group，REG_EXPECT_IN_BYTES/OUT_BYTES 为整组长度。内部 group runner 对 M7 发出 T5 work 级描述符，按每个 work 精确输入长度重建内部 TLAST，验证外部 TLAST 和 TKEEP。外部 TKEEP 错误或 TLAST 错位需作为持久 fault 锁存，禁止用内部重建掩盖。输出在 work 中间只掩掉外部 TLAST，同时保留内部帧完成语义。M6 外层控制器继续从真实外部握手独立累计字节。内部 runner 从各 work 的真实事件和响应另行校验，不能将要求值回填为实测值。
+
+内部 work 结束时必须触发本地 T5 panel retire，且等待 owner 清空后才允许下一个 work。内部描述符的 panel_job_last 继续表示原节点最后一 tile。group 末尾使用额外空闲失效周期清掉暂定缓存，避免违反 T5 feeder 依赖坐标的 panel_job_last 合法性检查或将 invalidate 组合反馈到 work_rsp。最终 group rsp 握手之前保证该失效已处理。保留 ABORT 同周期阻止新承诺的通路。
+
+仅用一个 group 级 tag 暂定；评审需确认按子响应串行握手、触发上一 work 静止/退休证明可安全防止误收旧 M7 响应。如需子 tag，冻结映射和可诊断性，保持对外 tag 同一。外部 reset 与 DMA 的在途 AXIS 终止必须协调，独立检查不同阶段迟到事件。现有终端 M6 ERROR poll、DMA terminate/synchronize、readback、ACK 或 quarantine 顺序为恢复基准。
