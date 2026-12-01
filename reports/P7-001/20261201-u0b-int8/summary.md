@@ -2,7 +2,7 @@
 
 U0a eca2d54 固定的原始 ONNX 与两节点激活输入。用原图 MatMulInteger 节点、原始 S8 权重和 Zb 初始化值构造精确相同输入输出边界的 ORT CPU EP 小图。双线程、图优化全部开启，保存原图与投影小图的优化产物与哈希。两个原始输入以及交替 U8 A/Za 与独立 INT64 全值精确一致。各节点预热十轮，之后交错记录一百次调用。
 
-同边界候选实际范围是量化 A/Za 输入到 INT32 输出，适用于评估不带 PL 的 CPU 内核。完整链路还需原图 CPU、替换图同边界 CPU 和 PL 三路，涵盖量化、反量化、状态及录音级吞吐。Windows x64 的样本只用于预检，Navigator ARM32 的 CPU、HP0 和并发均未测。这次 BOARD/PERF 发布门 BLOCKED，USB 串口本机枚举为空。
+同边界候选实际范围是量化 A/Za 输入到 INT32 输出，适用于评估不带 PL 的 CPU 内核。完整链路还需原图 CPU、替换图同边界 CPU 和 PL 三路，涵盖量化、反量化、状态及录音级吞吐。Windows x64 的初始样本用于预检。Navigator 板测复查见下节。
 
 ## 复跑
 
@@ -27,7 +27,7 @@ Vivado 2025.2 联合 RTL steady/stress 各 48 work，通过独立数据文件的
 | 回传（其余有 TX ready 或 valid） | 18,720 | 42,892 |
 | 其余控制周期 | 336 | 575 |
 
-两个窗口均 73,728 MAC vector fire 和 commit、18,874,368 有效 lane MAC。独立通道计数含 TX/RX/MAC 的 fire、背压与等待，具体见 raw/cycles.json。装载和排空可能同时发生，该表优先把这类周期归入排空。USB 串口为空且 Vivado 报 JTAG 目标 0，实板带宽、硬件快照及事件归因保持 BLOCKED。
+两个窗口均 73,728 MAC vector fire 和 commit、18,874,368 有效 lane MAC。独立通道计数含 TX/RX/MAC 的 fire、背压与等待，具体见 raw/cycles.json。装载和排空可能同时发生，该表优先把这类周期归入排空。联合仿真初次检查时，USB 串口为空且 Vivado 报 JTAG 目标 0。
 
 复跑沿用 T5 的 prepare_t5_xsim.py，build/u0a-int8-oracle 与原 T5 生成包，额外编译 raw/u0_t5_monitor.sv。用 raw/joint-fixture.json 的源清单执行 xvlog -sv、xelab tb_t5_projection_m6 -s u0b_t5 -timescale 1ns/1ps，然后 xsim --runall 传入生成的 packet=packet.hex、gold=golden.hex、schedule=schedule.txt，背压重复时追加 STRESS。连接 XSim 的首次监控尝试在 TX 字节采样断言失败，最终采用 T5 固定帧逐 beat 的 0xff 检查和 8 B 累计，并在全新仿真目录消除 bind 缓存。复算执行 python raw/check_t5_cycles.py ../20261201-u0a-int8/raw/ledger.json raw/steady.log raw/stress.log。
 
@@ -39,3 +39,5 @@ Vivado 2025.2 联合 RTL steady/stress 各 48 work，通过独立数据文件的
 ARM32 优化 ORT 单节点真实测试每点 100 个稳态样本。OUT p50/p95 为 5.808/5.921 ms，FFN3 为 1.542/1.591 ms，INT32 与冻结 Golden 逐项一致。优化图、原始纳秒值、IRQ 和流式结果保存在隔离 U6 worktree 的 reports/P4-003/20261201-u6-int8/raw/u6-int8-live-01.tgz，归档 SHA-256 0d75a3a97824223a5ea6f561194c5ab1ee5f877ca17751369251208f985cfb34。本报告 raw 保存测量程序、构建命令、串口和 JTAG 复查。
 
 真实 HP0 MM2S/S2MM 不同 BTT 与音频和 CPU 并发的完整矩阵、CPU_CUSTOM 完整改图流式、多语料重复仍待测。
+
+实板相同 30 Decode、38,350,080 B TX 和 1,474,560 B RX，以 100 MHz M6 窗口归一化的聚合 payload 速率为 T5 0.621 GB/s、U6 0.658 GB/s。该区间包含计算与等待，只有成对全窗口数据。两方向分测、突发与有效 beat、音频/CPU 争用仍待测。账本见 [配对 payload 速率](raw/paired-m6-payload-rate.json)。

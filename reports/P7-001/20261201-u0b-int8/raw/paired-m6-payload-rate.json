@@ -1,0 +1,21 @@
+{
+  "source_archive_sha256": "0d75a3a97824223a5ea6f561194c5ab1ee5f877ca17751369251208f985cfb34",
+  "source_commit": "ee0483b",
+  "decode_count": 30,
+  "boundary": "M6 START-to-output, whole overlap-aware logical payload",
+  "frequency_hz": 100000000,
+  "profiles": {
+    "t5": {
+      "cycles": 6410969,
+      "tx_bytes": 38350080,
+      "aggregate_payload_bytes_per_second": 621195329.4423978,
+      "rx_bytes": 1474560
+    },
+    "u6": {
+      "cycles": 6053662,
+      "tx_bytes": 38350080,
+      "aggregate_payload_bytes_per_second": 657860316.614968,
+      "rx_bytes": 1474560
+    }
+  }
+}
