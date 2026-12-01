@@ -17,3 +17,5 @@ HOST_REFERENCE PASS。RTL、SYNTH、ROUTE、BOARD、PERF 未运行，deployable=
 复用原 A panel RAM 接口，把每行深度扩至 608。独立定向仿真连续 2,432 拍读取 B 的两个 half-vector 和交替 A panel，逐拍核对 16 个 A row bank，检查数据无覆盖。Vivado OOC 100 MHz 对单 B panel 存储叶综合得到 46 RAMB36 + 2 RAMB18、17 LUT、0 DSP，超过容量粗算的 42 个 RAMB36 级块。候选整机还需地址路由、装载/释放和恢复验证。原报表在 raw，未采用未约束 I/O 的 OOC 时序值替代系统 route。
 
 复跑在 build/u4-ram 下用 raw/synth-ram.tcl，传入 pl/rtl/dataflow/m7_a_panel_cache.sv、raw/u4_panel_ram_probe.sv 和报告输出目录，u4.xdc 设 clk 10 ns。Icarus 以原 RAM 源、probe 和 tb_u4_panel_ram_probe.sv 编译并 vvp，日志见 raw/ram-sim.log。首次综合由显式 nettype 要求拒绝输入端口，改成 input wire logic 后通过。
+
+单 B bank 方案若等待完整 B panel 写入才计算，并在两个 M tile 完成之前不装载下一个 B，则 86,016 个最少输入 beat 与 73,728 个最少 MAC 接收拍串行，满带宽计算下界 1.59744 ms。该版本适用于功能对照。冲击第二阶段 1.1343 ms 窗口需要 B 双缓冲或有正确部分和契约的切片重叠。两 M tile 正好需要 2K 个 MAC 接收周期，装载同一 B panel 最少也是 2K 个 64 位 beat。双 B bank 按相同 RAM 方式额外需要约 14 RAMB36 + 2 RAMB18，待独立综合确认。
