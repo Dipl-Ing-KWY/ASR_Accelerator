@@ -8,7 +8,7 @@ ARM32 W=1 Kbuild 通过，编译命令、模块身份及对照账本均在 raw�
 
 ## Navigator 配对
 
-Sol high 技术裁定允许受控 smoke。复核了精确槽选择、全量 payload 与实际 guard 的覆盖，以及同步、ACK 和隔离对五个槽生命周期的保护。原始 T5 与候选 b7f59a3 同一启动、同一 T5 16×16/100 MHz R2 bitstream、BTT17 和固定双投影模型。候选模块 SHA-256 为 f01bf0a91c139577f4d2229292cc5324bf1aa17e772e7bb374d5a52bed427d7e。
+Sol high 技术裁定允许受控 smoke。复核了精确槽选择、全量 payload 与实际 guard 的覆盖，以及同步、ACK 和隔离对五个槽生命周期的保护。原始 T5 与候选 b7f59a3 同一启动、同一按 100 MHz 实现的 T5 16×16 R2 bitstream、BTT17 和固定双投影模型。此轮旧 overlay 的实际 FCLK0 为 50 MHz，已在同一启动回读确认。候选模块 SHA-256 为 f01bf0a91c139577f4d2229292cc5324bf1aa17e772e7bb374d5a52bed427d7e。
 
 两次 trace-on 运行均完成 30 次 Decode、31 个与纯 CPU 逐条一致的输出事件及 305,835 样本。MM2S、S2MM、M6 三路各 1,440 次物理 IRQ。缓冲验证从 15.554 降至 9.597 ms/Decode，下降 38.3%。完整 Custom Op 从 41.788 降至 33.968 ms/Decode。单次开始到 final 从 28.847 变为 29.045 s，单轮 trace-on 不用于整机净收益裁定。完成后卸载测试模块和 overlay。
 
