@@ -1,0 +1,217 @@
+COMMAND: python reports/P7-002/20261201-u3-int8/raw/group_oracle.py D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u0a-int8-oracle
+{
+  "trial_btt17": {
+    "node": "p1",
+    "m0": 0,
+    "works": 2,
+    "tx_bytes": 116752,
+    "rx_bytes": 2048,
+    "tx_work_last_beats": [
+      9728,
+      14593
+    ],
+    "rx_work_last_beats": [
+      127,
+      255
+    ],
+    "tx_external_last_beat": 14593,
+    "rx_external_last_beat": 255,
+    "tx_sha256": "d5362861068ba0fb58f0a7aba6c35f211b2e3bdec3ce0a61a236cc0e65155fe2",
+    "rx_sha256": "8e000284d7a93358c227ed0f6ee609fedbd22a50e623ef81f24fc8baa697ec1f"
+  },
+  "candidate_btt19": [
+    {
+      "node": "p1",
+      "m0": 0,
+      "works": 12,
+      "tx_bytes": 505952,
+      "rx_bytes": 12288,
+      "tx_work_last_beats": [
+        9728,
+        14593,
+        19458,
+        24323,
+        29188,
+        34053,
+        38918,
+        43783,
+        48648,
+        53513,
+        58378,
+        63243
+      ],
+      "rx_work_last_beats": [
+        127,
+        255,
+        383,
+        511,
+        639,
+        767,
+        895,
+        1023,
+        1151,
+        1279,
+        1407,
+        1535
+      ],
+      "tx_external_last_beat": 63243,
+      "rx_external_last_beat": 1535,
+      "tx_sha256": "6c15fe7eee7e63c62943560de42708d68bdd6afa2473438b560e3d1e84e8ff1b",
+      "rx_sha256": "52a97096f34a0e3869d736e507b02fef926b57ca9b886eedf1935926cad5e368"
+    },
+    {
+      "node": "p1",
+      "m0": 16,
+      "works": 12,
+      "tx_bytes": 505952,
+      "rx_bytes": 12288,
+      "tx_work_last_beats": [
+        9728,
+        14593,
+        19458,
+        24323,
+        29188,
+        34053,
+        38918,
+        43783,
+        48648,
+        53513,
+        58378,
+        63243
+      ],
+      "rx_work_last_beats": [
+        127,
+        255,
+        383,
+        511,
+        639,
+        767,
+        895,
+        1023,
+        1151,
+        1279,
+        1407,
+        1535
+      ],
+      "tx_external_last_beat": 63243,
+      "rx_external_last_beat": 1535,
+      "tx_sha256": "05ef19fcde11188677b9a59ae25b3ef045e30b2e584c20546c70a0733c095955",
+      "rx_sha256": "44f096cdb06444eb463b8b2fc50583a5602290f2efae17257824092d20f81db0"
+    },
+    {
+      "node": "p2",
+      "m0": 0,
+      "works": 12,
+      "tx_bytes": 133216,
+      "rx_bytes": 12288,
+      "tx_work_last_beats": [
+        2560,
+        3841,
+        5122,
+        6403,
+        7684,
+        8965,
+        10246,
+        11527,
+        12808,
+        14089,
+        15370,
+        16651
+      ],
+      "rx_work_last_beats": [
+        127,
+        255,
+        383,
+        511,
+        639,
+        767,
+        895,
+        1023,
+        1151,
+        1279,
+        1407,
+        1535
+      ],
+      "tx_external_last_beat": 16651,
+      "rx_external_last_beat": 1535,
+      "tx_sha256": "70ac1a1b19b819432aadcb09dd06c21d2d992fd1cc694b79d4012e33123fa654",
+      "rx_sha256": "d24b2ad3abdd7dd3514bf87fd61f0ab08a16f279842ca344768a76e3bb985e81"
+    },
+    {
+      "node": "p2",
+      "m0": 16,
+      "works": 12,
+      "tx_bytes": 133216,
+      "rx_bytes": 12288,
+      "tx_work_last_beats": [
+        2560,
+        3841,
+        5122,
+        6403,
+        7684,
+        8965,
+        10246,
+        11527,
+        12808,
+        14089,
+        15370,
+        16651
+      ],
+      "rx_work_last_beats": [
+        127,
+        255,
+        383,
+        511,
+        639,
+        767,
+        895,
+        1023,
+        1151,
+        1279,
+        1407,
+        1535
+      ],
+      "tx_external_last_beat": 16651,
+      "rx_external_last_beat": 1535,
+      "tx_sha256": "11b35cc08b390112135db494894f5f69aebe3b39e4059d9f0969c65e7581eba3",
+      "rx_sha256": "e2caaf6a7a0a76014516b818e73d8461cda0c1af044fe64691036ed29f15517b"
+    }
+  ],
+  "row_major_sha256": [
+    "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+    "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb"
+  ]
+}
+EXIT: 0
+COMMAND: python reports/P7-002/20261201-u3-int8/raw/publication_oracle.py
+PASS independent U3 ordered submission and whole-job publication predicate
+EXIT: 0
+COMMAND: python reports/P7-002/20261202-u3-btt19-verify/raw/publication_permutations.py
+PASS publication predicate: both nodes �� 6 completion orders �� 2 groups = 12 cases
+EXIT: 0
+COMMAND: python reports/P7-002/20261202-u3-btt19-verify/raw/publication_permutations.py
+PASS publication predicate: both nodes �� 6��6 adjacent-group order pairs = 72 full two-group cases
+PASS no-publication negatives per node: wrong length, duplicate, late/previous-group event, second-group cancel
+EXIT: 0
+COMMAND: python scripts/verification/prepare_u3_btt19_group_vectors.py --oracle-dir D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u0a-int8-oracle --group-ledger reports/P7-002/20261201-u3-int8/raw/group-ledger.json --out-dir build/tests/u3-btt19-vectors-20261202-r2
+PASS prepared U0a vectors groups=4 tx=1278336 (159792 beats) rx=49152 (12288 INT32) input_sha256=ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132 golden_sha256=ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487
+PASS selector=0x80000010 tx=505952 rx=12288
+PASS selector=0x80000011 tx=505952 rx=12288
+PASS selector=0x80000012 tx=133216 rx=12288
+PASS selector=0x80000013 tx=133216 rx=12288
+EXIT: 0
+COMMAND: xvlog -sv pl/tb/integration/tb_u3_btt19_group.sv (testbench syntax only, from isolated build directory)
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/tb/integration/tb_u3_btt19_group.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_u3_btt19_group
+EXIT: 0
+COMMAND: python scripts/verification/prepare_u3_btt19_group_vectors.py --oracle-dir D:/Github_Project/ASR_Accelerator-int8-util-20261201/build/u0a-int8-oracle --group-ledger reports/P7-002/20261201-u3-int8/raw/group-ledger.json --out-dir build/tests/u3-btt19-vectors-20261202-r3
+PASS prepared U0a vectors groups=4 tx=1278336 (159792 beats) rx=49152 (12288 INT32) input_sha256=ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132 golden_sha256=ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487
+PASS selector=0x80000010 tx=505952 rx=12288
+PASS selector=0x80000011 tx=505952 rx=12288
+PASS selector=0x80000012 tx=133216 rx=12288
+PASS selector=0x80000013 tx=133216 rx=12288
+EXIT: 0
+COMMAND: xvlog -sv <absolute-path>/pl/tb/integration/tb_u3_btt19_group.sv (testbench parse only; cwd build/tests/u3-btt19-vectors-20261202-r2)
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/tb/integration/tb_u3_btt19_group.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_u3_btt19_group
+EXIT: 0

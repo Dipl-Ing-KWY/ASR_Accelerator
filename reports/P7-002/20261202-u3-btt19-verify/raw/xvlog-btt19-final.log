@@ -1,0 +1,49 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/build/u3-btt19/profile-r3/control/m6_control_params_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/build/u3-btt19/profile-r3/control/m7_u3_btt19_group_params_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/build/t5-product-final/generated/p1006_reference_constants.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/control/accelerator_control_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module accelerator_control_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/control/axil_frontend.sv" into library work
+INFO: [VRFC 10-311] analyzing module axil_frontend
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/control/control_counters.sv" into library work
+INFO: [VRFC 10-311] analyzing module control_counters
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/control/event_irq.sv" into library work
+INFO: [VRFC 10-311] analyzing module event_irq
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/control/register_file.sv" into library work
+INFO: [VRFC 10-311] analyzing module register_file
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/control/work_sequencer.sv" into library work
+INFO: [VRFC 10-311] analyzing module work_sequencer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/control/work_validator.sv" into library work
+INFO: [VRFC 10-311] analyzing module work_validator
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/axis_tx_packer.sv" into library work
+INFO: [VRFC 10-311] analyzing module axis_tx_packer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/m7_a_panel_cache.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_a_panel_cache
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/m7_projection_feed_overlap.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_projection_feed_overlap
+INFO: [VRFC 10-311] analyzing module m7_overlap_tile_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/m7_projection_feed.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_projection_feed
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/m7_projection_work.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_projection_work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/m7_u3_btt19_group_trial.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_u3_btt19_group_trial
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/operand_reader.sv" into library work
+INFO: [VRFC 10-311] analyzing module operand_reader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/result_store.sv" into library work
+INFO: [VRFC 10-311] analyzing module result_store
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/dataflow/tile_ram.sv" into library work
+INFO: [VRFC 10-311] analyzing module tile_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/compute/compute_engine_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module compute_engine_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/compute/m8_w4_broadcast_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module m8_w4_pack_pair
+INFO: [VRFC 10-311] analyzing module m8_w4_packed_product
+INFO: [VRFC 10-311] analyzing module m8_w4_pair_product
+INFO: [VRFC 10-311] analyzing module m8_w4_broadcast_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/compute/systolic_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module systolic_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/rtl/integration/navigator_u3_btt19_group_trial.sv" into library work
+INFO: [VRFC 10-311] analyzing module navigator_u3_btt19_group_trial
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/tb/integration/tb_u3_btt19_group.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_u3_btt19_group

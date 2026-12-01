@@ -1,0 +1,32 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Dec  2 00:24:12 2026
+# Process ID         : 22656
+# Current directory  : D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/build/tests/u3-btt19-verify-bc0781-r3
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/u3_btt19_group/xsim_script.tcl}
+# Log file           : D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/build/tests/u3-btt19-verify-bc0781-r3/xsim.log
+# Journal file       : D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/build/tests/u3-btt19-verify-bc0781-r3\xsim.jou
+# Running On         : wujie14
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13500H
+# CPU Frequency      : 3187 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 16
+# Host memory        : 16890 MB
+# Swap memory        : 3920 MB
+# Total Virtual      : 20810 MB
+# Available Virtual  : 1528 MB
+#-----------------------------------------------------------
+source xsim.dir/u3_btt19_group/xsim_script.tcl
+# xsim {u3_btt19_group} -testplusarg packet=packet.hex -testplusarg gold=golden.hex -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Fatal: group 0 output mismatch beat 0 got=fffb9f14fff86b50 keep=ff last=0 expected=fffff9f9fffffe8f
+Time: 102055 ns  Iteration: 0  Process: /tb_u3_btt19_group/receive_group  Scope: tb_u3_btt19_group.receive_group  File: D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/pl/tb/integration/tb_u3_btt19_group.sv Line: 153
+$finish called at time : 102055 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 00:24:15 2026...
