@@ -188,7 +188,7 @@ def render_adapter(root, manifest):
         if block.get("weight_sha256") != weight_sha:
             raise ValueError("fixed weight identity differs from packet-derived bytes: " + name)
         schedule_sha = manifest["files"][name + "/schedule.json"]["sha256"]
-        lines.append('    {hal::Projection::%s, "%s", "%s", "%s", {%s}, {%s}, {%s}},' % (
+        lines.append('    {hal::Projection::%s, "%s", "%s", "%s", false, {%s}, {%s}, {%s}},' % (
             name, block["node"], weight_sha, schedule_sha,
             ", ".join(map(str, a)), ", ".join(map(str, b)), ", ".join(map(str, y))))
     lines.extend(("};", ""))
@@ -357,7 +357,7 @@ def render_t5_adapter(root, manifest):
             raise ValueError("T5 schedule and fixed model shape differ: " + name)
         weight_sha = block_weight_sha256(root, source, schedule)
         schedule_sha = manifest["generated_files"][schedule_path]["sha256"]
-        lines.append('    {hal::Projection::%s, "%s", "%s", "%s", {%s}, {%s}, {%s}},' % (
+        lines.append('    {hal::Projection::%s, "%s", "%s", "%s", true, {%s}, {%s}, {%s}},' % (
             projection, name, weight_sha, schedule_sha,
             ", ".join(map(str, a)), ", ".join(map(str, b)), ", ".join(map(str, y))))
     lines.extend(("};", ""))

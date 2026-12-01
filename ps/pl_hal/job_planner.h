@@ -45,30 +45,10 @@ struct PackTiming {
 
 class PacketTemplate {
 public:
-    class WeightValidation {
-    public:
-        WeightValidation() : data_(nullptr), bytes_(0) {}
-    private:
-        std::shared_ptr<const std::uint64_t> identity_;
-        const std::int8_t *data_;
-        std::size_t bytes_;
-        friend class PacketTemplate;
-        friend class PreparedJob;
-    };
     Projection projection() const noexcept { return projection_; }
     std::size_t size() const noexcept { return bytes_.size(); }
     const char *schedule_sha256() const noexcept { return schedule_sha256_; }
     bool matches_weights(const std::int8_t *b, std::size_t bytes) const noexcept;
-    bool validate_weights(const std::int8_t *b, std::size_t bytes,
-                          WeightValidation *validation) const noexcept {
-        if (!matches_weights(b, bytes)) return false;
-        if (validation) {
-            validation->identity_ = identity_;
-            validation->data_ = b;
-            validation->bytes_ = bytes;
-        }
-        return true;
-    }
 private:
     PacketTemplate(Projection projection, std::vector<std::uint8_t> bytes,
                    std::vector<std::int8_t> weights, const char *schedule_sha256)
@@ -129,20 +109,11 @@ public:
     PreparedJob(Projection projection, const MatrixInputs &inputs,
                 const PacketTemplate &packet_template,
                 PackTiming *timing = nullptr);
-    PreparedJob(Projection projection, const MatrixInputs &inputs,
-                const PacketTemplate &packet_template,
-                const PacketTemplate::WeightValidation &validation,
-                PackTiming *timing = nullptr);
     // Reuses a caller-leased PS buffer initialized from this exact immutable
     // template object. The lease must outlive this PreparedJob and execute().
     PreparedJob(Projection projection, const MatrixInputs &inputs,
                 const PacketTemplate &packet_template,
                 std::shared_ptr<ReusablePacketBuffer> buffer, PackTiming *timing = nullptr);
-    PreparedJob(Projection projection, const MatrixInputs &inputs,
-                const PacketTemplate &packet_template,
-                std::shared_ptr<ReusablePacketBuffer> buffer,
-                const PacketTemplate::WeightValidation &validation,
-                PackTiming *timing = nullptr);
     PreparedJob(const PreparedJob &) = delete;
     PreparedJob &operator=(const PreparedJob &) = delete;
     PreparedJob(PreparedJob &&) = delete;

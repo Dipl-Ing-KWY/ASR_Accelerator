@@ -25,11 +25,12 @@ struct OpShape {
     const char *node;
     const char *weight_sha256;
     const char *schedule_sha256;
+    bool t5_adapter;
     std::int64_t a[3], b[2], y[3];
 };
 #include "fixed_projection_op_shapes.inc"
 #ifdef ASR_POINTWISE_CONV1
-static constexpr OpShape kConv1Shape = {hal::Projection::conv1, "conv1", nullptr, nullptr,
+static constexpr OpShape kConv1Shape = {hal::Projection::conv1, "conv1", nullptr, nullptr, false,
                                         {1, 608, 128}, {128, 384}, {1, 608, 384}};
 #endif
 #ifdef ASR_FFN_BATCH
@@ -45,8 +46,9 @@ struct InputError : std::runtime_error {
 };
 
 struct CachedPacket {
-    explicit CachedPacket(hal::PacketTemplate packet)
-        : packet_template(std::move(packet)) {}
+    CachedPacket(std::vector<std::int8_t> weights, hal::PacketTemplate packet)
+        : b_snapshot(std::move(weights)), packet_template(std::move(packet)) {}
+    const std::vector<std::int8_t> b_snapshot;
     const hal::PacketTemplate packet_template;
 };
 struct SlotRelease {
@@ -167,6 +169,8 @@ struct FixedProjectionKernel {
                 throw InputError("asr.fixed/invalid_input: generated model identity is incomplete");
             const hal::Projection projection = kind_ == ProjectionOpKind::ffn3_next
                                                 ? hal::Projection::ffn3_next : shape->projection;
+            const bool t5_static_path = shape->t5_adapter &&
+                (projection == hal::Projection::out || projection == hal::Projection::ffn3);
             const std::size_t rows = static_cast<std::size_t>(shape->a[0]*shape->a[1]);
             const std::size_t k = static_cast<std::size_t>(shape->b[0]);
             const std::size_t cols = static_cast<std::size_t>(shape->b[1]);
@@ -183,11 +187,14 @@ struct FixedProjectionKernel {
             bool cache_hit = false;
             std::size_t template_bytes = 0;
             std::shared_ptr<const CachedPacket> cached;
-            hal::PacketTemplate::WeightValidation weight_validation;
             SlotRelease release;
             std::shared_ptr<hal::ReusablePacketBuffer> overflow;
             bool buffer_reused = false;
             std::unique_ptr<hal::PreparedJob> job_ptr;
+            if (legacy_pack_ && t5_static_path && shape->weight_sha256 &&
+                Sha256Hex(reinterpret_cast<const std::uint8_t *>(input.b), input.b_bytes) !=
+                    shape->weight_sha256)
+                throw InputError("asr.fixed/invalid_input: fixed weight identity mismatch");
             if (legacy_pack_) {
                 job_ptr.reset(new hal::PreparedJob(projection, input,
                                                    profile_ ? &pack_timing : nullptr));
@@ -198,26 +205,29 @@ struct FixedProjectionKernel {
                     std::lock_guard<std::mutex> guard(packet_lock_);
                     if (cached_packet_ &&
                         cached_packet_->packet_template.projection() == projection &&
-                        cached_packet_->packet_template.validate_weights(input.b, input.b_bytes,
-                                                                         &weight_validation) &&
-                        (!shape->schedule_sha256 ||
+                        ((t5_static_path && shape->schedule_sha256 &&
                          (cached_packet_->packet_template.schedule_sha256() &&
-                          std::strcmp(cached_packet_->packet_template.schedule_sha256(), shape->schedule_sha256) == 0))) {
+                          std::strcmp(cached_packet_->packet_template.schedule_sha256(), shape->schedule_sha256) == 0)) ||
+                         (!t5_static_path && cached_packet_->b_snapshot.size() == input.b_bytes &&
+                          std::memcmp(cached_packet_->b_snapshot.data(), input.b, input.b_bytes) == 0))) {
                         cached = cached_packet_;
                         cache_hit = true;
                     } else {
                         lookup_ns = ProfileNow() - lookup_start;
-                        if (shape->weight_sha256 &&
+                        if (t5_static_path && shape->weight_sha256 &&
                             Sha256Hex(reinterpret_cast<const std::uint8_t *>(input.b), input.b_bytes) !=
                                 shape->weight_sha256)
                             throw InputError("asr.fixed/invalid_input: fixed weight identity mismatch");
                         hal::PacketTemplate packet = hal::BuildPacketTemplate(
                             projection, input.b, input.b_bytes,
                             profile_ ? &template_timing : nullptr);
-                        if (shape->schedule_sha256 &&
+                        if (t5_static_path && shape->schedule_sha256 &&
                             std::strcmp(packet.schedule_sha256(), shape->schedule_sha256) != 0)
                             throw InputError("asr.fixed/invalid_input: generated schedule identity mismatch");
-                        cached.reset(new CachedPacket(std::move(packet)));
+                        std::vector<std::int8_t> b_snapshot;
+                        if (!t5_static_path)
+                            b_snapshot.assign(input.b, input.b + input.b_bytes);
+                        cached.reset(new CachedPacket(std::move(b_snapshot), std::move(packet)));
                         cached_packet_ = cached;
                     }
                 }
@@ -226,21 +236,24 @@ struct FixedProjectionKernel {
                 pack_timing.weight_ns = template_timing.weight_ns;
                 template_bytes = cached->packet_template.size();
                 hal::PackTiming job_timing;
-                if (!shape->schedule_sha256) {
+                if (!t5_static_path) {
                     try {
-                        if (cache_hit) {
-                            job_ptr.reset(new hal::PreparedJob(projection, input,
-                                                               cached->packet_template,
-                                                               weight_validation,
-                                                               profile_ ? &job_timing : nullptr));
-                        } else {
-                            job_ptr.reset(new hal::PreparedJob(projection, input,
-                                                               cached->packet_template,
-                                                               profile_ ? &job_timing : nullptr));
-                        }
+                        job_ptr.reset(new hal::PreparedJob(projection, input,
+                                                           cached->packet_template,
+                                                           profile_ ? &job_timing : nullptr));
                     } catch (const std::invalid_argument &) {
                         throw InputError("asr.fixed/invalid_input: fixed template weight or table mismatch");
                     }
+                    pack_timing.init_ns += job_timing.init_ns;
+                    pack_timing.dynamic_ns += job_timing.dynamic_ns;
+                    if (profile_)
+                        std::fprintf(stderr,
+                            "ASR_PROJECTION_BUFFER chunk=%llu invocation=%llu retained=0 reused=0 tx_bytes=%llu dynamic_bytes=%llu template_bytes=%llu\n",
+                            static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
+                            static_cast<unsigned long long>(borrow.id_.invocation_sequence),
+                            static_cast<unsigned long long>(job_ptr->tx().size()),
+                            static_cast<unsigned long long>(job_ptr->dynamic_bytes()),
+                            static_cast<unsigned long long>(cached->packet_template.size()));
                 } else {
                 std::shared_ptr<hal::ReusablePacketBuffer> buffer;
                 {
@@ -264,16 +277,9 @@ struct FixedProjectionKernel {
                     buffer = overflow;
                 }
                 try {
-                    if (cache_hit) {
-                        job_ptr.reset(new hal::PreparedJob(projection, input,
-                                                           cached->packet_template, buffer,
-                                                           weight_validation,
-                                                           profile_ ? &job_timing : nullptr));
-                    } else {
-                        job_ptr.reset(new hal::PreparedJob(projection, input,
-                                                           cached->packet_template, buffer,
-                                                           profile_ ? &job_timing : nullptr));
-                    }
+                    job_ptr.reset(new hal::PreparedJob(projection, input,
+                                                       cached->packet_template, buffer,
+                                                       profile_ ? &job_timing : nullptr));
                 } catch (const std::invalid_argument &) {
                     throw InputError("asr.fixed/invalid_input: fixed template weight or table mismatch");
                 }
@@ -291,6 +297,9 @@ struct FixedProjectionKernel {
                 }
                 }
             }
+            if (t5_static_path && shape->schedule_sha256 && job_ptr->schedule_sha256() &&
+                std::strcmp(job_ptr->schedule_sha256(), shape->schedule_sha256) != 0)
+                throw InputError("asr.fixed/invalid_input: generated schedule identity mismatch");
             const auto pack_end = ProfileNow();
             const hal::PreparedJob &job = *job_ptr;
             if (borrow.run_->cancelled()) throw std::runtime_error("asr.fixed/cancelled");

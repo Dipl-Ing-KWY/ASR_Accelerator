@@ -200,24 +200,15 @@ PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
 PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
                          const PacketTemplate &packet_template,
                          PackTiming *timing)
-    : PreparedJob(projection, inputs, packet_template,
-                  PacketTemplate::WeightValidation(), timing) {}
-
-PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
-                         const PacketTemplate &packet_template,
-                         const PacketTemplate::WeightValidation &validation, PackTiming *timing)
     : works_(nullptr), count_(0), rx_bytes_(0), output_bytes_(0), cols_(0), schedule_sha256_(nullptr),
       projection_(projection), variable_packets_(false) {
     if (timing) *timing = PackTiming{};
     const Profile &p = get_profile(projection);
     validate_inputs(p, inputs);
     variable_packets_ = p.variable_packets;
-    const bool validated = validation.identity_ &&
-                           validation.identity_ == packet_template.identity_ &&
-                           validation.data_ == inputs.b && validation.bytes_ == inputs.b_bytes;
     if (packet_template.projection_ != projection || packet_template.bytes_.size() != p.tx_bytes ||
         std::strcmp(packet_template.schedule_sha256_, p.schedule_sha256) != 0 ||
-        (!validated && !packet_template.matches_weights(inputs.b, inputs.b_bytes)))
+        !packet_template.matches_weights(inputs.b, inputs.b_bytes))
         throw std::invalid_argument("packet template byte length mismatch");
     const std::uint64_t init_start = timing ? now_ns() : 0;
     tx_ = packet_template.bytes_;
@@ -237,13 +228,6 @@ PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
 PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
                          const PacketTemplate &packet_template,
                          std::shared_ptr<ReusablePacketBuffer> buffer, PackTiming *timing)
-    : PreparedJob(projection, inputs, packet_template, std::move(buffer),
-                  PacketTemplate::WeightValidation(), timing) {}
-
-PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
-                         const PacketTemplate &packet_template,
-                         std::shared_ptr<ReusablePacketBuffer> buffer,
-                         const PacketTemplate::WeightValidation &validation, PackTiming *timing)
     : works_(nullptr), count_(0), rx_bytes_(0), output_bytes_(0), cols_(0), schedule_sha256_(nullptr),
       projection_(projection), variable_packets_(false) {
     if (timing) *timing = PackTiming{};
@@ -251,12 +235,9 @@ PreparedJob::PreparedJob(Projection projection, const MatrixInputs &inputs,
     validate_inputs(p, inputs);
     variable_packets_ = p.variable_packets;
     if (!buffer) throw std::invalid_argument("reusable packet buffer is required");
-    const bool validated = validation.identity_ &&
-                           validation.identity_ == packet_template.identity_ &&
-                           validation.data_ == inputs.b && validation.bytes_ == inputs.b_bytes;
     if (packet_template.projection_ != projection || packet_template.bytes_.size() != p.tx_bytes ||
         std::strcmp(packet_template.schedule_sha256_, p.schedule_sha256) != 0 ||
-        (!validated && !packet_template.matches_weights(inputs.b, inputs.b_bytes)))
+        !packet_template.matches_weights(inputs.b, inputs.b_bytes))
         throw std::invalid_argument("packet template identity or weight mismatch");
     bool expected = false;
     if (!buffer->leased_.compare_exchange_strong(expected, true))
