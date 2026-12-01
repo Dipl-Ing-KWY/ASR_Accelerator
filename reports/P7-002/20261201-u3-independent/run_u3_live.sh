@@ -1,9 +1,10 @@
 #!/bin/sh
 # Arm only a reviewed route/driver pair. On quarantine, keep the overlay and buffers owned.
 set -eu
-[ "$#" = 2 ]
+[ "$#" = 3 ]
 kit=$1
 out=$2
+run_id=$3
 case "$kit:$out" in /tmp/*:/tmp/*) ;; *) exit 2 ;; esac
 test "$(id -u)" = 0
 test "$(uname -m)" = armv7l
@@ -11,6 +12,7 @@ test "$(uname -r)" = 6.12.40-xilinx-g31626ef92ff1
 mgr=/sys/class/fpga_manager/fpga0
 over=/sys/kernel/config/device-tree/overlays
 slot=$over/asr-u3-btt17-test
+restore_slot=$over/asr-u3-t5-restore-clock
 dma=/sys/bus/platform/devices/40400000.dma
 ref_fw=/lib/firmware/asr/asr-u6-reference-t5.bin
 test_fw=/lib/firmware/asr/asr-u3-btt17-diagnostic.bin
@@ -34,7 +36,18 @@ irq_snapshot() {
         done
     } > "$out/sys-irq-$1.txt"
 }
+restore_rate() {
+    [ ! -d "$restore_slot" ] && mkdir "$restore_slot" || return 1
+    rc_rate=1
+    if cat t5-50mhz.dtbo > "$restore_slot/dtbo" &&
+        grep -qx applied "$restore_slot/status" &&
+        sh ./check_navigator_fclk0.sh 50000000 > "$out/fclk-restored.txt"; then
+        rc_rate=0
+    fi
+    rmdir "$restore_slot" && [ ! -e "$dma" ] && [ "$rc_rate" = 0 ]
+}
 installed=0
+printk_level=
 finish() {
     rc=$?
     trap - EXIT HUP INT TERM
@@ -43,7 +56,8 @@ finish() {
             [ ! -e "$dma" ] && [ ! -e /sys/bus/platform/devices/43c00000.u3_m6 ]; then
             if echo 0 > "$mgr/flags" &&
                 echo asr/asr-u6-reference-t5.bin > "$mgr/firmware" &&
-                grep -qx operating "$mgr/state"; then
+                grep -qx operating "$mgr/state" &&
+                restore_rate; then
                 echo RESTORED_T5_IDLE > "$out/restore.result"
             else
                 echo STOP_T5_RESTORE_FAILED > "$out/restore.result"
@@ -56,6 +70,7 @@ finish() {
     fi
     cat /proc/interrupts > "$out/irq-cleanup.txt"
     cat /proc/modules > "$out/modules-cleanup.txt"
+    if [ -n "$printk_level" ]; then dmesg -n "$printk_level" || rc=1; fi
     exit "$rc"
 }
 install_verified() {
@@ -70,7 +85,7 @@ printf '%s  %s\n' 64e28eedb0e558ae66a6d48c5a9778e83fdabec1742011e46df35141551998
 test "$(modinfo -F vermagic "./$module.ko" | cut -d ' ' -f1)" = "$(uname -r)"
 no_consumer
 [ ! -d "$over/asr-projection-joint" ] && [ ! -d "$over/asr-mic-live" ] &&
-[ ! -d "$slot" ] && [ ! -e "$dma" ]
+[ ! -d "$slot" ] && [ ! -d "$restore_slot" ] && [ ! -e "$dma" ]
 mkdir "$out"
 cat /proc/sys/kernel/random/boot_id > "$out/boot_id.txt"
 cat /proc/meminfo > "$out/meminfo-before.txt"
@@ -92,9 +107,13 @@ grep -qx applied "$slot/status"
 test "$(basename "$(readlink "$dma/driver")")" = xilinx-vdma
 od -b "$dma/of_node/xlnx,sg-length-width" |
     awk 'NR==1 {ok=(NF==5 && $2=="000" && $3=="000" && $4=="000" && $5=="021")} END {exit !ok}'
+sh ./check_navigator_fclk0.sh 100000000 > "$out/fclk-test.txt"
+cat "$out/fclk-test.txt"
 irq_snapshot before
+read -r printk_level rest </proc/sys/kernel/printk
+dmesg -n 4
 rc=0
-sh ./run_u3_btt17_diag.sh "./$module.ko" u3_live_01 > "$out/terminal.log" 2>&1 || rc=$?
+sh ./run_u3_btt17_diag.sh "./$module.ko" "$run_id" > "$out/terminal.log" 2>&1 || rc=$?
 irq_snapshot after
 cat /proc/meminfo > "$out/meminfo-after.txt"
 dmesg > "$out/dmesg.log"

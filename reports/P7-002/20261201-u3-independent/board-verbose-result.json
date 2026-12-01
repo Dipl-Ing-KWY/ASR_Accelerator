@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "run_id": "u3_live_01",
+  "vector": {
+    "firmware": "asr/u3_btt17_group_v1.bin",
+    "bytes": "118800",
+    "sha256": "a11c4de171edeb6c0a17e4cf873104266833e036c6f6cf572dbb4281354af996",
+    "sha256_impl": "kernel_private:09ad1c8a9821eb3f620867c350765943e5b3f97d34f5e1c073dea7e9e2e0ad9c",
+    "validation_sha256": "e512fb14d47c37224d6eaf7527696ef6705ca8af9b4b639ccbfdac3afd31932c",
+    "group_tx_sha256": "d5362861068ba0fb58f0a7aba6c35f211b2e3bdec3ce0a61a236cc0e65155fe2",
+    "group_rx_sha256": "8e000284d7a93358c227ed0f6ee609fedbd22a50e623ef81f24fc8baa697ec1f",
+    "tx_bytes": "116752",
+    "rx_bytes": "2048"
+  },
+  "group_starts": 1,
+  "input_bytes": 116752,
+  "output_bytes": 2048,
+  "physical_dma_irq_delta": {
+    "61": 1,
+    "62": 1
+  },
+  "m6_irq_events": 1,
+  "independent_m6_irq_delta": [
+    1
+  ],
+  "m6_cycles": 1568656,
+  "start_to_completion_readback_ns": 72065580,
+  "completion_rows": [
+    {
+      "kind": "PL",
+      "epoch": "1",
+      "tag": "1",
+      "seq": "1",
+      "ns": "5295150697840",
+      "irq": "00000001",
+      "status": "00000002",
+      "error": "00000000",
+      "in": "116752",
+      "out": "2048"
+    },
+    {
+      "kind": "TX",
+      "epoch": "1",
+      "tag": "1",
+      "seq": "2",
+      "ns": "5295150766666",
+      "cookie": "2",
+      "valid": "1",
+      "result": "0",
+      "duplicate": "0"
+    },
+    {
+      "kind": "RX",
+      "epoch": "1",
+      "tag": "1",
+      "seq": "3",
+      "ns": "5295150808702",
+      "cookie": "2",
+      "valid": "1",
+      "result": "0",
+      "duplicate": "0"
+    }
+  ],
+  "reset_state": [
+    {
+      "ip": "4d365359",
+      "abi": "80000003",
+      "build": "f6060001",
+      "config": "f6060301",
+      "status": "00000000",
+      "irq": "00000000",
+      "enable": "00000000",
+      "block": "00000000",
+      "shape": "00000000",
+      "work": "00000000",
+      "host": "00000000",
+      "expect_in": "00000000",
+      "expect_out": "00000000",
+      "active": "00000000",
+      "in": "00000000",
+      "out": "00000000",
+      "error": "00000000",
+      "hi_before": "00000000",
+      "lo": "00000000",
+      "hi_after": "00000000"
+    },
+    {
+      "ip": "4d365359",
+      "abi": "80000003",
+      "build": "f6060001",
+      "config": "f6060301",
+      "status": "00000000",
+      "irq": "00000000",
+      "enable": "00000000",
+      "block": "00000000",
+      "shape": "00000000",
+      "work": "00000000",
+      "host": "00000000",
+      "expect_in": "00000000",
+      "expect_out": "00000000",
+      "active": "00000000",
+      "in": "00000000",
+      "out": "00000000",
+      "error": "00000000",
+      "hi_before": "00000000",
+      "lo": "00000000",
+      "hi_after": "00000000"
+    }
+  ]
+}

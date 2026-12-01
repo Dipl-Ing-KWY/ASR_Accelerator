@@ -8,7 +8,7 @@ root = Path(sys.argv[1])
 vectors = json.loads(Path(__file__).with_name("group-vectors-reconciled.json")
                      .read_text(encoding="utf-8"))["group"]
 rows = (root / "dmesg.log").read_text(encoding="utf-8").splitlines()
-run = "u3_live_01"
+run = sys.argv[2] if len(sys.argv) > 2 else "u3_live_01"
 
 
 def require(condition, message):
@@ -54,6 +54,10 @@ def sys_counts(path):
     return result
 
 
+for filename, expected in (("fclk-test.txt", 100000000), ("fclk-restored.txt", 50000000)):
+    reading = (root / filename).read_text()
+    actual = int(re.search(r"actual_hz=(\d+)", reading)[1])
+    require(abs(actual - expected) <= 10 and "gate=0x00000000" in reading, filename)
 require((root / "diagnostic.exit").read_text().strip() == "0", "diagnostic exit")
 require((root / "restore.result").read_text().strip() == "RESTORED_T5_IDLE", "board restoration")
 require(not markers("QUARANTINE") and not markers("FAIL") and

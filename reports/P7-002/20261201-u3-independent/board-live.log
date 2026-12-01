@@ -1,0 +1,45 @@
+fpga.bin: OK
+asr_u3_btt17_diag_test.ko: OK
+u3_btt17_group_v1.bin: OK
+panel-u3.dtbo: OK
+t5-50mhz.dtbo: OK
+check_navigator_fclk0.sh: OK
+run_u3_btt17_diag.sh: OK
+/lib/firmware/asr/asr-u6-reference-t5.bin: OK
+fpga_manager fpga0: writing asr/asr-u3-btt17-diagnostic.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/u3_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+FCLK0 ctrl=0x00101200 gate=0x00000000 pll=IO pll_ctrl=0x00036000 lock_status=0x0000003F ps_hz=33333333 fbdiv=54 div0=18 div1=1 actual_hz=99999999 expected_hz=100000000
+ASR_U3_BTT17_TRACE u3_live_01 DT consumer=/u3_m6@43c00000 tx=/dma@40400000/1/0 rx=/dma@40400000/1/1 names=0,1 compatible=1 resource_ret=0 start=0x40400000 end=0x4040ffff addrwidth=0/32 lengthwidth=0/17 sg=0
+ASR_U3_BTT17_TRACE u3_live_01 DT child=/dma@40400000/dma-channel-s2mm tx=0 rx=1 width=0/64 dre=0
+ASR_U3_BTT17_TRACE u3_live_01 DT child=/dma@40400000/dma-channel-mm2s tx=1 rx=0 width=0/64 dre=0
+ASR_U3_BTT17_TRACE u3_live_01 VECTOR firmware=asr/u3_btt17_group_v1.bin bytes=118800 sha256=a11c4de171edeb6c0a17e4cf873104266833e036c6f6cf572dbb4281354af996 sha256_impl=kernel_private:09ad1c8a9821eb3f620867c350765943e5b3f97d34f5e1c073dea7e9e2e0ad9c validation_sha256=e512fb14d47c37224d6eaf7527696ef6705ca8af9b4b639ccbfdac3afd31932c group_tx_sha256=d5362861068ba0fb58f0a7aba6c35f211b2e3bdec3ce0a61a236cc0e65155fe2 group_rx_sha256=8e000284d7a93358c227ed0f6ee609fedbd22a50e623ef81f24fc8baa697ec1f tx_bytes=116752 rx_bytes=2048
+ASR_U3_BTT17_TRACE u3_live_01 RESET_STATE ip=4d365359 abi=80000003 build=f6060001 config=f6060301 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+ASR_U3_BTT17_TRACE u3_live_01 RESET_JOB_GEN lo=00000000 hi=00000000
+ASR_U3_BTT17_TRACE u3_live_01 IDENTITY fixture=f6060300 ip=4d365359 abi=80000003 build=f6060001 config=f6060301 reset_state=1
+ASR_U3_BTT17_TRACE u3_live_01 READY tx_cr=00017002 tx_sr=00000001 rx_cr=00017002 rx_sr=00000001
+ASR_U3_BTT17_TRACE u3_live_01 CASE epoch=1 tag=1 in=116752 out=2048 begin_ns=5295082392807 budget_ms=2000
+ASR_U3_BTT17_TRACE u3_live_01 JOB_GEN value=000004d0dc19af97 lo=dc19af97 hi=000004d0 writes=1 readback=1
+ASR_U3_BTT17_TRACE u3_live_01 CONFIG epoch=1 tag=1 block=00000001 shape=00000001 work=80000000 in=116752 out=2048 irq_enable=7 ns=5295101687469
+ASR_U3_BTT17_TRACE u3_live_01 ARM epoch=1 tag=1 cr=00017003 sr=00000000 addr=3f0a0008 btt=2080 expected_addr=3f0a0008 expected_btt=2080 ns=5295114640990
+ASR_U3_BTT17_TRACE u3_live_01 START epoch=1 tag=1 active=00000001 status=00000001 ns=5295128107810
+ASR_U3_BTT17_TRACE u3_live_01 TX_BEGIN epoch=1 tag=1 ns=5295137132704
+ASR_U3_BTT17_TRACE u3_live_01 TX_ISSUE epoch=1 tag=1 cookie=2 ns=5295143633416
+ASR_U3_BTT17_TRACE u3_live_01 EVENT kind=PL epoch=1 tag=1 seq=1 ns=5295150697840 irq=00000001 status=00000002 error=00000000 in=116752 out=2048
+ASR_U3_BTT17_TRACE u3_live_01 EVENT kind=TX epoch=1 tag=1 seq=2 ns=5295150766666 cookie=2 valid=1 result=0 duplicate=0
+ASR_U3_BTT17_TRACE u3_live_01 EVENT kind=RX epoch=1 tag=1 seq=3 ns=5295150808702 cookie=2 valid=1 result=0 duplicate=0
+ASR_U3_BTT17_TRACE u3_live_01 COMPLETE epoch=1 tag=1 tx_sr=00000002 rx_sr=00000002 actual=2048 irq=00000001 irq_state=00000002 irq_tag=00000001 status=00000002 in=116752 out=2048
+ASR_U3_BTT17_TRACE u3_live_01 OBSERVED tag=1 tx_cookie=2 tx_callback=1 tx_dma_complete=1 rx_cookie=2 rx_callback=1 rx_dma_complete=1 rx_actual_btt=2048 m6_irq_events=1 m6_cycles=1568656 m6_elapsed_ns=72065580 start_ns=5295128106436 observe_ns=5295200173228
+ASR_U3_BTT17 u3_live_01 GROUP_COMPLETE epoch=1 tag=1 block=1 shape=1 work=2147483648 in=116752 out=2048 actual=2048 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+ASR_U3_BTT17_TRACE u3_live_01 STOP tx_cr=00010002 tx_sr=00000001 rx_cr=00017002 rx_sr=00000001 terminate_tx=0 terminate_rx=0
+ASR_U3_BTT17_TRACE u3_live_01 RESET before=f6060300 asserted=f6060301 released=f6060300
+ASR_U3_BTT17_TRACE u3_live_01 RESET_STATE ip=4d365359 abi=80000003 build=f6060001 config=f6060301 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+ASR_U3_BTT17_TRACE u3_live_01 RESET_JOB_GEN lo=00000000 hi=00000000
+ASR_U3_BTT17 u3_live_01 FINAL_STOP halted=1 callbacks_drained=1 irq_drained=1 effective_reset=1 buffers_freed=1 pass=1
+ASR_U3_BTT17 u3_live_01 PASS
+U3 BTT17 diagnostic completed result=0 run_id=u3_live_01 logs=/tmp/u3-btt17-u3_live_01
+fpga_manager fpga0: writing asr/asr-u6-reference-t5.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+CAMPAIGN_EXIT=0
+6e41d6497fed6f5e4e9f05953f85a88a6f0fccca0f51d22f0aea49c826f2ad01  /tmp/u3-clocked-live-01.tgz

@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory)][string]$Module,
     [Parameter(Mandatory)][string]$Vectors,
     [Parameter(Mandatory)][string]$Overlay,
+    [Parameter(Mandatory)][string]$RestoreOverlay,
     [Parameter(Mandatory)][string]$Output,
     [string]$Bootgen='D:/vivado/2025.2/Vivado/bin/bootgen.bat'
 )
@@ -31,7 +32,7 @@ if ($drc -match '\|\s*(?:Error|Critical Warning)\s*\|'){throw 'U3 DRC signoff fa
 if ($timing -notmatch 'clk_fpga_0\s+\{[^}]+\}\s+10\.000\s+100\.000'){throw 'Expected 100 MHz FCLK0'}
 $bit=Join-Path $Route 'navigator_u3_btt17_diagnostic.bit'
 $xsa=Join-Path $Route 'navigator_u3_btt17_diagnostic.xsa'
-$inputs=Get-Item $bit,$xsa,$Module,$Vectors,$Overlay
+$inputs=Get-Item $bit,$xsa,$Module,$Vectors,$Overlay,$RestoreOverlay
 if(Test-Path $Output){throw 'Expected a fresh package output directory'}
 New-Item $Output -ItemType Directory | Out-Null
 $out=(Resolve-Path $Output).Path
@@ -46,8 +47,10 @@ try {
 Copy-Item -LiteralPath $Module -Destination "$out/asr_u3_btt17_diag_test.ko"
 Copy-Item -LiteralPath $Vectors -Destination "$out/u3_btt17_group_v1.bin"
 Copy-Item -LiteralPath $Overlay -Destination "$out/panel-u3.dtbo"
+Copy-Item -LiteralPath $RestoreOverlay -Destination "$out/t5-50mhz.dtbo"
+Copy-Item -LiteralPath "$PSScriptRoot/check_navigator_fclk0.sh" -Destination "$out/check_navigator_fclk0.sh"
 Copy-Item -LiteralPath "$root/tests/dma/board/run_u3_btt17_diag.sh" -Destination "$out/run_u3_btt17_diag.sh"
-$names=@('fpga.bin','asr_u3_btt17_diag_test.ko','u3_btt17_group_v1.bin','panel-u3.dtbo','run_u3_btt17_diag.sh')
+$names=@('fpga.bin','asr_u3_btt17_diag_test.ko','u3_btt17_group_v1.bin','panel-u3.dtbo','t5-50mhz.dtbo','check_navigator_fclk0.sh','run_u3_btt17_diag.sh')
 $manifest=$names | ForEach-Object {"$((Get-FileHash "$out/$_").Hash.ToLowerInvariant())  $_"}
 [IO.File]::WriteAllText("$out/SHA256SUMS",($manifest -join "`n")+"`n",[Text.UTF8Encoding]::new($false))
 Get-FileHash $inputs.FullName | Select-Object Path,Hash | ConvertTo-Json | Set-Content "$out/host-input-hashes.json" -Encoding utf8NoBOM

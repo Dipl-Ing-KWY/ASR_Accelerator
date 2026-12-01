@@ -1,0 +1,7 @@
+fpga.bin: OK
+asr_u3_btt17_diag_test.ko: OK
+u3_btt17_group_v1.bin: OK
+panel-u3.dtbo: OK
+t5-50mhz.dtbo: OK
+check_navigator_fclk0.sh: OK
+run_u3_btt17_diag.sh: OK
