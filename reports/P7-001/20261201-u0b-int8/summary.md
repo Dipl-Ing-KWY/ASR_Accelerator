@@ -30,3 +30,12 @@ Vivado 2025.2 联合 RTL steady/stress 各 48 work，通过独立数据文件的
 两个窗口均 73,728 MAC vector fire 和 commit、18,874,368 有效 lane MAC。独立通道计数含 TX/RX/MAC 的 fire、背压与等待，具体见 raw/cycles.json。装载和排空可能同时发生，该表优先把这类周期归入排空。USB 串口为空且 Vivado 报 JTAG 目标 0，实板带宽、硬件快照及事件归因保持 BLOCKED。
 
 复跑沿用 T5 的 prepare_t5_xsim.py，build/u0a-int8-oracle 与原 T5 生成包，额外编译 raw/u0_t5_monitor.sv。用 raw/joint-fixture.json 的源清单执行 xvlog -sv、xelab tb_t5_projection_m6 -s u0b_t5 -timescale 1ns/1ps，然后 xsim --runall 传入生成的 packet=packet.hex、gold=golden.hex、schedule=schedule.txt，背压重复时追加 STRESS。连接 XSim 的首次监控尝试在 TX 字节采样断言失败，最终采用 T5 固定帧逐 beat 的 0xff 检查和 8 B 累计，并在全新仿真目录消除 bind 缓存。复算执行 python raw/check_t5_cycles.py ../20261201-u0a-int8/raw/ledger.json raw/steady.log raw/stress.log。
+
+
+## Navigator 实板复查
+
+用户确认上电后，JTAG 读到 XC7Z020 与 ARM DAP，COM6 返回 ARMv7l Linux 6.12.40。此前空串口及零目标保留为历史记录。T5 板端诊断的双投影完整 M6 共 310,082 拍，流式 30 次 Decode 累计 6,410,969 拍，48 work/Decode 对应三路物理 IRQ 各 1,440 次。相同输入和两线程条件下，原图 CPU 无 trace 开始至 final 为 28.093 s，T5 为 29.165 s。
+
+ARM32 优化 ORT 单节点真实测试每点 100 个稳态样本。OUT p50/p95 为 5.808/5.921 ms，FFN3 为 1.542/1.591 ms，INT32 与冻结 Golden 逐项一致。优化图、原始纳秒值、IRQ 和流式结果保存在隔离 U6 worktree 的 reports/P4-003/20261201-u6-int8/raw/u6-int8-live-01.tgz，归档 SHA-256 0d75a3a97824223a5ea6f561194c5ab1ee5f877ca17751369251208f985cfb34。本报告 raw 保存测量程序、构建命令、串口和 JTAG 复查。
+
+真实 HP0 MM2S/S2MM 不同 BTT 与音频和 CPU 并发的完整矩阵、CPU_CUSTOM 完整改图流式、多语料重复仍待测。

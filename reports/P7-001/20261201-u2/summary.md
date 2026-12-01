@@ -62,3 +62,8 @@ Earlier diagnostic attempt `arm-build-r4-failed-crlf-argument.log` compiled and 
 - 修正后 P5-001a 的真实 ORT 变量 B 与 INT64 参照通过，原失效快照的日志保留。
 - 独立 06db T5 双投影原始和交替 A/Za 包、独占、异常后重试通过。
 - 独立报告见 ../20261201-u2-validation-final/summary.md。ARM32 r9 T5 和 r10 通用 adapter 均构建通过，候选物料见 final-arm-identities.json。r9 用于本轮板级 U2 单因素资格测试。
+
+
+## Navigator 单因素结果
+
+锁定 ARM32 r9，与 T5 驱动和同一物理镜像配对。30 次 Decode、31 条流式事件、305,835 样本全部与原图 CPU 相同，三路物理 IRQ 分别增加 1,440。58 次稳态槽命中，构包从 10.499 降至 5.964 ms/Decode，仍高于 2.10 ms 门。完整 Custom Op 从 41.778 降至 35.467 ms/Decode。此为单录音 trace-on 归因，完整净增益需要多轮无 trace 配对。原始归档见隔离 U6 worktree 的 reports/P4-003/20261201-u6-int8/raw/u6-int8-live-01.tgz，SHA-256 0d75a3a97824223a5ea6f561194c5ab1ee5f877ca17751369251208f985cfb34。
