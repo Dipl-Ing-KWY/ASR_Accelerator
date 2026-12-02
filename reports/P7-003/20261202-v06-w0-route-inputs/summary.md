@@ -18,3 +18,9 @@ Use Vivado 2025.2 build 6299465 on xc7z020clg400-2. The entry checks the exact i
 - Physical programming, boot packaging, target driver/kernel/Module.symvers, IRQ/cache/lease ownership and paired BOARD/PERF remain outside this run.
 
 HOST checks passed on the archived BD, legacy DT, profile and 21-source inventory. Both legacy top preprocessor variants have identical tokens to 72ae013. Verilator lint elaborated the new W0 engine down through M8 and the register/transport RTL. Strict Icarus elaboration with the route file list resolved all non-vendor modules; unresolved leaves were navigator_ps, es8388_smoke_clock, IBUF, BUFG and xpm_fifo_async. These static checks do not validate live BD object names, catalog properties, vendor DRC or routing. Cloud has neither Vivado nor the operator's original XCI.
+
+### Windows BD audit, pending route
+
+The Windows operator reports that c874614 ran validate_bd_design and the owner/address audit. Property comparison then stopped at CONFIG.c_dummy. Across the reference CONFIG.c_* properties, only c_dummy differed (standalone 0, BD 1). Both c_s2mm_include_sf values were true. The installed AMD BD propagation Tcl copies SF into the hidden dummy and restores SF from it when widths are equal.
+
+The Windows scratch revision allows only that exact pair with SF true on both sides and compares every other reference property. It sets only slave AXIS properties and checks both command interfaces for 9 bytes without KEEP/LAST and both status interfaces for 1 byte with KEEP/LAST after propagation. The read-only status warnings cleared. AXI USER width warnings still require review. The scratch source and final route report are pending reconciliation. This evidence adds no target driver, BOARD or PERF result.
