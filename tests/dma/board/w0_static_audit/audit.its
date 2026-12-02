@@ -1,0 +1,11 @@
+/dts-v1/;
+/ {
+	description = "Navigator static W0 resource audit";
+	#address-cells = <1>;
+	images {
+		kernel { description = "Private ARM kernel"; data = /incbin/("zImage"); type = "kernel"; arch = "arm"; os = "linux"; compression = "none"; load = <0x200000>; entry = <0x200000>; hash-1 { algo = "sha256"; }; };
+		fdt { description = "Disabled W0"; data = /incbin/("audit.dtb"); type = "flat_dt"; arch = "arm"; compression = "none"; hash-1 { algo = "sha256"; }; };
+		ramdisk { description = "Boot-selected Navigator ramdisk"; data = /incbin/("ramdisk"); type = "ramdisk"; arch = "arm"; os = "linux"; compression = "none"; hash-1 { algo = "sha256"; }; };
+	};
+	configurations { default = "audit"; audit { kernel = "kernel"; fdt = "fdt"; ramdisk = "ramdisk"; }; };
+};
