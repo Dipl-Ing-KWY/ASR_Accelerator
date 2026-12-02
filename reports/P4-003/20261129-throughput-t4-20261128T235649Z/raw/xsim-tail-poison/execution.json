@@ -1,0 +1,84 @@
+{
+  "task": "T4 compact W4 work replay",
+  "source_commit": "3ec42de77e9e57e189b6ece640a255243bce9185",
+  "w4_compact": true,
+  "stress": false,
+  "fixture_mode": "synthetic K[1, 63, 64, 65] N31 M5, extrema and odd tail; poison_padding=True",
+  "work_count": 4,
+  "fixture_sha256": {
+    "input": "5ac0154171ae112679e74d5bbb983e8389c402ac433d29d8523b1256a7b93fc7",
+    "golden": "8951491d2d7bed6009382d3082fce97266b096d65c0d5dc55e4c70251f4aeb26",
+    "ledger": "8473e4afcef1ec01aa7837203b2499c57899788d52b71f45093e612b1d3782e7",
+    "constants": "b23a424e2861aac87b710469a9baaac994e87377374b1eda1dc45ef697462b2f"
+  },
+  "source_sha256": {
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\build\\t4-product-final\\generated\\p1006_reference_constants.sv": "b23a424e2861aac87b710469a9baaac994e87377374b1eda1dc45ef697462b2f",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\tile_ram.sv": "f4f7e872e52124438a3609623d7211f0f896c649b30dbe0738aba0fc078838f5",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\operand_reader.sv": "974a6ff9fa4d6bda37d6d4c8c4ff1c63debdfc9f77b64f1a0850176e39538539",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed.sv": "481f547d3a0989180f4f1781539b769d517294e19a7d450b9f15a8206d158a91",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv": "44b692c0143978014fedf648b385a496bc15cda602cf6ffeec9f9c4980fb70c8",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\result_store.sv": "3bf6f9242b5b44805d09de517da7b125601105f8824d72424247678315a1eee4",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\axis_tx_packer.sv": "55f316716e0f9a0469adadb23017bb15a009915bfdbe5cf783780c3a4f564aa0",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_work.sv": "fadae909e9f3f08d8fac44766655023d4c50a15c7da4024e8ad76ebe068aae16",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\compute_engine_top.sv": "29f9c6653092decb1af16d7ae3d1d3eb71340f3195951c132ff78aa68b9be672",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv": "9e35b5309c831dddacfe4a0b22a1c4a4a566b1035d05fdc839fba60fccd0b521",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\tb\\dataflow\\tb_t4_compact_work_replay.sv": "eec15f5edaf5d2ed7dcd3f20f3e383c1e0ca71f4a21c836c4b3fd145c3e3d485"
+  },
+  "runner_sha256": "1c21f0232c91ba74131a81bc2d63daa13f90ac2d509db297d88e4e2f21436ebb",
+  "commands": [
+    {
+      "argv": [
+        "xvlog",
+        "-sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\build\\t4-product-final\\generated\\p1006_reference_constants.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\tile_ram.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\operand_reader.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\result_store.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\axis_tx_packer.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_work.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\tb\\dataflow\\tb_t4_compact_work_replay.sv"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\xsim-tail-poison",
+      "exit_code": 0,
+      "cmdline": "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.bat -sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\build\\t4-product-final\\generated\\p1006_reference_constants.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\tile_ram.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\operand_reader.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\result_store.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\axis_tx_packer.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_work.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\compute_engine_top.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\systolic_array.sv D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\tb\\dataflow\\tb_t4_compact_work_replay.sv",
+      "log": "xvlog.log"
+    },
+    {
+      "argv": [
+        "xelab",
+        "tb_t4_compact_work_replay",
+        "-s",
+        "t4_replay",
+        "-timescale",
+        "1ns/1ps"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\xsim-tail-poison",
+      "exit_code": 0,
+      "cmdline": "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.bat tb_t4_compact_work_replay -s t4_replay -timescale 1ns/1ps",
+      "log": "xelab.log"
+    },
+    {
+      "argv": [
+        "xsim",
+        "t4_replay",
+        "-runall",
+        "--testplusarg",
+        "packet=D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\xsim-tail-poison\\packet.hex",
+        "--testplusarg",
+        "gold=D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\xsim-tail-poison\\golden.hex",
+        "--testplusarg",
+        "schedule=D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\xsim-tail-poison\\works.txt"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\xsim-tail-poison",
+      "exit_code": 0,
+      "cmdline": "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.bat t4_replay -runall --testplusarg \"packet=packet.hex\" --testplusarg \"gold=golden.hex\" --testplusarg \"schedule=works.txt\" --testplusarg \"work_count=4\"",
+      "log": "simulation.stdout.log"
+    }
+  ]
+}

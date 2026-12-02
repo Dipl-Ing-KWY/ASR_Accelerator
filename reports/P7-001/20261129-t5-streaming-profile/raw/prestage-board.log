@@ -1,0 +1,8 @@
+asr-t3: OK
+mic-live-stream: OK
+exec-t3.ko: OK
+model.delta: OK
+apply-model-delta: OK
+/run/media/mmcblk0p1/p1-003-smoke/model.int8.onnx: OK
+82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6  model.offline.onnx
+638c4e0da29fdb68b4acf4a89cf2fcb8cf6f823d9e0b567c33bedec103793607  microphone.pcm32le

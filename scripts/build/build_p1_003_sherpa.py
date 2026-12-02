@@ -117,7 +117,7 @@ def build(args, run, record):
     sources = [Path(__file__).resolve()]
     if args.fixed_ort:
         sources.extend((FIXED_PATCH, FIXED_CMAKE, FIXED_TABLES, FIXED_BUNDLE / "manifest.json"))
-        for rel in ("ps/include/asr_fixed_projection_backend.h", "ps/include/audio_types.h",
+        for rel in ("ps/include/asr_fixed_projection_backend.h", "ps/include/asr_warm_ipc.h", "ps/include/audio_types.h",
                     "ps/pl_hal/job_planner.h", "ps/pl_hal/job_planner.cc",
                     "ps/pl_hal/host_projection_backend.h", "ps/pl_hal/host_projection_backend.cc",
                     "ps/ort_custom_op/fixed_projection_op.h", "ps/ort_custom_op/fixed_projection_op.cc",

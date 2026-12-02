@@ -1,0 +1,5 @@
+PASS STOP_DRAIN target=300 sent_prefix=2 tail_start=259 tail_consumed=41 fifo_writes_after_stop=0 status=ea000002
+PASS RETRY frames=4 status=ec000004
+PASS MALFORMED_TAIL fault=1 stopped_muted=0 drained=0 count=0
+PASS: navigator_audio_tx prefill/TLAST/serial/stop-discard/frozen-prefix/mute-gate/retry/malformed-tail
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_navigator_audio_tx.sv:403: $finish called at 29670000 (1ps)

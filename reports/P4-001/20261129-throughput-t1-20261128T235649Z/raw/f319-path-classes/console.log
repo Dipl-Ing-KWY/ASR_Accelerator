@@ -1,0 +1,100 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:30:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp: port 9999 busy, exiting (not sliding to another port)
+source {D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t1\reports\P4-005\20261125-projection-core-ooc\raw\native-env.tcl}
+# set ::env(RDI_LIBDIR) [file normalize D:/vivado/2025.2/Vivado/lib/win64.o]
+# set_param general.maxThreads 1
+# set rtl_flow [lindex $argv 0]
+# set argv [lrange $argv 1 end]
+# set argc [llength $argv]
+# source $rtl_flow
+## lassign $argv checkpoint raw
+## open_checkpoint $checkpoint
+Command: open_checkpoint {D:\Github_Project\ASR_Accelerator\build\pl\20261128-m8-clock205-lut\m8_routed.dcp}
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.056 . Memory (MB): peak = 356.484 ; gain = 3.859
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.618 . Memory (MB): peak = 983.043 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 9106 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'compute_engine_top' is not ideal for floorplanning, since the cellview 'm8_w4_broadcast_array' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.225 . Memory (MB): peak = 1122.965 ; gain = 16.660
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.098 . Memory (MB): peak = 1752.867 ; gain = 0.809
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1756.625 ; gain = 3.758
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1756.719 ; gain = 0.000
+Read placeStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1785.906 ; gain = 29.188
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1785.906 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.693 . Memory (MB): peak = 1805.312 ; gain = 19.406
+Read Physdb Files: Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1805.312 ; gain = 53.254
+Restored from archive | CPU: 3.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1805.312 ; gain = 53.254
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.014 . Memory (MB): peak = 1843.816 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:45 ; elapsed = 00:00:48 . Memory (MB): peak = 1847.871 ; gain = 1505.398
+## proc paths {raw title from to} {
+##     set fd [open [file join $raw class_counts.txt] a]
+##     puts $fd "$title: from=[llength $from], to=[llength $to]"
+##     close $fd
+##     if {[llength $from] && [llength $to]} {
+##         report_timing -delay_type max -max_paths 3 -from $from -to $to -file [file join $raw "${title}.rpt"]
+##     }
+## }
+## set ctrl [get_cells -hier -quiet -filter {IS_SEQUENTIAL && (NAME =~ *slice_q_reg* || NAME =~ *accepted_count_reg* || NAME =~ *tile_req_tag* || NAME =~ *tag_q_reg* || NAME =~ *col_mask_reg* || NAME =~ *row_mask_reg*)}]
+## set ces [get_pins -hier -quiet -filter {(NAME =~ *acc_reg*/CE || NAME =~ *acc_reg*/R)}]
+## set dsp [get_cells -hier -quiet -filter {REF_NAME == DSP48E1}]
+## set a_b_ports [get_ports -quiet {mac_a* mac_b*}]
+## set contribution [get_cells -hier -quiet -filter {IS_SEQUENTIAL && NAME =~ *contribution*reg*}]
+## set acc [get_cells -hier -quiet -filter {IS_SEQUENTIAL && NAME =~ *acc_reg*}]
+## set acc_d [get_pins -hier -quiet -filter {NAME =~ *acc_reg*/D}]
+## set mux_sel [get_cells -hier -quiet -filter {IS_SEQUENTIAL && (NAME =~ row_q_reg* || NAME =~ col_q_reg*)}]
+## set result_value [get_ports -quiet result_value*]
+## paths $raw ctrl_to_ce_r $ctrl $ces
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk_compute" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 3 -nworst 1 -delay_type max -sort_by slack.
+report_timing: Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 1908.227 ; gain = 60.074
+## paths $raw axis_operand_to_dsp $a_b_ports $dsp
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 3 -nworst 1 -delay_type max -sort_by slack.
+## paths $raw dsp_to_contribution $dsp $contribution
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 3 -nworst 1 -delay_type max -sort_by slack.
+## paths $raw contribution_to_acc $contribution $acc_d
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 3 -nworst 1 -delay_type max -sort_by slack.
+## paths $raw feedback $acc $acc_d
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 3 -nworst 1 -delay_type max -sort_by slack.
+## paths $raw result_mux_select $mux_sel $result_value
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 3 -nworst 1 -delay_type max -sort_by slack.
+## paths $raw result_mux_data $acc $result_value
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 3 -nworst 1 -delay_type max -sort_by slack.
+## puts {PASS: PATH_CLASSES_REPORTED}
+PASS: PATH_CLASSES_REPORTED
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 01:31:36 2026...

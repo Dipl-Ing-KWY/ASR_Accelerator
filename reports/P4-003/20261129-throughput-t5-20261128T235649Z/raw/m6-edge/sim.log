@@ -1,0 +1,18 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 02:00:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/t5_m6/xsim_script.tcl
+# xsim {t5_m6} -testplusarg packet=packet.hex -testplusarg gold=golden.hex -testplusarg schedule=schedule.txt -testplusarg EDGE_ONLY -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS T5_EDGE cold HIT, wrong Za counts PARAM only, same-low fresh generation rebuild
+$finish called at time : 268850 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/pl/tb/integration/tb_t5_projection_m6.sv" Line 195
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 224.074 ; gain = 0.000
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 02:00:28 2026...

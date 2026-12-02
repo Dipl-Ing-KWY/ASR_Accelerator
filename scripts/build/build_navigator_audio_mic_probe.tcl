@@ -1,8 +1,10 @@
 # Build the real ES8388 ADC -> finite capture -> independent Audio SG path.
 # Optional final argument enables the fixed real projection core for a joint board probe.
-if {$argc ni {6 7 8}} {
-    error {usage: <new-dir> <validated-joint-bd> <m6-package.sv> <m6-board.tcl> <audio-package.sv> <audio-board.tcl> ?JOINT_PROBE ?projection-constants.sv??}
+if {$argc ni {6 7 8 9}} {
+    error {usage: <new-dir> <validated-joint-bd> <m6-package.sv> <m6-board.tcl> <audio-package.sv> <audio-board.tcl> ?JOINT_PROBE ?projection-constants.sv ?PLAYBACK???}
 }
+set playback [expr {$argc == 9}]
+if {$playback && [lindex $argv 8] ne {PLAYBACK}} { error {expected PLAYBACK mode} }
 set hybrid 0
 if {$argc >= 7} {
     if {[lindex $argv 6] ne {JOINT_PROBE}} { error {optional mode must be JOINT_PROBE} }
@@ -31,7 +33,7 @@ if {$audio_dma_base != 0x40410000 || $audio_gpio_base != 0x43c20000 ||
 set root [file normalize [file join [file dirname [info script]] ../..]]
 if {$hybrid} {
     set projection_package [file join $root model prepared 20261123-navigator-8x8-reference reference_constants.sv]
-    if {$argc == 8} { set projection_package [file normalize [lindex $argv 7]] }
+    if {$argc >= 8} { set projection_package [file normalize [lindex $argv 7]] }
     if {$projection_btt_bits ni {16 17} || ![file isfile $projection_package]} {
         error {missing or unsupported projection profile}
     }
@@ -81,6 +83,11 @@ foreach name {audio_cdc_fifo.sv audio_finite_capture.sv es8388_capture_init.sv i
     add_files -norecurse [file join $rtl audio $name]
 }
 add_files -fileset constrs_1 [file join $root pl constraints navigator_audio_mic.xdc]
+if {$playback} {
+    add_files -norecurse [file join $rtl audio i2s_tx_serializer.sv]
+    add_files -norecurse [file join $rtl audio navigator_audio_tx.sv]
+    add_files -fileset constrs_1 [file join $root pl constraints navigator_audio_tx.xdc]
+}
 
 create_ip -name clk_wiz -vendor xilinx.com -library ip -module_name es8388_smoke_clock
 set_property -dict [list \
@@ -150,6 +157,47 @@ connect_bd_net [get_bd_pins accel_reset/peripheral_aresetn] [get_bd_pins {contro
 connect_bd_net [get_bd_pins audio_reset/peripheral_reset] $audio_rst
 assign_bd_address -offset $audio_dma_base -range $audio_window_bytes -target_address_space [get_bd_addr_spaces ps7/Data] [get_bd_addr_segs audio_dma/S_AXI_LITE/Reg]
 assign_bd_address -offset $audio_gpio_base -range $audio_window_bytes -target_address_space [get_bd_addr_spaces ps7/Data] [get_bd_addr_segs audio_gpio/S_AXI/Reg]
+if {$playback} {
+    set_property CONFIG.NUM_MI 7 [get_bd_cells control_axi]
+    set_property CONFIG.NUM_SI 4 $data
+    set_property CONFIG.NUM_PORTS 5 [get_bd_cells accel_irq]
+    set tx [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma:7.1 tx_dma]
+    set_property -dict {
+        CONFIG.c_include_sg 1 CONFIG.c_micro_dma 0 CONFIG.c_include_mm2s 1 CONFIG.c_include_s2mm 0
+        CONFIG.c_include_mm2s_dre 0 CONFIG.c_addr_width 32 CONFIG.c_sg_length_width 23
+        CONFIG.c_sg_include_stscntrl_strm 0 CONFIG.c_m_axi_mm2s_data_width 64 CONFIG.c_m_axis_mm2s_tdata_width 32
+    } $tx
+    set tx_gpio [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 tx_gpio]
+    set_property -dict {CONFIG.C_IS_DUAL 1 CONFIG.C_GPIO_WIDTH 32 CONFIG.C_ALL_OUTPUTS 1
+        CONFIG.C_DOUT_DEFAULT 0x00000000 CONFIG.C_GPIO2_WIDTH 32 CONFIG.C_ALL_INPUTS_2 1
+        CONFIG.C_TRI_DEFAULT_2 0xFFFFFFFF CONFIG.C_INTERRUPT_PRESENT 0} $tx_gpio
+    set tx_axis [create_bd_intf_port -mode Master -vlnv xilinx.com:interface:axis_rtl:1.0 PLAYBACK_AXIS]
+    set_property CONFIG.ASSOCIATED_BUSIF {AUDIO_AXIS:PLAYBACK_AXIS} $audio_clk
+    create_bd_port -dir O -from 31 -to 0 tx_gpio_control
+    create_bd_port -dir I -from 31 -to 0 tx_gpio_status
+    connect_bd_net [get_bd_pins tx_gpio/gpio_io_o] [get_bd_ports tx_gpio_control]
+    connect_bd_net [get_bd_ports tx_gpio_status] [get_bd_pins tx_gpio/gpio2_io_i]
+    connect_bd_intf_net [get_bd_intf_pins control_axi/M05_AXI] [get_bd_intf_pins tx_dma/S_AXI_LITE]
+    connect_bd_intf_net [get_bd_intf_pins control_axi/M06_AXI] [get_bd_intf_pins tx_gpio/S_AXI]
+    connect_bd_intf_net [get_bd_intf_pins tx_dma/M_AXIS_MM2S] $tx_axis
+    connect_bd_intf_net [get_bd_intf_pins tx_dma/M_AXI_SG] [get_bd_intf_pins audio_data_axi/S02_AXI]
+    connect_bd_intf_net [get_bd_intf_pins tx_dma/M_AXI_MM2S] [get_bd_intf_pins audio_data_axi/S03_AXI]
+    connect_bd_net [get_bd_pins tx_dma/mm2s_introut] [get_bd_pins accel_irq/In4]
+    connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins {
+        control_axi/M05_ACLK control_axi/M06_ACLK tx_gpio/s_axi_aclk
+        tx_dma/s_axi_lite_aclk tx_dma/m_axi_sg_aclk tx_dma/m_axi_mm2s_aclk
+        audio_data_axi/S02_ACLK audio_data_axi/S03_ACLK
+    }]
+    connect_bd_net [get_bd_pins audio_reset/peripheral_aresetn] [get_bd_pins {
+        audio_data_axi/S02_ARESETN audio_data_axi/S03_ARESETN tx_dma/axi_resetn tx_gpio/s_axi_aresetn
+    }]
+    connect_bd_net [get_bd_pins accel_reset/peripheral_aresetn] [get_bd_pins {
+        control_axi/M05_ARESETN control_axi/M06_ARESETN
+    }]
+    set ps_space [get_bd_addr_spaces ps7/Data]
+    assign_bd_address -offset 0x40420000 -range 0x10000 -target_address_space $ps_space [get_bd_addr_segs tx_dma/S_AXI_LITE/Reg]
+    assign_bd_address -offset 0x43c30000 -range 0x10000 -target_address_space $ps_space [get_bd_addr_segs tx_gpio/S_AXI/Reg]
+}
 assign_bd_address
 validate_bd_design
 foreach property {CONFIG.c_sg_include_stscntrl_strm CONFIG.c_sg_use_stsapp_length} {
@@ -171,10 +219,25 @@ update_compile_order -fileset sources_1
 report_compile_order -file [file join $out compile_order.txt]
 set params [list "AXIL_BASE_ADDR=32'h[format %08x $m6_base]" "FIXTURE_ID=32'h4d49434d" "PROJECTION_REPLAY=$hybrid"]
 if {$hybrid} { lappend params "M6_FIXTURE_ID=32'h[format %08x $fixture_id]" }
-synth_design -top navigator_audio_mic_top -part $part -generic $params
+set synth_args {}
+if {$playback} { lappend synth_args -verilog_define NAVIGATOR_PLAYBACK }
+synth_design -top navigator_audio_mic_top -part $part -generic $params {*}$synth_args
+if {$playback} {
+    read_xdc -unmanaged [file join $root pl/constraints/navigator_audio_tx_cdc.xdc]
+    write_checkpoint -force [file join $out playback_synth.dcp]
+}
 opt_design
 place_design
 route_design
+if {$playback} {
+    set worst [get_timing_paths -max_paths 1 -delay_type max]
+    if {[llength $worst] && [get_property SLACK $worst] < 0.0} {
+        phys_opt_design -directive Explore
+    }
+    write_checkpoint -force [file join $out playback_routed.dcp]
+    report_cdc -details -file [file join $out playback_cdc.rpt]
+    report_bus_skew -file [file join $out playback_bus_skew.rpt]
+}
 report_timing_summary -report_unconstrained -file [file join $out implemented_timing.rpt]
 report_utilization -hierarchical -file [file join $out implemented_utilization.rpt]
 report_route_status -file [file join $out route_status.rpt]
@@ -185,4 +248,8 @@ if {![llength $setup] || ![llength $hold] || [get_property SLACK $setup] < 0.0 |
 }
 set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
 write_bitstream [file join $out navigator_audio_mic_probe.bit]
+if {$playback} {
+    # The bitstream is generated directly above, outside the project implementation run.
+    write_hw_platform -fixed -force -file [file join $out navigator_audio_playback.xsa]
+}
 puts {PASS: NAVIGATOR_AUDIO_MIC_PROBE_IMPLEMENTED}

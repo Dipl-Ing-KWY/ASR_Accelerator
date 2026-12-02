@@ -1,0 +1,27 @@
+{
+  "deployable": false,
+  "board_status": "NOT_RUN",
+  "baseline_image_sha256": "04aed241621cb9c13f2697ad2a67845859efc59c13c6f109815f77810dc6c712",
+  "candidate_source": "f6a95ba7fa6172e9631dd98e2ebac0f52ba08540",
+  "candidate_timing_ns": {
+    "Setup": 0.077,
+    "Hold": 0.02,
+    "PW": 3.87
+  },
+  "candidate_bit_sha256": "057f703c6f66ff3b85316e8a3f35fff3f1a46953a4f96aabf17fd9dd31006bda",
+  "candidate_userid": "0xF6051000",
+  "arm_build": {
+    "driver_sha256": "D964ECF23602F46A81345FA9DF3827DBBFC2FD8ED9CB4B89A08E136A30768719",
+    "archive_sha256": "241298AC69FBDD5F670E91D29AEFAD39DB003EEA854D8FBFCA1DD94FA7D28EAA",
+    "guest": "/home/ubuntu/t5-panel-board.bcv6irVC",
+    "source": "55215f152fe5a7d25944941eaf9710a04c82841e"
+  },
+  "files": {
+    "asr_projection_full_replay.ko": "6ab8ee26fded3bc54d8d6b6a3966d3df70689a829f497fe9cb08a63271285e6a",
+    "navigator_t5_projection_full_replay_v1.bin": "2176c2434c8b14e48d34334aa19058d78ab954b8b1eb485df8c78f05862abc26",
+    "panel16.bin": "64e28eedb0e558ae66a6d48c5a9778e83fdabec1742011e46df351415519988e",
+    "panel16.dtbo": "9845402913d659962934ddd46b1f5dcb0c88288997f048c6d540e42c17b50c3e",
+    "run_p6_002_full_projection.sh": "bb11a93ff0b4163cfad380fd6d02a172f252af67cc7f1789646af26533da4848",
+    "run_t5_navigator_board_pair.sh": "614f5bfbe47907f63f3e1ba2e1b22cea804d325198a99fd08101e386bc656581"
+  }
+}

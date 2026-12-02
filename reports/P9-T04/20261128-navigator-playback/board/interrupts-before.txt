@@ -1,0 +1,30 @@
+           CPU0       CPU1       
+ 24:          0          0 GIC-0  27 Edge      gt
+ 25:      14369      41919 GIC-0  29 Edge      twd
+ 26:      24803          0 GIC-0  59 Level     xuartps
+ 28:          0          0 GIC-0  45 Level     f8003000.dma-controller
+ 29:          0          0 GIC-0  46 Level     f8003000.dma-controller
+ 30:          0          0 GIC-0  47 Level     f8003000.dma-controller
+ 31:          0          0 GIC-0  48 Level     f8003000.dma-controller
+ 32:          0          0 GIC-0  49 Level     f8003000.dma-controller
+ 33:          0          0 GIC-0  72 Level     f8003000.dma-controller
+ 34:          0          0 GIC-0  73 Level     f8003000.dma-controller
+ 35:          0          0 GIC-0  74 Level     f8003000.dma-controller
+ 36:          0          0 GIC-0  75 Level     f8003000.dma-controller
+ 37:          0          0 GIC-0  41 Edge      f8005000.watchdog
+ 38:        487          0 GIC-0  56 Level     mmc0
+ 39:          0          0 GIC-0  43 Level     ttc_clockevent
+ 40:         25          0 GIC-0  39 Level     f8007100.adc
+ 41:          0          0 GIC-0  37 Level     arm-pmu
+ 42:          0          0 GIC-0  38 Level     arm-pmu
+ 43:          4          0 GIC-0  40 Level     f8007000.devcfg
+ 44:          0          0 GIC-0  64 Level     xilinx-dma-controller
+ 45:          0          0 GIC-0  65 Level     xilinx-dma-controller
+IPI0:          0          0  CPU wakeup interrupts
+IPI1:          0          0  Timer broadcast interrupts
+IPI2:        270        275  Rescheduling interrupts
+IPI3:       9140      25417  Function call interrupts
+IPI4:          0          0  CPU stop interrupts
+IPI5:          0          0  IRQ work interrupts
+IPI6:          0          0  completion interrupts
+Err:          0

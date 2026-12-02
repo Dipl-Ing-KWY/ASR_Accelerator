@@ -1,0 +1,6 @@
+$ vvp "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5\build\tests\t5-m7-cache-edges/tb_t5_panel_cache_edges.vvp"
+PASS EDGE cold_hit_reject tag=51000004 axis_delta=0
+PASS EDGE wrong_tag_retire_keeps_pending
+FATAL: pl/tb/dataflow/tb_t5_panel_cache_edges.sv:238: ABORT-like idle invalidation did not clear pending ownership
+       Time: 52130000  Scope: tb_t5_panel_cache_edges
+SIM_EXIT=1

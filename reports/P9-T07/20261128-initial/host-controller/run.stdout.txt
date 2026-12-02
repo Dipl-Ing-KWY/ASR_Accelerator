@@ -1,0 +1,1 @@
+PASS M9.V01 synthetic half-duplex control

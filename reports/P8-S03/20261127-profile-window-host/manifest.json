@@ -1,0 +1,26 @@
+{
+  "task": "P8-S03",
+  "base_commit": "5a9c3a4316a4ad0080b39aac9a313c0c17b35d50",
+  "counts": {
+    "host_tests_passed": 22,
+    "pty_and_gui_tests_passed": 10
+  },
+  "target_uart_and_real_mic": "NOT_RUN",
+  "input_sha256": {
+    "docs/spec/09A_PS_SERIAL_PROTOTYPE.md": "cc2166812fd70c8eeabb92d5b64ac2f0713fdf19c018c90f6addba7f607e30e5",
+    "docs/verification/SERIAL_PROTOTYPE.md": "4a4b5666fec7014a508799525116abda90e71d14eaf6d1f350d49c29dd350e74",
+    "scripts/host/profile_window.py": "5c478b33e28256fa289f78d45cd30ba974ecb0cc92e2e883ccffdcc23fb8208b",
+    "scripts/host/serial_profile.py": "0077409a97896f4560be1236d7282b2a1fcda01ce9de1daf5b53f4741f65f93d",
+    "scripts/host/serial_control.py": "3983922de8f19f5eecf8892ad993c34a902c3d785e3534c0f3a638e60188b876",
+    "scripts/host/serial_gui.py": "875c5e05b12284fb93b6739fbd70360aba0d3e29349830b92b9131215b3c3fd8",
+    "tests/ps_only/serial_app/test_profile_report.py": "e80c1bf1381556ac2354c53056b09cea73248fe2b6a1612b791ab6a9e44c1d93",
+    "tests/end_to_end/serial_app/test_control_gui.py": "007982a969ac07c462cc17553e1bc0c9992eeafbb7522a7b8857deeaa4bc4091",
+    "reports/P1-004/20261122-navigator-b1/baseline/intra1.jsonl": "64f7f32c464368c21ebb361329d22e72edbb22c0d29baef12b326cec8f6795c4",
+    "reports/P1-004/20261122-navigator-b1/profile/ort-intra1_2018-03-09_13-29-26.json": "9b3c6e078420b0228236c794baab7bd24e40afa750f7c26c5e2b6fdf76511385"
+  },
+  "mock_binary_sha256": "43fc1ba24cd9bbcd547ec3756b432ffbfc12621c68d9dfe87ae93b3ef48df98d",
+  "log_sha256": {
+    "host-final.log": "4a53aa9e834c6e45c951d0c7381c5e5f8d819bd3934d789d09b7f733fa8c45c7",
+    "pty-gui-final.log": "5043a89a08de011e9980d28be5284272897b693a111a10009384872ebf8613f3"
+  }
+}

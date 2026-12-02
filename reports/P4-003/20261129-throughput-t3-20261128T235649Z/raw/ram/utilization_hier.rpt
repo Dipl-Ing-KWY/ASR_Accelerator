@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 01:21:37 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/reports/P4-003/20261129-throughput-t3-20261128T235649Z/raw/ram/utilization_hier.rpt
+| Design       : m7_projection_feed_overlap
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+|            Instance            |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+| m7_projection_feed_overlap     |               (top) |       1701 |        821 |     880 |    0 | 1298 |      2 |      0 |          0 |
+|   (m7_projection_feed_overlap) |               (top) |        127 |        127 |       0 |    0 |  240 |      0 |      0 |          0 |
+|   reader                       |      operand_reader |        289 |        113 |     176 |    0 |   34 |      0 |      0 |          0 |
+|   storage                      | m7_overlap_tile_ram |       1285 |        581 |     704 |    0 | 1024 |      2 |      0 |          0 |
++--------------------------------+---------------------+------------+------------+---------+------+------+--------+--------+------------+
+
+

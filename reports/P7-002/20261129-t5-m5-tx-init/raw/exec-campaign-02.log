@@ -1,0 +1,340 @@
+README.txt: OK
+array16.dtbo: OK
+asr-navigator-joint-probe.bin: OK
+asr_projection_full_replay.ko: OK
+check_p6_002_full_projection.py: OK
+check_t3_navigator_board_pair.py: OK
+joint.dtbo: OK
+mic.dtbo: OK
+navigator_16x16_projection_full_replay_v1.bin: OK
+overlap16.bin: OK
+reference/manifest.json: OK
+reference/p1/output_packets.bin: OK
+reference/p1/schedule.json: OK
+reference/p2/output_packets.bin: OK
+reference/p2/schedule.json: OK
+run_p6_002_full_projection.sh: OK
+run_t3_navigator_board_pair.sh: OK
+serial16.bin: OK
+manifest.json: OK
+asr_projection_full_replay.ko: OK
+navigator_t5_projection_full_replay_v1.bin: OK
+panel16.bin: OK
+panel16.dtbo: OK
+run_p6_002_full_projection.sh: OK
+run_t5_navigator_board_pair.sh: OK
+manifest.json: OK
+run-exec-pair-log-controlled.sh: OK
+t5-exec-check: OK
+baseline/asr_projection_exec.ko: OK
+candidate/asr_projection_exec.ko: OK
+fpga_manager fpga0: writing asr/asr-t5-panel16.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4208409409263 value=000003d3d8bf76ef lo=d8bf76ef hi=000003d3 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=0 block=1 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=1 block=1 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=2 block=1 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=3 block=1 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=4 block=1 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=5 block=1 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=6 block=1 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=7 block=1 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=8 block=1 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=9 block=1 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=10 block=1 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=11 block=1 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=12 block=1 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=13 block=1 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=14 block=1 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=15 block=1 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=16 block=1 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=17 block=1 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=18 block=1 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=19 block=1 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=20 block=1 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=21 block=1 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=22 block=1 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=23 block=1 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=38920 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4208409409263 projection=1 ioctl_ns=359610850 snapshot_ns=2280204 work_loop_ns=357277768 copy_and_aggregate_ns=2868876 dma_prepare_ns=516474 m6_start_tx_submit_ns=191214 wait_status_ns=4339758 full_buffer_verify_ns=13051644 work_ack_sync_ns=165516 stop_ns=2724 copyout_ns=37206 m6_elapsed_cycles=154131 irq_wait_ns=4207842 status_readback_ns=65124 callback_sync_ns=102756 ack_readback_ns=45858
+ASR_HYBRID M5 job_id=4208409409263 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4208409409264 value=000003d3d8bf76f0 lo=d8bf76f0 hi=000003d3 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=0 block=2 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=1 block=2 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=2 block=2 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=3 block=2 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=4 block=2 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=5 block=2 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=6 block=2 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=7 block=2 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=8 block=2 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=9 block=2 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=10 block=2 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=11 block=2 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=12 block=2 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=13 block=2 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=14 block=2 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=15 block=2 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=16 block=2 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=17 block=2 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=18 block=2 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=19 block=2 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=20 block=2 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=21 block=2 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=22 block=2 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=23 block=2 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=10248 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4208409409264 projection=2 ioctl_ns=339246195 snapshot_ns=452574 work_loop_ns=338742105 copy_and_aggregate_ns=835926 dma_prepare_ns=489210 m6_start_tx_submit_ns=185940 wait_status_ns=2904906 full_buffer_verify_ns=3239910 work_ack_sync_ns=152622 stop_ns=2856 copyout_ns=36582 m6_elapsed_cycles=60741 irq_wait_ns=2773428 status_readback_ns=66468 callback_sync_ns=95238 ack_readback_ns=43770
+ASR_HYBRID M5 job_id=4208409409264 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_HYBRID M5_TIMING job_id=4209393306499 projection=1 ioctl_ns=30470629 snapshot_ns=2524656 work_loop_ns=27894373 copy_and_aggregate_ns=11164554 dma_prepare_ns=468642 m6_start_tx_submit_ns=184206 wait_status_ns=3603390 full_buffer_verify_ns=12257809 work_ack_sync_ns=169560 stop_ns=2814 copyout_ns=36714 m6_elapsed_cycles=153875 irq_wait_ns=3474492 status_readback_ns=64014 callback_sync_ns=109320 ack_readback_ns=45612
+ASR_HYBRID M5 job_id=4209393306499 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_TIMING job_id=4209393306500 projection=2 ioctl_ns=6753474 snapshot_ns=447084 work_loop_ns=6262152 copy_and_aggregate_ns=634284 dma_prepare_ns=428424 m6_start_tx_submit_ns=178656 wait_status_ns=1634652 full_buffer_verify_ns=3199746 work_ack_sync_ns=146730 stop_ns=2640 copyout_ns=29268 m6_elapsed_cycles=60443 irq_wait_ns=1507416 status_readback_ns=64086 callback_sync_ns=92100 ack_readback_ns=42078
+ASR_HYBRID M5 job_id=4209393306500 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4209713415376 value=000003d4267904d0 lo=267904d0 hi=000003d4 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=0 block=1 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=1 block=1 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=2 block=1 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=3 block=1 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=4 block=1 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=5 block=1 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=6 block=1 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=7 block=1 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=8 block=1 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=9 block=1 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=10 block=1 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=11 block=1 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=12 block=1 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=13 block=1 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=14 block=1 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=15 block=1 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=16 block=1 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=17 block=1 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=18 block=1 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=19 block=1 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=20 block=1 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=21 block=1 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=22 block=1 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=23 block=1 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=38920 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4209713415376 projection=1 ioctl_ns=351951844 snapshot_ns=2176626 work_loop_ns=349722892 copy_and_aggregate_ns=2844168 dma_prepare_ns=531768 m6_start_tx_submit_ns=197508 wait_status_ns=3971905 full_buffer_verify_ns=12858672 work_ack_sync_ns=180042 stop_ns=2766 copyout_ns=37200 m6_elapsed_cycles=154436 irq_wait_ns=3837091 status_readback_ns=65394 callback_sync_ns=115140 ack_readback_ns=47292
+ASR_HYBRID M5 job_id=4209713415376 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4209713415377 value=000003d4267904d1 lo=267904d1 hi=000003d4 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=0 block=2 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=1 block=2 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=2 block=2 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=3 block=2 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=4 block=2 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=5 block=2 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=6 block=2 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=7 block=2 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=8 block=2 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=9 block=2 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=10 block=2 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=11 block=2 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=12 block=2 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=13 block=2 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=14 block=2 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=15 block=2 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=16 block=2 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=17 block=2 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=18 block=2 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=19 block=2 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=20 block=2 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=21 block=2 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=22 block=2 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=23 block=2 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=10248 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4209713415377 projection=2 ioctl_ns=339197746 snapshot_ns=451752 work_loop_ns=338697652 copy_and_aggregate_ns=833850 dma_prepare_ns=484494 m6_start_tx_submit_ns=188118 wait_status_ns=2832096 full_buffer_verify_ns=3229692 work_ack_sync_ns=161478 stop_ns=2712 copyout_ns=33288 m6_elapsed_cycles=60803 irq_wait_ns=2700942 status_readback_ns=65238 callback_sync_ns=103728 ack_readback_ns=43938
+ASR_HYBRID M5 job_id=4209713415377 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_HYBRID M5_TIMING job_id=4210693040522 projection=1 ioctl_ns=21886854 snapshot_ns=2217018 work_loop_ns=19621386 copy_and_aggregate_ns=2239986 dma_prepare_ns=460734 m6_start_tx_submit_ns=177564 wait_status_ns=4213752 full_buffer_verify_ns=12322578 work_ack_sync_ns=161112 stop_ns=2778 copyout_ns=33522 m6_elapsed_cycles=153564 irq_wait_ns=4085394 status_readback_ns=64458 callback_sync_ns=101592 ack_readback_ns=45378
+ASR_HYBRID M5 job_id=4210693040522 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_TIMING job_id=4210693040523 projection=2 ioctl_ns=7447104 snapshot_ns=561288 work_loop_ns=6844416 copy_and_aggregate_ns=640122 dma_prepare_ns=423300 m6_start_tx_submit_ns=174804 wait_status_ns=2230884 full_buffer_verify_ns=3198096 work_ack_sync_ns=138522 stop_ns=2622 copyout_ns=27858 m6_elapsed_cycles=60250 irq_wait_ns=2104656 status_readback_ns=64650 callback_sync_ns=83832 ack_readback_ns=42402
+ASR_HYBRID M5 job_id=4210693040523 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_HYBRID M5_TIMING job_id=4211013516281 projection=1 ioctl_ns=21196093 snapshot_ns=2169306 work_loop_ns=18976471 copy_and_aggregate_ns=2239980 dma_prepare_ns=465210 m6_start_tx_submit_ns=180558 wait_status_ns=3532195 full_buffer_verify_ns=12343122 work_ack_sync_ns=166770 stop_ns=2784 copyout_ns=34512 m6_elapsed_cycles=153676 irq_wait_ns=3402804 status_readback_ns=64099 callback_sync_ns=106740 ack_readback_ns=45534
+ASR_HYBRID M5 job_id=4211013516281 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_TIMING job_id=4211013516282 projection=2 ioctl_ns=6714042 snapshot_ns=455604 work_loop_ns=6215898 copy_and_aggregate_ns=633210 dma_prepare_ns=421716 m6_start_tx_submit_ns=178854 wait_status_ns=1596114 full_buffer_verify_ns=3201156 work_ack_sync_ns=145470 stop_ns=2718 copyout_ns=28146 m6_elapsed_cycles=60461 irq_wait_ns=1470252 status_readback_ns=63762 callback_sync_ns=90906 ack_readback_ns=42090
+ASR_HYBRID M5 job_id=4211013516282 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4211342635556 value=000003d48794f224 lo=8794f224 hi=000003d4 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=0 block=1 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=1 block=1 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=2 block=1 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=3 block=1 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=4 block=1 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=5 block=1 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=6 block=1 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=7 block=1 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=8 block=1 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=9 block=1 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=10 block=1 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=11 block=1 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=12 block=1 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=13 block=1 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=14 block=1 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=15 block=1 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=16 block=1 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=17 block=1 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=18 block=1 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=19 block=1 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=20 block=1 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=21 block=1 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=22 block=1 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=23 block=1 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=38920 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4211342635556 projection=1 ioctl_ns=358708449 snapshot_ns=2217312 work_loop_ns=356438175 copy_and_aggregate_ns=2824314 dma_prepare_ns=527916 m6_start_tx_submit_ns=194280 wait_status_ns=3886218 full_buffer_verify_ns=12837871 work_ack_sync_ns=183012 stop_ns=2808 copyout_ns=38328 m6_elapsed_cycles=154325 irq_wait_ns=3751350 status_readback_ns=65490 callback_sync_ns=118830 ack_readback_ns=46866
+ASR_HYBRID M5 job_id=4211342635556 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4211342635557 value=000003d48794f225 lo=8794f225 hi=000003d4 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=0 block=2 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=1 block=2 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=2 block=2 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=3 block=2 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=4 block=2 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=5 block=2 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=6 block=2 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=7 block=2 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=8 block=2 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=9 block=2 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=10 block=2 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=11 block=2 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=12 block=2 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=13 block=2 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=14 block=2 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=15 block=2 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=16 block=2 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=17 block=2 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=18 block=2 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=19 block=2 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=20 block=2 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=21 block=2 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=22 block=2 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=23 block=2 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=10248 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4211342635557 projection=2 ioctl_ns=339119541 snapshot_ns=443442 work_loop_ns=338625519 copy_and_aggregate_ns=845670 dma_prepare_ns=498000 m6_start_tx_submit_ns=190752 wait_status_ns=2726676 full_buffer_verify_ns=3244357 work_ack_sync_ns=161826 stop_ns=2772 copyout_ns=36060 m6_elapsed_cycles=60943 irq_wait_ns=2594442 status_readback_ns=65604 callback_sync_ns=103830 ack_readback_ns=44178
+ASR_HYBRID M5 job_id=4211342635557 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4212323497152 value=000003d4c20bb4c0 lo=c20bb4c0 hi=000003d4 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=0 block=1 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=1 block=1 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=2 block=1 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=3 block=1 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=4 block=1 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=5 block=1 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=6 block=1 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=7 block=1 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=8 block=1 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=9 block=1 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=10 block=1 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=11 block=1 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=12 block=1 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=13 block=1 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=14 block=1 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=15 block=1 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=16 block=1 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=17 block=1 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=18 block=1 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=19 block=1 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=20 block=1 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=21 block=1 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=22 block=1 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=23 block=1 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=38920 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4212323497152 projection=1 ioctl_ns=357872104 snapshot_ns=2211234 work_loop_ns=355609204 copy_and_aggregate_ns=2830542 dma_prepare_ns=530154 m6_start_tx_submit_ns=193302 wait_status_ns=3859836 full_buffer_verify_ns=12876990 work_ack_sync_ns=181560 stop_ns=2790 copyout_ns=36126 m6_elapsed_cycles=154264 irq_wait_ns=3723570 status_readback_ns=65628 callback_sync_ns=116586 ack_readback_ns=46848
+ASR_HYBRID M5 job_id=4212323497152 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4212323497153 value=000003d4c20bb4c1 lo=c20bb4c1 hi=000003d4 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=0 block=2 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=1 block=2 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=2 block=2 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=3 block=2 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=4 block=2 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=5 block=2 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=6 block=2 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=7 block=2 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=8 block=2 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=9 block=2 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=10 block=2 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=11 block=2 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=12 block=2 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=13 block=2 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=14 block=2 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=15 block=2 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=16 block=2 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=17 block=2 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=18 block=2 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=19 block=2 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=20 block=2 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=21 block=2 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=22 block=2 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=23 block=2 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=10248 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4212323497153 projection=2 ioctl_ns=338936896 snapshot_ns=462510 work_loop_ns=338425912 copy_and_aggregate_ns=843750 dma_prepare_ns=486606 m6_start_tx_submit_ns=189156 wait_status_ns=2596548 full_buffer_verify_ns=3245274 work_ack_sync_ns=153180 stop_ns=2658 copyout_ns=33264 m6_elapsed_cycles=60893 irq_wait_ns=2466282 status_readback_ns=65532 callback_sync_ns=95904 ack_readback_ns=43518
+ASR_HYBRID M5 job_id=4212323497153 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_HYBRID M5_TIMING job_id=4213293313983 projection=1 ioctl_ns=22026072 snapshot_ns=2238960 work_loop_ns=19735836 copy_and_aggregate_ns=2261082 dma_prepare_ns=460458 m6_start_tx_submit_ns=179334 wait_status_ns=4226664 full_buffer_verify_ns=12400716 work_ack_sync_ns=160692 stop_ns=2718 copyout_ns=35982 m6_elapsed_cycles=153631 irq_wait_ns=4098786 status_readback_ns=64074 callback_sync_ns=100860 ack_readback_ns=45528
+ASR_HYBRID M5 job_id=4213293313983 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_TIMING job_id=4213293313984 projection=2 ioctl_ns=6932328 snapshot_ns=448236 work_loop_ns=6437832 copy_and_aggregate_ns=719826 dma_prepare_ns=434004 m6_start_tx_submit_ns=174798 wait_status_ns=1716876 full_buffer_verify_ns=3204000 work_ack_sync_ns=148416 stop_ns=2754 copyout_ns=31290 m6_elapsed_cycles=60273 irq_wait_ns=1590150 status_readback_ns=64038 callback_sync_ns=94038 ack_readback_ns=41832
+ASR_HYBRID M5 job_id=4213293313984 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_HYBRID M5_TIMING job_id=4213612964281 projection=1 ioctl_ns=30086790 snapshot_ns=2155200 work_loop_ns=27877698 copy_and_aggregate_ns=11152404 dma_prepare_ns=469368 m6_start_tx_submit_ns=185958 wait_status_ns=3605376 full_buffer_verify_ns=12242922 work_ack_sync_ns=171978 stop_ns=2724 copyout_ns=38508 m6_elapsed_cycles=153926 irq_wait_ns=3421848 status_readback_ns=64416 callback_sync_ns=111750 ack_readback_ns=45852
+ASR_HYBRID M5 job_id=4213612964281 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_TIMING job_id=4213612964282 projection=2 ioctl_ns=7162758 snapshot_ns=563262 work_loop_ns=6553524 copy_and_aggregate_ns=644076 dma_prepare_ns=427326 m6_start_tx_submit_ns=177126 wait_status_ns=1907442 full_buffer_verify_ns=3210180 work_ack_sync_ns=148080 stop_ns=2682 copyout_ns=30564 m6_elapsed_cycles=60345 irq_wait_ns=1780524 status_readback_ns=64224 callback_sync_ns=93126 ack_readback_ns=42078
+ASR_HYBRID M5 job_id=4213612964282 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_HYBRID M5_READY device=/dev/asr-projection-exec dt=asr,navigator-projection-replay-v1 fixture=f6051000 ip=4d365359 abi=80000002 build=f6050001 config=f6050301 tx_bytes_out=1011904 tx_alloc_out=77904 tx_bytes_ffn3=266432 tx_alloc_ffn3=20560 tx_bytes_conv1=0 tx_alloc_conv1=0 rx_bytes=24576 rx_alloc=1096 works=24 conv1_band_support=0 conv1_band_works=0 array_side=16 tile_bytes=1024 guard_bytes=8+64
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4213932826444 value=000003d521f81f4c lo=21f81f4c hi=000003d5 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=0 block=1 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=1 block=1 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=2 block=1 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=3 block=1 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=4 block=1 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=5 block=1 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=6 block=1 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=7 block=1 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=8 block=1 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=9 block=1 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=10 block=1 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=11 block=1 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=12 block=1 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=77832 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=13 block=1 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=14 block=1 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=15 block=1 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=16 block=1 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=17 block=1 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=18 block=1 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=19 block=1 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=20 block=1 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=21 block=1 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=22 block=1 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=38920 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=out index=23 block=1 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=38920 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4213932826444 projection=1 ioctl_ns=355018138 snapshot_ns=2299620 work_loop_ns=352666180 copy_and_aggregate_ns=2870778 dma_prepare_ns=528612 m6_start_tx_submit_ns=195444 wait_status_ns=3829290 full_buffer_verify_ns=12154002 work_ack_sync_ns=171174 stop_ns=2886 copyout_ns=36816 m6_elapsed_cycles=154373 irq_wait_ns=3696978 status_readback_ns=63894 callback_sync_ns=108720 ack_readback_ns=45918
+ASR_HYBRID M5 job_id=4213932826444 projection=1 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+ASR_P6_002_FULL_REPLAY_TRACE runtime JOB_GEN job_id=4213932826445 value=000003d521f81f4d lo=21f81f4d hi=000003d5 writes=1 readback=1 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=0 block=2 shape=1 work=0 cache_cmd=1 job_last=0 m0=0 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=1 block=2 shape=1 work=1 cache_cmd=2 job_last=0 m0=0 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=2 block=2 shape=1 work=2 cache_cmd=2 job_last=0 m0=0 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=3 block=2 shape=1 work=3 cache_cmd=2 job_last=0 m0=0 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=4 block=2 shape=1 work=4 cache_cmd=2 job_last=0 m0=0 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=5 block=2 shape=1 work=5 cache_cmd=2 job_last=0 m0=0 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=6 block=2 shape=1 work=6 cache_cmd=2 job_last=0 m0=0 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=7 block=2 shape=1 work=7 cache_cmd=2 job_last=0 m0=0 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=8 block=2 shape=1 work=8 cache_cmd=2 job_last=0 m0=0 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=9 block=2 shape=1 work=9 cache_cmd=2 job_last=0 m0=0 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=10 block=2 shape=1 work=10 cache_cmd=2 job_last=0 m0=0 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=11 block=2 shape=1 work=11 cache_cmd=2 job_last=0 m0=0 n0=176 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=12 block=2 shape=1 work=12 cache_cmd=1 job_last=0 m0=16 n0=0 in=20488 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=13 block=2 shape=1 work=13 cache_cmd=2 job_last=0 m0=16 n0=16 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=14 block=2 shape=1 work=14 cache_cmd=2 job_last=0 m0=16 n0=32 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=15 block=2 shape=1 work=15 cache_cmd=2 job_last=0 m0=16 n0=48 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=16 block=2 shape=1 work=16 cache_cmd=2 job_last=0 m0=16 n0=64 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=17 block=2 shape=1 work=17 cache_cmd=2 job_last=0 m0=16 n0=80 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=18 block=2 shape=1 work=18 cache_cmd=2 job_last=0 m0=16 n0=96 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=19 block=2 shape=1 work=19 cache_cmd=2 job_last=0 m0=16 n0=112 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=20 block=2 shape=1 work=20 cache_cmd=2 job_last=0 m0=16 n0=128 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=21 block=2 shape=1 work=21 cache_cmd=2 job_last=0 m0=16 n0=144 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=22 block=2 shape=1 work=22 cache_cmd=2 job_last=0 m0=16 n0=160 in=10248 out=1024 pass=1
+ASR_P6_002_FULL_REPLAY_TRACE runtime TABLE projection=ffn3 index=23 block=2 shape=1 work=23 cache_cmd=2 job_last=1 m0=16 n0=176 in=10248 out=1024 pass=1
+ASR_HYBRID M5_TIMING job_id=4213932826445 projection=2 ioctl_ns=339186250 snapshot_ns=445884 work_loop_ns=338688028 copy_and_aggregate_ns=831750 dma_prepare_ns=483270 m6_start_tx_submit_ns=187806 wait_status_ns=2810214 full_buffer_verify_ns=3210204 work_ack_sync_ns=192294 stop_ns=2652 copyout_ns=36846 m6_elapsed_cycles=60836 irq_wait_ns=2678430 status_readback_ns=65124 callback_sync_ns=102450 ack_readback_ns=43890
+ASR_HYBRID M5 job_id=4213932826445 projection=2 works=24 tx=24 rx=24 m6=24 irq_done=24 irq_error=0
+fpga_manager fpga0: writing asr/asr-navigator-joint-probe.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_dma
+xilinx-vdma 40410000.dma: Xilinx AXI DMA Engine Driver Probed!!
+CAMPAIGN_EXIT=0
+2f3d001cb3fd3d000672962734a8e6a9577966632e035caf5a9dbb0f38853b7c  /tmp/t5-m5-exec-02.tgz

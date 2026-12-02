@@ -1,0 +1,57 @@
+{
+  "runs": {
+    "raw_oracle": {
+      "events": 31,
+      "samples": 305835,
+      "first_ns": 2474297916,
+      "complete_ns": 30283010514,
+      "nested_ort_ns_per_call": {
+        "out": 10565237.866666667,
+        "ffn3": 5155096.5
+      }
+    },
+    "a_cpu": {
+      "events": 31,
+      "samples": 305835,
+      "first_ns": 1807098966,
+      "complete_ns": 27693464699,
+      "nested_ort_ns_per_call": null
+    },
+    "a_custom": {
+      "events": 31,
+      "samples": 305835,
+      "first_ns": 1854585211,
+      "complete_ns": 28932507264,
+      "nested_ort_ns_per_call": {
+        "out": 9070155.433333334,
+        "ffn3": 3485795.066666667
+      }
+    },
+    "b_custom": {
+      "events": 31,
+      "samples": 305835,
+      "first_ns": 1867376352,
+      "complete_ns": 29535010157,
+      "nested_ort_ns_per_call": {
+        "out": 9812355.233333332,
+        "ffn3": 2207860.6
+      }
+    },
+    "b_cpu": {
+      "events": 31,
+      "samples": 305835,
+      "first_ns": 1809547331,
+      "complete_ns": 27641862682,
+      "nested_ort_ns_per_call": null
+    }
+  },
+  "optimized_graphs_sha256": {
+    "out": "57e657e01d02b3776598607b8f11a692e95f5079d23c31fa952ce370f676c92f",
+    "ffn3": "42f8cae08fbf505303c8a9027e81f0a6e23ad1c70a6a3375334adc775b9c985a"
+  },
+  "paired_custom_delta_ns": [
+    1239042565,
+    1893147475
+  ],
+  "median_custom_delta_ns": 1566095020.0
+}

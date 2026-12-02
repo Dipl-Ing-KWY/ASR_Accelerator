@@ -1,0 +1,10 @@
+PASS EDGE cold_hit_reject tag=51000004 axis_delta=0
+PASS EDGE wrong_tag_retire_keeps_pending
+PASS EDGE cold_hit_reject tag=51000005 axis_delta=0
+PASS EDGE fill_publish_on_matching_retire
+PASS EDGE actual_fill_and_hit_lanes q=0..639 row=0..15 col=0..15 lane_checks=61440
+PASS EDGE wrong_za_param_only axis=1 reads=0 writes=0 tiles=0
+PASS EDGE cold_hit_reject tag=51000006 axis_delta=0
+PASS T5_PANEL_CACHE_EDGES mac_vectors=0 lane_checks=61440
+pl/tb/dataflow/tb_t5_panel_cache_edges.sv:268: $finish called at 130720000 (1ps)
+SIM_EXIT=0

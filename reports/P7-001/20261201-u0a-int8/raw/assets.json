@@ -1,0 +1,47 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A7821746011FB0E86C07218453F69BEFB9D12A07A4684D3725B80AEA6B2009F7",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-003\\20261129-throughput-t5-20261128T235649Z\\raw\\t5_panel_oracle.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D2C01C1931F59D84E5DBB1B1652C567A639FEBD67AB45D55BB0335F35873E22E",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z\\reports\\P4-001\\20261129-throughput-t0a-20261128T235649Z\\raw\\ledger.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "D4AFA7C038084C2C2B71B955E566345B5A9CBB35E16668CFB4B65BE5BDC4DBDE",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\manifest.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "FE479EA21B88E16EBBF665DC101E4892A6F6E9C790CCB666E744D8013CF438A3",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\capture.npz"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "E7867AADEEFE61AF95FC46571C69D587199F6DB37BB298C80E98CC0923EB0AB2",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\manifest.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "0513F1114B2FDF41AF4A69D44522D056E4DBC92F77C0BD5C091D404046639693",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\work_table.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "FE917E8F2414554958A683E5C25AADA9379A36E70C4627540E17EE0B40BD8674",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\hal_projection_tables.inc"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "6EB46E4DE7A67B95B13BAA82469AB6B0CC70297C1F48BB3292BA4C9694981E7A",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261129-t5-streaming-profile\\raw\\paired-profile-02.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "3A705B5D12CE1C3DBAD43988E760E946A73CBB149FB183464E0312394890ED28",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261129-t5-streaming-profile\\raw\\t5-stream-profile-02.tgz"
+  }
+]

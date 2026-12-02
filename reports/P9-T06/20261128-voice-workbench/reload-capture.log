@@ -1,0 +1,14 @@
+REPEAT_VAD_START sample=43872 pre_roll=9600 sensitivity=50 threshold_rms=0.00031623
+REPEAT_VAD_END captured_samples=270336 utterance_samples=225472 quiet_samples=93952 quiet_wall_ns=3001685539 windows=33 natural_eof=33 window_service_ns=8513117984 inter_window_gap_ns=2938583546 max_inter_window_gap_ns=111690817 reason=three_seconds_wall_quiet
+REPEAT_VAD_START sample=37120 pre_roll=9600 sensitivity=50 threshold_rms=0.00031623
+REPEAT_VAD_END captured_samples=270336 utterance_samples=225024 quiet_samples=93024 quiet_wall_ns=3087157806 windows=33 natural_eof=33 window_service_ns=8514036745 inter_window_gap_ns=2947259684 max_inter_window_gap_ns=111770035 reason=three_seconds_wall_quiet
+REPEAT_VAD_START sample=43872 pre_roll=9600 sensitivity=50 threshold_rms=0.00031623
+REPEAT_VAD_END captured_samples=270336 utterance_samples=223552 quiet_samples=92512 quiet_wall_ns=3001630105 windows=33 natural_eof=33 window_service_ns=8545113634 inter_window_gap_ns=2979865634 max_inter_window_gap_ns=125916637 reason=three_seconds_wall_quiet
+ASR_WARM_SESSION start_ns=852572303827 stream_seq=1
+ASR_WARM_SESSION end_ns=863850242321 stream_seq=1 status=success
+ASR_WARM_SESSION start_ns=865593509020 stream_seq=2
+ASR_WARM_SESSION end_ns=876862594394 stream_seq=2 status=success
+ASR_WARM_SESSION start_ns=885003073817 stream_seq=3
+ASR_WARM_SESSION end_ns=896233588905 stream_seq=3 status=success
+N
+

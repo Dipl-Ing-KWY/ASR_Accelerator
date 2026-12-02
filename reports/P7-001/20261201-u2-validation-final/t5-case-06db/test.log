@@ -1,0 +1,3 @@
+PASS p1 T5 24-work FILL/HIT bytes, independent oracle, alternating A/Za, exclusive lease
+PASS p2 T5 24-work FILL/HIT bytes, independent oracle, alternating A/Za, exclusive lease
+EXIT_CODE=0

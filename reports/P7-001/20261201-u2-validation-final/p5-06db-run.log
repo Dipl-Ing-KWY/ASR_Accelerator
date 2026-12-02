@@ -1,0 +1,136 @@
+PASS P5-001a fixture independently checks 192 TX/RX works and INT64 matrices
+
+clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+Target: x86_64-w64-windows-gnu
+Thread model: posix
+InstalledDir: D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin
+Configuration file: D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg
+[1;31m2026-12-01 22:24:02.3006807 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/no_run: context missing[m
+
+[1;31m2026-12-01 22:24:02.3357195 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/resource: adapter failure[m
+
+[1;31m2026-12-01 22:24:02.3725825 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: unsupported projection shape[m
+
+[1;31m2026-12-01 22:24:02.3737227 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: unsupported projection shape[m
+
+[1;31m2026-12-01 22:24:02.3745111 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: input length or B zero point mismatch[m
+
+[1;31m2026-12-01 22:24:02.3756013 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: input type or scalar shape mismatch[m
+
+[1;31m2026-12-01 22:24:02.4052130 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: identity[m
+
+[1;31m2026-12-01 22:24:02.4199274 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: schedule[m
+
+[1;31m2026-12-01 22:24:02.4313398 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: work_count[m
+
+[1;31m2026-12-01 22:24:02.4427041 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: output_bytes[m
+
+[1;31m2026-12-01 22:24:02.4562845 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: raw_status[m
+
+[1;31m2026-12-01 22:24:02.4691320 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: status[m
+
+[1;31m2026-12-01 22:24:02.4808308 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_error raw=0x0000004d[m
+
+[1;31m2026-12-01 22:24:02.4965562 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/cancelled raw=0x0000004e[m
+
+[1;31m2026-12-01 22:24:02.5082893 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_timeout raw=0x0000004f[m
+
+[1;31m2026-12-01 22:24:02.5217724 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_offline raw=0x00000050[m
+
+[1;31m2026-12-01 22:24:02.5331165 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_exception: injected backend exception[m
+
+[1;31m2026-12-01 22:24:02.5851826 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/cancelled[m
+
+[1;31m2026-12-01 22:24:02.5857020 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: unsupported projection shape[m
+
+[1;31m2026-12-01 22:24:02.5996864 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/cancelled[m
+
+[1;31m2026-12-01 22:24:02.6163086 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_error raw=0x0000004d[m
+
+[1;31m2026-12-01 22:24:02.6284036 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: identity[m
+
+[1;31m2026-12-01 22:24:02.6401482 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_exception: injected backend exception[m
+
+[1;31m2026-12-01 22:24:02.6450173 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/no_run: context missing[m
+
+[1;31m2026-12-01 22:24:02.6525913 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/resource: adapter failure[m
+
+[1;31m2026-12-01 22:24:02.6666947 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: unsupported projection shape[m
+
+[1;31m2026-12-01 22:24:02.6675101 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: unsupported projection shape[m
+
+[1;31m2026-12-01 22:24:02.6683668 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: input length or B zero point mismatch[m
+
+[1;31m2026-12-01 22:24:02.6693202 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: input type or scalar shape mismatch[m
+
+[1;31m2026-12-01 22:24:02.6743738 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: identity[m
+
+[1;31m2026-12-01 22:24:02.6790790 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: schedule[m
+
+[1;31m2026-12-01 22:24:02.6837270 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: work_count[m
+
+[1;31m2026-12-01 22:24:02.6883671 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: output_bytes[m
+
+[1;31m2026-12-01 22:24:02.6930486 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: raw_status[m
+
+[1;31m2026-12-01 22:24:02.6976083 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: status[m
+
+[1;31m2026-12-01 22:24:02.7022705 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_error raw=0x0000004d[m
+
+[1;31m2026-12-01 22:24:02.7069839 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/cancelled raw=0x0000004e[m
+
+[1;31m2026-12-01 22:24:02.7104162 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_timeout raw=0x0000004f[m
+
+[1;31m2026-12-01 22:24:02.7138694 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_offline raw=0x00000050[m
+
+[1;31m2026-12-01 22:24:02.7173709 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_exception: injected backend exception[m
+
+[1;31m2026-12-01 22:24:02.7304961 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/cancelled[m
+
+[1;31m2026-12-01 22:24:02.7309245 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/invalid_input: unsupported projection shape[m
+
+[1;31m2026-12-01 22:24:02.7354435 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/cancelled[m
+
+[1;31m2026-12-01 22:24:02.7391416 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_error raw=0x0000004d[m
+
+[1;31m2026-12-01 22:24:02.7432029 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/protocol: identity[m
+
+[1;31m2026-12-01 22:24:02.7469222 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/backend_exception: injected backend exception[m
+
+[1;31m2026-12-01 22:24:02.7878867 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'' Status Message: asr.fixed/cancelled[m
+
+PASS fixed projection malformed output span
+
+PASS fixed projection ORT run binding edge cases
+
+PASS fixed projection invalid inputs
+
+PASS fixed projection backend errors cases=11
+
+PASS fixed projection Za 0/255 and INT64 boundaries
+
+PASS fixed projection cancellation and worker context
+
+PASS fixed projection malformed output span
+
+PASS fixed projection ORT run binding edge cases
+
+PASS fixed projection invalid inputs
+
+PASS fixed projection backend errors cases=11
+
+PASS fixed projection Za 0/255 and INT64 boundaries
+
+PASS fixed projection cancellation and worker context
+
+PASS fixed projection dual node one Run
+
+PASS fixed projection ORT B cache pointer/content changes against INT64 oracle
+
+PASS fixed projection ORT B cache pointer/content changes against INT64 oracle
+
+PASS fixed projection host backend 2 projections
+
+PASS fixed projection backend ALL
+
+EXIT_CODE=0

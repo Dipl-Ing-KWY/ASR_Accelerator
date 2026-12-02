@@ -1,0 +1,50 @@
+name: Board-free development
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cloud-checks.yml'
+      - 'configs/**'
+      - 'pl/**'
+      - 'ps/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'third_party/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-free-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [ps, rtl, synth]
+    env:
+      RUN_ID: gha-${{ github.run_id }}-${{ github.run_attempt }}
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Linux tools
+        run: bash scripts/build/setup_cloud_linux.sh
+      - name: Run checks
+        run: bash scripts/verification/run_cloud_checks.sh "$PROFILE" "$RUN_ID"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.profile }}-${{ env.RUN_ID }}
+          path: |
+            reports/**/${{ env.RUN_ID }}-${{ matrix.profile }}/
+            build/tests/${{ env.RUN_ID }}-${{ matrix.profile }}/i2s_rx.json
+          retention-days: 30

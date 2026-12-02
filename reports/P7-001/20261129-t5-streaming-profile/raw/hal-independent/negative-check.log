@@ -1,0 +1,2 @@
+FAIL: p1[0]: direct PreparedJob packet differs byte-for-byte from P1-006 oracle
+expected nonzero exit: 1

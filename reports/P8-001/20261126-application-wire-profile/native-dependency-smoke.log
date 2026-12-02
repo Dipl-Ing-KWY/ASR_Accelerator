@@ -1,0 +1,8 @@
+[2026/11/26 18:58:16:2472] N: lws_create_context: LWS: 4.3.5-unknown, NET CLI SRV H1 H2 WS ConMon IPV6-on
+[2026/11/26 18:58:16:2481] N: __lws_lc_tag:  ++ [wsi|0|pipe] (1)
+[2026/11/26 18:58:16:2482] N: __lws_lc_tag:  ++ [vh|0|netlink] (1)
+[2026/11/26 18:58:16:2485] N: __lws_lc_tag:  ++ [vh|1|default||-1] (2)
+[2026/11/26 18:58:16:2493] N: __lws_lc_untag:  -- [wsi|0|pipe] (0) 1.194ms
+[2026/11/26 18:58:16:2495] N: __lws_lc_untag:  -- [vh|0|netlink] (1) 1.312ms
+[2026/11/26 18:58:16:2495] N: __lws_lc_untag:  -- [vh|1|default||-1] (0) 1.049ms
+PASS libwebsockets=4.3.5-unknown nlohmann-json=3.11.3 sqlite=3.46.1 WAL FULL reopen

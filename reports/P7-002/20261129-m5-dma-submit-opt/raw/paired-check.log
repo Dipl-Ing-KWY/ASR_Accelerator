@@ -1,0 +1,8 @@
+py_compile EXIT=0
+PASS: four interleaved pairs matched image/input/profile/trace mode; distinct M5 software hashes; same-boot recovery
+m6_cycles_both_projections_mean_per_pair: old=311937.2 new=312930.5 delta=993.2 improvement=-0.32%
+case_begin_to_start_mean_ns_all_works: old=222587.2 new=212173.8 delta=-10413.4 improvement=4.68%
+start_to_tx_issue_mean_ns_all_works: old=47055.8 new=47258.4 delta=202.6 improvement=-0.43%
+full_projection_elapsed_ns_sum_out_plus_ffn3_mean_per_pair: old=1175807367.0 new=1178953801.5 delta=3146434.5 improvement=-0.27%
+result: reports\P7-002\20261129-m5-dma-submit-opt\raw\paired-result.json
+paired checker EXIT=0

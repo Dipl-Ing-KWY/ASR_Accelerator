@@ -1,0 +1,12 @@
+$ (D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5) python -m py_compile D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5\tests\dma\board\check_t5_navigator_board_pair.py
+exit_code=0
+$ (D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5) python D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5\tests\dma\board\check_t5_navigator_board_pair.py --campaign-dir D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5\reports\P7-001\20261129-t5-board-validation\raw\campaign-fixtures --bundle D:\Github_Project\ASR_Accelerator\build\tests\navigator-16x16-candidate --result-json D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5\reports\P7-001\20261129-t5-board-validation\raw\checker-result.json
+exit_code=0
+PASS: overlap-out run=T3_overlap_out works=24 tx=1867968 rx=24576 aggregate=8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6 fill=0 hit=0
+PASS: overlap-ffn3 run=T3_overlap_ffn3 works=24 tx=491712 rx=24576 aggregate=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb fill=0 hit=0
+PASS: panel-out run=T5_panel_out works=24 tx=1011904 rx=24576 aggregate=8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6 fill=2 hit=22
+PASS: panel-ffn3 run=T5_panel_ffn3 works=24 tx=266432 rx=24576 aggregate=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb fill=2 hit=22
+PASS: T3 overlap vs T5 panel pair; each work has TX/RX/M6 completion, RX length, Golden/guards, aggregate and FINAL_STOP
+T5 M6_CYCLES: 312000/300000 cycles @100MHz; engineering gate NOT_MET (functional result retained regardless)
+Trace timing sums (diagnostic ns; START-to-PL / START-to-all): overlap=10088388/14781066 panel=10088388/14781066 pair=20176776/29562132 (not M6 cycles)
+Package hashes: NOT_PROVIDED

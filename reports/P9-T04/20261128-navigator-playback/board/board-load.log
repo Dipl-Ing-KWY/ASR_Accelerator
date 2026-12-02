@@ -1,0 +1,23 @@
+asr-p9-audio-tx-wav.bin: OK
+asr_mic_live_probe.ko: OK
+navigator-mic-live-test.dtbo: OK
+asr_audio_tx.ko: OK
+navigator-audio-tx-wav.dtbo: OK
+playback_fixed_wav: OK
+run_navigator_audio_tx.sh: OK
+fixed-stereo.wav: OK
+fpga_manager fpga0: writing asr-p9-audio-tx-wav.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_dma
+xilinx-vdma 40410000.dma: Xilinx AXI DMA Engine Driver Probed!!
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_tx_dma
+xilinx-vdma 40420000.dma: Xilinx AXI DMA Engine Driver Probed!!
+asr_audio_tx: loading out-of-tree module taints kernel.
+asr-audio-tx 43c30000.asr-audio-tx: registered /dev/asr-playback SG MM2S addr=0x3f100000 max_frames=480000
+crw-------    1 root     root       10, 124 Mar  9 12:53 /dev/asr-playback
+operating
+fpga_manager fpga0: Xilinx Zynq FPGA Manager registered
+fpga_manager fpga0: writing asr-p9-audio-tx-wav.bin to Xilinx Zynq FPGA Manager
+xilinx-vdma 40410000.dma: Xilinx AXI DMA Engine Driver Probed!!
+xilinx-vdma 40420000.dma: Xilinx AXI DMA Engine Driver Probed!!
+asr-audio-tx 43c30000.asr-audio-tx: registered /dev/asr-playback SG MM2S addr=0x3f100000 max_frames=480000
+

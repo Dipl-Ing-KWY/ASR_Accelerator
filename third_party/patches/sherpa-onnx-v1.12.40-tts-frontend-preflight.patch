@@ -1,0 +1,997 @@
+From: P9-T01 frontend preflight
+Base sherpa-onnx v1.12.40 commit d795ccd164bd2360ffda6c3431b1316e2c898be2
+Base source archive SHA-256 0a8b66618c337116154fc1d5b0e8edda13e262c93d4fe5ffdccc55d866b7f0f8
+Subject: [PATCH] sherpa-onnx: expose strict bounded VITS preflight
+
+--- a/sherpa-onnx/csrc/offline-tts-frontend.h
++++ b/sherpa-onnx/csrc/offline-tts-frontend.h
+@@ -53,6 +53,18 @@
+    */
+   virtual std::vector<TokenIDs> ConvertTextToTokenIds(
+       const std::string &text, const std::string &voice = "") const = 0;
++
++  // The checked form is used by frontend preflight callers that must reject
++  // unsupported input before inference. Existing frontends remain source
++  // compatible; VITS lexicon frontends override it to report skipped OOVs.
++  virtual std::vector<TokenIDs> ConvertTextToTokenIdsChecked(
++      const std::string &text, const std::string &voice,
++      bool *has_oov) const {
++    // Strict preflight must fail closed for a frontend that has not opted in
++    // to reporting whether unsupported input was dropped.
++    if (has_oov) *has_oov = true;
++    return {};
++  }
+ };
+ 
+ // implementation is in ./piper-phonemize-lexicon.cc
+--- a/sherpa-onnx/csrc/character-lexicon.h
++++ b/sherpa-onnx/csrc/character-lexicon.h
+@@ -30,6 +30,10 @@
+       const std::string &text,
+       const std::string &unused_voice = "") const override;
+ 
++  std::vector<TokenIDs> ConvertTextToTokenIdsChecked(
++      const std::string &text, const std::string &unused_voice,
++      bool *has_oov) const override;
++
+  private:
+   class Impl;
+   std::unique_ptr<Impl> impl_;
+--- a/sherpa-onnx/csrc/character-lexicon.cc
++++ b/sherpa-onnx/csrc/character-lexicon.cc
+@@ -77,7 +77,9 @@
+     }
+   }
+ 
+-  std::vector<TokenIDs> ConvertTextToTokenIds(const std::string &text) const {
++  std::vector<TokenIDs> ConvertTextToTokenIds(const std::string &text,
++                                             bool *has_oov = nullptr) const {
++    if (has_oov) *has_oov = false;
+     // see
+     // https://github.com/Plachtaa/VITS-fast-fine-tuning/blob/main/text/mandarin.py#L244
+     std::regex punct_re{"：|、|；"};
+@@ -173,8 +175,9 @@
+     PhraseMatcher matcher(&all_words_, words, debug_);
+ 
+     for (const std::string &w : matcher) {
+-      auto ids = ConvertWordToIds(w);
++      auto ids = ConvertWordToIds(w, has_oov);
+       if (ids.empty()) {
++        if (has_oov) *has_oov = true;
+ #if __OHOS__
+         SHERPA_ONNX_LOGE("Ignore OOV '%{public}s'", w.c_str());
+ #else
+@@ -209,7 +212,8 @@
+   }
+ 
+  private:
+-  std::vector<int32_t> ConvertWordToIds(const std::string &w) const {
++  std::vector<int32_t> ConvertWordToIds(const std::string &w,
++                                        bool *has_oov = nullptr) const {
+     std::vector<int32_t> ans;
+ 
+     if (word2ids_.count(w)) {
+@@ -220,8 +224,10 @@
+       std::vector<std::string> words = SplitUtf8(w);
+       for (const auto &word : words) {
+         if (word2ids_.count(word)) {
+-          auto ids = ConvertWordToIds(word);
++          auto ids = ConvertWordToIds(word, has_oov);
+           ans.insert(ans.end(), ids.begin(), ids.end());
++        } else if (has_oov) {
++          *has_oov = true;
+         }
+       }
+     }
+@@ -375,6 +381,12 @@
+   return impl_->ConvertTextToTokenIds(text);
+ }
+ 
++std::vector<TokenIDs> CharacterLexicon::ConvertTextToTokenIdsChecked(
++    const std::string &text, const std::string & /*unused_voice*/,
++    bool *has_oov) const {
++  return impl_->ConvertTextToTokenIds(text, has_oov);
++}
++
+ #if __ANDROID_API__ >= 9
+ template CharacterLexicon::CharacterLexicon(AAssetManager *mgr,
+                                             const std::string &lexicon,
+--- a/sherpa-onnx/csrc/piper-phonemize-lexicon.h
++++ b/sherpa-onnx/csrc/piper-phonemize-lexicon.h
+@@ -54,9 +54,14 @@
+   std::vector<TokenIDs> ConvertTextToTokenIds(
+       const std::string &text, const std::string &voice = "") const override;
+ 
++  std::vector<TokenIDs> ConvertTextToTokenIdsChecked(
++      const std::string &text, const std::string &voice,
++      bool *has_oov) const override;
++
+  private:
+   std::vector<TokenIDs> ConvertTextToTokenIdsVits(
+-      const std::string &text, const std::string &voice = "") const;
++      const std::string &text, const std::string &voice = "",
++      bool *has_oov = nullptr) const;
+ 
+   std::vector<TokenIDs> ConvertTextToTokenIdsMatcha(
+       const std::string &text, const std::string &voice = "") const;
+--- a/sherpa-onnx/csrc/piper-phonemize-lexicon.cc
++++ b/sherpa-onnx/csrc/piper-phonemize-lexicon.cc
+@@ -125,7 +125,7 @@
+ // https://github.com/rhasspy/piper/blob/master/notebooks/piper_inference_(ONNX).ipynb
+ static std::vector<int64_t> PiperPhonemesToIdsVits(
+     const std::unordered_map<char32_t, int32_t> &token2id,
+-    const std::vector<piper::Phoneme> &phonemes) {
++    const std::vector<piper::Phoneme> &phonemes, bool *has_oov = nullptr) {
+   // see
+   // https://github.com/rhasspy/piper-phonemize/blob/master/src/phoneme_ids.hpp#L17
+   int32_t pad = token2id.at(U'_');
+@@ -141,6 +141,7 @@
+       ans.push_back(token2id.at(p));
+       ans.push_back(pad);
+     } else {
++      if (has_oov) *has_oov = true;
+       SHERPA_ONNX_LOGE("Skip unknown phonemes. Unicode codepoint: \\U+%04x.",
+                        static_cast<uint32_t>(p));
+     }
+@@ -457,6 +458,17 @@
+   }
+ }
+ 
++std::vector<TokenIDs> PiperPhonemizeLexicon::ConvertTextToTokenIdsChecked(
++    const std::string &text, const std::string &voice,
++    bool *has_oov) const {
++  if (has_oov) *has_oov = false;
++  if (is_matcha_ || is_kokoro_ || is_kitten_) {
++    if (has_oov) *has_oov = true;
++    return {};
++  }
++  return ConvertTextToTokenIdsVits(text, voice, has_oov);
++}
++
+ std::vector<TokenIDs> PiperPhonemizeLexicon::ConvertTextToTokenIdsMatcha(
+     const std::string &text, const std::string &voice /*= ""*/) const {
+   piper::eSpeakPhonemeConfig config;
+@@ -512,7 +524,8 @@
+ }
+ 
+ std::vector<TokenIDs> PiperPhonemizeLexicon::ConvertTextToTokenIdsVits(
+-    const std::string &text, const std::string &voice /*= ""*/) const {
++    const std::string &text, const std::string &voice /*= ""*/,
++    bool *has_oov) const {
+   piper::eSpeakPhonemeConfig config;
+ 
+   // ./bin/espeak-ng-bin --path  ./install/share/espeak-ng-data/ --voices
+@@ -529,7 +542,7 @@
+ 
+   if (vits_meta_data_.is_piper || vits_meta_data_.is_icefall) {
+     for (const auto &p : phonemes) {
+-      phoneme_ids = PiperPhonemesToIdsVits(token2id_, p);
++      phoneme_ids = PiperPhonemesToIdsVits(token2id_, p, has_oov);
+       ans.emplace_back(std::move(phoneme_ids));
+     }
+   } else if (vits_meta_data_.is_coqui) {
+--- a/sherpa-onnx/csrc/lexicon.h
++++ b/sherpa-onnx/csrc/lexicon.h
+@@ -34,12 +34,16 @@
+   std::vector<TokenIDs> ConvertTextToTokenIds(
+       const std::string &text, const std::string &voice = "") const override;
+ 
++  std::vector<TokenIDs> ConvertTextToTokenIdsChecked(
++      const std::string &text, const std::string &voice,
++      bool *has_oov) const override;
++
+  private:
+   std::vector<TokenIDs> ConvertTextToTokenIdsNotChinese(
+-      const std::string &text) const;
++      const std::string &text, bool *has_oov = nullptr) const;
+ 
+   std::vector<TokenIDs> ConvertTextToTokenIdsChinese(
+-      const std::string &text) const;
++      const std::string &text, bool *has_oov = nullptr) const;
+ 
+   void InitLanguage(const std::string &lang);
+   void InitTokens(std::istream &is);
+--- a/sherpa-onnx/csrc/lexicon.cc
++++ b/sherpa-onnx/csrc/lexicon.cc
+@@ -80,6 +80,34 @@
+   return ans;
+ }
+ 
++static bool HasValidHeteronymMarkers(const std::vector<std::string> &words) {
++  bool inside = false;
++  bool have_payload = false;
++  for (size_t i = 0; i < words.size();) {
++    if (i + 2 < words.size() && words[i] == "#" && words[i + 1] == "$" &&
++        words[i + 2] == "|") {
++      if (inside) return false;
++      inside = true;
++      have_payload = false;
++      i += 3;
++      continue;
++    }
++    if (i + 2 < words.size() && words[i] == "|" && words[i + 1] == "$" &&
++        words[i + 2] == "#") {
++      if (!inside || !have_payload) return false;
++      inside = false;
++      i += 3;
++      continue;
++    }
++    if (words[i] == "#" || words[i] == "$" || words[i] == "|") {
++      return false;
++    }
++    if (inside) have_payload = true;
++    ++i;
++  }
++  return !inside;
++}
++
+ std::vector<int32_t> ConvertTokensToIds(
+     const std::unordered_map<std::string, int32_t> &token2id,
+     const std::vector<std::string> &tokens) {
+@@ -158,8 +186,38 @@
+   return {};
+ }
+ 
++std::vector<TokenIDs> Lexicon::ConvertTextToTokenIdsChecked(
++    const std::string &text, const std::string & /*voice*/,
++    bool *has_oov) const {
++  if (has_oov) *has_oov = false;
++  if (language_ == Language::kChinese) {
++    std::string lower = text;
++    ToLowerCase(&lower);
++    const auto words = SplitUtf8(lower);
++    if (!HasValidHeteronymMarkers(words)) {
++      if (has_oov) *has_oov = true;
++      return {};
++    }
++    return ConvertTextToTokenIdsChinese(text, has_oov);
++  }
++  if (language_ == Language::kNotChinese) {
++    std::string lower = text;
++    ToLowerCase(&lower);
++    const auto words = SplitUtf8(lower);
++    for (const auto &word : words) {
++      if (word == "#" || word == "$" || word == "|") {
++        if (has_oov) *has_oov = true;
++        return {};
++      }
++    }
++    return ConvertTextToTokenIdsNotChinese(text, has_oov);
++  }
++  if (has_oov) *has_oov = true;
++  return {};
++}
++
+ std::vector<TokenIDs> Lexicon::ConvertTextToTokenIdsChinese(
+-    const std::string &_text) const {
++    const std::string &_text, bool *has_oov) const {
+   std::string text(_text);
+   ToLowerCase(&text);
+ 
+@@ -239,6 +297,7 @@
+     }
+ 
+     if (!word2ids_.count(w)) {
++      if (has_oov) *has_oov = true;
+       SHERPA_ONNX_LOGE("OOV %s. Ignore it!", w.c_str());
+       continue;
+     }
+@@ -264,7 +323,7 @@
+ }
+ 
+ std::vector<TokenIDs> Lexicon::ConvertTextToTokenIdsNotChinese(
+-    const std::string &_text) const {
++    const std::string &_text, bool *has_oov) const {
+   std::string text(_text);
+   ToLowerCase(&text);
+ 
+@@ -316,6 +375,7 @@
+     }
+ 
+     if (!word2ids_.count(w)) {
++      if (has_oov) *has_oov = true;
+       SHERPA_ONNX_LOGE("OOV %s. Ignore it!", w.c_str());
+       continue;
+     }
+--- a/sherpa-onnx/csrc/offline-tts.h
++++ b/sherpa-onnx/csrc/offline-tts.h
+@@ -12,6 +12,7 @@
+ #include <vector>
+ 
+ #include "sherpa-onnx/csrc/offline-tts-model-config.h"
++#include "sherpa-onnx/csrc/offline-tts-frontend.h"
+ #include "sherpa-onnx/csrc/parse-options.h"
+ 
+ namespace sherpa_onnx {
+@@ -91,6 +92,27 @@
+ };
+ 
+ class OfflineTtsImpl;
++struct OfflineTtsInstanceToken {};
++
++enum class OfflineTtsFrontendStatus : int32_t {
++  kOk = 0,
++  kInvalidArgument = 1,
++  kInvalidUtf8 = 2,
++  kTextTooLarge = 3,
++  kTokenLimit = 4,
++  kUnsupportedPronunciation = 5,
++  kFrontendError = 6,
++  kWrongOwner = 7,
++};
++
++// Immutable at the C API boundary. Token and tone IDs are the actual values
++// consumed by VITS after frontend normalization and blank insertion.
++struct OfflineTtsPreparedText {
++  std::shared_ptr<const OfflineTtsInstanceToken> owner;
++  OfflineTtsFrontendStatus status = OfflineTtsFrontendStatus::kFrontendError;
++  std::string normalized_text;
++  std::vector<TokenIDs> token_ids;
++};
+ 
+ // If the callback returns 0, then it stops generating
+ // if the callback returns 1, then it keeps generating
+@@ -148,6 +170,16 @@
+                           const GenerationConfig &config,
+                           GeneratedAudioCallback callback = nullptr) const;
+ 
++  OfflineTtsFrontendStatus PrepareText(
++      const std::string &text, int32_t max_normalized_bytes,
++      int32_t max_normalized_scalars, int32_t max_token_ids,
++      OfflineTtsPreparedText *out) const;
++
++  GeneratedAudio GeneratePrepared(
++      const OfflineTtsPreparedText &prepared,
++      const GenerationConfig &config,
++      GeneratedAudioCallback callback = nullptr) const;
++
+   // Return the sample rate of the generated audio
+   int32_t SampleRate() const;
+ 
+@@ -157,6 +189,7 @@
+ 
+  private:
+   std::unique_ptr<OfflineTtsImpl> impl_;
++  std::shared_ptr<const OfflineTtsInstanceToken> identity_;
+ };
+ 
+ }  // namespace sherpa_onnx
+--- a/sherpa-onnx/csrc/offline-tts-impl.h
++++ b/sherpa-onnx/csrc/offline-tts-impl.h
+@@ -41,6 +41,22 @@
+     return {};
+   }
+ 
++  virtual OfflineTtsFrontendStatus PrepareText(
++      const std::string &text, int32_t max_normalized_bytes,
++      int32_t max_normalized_scalars, int32_t max_token_ids,
++      OfflineTtsPreparedText *out) const {
++    SHERPA_ONNX_LOGE("Frontend preflight is unsupported by this TTS model");
++    return OfflineTtsFrontendStatus::kFrontendError;
++  }
++
++  virtual GeneratedAudio GeneratePrepared(
++      const OfflineTtsPreparedText &prepared,
++      const GenerationConfig &config,
++      GeneratedAudioCallback callback = nullptr) const {
++    SHERPA_ONNX_LOGE("Prepared frontend input is unsupported by this TTS model");
++    return {};
++  }
++
+   virtual GeneratedAudio Generate(
+       const std::string &text, const std::string &prompt_text,
+       const std::vector<float> &prompt_samples, int32_t sample_rate,
+--- a/sherpa-onnx/csrc/offline-tts.cc
++++ b/sherpa-onnx/csrc/offline-tts.cc
+@@ -221,11 +221,13 @@
+ }
+ 
+ OfflineTts::OfflineTts(const OfflineTtsConfig &config)
+-    : impl_(OfflineTtsImpl::Create(config)) {}
++    : impl_(OfflineTtsImpl::Create(config)),
++      identity_(std::make_shared<const OfflineTtsInstanceToken>()) {}
+ 
+ template <typename Manager>
+ OfflineTts::OfflineTts(Manager *mgr, const OfflineTtsConfig &config)
+-    : impl_(OfflineTtsImpl::Create(mgr, config)) {}
++    : impl_(OfflineTtsImpl::Create(mgr, config)),
++      identity_(std::make_shared<const OfflineTtsInstanceToken>()) {}
+ 
+ OfflineTts::~OfflineTts() = default;
+ 
+@@ -328,6 +330,30 @@
+ #endif
+ }
+ 
++OfflineTtsFrontendStatus OfflineTts::PrepareText(
++    const std::string &text, int32_t max_normalized_bytes,
++    int32_t max_normalized_scalars, int32_t max_token_ids,
++    OfflineTtsPreparedText *out) const {
++  if (!out) return OfflineTtsFrontendStatus::kInvalidArgument;
++  *out = OfflineTtsPreparedText{};
++  auto status = impl_->PrepareText(text, max_normalized_bytes,
++                                   max_normalized_scalars, max_token_ids, out);
++  out->owner = identity_;
++  out->status = status;
++  return status;
++}
++
++GeneratedAudio OfflineTts::GeneratePrepared(
++    const OfflineTtsPreparedText &prepared, const GenerationConfig &config,
++    GeneratedAudioCallback callback /*= nullptr*/) const {
++  if (!identity_ || prepared.owner != identity_) {
++    SHERPA_ONNX_LOGE("Prepared frontend input belongs to another TTS instance");
++    return {};
++  }
++  if (prepared.status != OfflineTtsFrontendStatus::kOk) return {};
++  return impl_->GeneratePrepared(prepared, config, std::move(callback));
++}
++
+ int32_t OfflineTts::SampleRate() const { return impl_->SampleRate(); }
+ 
+ int32_t OfflineTts::NumSpeakers() const { return impl_->NumSpeakers(); }
+--- a/sherpa-onnx/csrc/offline-tts-vits-impl.h
++++ b/sherpa-onnx/csrc/offline-tts-vits-impl.h
+@@ -7,6 +7,9 @@
+ #include <memory>
+ #include <sstream>
+ #include <string>
++#include <algorithm>
++#include <exception>
++#include <limits>
+ #include <utility>
+ #include <vector>
+ 
+@@ -28,6 +31,44 @@
+ 
+ namespace sherpa_onnx {
+ 
++static bool CountUtf8Scalars(const std::string &text, size_t *count) {
++  size_t n = 0;
++  for (size_t i = 0; i < text.size();) {
++    unsigned char c = static_cast<unsigned char>(text[i]);
++    size_t width = 0;
++    uint32_t cp = 0;
++    if (c <= 0x7f) {
++      width = 1;
++      cp = c;
++    } else if (c >= 0xc2 && c <= 0xdf) {
++      width = 2;
++      cp = c & 0x1f;
++    } else if (c >= 0xe0 && c <= 0xef) {
++      width = 3;
++      cp = c & 0x0f;
++    } else if (c >= 0xf0 && c <= 0xf4) {
++      width = 4;
++      cp = c & 0x07;
++    } else {
++      return false;
++    }
++    if (i + width > text.size()) return false;
++    for (size_t j = 1; j < width; ++j) {
++      unsigned char d = static_cast<unsigned char>(text[i + j]);
++      if ((d & 0xc0) != 0x80) return false;
++      cp = (cp << 6) | (d & 0x3f);
++    }
++    if ((width == 3 && cp < 0x800) || (width == 4 && cp < 0x10000) ||
++        (cp >= 0xd800 && cp <= 0xdfff) || cp > 0x10ffff) {
++      return false;
++    }
++    i += width;
++    ++n;
++  }
++  *count = n;
++  return true;
++}
++
+ class OfflineTtsVitsImpl : public OfflineTtsImpl {
+  public:
+   explicit OfflineTtsVitsImpl(const OfflineTtsConfig &config)
+@@ -140,6 +181,147 @@
+ 
+   int32_t NumSpeakers() const override {
+     return model_->GetMetaData().num_speakers;
++  }
++
++  OfflineTtsFrontendStatus PrepareText(
++      const std::string &input, int32_t max_normalized_bytes,
++      int32_t max_normalized_scalars, int32_t max_token_ids,
++      OfflineTtsPreparedText *out) const override {
++    if (!out || max_normalized_bytes <= 0 || max_normalized_scalars <= 0 ||
++        max_token_ids <= 0 || max_normalized_bytes > 1024 ||
++        max_normalized_scalars > 200 || max_token_ids > 256) {
++      return OfflineTtsFrontendStatus::kInvalidArgument;
++    }
++    if (input.empty()) return OfflineTtsFrontendStatus::kUnsupportedPronunciation;
++    if (input.find("#$|") != std::string::npos ||
++        input.find("|$#") != std::string::npos) {
++      return OfflineTtsFrontendStatus::kUnsupportedPronunciation;
++    }
++    if (input.size() > static_cast<size_t>(max_normalized_bytes)) {
++      return OfflineTtsFrontendStatus::kTextTooLarge;
++    }
++    size_t input_scalars = 0;
++    if (!CountUtf8Scalars(input, &input_scalars)) {
++      return OfflineTtsFrontendStatus::kInvalidUtf8;
++    }
++    if (input_scalars > static_cast<size_t>(max_normalized_scalars)) {
++      return OfflineTtsFrontendStatus::kTextTooLarge;
++    }
++
++    try {
++      out->normalized_text = input;
++      for (const auto &tn : tn_list_) {
++        out->normalized_text = tn->Normalize(out->normalized_text);
++        if (out->normalized_text.size() >
++            static_cast<size_t>(max_normalized_bytes)) {
++          return OfflineTtsFrontendStatus::kTextTooLarge;
++        }
++      }
++      size_t normalized_scalars = 0;
++      if (!CountUtf8Scalars(out->normalized_text, &normalized_scalars)) {
++        return OfflineTtsFrontendStatus::kInvalidUtf8;
++      }
++      if (normalized_scalars >
++          static_cast<size_t>(max_normalized_scalars)) {
++        return OfflineTtsFrontendStatus::kTextTooLarge;
++      }
++
++      const auto &meta_data = model_->GetMetaData();
++      bool has_oov = false;
++      out->token_ids = frontend_->ConvertTextToTokenIdsChecked(
++          out->normalized_text, meta_data.voice, &has_oov);
++      if (has_oov || out->token_ids.empty() ||
++          (out->token_ids.size() == 1 && out->token_ids[0].tokens.empty())) {
++        return OfflineTtsFrontendStatus::kUnsupportedPronunciation;
++      }
++
++      if (meta_data.add_blank && config_.model.vits.data_dir.empty() &&
++          meta_data.frontend != "characters") {
++        for (auto &ids : out->token_ids) {
++          ids.tokens = AddBlank(ids.tokens);
++          if (!ids.tones.empty()) ids.tones = AddBlank(ids.tones);
++        }
++      }
++
++      size_t total_ids = 0;
++      for (const auto &ids : out->token_ids) {
++        if (ids.tokens.empty()) {
++          return OfflineTtsFrontendStatus::kUnsupportedPronunciation;
++        }
++        total_ids += ids.tokens.size();
++        if (!ids.tones.empty() && ids.tones.size() != ids.tokens.size()) {
++          return OfflineTtsFrontendStatus::kFrontendError;
++        }
++      }
++      if (total_ids > static_cast<size_t>(max_token_ids)) {
++        return OfflineTtsFrontendStatus::kTokenLimit;
++      }
++      out->status = OfflineTtsFrontendStatus::kOk;
++      return out->status;
++    } catch (const std::exception &e) {
++      SHERPA_ONNX_LOGE("TTS frontend preflight failed: %s", e.what());
++      return OfflineTtsFrontendStatus::kFrontendError;
++    } catch (...) {
++      SHERPA_ONNX_LOGE("TTS frontend preflight failed with an unknown error");
++      return OfflineTtsFrontendStatus::kFrontendError;
++    }
++  }
++
++  GeneratedAudio GeneratePrepared(
++      const OfflineTtsPreparedText &prepared,
++      const GenerationConfig &gen_config,
++      GeneratedAudioCallback callback = nullptr) const override {
++    if (prepared.status != OfflineTtsFrontendStatus::kOk ||
++        prepared.token_ids.empty()) {
++      return {};
++    }
++    if (gen_config.speed <= 0) {
++      SHERPA_ONNX_LOGE("Speed must be > 0. Given: %f", gen_config.speed);
++      return {};
++    }
++    const auto &meta_data = model_->GetMetaData();
++    int32_t sid = gen_config.sid;
++    if (meta_data.num_speakers != 0 &&
++        (sid < 0 || sid >= meta_data.num_speakers)) {
++      SHERPA_ONNX_LOGE("Invalid speaker id %d; use sid=0", sid);
++      return {};
++    }
++    std::vector<std::vector<int64_t>> x;
++    std::vector<std::vector<int64_t>> tones;
++    x.reserve(prepared.token_ids.size());
++    const bool has_tones = !prepared.token_ids[0].tones.empty();
++    for (const auto &ids : prepared.token_ids) {
++      x.push_back(ids.tokens);
++      if (has_tones) tones.push_back(ids.tones);
++    }
++
++    GeneratedAudio ans;
++    const int32_t batch_size = config_.max_num_sentences;
++    if (batch_size <= 0 || x.size() <= static_cast<size_t>(batch_size)) {
++      ans = Process(x, tones, sid, gen_config.speed, gen_config.silence_scale);
++      if (callback) callback(ans.samples.data(), ans.samples.size(), 1.0);
++      return ans;
++    }
++    size_t k = 0;
++    while (k < x.size()) {
++      std::vector<std::vector<int64_t>> batch_x;
++      std::vector<std::vector<int64_t>> batch_tones;
++      size_t end = std::min(x.size(), k + static_cast<size_t>(batch_size));
++      for (; k < end; ++k) {
++        batch_x.push_back(x[k]);
++        if (has_tones) batch_tones.push_back(tones[k]);
++      }
++      auto audio = Process(batch_x, batch_tones, sid, gen_config.speed,
++                           gen_config.silence_scale);
++      ans.sample_rate = audio.sample_rate;
++      ans.samples.insert(ans.samples.end(), audio.samples.begin(),
++                         audio.samples.end());
++      if (callback && !callback(audio.samples.data(), audio.samples.size(),
++                                 static_cast<float>(k) / x.size())) {
++        break;
++      }
++    }
++    return ans;
+   }
+ 
+   // Supported options in GenerationConfig:
+--- a/sherpa-onnx/c-api/c-api.h
++++ b/sherpa-onnx/c-api/c-api.h
+@@ -2472,6 +2472,59 @@
+ /** @brief Opaque offline TTS handle. */
+ typedef struct SherpaOnnxOfflineTts SherpaOnnxOfflineTts;
+ 
++/** Status returned by offline TTS frontend preflight. */
++typedef enum SherpaOnnxOfflineTtsFrontendStatus {
++  SHERPA_ONNX_TTS_FRONTEND_OK = 0,
++  SHERPA_ONNX_TTS_FRONTEND_INVALID_ARGUMENT = 1,
++  SHERPA_ONNX_TTS_FRONTEND_INVALID_UTF8 = 2,
++  SHERPA_ONNX_TTS_FRONTEND_TEXT_TOO_LARGE = 3,
++  SHERPA_ONNX_TTS_FRONTEND_TOKEN_LIMIT = 4,
++  SHERPA_ONNX_TTS_FRONTEND_UNSUPPORTED_PRONUNCIATION = 5,
++  SHERPA_ONNX_TTS_FRONTEND_ERROR = 6,
++  SHERPA_ONNX_TTS_FRONTEND_WRONG_OWNER = 7,
++} SherpaOnnxOfflineTtsFrontendStatus;
++
++/** Opaque result of running only the fixed TTS text frontend. */
++typedef struct SherpaOnnxOfflineTtsPreparedText
++    SherpaOnnxOfflineTtsPreparedText;
++
++/**
++ * Run the configured VITS text normalizers and frontend without calling ONNX.
++ * Limits apply to normalized UTF-8 and the aggregate IDs in this candidate.
++ * The candidate is rejected if any OOV is ignored by the frontend. On success,
++ * inspect actual IDs and pass this same handle to GeneratePreparedWithConfig.
++ * `status` is always set when non-NULL; destroy the returned handle with
++ * SherpaOnnxDestroyOfflineTtsPreparedText.
++ */
++SHERPA_ONNX_API const SherpaOnnxOfflineTtsPreparedText *
++SherpaOnnxOfflineTtsPrepareText(const SherpaOnnxOfflineTts *tts,
++                                const char *text,
++                                int32_t max_normalized_bytes,
++                                int32_t max_normalized_scalars,
++                                int32_t max_token_ids,
++                                SherpaOnnxOfflineTtsFrontendStatus *status);
++
++SHERPA_ONNX_API SherpaOnnxOfflineTtsFrontendStatus
++SherpaOnnxOfflineTtsPreparedTextGetStatus(
++    const SherpaOnnxOfflineTtsPreparedText *prepared);
++SHERPA_ONNX_API const char *
++SherpaOnnxOfflineTtsPreparedTextGetErrorMessage(
++    const SherpaOnnxOfflineTtsPreparedText *prepared);
++SHERPA_ONNX_API const char *SherpaOnnxOfflineTtsPreparedTextGetNormalizedText(
++    const SherpaOnnxOfflineTtsPreparedText *prepared);
++SHERPA_ONNX_API int32_t SherpaOnnxOfflineTtsPreparedTextGetNumSentences(
++    const SherpaOnnxOfflineTtsPreparedText *prepared);
++SHERPA_ONNX_API int32_t SherpaOnnxOfflineTtsPreparedTextGetNumTokenIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence);
++SHERPA_ONNX_API const int64_t *SherpaOnnxOfflineTtsPreparedTextGetTokenIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence);
++SHERPA_ONNX_API int32_t SherpaOnnxOfflineTtsPreparedTextGetNumToneIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence);
++SHERPA_ONNX_API const int64_t *SherpaOnnxOfflineTtsPreparedTextGetToneIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence);
++SHERPA_ONNX_API void SherpaOnnxDestroyOfflineTtsPreparedText(
++    const SherpaOnnxOfflineTtsPreparedText *prepared);
++
+ /**
+  * @brief Create an offline TTS engine.
+  *
+@@ -2697,6 +2750,14 @@
+   const char *extra;
+ } SherpaOnnxGenerationConfig;
+ 
++/** Generate from the exact prepared IDs; this call does not tokenize again. */
++SHERPA_ONNX_API const SherpaOnnxGeneratedAudio *
++SherpaOnnxOfflineTtsGeneratePreparedWithConfig(
++    const SherpaOnnxOfflineTts *tts,
++    const SherpaOnnxOfflineTtsPreparedText *prepared,
++    const SherpaOnnxGenerationConfig *config,
++    SherpaOnnxGeneratedAudioProgressCallbackWithArg callback, void *arg);
++
+ /**
+  * @brief Generate speech using the advanced configuration interface.
+  *
+--- a/sherpa-onnx/c-api/c-api.cc
++++ b/sherpa-onnx/c-api/c-api.cc
+@@ -6,6 +6,7 @@
+ 
+ #include <algorithm>
+ #include <cstring>
++#include <exception>
+ #include <memory>
+ #include <sstream>
+ #include <string>
+@@ -1453,6 +1454,16 @@
+   std::unique_ptr<sherpa_onnx::OfflineTts> impl;
+ };
+ 
++struct SherpaOnnxOfflineTtsPreparedText {
++  std::unique_ptr<sherpa_onnx::OfflineTtsPreparedText> impl;
++  SherpaOnnxOfflineTtsFrontendStatus status = SHERPA_ONNX_TTS_FRONTEND_ERROR;
++};
++
++static SherpaOnnxOfflineTtsFrontendStatus ToCFrontendStatus(
++    sherpa_onnx::OfflineTtsFrontendStatus status) {
++  return static_cast<SherpaOnnxOfflineTtsFrontendStatus>(status);
++}
++
+ static sherpa_onnx::OfflineTtsConfig GetOfflineTtsConfig(
+     const SherpaOnnxOfflineTtsConfig *config) {
+   sherpa_onnx::OfflineTtsConfig tts_config;
+@@ -1618,6 +1629,101 @@
+   delete tts;
+ }
+ 
++const SherpaOnnxOfflineTtsPreparedText *SherpaOnnxOfflineTtsPrepareText(
++    const SherpaOnnxOfflineTts *tts, const char *text,
++    int32_t max_normalized_bytes, int32_t max_normalized_scalars,
++    int32_t max_token_ids, SherpaOnnxOfflineTtsFrontendStatus *status) {
++  auto *prepared = new SherpaOnnxOfflineTtsPreparedText;
++  prepared->impl =
++      std::make_unique<sherpa_onnx::OfflineTtsPreparedText>();
++  if (!tts || !text) {
++    prepared->status = SHERPA_ONNX_TTS_FRONTEND_INVALID_ARGUMENT;
++  } else {
++    prepared->status = ToCFrontendStatus(tts->impl->PrepareText(
++        text, max_normalized_bytes, max_normalized_scalars, max_token_ids,
++        prepared->impl.get()));
++  }
++  prepared->impl->status = static_cast<sherpa_onnx::OfflineTtsFrontendStatus>(
++      prepared->status);
++  if (status) *status = prepared->status;
++  return prepared;
++}
++
++SherpaOnnxOfflineTtsFrontendStatus
++SherpaOnnxOfflineTtsPreparedTextGetStatus(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {
++  return prepared ? prepared->status : SHERPA_ONNX_TTS_FRONTEND_INVALID_ARGUMENT;
++}
++
++const char *SherpaOnnxOfflineTtsPreparedTextGetErrorMessage(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {
++  switch (SherpaOnnxOfflineTtsPreparedTextGetStatus(prepared)) {
++    case SHERPA_ONNX_TTS_FRONTEND_OK: return "OK";
++    case SHERPA_ONNX_TTS_FRONTEND_INVALID_ARGUMENT: return "INVALID_ARGUMENT";
++    case SHERPA_ONNX_TTS_FRONTEND_INVALID_UTF8: return "INVALID_UTF8";
++    case SHERPA_ONNX_TTS_FRONTEND_TEXT_TOO_LARGE: return "TEXT_TOO_LARGE";
++    case SHERPA_ONNX_TTS_FRONTEND_TOKEN_LIMIT: return "TOKEN_LIMIT";
++    case SHERPA_ONNX_TTS_FRONTEND_UNSUPPORTED_PRONUNCIATION:
++      return "UNSUPPORTED_PRONUNCIATION";
++    case SHERPA_ONNX_TTS_FRONTEND_ERROR: return "FRONTEND_ERROR";
++    case SHERPA_ONNX_TTS_FRONTEND_WRONG_OWNER: return "WRONG_OWNER";
++    default: return "FRONTEND_ERROR";
++  }
++}
++
++const char *SherpaOnnxOfflineTtsPreparedTextGetNormalizedText(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {
++  if (!prepared || prepared->status != SHERPA_ONNX_TTS_FRONTEND_OK ||
++      !prepared->impl) return nullptr;
++  return prepared->impl->normalized_text.c_str();
++}
++
++int32_t SherpaOnnxOfflineTtsPreparedTextGetNumSentences(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {
++  if (!prepared || prepared->status != SHERPA_ONNX_TTS_FRONTEND_OK ||
++      !prepared->impl) return 0;
++  return static_cast<int32_t>(prepared->impl->token_ids.size());
++}
++
++int32_t SherpaOnnxOfflineTtsPreparedTextGetNumTokenIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) {
++  if (!prepared || prepared->status != SHERPA_ONNX_TTS_FRONTEND_OK ||
++      !prepared->impl || sentence < 0 ||
++      sentence >= static_cast<int32_t>(prepared->impl->token_ids.size())) return 0;
++  return static_cast<int32_t>(prepared->impl->token_ids[sentence].tokens.size());
++}
++
++const int64_t *SherpaOnnxOfflineTtsPreparedTextGetTokenIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) {
++  if (!prepared || prepared->status != SHERPA_ONNX_TTS_FRONTEND_OK ||
++      !prepared->impl || sentence < 0 ||
++      sentence >= static_cast<int32_t>(prepared->impl->token_ids.size())) return nullptr;
++  const auto &ids = prepared->impl->token_ids[sentence].tokens;
++  return ids.empty() ? nullptr : ids.data();
++}
++
++int32_t SherpaOnnxOfflineTtsPreparedTextGetNumToneIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) {
++  if (!prepared || prepared->status != SHERPA_ONNX_TTS_FRONTEND_OK ||
++      !prepared->impl || sentence < 0 ||
++      sentence >= static_cast<int32_t>(prepared->impl->token_ids.size())) return 0;
++  return static_cast<int32_t>(prepared->impl->token_ids[sentence].tones.size());
++}
++
++const int64_t *SherpaOnnxOfflineTtsPreparedTextGetToneIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) {
++  if (!prepared || prepared->status != SHERPA_ONNX_TTS_FRONTEND_OK ||
++      !prepared->impl || sentence < 0 ||
++      sentence >= static_cast<int32_t>(prepared->impl->token_ids.size())) return nullptr;
++  const auto &ids = prepared->impl->token_ids[sentence].tones;
++  return ids.empty() ? nullptr : ids.data();
++}
++
++void SherpaOnnxDestroyOfflineTtsPreparedText(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {
++  delete prepared;
++}
++
+ int32_t SherpaOnnxOfflineTtsSampleRate(const SherpaOnnxOfflineTts *tts) {
+   return tts->impl->SampleRate();
+ }
+@@ -1917,6 +2023,67 @@
+   }
+ }
+ 
++const SherpaOnnxGeneratedAudio *
++SherpaOnnxOfflineTtsGeneratePreparedWithConfig(
++    const SherpaOnnxOfflineTts *tts,
++    const SherpaOnnxOfflineTtsPreparedText *prepared,
++    const SherpaOnnxGenerationConfig *config,
++    SherpaOnnxGeneratedAudioProgressCallbackWithArg callback, void *arg) {
++  if (!tts || !prepared || !prepared->impl || !config ||
++      prepared->status != SHERPA_ONNX_TTS_FRONTEND_OK) return nullptr;
++  try {
++  sherpa_onnx::GenerationConfig cfg;
++  if (config->reference_audio) {
++    if (config->reference_audio_len <= 0) {
++      SHERPA_ONNX_LOGE("Invalid reference audio len: %d",
++                       config->reference_audio_len);
++      return nullptr;
++    }
++    cfg.reference_audio.assign(config->reference_audio,
++                               config->reference_audio + config->reference_audio_len);
++  }
++  cfg.silence_scale = SHERPA_ONNX_OR(config->silence_scale, 0.2);
++  cfg.speed = SHERPA_ONNX_OR(config->speed, 1.0);
++  cfg.sid = config->sid;
++  cfg.reference_sample_rate = config->reference_sample_rate;
++  cfg.reference_text = SHERPA_ONNX_OR(config->reference_text, "");
++  cfg.num_steps = SHERPA_ONNX_OR(config->num_steps, 5);
++  if (config->extra && !std::string(config->extra).empty()) {
++    try {
++      auto json = nlohmann::json::parse(config->extra);
++      for (auto &[k, v] : json.items()) {
++        std::string val = v.is_string() ? v.get<std::string>() : v.dump();
++        cfg.extra.insert_or_assign(std::string(k), std::move(val));
++      }
++    } catch (const nlohmann::json::parse_error &e) {
++      SHERPA_ONNX_LOGE("Failed to parse extra JSON: '%s'", e.what());
++      SHERPA_ONNX_LOGE("Ignore the extra opt");
++    }
++  }
++  std::function<int32_t(const float *, int32_t, float)> wrapper;
++  if (callback) {
++    wrapper = [callback, arg](const float *samples, int32_t n, float p) {
++      return callback(samples, n, p, arg);
++    };
++  }
++  auto audio = tts->impl->GeneratePrepared(*prepared->impl, cfg, wrapper);
++  if (audio.samples.empty()) return nullptr;
++  auto ans = std::make_unique<SherpaOnnxGeneratedAudio>();
++  auto samples = std::make_unique<float[]>(audio.samples.size());
++  std::copy(audio.samples.begin(), audio.samples.end(), samples.get());
++  ans->samples = samples.release();
++  ans->n = static_cast<int32_t>(audio.samples.size());
++  ans->sample_rate = audio.sample_rate;
++  return ans.release();
++  } catch (const std::exception &e) {
++    SHERPA_ONNX_LOGE("Prepared TTS generation failed: %s", e.what());
++    return nullptr;
++  } catch (...) {
++    SHERPA_ONNX_LOGE("Prepared TTS generation failed with an unknown error");
++    return nullptr;
++  }
++}
++
+ void SherpaOnnxDestroyOfflineTtsGeneratedAudio(
+     const SherpaOnnxGeneratedAudio *p) {
+   if (p) {
+@@ -1939,6 +2106,39 @@
+   SHERPA_ONNX_LOGE("TTS is not enabled. Please rebuild sherpa-onnx");
+   return 0;
+ }
++
++const SherpaOnnxOfflineTtsPreparedText *SherpaOnnxOfflineTtsPrepareText(
++    const SherpaOnnxOfflineTts *tts, const char *text,
++    int32_t max_normalized_bytes, int32_t max_normalized_scalars,
++    int32_t max_token_ids, SherpaOnnxOfflineTtsFrontendStatus *status) {
++  if (status) *status = SHERPA_ONNX_TTS_FRONTEND_ERROR;
++  return nullptr;
++}
++
++SherpaOnnxOfflineTtsFrontendStatus
++SherpaOnnxOfflineTtsPreparedTextGetStatus(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {
++  return SHERPA_ONNX_TTS_FRONTEND_ERROR;
++}
++const char *SherpaOnnxOfflineTtsPreparedTextGetErrorMessage(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {
++  return "FRONTEND_ERROR";
++}
++
++const char *SherpaOnnxOfflineTtsPreparedTextGetNormalizedText(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) { return nullptr; }
++int32_t SherpaOnnxOfflineTtsPreparedTextGetNumSentences(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) { return 0; }
++int32_t SherpaOnnxOfflineTtsPreparedTextGetNumTokenIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) { return 0; }
++const int64_t *SherpaOnnxOfflineTtsPreparedTextGetTokenIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) { return nullptr; }
++int32_t SherpaOnnxOfflineTtsPreparedTextGetNumToneIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) { return 0; }
++const int64_t *SherpaOnnxOfflineTtsPreparedTextGetToneIds(
++    const SherpaOnnxOfflineTtsPreparedText *prepared, int32_t sentence) { return nullptr; }
++void SherpaOnnxDestroyOfflineTtsPreparedText(
++    const SherpaOnnxOfflineTtsPreparedText *prepared) {}
+ 
+ int32_t SherpaOnnxOfflineTtsNumSpeakers(const SherpaOnnxOfflineTts *tts) {
+   SHERPA_ONNX_LOGE("TTS is not enabled. Please rebuild sherpa-onnx");
+@@ -1992,6 +2192,16 @@
+ 
+ const SherpaOnnxGeneratedAudio *SherpaOnnxOfflineTtsGenerateWithConfig(
+     const SherpaOnnxOfflineTts *tts, const char *text,
++    const SherpaOnnxGenerationConfig *config,
++    SherpaOnnxGeneratedAudioProgressCallbackWithArg callback, void *arg) {
++  SHERPA_ONNX_LOGE("TTS is not enabled. Please rebuild sherpa-onnx");
++  return nullptr;
++}
++
++const SherpaOnnxGeneratedAudio *
++SherpaOnnxOfflineTtsGeneratePreparedWithConfig(
++    const SherpaOnnxOfflineTts *tts,
++    const SherpaOnnxOfflineTtsPreparedText *prepared,
+     const SherpaOnnxGenerationConfig *config,
+     SherpaOnnxGeneratedAudioProgressCallbackWithArg callback, void *arg) {
+   SHERPA_ONNX_LOGE("TTS is not enabled. Please rebuild sherpa-onnx");
+--- a/sherpa-onnx/c-api/sherpa-onnx-symbols-c.exp
++++ b/sherpa-onnx/c-api/sherpa-onnx-symbols-c.exp
+@@ -58,6 +58,7 @@
+ _SherpaOnnxDestroyOfflineStreamResultJson
+ _SherpaOnnxDestroyOfflineTts
+ _SherpaOnnxDestroyOfflineTtsGeneratedAudio
++_SherpaOnnxDestroyOfflineTtsPreparedText
+ _SherpaOnnxDestroyOnlineSpeechDenoiser
+ _SherpaOnnxDestroyOnlinePunctuation
+ _SherpaOnnxDestroyOnlineRecognizer
+@@ -117,8 +118,18 @@
+ _SherpaOnnxOfflineTtsGenerateWithProgressCallback
+ _SherpaOnnxOfflineTtsGenerateWithProgressCallbackWithArg
+ _SherpaOnnxOfflineTtsGenerateWithZipvoice
++_SherpaOnnxOfflineTtsGeneratePreparedWithConfig
+ _SherpaOnnxOfflineTtsNumSpeakers
+ _SherpaOnnxOfflineTtsSampleRate
++_SherpaOnnxOfflineTtsPrepareText
++_SherpaOnnxOfflineTtsPreparedTextGetNormalizedText
++_SherpaOnnxOfflineTtsPreparedTextGetErrorMessage
++_SherpaOnnxOfflineTtsPreparedTextGetNumSentences
++_SherpaOnnxOfflineTtsPreparedTextGetNumTokenIds
++_SherpaOnnxOfflineTtsPreparedTextGetNumToneIds
++_SherpaOnnxOfflineTtsPreparedTextGetStatus
++_SherpaOnnxOfflineTtsPreparedTextGetTokenIds
++_SherpaOnnxOfflineTtsPreparedTextGetToneIds
+ _SherpaOnnxOnlinePunctuationAddPunct
+ _SherpaOnnxOnlinePunctuationFreeText
+ _SherpaOnnxOnlineSpeechDenoiserFlush

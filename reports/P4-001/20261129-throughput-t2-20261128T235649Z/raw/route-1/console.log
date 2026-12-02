@@ -1,0 +1,918 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:29:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp server ready on port 9999
+source {D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t2\reports\P4-005\20261125-projection-core-ooc\raw\native-env.tcl}
+# set ::env(RDI_LIBDIR) [file normalize D:/vivado/2025.2/Vivado/lib/win64.o]
+# set_param general.maxThreads 1
+# set rtl_flow [lindex $argv 0]
+# set argv [lrange $argv 1 end]
+# set argc [llength $argv]
+# source $rtl_flow
+## lassign $argv root raw checkpoint
+## set argv [list [file join $root $checkpoint] $raw 6.250]
+## set argc 3
+## source [file join $root reports P4-001 20261128-m8-clock-validation raw route_m8_ooc.tcl]
+### if {$argc < 2 || $argc > 3} { error {expected checkpoint, report directory, and optional clock period} }
+### lassign $argv checkpoint report_dir clock_period
+### if {[current_design -quiet] ne {} && [file exists defer_route]} {
+###     puts {M8 implementation deferred after synthesis by work-directory marker}
+###     return
+### }
+### file mkdir $report_dir
+### if {[current_design -quiet] eq {}} {
+###     open_checkpoint [file normalize $checkpoint]
+### }
+Command: open_checkpoint D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/build/throughput-t2-ooc-1/m8_synth.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 361.684 ; gain = 7.098
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.407 . Memory (MB): peak = 982.512 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 7282 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'compute_engine_top' is not ideal for floorplanning, since the cellview 'm8_w4_broadcast_array' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.175 . Memory (MB): peak = 1119.703 ; gain = 14.406
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 1743.277 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:41 ; elapsed = 00:00:44 . Memory (MB): peak = 1743.277 ; gain = 1399.535
+### if {$argc == 3} {
+###     create_clock -name compute -period $clock_period [get_ports clk_compute]
+### }
+WARNING: [Constraints 18-619] A clock with name 'compute' already exists, overwriting the previous clock with the same name.
+### opt_design
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1743.277 ; gain = 0.000
+
+Starting Cache Timing Information Task
+Ending Cache Timing Information Task | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.377 . Memory (MB): peak = 1743.277 ; gain = 0.000
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.064 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 1 Initialization | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.067 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.159 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.210 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 2 Timer Update And Timing Data Collection | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.217 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 1fb7a5c06
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Retarget | Checksum: 1fb7a5c06
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 0 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 1eb19c6b4
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Constant propagation | Checksum: 1eb19c6b4
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.035 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 5 Sweep | Checksum: 18db2b1e9
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Sweep | Checksum: 18db2b1e9
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 18db2b1e9
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2187.051 ; gain = 0.000
+BUFG optimization | Checksum: 18db2b1e9
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 18db2b1e9
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Shift Register Optimization | Checksum: 18db2b1e9
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 18db2b1e9
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Post Processing Netlist | Checksum: 18db2b1e9
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: d8a12664
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.066 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: d8a12664
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 9 Finalization | Checksum: d8a12664
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |               0  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: d8a12664
+
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: d8a12664
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.043 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: d8a12664
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 2187.051 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+18 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2187.051 ; gain = 443.773
+### place_design
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Implementation
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 7602e312
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 91c7625c
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 15c6f17ce
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 15c6f17ce
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: 15c6f17ce
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 14acda0dc
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: cb775e6b
+
+Time (s): cpu = 00:00:44 ; elapsed = 00:00:45 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: cb775e6b
+
+Time (s): cpu = 00:00:44 ; elapsed = 00:00:45 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 1879c2961
+
+Time (s): cpu = 00:01:40 ; elapsed = 00:01:43 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 1d853d948
+
+Time (s): cpu = 00:01:54 ; elapsed = 00:01:58 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 1619 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 730 nets or LUTs. Breaked 0 LUT, combined 730 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-457] Pass 1. Identified 2 candidate cells for DSP register optimization.
+INFO: [Physopt 32-665] Processed cell narrow_weights.array_inst/rows[0].cols[0].pair_multiply.prepacked.mul/product_stage.lane_source_reg. 9 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell narrow_weights.array_inst/rows[6].cols[0].pair_multiply.prepacked.mul/product_stage.lane_source_reg. 9 registers were pushed out.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 2 nets or cells. Created 18 new cells, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.035 . Memory (MB): peak = 2187.051 ; gain = 0.000
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            730  |                   730  |           0  |           1  |  00:00:02  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |           18  |              0  |                     2  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |           18  |            730  |                   732  |           0  |           9  |  00:00:03  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 268a3a22b
+
+Time (s): cpu = 00:02:08 ; elapsed = 00:02:12 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 2.5 Global Place Phase2 | Checksum: 1f4f29d10
+
+Time (s): cpu = 00:02:10 ; elapsed = 00:02:14 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 2 Global Placement | Checksum: 1f4f29d10
+
+Time (s): cpu = 00:02:10 ; elapsed = 00:02:14 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 1acc0a7fd
+
+Time (s): cpu = 00:02:21 ; elapsed = 00:02:25 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1df4a771a
+
+Time (s): cpu = 00:02:38 ; elapsed = 00:02:43 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 22123b304
+
+Time (s): cpu = 00:02:38 ; elapsed = 00:02:43 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 1f3608b34
+
+Time (s): cpu = 00:02:38 ; elapsed = 00:02:44 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 2152a5d89
+
+Time (s): cpu = 00:03:00 ; elapsed = 00:03:06 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 265f60c82
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:03:13 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 20956b84d
+
+Time (s): cpu = 00:03:11 ; elapsed = 00:03:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 1fd5b0f2b
+
+Time (s): cpu = 00:03:12 ; elapsed = 00:03:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 3.9 Fast Optimization
+Phase 3.9 Fast Optimization | Checksum: 223be04fb
+
+Time (s): cpu = 00:03:33 ; elapsed = 00:03:40 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: 223be04fb
+
+Time (s): cpu = 00:03:33 ; elapsed = 00:03:41 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 21e6357cd
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 1 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.673 | TNS=-223.860 |
+Phase 1 Physical Synthesis Initialization | Checksum: 251c5a5bc
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2187.051 ; gain = 0.000
+INFO: [Place 46-33] Processed net narrow_weights.array_inst/rows[2].cols[4].acc[0]_i_1_n_0, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-56] BUFG insertion identified 1 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 1, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 1d9482d9a
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 21e6357cd
+
+Time (s): cpu = 00:03:54 ; elapsed = 00:04:01 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=-0.195. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 1304b1ed8
+
+Time (s): cpu = 00:05:06 ; elapsed = 00:05:17 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Time (s): cpu = 00:05:06 ; elapsed = 00:05:17 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 4.1 Post Commit Optimization | Checksum: 1304b1ed8
+
+Time (s): cpu = 00:05:06 ; elapsed = 00:05:17 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 1304b1ed8
+
+Time (s): cpu = 00:05:07 ; elapsed = 00:05:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                2x2|                2x2|
+|___________|___________________|___________________|
+|      South|                1x1|                4x4|
+|___________|___________________|___________________|
+|       East|                8x8|                4x4|
+|___________|___________________|___________________|
+|       West|                1x1|                2x2|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 1304b1ed8
+
+Time (s): cpu = 00:05:07 ; elapsed = 00:05:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 4.3 Placer Reporting | Checksum: 1304b1ed8
+
+Time (s): cpu = 00:05:08 ; elapsed = 00:05:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.175 . Memory (MB): peak = 2187.051 ; gain = 0.000
+
+Time (s): cpu = 00:05:08 ; elapsed = 00:05:18 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: c482df14
+
+Time (s): cpu = 00:05:08 ; elapsed = 00:05:19 . Memory (MB): peak = 2187.051 ; gain = 0.000
+Ending Placer Task | Checksum: 85692c81
+
+Time (s): cpu = 00:05:08 ; elapsed = 00:05:19 . Memory (MB): peak = 2187.051 ; gain = 0.000
+37 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:05:15 ; elapsed = 00:05:26 . Memory (MB): peak = 2187.051 ; gain = 0.000
+### report_timing_summary -report_unconstrained -file [file join $report_dir placed_timing.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk_compute" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 2187.051 ; gain = 0.000
+### route_design
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+
+
+Starting Routing Task
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 112e147c ConstDB: 0 ShapeSum: 5e41a515 RouteDB: 15f972f0
+WARNING: [Route 35-197] Clock port "clk_compute" does not have an associated HD.CLK_SRC. Without this constraint, timing analysis may not be accurate and upstream checks cannot be done to ensure correct clock placement.
+WARNING: [Route 35-198] Port "mac_b[27]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[27]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[26]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[26]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[19]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[19]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[24]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[24]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[25]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[25]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[18]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[18]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[17]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[17]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[16]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[16]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[243]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[243]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[242]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[242]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[241]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[241]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[240]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[240]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[195]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[195]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[194]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[194]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[193]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[193]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[192]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[192]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[203]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[203]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[202]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[202]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[200]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[200]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[201]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[201]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[251]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[251]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[250]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[250]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[248]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[248]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[249]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[249]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[57]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[57]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[56]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[56]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[51]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[51]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[58]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[58]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[59]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[59]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[235]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[235]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[234]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[234]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[227]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[227]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[232]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[232]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[233]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[233]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "rst_compute" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "rst_compute". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[226]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[226]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[225]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[225]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[224]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[224]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[50]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[50]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[49]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[49]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[48]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[48]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[41]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[41]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[40]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[40]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[35]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[35]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[42]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[42]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[43]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[43]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[34]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[34]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[33]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[33]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[32]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[32]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[187]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[187]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[186]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[186]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[179]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[179]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[184]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[184]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[185]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[185]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[95]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[95]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "tile_req_m_valid[11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "tile_req_m_valid[11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[94]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[94]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[93]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[93]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[92]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[92]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[91]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[91]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[90]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[90]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[89]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[89]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[88]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[88]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[163]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[163]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[162]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[162]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[161]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[161]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[160]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[160]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[178]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[178]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[177]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[177]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_b[176]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_b[176]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cancel" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cancel". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[39]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[39]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[127]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[127]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[38]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[38]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[37]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[37]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[36]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[36]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[87]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[87]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[126]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[126]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[125]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[125]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[124]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[124]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[35]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[35]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "mac_a[34]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "mac_a[34]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+INFO: [Common 17-14] Message 'Route 35-198' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Constraints 18-8777] Unable to split tiles. All required files are not available.
+Post Restoration Checksum: NetGraph: f192a837 | NumContArr: 8cfff99b | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 303e4970c
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:59 . Memory (MB): peak = 2217.258 ; gain = 30.207
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 303e4970c
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:59 . Memory (MB): peak = 2217.258 ; gain = 30.207
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 303e4970c
+
+Time (s): cpu = 00:00:57 ; elapsed = 00:00:59 . Memory (MB): peak = 2217.258 ; gain = 30.207
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 305c96b1f
+
+Time (s): cpu = 00:01:17 ; elapsed = 00:01:19 . Memory (MB): peak = 2217.258 ; gain = 30.207
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.039  | TNS=0.000  | WHS=0.096  | THS=0.000  |
+
+
+Phase 2.4 Soft Constraint Pins - Fast Budgeting
+Phase 2.4 Soft Constraint Pins - Fast Budgeting | Checksum: 331864caf
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:01:27 . Memory (MB): peak = 2331.973 ; gain = 144.922
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 35042
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 35042
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 331864caf
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:01:27 . Memory (MB): peak = 2331.973 ; gain = 144.922
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 331864caf
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:01:28 . Memory (MB): peak = 2331.973 ; gain = 144.922
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 2930f2cd7
+
+Time (s): cpu = 00:01:44 ; elapsed = 00:01:48 . Memory (MB): peak = 2390.930 ; gain = 203.879
+Phase 4 Initial Routing | Checksum: 2930f2cd7
+
+Time (s): cpu = 00:01:44 ; elapsed = 00:01:48 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 2794
+ Number of Nodes with overlaps = 270
+ Number of Nodes with overlaps = 62
+ Number of Nodes with overlaps = 30
+ Number of Nodes with overlaps = 19
+ Number of Nodes with overlaps = 11
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.023 | TNS=-0.091 | WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Global Iteration 0 | Checksum: 34e95d118
+
+Time (s): cpu = 00:02:27 ; elapsed = 00:02:33 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 223
+ Number of Nodes with overlaps = 78
+ Number of Nodes with overlaps = 27
+ Number of Nodes with overlaps = 12
+ Number of Nodes with overlaps = 16
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.223 | TNS=-11.706| WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 172519149
+
+Time (s): cpu = 00:02:42 ; elapsed = 00:02:49 . Memory (MB): peak = 2390.930 ; gain = 203.879
+Phase 5 Rip-up And Reroute | Checksum: 172519149
+
+Time (s): cpu = 00:02:42 ; elapsed = 00:02:49 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 17b78cb61
+
+Time (s): cpu = 00:02:45 ; elapsed = 00:02:52 . Memory (MB): peak = 2390.930 ; gain = 203.879
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.023 | TNS=-0.091 | WHS=N/A    | THS=N/A    |
+
+ Number of Nodes with overlaps = 0
+Phase 6.1 Delay CleanUp | Checksum: 1de0a0c95
+
+Time (s): cpu = 00:02:45 ; elapsed = 00:02:52 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 1de0a0c95
+
+Time (s): cpu = 00:02:45 ; elapsed = 00:02:52 . Memory (MB): peak = 2390.930 ; gain = 203.879
+Phase 6 Delay and Skew Optimization | Checksum: 1de0a0c95
+
+Time (s): cpu = 00:02:45 ; elapsed = 00:02:52 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.012  | TNS=0.000  | WHS=0.097  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 1e181ac31
+
+Time (s): cpu = 00:02:47 ; elapsed = 00:02:54 . Memory (MB): peak = 2390.930 ; gain = 203.879
+Phase 7 Post Hold Fix | Checksum: 1e181ac31
+
+Time (s): cpu = 00:02:47 ; elapsed = 00:02:54 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 17.3873 %
+  Global Horizontal Routing Utilization  = 17.8406 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 1e181ac31
+
+Time (s): cpu = 00:02:48 ; elapsed = 00:02:54 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 1e181ac31
+
+Time (s): cpu = 00:02:48 ; elapsed = 00:02:55 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 1cb5cbc21
+
+Time (s): cpu = 00:02:54 ; elapsed = 00:03:01 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 1cb5cbc21
+
+Time (s): cpu = 00:02:54 ; elapsed = 00:03:01 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.012  | TNS=0.000  | WHS=0.097  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 12 Post Router Timing | Checksum: 1cb5cbc21
+
+Time (s): cpu = 00:02:54 ; elapsed = 00:03:01 . Memory (MB): peak = 2390.930 ; gain = 203.879
+Total Elapsed time in route_design: 181.049 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: daffbaef
+
+Time (s): cpu = 00:02:54 ; elapsed = 00:03:01 . Memory (MB): peak = 2390.930 ; gain = 203.879
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: daffbaef
+
+Time (s): cpu = 00:02:54 ; elapsed = 00:03:01 . Memory (MB): peak = 2390.930 ; gain = 203.879
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+11 Infos, 102 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:02:55 ; elapsed = 00:03:02 . Memory (MB): peak = 2390.930 ; gain = 203.879
+### report_route_status -file [file join $report_dir route_status.rpt]
+report_route_status: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2390.930 ; gain = 0.000
+### report_drc -file [file join $report_dir routed_drc.rpt]
+Command: report_drc -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/reports/P4-001/20261129-throughput-t2-20261128T235649Z/raw/route-1/routed_drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/vivado/2025.2/data/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/vivado/2025.2/Vivado/data/ip'.
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:interface:adma:1.0'. The one found in location 'd:/vivado/2025.2/data/rsb/iprepos/pspmc_v1_4/interfaces/adma.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/rsb/iprepos/pspmc_v1_4/interfaces/adma.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:interface:ps_pl_irq:1.0'. The one found in location 'd:/vivado/2025.2/data/rsb/iprepos/pspmc_v1_4/interfaces/ps_pl_irq/ps_pl_irq.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/rsb/iprepos/pspmc_v1_4/interfaces/ps_pl_irq/ps_pl_irq.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:interface:sem_emio:1.0'. The one found in location 'd:/vivado/2025.2/data/rsb/iprepos/pspmc_v1_4/interfaces/sem_emio_v1_0/sem_emio.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/rsb/iprepos/pspmc_v1_4/interfaces/sem_emio_v1_0/sem_emio.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:user:smmu:1.0'. The one found in location 'd:/vivado/2025.2/data/rsb/iprepos/pspmc_v1_4/interfaces/smmu.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/rsb/iprepos/pspmc_v1_4/interfaces/smmu.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:statistics_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/an_lt_v1_0/interfaces/statistics_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/an_lt_v1_0/interfaces/statistics_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:an_lt_ctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/an_lt_v1_0/interfaces/an_lt_ctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/an_lt_v1_0/interfaces/an_lt_ctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora64b66b:transceiver_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/transceiver_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/transceiver_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora64b66b:GT_Serial_Transceiver_Pins_TX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/GT_Serial_Transceiver_Pins_TX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/GT_Serial_Transceiver_Pins_TX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora64b66b:GT_Serial_Transceiver_Pins_RX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/GT_Serial_Transceiver_Pins_RX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/GT_Serial_Transceiver_Pins_RX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora64b66b:aurora_64b66b_QPLL_CONTROL_IN:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/QPLL_CONTROL_IN.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/QPLL_CONTROL_IN.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora64b66b:aurora_64b66b_QPLL_CONTROL_OUT:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/QPLL_CONTROL_OUT.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/QPLL_CONTROL_OUT.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora64b66b:core_status_out:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/core_status_out.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/core_status_out.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora64b66b:core_control_in:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/core_control_in.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_64b66b_v13_0/interfaces/core_control_in.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:transceiver_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/transceiver_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/transceiver_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:GT_Serial_Transceiver_Pins_TX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/GT_Serial_Transceiver_Pins_TX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/GT_Serial_Transceiver_Pins_TX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:GT_Serial_Transceiver_Pins_RX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/GT_Serial_Transceiver_Pins_RX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/GT_Serial_Transceiver_Pins_RX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:QPLL_CONTROL_IN:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/QPLL_CONTROL_IN.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/QPLL_CONTROL_IN.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:QPLL_CONTROL_OUT:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/QPLL_CONTROL_OUT.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/QPLL_CONTROL_OUT.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:core_status_out:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/core_status_out.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/core_status_out.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:core_control_in:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/core_control_in.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/core_control_in.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:SIDEBAND_Pins_TX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/SIDEBAND_Pins_TX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/SIDEBAND_Pins_TX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_aurora:SIDEBAND_Pins_RX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/SIDEBAND_Pins_RX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/aurora_8b10b_v11_1/interfaces/SIDEBAND_Pins_RX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_pcie3_7x:cfg_status_ats:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie3_v3_0/interfaces/cfg_status_ats.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie3_v3_0/interfaces/cfg_status_ats.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_pcie3_7x:cfg_status_pri:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie3_v3_0/interfaces/cfg_status_pri.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie3_v3_0/interfaces/cfg_status_pri.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_pcie3_7x:pcie3_7x_transceiver_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_7x_transceiver_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_7x_transceiver_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_pcie3_ultrascale:pcie3_us_transceiver_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_us_transceiver_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_us_transceiver_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_pcie4_ultrascale_plus:pcie4_us_plus_transceiver_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie4_us_plus_transceiver_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie4_us_plus_transceiver_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_pcie3_ultrascale:ext_shared_logic:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_us_ext_shared_logic.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_us_ext_shared_logic.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_pcie3_ultrascale:int_shared_logic:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_us_int_shared_logic.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie3_v3_0/interfaces/pcie3_us_int_shared_logic.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_axi_pcie:transceiver_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_pcie_v2_9/interfaces/transceiver_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_pcie_v2_9/interfaces/transceiver_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_startup_io:startup_io:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/axi_quad_spi_v3_2/startup_io.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/axi_quad_spi_v3_2/startup_io.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:gt_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/gt_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/gt_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:lbus_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/lbus_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/lbus_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:ctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/ctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/ctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:flowctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/flowctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/flowctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:drp_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/drp_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/drp_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:ieee_1588_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/ieee_1588_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/ieee_1588_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:shared_logic_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/shared_logic_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/shared_logic_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:rs_fec_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/rs_fec_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/rs_fec_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac_usplus:otn_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_usplus_v3_1/interfaces/otn_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_usplus_v3_1/interfaces/otn_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:gt_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/gt_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/gt_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:lbus_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/lbus_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/lbus_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:statistics_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/statistics_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/statistics_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:ctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/ctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/ctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:flowctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/flowctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/flowctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:drp_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/drp_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/drp_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:ieee_1588_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/ieee_1588_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/ieee_1588_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:shared_logic_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/shared_logic_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/shared_logic_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:rs_fec_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/rs_fec_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/rs_fec_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cmac:an_lt_ctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cmac_v2_6/interfaces/an_lt_ctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cmac_v2_6/interfaces/an_lt_ctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_qdma:s_axis_c2h_cmpt:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm4_v1_0/interfaces/s_axis_cmpt.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm4_v1_0/interfaces/s_axis_cmpt.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_qdma:m_axis_h2c:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm4_v1_0/interfaces/m_axis_h2c.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm4_v1_0/interfaces/m_axis_h2c.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_qdma:s_axis_c2h:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm4_v1_0/interfaces/s_axis_c2h.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm4_v1_0/interfaces/s_axis_c2h.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm4:ps_cpm:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm4_v1_0/interfaces/ps_cpm.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm4_v1_0/interfaces/ps_cpm.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5:dpll_tst:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5_v1_0/interfaces/dpll_tst.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5_v1_0/interfaces/dpll_tst.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5:ps_cpm:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5_v1_0/interfaces/ps_cpm.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5_v1_0/interfaces/ps_cpm.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5n:csi_local_crdt:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5n_v1_0/interfaces/csi_local_crdt.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5n_v1_0/interfaces/csi_local_crdt.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5n:csi_seg:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5n_v1_0/interfaces/csi_seg.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5n_v1_0/interfaces/csi_seg.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5n:cxl:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5n_v1_0/interfaces/cxl.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5n_v1_0/interfaces/cxl.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5n:msgld_dat:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5n_v1_0/interfaces/msgld_dat.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5n_v1_0/interfaces/msgld_dat.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5n:msgld_req:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5n_v1_0/interfaces/msgld_req.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5n_v1_0/interfaces/msgld_req.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5n:msgst:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5n_v1_0/interfaces/msgst.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5n_v1_0/interfaces/msgst.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm5n:ps_cpm:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm5n_v1_0/interfaces/ps_cpm.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm5n_v1_0/interfaces/ps_cpm.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:cpi_data:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_data.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_data.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:cpi_global:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_global.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_global.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:cpi_req:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_req.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_req.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:cpi_rsp:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_rsp.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/cpi_rsp.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:cxl:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/cxl.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/cxl.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:pcie_cfg_status:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_cfg_status.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_cfg_status.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:pcie_elbi:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_elbi.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_elbi.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:pcie_flr:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_flr.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_flr.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:pcie_msi:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_msi.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_msi.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:pcie_msix:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_msix.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_msix.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm6:pcie_strm:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_strm.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/pcie_strm.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpm:ps_cpm:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpm6_v1_0/interfaces/ps_cpm.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpm6_v1_0/interfaces/ps_cpm.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpri:control_and_status:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpri_v8_12/control_and_status.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpri_v8_12/control_and_status.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpri:management:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpri_v8_12/management.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpri_v8_12/management.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpri:configuration:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpri_v8_12/configuration.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpri_v8_12/configuration.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpri:alignment:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpri_v8_12/alignment.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpri_v8_12/alignment.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpri:transceiver_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpri_v8_12/transceiver_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpri_v8_12/transceiver_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpri:transceiver_monitor:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpri_v8_12/transceiver_monitor.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpri_v8_12/transceiver_monitor.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_cpri:hard_fec:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/cpri_v8_12/hard_fec.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/cpri_v8_12/hard_fec.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_dcmac:dcmac_ctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/dcmac_v3_1/interfaces/dcmac_ctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/dcmac_v3_1/interfaces/dcmac_ctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_dfx_bitstream_monitor:li:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/dfx_bitstream_monitor_v1_0/interfaces/li.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/dfx_bitstream_monitor_v1_0/interfaces/li.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_dfx_bitstream_monitor:hi:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/dfx_bitstream_monitor_v1_0/interfaces/hi.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/dfx_bitstream_monitor_v1_0/interfaces/hi.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:gt_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/gt_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/gt_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:drp_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/drp_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/drp_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:shared_logic_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/shared_logic_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/shared_logic_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:user_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/user_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/user_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:statistics_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/statistics_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/statistics_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:ctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/ctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/ctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:flowctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/flowctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/flowctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_ethernet_1_10_25g:an_lt_fec_ctrl_ports_int:2.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/an_lt_fec_ctrl_ports_int.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/ethernet_1_10_25g_v3_0/interfaces/an_lt_fec_ctrl_ports_int.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_gig_ethernet_pcs_pma:gt_xcvr_debug_io:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/gig_ethernet_pcs_pma_v17_0/gt_xcvr_debug_io.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/gig_ethernet_pcs_pma_v17_0/gt_xcvr_debug_io.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:interface:gt_hsclk_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_hsclk_debug_v1_0/gt_hsclk_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_hsclk_debug_v1_0/gt_hsclk_debug.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:interface:gt_rxmargin_intf:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_rxmargin_intf_v1_0/gt_rxmargin_intf.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_rxmargin_intf_v1_0/gt_rxmargin_intf.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_versal_transceiver:GT_Serial_RX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/gt_quad_base_v1_1/interfaces/GT_Serial_RX_v1_0/GT_Serial_RX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/gt_quad_base_v1_1/interfaces/GT_Serial_RX_v1_0/GT_Serial_RX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:display_versal_transceiver:GT_Serial_TX:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/gt_quad_base_v1_1/interfaces/GT_Serial_TX_v1_0/GT_Serial_TX.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/gt_quad_base_v1_1/interfaces/GT_Serial_TX_v1_0/GT_Serial_TX.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:signal:gt_refclk:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_refclk_v1_0/gt_refclk.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_refclk_v1_0/gt_refclk.xml'
+WARNING: [IP_Flow 19-4830] Duplicate Interface found for 'xilinx.com:interface:gt_channel_debug:1.0'. The one found in location 'd:/vivado/2025.2/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_channel_debug_v1_0/gt_channel_debug.xml' will take precedence over the same Interface in location 'd:/vivado/2025.2/Vivado/data/ip/xilinx/gt_quad_base_v1_1/interfaces/gt_channel_debug_v1_0/gt_channel_debug.xml'
+INFO: [Common 17-14] Message 'IP_Flow 19-4830' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/reports/P4-001/20261129-throughput-t2-20261128T235649Z/raw/route-1/routed_drc.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2390.930 ; gain = 0.000
+### report_utilization -file [file join $report_dir routed_utilization.rpt]
+### report_timing_summary -report_unconstrained -file [file join $report_dir routed_timing.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: min_max.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk_compute" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 2390.930 ; gain = 0.000
+### report_timing -delay_type max -max_paths 10 -file [file join $report_dir routed_paths.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Delay Type: max.
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 10 -nworst 1 -delay_type max -sort_by slack.
+### write_checkpoint -force m8_routed.dcp
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.201 . Memory (MB): peak = 2390.930 ; gain = 0.000
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2390.930 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2390.930 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.952 . Memory (MB): peak = 2390.930 ; gain = 0.000
+Wrote PlaceStorage: Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 2390.930 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.137 . Memory (MB): peak = 2390.930 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 2390.930 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2390.930 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/build/throughput-t2-route-1/m8_routed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2390.930 ; gain = 0.000
+### puts {PASS: M8_OOC_IMPLEMENTATION_COMPLETED}
+PASS: M8_OOC_IMPLEMENTATION_COMPLETED
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 01:40:35 2026...

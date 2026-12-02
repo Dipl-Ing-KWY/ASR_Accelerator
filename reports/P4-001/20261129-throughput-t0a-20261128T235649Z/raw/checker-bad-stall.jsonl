@@ -1,0 +1,3 @@
+{"edge":0,"phase":"load","axis":{"input":{"valid":true,"ready":false,"role":"A","payload":{"data":1,"keep":255,"last":false}}}}
+{"edge":1,"phase":"compute","axis":{"input":{"valid":true,"ready":true,"role":"A","payload":{"data":9,"keep":255,"last":false}}},"events":["ram_write","mac_fire"]}
+{"edge":2,"phase":"stop","drop":true,"axis":{"input":{"valid":true,"ready":true,"role":"B","payload":{"data":2,"keep":15,"last":true}}}}

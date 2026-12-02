@@ -1,0 +1,23 @@
+Task: T2 W4 narrow accumulator leaf implementation
+Working directory: D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t2
+Plan commit: 991af3d7bc8865ea46f7a1d227a4ef09f8a557be
+Plan blob: d16cc80c7d20c565d41d3bc00698d5eaa04b64f8
+Base source commit: f31900ec87253cde0116c096d45abaf54305257a
+Base source blob: 82673356b6a3a04b68fa7794b9294a40c67e6335
+Working source blob after patch: 45d5a44c030d4a7d2b84b7a39607093ce108123a
+Tool: Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)
+
+COMMAND: iverilog -g2012 -s m8_w4_broadcast_array -o NUL pl/rtl/compute/m8_w4_broadcast_array.sv
+EXIT_CODE: 0
+
+COMMAND: iverilog -g2012 -s m8_w4_broadcast_array -Pm8_w4_broadcast_array.NARROW_ACC=1 -Pm8_w4_broadcast_array.MAX_TOTAL_K=4096 -Pm8_w4_broadcast_array.ACC_WIDTH=32 -o NUL pl/rtl/compute/m8_w4_broadcast_array.sv
+EXIT_CODE: 0
+
+COMMAND: iverilog -g2012 -s m8_w4_broadcast_array -Pm8_w4_broadcast_array.NARROW_ACC=1 -Pm8_w4_broadcast_array.MAX_TOTAL_K=4097 -Pm8_w4_broadcast_array.ACC_WIDTH=32 -o NUL pl/rtl/compute/m8_w4_broadcast_array.sv
+EXIT_CODE: 0
+
+COMMAND: iverilog -g2012 -s m8_w4_broadcast_array -Pm8_w4_broadcast_array.NARROW_ACC=1 -Pm8_w4_broadcast_array.MAX_TOTAL_K=4096 -Pm8_w4_broadcast_array.ACC_WIDTH=40 -o NUL pl/rtl/compute/m8_w4_broadcast_array.sv
+EXIT_CODE: 0
+
+COMMAND: git diff --check
+EXIT_CODE: 0

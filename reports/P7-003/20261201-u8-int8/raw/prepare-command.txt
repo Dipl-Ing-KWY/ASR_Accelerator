@@ -1,0 +1,7 @@
+Command: python reports/P7-003/20261201-u8-int8/raw/prepare_replay.py D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/test_wavs build/u8-replay
+Python 3.11.5
+NumPy 1.24.3 SciPy 1.11.1
+Staging kit SHA-256 d03847fe32e7921ecc4aa1bfce42f5ebfee3576bc92e231040ef3976095c026a
+Exact U2 two-thread re-link SHA-256 342564740ab1ed091e3613b76d4470d0cc77b7656c894514a9fc6d91d0f155e9
+Exact U1 module SHA-256 f01bf0a91c139577f4d2229292cc5324bf1aa17e772e7bb374d5a52bed427d7e
+T5 reference firmware SHA-256 64e28eedb0e558ae66a6d48c5a9778e83fdabec1742011e46df351415519988e

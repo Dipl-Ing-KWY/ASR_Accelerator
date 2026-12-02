@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "generated group table and binding only",
+  "groups": 4,
+  "leaves": 48,
+  "manifest": {
+    "deployable": false,
+    "profile_id": "navigator-u3-btt19-fixed-panel-v1",
+    "contract_sha256": "73641b4042d0d92febca550663d44b4c79880ac2abfd0938c5276d4d1c40eb8c",
+    "ledger_sha256": "acc490a3d554515d3fb2533744d6bf57c02bf84173b82c8b21e995b1b0fb8504",
+    "t5_profile_sha256": "efe11f82273251ddc655119cb45ee1a85db907f1c635a1b0960edfbd92c45a03",
+    "control_profile_sha256": "9ae6e2f944cfdfaa902ed1bebef0aee3b9aa212f5a9e5cf27fd32708e9ea279d",
+    "group_profile_sha256": "e143bd5ff9a477f00268be577cb0a0778a0198e1b4076dd7618084f295e245bb",
+    "u3_control_pkg_sha256": "48d05bb1b96ba2c5a489ca358626574c6113c20ac4328e1fd0cd56166e81d9ae",
+    "t5_reference_constants_sha256": "995a50ccd9e7f138eb268b1e379738f4f3cb7d162ce4744fec52448945323c4f",
+    "generated": {
+      "m6_control_params_pkg.sv": "12eddf16f6eaa239b791f0f67d1a016e2b52f461581abeaa75188e9419557fa2",
+      "asr_m6_control_generated.h": "8d36c2f4d513df71f53ca88937b5f01f4f96379f4e732b63d0b7665e5194a03f",
+      "m7_u3_btt19_group_params_pkg.sv": "2ffb6914e69082584dec3b3500b8c50e3e9fc5271029a375690a613d1d5c9607"
+    },
+    "abi": {
+      "IP_ID": 1295405913,
+      "ABI_VERSION": 2147483652,
+      "BUILD_ID": 4127588354,
+      "CONFIG_ID": 4127589377
+    },
+    "selectors": [
+      2147483664,
+      2147483665,
+      2147483666,
+      2147483667
+    ],
+    "group_tx_bytes": [
+      505952,
+      505952,
+      133216,
+      133216
+    ],
+    "group_rx_bytes": [
+      12288,
+      12288,
+      12288,
+      12288
+    ]
+  }
+}

@@ -1,6 +1,13 @@
 `default_nettype none
 // Offline projection core. The board/BD shell and coordinated reset live outside it.
-module navigator_projection_core (
+module navigator_projection_core #(
+    parameter bit MAC_PIPELINE = 1'b0,
+    parameter bit BROADCAST_OPERANDS = 1'b0,
+    parameter bit T5_PANEL_CACHE = 1'b0,
+    parameter bit CONTINUOUS_K = 1'b0,
+    parameter bit OVERLAP_LOAD = 1'b0,
+    parameter bit W4_COMPACT = 1'b0
+) (
     input wire logic clk_compute, rst_compute,
     input wire logic [31:0] s_axi_awaddr,
     input wire logic [2:0] s_axi_awprot,
@@ -72,10 +79,35 @@ module navigator_projection_core (
         end
     end
 
-    accelerator_control_top #(.REQUIRE_M7_READY_FOR_START(1'b1)) control (
+    logic [31:0] panel_gen_lo_addr, panel_gen_hi_addr;
+    logic [63:0] panel_job_gen;
+    logic [3:0] panel_row;
+    logic panel_job_last, panel_retire_ok, panel_invalidate;
+    logic [1:0] panel_cache_cmd;
+    logic [7:0] panel_block_id, panel_shape_id;
+    logic [31:0] panel_retire_tag;
+    assign panel_job_last = panel_row[3] && panel_row[2];
+    assign panel_cache_cmd = panel_row[3] ? panel_row[1:0] : 2'b11;
+    assign panel_block_id = work_req_block_id[7:0];
+    assign panel_shape_id = work_req_shape_id[7:0];
+    assign panel_retire_tag = work_req_tag;
+    if (T5_PANEL_CACHE) begin : panel_profile
+        m6_t5_cache_rom table_rom (.block_id(work_req_block_id), .shape_id(work_req_shape_id),
+                                  .work_id(work_req_work_id), .row(panel_row),
+                                  .job_gen_lo_addr(panel_gen_lo_addr), .job_gen_hi_addr(panel_gen_hi_addr));
+    end else begin : legacy_profile
+        assign panel_row = '0;
+        assign panel_gen_lo_addr = '0;
+        assign panel_gen_hi_addr = '0;
+    end
+
+    accelerator_control_top #(.REQUIRE_M7_READY_FOR_START(1'b1),
+                              .T5_PANEL_CACHE(T5_PANEL_CACHE)) control (
         .m7_in_keep(s_axis_tkeep), .m7_out_keep(m_axis_tkeep), .*
     );
-    m7_projection_work projection (
+    m7_projection_work #(.MAC_PIPELINE(MAC_PIPELINE), .BROADCAST_OPERANDS(BROADCAST_OPERANDS),
+                         .T5_PANEL_CACHE(T5_PANEL_CACHE), .CONTINUOUS_K(CONTINUOUS_K),
+                         .OVERLAP_LOAD(OVERLAP_LOAD), .W4_COMPACT(W4_COMPACT)) projection (
         .cancel(cancel_req), .work_valid(work_req_valid), .work_ready(work_req_ready),
         .work_tag(work_req_tag), .work_m0(m0), .work_n0(n0), .work_m_valid(mv), .work_n_valid(nv),
         .work_k_total(total_k), .work_rsp_bytes(out_bytes), .fault(m7_fault_valid),

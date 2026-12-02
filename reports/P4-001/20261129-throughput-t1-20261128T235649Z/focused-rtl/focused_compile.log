@@ -1,0 +1,3 @@
+command: iverilog -g2012 -s tb_m8_throughput_t1 -o reports/P4-001/20261129-throughput-t1-20261128T235649Z/focused-rtl/focused.vvp pl/rtl/compute/systolic_array.sv pl/rtl/compute/m8_w4_broadcast_array.sv pl/rtl/compute/compute_engine_top.sv pl/tb/compute/tb_m8_throughput_t1.sv
+exit_code: 0
+stdout/stderr: empty

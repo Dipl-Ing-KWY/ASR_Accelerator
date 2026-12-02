@@ -1,0 +1,12 @@
+test_t_ser_01_arm_discards_a_frame_that_started_in_the_previous_run (test_console_demo.ConsoleDemoTests.test_t_ser_01_arm_discards_a_frame_that_started_in_the_previous_run) ... ok
+test_t_ser_01_pty_transmits_only_explicit_manual_command (test_console_demo.ConsoleDemoTests.test_t_ser_01_pty_transmits_only_explicit_manual_command) ... ok
+test_t_ser_01_reports_damaged_or_incomplete_final (test_console_demo.ConsoleDemoTests.test_t_ser_01_reports_damaged_or_incomplete_final) ... ok
+test_t_ser_01_source_text_matches_locked_benchmark (test_console_demo.ConsoleDemoTests.test_t_ser_01_source_text_matches_locked_benchmark) ... ok
+test_t_ser_02_any_single_split_and_timeout_preserve_utf8 (test_console_demo.ConsoleDemoTests.test_t_ser_02_any_single_split_and_timeout_preserve_utf8) ... ok
+test_t_ser_02_multiple_frames_and_included_line_terminator_limit (test_console_demo.ConsoleDemoTests.test_t_ser_02_multiple_frames_and_included_line_terminator_limit) ... ok
+test_t_ser_02_negative_results_do_not_turn_into_messages (test_console_demo.ConsoleDemoTests.test_t_ser_02_negative_results_do_not_turn_into_messages) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.444s
+
+OK

@@ -1,0 +1,44 @@
+{
+  "task": "P9-T04",
+  "run_id": "20261128-driver-r2",
+  "scope": "PS driver, UAPI, overlay and build script only",
+  "specification": "docs/spec/implementation/M11_P9_T03_NAVIGATOR_TX.md",
+  "target": "Linux 6.12.40 ARM EABI5 external module and DTBO; compile-only, no overlay/board load",
+  "kernel_provider_source_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+  "check": "scripts/build/build_navigator_audio_tx.sh with prepared VM kernel tree; W=1; DTC overlay compile",
+  "result": "PASS",
+  "files": [
+    {
+      "path": "docs/spec/implementation/M11_P9_T03_NAVIGATOR_TX.md",
+      "sha256": "74172ad0588382a19dcb3f775f5a9a19ae50918aef0fe3958aba076c6c9d05e2"
+    },
+    {
+      "path": "docs/spec/11_AUDIO_PLAYBACK.md",
+      "sha256": "920c890e94c08919f340b5ed36220b9e20f08a55d52fb99300be773c2f601ead"
+    },
+    {
+      "path": "ps/driver/asr_audio_tx.c",
+      "sha256": "0bd58783b16b73bfef3be5f2ccaa19ba8de2c3080f165f4d6ff565463f095ebc"
+    },
+    {
+      "path": "ps/include/asr_audio_tx_uapi.h",
+      "sha256": "1f7e96382dd8b893c02ccf00f5f1f1b3f7499774426bcb637e8ed459a87e10dc"
+    },
+    {
+      "path": "ps/driver/dts/navigator-audio-tx-wav.dtso",
+      "sha256": "1b1ca8064ab6651a21fc50649ce88ef82b6efde19930c52ece3e6a5488536484"
+    },
+    {
+      "path": "scripts/build/build_navigator_audio_tx.sh",
+      "sha256": "8653d446b3624607e6f745286e46df1bc026e69a90da9b9219707a0f057fa6a4"
+    },
+    {
+      "path": "build/arm/p9-t04-tx-driver-r3/asr_audio_tx.ko",
+      "sha256": "3e5226a1cd84e176fbb3413233158f8913d2b101d3e2e51abd45f55471ca62b1"
+    },
+    {
+      "path": "build/arm/p9-t04-tx-driver-r3/navigator-audio-tx-wav.dtbo",
+      "sha256": "c5325b7a02f5d4e64d16612c57739c1967650d65236a050ffde4c2e08797ebb4"
+    }
+  ]
+}

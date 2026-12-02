@@ -1,0 +1,3 @@
+run-board-pair.sh: OK
+run_p6_002_full_projection.sh: OK
+asr_projection_full_replay.ko: OK

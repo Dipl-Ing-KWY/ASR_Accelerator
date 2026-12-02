@@ -1,0 +1,167 @@
+{
+  "spec_version": "0.1",
+  "cases": [
+    {"name": "uint64 zero", "definition": "uint64", "valid": true, "value": "0"},
+    {"name": "uint64 beyond JS safe integer", "definition": "uint64", "valid": true, "value": "9007199254740993"},
+    {"name": "uint64 maximum", "definition": "uint64", "valid": true, "value": "18446744073709551615"},
+    {"name": "uint64 overflow", "definition": "uint64", "valid": false, "value": "18446744073709551616"},
+    {"name": "uint64 numeric token", "definition": "uint64", "valid": false, "value": 42},
+    {"name": "uint64 leading zero", "definition": "uint64", "valid": false, "value": "01"},
+    {"name": "uint64 minus sign", "definition": "uint64", "valid": false, "value": "-1"},
+    {"name": "uint64 final newline", "definition": "uint64", "valid": false, "value": "1\n"},
+    {"name": "uint64 non ASCII digit", "definition": "uint64", "valid": false, "value": "１"},
+    {"name": "journal ceiling", "definition": "sequence", "valid": true, "value": "9223372036854775807"},
+    {"name": "journal ceiling exceeded", "definition": "sequence", "valid": false, "value": "9223372036854775808"},
+    {
+      "name": "start fixture",
+      "definition": "start",
+      "valid": true,
+      "value": {
+        "request_id": "454329ca-2056-4c4c-9ad7-739e1d7e95f6",
+        "command_epoch": "3722d2e5-c5ca-4a39-949f-9f00f3e13c46",
+        "source_id": "mock-finite-1s",
+        "runtime_mode": "CPU_ONLY",
+        "bundle_id": "mock-runtime-v1",
+        "max_input_ms": 1000
+      }
+    },
+    {
+      "name": "stop request",
+      "definition": "stop",
+      "valid": true,
+      "value": {
+        "request_id": "49b02562-a29a-4ac2-b401-834ef469ad38",
+        "command_epoch": "3722d2e5-c5ca-4a39-949f-9f00f3e13c46"
+      }
+    },
+    {
+      "name": "abort request",
+      "definition": "abort",
+      "valid": true,
+      "value": {
+        "request_id": "7ea18f1b-f4d6-462c-959f-de76bb966836",
+        "command_epoch": "3722d2e5-c5ca-4a39-949f-9f00f3e13c46",
+        "reason": "operator request"
+      }
+    },
+    {
+      "name": "final Chinese and escaped control characters",
+      "definition": "event",
+      "valid": true,
+      "value": {
+        "schema_version": 1,
+        "type": "transcript.final",
+        "device_id": "asr-board-01",
+        "journal_id": "1b33f030-df85-4c67-b2fe-301721df0910",
+        "boot_id": "e3b38236-3eb8-4e18-8b6a-3251b11b8c55",
+        "session_id": "9ee585ea-fc4d-46f0-a405-6453c58f9042",
+        "seq": "2",
+        "emitted_mono_us": "12345678",
+        "payload": {
+          "segment_id": "1",
+          "revision": "8",
+          "text": "测试\n带引号的\"结果\"\t完成",
+          "sample_rate_hz": 16000,
+          "last_sample_index": "15999",
+          "capture_epoch": "3",
+          "stream_generation": "1",
+          "end_reason": "user_stop"
+        }
+      }
+    },
+    {
+      "name": "primary subscribe",
+      "definition": "client_message",
+      "valid": true,
+      "value": {
+        "type": "subscribe",
+        "schema_version": 1,
+        "role": "primary",
+        "consumer_id": "summary-node-01",
+        "journal_id": "1b33f030-df85-4c67-b2fe-301721df0910",
+        "after_seq": "0"
+      }
+    },
+    {
+      "name": "observer subscribe has no replay cursor",
+      "definition": "client_message",
+      "valid": true,
+      "value": {
+        "type": "subscribe",
+        "schema_version": 1,
+        "role": "observer",
+        "consumer_id": "observer-01",
+        "journal_id": "1b33f030-df85-4c67-b2fe-301721df0910",
+        "after_seq": null
+      }
+    },
+    {
+      "name": "primary acknowledgement",
+      "definition": "client_message",
+      "valid": true,
+      "value": {
+        "type": "ack",
+        "schema_version": 1,
+        "consumer_id": "summary-node-01",
+        "journal_id": "1b33f030-df85-4c67-b2fe-301721df0910",
+        "subscription_id": "a2369cb6-2d0a-4ef0-bcf3-30350b7b91ba",
+        "through_seq": "7"
+      }
+    },
+    {
+      "name": "lost ACK on idle tail resubscription",
+      "definition": "server_message",
+      "valid": true,
+      "value": {
+        "type": "subscribed",
+        "schema_version": 1,
+        "subscription_id": "a2369cb6-2d0a-4ef0-bcf3-30350b7b91ba",
+        "journal_id": "1b33f030-df85-4c67-b2fe-301721df0910",
+        "requested_after_seq": "7",
+        "effective_after_seq": "4",
+        "replay_high_seq": "7",
+        "low_seq": "1",
+        "acked_seq": "4"
+      }
+    },
+    {
+      "name": "structured HTTP error",
+      "definition": "response",
+      "valid": true,
+      "value": {
+        "schema_version": 1,
+        "request_id": "7ea18f1b-f4d6-462c-959f-de76bb966836",
+        "error": {"code": "SESSION_BUSY", "message": "A session is active", "retryable": true, "details": {}}
+      }
+    },
+    {
+      "name": "duplicate top-level key",
+      "definition": "stop",
+      "valid": false,
+      "raw": "{\"request_id\":\"49b02562-a29a-4ac2-b401-834ef469ad38\",\"request_id\":\"49b02562-a29a-4ac2-b401-834ef469ad38\",\"command_epoch\":\"3722d2e5-c5ca-4a39-949f-9f00f3e13c46\"}"
+    },
+    {
+      "name": "escaped duplicate nested key",
+      "definition": "response",
+      "valid": false,
+      "raw": "{\"schema_version\":1,\"request_id\":\"7ea18f1b-f4d6-462c-959f-de76bb966836\",\"data\":{\"name\":1,\"n\\u0061me\":2}}"
+    },
+    {
+      "name": "NaN in otherwise valid response",
+      "definition": "response",
+      "valid": false,
+      "raw": "{\"schema_version\":1,\"request_id\":\"7ea18f1b-f4d6-462c-959f-de76bb966836\",\"data\":{\"metric\":NaN}}"
+    },
+    {
+      "name": "Infinity in otherwise valid response",
+      "definition": "response",
+      "valid": false,
+      "raw": "{\"schema_version\":1,\"request_id\":\"7ea18f1b-f4d6-462c-959f-de76bb966836\",\"data\":{\"metric\":Infinity}}"
+    },
+    {"name": "invalid UTF-8", "definition": "uint64", "valid": false, "raw_hex": "2231c022"},
+    {"name": "unpaired surrogate escape", "definition": "uint64", "valid": false, "raw": "\"1\\ud800\""},
+    {"name": "raw control character", "definition": "uint64", "valid": false, "raw": "\"1\n\""},
+    {"name": "truncated JSON", "definition": "uint64", "valid": false, "raw": "\"1"},
+    {"name": "two JSON values", "definition": "uint64", "valid": false, "raw": "\"1\" \"2\""}
+  ]
+}

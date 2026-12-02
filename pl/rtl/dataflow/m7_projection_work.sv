@@ -2,7 +2,12 @@
 // One fixed P1-006 work, including the real M8 and 64-bit S2MM output.
 module m7_projection_work #(
     parameter integer MAX_TOTAL_K = 4096,
-    parameter bit OVERLAP_LOAD = 1'b0
+    parameter bit OVERLAP_LOAD = 1'b0,
+    parameter bit MAC_PIPELINE = 1'b0,
+    parameter bit BROADCAST_OPERANDS = 1'b0,
+    parameter bit T5_PANEL_CACHE = 1'b0,
+    parameter bit CONTINUOUS_K = 1'b0,
+    parameter bit W4_COMPACT = 1'b0
 ) (
     input wire logic clk_compute, rst_compute, cancel, abort_commit_active,
     input wire logic work_valid, output logic work_ready,
@@ -18,9 +23,15 @@ module m7_projection_work #(
     output logic [31:0] work_rsp_tag,
     output logic [$clog2(p1006_reference_constants::TILE_M*p1006_reference_constants::TILE_N*4+1)-1:0] work_rsp_bytes,
     output logic fault, quiescent,
-    output logic [1:0] fault_class
+    output logic [1:0] fault_class,
+    input wire logic [1:0] panel_cache_cmd,
+    input wire logic [63:0] panel_job_gen,
+    input wire logic [7:0] panel_block_id, panel_shape_id,
+    input wire logic panel_job_last, panel_retire_ok, panel_invalidate,
+    input wire logic [31:0] panel_retire_tag
 );
     import p1006_reference_constants::*;
+    localparam bit WHOLE_WORK_K = CONTINUOUS_K && !W4_COMPACT && (OVERLAP_LOAD || T5_PANEL_CACHE);
     logic tile_req_valid, tile_req_ready, tile_req_first_k, tile_req_last_k;
     logic [31:0] tile_req_tag, tile_req_k0, tile_req_batch, tile_req_m0, tile_req_n0, tile_req_arith_cfg;
     logic [15:0] tile_req_slice_id, tile_req_m_valid, tile_req_n_valid, tile_req_k_valid;
@@ -94,8 +105,10 @@ module m7_projection_work #(
         end
     end
 
-    generate if (OVERLAP_LOAD) begin : parallel_feed
-        m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_TOTAL_K)) feed (
+    generate if (OVERLAP_LOAD || T5_PANEL_CACHE || W4_COMPACT) begin : parallel_feed
+        m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_TOTAL_K), .M_ROWS(TILE_M), .N_COLS(TILE_N),
+                                     .T5_PANEL_CACHE(T5_PANEL_CACHE), .WHOLE_WORK_K(WHOLE_WORK_K),
+                                     .W4_COMPACT(W4_COMPACT)) feed (
             .cancel(cancel_all), .fault(feed_fault), .quiescent(feed_quiet), .*
         );
     end else begin : serial_feed
@@ -104,9 +117,12 @@ module m7_projection_work #(
         );
     end endgenerate
 
-    compute_engine_top #(.M_ROWS(TILE_M), .N_COLS(TILE_N), .MAX_SLICE_K(TILE_K),
+    compute_engine_top #(.M_ROWS(TILE_M), .N_COLS(TILE_N), .MAX_SLICE_K(WHOLE_WORK_K ? MAX_TOTAL_K : TILE_K),
                          .MAX_TOTAL_K(MAX_TOTAL_K), .DSP_MAPPING("yes"),
-                         .DSP_ROWS((TILE_M == 16) ? 12 : -1)) compute (
+                         .DSP_ROWS((TILE_M == 16) ? 12 : -1), .MAC_PIPELINE(MAC_PIPELINE || W4_COMPACT),
+                         .BROADCAST_OPERANDS(BROADCAST_OPERANDS || W4_COMPACT),
+                         .WEIGHT_MODE(W4_COMPACT ? 2 : 0), .W4_EXTRA_PIPELINE(W4_COMPACT),
+                         .W4_TILE_PIPELINE(W4_COMPACT)) compute (
         .cancel(cancel_all), .fault(m8_fault), .quiescent(m8_quiet),
         .tile_req_valid(tile_req_valid && (!tile_req_last_k || store_start_ready)),
         .tile_req_ready(m8_tile_ready), .slice_rsp_valid(m8_rsp_valid), .slice_rsp_ready(m8_rsp_ready),

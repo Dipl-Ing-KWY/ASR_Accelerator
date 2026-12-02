@@ -1,0 +1,21 @@
+COMMAND: iverilog -g2012 -s tb_t2_w4_fallback_elab -o build/t2_fallback.vvp pl/rtl/compute/m8_w4_broadcast_array.sv pl/tb/compute/tb_t2_w4_fallback_elab.sv
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:14: warning: Port 7 (in_b) of m8_w4_broadcast_array expects 9 bits, got 4.
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:14:        : Padding 5 high bits of the port.
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:16: warning: Port 7 (in_b) of m8_w4_broadcast_array expects 9 bits, got 4.
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:16:        : Padding 5 high bits of the port.
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:18: warning: Port 7 (in_b) of m8_w4_broadcast_array expects 9 bits, got 4.
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:18:        : Padding 5 high bits of the port.
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:20: warning: Port 7 (in_b) of m8_w4_broadcast_array expects 9 bits, got 4.
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:20:        : Padding 5 high bits of the port.
+COMPILE_EXIT=0
+COMMAND: vvp build/t2_fallback.vvp
+PASS fallback elaboration combinations default32, opt-in K4097/32, opt-in K4096/40, opt-in K4096/32
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:22: $finish called at 1000 (1ps)
+RUN_EXIT=0
+--- CLEAN REBUILD WITH PORT WIDTHS MATCHED ---
+COMMAND: iverilog -g2012 -s tb_t2_w4_fallback_elab -o build/t2_fallback.vvp pl/rtl/compute/m8_w4_broadcast_array.sv pl/tb/compute/tb_t2_w4_fallback_elab.sv
+COMPILE_EXIT=0
+COMMAND: vvp build/t2_fallback.vvp
+PASS fallback elaboration combinations default32, opt-in K4097/32, opt-in K4096/40, opt-in K4096/32
+pl/tb/compute/tb_t2_w4_fallback_elab.sv:22: $finish called at 1000 (1ps)
+RUN_EXIT=0

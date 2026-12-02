@@ -1,0 +1,20 @@
+{
+  "board_status": "NOT_RUN",
+  "sample_rate_hz": 48000,
+  "valid_bits": 24,
+  "periods": 66,
+  "frames_per_period": 4096,
+  "signal_frames": 269352,
+  "wav_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+  "cpu_threads": 2,
+  "files": {
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "model.offline.onnx": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6",
+    "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "asr-stream16": "ea34f6482f8c9f876bc4862fa5ba35dd1ab7c80b0c555b5e68c7b195646d5471",
+    "mic-live-stream": "b6461da72078e969a7b22fb6cf03c3d5ce7785ab65529209d0510e675da09a2b",
+    "exec16.ko": "46ddf8359eac09fc4cdd479e97c9910ca3966fc185f830d6428d4be025f3f177",
+    "runtime/libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+    "input.pcm32le": "4078a56f12b21b49b33d74c5d4fce6d116c28080ccd2fc64b0cdb7f97728078f"
+  }
+}

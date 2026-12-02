@@ -1,0 +1,17 @@
+test_rejection_requires_independent_zero_run_evidence (test_oracle.IndependentTtsOracleTests.test_rejection_requires_independent_zero_run_evidence) ... ok
+test_request_byte_guard_is_independent (test_oracle.IndependentTtsOracleTests.test_request_byte_guard_is_independent) ... ok
+test_request_scalar_boundaries (test_oracle.IndependentTtsOracleTests.test_request_scalar_boundaries) ... ok
+test_segment_scalar_and_actual_id_boundaries (test_oracle.IndependentTtsOracleTests.test_segment_scalar_and_actual_id_boundaries) ... ok
+test_success_run_checks_plan_order_audio_and_final_counts (test_oracle.IndependentTtsOracleTests.test_success_run_checks_plan_order_audio_and_final_counts) ... ok
+test_utf8_negative_fixtures_are_rejected (test_oracle.IndependentTtsOracleTests.test_utf8_negative_fixtures_are_rejected) ... ok
+test_wav_independent_shape_and_amplitude (test_oracle.IndependentTtsOracleTests.test_wav_independent_shape_and_amplitude) ... ok
+test_both_candidate_profiles_bind_required_assets (test_profiles.IndependentProfileTests.test_both_candidate_profiles_bind_required_assets) ... ok
+test_deployable_guess_is_rejected (test_profiles.IndependentProfileTests.test_deployable_guess_is_rejected) ... ok
+test_missing_required_asset_is_rejected (test_profiles.IndependentProfileTests.test_missing_required_asset_is_rejected) ... ok
+test_modified_profile_hash_is_rejected (test_profiles.IndependentProfileTests.test_modified_profile_hash_is_rejected) ... ok
+test_wrong_runtime_version_is_rejected (test_profiles.IndependentProfileTests.test_wrong_runtime_version_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.111s
+
+OK

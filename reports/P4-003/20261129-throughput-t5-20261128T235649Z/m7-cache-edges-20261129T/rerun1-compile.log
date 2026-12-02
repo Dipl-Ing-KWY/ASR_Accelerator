@@ -1,0 +1,2 @@
+pl/rtl/dataflow/operand_reader.sv:45: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+COMPILE_EXIT=0

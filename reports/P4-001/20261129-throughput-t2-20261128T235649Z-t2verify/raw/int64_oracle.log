@@ -1,0 +1,6 @@
+COMMAND: python reports/P4-001/20261129-throughput-t2-20261128T235649Z-t2verify/raw/int64_oracle.py
+PASS independent INT64 scalar oracle: product=[-2040,2040], all constant-product prefixes K=0..4096 within signed24
+PASS signed-A positive extreme: final=+8355840; unsigned-A negative extreme: final=-8355840
+PASS signed-A intermediate sign flip: positive prefix then final=-522240; odd 1x3 mask oracle=valid outputs only
+PASS fresh-work expected sums: row0=4096, row1=1044480; scalar state initialized independently per work
+EXIT=0

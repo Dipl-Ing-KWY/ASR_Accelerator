@@ -1,0 +1,134 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 01:42:27 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 3 -from [get_cells -hier -quiet -filter {IS_SEQUENTIAL && NAME =~ *acc_reg*}] -to [get_ports -quiet result_value*] -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/reports/P4-001/20261129-throughput-t2-20261128T235649Z/raw/narrow-path-classes/result_mux_data.rpt
+| Design       : compute_engine_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 narrow_weights.array_inst/rows[1].cols[26].acc_reg[17]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Destination:            result_value[17]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        9.208ns  (logic 1.462ns (15.877%)  route 7.746ns (84.123%))
+  Logic Levels:           6  (LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=21472, unset)        0.787     0.787    narrow_weights.array_inst/clk_compute
+    SLICE_X63Y40         FDRE                                         r  narrow_weights.array_inst/rows[1].cols[26].acc_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y40         FDRE (Prop_fdre_C_Q)         0.379     1.166 r  narrow_weights.array_inst/rows[1].cols[26].acc_reg[17]/Q
+                         net (fo=2, routed)           1.030     2.196    narrow_weights.array_inst/acc_values__1[1873]
+    SLICE_X59Y43         LUT6 (Prop_lut6_I3_O)        0.105     2.301 r  narrow_weights.array_inst/result_value[17]_INST_0_i_113/O
+                         net (fo=1, routed)           0.000     2.301    narrow_weights.array_inst/result_value[17]_INST_0_i_113_n_0
+    SLICE_X59Y43         MUXF7 (Prop_muxf7_I0_O)      0.199     2.500 r  narrow_weights.array_inst/result_value[17]_INST_0_i_47/O
+                         net (fo=1, routed)           0.000     2.500    narrow_weights.array_inst/result_value[17]_INST_0_i_47_n_0
+    SLICE_X59Y43         MUXF8 (Prop_muxf8_I0_O)      0.085     2.585 r  narrow_weights.array_inst/result_value[17]_INST_0_i_14/O
+                         net (fo=1, routed)           3.145     5.731    narrow_weights.array_inst/result_value[17]_INST_0_i_14_n_0
+    SLICE_X53Y115        LUT6 (Prop_lut6_I1_O)        0.264     5.995 r  narrow_weights.array_inst/result_value[17]_INST_0_i_5/O
+                         net (fo=1, routed)           0.000     5.995    narrow_weights.array_inst/result_value[17]_INST_0_i_5_n_0
+    SLICE_X53Y115        MUXF7 (Prop_muxf7_I0_O)      0.178     6.173 r  narrow_weights.array_inst/result_value[17]_INST_0_i_1/O
+                         net (fo=1, routed)           2.784     8.956    narrow_weights.array_inst/result_value[17]_INST_0_i_1_n_0
+    SLICE_X55Y62         LUT6 (Prop_lut6_I0_O)        0.252     9.208 r  narrow_weights.array_inst/result_value[17]_INST_0/O
+                         net (fo=0)                   0.787     9.995    result_value[17]
+                                                                      r  result_value[17] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 narrow_weights.array_inst/rows[5].cols[27].acc_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Destination:            result_value[22]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        8.616ns  (logic 1.469ns (17.049%)  route 7.147ns (82.951%))
+  Logic Levels:           6  (LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=21472, unset)        0.787     0.787    narrow_weights.array_inst/clk_compute
+    SLICE_X61Y48         FDRE                                         r  narrow_weights.array_inst/rows[5].cols[27].acc_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y48         FDRE (Prop_fdre_C_Q)         0.379     1.166 r  narrow_weights.array_inst/rows[5].cols[27].acc_reg[22]/Q
+                         net (fo=2, routed)           1.111     2.277    narrow_weights.array_inst/acc_values__0[6006]
+    SLICE_X57Y53         LUT6 (Prop_lut6_I3_O)        0.105     2.382 r  narrow_weights.array_inst/result_value[22]_INST_0_i_110/O
+                         net (fo=1, routed)           0.000     2.382    narrow_weights.array_inst/result_value[22]_INST_0_i_110_n_0
+    SLICE_X57Y53         MUXF7 (Prop_muxf7_I1_O)      0.206     2.588 r  narrow_weights.array_inst/result_value[22]_INST_0_i_45/O
+                         net (fo=1, routed)           0.000     2.588    narrow_weights.array_inst/result_value[22]_INST_0_i_45_n_0
+    SLICE_X57Y53         MUXF8 (Prop_muxf8_I0_O)      0.085     2.673 r  narrow_weights.array_inst/result_value[22]_INST_0_i_13/O
+                         net (fo=1, routed)           2.754     5.427    narrow_weights.array_inst/result_value[22]_INST_0_i_13_n_0
+    SLICE_X52Y115        LUT6 (Prop_lut6_I0_O)        0.264     5.691 r  narrow_weights.array_inst/result_value[22]_INST_0_i_5/O
+                         net (fo=1, routed)           0.000     5.691    narrow_weights.array_inst/result_value[22]_INST_0_i_5_n_0
+    SLICE_X52Y115        MUXF7 (Prop_muxf7_I0_O)      0.178     5.869 r  narrow_weights.array_inst/result_value[22]_INST_0_i_1/O
+                         net (fo=1, routed)           2.496     8.364    narrow_weights.array_inst/result_value[22]_INST_0_i_1_n_0
+    SLICE_X55Y61         LUT6 (Prop_lut6_I0_O)        0.252     8.616 r  narrow_weights.array_inst/result_value[22]_INST_0/O
+                         net (fo=0)                   0.787     9.403    result_value[22]
+                                                                      r  result_value[22] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 narrow_weights.array_inst/rows[12].cols[26].acc_reg[23]/C
+                            (rising edge-triggered cell FDRE clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Destination:            result_value[23]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        8.385ns  (logic 1.458ns (17.389%)  route 6.927ns (82.611%))
+  Logic Levels:           6  (LUT6=3 MUXF7=2 MUXF8=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=21472, unset)        0.787     0.787    narrow_weights.array_inst/clk_compute
+    SLICE_X65Y43         FDRE                                         r  narrow_weights.array_inst/rows[12].cols[26].acc_reg[23]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y43         FDRE (Prop_fdre_C_Q)         0.379     1.166 r  narrow_weights.array_inst/rows[12].cols[26].acc_reg[23]/Q
+                         net (fo=2, routed)           0.930     2.096    narrow_weights.array_inst/acc_values__0__0__0[13143]
+    SLICE_X57Y44         LUT6 (Prop_lut6_I5_O)        0.105     2.201 r  narrow_weights.array_inst/result_value[23]_INST_0_i_116/O
+                         net (fo=1, routed)           0.000     2.201    narrow_weights.array_inst/result_value[23]_INST_0_i_116_n_0
+    SLICE_X57Y44         MUXF7 (Prop_muxf7_I1_O)      0.182     2.383 r  narrow_weights.array_inst/result_value[23]_INST_0_i_48/O
+                         net (fo=1, routed)           0.000     2.383    narrow_weights.array_inst/result_value[23]_INST_0_i_48_n_0
+    SLICE_X57Y44         MUXF8 (Prop_muxf8_I1_O)      0.079     2.462 r  narrow_weights.array_inst/result_value[23]_INST_0_i_14/O
+                         net (fo=1, routed)           3.367     5.829    narrow_weights.array_inst/result_value[23]_INST_0_i_14_n_0
+    SLICE_X53Y115        LUT6 (Prop_lut6_I1_O)        0.264     6.093 r  narrow_weights.array_inst/result_value[23]_INST_0_i_5/O
+                         net (fo=1, routed)           0.000     6.093    narrow_weights.array_inst/result_value[23]_INST_0_i_5_n_0
+    SLICE_X53Y115        MUXF7 (Prop_muxf7_I0_O)      0.199     6.292 r  narrow_weights.array_inst/result_value[23]_INST_0_i_1/O
+                         net (fo=1, routed)           1.843     8.135    narrow_weights.array_inst/result_value[23]_INST_0_i_1_n_0
+    SLICE_X54Y66         LUT6 (Prop_lut6_I0_O)        0.250     8.385 r  narrow_weights.array_inst/result_value[23]_INST_0/O
+                         net (fo=0)                   0.787     9.172    result_value[23]
+                                                                      r  result_value[23] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+

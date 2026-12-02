@@ -1,0 +1,54 @@
+--- a/u0_fixed_projection_op.cc
++++ b/u0_fixed_projection_op.cc
+@@ -3,0 +4 @@
++#include "u0_cpu_custom_backend.h"
+@@ -183,0 +185,49 @@
++            // U0 test-only dispatch: keep the original ORT tensor boundary and
++            // call the two ARM optimized projection sessions directly. This
++            // branch precedes all PreparedJob packet generation; the ordinary
++            // production adapter below remains byte-for-byte unchanged.
++            if (auto *cpu_custom = dynamic_cast<asr::test::U0CpuCustomBackend*>(state_->backend.get())) {
++                if (!t5_static_path ||
++                    (projection != hal::Projection::out && projection != hal::Projection::ffn3) ||
++                    !shape->weight_sha256 || !shape->schedule_sha256 ||
++                    Sha256Hex(reinterpret_cast<const std::uint8_t *>(input.b), input.b_bytes) !=
++                        shape->weight_sha256)
++                    throw InputError("asr.fixed/invalid_input: CPU_CUSTOM fixed graph identity mismatch");
++                const auto backend_start = ProfileNow();
++                std::vector<std::int32_t> direct;
++                try {
++                    direct = cpu_custom->RunRaw(projection, input);
++                } catch (const std::exception &e) {
++                    throw std::runtime_error(std::string("asr.fixed/backend_exception: ") + e.what());
++                } catch (...) {
++                    throw std::runtime_error("asr.fixed/backend_exception: unknown");
++                }
++                const auto backend_end = ProfileNow();
++                if (direct.size() != rows * cols)
++                    throw std::runtime_error("asr.fixed/protocol: output_bytes");
++                auto output=ctx.GetOutput(0,std::vector<std::int64_t>(std::begin(shape->y),std::end(shape->y)));
++                if (!output.IsTensor() ||
++                    output.GetTensorMemoryInfo().GetDeviceType() != OrtMemoryInfoDeviceType_CPU)
++                    throw std::runtime_error("asr.fixed/resource: output is not a CPU tensor");
++                const auto output_info = output.GetTensorTypeAndShapeInfo();
++                if (output_info.GetElementType() != ONNX_TENSOR_ELEMENT_DATA_TYPE_INT32 ||
++                    output_info.GetShape() != std::vector<std::int64_t>(std::begin(shape->y),std::end(shape->y)) ||
++                    output_info.GetElementCount() != direct.size())
++                    throw std::runtime_error("asr.fixed/resource: output tensor shape or type mismatch");
++                std::int32_t *dst=output.GetTensorMutableData<std::int32_t>();
++                if (!dst)
++                    throw std::runtime_error("asr.fixed/resource: missing output span");
++                if (!borrow.run_->commit_allowed()) throw std::runtime_error("asr.fixed/cancelled");
++                std::memcpy(dst,direct.data(),direct.size()*sizeof(direct[0]));
++                if (profile_) {
++                    const auto end = ProfileNow();
++                    std::fprintf(stderr,
++                        "ASR_CPU_CUSTOM_OP_PROFILE chunk=%llu invocation=%llu node=%s total_ns=%llu backend_direct_ns=%llu intra_op=2 exact_u8a_u8za_s8b_i32=1\n",
++                        static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
++                        static_cast<unsigned long long>(borrow.id_.invocation_sequence),
++                        shape->node,
++                        end - start,
++                        static_cast<unsigned long long>(backend_end - backend_start));
++                }
++                return nullptr;
++            }

@@ -1,0 +1,17 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "29F9C6653092DECB1AF16D7AE3D1D3EB71340F3195951C132FF78AA68B9BE672",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "9E35B5309C831DDDACFE4A0B22A1C4A4A566B1035D05FDC839FBA60FCCD0B521",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv"
+  }
+]

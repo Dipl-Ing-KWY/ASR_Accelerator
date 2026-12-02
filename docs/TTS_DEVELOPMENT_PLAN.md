@@ -1,7 +1,7 @@
 # 中文 TTS 增量开发计划
 
-> v0.1 · 2026-11-27（Europe/Berlin）  
-> 设计状态：Proposed Contract；实施状态：P9-T01～T07 **NOT_STARTED**，P9-T08 可选、默认关闭。  
+> v0.1 · 2026-11-27（Europe/Berlin）
+> 设计状态：Proposed Contract。当前实现与验收进度见[PS 复跑指南](verification/TTS_PS_RUNTIME.md)。P9-T08 可选、默认关闭。  
 > 设计输入快照：`f85812f81337460b5f8e29cd6d286bb9e441e294`；后续领取任务必须重新核对 HEAD、未提交工作及相关 Issue。本文不表示模型、音频输出或切换已经通过板测。
 
 导航：[项目入口](../README.md) · [总开发计划](AGENT_DEVELOPMENT_PLAN.md) · [模式切换](spec/09B_SPEECH_MODE_CONTROL.md) · [M10 TTS Runtime](spec/10_TTS_RUNTIME.md) · [M11 音频播放](spec/11_AUDIO_PLAYBACK.md) · [测试计划](verification/TEST_PLAN.md) · [需求追踪](verification/REQUIREMENTS_TRACEABILITY.md) · [ADR / TBD](decisions/ARCHITECTURE_DECISIONS.md)
@@ -88,7 +88,7 @@ T01 与 T03 可并行；T05 的独立状态 oracle/mock 可在 T02/T04 尚无板
 - 冻结 `audio_tx_profile`：采样率、有效位/slot/通道、PCM packing、AXIS 宽度/TKEEP/TLAST、尾 padding 与 valid_frames、FIFO/CDC、period/ring、DMA 设备/mask/DRE/长度、IRQ/reset、控制与状态寄存器及 32-bit UAPI 布局、版本/hash；其中 hardwired board 参数须实际资料/测量，未关闭不得宣称可部署。
 - 明确 DMA 无后续读访问、回调同步、FIFO 空、最后完整 frame 送出、静默/guard 的各项观测证据；若硬件尚不能报告帧末，先设计可验证的计数/握手。给 fault/无IRQ/停 BCLK/provider 阻塞的独立监督和资源保留路径。
 - 允许写：M11 规格的待冻结细项、`configs/board/` 与验证 profile、`ps/include/` 类型草案、DTS/BD/XDC 模板、自身报告；冻结前模板为 non-deployable，不声称已验证硬件。
-- 完成判据：M11/T-PLAY-01/02/03/05 的独立测试输入、预期与精确接口具备，架构审查通过；板级未知项有明确阻塞范围。接口设计完成与物理配置验证分别记录。状态 NOT_STARTED。
+- 完成判据：M11/T-PLAY-01/02/03/05 的独立测试输入、预期与精确接口具备，架构审查通过；板级未知项有明确阻塞范围。领航者 V3.9 的[固定 WAV 接口](spec/implementation/M11_P9_T03_NAVIGATOR_TX.md)已冻结并通过[架构审查](../reports/P9-T03/20261128-v39-fixed-wave-contract/summary.md)，适用范围为 `deployable=false` 的资格镜像。物理配置由 P9-T04 实测。
 
 ### P9-T04 — 固定 WAV 到板端音频输出
 
@@ -98,7 +98,7 @@ T01 与 T03 可并行；T05 的独立状态 oracle/mock 可在 T02/T04 尚无板
 - 功能与验证分开负责：软件参考生成极值、静音、脉冲/正弦与已知语音；RTL 独立 I²S monitor 解码实际串行边沿；验证停止/末帧不只看 DUT 自报完成。
 - 分层执行 T-PLAY-01～06：host 格式/所有权、RTL/CDC/backpressure、综合实现/时序、目标驱动构建、板上已知 WAV、停止/异常。对旧采集时钟/符号/样本和相关 DMA 回归。
 - 首版逐句完整音频先准备；合法句间静音与 unexpected underrun 分开。正常结束确认最后有效 frame 与输出静止；取消不伪造自然 ALL_FRAMES_SENT。
-- 交付：代码、可复现构建/板测入口、联合 bitstream/XSA/DT/模块身份、WAV/实际输出观察、状态/帧数/lease 原始日志、恢复流程、PPA/时序或明确 NOT_RUN。模拟输出路径未验不能称“中文播报已可听”。状态 NOT_STARTED。
+- 交付：代码、可复现构建/板测入口、联合 bitstream/XSA/DT/模块身份、WAV/实际输出观察、状态/帧数与恢复证据。领航者 V3.9 固定 WAV 资格验证 PASS，已核验出声、自然排空、取消与重播。[实板报告](../reports/P9-T04/20261128-navigator-playback/summary.md)。真实 TTS 模式切换和部署验收按后续任务执行。
 
 ### P9-T05 — 生命周期、互斥许可和半双工状态机
 
@@ -117,7 +117,8 @@ T01 与 T03 可并行；T05 的独立状态 oracle/mock 可在 T02/T04 尚无板
 - 允许写：既有 `ps/app/serial/`、`scripts/host/serial_app.py`、协议 fixtures、对应测试；同一文件只由一名当前 owner 修改。
 - 按 M9B §7 做显式 voice_serial_v2；保留 v1 行为，新增 speak/cancel_tts、受理回复与异步终态、状态能力、长度和队列上限。PC 一次一个在途命令指“等受理回复”，不是等音频播完；取消/status 不能被生成线程或满数据队列锁住。
 - 先固定文本/summary stub，后接已有外部总结；partial 不触发播报；断线/超时不自动重发。实际 UART 独占/console 回退未通过则只运行原被动模式或本地控制工具。
-- 交付：T-SWITCH-05/08、T-SER-02/03/04/05 受影响回归与原 v1 正负例；wire fixture 和发布 manifest 绑定版本；真串口状态单列。状态 NOT_STARTED。
+- 交付：T-SWITCH-05/08、T-SER-02/03/04/05 受影响回归与原 v1 正负例；wire fixture 和发布 manifest 绑定版本；真串口状态单列。
+- 进度：实体 UART 已验证三种语音工作模式、波形遥测和扬声器数字电平。半双工复读连续两轮在 TX 排空后恢复监听。有限短窗仍有未采样间隙，取消和完整部署验收待执行。[语音工作台实板记录](../reports/P9-T06/20261128-voice-workbench/summary.md)
 
 ### P9-T07 — 实板闭环、重复切换与签核
 
@@ -127,7 +128,7 @@ T01 与 T03 可并行；T05 的独立状态 oracle/mock 可在 T02/T04 尚无板
 - 真实有限 MIC → 原 ASR → 一条中文短句 → 输出停止 → 单驻留时安全卸载 TTS/重载 ASR → READY → 新一轮 MIC；固定 WAV 重放前后核对 ASR 文本/样本边界。真实声学输入另记录录音环境，不能期待两次说话 bitwise 一致。
 - 覆盖按键/串口取消、旧实例/迟到结果、满队列、长文本合法边界、采集中等待播报、播放中 start 拒绝、无IRQ/停钟/设备故障（仅有安全注入条件的项目）、连接丢失和退出。无法执行的场景明确 NOT_RUN/BLOCKED。
 - 依 T-SWITCH-06/07/08 与 T-PLAY-04/05/06 记录 init、请求到首声、生成 RTF、恢复开麦、CPU/RSS/PSS/项目 DMA 账本/CMA、实际帧数和欠载。先做探索轮以建立合理稳定门槛，再按预冻结长稳 profile 测试，不将探索轮自动当正式性能验收。
-- 交付：受控发布包、全部身份/hash、执行命令与退出码、原始日志/WAV/统计、结果 summary、未决 Issue、恢复后设备状态。补齐 T-TTS-04/06 的整机集成子项，按 TTS-Gate 分层报告。状态 NOT_STARTED。
+- 交付：受控验证包、身份/hash、执行命令与退出码、原始日志/WAV/统计、未决 Issue 和恢复后的设备状态。领航者维护环境下，CPU_ONLY ASR 与 Huayan 双线程 TTS 的初始实板闭环通过，完成两次播报、两次排空后恢复和三轮录音。实体串口 v2、故障注入和长稳验收仍待执行。[实板与独立判定](../reports/P9-T07/20261128-initial/summary.md)
 
 ### P9-T08 — 可选体验优化
 

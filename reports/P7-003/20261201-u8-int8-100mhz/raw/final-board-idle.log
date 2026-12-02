@@ -1,0 +1,8 @@
+Linux navigator-linux 6.12.40-xilinx-g31626ef92ff1 #1 SMP PREEMPT Fri Nov  7 15:28:23 UTC 2025 armv7l GNU/Linux
+operating
+FCLK0 configured divider 0x00102400
+FCLK0 gate 0x00000001
+MemAvailable:     857000 kB
+CmaTotal:          16384 kB
+CmaFree:           15252 kB
+T5_IDLE_NO_TEST_OVERLAY

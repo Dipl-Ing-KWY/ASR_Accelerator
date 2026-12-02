@@ -1,0 +1,39 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			audio_tx_dma: dma@40420000 {
+				compatible = "xlnx,axi-dma-1.00.a";
+				reg = <0x40420000 0x10000>;
+				interrupt-parent = <&intc>;
+				clocks = <&clkc 15>, <&clkc 15>, <&clkc 15>;
+				clock-names = "m_axi_sg_aclk", "m_axi_mm2s_aclk", "s_axi_lite_aclk";
+				#dma-cells = <1>;
+				xlnx,addrwidth = <32>;
+				xlnx,sg-length-width = <23>;
+				xlnx,include-sg;
+
+				dma-channel-mm2s {
+					compatible = "xlnx,axi-dma-mm2s-channel";
+					interrupts = <0 33 4>;
+					xlnx,datawidth = <32>;
+					dma-channels = <1>;
+				};
+			};
+
+			asr-audio-tx@43c30000 {
+				compatible = "asr,navigator-audio-tx-wav-v1";
+				reg = <0x43c30000 0x10000>;
+				reg-names = "control";
+				dmas = <&audio_tx_dma 0>;
+				dma-names = "mm2s";
+			};
+		};
+	};
+};

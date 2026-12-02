@@ -1,0 +1,8 @@
+{
+  "validated": [
+    "ram",
+    "feeder-synth"
+  ],
+  "rtl_commit": "718c65477f1d5e1896d61a6733ed1232a93ac182",
+  "hashes": "all sources match"
+}

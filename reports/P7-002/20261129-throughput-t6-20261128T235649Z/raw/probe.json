@@ -1,0 +1,6 @@
+{
+  "command": "rg -n \"c_include_sg|c_sg_length_width|include-sg|prep_slave_single|dmaengine_submit|dma_async_issue_pending|terminate_sync|actual !=|sg-length-width\" scripts/build/build_navigator_m6_joint_probe.tcl scripts/build/build_navigator_dma_probe.tcl ps/driver/asr_m6_joint_probe.c",
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z",
+  "exit": 0,
+  "source": "4e054f64070d8639485a6de8968bf3fb0f587979"
+}

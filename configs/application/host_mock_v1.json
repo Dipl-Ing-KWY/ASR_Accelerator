@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "profile_id": "host_mock_v1",
+  "deployable": false,
+  "session_profile": "finite_session_v1",
+  "network": {
+    "bind_address": "127.0.0.1",
+    "port": 8080,
+    "api_prefix": "/api/v1",
+    "websocket_subprotocol": "asr.events.v1",
+    "primary_consumer_id": "summary-node-01"
+  },
+  "source": {
+    "source_id": "mock-finite-1s",
+    "source_kind": "mock",
+    "runtime_mode": "CPU_ONLY",
+    "bundle_id": "mock-runtime-v1",
+    "sample_rate": 16000,
+    "selected_window_samples": "16000",
+    "max_input_ms": 1000
+  },
+  "limits": {
+    "active_sessions": 1,
+    "primary_count": 1,
+    "max_ws_clients": 4,
+    "max_http_inflight": 8,
+    "max_request_bytes": 16384,
+    "max_text_utf8_bytes": 16384,
+    "max_event_bytes": 131072,
+    "observer_queue_bytes": 262144,
+    "primary_batch_bytes": 262144,
+    "primary_batch_entries": 16,
+    "partial_rate_hz": 5,
+    "status_rate_hz": 1,
+    "command_records_per_epoch": 4096,
+    "terminal_command_reserve": 2,
+    "journal_logical_budget_bytes": 67108864
+  },
+  "network_timeouts_ms": {
+    "request_accept": 2000,
+    "subscribe": 5000,
+    "ping_interval": 10000,
+    "pong": 30000
+  },
+  "storage": {
+    "journal_mode": "WAL",
+    "synchronous": "FULL",
+    "max_sequence": "9223372036854775807"
+  }
+}

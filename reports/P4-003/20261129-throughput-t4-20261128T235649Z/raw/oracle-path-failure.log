@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t4\reports\P4-003\20261129-throughput-t4-20261128T235649Z\raw\t4_compact_oracle.py", line 146, in <module>
+    main()
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t4\reports\P4-003\20261129-throughput-t4-20261128T235649Z\raw\t4_compact_oracle.py", line 122, in main
+    reference = np.load(frozen("/" + key + "-w4-golden.npy"), allow_pickle=False)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t4\reports\P4-003\20261129-throughput-t4-20261128T235649Z\raw\t4_compact_oracle.py", line 103, in frozen
+    assert sha(path.read_bytes()) == next(value for key, value in hashes.items() if Path(key) == path)
+               ^^^^^^^^^^^^^^^^^
+  File "D:\anaconda3\Lib\pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda3\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'build\\throughput-t0a\\out-w4-golden.npy'

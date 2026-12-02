@@ -1,0 +1,33 @@
+apply-model-delta: OK
+asr_projection_full_replay.ko: OK
+asr-base: OK
+asr-u2: OK
+exec-t5.ko: OK
+exec-u1.ko: OK
+mic-live-stream: OK
+microphone.pcm32le.gz: OK
+model.delta: OK
+navigator_t5_projection_full_replay_v1.bin: OK
+panel16.dtbo: OK
+run_p6_002_full_projection.sh: OK
+t5.bin: OK
+u6.bin: OK
+asr-bench-threads: OK
+p1.a: OK
+p1.onnx: OK
+p1.y: OK
+p1.za: OK
+p2.a: OK
+p2.onnx: OK
+p2.y: OK
+p2.za: OK
+u0_cpu_projection: OK
+asr-cpu-custom: OK
+cpu-custom-wrapper: OK
+==> /tmp/u0b-cpu-custom-live-01/raw_oracle/recognizer.log <==
+[0;93m2018-03-09 13:44:36.911966955 [W:onnxruntime:, inference_session.cc:2548 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+stdin inference failed: optimized projection session dtype/shape mismatch
+==> /tmp/u0b-cpu-custom-live-01/raw_oracle/ingest.log <==
+MIC_FAIL t_ns=4188327098575 ready=0 captured=0 observed=1 child_status=256
+CAMPAIGN_EXIT=1
+ce0f881b8ff10639b655b585647205dfe4be8506da3c8f26810a564cbb4a55b3  /tmp/u0b-cpu-custom-live-01.tgz

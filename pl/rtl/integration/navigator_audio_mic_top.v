@@ -10,6 +10,9 @@ module navigator_audio_mic_top #(
     input wire aud_bclk,
     input wire aud_lrc,
     input wire aud_adcdat,
+`ifdef NAVIGATOR_PLAYBACK
+    output wire aud_dacdat,
+`endif
     output wire aud_mclk,
     inout wire aud_scl,
     inout wire aud_sda,
@@ -30,6 +33,16 @@ module navigator_audio_mic_top #(
     wire [31:0] audio_control, audio_status, audio_data;
     wire [3:0] audio_keep;
     wire audio_valid, audio_ready, audio_last;
+    wire dac_play, codec_busy, codec_fault, dac_unmuted;
+`ifdef NAVIGATOR_PLAYBACK
+    localparam ENABLE_PLAYBACK = 1;
+    wire [31:0] tx_control, tx_status, tx_data;
+    wire [3:0] tx_keep;
+    wire tx_valid, tx_ready, tx_last;
+`else
+    localparam ENABLE_PLAYBACK = 0;
+    assign dac_play = 1'b0;
+`endif
     wire mclk_locked;
     (* ASYNC_REG = "TRUE" *) reg [1:0] lock_sync = 0;
     (* keep = "true" *) wire adc_bclk_pad;
@@ -66,6 +79,11 @@ module navigator_audio_mic_top #(
         .audio_gpio_control(audio_control), .audio_gpio_status(audio_status),
         .AUDIO_AXIS_tdata(audio_data), .AUDIO_AXIS_tkeep(audio_keep),
         .AUDIO_AXIS_tlast(audio_last), .AUDIO_AXIS_tvalid(audio_valid), .AUDIO_AXIS_tready(audio_ready),
+`ifdef NAVIGATOR_PLAYBACK
+        .tx_gpio_control(tx_control), .tx_gpio_status(tx_status),
+        .PLAYBACK_AXIS_tdata(tx_data), .PLAYBACK_AXIS_tkeep(tx_keep),
+        .PLAYBACK_AXIS_tlast(tx_last), .PLAYBACK_AXIS_tvalid(tx_valid), .PLAYBACK_AXIS_tready(tx_ready),
+`endif
         .joint_clk(clk_compute), .joint_rst(rst_compute), .joint_gpio_reset(local_reset),
         .joint_gpio_status(probe_status), .joint_irq(irq),
         .M6_AXI_awaddr(awaddr), .M6_AXI_awprot(awprot), .M6_AXI_awvalid(awvalid), .M6_AXI_awready(awready),
@@ -94,14 +112,26 @@ module navigator_audio_mic_top #(
         .m_axis_tvalid(out_valid), .m_axis_tready(out_ready)
     );
 
-    navigator_audio_mic_source #(.FIXTURE_ID(FIXTURE_ID)) mic_source (
+    navigator_audio_mic_source #(.FIXTURE_ID(FIXTURE_ID), .ENABLE_PLAYBACK(ENABLE_PLAYBACK)) mic_source (
         .clk_sample(adc_bclk), .clk_audio(audio_clk),
         .rst_audio(audio_rst || !lock_sync[1]), .mclk_locked(lock_sync[1]),
         .gpio_control(audio_control), .gpio_status(audio_status),
         .aud_lrc(aud_lrc), .aud_adcdat(aud_adcdat), .aud_scl(aud_scl), .aud_sda(aud_sda),
         .m_axis_tdata(audio_data), .m_axis_tkeep(audio_keep), .m_axis_tlast(audio_last),
-        .m_axis_tvalid(audio_valid), .m_axis_tready(audio_ready)
+        .m_axis_tvalid(audio_valid), .m_axis_tready(audio_ready),
+        .dac_play(dac_play), .codec_busy(codec_busy), .codec_fault(codec_fault),
+        .dac_unmuted(dac_unmuted)
     );
+`ifdef NAVIGATOR_PLAYBACK
+    navigator_audio_tx tx (
+        .axi_clk(audio_clk), .axi_reset(audio_rst || !lock_sync[1]),
+        .bclk(adc_bclk), .lrck(aud_lrc), .control(tx_control), .status(tx_status),
+        .codec_ready(audio_status[0]), .codec_busy(codec_busy), .codec_fault(codec_fault),
+        .dac_unmuted(dac_unmuted), .dac_play(dac_play), .dac_data(aud_dacdat),
+        .axis_data(tx_data), .axis_keep(tx_keep), .axis_valid(tx_valid),
+        .axis_last(tx_last), .axis_ready(tx_ready)
+    );
+`endif
 endmodule
 
 `default_nettype wire

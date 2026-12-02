@@ -1,0 +1,17 @@
+{
+  "exclusive_cycles": {
+    "load": 1,
+    "compute": 1,
+    "stop": 1
+  },
+  "events": {
+    "input.stall": 1,
+    "input.A.beats": 1,
+    "input.A.bytes": 8,
+    "mac_fire": 1,
+    "ram_write": 1,
+    "load_mac_overlap": 1,
+    "input.drop.beats": 1,
+    "input.drop.bytes": 4
+  }
+}

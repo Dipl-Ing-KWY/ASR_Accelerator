@@ -1,0 +1,53 @@
+/dts-v1/;
+/plugin/;
+
+/{
+    fragment@0 {
+        target = <&pinctrl0>;
+        __overlay__ {
+            maintenance_usb0_pins: maintenance-usb0-default {
+                mux {
+                    groups = "usb0_0_grp";
+                    function = "usb0";
+                };
+                conf {
+                    groups = "usb0_0_grp";
+                    slew-rate = <0>;
+                    io-standard = <1>;
+                };
+                conf-rx {
+                    pins = "MIO29", "MIO31", "MIO36";
+                    bias-high-impedance;
+                };
+                conf-tx {
+                    pins = "MIO28", "MIO30", "MIO32", "MIO33", "MIO34",
+                           "MIO35", "MIO37", "MIO38", "MIO39";
+                    bias-disable;
+                };
+            };
+        };
+    };
+    fragment@1 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <1>;
+            maintenance_usb0_phy: usb-maintenance-phy@e0002000 {
+                compatible = "ulpi-phy";
+                #phy-cells = <0>;
+                reg = <0xe0002000 0x1000>;
+                view-port = <0x170>;
+            };
+        };
+    };
+    fragment@2 {
+        target = <&usb0>;
+        __overlay__ {
+            status = "okay";
+            dr_mode = "peripheral";
+            usb-phy = <&maintenance_usb0_phy>;
+            pinctrl-names = "default";
+            pinctrl-0 = <&maintenance_usb0_pins>;
+        };
+    };
+};

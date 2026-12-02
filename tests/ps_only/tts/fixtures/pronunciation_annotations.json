@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "oracle_basis": "docs/spec/10_TTS_RUNTIME.md at 68fedf9817bde693e6ac3b7ded8fa589ce3e2e50",
+  "note": "Human-authored intended readings. These are acceptance annotations, not model output or a frozen normalization policy. Resolve TBD-TTS-01 before using them to claim an automatic speech-quality PASS.",
+  "cases": [
+    {
+      "id": "number-date-time",
+      "category": ["number", "date", "time"],
+      "text": "请在2026年11月27日早上8点半提醒我。",
+      "intended_reading_pinyin": "qǐng zài èr líng èr liù nián shí yī yuè èr shí qī rì zǎo shang bā diǎn bàn tí xǐng wǒ",
+      "acceptance_notes": "年份逐位读数；日期按月、日读数；8点半读作八点半。标点处可自然停顿。"
+    },
+    {
+      "id": "decimal-and-units",
+      "category": ["decimal", "unit"],
+      "text": "温度是23.5摄氏度，用量约1.2千克。",
+      "intended_reading_pinyin": "wēn dù shì èr shí sān diǎn wǔ shè shì dù yòng liàng yuē yī diǎn èr qiān kè",
+      "acceptance_notes": "小数点读作点；摄氏度、千克按中文单位读出，不吞掉单位。"
+    },
+    {
+      "id": "polyphones-context",
+      "category": ["polyphone", "rare-context"],
+      "text": "银行行长今天去重庆参加重阳节活动。",
+      "intended_reading_pinyin": "yín háng háng zhǎng jīn tiān qù chóng qìng cān jiā chóng yáng jié huó dòng",
+      "acceptance_notes": "银行= yín háng；行长= háng zhǎng；重庆= chóng qìng；重阳= chóng yáng。不得把这些词中的多音字读成另一常见音。"
+    },
+    {
+      "id": "english-abbreviation-mix",
+      "category": ["mixed-script", "latin-abbreviation"],
+      "text": "请打开 Wi-Fi，然后运行 ASR demo。",
+      "intended_reading_pinyin": "qǐng dǎ kāi [Wi-Fi-policy] rán hòu yùn xíng [A-S-R-letter-names] [demo-policy]",
+      "acceptance_notes": "Wi-Fi、ASR、demo 必须按冻结 profile 声明的词典/字母名策略读出；当前期望具体音节 TBD-TTS-01，不能静默删除或按不一致策略拼读。"
+    },
+    {
+      "id": "punctuation-and-polite-prompt",
+      "category": ["punctuation", "short-prompt"],
+      "text": "您好，请稍等。准备好了以后再继续。",
+      "intended_reading_pinyin": "nín hǎo qǐng shāo děng zhǔn bèi hǎo le yǐ hòu zài jì xù",
+      "acceptance_notes": "保留礼貌称呼和全部词；句号处可有停顿，不要求固定停顿时长。"
+    },
+    {
+      "id": "oov-rare-character",
+      "category": ["rare-character", "oov-policy"],
+      "text": "龘字不在常用字表中。",
+      "intended_reading_pinyin": "dá zì bù zài cháng yòng zì biǎo zhōng",
+      "acceptance_notes": "龘的字典读音为 dá；是否由候选模型/前端正确支持尚未确认。若 profile 判 OOV，应在任何 Generate/ONNX Run 前返回稳定错误，不得删除该字或输出替代读音。"
+    }
+  ]
+}

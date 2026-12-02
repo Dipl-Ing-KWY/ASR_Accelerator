@@ -1,0 +1,194 @@
+{
+  "t5_on": {
+    "events": 31,
+    "samples": 305835,
+    "start_to_final_ns": 28847498512,
+    "irq_deltas": {
+      "62": 1440,
+      "61": 1440,
+      "63": 1440
+    },
+    "verify_ns_per_decode": 15554415.3,
+    "custom_op_ns_per_decode": 41788407.63333333,
+    "projection_timing": {
+      "OUT": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 952312660,
+          "pack_ns": 266641522,
+          "lookup_ns": 54620058,
+          "init_ns": 175332790,
+          "weight_ns": 24339264,
+          "dynamic_ns": 11914140,
+          "backend_ns": 675733542,
+          "validate_ns": 175452,
+          "output_ns": 8237490
+        },
+        "hal_profile_ns": {
+          "total_ns": 672215820,
+          "pack_ns": 103884,
+          "ioctl_ns": 667057224,
+          "assemble_ns": 4196130
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": 1011904,
+          "rx_bytes_per_invocation": 24576,
+          "tx_bytes_cumulative": 30357120
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 662870550,
+          "snapshot_ns": 68364402,
+          "work_loop_ns": 592830756,
+          "copy_and_aggregate_ns": 67672255,
+          "dma_prepare_ns": 13880904,
+          "m6_start_tx_submit_ns": 5327706,
+          "wait_status_ns": 129894765,
+          "full_buffer_verify_ns": 369926660,
+          "work_ack_sync_ns": 4737504,
+          "stop_ns": 81900,
+          "copyout_ns": 1050120,
+          "m6_elapsed_cycles": 4606142
+        },
+        "hal_timing_elapsed_ns": 671253354
+      },
+      "FFN3": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 301339569,
+          "pack_ns": 51257659,
+          "lookup_ns": 15091135,
+          "init_ns": 26442870,
+          "weight_ns": 6286596,
+          "dynamic_ns": 3085200,
+          "backend_ns": 240143162,
+          "validate_ns": 192984,
+          "output_ns": 8271846
+        },
+        "hal_profile_ns": {
+          "total_ns": 236505356,
+          "pack_ns": 97854,
+          "ioctl_ns": 231471247,
+          "assemble_ns": 4201801
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": 266432,
+          "rx_bytes_per_invocation": 24576,
+          "tx_bytes_cumulative": 7992960
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 227453875,
+          "snapshot_ns": 15145320,
+          "work_loop_ns": 210804679,
+          "copy_and_aggregate_ns": 19405152,
+          "dma_prepare_ns": 12781962,
+          "m6_start_tx_submit_ns": 5211186,
+          "wait_status_ns": 71211390,
+          "full_buffer_verify_ns": 96705799,
+          "work_ack_sync_ns": 4218612,
+          "stop_ns": 82740,
+          "copyout_ns": 877188,
+          "m6_elapsed_cycles": 1805306
+        },
+        "hal_timing_elapsed_ns": 235673048
+      }
+    }
+  },
+  "exact_on": {
+    "events": 31,
+    "samples": 305835,
+    "start_to_final_ns": 29044682184,
+    "irq_deltas": {
+      "62": 1440,
+      "61": 1440,
+      "63": 1440
+    },
+    "verify_ns_per_decode": 9597218.5,
+    "custom_op_ns_per_decode": 33967812.96666667,
+    "projection_timing": {
+      "OUT": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 779509270,
+          "pack_ns": 272548833,
+          "lookup_ns": 56196397,
+          "init_ns": 178606634,
+          "weight_ns": 24901554,
+          "dynamic_ns": 12400110,
+          "backend_ns": 496001971,
+          "validate_ns": 181284,
+          "output_ns": 9222804
+        },
+        "hal_profile_ns": {
+          "total_ns": 492407593,
+          "pack_ns": 101910,
+          "ioctl_ns": 487580155,
+          "assemble_ns": 3880188
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": 1011904,
+          "rx_bytes_per_invocation": 24576,
+          "tx_bytes_cumulative": 30357120
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 483305653,
+          "snapshot_ns": 66228234,
+          "work_loop_ns": 415444303,
+          "copy_and_aggregate_ns": 55568497,
+          "dma_prepare_ns": 14167051,
+          "m6_start_tx_submit_ns": 5392062,
+          "wait_status_ns": 105674684,
+          "full_buffer_verify_ns": 228303195,
+          "work_ack_sync_ns": 4861968,
+          "stop_ns": 82458,
+          "copyout_ns": 1011960,
+          "m6_elapsed_cycles": 4607602
+        },
+        "hal_timing_elapsed_ns": 491460343
+      },
+      "FFN3": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 239525119,
+          "pack_ns": 50719356,
+          "lookup_ns": 15153738,
+          "init_ns": 25451820,
+          "weight_ns": 6493338,
+          "dynamic_ns": 3256890,
+          "backend_ns": 177936001,
+          "validate_ns": 198204,
+          "output_ns": 9124122
+        },
+        "hal_profile_ns": {
+          "total_ns": 174044743,
+          "pack_ns": 94524,
+          "ioctl_ns": 169289023,
+          "assemble_ns": 3912738
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": 266432,
+          "rx_bytes_per_invocation": 24576,
+          "tx_bytes_cumulative": 7992960
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 165189949,
+          "snapshot_ns": 15107376,
+          "work_loop_ns": 148609957,
+          "copy_and_aggregate_ns": 16551576,
+          "dma_prepare_ns": 13194714,
+          "m6_start_tx_submit_ns": 5345796,
+          "wait_status_ns": 48352495,
+          "full_buffer_verify_ns": 59613360,
+          "work_ack_sync_ns": 4239972,
+          "stop_ns": 81954,
+          "copyout_ns": 851874,
+          "m6_elapsed_cycles": 1807897
+        },
+        "hal_timing_elapsed_ns": 173201761
+      }
+    }
+  }
+}

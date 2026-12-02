@@ -1,0 +1,26 @@
+{
+  "streaming": [
+    "python",
+    "tests/dma/board/test_t5_streaming_pair.py"
+  ],
+  "oracle": [
+    "D:/Github_Project/ASR_Accelerator/build/host/m3_pc_venv/Scripts/python.exe",
+    "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/reports/P4-003/20261129-throughput-t5-20261128T235649Z/raw/t5_panel_oracle.py",
+    "--bundle",
+    "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate",
+    "--baseline",
+    "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z/reports/P4-001/20261129-throughput-t0a-20261128T235649Z/raw/ledger.json",
+    "--out",
+    "build/u0a-int8-oracle"
+  ],
+  "replay": [
+    "D:/Github_Project/ASR_Accelerator/build/host/m3_pc_venv/Scripts/python.exe",
+    "scripts/model_preparation/generate_t5_full_replay.py",
+    "--bundle",
+    "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/build/t5-product-final",
+    "--oracle",
+    "build/u0a-int8-oracle/ledger.json",
+    "--out",
+    "build/u0a-int8-replay"
+  ]
+}

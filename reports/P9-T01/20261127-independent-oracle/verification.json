@@ -1,0 +1,57 @@
+{
+  "task": "P9-T01",
+  "run_id": "20261127-independent-oracle",
+  "spec_baseline": {
+    "commit": "68fedf9817bde693e6ac3b7ded8fa589ce3e2e50",
+    "files": [
+      "docs/spec/10_TTS_RUNTIME.md",
+      "docs/TTS_DEVELOPMENT_PLAN.md",
+      "docs/verification/TEST_PLAN.md"
+    ]
+  },
+  "workspace_head": "cf90696c73876d43f8353c0809c93a6776dab7bd",
+  "implementation_snapshot": null,
+  "profile": null,
+  "binary": null,
+  "asset_binding": {
+    "source_lock": "model/metadata/tts/candidate_sources.json",
+    "source_lock_sha256": "cb3cfa17cb89f146a44f13cd6d88159cd85638772b3caed2055bfc5b25d338de",
+    "profiles": [
+      {
+        "candidate": "aishell3-low",
+        "path": "build/host/tts_profiles/aishell3-low/profile.json",
+        "sha256": "3e3730a9a657a2619fd1635d07354b7c996c60b983934bb165f6f175ec4f0571",
+        "status": "ASSET_HASHES_PASS_DEPLOYABLE_FALSE"
+      },
+      {
+        "candidate": "huayan-x-low",
+        "path": "build/host/tts_profiles/huayan-x-low/profile.json",
+        "sha256": "beee14a9aa38462c39bfb75ba789c6c32188b68e942fc4655923cfc5e488814c",
+        "status": "ASSET_HASHES_PASS_DEPLOYABLE_FALSE"
+      }
+    ]
+  },
+  "oracle_self_check": {
+    "status": "PASS",
+    "command": "python -m unittest discover -s tests/ps_only/tts -p \"test_*.py\" -v",
+    "exit_code": 0,
+    "tests_passed": 12,
+    "evidence": "unittest.log"
+  },
+  "acceptance": {
+    "T-TTS-01": "PARTIAL_SOURCE_PROFILE_ASSET_IDENTITY_PASS_INIT_CLEANUP_NOT_RUN",
+    "T-TTS-02": "PARTIAL_ORACLE_READY_IMPLEMENTATION_NOT_RUN",
+    "T-TTS-03": "NOT_RUN",
+    "T-TTS-05_host_engine_subitems": "NOT_RUN",
+    "T-TTS-06_host_pcm_capacity_subitems": "NOT_RUN",
+    "arm32": "NOT_RUN",
+    "real_playback": "BLOCKED"
+  },
+  "blockers": [
+    "No runnable tts_demo implementation found in the workspace at execution time.",
+    "Profiles are exploratory with deployable=false; executable and profile binding not yet performed.",
+    "Owner reports current candidate source snapshot is blocked because the AISHELL3 base lexicon fails strict OOV handling; repair is pending.",
+    "Negative no-Run acceptance requires a bound source audit confirming frontend planning is Run-free and Generate is the only inference entry.",
+    "Profile-specific frontend tokenization and OOV policy remain unmeasured."
+  ]
+}

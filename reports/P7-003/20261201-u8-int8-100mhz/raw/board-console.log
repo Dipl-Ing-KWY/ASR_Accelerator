@@ -1,0 +1,58 @@
+apply-model-delta: OK
+asr_projection_full_replay.ko: OK
+asr-base: OK
+asr-u2: OK
+exec-t5.ko: OK
+exec-u1.ko: OK
+mic-live-stream: OK
+microphone.pcm32le.gz: OK
+model.delta: OK
+navigator_t5_projection_full_replay_v1.bin: OK
+panel16.dtbo: OK
+run_p6_002_full_projection.sh: OK
+t5.bin: OK
+u6.bin: OK
+asr-bench-threads: OK
+p1.a: OK
+p1.onnx: OK
+p1.y: OK
+p1.za: OK
+p2.a: OK
+p2.onnx: OK
+p2.y: OK
+p2.za: OK
+u0_cpu_projection: OK
+/tmp/exec-u1-exact.ko: OK
+/lib/firmware/asr/asr-u6-reference-t5.bin: OK
+/tmp/asr-u2-bench-threads: OK
+/tmp/panel16-fclk100.dtbo: OK
+/tmp/u3-clocked-live-kit/t5-50mhz.dtbo: OK
+/tmp/check_navigator_fclk0.sh: OK
+/lib/firmware/asr/asr-u6-candidate.bin: OK
+/tmp/u6-int8-live-kit/microphone.pcm32le: OK
+fpga_manager fpga0: writing asr/asr-u6-reference-t5.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+PASS_PROCESS warm_cpu
+PASS_PROCESS warm_t5
+PASS_PROCESS a_cpu
+PASS_PROCESS a_t5
+PASS_PROCESS a_u2
+PASS_PROCESS a_both
+fpga_manager fpga0: writing asr/asr-u6-candidate.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+PASS_PROCESS a_u6
+PASS_PROCESS b_u6
+fpga_manager fpga0: writing asr/asr-u6-reference-t5.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+PASS_PROCESS b_both
+PASS_PROCESS b_u2
+PASS_PROCESS b_t5
+PASS_PROCESS b_cpu
+fpga_manager fpga0: writing asr/asr-u6-reference-t5.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+CAMPAIGN_EXIT=0
+e176d52ba3508f62bc60d970d2b4bdd1049523a3e0c50d0b91cc68f7598af996  /tmp/u8-int8-100mhz-01.tgz

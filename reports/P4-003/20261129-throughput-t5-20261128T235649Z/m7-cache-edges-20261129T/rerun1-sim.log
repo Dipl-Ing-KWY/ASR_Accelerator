@@ -1,0 +1,5 @@
+PASS EDGE cold_hit_reject tag=51000004 axis_delta=0
+PASS EDGE wrong_tag_retire_keeps_pending
+FATAL: pl/tb/dataflow/tb_t5_panel_cache_edges.sv:238: ABORT-like idle invalidation did not clear pending ownership ready=0 committed=0 owner=0 wait=0 fill=0 compute=0 fault=0
+       Time: 52130000  Scope: tb_t5_panel_cache_edges
+SIM_EXIT=1

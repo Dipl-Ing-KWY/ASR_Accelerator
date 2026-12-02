@@ -1,0 +1,19 @@
+asr-p9-audio-tx-wav.bin: OK
+asr_mic_live_probe.ko: OK
+navigator-mic-live-test.dtbo: OK
+asr_audio_tx.ko: OK
+navigator-audio-tx-wav.dtbo: OK
+playback_fixed_wav: OK
+run_navigator_audio_tx.sh: OK
+fixed-stereo.wav: OK
+fpga_manager fpga0: writing asr-p9-audio-tx-wav.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_dma
+xilinx-vdma 40410000.dma: Xilinx AXI DMA Engine Driver Probed!!
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_tx_dma
+xilinx-vdma 40420000.dma: Xilinx AXI DMA Engine Driver Probed!!
+asr_audio_tx: loading out-of-tree module taints kernel.
+asr-audio-tx 43c30000.asr-audio-tx: registered /dev/asr-playback SG MM2S addr=0x3f100000 max_frames=480000
+3f1b2a8921c66e5e0865149b7af27a2007e9261dcf8bc46efc784a283ceba1a2  libsherpa-onnx-c-api.so
+f276c2dd0180b5b8c2e9d6500400a8363aed5642773b5708517fa1f42e04812b  profiles/huayan-x-low/profile.t2.json
+/bin/dmesg
+

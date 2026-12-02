@@ -61,12 +61,27 @@ def parse_close(path):
     return before, after
 
 
-def verify(root):
+def check_stop_trace(events, source_closed_ns, dma_stop_ns):
+    stages = ("provider_terminate", "provider_drain", "halt_readback",
+              "irq_sync", "callback_drain")
+    expected = [(stage, edge) for stage in stages for edge in ("begin", "end")]
+    seen = [(row.get("stage"), row.get("edge")) for row in events]
+    require(seen == expected, f"unexpected deferred-stop stage sequence {seen}")
+    times = [source_closed_ns]
+    for row in events:
+        require(number(row, "rc", signed=True) == 0,
+                f"deferred-stop stage {row['stage']} did not succeed")
+        times.append(number(row, "t_ns"))
+    times.append(dma_stop_ns)
+    require(times == sorted(times), "deferred-stop stage timestamps are out of order")
+
+
+def verify(root, *, require_stop_trace=False):
     root = Path(root)
     lines = (root / "kernel.log").read_text(encoding="utf-8").splitlines()
     events = {}
     for line in lines:
-        for event in ("CONFIG", "ARM", "START", "READER_CLOSED", "PERIOD", "SOURCE_CLOSED", "DMA_STOP", "STOP"):
+        for event in ("CONFIG", "ARM", "START", "READER_CLOSED", "PERIOD", "SOURCE_CLOSED", "DMA_STOP", "STOP", "STOP_STAGE"):
             if f"ASR_MIC {event} " in line:
                 events.setdefault(event, []).append(fields_for(line, event))
     config, arm, start = one(events, "CONFIG"), one(events, "ARM"), one(events, "START")
@@ -90,6 +105,8 @@ def verify(root):
             "DMA_STOP terminate/poll did not succeed")
     require(not (cr & (1 | 4)) and (sr & (1 | 8)) == (1 | 8) and not (sr & (0x770 | 0x7000)),
             "DMA_STOP lacks halted SG/no-error/no-pending-interrupt readback")
+    if require_stop_trace or "STOP_STAGE" in events:
+        check_stop_trace(events.get("STOP_STAGE", []), times["source_closed"], times["dma_stop"])
 
     periods = events.get("PERIOD", [])
     seqs = []
@@ -134,9 +151,11 @@ def verify(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence_dir", help="directory containing kernel.log and close/resource evidence")
+    parser.add_argument("--require-stop-trace", action="store_true",
+                        help="require the ordered stop-stage markers emitted by instrumented builds")
     args = parser.parse_args()
     try:
-        print(verify(args.evidence_dir))
+        print(verify(args.evidence_dir, require_stop_trace=args.require_stop_trace))
     except (EvidenceError, OSError) as exc:
         print(f"FAIL: MIC_CLOSE_DRAIN {exc}", file=sys.stderr)
         return 1

@@ -1,0 +1,179 @@
++ root=/home/ubuntu/p3-002-work
++ base=/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01
++ p=/home/ubuntu/p3-002-work/mic-live-ps01
++ out=/home/ubuntu/p3-002-work/u0-cpucustom-20261201
++ sdk=/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4
++ cxx=/home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx
++ lib=/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib
++ ort=/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/lib/libonnxruntime.so
++ json=/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include
++ cd /home/ubuntu/p3-002-work/u0-cpucustom-20261201
++ sha256sum u0_cpu_custom_backend.h u0_cpu_custom_backend.cc u0_fixed_projection_op.cc u0_cpu_custom_main.cc u0_disable_scalar_backend.cc asr_warm_ipc.h audio_types.h sherpa_adapter.h inference_worker.h wave_queue.h fixed_projection_op_shapes.inc hal_projection_tables.inc out.onnx ffn3.onnx model.int8.onnx model.offline.onnx tokens.txt sample-0.f32le sample-1.f32le
+4aa2e06288d155b5fc01f9a3c5a55e2656ed0496fa17f75b90046b92223f17ae  u0_cpu_custom_backend.h
+238d687c057eebee9386a40569a6d4780d9140a9adff654e6de9d8a764204862  u0_cpu_custom_backend.cc
+a76570ce1a1fc624f1c480fc5e35a76b99dd0d676bec67f8144813d03d0edc08  u0_fixed_projection_op.cc
+ca934e7b80f134e35fa2385fb8bb9b209a44da7e339611aae14a732bb6f17291  u0_cpu_custom_main.cc
+9f636e0950831e3edafe2e349e66bb22679a90411518b4e22b1072e0acb4336f  u0_disable_scalar_backend.cc
+bcfea22c4ce357eeee7481a53dc8ce90bde4e2c2519da384451ddc901573c2fe  asr_warm_ipc.h
+7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94  audio_types.h
+9a1ec2aaf208049cea47cc5b4145c4a1ff30bd7d0d733db5b7ae0c739b3d4394  sherpa_adapter.h
+50e8f3787d158057a66b78e9b7145b0a9ad3d80a1fb887a70d45427ff2607e43  inference_worker.h
+95b5036ac1669ec3a2f389ca51197465941bdeabd1218a14ec5703245eba30c4  wave_queue.h
+08d0748f6524252eed3cc1abc2df44f0d30feceddd90a5af5d5b518b57bbf3e8  fixed_projection_op_shapes.inc
+fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674  hal_projection_tables.inc
+d9e445997a4a04d94a8bc61c0d23af3a15009499d6a38b4daa9d8738be808a87  out.onnx
+ad4e72b1d04ab637475c27136a66052f0f86baf9f79c24d0ca2b653d4b380ade  ffn3.onnx
+68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a  model.int8.onnx
+82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6  model.offline.onnx
+6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd  tokens.txt
+d734f9b8b8754d08cce19d1536f33b1968a1ea7c4b43f3105458ea50c2e90518  sample-0.f32le
+732d63891d961f0c1efa728a871f70f3e097e5c5c7c2b107a9662c97df725972  sample-1.f32le
+++ grep -A5 -F sherpa_adapter.cc.o: /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/build.ninja
+++ sed -n 's/^  DEFINES = //p'
++ defs='-DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float'
+++ sed -n 's/^  INCLUDES = //p'
+++ grep -A5 -F sherpa_adapter.cc.o: /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/build.ninja
++ includes='-I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/runtime -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/audio -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include'
+++ grep -A8 -F fixed_projection_op.cc.o: /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/build.ninja
+++ sed -n 's/^  DEFINES = //p'
++ op_defs='-DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float'
+++ grep -A8 -F fixed_projection_op.cc.o: /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/build.ninja
+++ sed -n 's/^  FLAGS = //p'
++ op_flags='-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -flto -fno-fat-lto-objects -fPIC -fvisibility=hidden -fvisibility-inlines-hidden'
+++ grep -A8 -F fixed_projection_op.cc.o: /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/build.ninja
+++ sed -n 's/^  INCLUDES = //p'
++ op_includes='-I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/ort_custom_op -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/pl_hal -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/m4_sherpa_fixed_win02/generated -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include'
++ test -n '-DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float'
++ test -n '-I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/runtime -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/audio -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include'
++ test -n '-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -flto -fno-fat-lto-objects -fPIC -fvisibility=hidden -fvisibility-inlines-hidden'
++ test -n '-I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/ort_custom_op -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/pl_hal -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/m4_sherpa_fixed_win02/generated -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include'
++ common='-I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/pl_hal -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/runtime -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/audio -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201'
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -std=c++17 -DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/runtime -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/audio -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/pl_hal -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/runtime -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/audio -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -c sherpa_adapter_bench_threads.cc -o sherpa_adapter_bench_threads.o
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -std=c++17 -DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -flto -fno-fat-lto-objects -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/ort_custom_op -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/pl_hal -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/m4_sherpa_fixed_win02/generated -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/pl_hal -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -c u0_fixed_projection_op.cc -o u0_fixed_projection_op.o
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -std=c++17 -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/pl_hal -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -c u0_cpu_custom_backend.cc -o u0_cpu_custom_backend.o
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -std=c++17 -DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -flto -fno-fat-lto-objects -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/ort_custom_op -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/pl_hal -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/m4_sherpa_fixed_win02/generated -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/pl_hal -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -c job_planner.cc -o job_planner.o
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -std=c++17 -DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -flto -fno-fat-lto-objects -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/ort_custom_op -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/pl_hal -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/m4_sherpa_fixed_win02/generated -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/pl_hal -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -c u0_disable_scalar_backend.cc -o u0_disable_scalar_backend.o
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -std=c++17 -DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/runtime -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/audio -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/runtime -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/audio -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -c inference_worker.cc -o inference_worker.o
+inference_worker.cc: In member function ‘bool asr::runtime::InferenceWorker::Publish(asr::runtime::InferenceResult)’:
+inference_worker.cc:87:21: note: parameter passing for argument of type ‘std::vector<asr::runtime::InferenceResult>::const_iterator’ changed in GCC 7.1
+   87 |       results_.erase(it);
+      |       ~~~~~~~~~~~~~~^~~~
+inference_worker.cc: In member function ‘bool asr::runtime::InferenceWorker::PublishPartial(std::string)’:
+inference_worker.cc:108:23: note: parameter passing for argument of type ‘std::vector<asr::runtime::InferenceResult>::const_iterator’ changed in GCC 7.1
+  108 |         results_.erase(it);  // append the newest chunk to preserve order.
+      |         ~~~~~~~~~~~~~~^~~~
+inference_worker.cc: In member function ‘asr::audio::AudioStatus asr::runtime::InferenceWorker::TryPopResult(asr::runtime::InferenceResult*)’:
+inference_worker.cc:217:17: note: parameter passing for argument of type ‘std::vector<asr::runtime::InferenceResult>::const_iterator’ changed in GCC 7.1
+  217 |   results_.erase(results_.begin());
+      |   ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/vector:67,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:62,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_vector.h: In member function ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::erase(std::vector<_Tp, _Alloc>::const_iterator) [with _Tp = asr::runtime::InferenceResult; _Alloc = std::allocator<asr::runtime::InferenceResult>]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_vector.h:1430:7: note: parameter passing for argument of type ‘std::vector<asr::runtime::InferenceResult>::const_iterator’ changed in GCC 7.1
+ 1430 |       erase(const_iterator __position)
+      |       ^~~~~
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_vector.h:1431:24: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+ 1431 |       { return _M_erase(begin() + (__position - cbegin())); }
+      |                ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/vector:72,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:62,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/vector.tcc: In member function ‘std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {asr::runtime::InferenceResult}; _Tp = asr::runtime::InferenceResult; _Alloc = std::allocator<asr::runtime::InferenceResult>]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/vector.tcc:121:28: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+  121 |           _M_realloc_insert(end(), std::forward<_Args>(__args)...);
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/arm-linux-gnueabihf/include/c++/11/bits/vector.tcc: In member function ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::_M_erase(std::vector<_Tp, _Alloc>::iterator) [with _Tp = asr::runtime::InferenceResult; _Alloc = std::allocator<asr::runtime::InferenceResult>]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/vector.tcc:171:5: note: parameter passing for argument of type ‘std::vector<asr::runtime::InferenceResult>::iterator’ changed in GCC 7.1
+  171 |     vector<_Tp, _Alloc>::
+      |     ^~~~~~~~~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/array:40,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/tuple:39,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:54,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/vector.tcc:175:9: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+  175 |         _GLIBCXX_MOVE3(__position + 1, end(), __position);
+      |         ^~~~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/vector:72,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:62,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/vector.tcc: In member function ‘void std::vector<_Tp, _Alloc>::_M_realloc_insert(std::vector<_Tp, _Alloc>::iterator, _Args&& ...) [with _Args = {asr::runtime::InferenceResult}; _Tp = asr::runtime::InferenceResult; _Alloc = std::allocator<asr::runtime::InferenceResult>]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/vector.tcc:426:7: note: parameter passing for argument of type ‘std::vector<asr::runtime::InferenceResult>::iterator’ changed in GCC 7.1
+  426 |       vector<_Tp, _Alloc>::
+      |       ^~~~~~~~~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/array:40,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/tuple:39,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:54,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h: In function ‘_OI std::move(_II, _II, _OI) [with _II = __gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >; _OI = __gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:644:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+  644 |     move(_II __first, _II __last, _OI __result)
+      |     ^~~~
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:644:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:644:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:652:38: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+  652 |       return std::__copy_move_a<true>(std::__miter_base(__first),
+      |              ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  653 |                                       std::__miter_base(__last), __result);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:61,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/array:40,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/tuple:39,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:54,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/cpp_type_traits.h: In function ‘_Iterator std::__miter_base(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/cpp_type_traits.h:560:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+  560 |     __miter_base(_Iterator __it)
+      |     ^~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/array:40,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/tuple:39,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:54,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h: In function ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = true; _II = __gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >; _OI = __gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:527:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+  527 |     __copy_move_a(_II __first, _II __last, _OI __result)
+      |     ^~~~~~~~~~~~~
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:527:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:527:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/array:40,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/tuple:39,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:54,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_iterator.h: In function ‘_Iterator std::__niter_base(__gnu_cxx::__normal_iterator<_Iterator, _Container>) [with _Iterator = asr::runtime::InferenceResult*; _Container = std::vector<asr::runtime::InferenceResult>]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_iterator.h:1291:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+ 1291 |     __niter_base(__gnu_cxx::__normal_iterator<_Iterator, _Container> __it)
+      |     ^~~~~~~~~~~~
+In file included from /usr/arm-linux-gnueabihf/include/c++/11/array:40,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/tuple:39,
+                 from /usr/arm-linux-gnueabihf/include/c++/11/functional:54,
+                 from audio_types.h:6,
+                 from inference_worker.h:4,
+                 from inference_worker.cc:1:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h: In function ‘_From std::__niter_wrap(_From, _To) [with _From = __gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >; _To = asr::runtime::InferenceResult*]’:
+/usr/arm-linux-gnueabihf/include/c++/11/bits/stl_algobase.h:328:5: note: parameter passing for argument of type ‘__gnu_cxx::__normal_iterator<asr::runtime::InferenceResult*, std::vector<asr::runtime::InferenceResult> >’ changed in GCC 7.1
+  328 |     __niter_wrap(_From __from, _To __res)
+      |     ^~~~~~~~~~~~
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -std=c++17 -DASR_FIXED_ORT_DECODE -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_decoder-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/runtime -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/app/audio -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/scripts/build/../../ps/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kissfft-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/kaldifst-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/openfst-src/src/include -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/eigen-src -I/home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/simple-sentencepiece-src -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/runtime -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/audio -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -c wave_queue.cc -o wave_queue.o
++ /home/ubuntu/p3-002-work/mic-live-ps01/arm-cxx -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -std=c++17 -DASR_FIXED_ORT_DECODE -I /home/ubuntu/p3-002-work/u0-cpucustom-20261201 -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/include -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/pl_hal -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/runtime -I /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/ps/app/audio -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/build/host/p1_arm/obj/_deps/json-src/include -isystem /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/include -pthread u0_cpu_custom_main.cc inference_worker.o wave_queue.o u0_disable_scalar_backend.o u0_cpu_custom_backend.o sherpa_adapter_bench_threads.o u0_fixed_projection_op.o job_planner.o -o asr-cpu-custom /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libasr-sherpa-fixed-decode.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libsherpa-onnx-core.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libkaldi-native-fbank-core.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libkissfft-float.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libkaldi-decoder-core.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libsherpa-onnx-kaldifst-core.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libssentencepiece_core.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/sdk/onnxruntime-linux-arm-1.24.4/lib/libonnxruntime.so -lm /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libsherpa-onnx-fstfar.a /home/ubuntu/p3-002-work/m4-sherpa-fixed-guest01/obj/lib/libsherpa-onnx-fst.a -lm -ldl
+lto-wrapper: warning: using serial compilation of 25 LTRANS jobs
++ file asr-cpu-custom
+asr-cpu-custom: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-armhf.so.3, BuildID[sha1]=a19e40c529ce65d0dae7c18ae1cda6f43e9ba8ac, for GNU/Linux 3.2.0, not stripped
++ sha256sum asr-cpu-custom
+62c502ce51237dcdbe46b0e2da665265e1ed00a36569f3123cf3c929c2866dd5  asr-cpu-custom

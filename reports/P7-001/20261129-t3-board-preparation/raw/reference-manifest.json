@@ -1,0 +1,23 @@
+{
+  "deployable": false,
+  "board_status": "NOT_RUN",
+  "profile": "W8 16x16 BTT17, 100 MHz",
+  "candidate_ready": false,
+  "candidate_usr_access": "0xF6031000",
+  "files": {
+    "array16.dtbo": "9845402913d659962934ddd46b1f5dcb0c88288997f048c6d540e42c17b50c3e",
+    "asr-navigator-joint-probe.bin": "f616a2b52135d875be356db1a5cf1928319753c403fb689971910a10bd1b26ce",
+    "asr_projection_full_replay.ko": "f4371f72ff8c59e1a3872c4086121082f2aac0fbb9fe633e7cfcb5f6d12b8df2",
+    "check_p6_002_full_projection.py": "6aeade5a365f23e5154d8c830116ec36e32439195ab380324e04d04fcc84b085",
+    "joint.dtbo": "697f77bdeb92537469cd45a55dc930efc74bc5d94db30e8a7579e354f93e9572",
+    "mic.dtbo": "367d38b8af479664ccc9f38ef1e33fd0b26a05cb4dafcb421809728e517f81de",
+    "navigator_16x16_projection_full_replay_v1.bin": "be91dc143589a837f4fd23f03531213f88f51ef8ff1024f2f9d164c7d421a27d",
+    "reference/manifest.json": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+    "reference/p1/output_packets.bin": "394070a7485c727f6b007d8bd5ceb6f909238a8f0a91e9e4e9598694eb8b1fa0",
+    "reference/p1/schedule.json": "f286655c4c089acb24abf1e50882140ed61d139d5874ba11059d040975dcc3f3",
+    "reference/p2/output_packets.bin": "6ccc88901a5d4afb8de36620fc48a6ba33b644c0532cda0392a3babd6a8888ce",
+    "reference/p2/schedule.json": "82355c1b609c8bd8afc6e86c07d2025daadbf838c5d5a4421af8a899553d001a",
+    "run_p6_002_full_projection.sh": "bb11a93ff0b4163cfad380fd6d02a172f252af67cc7f1789646af26533da4848",
+    "serial16.bin": "053e0d7e096ac79e47f9104e0d9b311219f9c8e5187738f6756f9bc36d427827"
+  }
+}

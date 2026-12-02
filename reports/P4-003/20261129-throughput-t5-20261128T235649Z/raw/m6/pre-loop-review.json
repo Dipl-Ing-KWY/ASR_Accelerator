@@ -1,0 +1,73 @@
+{
+  "sha": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "214FDEB75B67DA034E0F8B214D19FF8024E2A35F67ED092E69E459AE65A1AA4F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-legacy-control\\generated\\m6_control_params_pkg.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "2ED2EE410ABD04D64E15AB7E20C546E20405CF155D643E5E25CA078335374A59",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\accelerator_control_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "7491C30D37741ACCA1E99A9B8273CCBA102BF8A7233B81D0B3286F089D84708C",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\axil_frontend.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "ADB78400B7C8BFDE3669D00A5BEF77FEB1CB5ACE221609052ADCE84DE9338DC8",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\control_counters.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "CE2E33DC1337242DC83F5A5B0E57FA8B28364A5506B450EA26C61DAC21F245A2",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\event_irq.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "D322D3BD311D31F100E80C7FDC864CC05ACF8AC0AE714F3B24B3D8F4DAFBA1DB",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\register_file.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "0B761FCB04F9AC4E53FE42F72EA21135DE412DF41FB74FDEDF84CF184DD09C14",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_sequencer.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "125D88C41563D965BC394EFD184C455A807D86E3DCA872B930C51020B7811862",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_validator.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "4C2D7C4AED738568DEB297F625DD5123BC7D99A9B35D73F6717446D9C01FDE5B",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\tb\\control\\tb_t5_control_generation.sv"
+    }
+  ],
+  "compile_exit": 0,
+  "compile": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_t5_control_generation",
+    "-o",
+    "build/t5-generation.vvp",
+    "build/t5-legacy-control/generated/m6_control_params_pkg.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\accelerator_control_top.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\axil_frontend.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\control_counters.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\event_irq.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\register_file.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_sequencer.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\control\\work_validator.sv",
+    "pl/tb/control/tb_t5_control_generation.sv"
+  ],
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5",
+  "simulate_exit": 0,
+  "simulate": [
+    "vvp",
+    "build/t5-generation.vvp"
+  ]
+}

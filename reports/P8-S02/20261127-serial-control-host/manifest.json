@@ -1,0 +1,31 @@
+{
+  "task": "P8-S02",
+  "base_commit": "cde0ba3e054d2821e8590da401863d30b4a9f1a5",
+  "spec_version": "0.1",
+  "phase": "serial_control_v1",
+  "deployable": false,
+  "results": {
+    "T-SER-02_host": "PASS",
+    "T-SER-03_mock": "PASS",
+    "T-SER-04_mock": "PASS",
+    "debian_armhf_objects": "PASS",
+    "target_link_and_board": "NOT_RUN"
+  },
+  "input_sha256": {
+    "configs/application/serial_mock_v1.json": "49e82deb88ef1a20cd795c794d8377df8587ff1ff6320f9f45f4787697f2ea64",
+    "docs/spec/09A_PS_SERIAL_PROTOTYPE.md": "cc2166812fd70c8eeabb92d5b64ac2f0713fdf19c018c90f6addba7f607e30e5",
+    "docs/spec/schemas/serial_v1.schema.json": "5995f12946b175415acf6fd524a5db57e60e546261a9a34a6ce3ea72bd5e1709",
+    "ps/app/serial/serial_app.cc": "c01b5eddc0a4833675b71d13e84b58a97fdf4702599c694095b688d3d71376cd",
+    "ps/app/serial/serial_transport.cc": "f9184954bf556b830d160a36dc0cec9a1218dd651cf471ee7e32147dcaf34c26",
+    "ps/app/serial/serial_transport.h": "bf92976b8755c086ccf27551ba265faacba0545d076e1d503c29e7d799a77ffb",
+    "scripts/build/build_serial_prototype.sh": "00d129f0bb95f8a47fbc56b97534cb8f9a0f55f3e9bb28b69d42e8738aed170e",
+    "tests/end_to_end/serial_app/test_mock_pty.py": "b672884fa0ffdf1dad9cc458394fcaa76ce79b23c15f65be399168f4ba9cfd3a",
+    "tests/ps_only/serial_app/test_transport.cc": "08c00aa273eb89492e8c8cb8b80cef9dc8a397b4b7ee1a458df0fd0aafeecc9d"
+  },
+  "log_sha256": {
+    "arm-object.log": "ec748a5ba0625a68effbce4a1740705d25daec63248604611079ba4a11995339",
+    "pty.log": "a05316d3ffa3e5f15031cc89cf154f2a90002496d40e6fb1b49cabf4c00bb6a1",
+    "transport.log": "22630429b3fa9fad36327587c893f8a88645e218d1a05ae150d1792684c8cdbf"
+  },
+  "issue": "https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12"
+}

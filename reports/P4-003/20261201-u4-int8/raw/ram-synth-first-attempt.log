@@ -1,0 +1,56 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec  1 21:44:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp: port 9999 busy, exiting (not sliding to another port)
+source {D:\Github_Project\ASR_Accelerator-int8-util-20261201\reports\P4-003\20261201-u4-int8\raw/synth-ram.tcl}
+# lassign $argv cache probe output
+# set part xc7z020clg400-2
+# create_project -in_memory -part $part
+create_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:07 . Memory (MB): peak = 542.871 ; gain = 220.645
+# read_verilog -sv [list $cache $probe]
+# read_xdc u4.xdc
+# synth_design -top u4_panel_ram_probe -part $part -mode out_of_context
+Command: synth_design -top u4_panel_ram_probe -part xc7z020clg400-2 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 2904
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1316.328 ; gain = 540.859
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'clk' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:4]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'a_wr_en' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:5]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'a_rd_en' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:5]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'a_wr_row' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:6]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'a_wr_addr' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:7]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'a_rd_addr' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:7]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'a_wr_data' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:8]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'b_wr_en' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:10]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'b_wr_half' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:10]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'b_rd_en' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:10]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'b_wr_addr' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:11]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'b_rd_addr' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:11]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'b_wr_data' when default_nettype is none [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:12]
+INFO: [Synth 8-10285] module 'u4_panel_ram_probe' is ignored due to previous errors [D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv:26]
+INFO: [Synth 8-9084] Verilog file 'D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv' ignored due to errors
+ERROR: [Synth 8-12188] Failed to read verilog 'D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/u4_panel_ram_probe.sv'
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1428.676 ; gain = 653.207
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+INFO: [Common 17-83] Releasing license: Synthesis
+8 Infos, 0 Warnings, 0 Critical Warnings and 15 Errors encountered.
+synth_design failed
+synth_design: Time (s): cpu = 00:00:10 ; elapsed = 00:00:12 . Memory (MB): peak = 1428.676 ; gain = 885.805
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 21:45:07 2026...

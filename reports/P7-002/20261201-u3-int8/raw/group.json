@@ -1,0 +1,44 @@
+{
+  "deployable": false,
+  "btt_bits": 17,
+  "source_control_sha256": "efe11f82273251ddc655119cb45ee1a85db907f1c635a1b0960edfbd92c45a03",
+  "group": {
+    "selector": 2147483648,
+    "block": 1,
+    "shape": 1,
+    "tx_bytes": 116752,
+    "rx_bytes": 2048,
+    "works": [
+      {
+        "name": "OUT_0",
+        "block_id": 1,
+        "shape_id": 1,
+        "work_id": 0,
+        "expect_in_bytes": 77832,
+        "expect_out_bytes": 1024,
+        "k_total": 2432,
+        "m0": 0,
+        "n0": 0,
+        "m_valid": 16,
+        "n_valid": 16,
+        "cache_cmd": 1,
+        "job_last": 0
+      },
+      {
+        "name": "OUT_1",
+        "block_id": 1,
+        "shape_id": 1,
+        "work_id": 1,
+        "expect_in_bytes": 38920,
+        "expect_out_bytes": 1024,
+        "k_total": 2432,
+        "m0": 0,
+        "n0": 16,
+        "m_valid": 16,
+        "n_valid": 16,
+        "cache_cmd": 2,
+        "job_last": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "profile_id": "navigator-xc7z020-w8-16x16-k64-apanel-v1",
+  "layout_version": 3,
+  "deployable": false,
+  "hardware_validation": "NOT_RUN",
+  "state": "REFERENCE_READY",
+  "source_w8_bundle": {
+    "path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\manifest.json",
+    "sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+    "bytes": 5947
+  },
+  "work_table_sha256": "0513f1114b2fdf41af4a69d44522d056e4dbc92f77c0bd5c091d404046639693",
+  "identities": {
+    "ABI_VERSION": 2147483650,
+    "BUILD_ID": 4127522817,
+    "CONFIG_ID": 4127523585
+  },
+  "tx_bytes": 1278336,
+  "rx_bytes": 49152,
+  "generated_files": {
+    "control/asr_m6_control_generated.h": {
+      "path": "build/t5-product-final/control/asr_m6_control_generated.h",
+      "sha256": "ca2780a946649a645210a0a591c79bd86f10a6518ea91ae0218d12ff765940de",
+      "bytes": 16745
+    },
+    "control/asr_t5_cache_params.h": {
+      "path": "build/t5-product-final/control/asr_t5_cache_params.h",
+      "sha256": "77e454062bd8328f0ca759a983bfc34e8f214d63b5c25b301c58981136fbc117",
+      "bytes": 1414
+    },
+    "control/m6_control_params_pkg.sv": {
+      "path": "build/t5-product-final/control/m6_control_params_pkg.sv",
+      "sha256": "cbc7826f0306b6f104f0868b70e97a069f6842aa0bc70fa86255ab21a1fd439b",
+      "bytes": 38895
+    },
+    "control/m6_t5_cache_rom.sv": {
+      "path": "build/t5-product-final/control/m6_t5_cache_rom.sv",
+      "sha256": "8f9ba1cc7ed118afa27d898ff0539a0ae7e55ca70bcea534b310fd805f02f4b9",
+      "bytes": 2322
+    },
+    "control_profile.json": {
+      "path": "build/t5-product-final/control_profile.json",
+      "sha256": "efe11f82273251ddc655119cb45ee1a85db907f1c635a1b0960edfbd92c45a03",
+      "bytes": 19457
+    },
+    "generated/ffn_batch_codecs.inc": {
+      "path": "build/t5-product-final/generated/ffn_batch_codecs.inc",
+      "sha256": "1c836651bd0fc63bfbf1a052c1044e2b49d23d9343459f23af2f4edfe20f68f6",
+      "bytes": 2187
+    },
+    "generated/ffn_batch_profiles.inc": {
+      "path": "build/t5-product-final/generated/ffn_batch_profiles.inc",
+      "sha256": "7e3c2ed99edae6974c334846357bb4187ae8527fc2013c7663d7661218931584",
+      "bytes": 6181
+    },
+    "generated/ffn_batch_shapes.inc": {
+      "path": "build/t5-product-final/generated/ffn_batch_shapes.inc",
+      "sha256": "448734b7f9b3cf227ea2f3f3002a7872a4dd4ac6bc20d0e581836074bcca9e6f",
+      "bytes": 460
+    },
+    "generated/p1006_reference_constants.h": {
+      "path": "build/t5-product-final/generated/p1006_reference_constants.h",
+      "sha256": "500d3dd506698f8d10e6e8c055118defc9917a83a03be4c895db9668f5bc77a9",
+      "bytes": 145
+    },
+    "generated/p1006_reference_constants.sv": {
+      "path": "build/t5-product-final/generated/p1006_reference_constants.sv",
+      "sha256": "995a50ccd9e7f138eb268b1e379738f4f3cb7d162ce4744fec52448945323c4f",
+      "bytes": 145
+    },
+    "p1/input_packets.bin": {
+      "path": "build/t5-product-final/p1/input_packets.bin",
+      "sha256": "7ff2ac55cba8b80341db1ac14e15a6c03748dc2cd9b1db9d7b75d833bd516a3d",
+      "bytes": 1013248
+    },
+    "p1/output_packets.bin": {
+      "path": "build/t5-product-final/p1/output_packets.bin",
+      "sha256": "394070a7485c727f6b007d8bd5ceb6f909238a8f0a91e9e4e9598694eb8b1fa0",
+      "bytes": 24576
+    },
+    "p1/schedule.json": {
+      "path": "build/t5-product-final/p1/schedule.json",
+      "sha256": "935fbd406ef993f29ecdce89ce03bb647729c72545170b401942358507dc08eb",
+      "bytes": 505343
+    },
+    "p2/input_packets.bin": {
+      "path": "build/t5-product-final/p2/input_packets.bin",
+      "sha256": "f6fb76fd24033f8b62c9e0145349f2ad90273bf705834692c2f30bef7e95d719",
+      "bytes": 267776
+    },
+    "p2/output_packets.bin": {
+      "path": "build/t5-product-final/p2/output_packets.bin",
+      "sha256": "6ccc88901a5d4afb8de36620fc48a6ba33b644c0532cda0392a3babd6a8888ce",
+      "bytes": 24576
+    },
+    "p2/schedule.json": {
+      "path": "build/t5-product-final/p2/schedule.json",
+      "sha256": "508a120bb11d391d30a38849b7aa637bd09511d76747417a29b8cac0b17c7aa4",
+      "bytes": 176489
+    },
+    "schedule_profile.json": {
+      "path": "build/t5-product-final/schedule_profile.json",
+      "sha256": "77860c362fc0fe428c78c95a1cee623252b91c1960d730310fd065f03a056780",
+      "bytes": 1133
+    },
+    "work_table.json": {
+      "path": "build/t5-product-final/work_table.json",
+      "sha256": "0513f1114b2fdf41af4a69d44522d056e4dbc92f77c0bd5c091d404046639693",
+      "bytes": 13059
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 适用范围为本项目。用户当前授权及更高层指令优先。
 
+- Git 分支仅使用 `main`、`develop` 和 `release`。日常开发与集成用 `develop`，以 PR 合入 `main`，`release` 指向按发布门签收的交付快照。独立核验可在指定提交的 detached worktree 运行。
+
 - 从 [README](README.md)、[开发计划 §14–15](docs/AGENT_DEVELOPMENT_PLAN.md#14-agent-分工与并行约束)和[目录总表](docs/PROJECT_STRUCTURE.md)领取任务与可写范围。读任务包指定的章节与直接依赖。
 - 行为以[总体设计](docs/OVERALL_DESIGN.md)、[公共接口](docs/spec/00_INTERFACE_CONTRACT.md)和对应模块规格为准。根目录的 OVERALL_DESIGN.md 是历史原文，保留。
 - [项目配置](.codex/config.toml)定义日常调度与并发，角色文件定义具体模型。按计划触发技术裁决与架构评审。功能与验证分别负责，通常最多两个子 Agent，新增分派由主 Agent 处理。

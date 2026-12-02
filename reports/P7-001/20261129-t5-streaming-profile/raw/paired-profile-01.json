@@ -1,0 +1,338 @@
+{
+  "status": "PASS",
+  "threads": 2,
+  "input_sha256": {
+    "pcm32le": "638c4e0da29fdb68b4acf4a89cf2fcb8cf6f823d9e0b567c33bedec103793607",
+    "model.offline.onnx": "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6"
+  },
+  "samples": 305835,
+  "decode_calls": 30,
+  "final_text": "兴对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介",
+  "stream_event_count": 31,
+  "physical_works": {
+    "cpu": 0,
+    "t3": 1440,
+    "t5": 1440
+  },
+  "gic_irq_delta": {
+    "cpu": null,
+    "t3": {
+      "62": 1440,
+      "61": 1440,
+      "63": 1440
+    },
+    "t5": {
+      "62": 1440,
+      "61": 1440,
+      "63": 1440
+    }
+  },
+  "all_partial_and_final_texts_and_sample_boundaries_equal": true,
+  "projection_timing": {
+    "t3": {
+      "OUT": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 2060311388,
+          "pack_ns": 477241545,
+          "lookup_ns": 54533586,
+          "init_ns": 318930747,
+          "weight_ns": 23970198,
+          "dynamic_ns": 79347126,
+          "backend_ns": 1572995908,
+          "validate_ns": 186048,
+          "output_ns": 8390412
+        },
+        "hal_profile_ns": {
+          "total_ns": 1549979380,
+          "pack_ns": 317024146,
+          "ioctl_ns": 1227719910,
+          "assemble_ns": 4140072
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": null,
+          "rx_bytes_per_invocation": null,
+          "tx_bytes_cumulative": 0
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 1223046618,
+          "snapshot_ns": 128455465,
+          "work_loop_ns": 1093108433,
+          "copy_and_aggregate_ns": 145488013,
+          "dma_prepare_ns": 14646912,
+          "m6_start_tx_submit_ns": 5423304,
+          "wait_status_ns": 196517451,
+          "full_buffer_verify_ns": 725455453,
+          "work_ack_sync_ns": 4489500,
+          "stop_ns": 79248,
+          "copyout_ns": 1044510,
+          "m6_elapsed_cycles": 7820492
+        },
+        "hal_timing_elapsed_ns": 1231859982
+      },
+      "FFN3": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 1057337825,
+          "pack_ns": 107867731,
+          "lookup_ns": 14832678,
+          "init_ns": 70543777,
+          "weight_ns": 6252648,
+          "dynamic_ns": 15823392,
+          "backend_ns": 939602854,
+          "validate_ns": 184152,
+          "output_ns": 8208276
+        },
+        "hal_profile_ns": {
+          "total_ns": 936138604,
+          "pack_ns": 77779321,
+          "ioctl_ns": 853557465,
+          "assemble_ns": 3802320
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": null,
+          "rx_bytes_per_invocation": null,
+          "tx_bytes_cumulative": 0
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 849816777,
+          "snapshot_ns": 31580862,
+          "work_loop_ns": 816762987,
+          "copy_and_aggregate_ns": 81187062,
+          "dma_prepare_ns": 13389558,
+          "m6_start_tx_submit_ns": 5316414,
+          "wait_status_ns": 90357998,
+          "full_buffer_verify_ns": 621587659,
+          "work_ack_sync_ns": 3933816,
+          "stop_ns": 79074,
+          "copyout_ns": 1028022,
+          "m6_elapsed_cycles": 2654431
+        },
+        "hal_timing_elapsed_ns": 857359785
+      }
+    },
+    "t5": {
+      "OUT": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 937263051,
+          "pack_ns": 277922150,
+          "lookup_ns": 60064164,
+          "init_ns": 179973733,
+          "weight_ns": 24943633,
+          "dynamic_ns": 12474198,
+          "backend_ns": 649098313,
+          "validate_ns": 181842,
+          "output_ns": 8511852
+        },
+        "hal_profile_ns": {
+          "total_ns": 645529855,
+          "pack_ns": 100524,
+          "ioctl_ns": 639715963,
+          "assemble_ns": 4855524
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": 1011904,
+          "rx_bytes_per_invocation": 24576,
+          "tx_bytes_cumulative": 30357120
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 635448787,
+          "snapshot_ns": 66553482,
+          "work_loop_ns": 567233365,
+          "copy_and_aggregate_ns": 67552597,
+          "dma_prepare_ns": 13823191,
+          "m6_start_tx_submit_ns": 5460510,
+          "wait_status_ns": 106036910,
+          "full_buffer_verify_ns": 367928661,
+          "work_ack_sync_ns": 5023938,
+          "stop_ns": 83142,
+          "copyout_ns": 1029660,
+          "m6_elapsed_cycles": 4613092
+        },
+        "hal_timing_elapsed_ns": 644571487
+      },
+      "FFN3": {
+        "jobs": 30,
+        "invocations": 30,
+        "custom_op_profile_ns": {
+          "total_ns": 278916026,
+          "pack_ns": 50415150,
+          "lookup_ns": 14909850,
+          "init_ns": 25431864,
+          "weight_ns": 6479412,
+          "dynamic_ns": 3236304,
+          "backend_ns": 218064272,
+          "validate_ns": 194358,
+          "output_ns": 8693952
+        },
+        "hal_profile_ns": {
+          "total_ns": 213799394,
+          "pack_ns": 94926,
+          "ioctl_ns": 208367894,
+          "assemble_ns": 4600572
+        },
+        "hal_profile_packet_bytes": {
+          "tx_bytes_per_invocation": 266432,
+          "rx_bytes_per_invocation": 24576,
+          "tx_bytes_cumulative": 7992960
+        },
+        "m5_kernel_profile_ns_and_cycles": {
+          "ioctl_ns": 204269168,
+          "snapshot_ns": 14990070,
+          "work_loop_ns": 187840556,
+          "copy_and_aggregate_ns": 19650534,
+          "dma_prepare_ns": 12766446,
+          "m6_start_tx_submit_ns": 5390593,
+          "wait_status_ns": 48174594,
+          "full_buffer_verify_ns": 96308665,
+          "work_ack_sync_ns": 4348326,
+          "stop_ns": 79698,
+          "copyout_ns": 820290,
+          "m6_elapsed_cycles": 1814417
+        },
+        "hal_timing_elapsed_ns": 212968466
+      }
+    }
+  },
+  "timing": {
+    "cpu": {
+      "first_nonempty_s": 1.827551,
+      "tail_after_nominal_close_s": 9.200295,
+      "nominal_input_window_s": 19.114667,
+      "nonempty_partials_during_input": 19,
+      "samples_pending_at_close": 107867,
+      "recognizer_stages": {
+        "create": {
+          "calls": 1,
+          "wall_s": 16.627448,
+          "wall_after_capture_s": 0.0,
+          "calling_thread_cpu_s": 16.626305,
+          "median_wall_s": 16.627448
+        },
+        "read_stdin": {
+          "calls": 83,
+          "wall_s": 0.975753,
+          "wall_after_capture_s": 0.045496,
+          "calling_thread_cpu_s": 0.010201,
+          "median_wall_s": 0.003064
+        },
+        "feed": {
+          "calls": 82,
+          "wall_s": 0.537589,
+          "wall_after_capture_s": 0.160104,
+          "calling_thread_cpu_s": 0.464629,
+          "median_wall_s": 0.006298
+        },
+        "decode": {
+          "calls": 30,
+          "wall_s": 26.665355,
+          "wall_after_capture_s": 8.927823,
+          "calling_thread_cpu_s": 26.65929,
+          "median_wall_s": 0.885814
+        },
+        "finish": {
+          "calls": 1,
+          "wall_s": 0.016134,
+          "wall_after_capture_s": 0.016134,
+          "calling_thread_cpu_s": 0.016101,
+          "median_wall_s": 0.016134
+        }
+      }
+    },
+    "t3": {
+      "first_nonempty_s": 1.954331,
+      "tail_after_nominal_close_s": 11.527571,
+      "nominal_input_window_s": 19.114667,
+      "nonempty_partials_during_input": 18,
+      "samples_pending_at_close": 116059,
+      "recognizer_stages": {
+        "create": {
+          "calls": 1,
+          "wall_s": 16.753236,
+          "wall_after_capture_s": 0.0,
+          "calling_thread_cpu_s": 16.752217,
+          "median_wall_s": 16.753236
+        },
+        "read_stdin": {
+          "calls": 83,
+          "wall_s": 0.930987,
+          "wall_after_capture_s": 0.047551,
+          "calling_thread_cpu_s": 0.008447,
+          "median_wall_s": 0.000205
+        },
+        "feed": {
+          "calls": 82,
+          "wall_s": 0.506477,
+          "wall_after_capture_s": 0.190459,
+          "calling_thread_cpu_s": 0.453481,
+          "median_wall_s": 0.0061
+        },
+        "decode": {
+          "calls": 30,
+          "wall_s": 29.097045,
+          "wall_after_capture_s": 11.232393,
+          "calling_thread_cpu_s": 28.789265,
+          "median_wall_s": 0.965258
+        },
+        "finish": {
+          "calls": 1,
+          "wall_s": 0.015763,
+          "wall_after_capture_s": 0.015763,
+          "calling_thread_cpu_s": 0.015733,
+          "median_wall_s": 0.015763
+        }
+      }
+    },
+    "t5": {
+      "first_nonempty_s": 1.907097,
+      "tail_after_nominal_close_s": 10.27899,
+      "nominal_input_window_s": 19.114667,
+      "nonempty_partials_during_input": 19,
+      "samples_pending_at_close": 107867,
+      "recognizer_stages": {
+        "create": {
+          "calls": 1,
+          "wall_s": 16.817532,
+          "wall_after_capture_s": 0.0,
+          "calling_thread_cpu_s": 16.816431,
+          "median_wall_s": 16.817532
+        },
+        "read_stdin": {
+          "calls": 83,
+          "wall_s": 0.936937,
+          "wall_after_capture_s": 0.032808,
+          "calling_thread_cpu_s": 0.008762,
+          "median_wall_s": 0.00162
+        },
+        "feed": {
+          "calls": 82,
+          "wall_s": 0.545166,
+          "wall_after_capture_s": 0.186298,
+          "calling_thread_cpu_s": 0.460587,
+          "median_wall_s": 0.006251
+        },
+        "decode": {
+          "calls": 30,
+          "wall_s": 27.80697,
+          "wall_after_capture_s": 10.011772,
+          "calling_thread_cpu_s": 27.595548,
+          "median_wall_s": 0.922603
+        },
+        "finish": {
+          "calls": 1,
+          "wall_s": 0.015928,
+          "wall_after_capture_s": 0.015928,
+          "calling_thread_cpu_s": 0.015931,
+          "median_wall_s": 0.015928
+        }
+      }
+    }
+  },
+  "packet_scope": "M5_READY profile totals are checked here; the separately frozen T5 per-work table is checked by check_t5_m5_submission_pair.py",
+  "restoration": "RESTORED_JOINT_IDLE",
+  "boot_id": "28f3d269-bbbe-4f99-beb3-35bf7e8f116f"
+}

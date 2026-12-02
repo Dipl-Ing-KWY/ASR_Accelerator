@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z\scripts\benchmark\check_throughput_events.py", line 58, in <module>
+    main()
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z\scripts\benchmark\check_throughput_events.py", line 54, in main
+    print(json.dumps(tally(json.loads(line) for line in stream), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z\scripts\benchmark\check_throughput_events.py", line 27, in tally
+    raise ValueError(f"{channel} changed under stall at edge {edge}")
+ValueError: input changed under stall at edge 1
+expected_exit=1 actual=1

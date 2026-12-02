@@ -14,6 +14,10 @@ std::unique_ptr<InferenceBackend> make_sherpa_backend(
     const std::string& model, const std::string& tokens,
     std::shared_ptr<fixed::Backend> projection_backend);
 
+// Construct model/ORT state without creating an OnlineStream. The warm server
+// uses this before publishing its socket as ready.
+bool prepare_sherpa_backend(InferenceBackend* backend);
+
 }  // namespace runtime
 }  // namespace asr
 

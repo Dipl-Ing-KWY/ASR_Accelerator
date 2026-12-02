@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t1/pl/tb/compute/tb_projection_replay.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_projection_replay
+ERROR: [VRFC 10-3380] identifier 'COMMIT_DELAY' is used before its declaration [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t1/pl/tb/compute/tb_projection_replay.sv:134]
+ERROR: [VRFC 10-8530] module 'tb_projection_replay' is ignored due to previous errors [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t1/pl/tb/compute/tb_projection_replay.sv:2]

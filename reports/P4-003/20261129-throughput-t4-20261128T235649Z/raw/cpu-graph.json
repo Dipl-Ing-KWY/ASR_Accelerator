@@ -1,0 +1,18 @@
+{
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4",
+  "command": [
+    "D:/Github_Project/ASR_Accelerator/build/host/m3_pc_venv/Scripts/python.exe",
+    "reports/P4-003/20261129-throughput-t4-20261128T235649Z/raw/check_cpu_graph.py",
+    "--bundle",
+    "build/t4-product-final",
+    "--oracle",
+    "build/t4-compact-oracle-r2",
+    "--model",
+    "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "--capture",
+    "D:/Github_Project/ASR_Accelerator/reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+    "--session-inputs",
+    "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate/session_inputs.npz"
+  ],
+  "exit": 0
+}

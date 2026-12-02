@@ -1,0 +1,62 @@
+{
+  "test": "T-PLAY-01",
+  "deployable": false,
+  "results": [
+    {
+      "label": "build",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++11",
+        "-O2",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\preprocessing",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\include",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio",
+        "-I",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\src\\sherpa_resample_5572246",
+        "D:\\Github_Project\\ASR_Accelerator\\tests\\ps_only\\tts\\test_playback_pcm.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\playback_pcm.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\ps\\app\\audio\\stream_resampler.cc",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\src\\sherpa_resample_5572246\\sherpa-onnx\\csrc\\resample.cc",
+        "-o",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\p9-t07\\pcm\\test_playback_pcm.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-28T11:00:26.355148+00:00",
+      "finished_utc": "2026-11-28T11:00:29.638207+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "build.stdout.txt",
+      "stderr_file": "build.stderr.txt"
+    },
+    {
+      "label": "run",
+      "command": [
+        "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\p9-t07\\pcm\\test_playback_pcm.exe"
+      ],
+      "working_directory": "D:\\Github_Project\\ASR_Accelerator",
+      "started_utc": "2026-11-28T11:00:29.638207+00:00",
+      "finished_utc": "2026-11-28T11:00:30.241750+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "error": null,
+      "stdout_file": "run.stdout.txt",
+      "stderr_file": "run.stderr.txt"
+    }
+  ],
+  "sources_sha256": {
+    "scripts/verification/run_playback_pcm_tests.py": "9ef85b3ef31c7b14dc0d6d624f47648bb63b8a74f3cc1234163375a0e5e05281",
+    "tests/ps_only/tts/test_playback_pcm.cc": "06174eee910a650c2760d73af6b0a8f70a1c89d8375f7f965157644afce0e51b",
+    "ps/app/audio/playback_pcm.cc": "b52ed8301dc2b309282d6ff62fa8fd27f042d19ed9cee91a80d3b70ed64c2d92",
+    "ps/app/audio/stream_resampler.cc": "31de53ccba3e7b8a3ffccf2f26110b101b10d68b4440db71a3aa73ef80a2cc7d",
+    "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.cc": "c9254951a732cd421f4bcb301598f744c811913b341812ea8d4a51405013209a",
+    "ps/app/audio/playback_pcm.h": "016c37f54c7f51cecfcc060a712b10a06c0fc71634eb088be00f4889aa82bda1",
+    "ps/app/audio/stream_resampler.h": "f55a87395ab876b741a682c758ed554a409a76306e351efa58f8b45e9a9aa1b4",
+    "tests/ps_only/preprocessing/audio_test_support.h": "69c934f6123393ff50a34beee4c553a36e532c7373da843be9401f23d9fa1310",
+    "ps/include/audio_types.h": "7870d2a9b41cae9f1258c8d5f277c05c5c23d12d43ecb11777f7d296fb822b94",
+    "third_party/src/sherpa_resample_5572246/sherpa-onnx/csrc/resample.h": "d1bf5b45c49aaedcb76dcf395e2b53fe3fa81a40acaea15002a8d3e0feef98f9"
+  }
+}

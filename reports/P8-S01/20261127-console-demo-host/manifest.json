@@ -1,0 +1,24 @@
+{
+  "task": "P8-S01",
+  "base_commit": "f85812f81337460b5f8e29cd6d286bb9e441e294",
+  "spec_version": "0.1",
+  "phase": "console_demo",
+  "deployable": false,
+  "results": {
+    "T-SER-01_host": "PASS",
+    "T-SER-02_host": "PASS",
+    "real_uart_and_mic": "NOT_RUN"
+  },
+  "input_sha256": {
+    "docs/spec/09A_PS_SERIAL_PROTOTYPE.md": "cc2166812fd70c8eeabb92d5b64ac2f0713fdf19c018c90f6addba7f607e30e5",
+    "docs/verification/SERIAL_PROTOTYPE.md": "59b3174ebac6c29cc230c80f50d23f2484a5752a31406693a5f35049368fdd8c",
+    "scripts/host/requirements-serial.txt": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9",
+    "scripts/host/serial_app.py": "c1309ca241d98600a437942bdf3472ae97ee13734405aac53dd7931853868bac",
+    "tests/ps_only/serial_app/fixtures/console_demo.manifest.json": "25b2d0685f35db0ff1550d4d0b2a7ae3e78e654e4b636d29cfbc6ed5b9ac1bdc",
+    "tests/ps_only/serial_app/fixtures/console_demo.synthetic.jsonl": "6bc1e200904e61e6190577c4685d786deaed19c91390a5ba4e2eca0f1dd97ff9",
+    "tests/ps_only/serial_app/test_console_demo.py": "b7a02b8da13e8ba033116ae36e2143b886823f0f4a1dbe4749eb90e0e31e84ae"
+  },
+  "log_sha256": {
+    "host.log": "fe3fa149863de4c948a42a6161778411636d34e8dae7380174397a2ae59857fa"
+  }
+}

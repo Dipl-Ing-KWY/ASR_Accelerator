@@ -1,0 +1,12 @@
+serial_app
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Machine:                           ARM
+  Tag_CPU_arch: v7
+  Tag_ABI_VFP_args: VFP registers
+serial_transport
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Machine:                           ARM
+  Tag_CPU_arch: v7
+  Tag_ABI_VFP_args: VFP registers

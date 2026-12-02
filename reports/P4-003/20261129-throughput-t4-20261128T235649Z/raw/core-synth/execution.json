@@ -1,0 +1,122 @@
+{
+  "source_sha256": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "A2D659282B2BA876BF4B8793686AEEB810692ED719E982DDD322E712D1CA9579",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\control\\accelerator_control_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "7491C30D37741ACCA1E99A9B8273CCBA102BF8A7233B81D0B3286F089D84708C",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\control\\axil_frontend.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "ADB78400B7C8BFDE3669D00A5BEF77FEB1CB5ACE221609052ADCE84DE9338DC8",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\control\\control_counters.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "CE2E33DC1337242DC83F5A5B0E57FA8B28364A5506B450EA26C61DAC21F245A2",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\control\\event_irq.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "CB681BD8E4AAFEE7FD17283F6A272784AB999656FFCE2910DFEF3787583C7D03",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\control\\register_file.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "0B761FCB04F9AC4E53FE42F72EA21135DE412DF41FB74FDEDF84CF184DD09C14",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\control\\work_sequencer.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "125D88C41563D965BC394EFD184C455A807D86E3DCA872B930C51020B7811862",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\control\\work_validator.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "29F9C6653092DECB1AF16D7AE3D1D3EB71340F3195951C132FF78AA68B9BE672",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\compute_engine_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "9E35B5309C831DDDACFE4A0B22A1C4A4A566B1035D05FDC839FBA60FCCD0B521",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\compute\\systolic_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "55F316716E0F9A0469ADADB23017BB15A009915BFDBE5CF783780C3A4F564AA0",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\axis_tx_packer.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "44B692C0143978014FEDF648B385A496BC15CDA602CF6FFEEC9F9C4980FB70C8",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "481F547D3A0989180F4F1781539B769D517294E19A7D450B9F15A8206D158A91",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_feed.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "FADAE909E9F3F08D8FAC44766655023D4C50A15C7DA4024E8AD76EBE068AAE16",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\m7_projection_work.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "974A6FF9FA4D6BDA37D6D4C8C4FF1C63DEBDFC9F77B64F1A0850176E39538539",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\operand_reader.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "3BF6F9242B5B44805D09DE517DA7B125601105F8824D72424247678315A1EEE4",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\result_store.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "F4F7E872E52124438A3609623D7211F0F896C649B30DBE0738ABA0FC078838F5",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\dataflow\\tile_ram.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "02151DDB8BA60E50D5F876B551FC04D736FC561B6CBF27C0469F808AA57193C3",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\pl\\rtl\\integration\\navigator_projection_core.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "B23A424E2861AAC87B710469A9BAAAC994E87377374B1EDA1DC45EF697462B2F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\build\\t4-product-final\\generated\\p1006_reference_constants.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "68974BA3B8AE8A6093D2411149445B7765FAFBC90AB04D2E5155A7E5953BEB83",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\build\\t4-product-final\\control\\m6_control_params_pkg.sv"
+    }
+  ],
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\build\\throughput-t4-synth",
+  "source_commit": "7f1e72947c3a73698c25abaad9c03a55b4349472",
+  "command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\vivado25-host\\2025.2\\Vivado\\bin\\unwrapped\\win64.o\\vivado.exe",
+    "-mode",
+    "batch",
+    "-source",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-005\\20261125-projection-core-ooc\\raw\\native-env.tcl",
+    "-journal",
+    "vivado.jou",
+    "-log",
+    "vivado.log",
+    "-tclargs",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\t4_core_synth.tcl",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\core-synth",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4\\build\\t4-product-final"
+  ]
+}

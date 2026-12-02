@@ -1,0 +1,16 @@
+scripts/build/build_navigator_m6_joint_probe.tcl:81:if {[get_property CONFIG.c_include_sg $dma] != 0 || [get_property CONFIG.c_micro_dma $dma] != 0 ||
+scripts/build/build_navigator_m6_joint_probe.tcl:82:    [get_property CONFIG.c_addr_width $dma] != 32 || [get_property CONFIG.c_sg_length_width $dma] != 16 ||
+scripts/build/build_navigator_m6_joint_probe.tcl:89:    set_property CONFIG.c_sg_length_width $projection_btt_bits $dma
+scripts/build/build_navigator_m6_joint_probe.tcl:90:    if {[get_property CONFIG.c_sg_length_width $dma] != $projection_btt_bits} {
+scripts/build/build_navigator_dma_probe.tcl:42:    CONFIG.c_include_sg {0} CONFIG.c_micro_dma {0} \
+scripts/build/build_navigator_dma_probe.tcl:45:    CONFIG.c_addr_width $address_bits CONFIG.c_sg_length_width $btt_bits \
+ps/driver/asr_m6_joint_probe.c:488:		int lv = of_property_read_u32(a.np, "xlnx,sg-length-width", &lw);
+ps/driver/asr_m6_joint_probe.c:496:			of_property_read_bool(a.np, "xlnx,include-sg"));
+ps/driver/asr_m6_joint_probe.c:506:	    of_property_read_u32(a.np, "xlnx,sg-length-width", &val) || val != ASR_M6_JOINT_BTT_BITS ||
+ps/driver/asr_m6_joint_probe.c:507:	    of_property_read_bool(a.np, "xlnx,include-sg"))
+ps/driver/asr_m6_joint_probe.c:570:	t = dmaengine_terminate_sync(p.tx);
+ps/driver/asr_m6_joint_probe.c:571:	r = dmaengine_terminate_sync(p.rx);
+ps/driver/asr_m6_joint_probe.c:613:	desc = dmaengine_prep_slave_single(chan, addr, len, dir,
+ps/driver/asr_m6_joint_probe.c:619:	cookie = dmaengine_submit(desc);
+ps/driver/asr_m6_joint_probe.c:624:	dma_async_issue_pending(chan);
+ps/driver/asr_m6_joint_probe.c:1227:	    (sr & (SR_ERRORS | SR_SG | SR_HALTED)) || actual != w->out_len)

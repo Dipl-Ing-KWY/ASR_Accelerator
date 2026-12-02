@@ -1,0 +1,34 @@
++ cd /home/ubuntu/t5-stream-t3-kmod.FP0wiLRt
++ profile=/home/ubuntu/issue9-kmod16-r2
++ printf '46ddf8359eac09fc4cdd479e97c9910ca3966fc185f830d6428d4be025f3f177  %s\n' /home/ubuntu/issue9-kmod16-r2/asr_projection_exec.ko
++ sha256sum -c -
+/home/ubuntu/issue9-kmod16-r2/asr_projection_exec.ko: OK
++ cp /home/ubuntu/issue9-kmod16-r2/asr_m6_control_generated.h /home/ubuntu/issue9-kmod16-r2/asr_m6_joint_board_generated.h /home/ubuntu/issue9-kmod16-r2/asr_projection_full_replay_vectors_generated.h /home/ubuntu/issue9-kmod16-r2/Makefile .
++ base=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp
++ src=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source
++ kernel=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2
++ obj=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build
++ cross=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/recipe-sysroot-native/usr/bin/arm-amd-linux-gnueabi/arm-amd-linux-gnueabi-
++ printf '62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b  %s\n' /home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source/drivers/dma/xilinx/xilinx_dma.c
++ sha256sum -c -
+/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source/drivers/dma/xilinx/xilinx_dma.c: OK
++ sha256sum ./asr_m6_joint_probe.c ./asr_projection_exec.c ./asr_m6_control_generated.h ./asr_m6_joint_board_generated.h ./asr_projection_exec_uapi.h ./asr_projection_full_replay_vectors_generated.h Makefile
+6ffaa14695fe9534b10faf64f64c9af01afe04a4fb00c0a8a581bdbbd6f23c99  ./asr_m6_joint_probe.c
+67433fe0c1c34b5d68ad9082084b4f250de736a847f4e4812df92b37ffda6630  ./asr_projection_exec.c
+efe508c888af4fb7eb333fcfe20fab4ac6048a43db4cec2a67f119a09a3ab538  ./asr_m6_control_generated.h
+6ac1afa92ecd9a3987b47ef113ab1d3fef302c5749205f786d13a0ccb73576b0  ./asr_m6_joint_board_generated.h
+913e93444a9a102fa3e44b45a379c4cdfe37bb0a32efdec24b805b7eab3f35ee  ./asr_projection_exec_uapi.h
+bd0399d240cfaaf330bfc0b2bdb76a656d2412b4b6c880835b7fd764d2562312  ./asr_projection_full_replay_vectors_generated.h
+fcb4b46d9749341f686c1253222f494cd2053717ae977ca3b2c65b1dc442d0af  Makefile
++ make -C /home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source O=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build ARCH=arm CROSS_COMPILE=/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/recipe-sysroot-native/usr/bin/arm-amd-linux-gnueabi/arm-amd-linux-gnueabi- M=/home/ubuntu/t5-stream-t3-kmod.FP0wiLRt W=1 modules
+make: Entering directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
+make[1]: Entering directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build'
+  CC [M]  /home/ubuntu/t5-stream-t3-kmod.FP0wiLRt/asr_projection_exec.o
+  MODPOST /home/ubuntu/t5-stream-t3-kmod.FP0wiLRt/Module.symvers
+  CC [M]  /home/ubuntu/t5-stream-t3-kmod.FP0wiLRt/asr_projection_exec.mod.o
+  CC [M]  /home/ubuntu/t5-stream-t3-kmod.FP0wiLRt/.module-common.o
+  LD [M]  /home/ubuntu/t5-stream-t3-kmod.FP0wiLRt/asr_projection_exec.ko
+make[1]: Leaving directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work/zynq_generic_7z020-amd-linux-gnueabi/linux-xlnx/6.12.40+git+v2025.2/linux-zynq_generic_7z020-standard-build'
+make: Leaving directory '/home/ubuntu/navigator-sd-firstboot-r2/navigator-linux/build/tmp/work-shared/zynq-generic-7z020/kernel-source'
++ sha256sum asr_projection_exec.ko
+de0266b11eba09986f218a076412a54b66384b318be5f761190f5ce418560602  asr_projection_exec.ko

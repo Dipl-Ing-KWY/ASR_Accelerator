@@ -1,0 +1,51 @@
+{
+  "task": "P8-002",
+  "status": "PASS",
+  "scope": "host mock; deployable=false",
+  "base_commit": "2d23356d34fa8ee483e66ab5898267f2fde2cb99",
+  "input_sha256": {
+    "docs/spec/09_PS_APPLICATION_SERVICE.md": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+    "ps/app/service/session_manager.cc": "cb4fde27a7834c1ab10fb929bc8de690c3a6ae31f4aa7a7648ebe911bee9e1f0",
+    "ps/app/service/runtime_bridge.cc": "159f3b5f9c3846aa76026e975aa8c104f733e4d39c44bd58590d180408e6833a",
+    "tests/ps_only/application/test_session_manager.cc": "74fa4c45188173276ed4b4fa93c4a95e6b83d6793ac4a11b04787cf213f32ec9",
+    "ps/app/service/session_manager.h": "dbaa1b16abfb6fd438f28c7c1456ae8b4c44af827c7bb4a02e39f6339fcc605c",
+    "ps/app/service/runtime_bridge.h": "c1fa6f96e1ed441124aa0ccb8c83c8f889ebb6256dc74d19ed3f13696d31e06d",
+    "scripts/verification/run_p8_002_session_manager.py": "15280c46a0484503d605d20a1592c5b3faaae2ebfbfb017c82a9779c9be33b6f"
+  },
+  "steps": [
+    {
+      "name": "compiler",
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "ps/app/service",
+        "ps/app/service/session_manager.cc",
+        "ps/app/service/runtime_bridge.cc",
+        "tests/ps_only/application/test_session_manager.cc",
+        "-o",
+        "/workspace/asr-ps-app/build/tests/p8-session/with-reviewed-journal/test_session_manager"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run",
+      "command": [
+        "/workspace/asr-ps-app/build/tests/p8-session/with-reviewed-journal/test_session_manager"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

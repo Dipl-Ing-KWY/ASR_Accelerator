@@ -1,0 +1,22 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "58D2A91A122418F1FE48AC91616FA5B49A22CC0BDF9C26FC9E7CB07A8C2E540B",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-navigator-board-pair.tgz"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "BF68921AF9B11BC482ADBDAA89BA1F0B397DAA2478DE74679443A0C1B2F8BD5E",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-candidate\\navigator_projection_system.bit"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "4BE50EB115F9AAC5543C031846E0FDE637B9BA239CC9BBB254C6308C7A3C4F48",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-candidate\\navigator_projection_system.xsa"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "31BC027EC45AC101B142CED2E1451C42F35BC64EFBD7A2663E183F28BA0EE515",
+    "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-candidate\\routed.dcp"
+  }
+]

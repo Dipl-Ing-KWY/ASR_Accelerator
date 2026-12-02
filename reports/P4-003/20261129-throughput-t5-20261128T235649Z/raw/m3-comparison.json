@@ -1,0 +1,10 @@
+{
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5",
+  "exit": 0,
+  "command": [
+    "python",
+    "reports/P4-003/20261129-throughput-t5-20261128T235649Z/raw/compare_t5_bundle.py",
+    "build/t5-product-final",
+    "build/t5-panel-oracle"
+  ]
+}

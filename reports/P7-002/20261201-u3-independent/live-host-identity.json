@@ -1,0 +1,26 @@
+[
+  {
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u3-20261201\\build\\u3-board-route-r3-reset-fixed\\navigator_u3_btt17_diagnostic.bit",
+    "Hash": "8EB31E07B7A4B01381F83F47FF0AD7AD9699ED65B1F097BDAE2A775E42F16A88"
+  },
+  {
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u3-20261201\\build\\u3-board-route-r3-reset-fixed\\navigator_u3_btt17_diagnostic.xsa",
+    "Hash": "994AF8A23005261B02AE4B70BA9A5850498501D0268BBDBDFE451D94C59C54B4"
+  },
+  {
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u3-20261201\\build\\u3-arm32-btt17-r4\\asr_u3_btt17_diag_test.ko",
+    "Hash": "6242476CC9AC3545B9A1CF111F445AA35470F35B34BC1B529EDE4C565D2C1699"
+  },
+  {
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u3-20261201\\build\\u3-arm32-btt17-r4\\u3_btt17_group_v1.bin",
+    "Hash": "A11C4DE171EDEB6C0A17E4CF873104266833E036C6F6CF572DBB4281354AF996"
+  },
+  {
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u3-20261201\\build\\u3-btt17-overlay-r3-100mhz\\panel-u3-100mhz.dtbo",
+    "Hash": "DF7086463F7CDC216A60FE674242063ECCA8A5D5EA97F01ABA9967C77937217E"
+  },
+  {
+    "Path": "D:\\Github_Project\\ASR_Accelerator-int8-u3-20261201\\build\\t5-original-overlay\\variants\\panel16-fclk50.dtbo",
+    "Hash": "9C3E59CD6BF90A5157BE759D078CB095229D530A51CA474B9B337DF0426EC869"
+  }
+]

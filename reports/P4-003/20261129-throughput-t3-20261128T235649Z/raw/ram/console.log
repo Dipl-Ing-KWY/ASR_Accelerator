@@ -1,0 +1,473 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:20:24 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp: port 9999 busy, exiting (not sliding to another port)
+source {D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t3\reports\P4-005\20261125-projection-core-ooc\raw\native-env.tcl}
+# set ::env(RDI_LIBDIR) [file normalize D:/vivado/2025.2/Vivado/lib/win64.o]
+# set_param general.maxThreads 1
+# set rtl_flow [lindex $argv 0]
+# set argv [lrange $argv 1 end]
+# set argc [llength $argv]
+# source $rtl_flow
+## lassign $argv root raw constants
+## set part xc7z020clg400-2
+## create_project -in_memory -part $part
+create_project: Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 744.809 ; gain = 400.359
+## read_verilog -sv $constants
+## foreach leaf {tile_ram operand_reader m7_projection_feed_overlap} {
+##     read_verilog -sv [file join $root pl rtl dataflow ${leaf}.sv]
+## }
+## set fd [open feeder.xdc w]
+## puts $fd {create_clock -name compute -period 10.000 [get_ports clk_compute]}
+## close $fd
+## read_xdc feeder.xdc
+## synth_design -top m7_projection_feed_overlap -part $part -mode out_of_context -generic M_ROWS=16 -generic N_COLS=16
+Command: synth_design -top m7_projection_feed_overlap -part xc7z020clg400-2 -mode out_of_context -generic M_ROWS=16 -generic N_COLS=16
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 1 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 13804
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1446.047 ; gain = 537.004
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'm7_projection_feed_overlap' [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/pl/rtl/dataflow/m7_projection_feed_overlap.sv:3]
+	Parameter M_ROWS bound to: 16 - type: integer 
+	Parameter N_COLS bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'm7_overlap_tile_ram' [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/pl/rtl/dataflow/m7_projection_feed_overlap.sv:241]
+	Parameter M_ROWS bound to: 16 - type: integer 
+	Parameter N_COLS bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'm7_overlap_tile_ram' (0#1) [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/pl/rtl/dataflow/m7_projection_feed_overlap.sv:241]
+INFO: [Synth 8-6157] synthesizing module 'operand_reader' [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/pl/rtl/dataflow/operand_reader.sv:3]
+	Parameter M_ROWS bound to: 16 - type: integer 
+	Parameter N_COLS bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'operand_reader' (0#1) [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/pl/rtl/dataflow/operand_reader.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'm7_projection_feed_overlap' (0#1) [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/pl/rtl/dataflow/m7_projection_feed_overlap.sv:3]
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[31] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[30] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[29] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[28] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[27] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[26] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[25] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[24] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[23] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[22] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[21] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[20] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[19] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[18] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[17] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[16] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[15] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[14] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[13] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[12] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[11] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[10] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[9] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[8] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[7] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[6] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[5] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[4] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[3] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[2] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[1] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[0] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[31] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[30] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[29] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[28] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[27] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[26] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[25] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[24] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[23] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[22] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[21] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[20] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[19] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[18] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[17] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[16] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[15] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[14] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[13] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[12] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[11] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[10] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[9] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[8] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[7] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[6] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[5] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[4] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[3] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[2] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[1] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_arith_cfg[0] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_a_signed driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_b_signed driven by constant 1
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[7] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[6] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[5] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[4] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[3] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[2] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[1] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_zb[0] driven by constant 0
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1573.824 ; gain = 664.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1573.824 ; gain = 664.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1573.824 ; gain = 664.781
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.049 . Memory (MB): peak = 1573.824 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/build/throughput-t3-ram/feeder.xdc]
+Finished Parsing XDC File [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/build/throughput-t3-ram/feeder.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1582.766 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 1582.766 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1582.766 ; gain = 673.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1582.766 ; gain = 673.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1582.766 ; gain = 673.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 1582.766 ; gain = 673.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 5     
+	   2 Input    7 Bit       Adders := 2     
+	   4 Input    5 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 2     
++---Registers : 
+	               64 Bit    Registers := 18    
+	               32 Bit    Registers := 4     
+	               16 Bit    Registers := 6     
+	                8 Bit    Registers := 1     
+	                7 Bit    Registers := 2     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 3     
+	                1 Bit    Registers := 6     
++---RAMs : 
+	               8K Bit	(128 X 64 bit)          RAMs := 2     
+	              256 Bit	(2 X 128 bit)          RAMs := 2     
+	               32 Bit	(2 X 16 bit)          RAMs := 1     
++---Muxes : 
+	   5 Input   32 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 2     
+	   2 Input   16 Bit        Muxes := 7     
+	   4 Input   16 Bit        Muxes := 2     
+	   5 Input   16 Bit        Muxes := 2     
+	   2 Input    8 Bit        Muxes := 30    
+	   2 Input    7 Bit        Muxes := 1     
+	   4 Input    7 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 2     
+	   3 Input    3 Bit        Muxes := 1     
+	   5 Input    3 Bit        Muxes := 1     
+	   6 Input    3 Bit        Muxes := 1     
+	   3 Input    2 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 16    
+	   4 Input    2 Bit        Muxes := 2     
+	   5 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 43    
+	   3 Input    1 Bit        Muxes := 1     
+	   4 Input    1 Bit        Muxes := 10    
+	   5 Input    1 Bit        Muxes := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[31] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[30] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[29] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[28] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[27] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[26] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[25] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[24] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[23] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[22] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[21] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[20] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[19] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[18] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[17] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[16] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[15] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[14] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[13] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[12] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[11] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[10] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[9] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[8] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[7] driven by constant 0
+WARNING: [Synth 8-3917] design m7_projection_feed_overlap has port tile_req_batch[6] driven by constant 0
+INFO: [Common 17-14] Message 'Synth 8-3917' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 1649.820 ; gain = 740.777
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++---------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name                | RTL Object                  | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++---------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|m7_projection_feed_overlap | storage/b_groups[0].mem_reg | 128 x 64(READ_FIRST)   | W |   | 128 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
+|m7_projection_feed_overlap | storage/b_groups[1].mem_reg | 128 x 64(READ_FIRST)   | W |   | 128 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++---------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++---------------------------+--------------------------+----------------+----------------------+--------------+
+|Module Name                | RTL Object               | Inference      | Size (Depth x Width) | Primitives   | 
++---------------------------+--------------------------+----------------+----------------------+--------------+
+|m7_projection_feed_overlap | storage/rows[0].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[1].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[2].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[3].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[4].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[5].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[6].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[7].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[8].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[9].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[10].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[11].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[12].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[13].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[14].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[15].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | reader/fifo_q_reg        | Implied        | 2 x 6                | RAM32M x 3   | 
+|m7_projection_feed_overlap | reader/fifo_a_reg        | Implied        | 2 x 128              | RAM32M x 22  | 
+|m7_projection_feed_overlap | reader/fifo_b_reg        | Implied        | 2 x 128              | RAM32M x 22  | 
++---------------------------+--------------------------+----------------+----------------------+--------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:34 . Memory (MB): peak = 1758.523 ; gain = 849.480
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:35 ; elapsed = 00:00:37 . Memory (MB): peak = 1810.969 ; gain = 901.926
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++---------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name                | RTL Object                  | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++---------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|m7_projection_feed_overlap | storage/b_groups[0].mem_reg | 128 x 64(READ_FIRST)   | W |   | 128 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
+|m7_projection_feed_overlap | storage/b_groups[1].mem_reg | 128 x 64(READ_FIRST)   | W |   | 128 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++---------------------------+-----------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping Report
++---------------------------+--------------------------+----------------+----------------------+--------------+
+|Module Name                | RTL Object               | Inference      | Size (Depth x Width) | Primitives   | 
++---------------------------+--------------------------+----------------+----------------------+--------------+
+|m7_projection_feed_overlap | storage/rows[0].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[1].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[2].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[3].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[4].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[5].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[6].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[7].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[8].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[9].mem_reg  | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[10].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[11].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[12].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[13].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[14].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | storage/rows[15].mem_reg | User Attribute | 16 x 64              | RAM32M x 11  | 
+|m7_projection_feed_overlap | reader/fifo_q_reg        | Implied        | 2 x 6                | RAM32M x 3   | 
+|m7_projection_feed_overlap | reader/fifo_a_reg        | Implied        | 2 x 128              | RAM32M x 22  | 
+|m7_projection_feed_overlap | reader/fifo_b_reg        | Implied        | 2 x 128              | RAM32M x 22  | 
++---------------------------+--------------------------+----------------+----------------------+--------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance storage/b_groups[0].mem_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance storage/b_groups[1].mem_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:36 ; elapsed = 00:00:38 . Memory (MB): peak = 1818.445 ; gain = 909.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 2042.137 ; gain = 1133.094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 2042.137 ; gain = 1133.094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2042.137 ; gain = 1133.094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2042.137 ; gain = 1133.094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2043.184 ; gain = 1134.141
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2043.184 ; gain = 1134.141
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |    28|
+|2     |LUT1     |    23|
+|3     |LUT2     |    53|
+|4     |LUT3     |    98|
+|5     |LUT4     |   216|
+|6     |LUT5     |   102|
+|7     |LUT6     |   402|
+|8     |RAM32M   |   220|
+|9     |RAMB36E1 |     2|
+|10    |FDRE     |  1298|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2043.184 ; gain = 1134.141
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 74 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:00:41 . Memory (MB): peak = 2043.184 ; gain = 1125.199
+Synthesis Optimization Complete : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2043.184 ; gain = 1134.141
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.037 . Memory (MB): peak = 2052.359 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 250 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/build/throughput-t3-ram/feeder.xdc]
+Finished Parsing XDC File [D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t3/build/throughput-t3-ram/feeder.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2055.988 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 220 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 220 instances
+
+Synth Design complete | Checksum: 491ecf79
+INFO: [Common 17-83] Releasing license: Synthesis
+23 Infos, 100 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:49 ; elapsed = 00:00:52 . Memory (MB): peak = 2055.988 ; gain = 1311.180
+## report_utilization -file [file join $raw utilization.rpt]
+## report_utilization -hierarchical -file [file join $raw utilization_hier.rpt]
+## set fd [open [file join $raw ram_cells.txt] w]
+## foreach cell [get_cells -hier -filter {REF_NAME =~ RAMB* || REF_NAME =~ RAMD* || REF_NAME =~ RAMS*}] {
+##     puts $fd "$cell [get_property REF_NAME $cell]"
+## }
+## close $fd
+## puts {PASS: T3_FEEDER_RAM_SYNTHESIS_COMPLETED}
+PASS: T3_FEEDER_RAM_SYNTHESIS_COMPLETED
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 01:21:37 2026...

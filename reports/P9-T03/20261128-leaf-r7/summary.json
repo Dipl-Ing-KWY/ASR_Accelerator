@@ -1,0 +1,113 @@
+{
+  "task": "P9-T03",
+  "run_id": "20261128-leaf-r7",
+  "oracle_contract": {
+    "id": "i2s_tx_serializer_v1",
+    "source": "Root-agent frozen leaf contract, 2026-11-28",
+    "slot_count": 2,
+    "slot_bits": 32,
+    "valid_bits": 16,
+    "frame_data_layout": "low16=left, high16=right; each is signed two's complement",
+    "lrck_left": 0,
+    "lrck_right": 1,
+    "bclk_launch_edge": "falling",
+    "bclk_sample_edge": "rising",
+    "i2s_delay_rising_samples": 1,
+    "padding_after_valid_bits": "zero",
+    "sent_done_drain_boundary": "subsequent left LRCK transition tick, one BCLK after final right-slot pad sample",
+    "serializer_only": true,
+    "axis_byte_packing": "TBD; this fixture begins at frame_data and does not freeze AXIS TDATA/TKEEP packing",
+    "board_deployable": false
+  },
+  "fixture_sha256": "32ba3abc62020779265e1ed5c3ff9d26f949694171a51ceba69371edee99fd9c",
+  "oracle_tests": {
+    "status": "PASS",
+    "exit_code": 0,
+    "count": 9,
+    "evidence": "oracle-tests.log"
+  },
+  "dut_execution": {
+    "status": "PASS",
+    "dut": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\i2s_tx_serializer.sv",
+    "dut_sha256": "de2be252909f016881cec681c4fec76bc836dcd5df8ea88b1ec0414153b6b783",
+    "testbench_sha256": "33e6ca325ebe74cb0eb3a3b8820a7e232a52f07979e2d2d00294c28e8eb7c305",
+    "compile_command": [
+      "D:\\iverilog\\bin\\iverilog.EXE",
+      "-g2012",
+      "-s",
+      "tb_i2s_playback",
+      "-o",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T03\\20261128-leaf-r7\\tb_i2s_playback.vvp",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_i2s_playback.sv",
+      "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\i2s_tx_serializer.sv"
+    ],
+    "scenarios": {
+      "normal": {
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "D:\\iverilog\\bin\\vvp.EXE",
+          "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T03\\20261128-leaf-r7\\tb_i2s_playback.vvp",
+          "+VECTORS=D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\i2s_tx_frames.mem",
+          "+TRACE_BASE=D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\normal",
+          "+SCENARIO=normal",
+          "+POISON=24681357"
+        ],
+        "terminal": "done",
+        "drain": {
+          "payload_rising_samples": 256,
+          "terminal_rising_index": 256,
+          "complete_frames": 4,
+          "terminal": "done"
+        },
+        "axis_stall_cycles": 220,
+        "trace": "D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\normal_normal.csv",
+        "axis_trace": "D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\normal_normal_axis.csv"
+      },
+      "empty_before_tlast": {
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "D:\\iverilog\\bin\\vvp.EXE",
+          "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T03\\20261128-leaf-r7\\tb_i2s_playback.vvp",
+          "+VECTORS=D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\i2s_tx_frames.mem",
+          "+TRACE_BASE=D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\empty_before_tlast",
+          "+SCENARIO=empty_before_tlast",
+          "+POISON=24681357"
+        ],
+        "terminal": "fault",
+        "drain": {
+          "payload_rising_samples": 64,
+          "terminal_rising_index": 64,
+          "complete_frames": 1,
+          "terminal": "fault"
+        },
+        "axis_stall_cycles": 29,
+        "trace": "D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\empty_before_tlast_empty_before_tlast.csv",
+        "axis_trace": "D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\empty_before_tlast_empty_before_tlast_axis.csv"
+      },
+      "stop_wins_on_final": {
+        "status": "PASS",
+        "exit_code": 0,
+        "command": [
+          "D:\\iverilog\\bin\\vvp.EXE",
+          "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T03\\20261128-leaf-r7\\tb_i2s_playback.vvp",
+          "+VECTORS=D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\i2s_tx_frames.mem",
+          "+TRACE_BASE=D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\stop_wins_on_final",
+          "+SCENARIO=stop_wins_on_final",
+          "+POISON=24681357"
+        ],
+        "terminal": "stopped",
+        "drain": {
+          "payload_rising_samples": 64,
+          "terminal_rising_index": 64,
+          "complete_frames": 1,
+          "terminal": "stopped"
+        },
+        "axis_stall_cycles": 29,
+        "trace": "D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\stop_wins_on_final_stop_wins_on_final.csv",
+        "axis_trace": "D:\\Github_Project\\ASR_Accelerator\\reports\\P9-T03\\20261128-leaf-r7\\raw\\stop_wins_on_final_stop_wins_on_final_axis.csv"
+      }
+    }
+  }
+}

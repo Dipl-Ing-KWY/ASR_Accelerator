@@ -1,0 +1,33 @@
+apply-model-delta: OK
+asr_projection_full_replay.ko: OK
+asr-base: OK
+asr-u2: OK
+exec-t5.ko: OK
+exec-u1.ko: OK
+mic-live-stream: OK
+microphone.pcm32le.gz: OK
+model.delta: OK
+navigator_t5_projection_full_replay_v1.bin: OK
+panel16.dtbo: OK
+run_p6_002_full_projection.sh: OK
+t5.bin: OK
+u6.bin: OK
+asr-bench-threads: OK
+p1.a: OK
+p1.onnx: OK
+p1.y: OK
+p1.za: OK
+p2.a: OK
+p2.onnx: OK
+p2.y: OK
+p2.za: OK
+u0_cpu_projection: OK
+/tmp/exec-u1-exact.ko: OK
+/lib/firmware/asr/asr-u6-reference-t5.bin: OK
+fpga_manager fpga0: writing asr/asr-u6-reference-t5.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+PASS_PROCESS t5_on
+PASS_PROCESS exact_on
+CAMPAIGN_EXIT=0
+cc26369d92aa5f6cc237e242f1154db3c083be17ffb8d5bc65be3265d31fe5d3  /tmp/u1-exact-live-01.tgz

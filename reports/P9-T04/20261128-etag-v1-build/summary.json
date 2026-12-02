@@ -1,0 +1,48 @@
+{
+  "task": "P9-T04",
+  "run_id": "20261128-etag-v1-build",
+  "scope": "Exact current E-tag driver/DTBO snapshot, compile-only",
+  "specification": "docs/spec/implementation/M11_P9_T03_NAVIGATOR_TX.md",
+  "target": "Linux 6.12.40 ARM EABI5 external module and DTBO; existing VM started headless, no board load",
+  "kernel_provider_source_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+  "check": "scripts/build/build_navigator_audio_tx.sh; W=1; DTC overlay compile",
+  "result": "PASS",
+  "files": [
+    {
+      "path": "docs/spec/implementation/M11_P9_T03_NAVIGATOR_TX.md",
+      "sha256": "0a46598550cc2686a66349dad6abe246bf513b9ae2a197b4388073584ceaedcc"
+    },
+    {
+      "path": "docs/spec/11_AUDIO_PLAYBACK.md",
+      "sha256": "920c890e94c08919f340b5ed36220b9e20f08a55d52fb99300be773c2f601ead"
+    },
+    {
+      "path": "ps/driver/asr_audio_tx.c",
+      "sha256": "a4101e88bfe8ffd18a9177f0f586f5d5897de02e21e4897db07226d76ac0b9d0"
+    },
+    {
+      "path": "ps/include/asr_audio_tx_uapi.h",
+      "sha256": "1f7e96382dd8b893c02ccf00f5f1f1b3f7499774426bcb637e8ed459a87e10dc"
+    },
+    {
+      "path": "ps/driver/dts/navigator-audio-tx-wav.dtso",
+      "sha256": "1b1ca8064ab6651a21fc50649ce88ef82b6efde19930c52ece3e6a5488536484"
+    },
+    {
+      "path": "scripts/build/build_navigator_audio_tx.sh",
+      "sha256": "8653d446b3624607e6f745286e46df1bc026e69a90da9b9219707a0f057fa6a4"
+    },
+    {
+      "path": "pl/rtl/audio/navigator_audio_tx.sv",
+      "sha256": "c6f47183feaf99eec58dd581626882c7a2fafcd86ba19f2e65c88842113c5234"
+    },
+    {
+      "path": "build/arm/p9-t04-etag-v1/asr_audio_tx.ko",
+      "sha256": "b4f4d2c56bfbb7ab7edd47d086b4c65bf88162b5bfabf0656078ddf23eea5b4d"
+    },
+    {
+      "path": "build/arm/p9-t04-etag-v1/navigator-audio-tx-wav.dtbo",
+      "sha256": "c5325b7a02f5d4e64d16612c57739c1967650d65236a050ffde4c2e08797ebb4"
+    }
+  ]
+}

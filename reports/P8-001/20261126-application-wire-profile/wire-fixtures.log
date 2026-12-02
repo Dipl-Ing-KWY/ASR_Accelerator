@@ -1,0 +1,13 @@
+test_closed_control_body_and_duration_type (test_wire_contract.WireContractTests.test_closed_control_body_and_duration_type) ... ok
+test_completed_event_requires_a_final_and_cleanup_evidence (test_wire_contract.WireContractTests.test_completed_event_requires_a_final_and_cleanup_evidence) ... ok
+test_event_reliability_major_and_extension (test_wire_contract.WireContractTests.test_event_reliability_major_and_extension) ... ok
+test_host_limits_measure_bytes_before_and_after_serialization (test_wire_contract.WireContractTests.test_host_limits_measure_bytes_before_and_after_serialization) ... ok
+test_http_response_requires_exactly_one_result_branch (test_wire_contract.WireContractTests.test_http_response_requires_exactly_one_result_branch) ... ok
+test_raw_json_fixtures_reject_before_schema (test_wire_contract.WireContractTests.test_raw_json_fixtures_reject_before_schema) ... ok
+test_schema_fixtures (test_wire_contract.WireContractTests.test_schema_fixtures) ... ok
+test_ws_message_roles_cursor_and_version (test_wire_contract.WireContractTests.test_ws_message_roles_cursor_and_version) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.097s
+
+OK

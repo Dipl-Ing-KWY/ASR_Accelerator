@@ -114,4 +114,4 @@
 
 原 M1～M8 的 53 个单元不重编号。新增 [M10 TTS](../10_TTS_RUNTIME.md) 定义 M10.S01～S05，[M11 播放](../11_AUDIO_PLAYBACK.md) 定义 M11.S01～S06，[M9 模式](../09B_SPEECH_MODE_CONTROL.md) 定义 M9.V01～V04；细化卡直接在这些父规格中维护，避免复制一套不同合同。[P9 开发计划](../../TTS_DEVELOPMENT_PLAN.md) 给出任务依赖、可写路径、证据及 TTS-G0～G4。
 
-P9-T03 需先冻结精确的播放格式、寄存器/UAPI、provider 和 reset/停止证明，再让实现与独立验证消费同一版本。未取得物理参数时可写 non-deployable 合成原型，不能据此填写生产地址或宣告板测通过。
+P9-T03 的[领航者固定 WAV 资格接口](M11_P9_T03_NAVIGATOR_TX.md)绑定播放格式、寄存器/UAPI、provider 和 reset/停止证明，供 P9-T04 实现与独立验证使用。此实例的部署属性为 `deployable=false`。

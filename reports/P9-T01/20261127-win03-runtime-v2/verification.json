@@ -1,0 +1,61 @@
+{
+  "task": "P9-T01",
+  "run_id": "20261127-win03-runtime-v2",
+  "spec_baseline": "68fedf9817bde693e6ac3b7ded8fa589ce3e2e50",
+  "workspace_head": "cf90696c73876d43f8353c0809c93a6776dab7bd",
+  "build_manifest": {
+    "path": "build/host/tts_win03/runtime-v2/build_manifest.json",
+    "sha256": "d62da91d924ed1e7883e84f5998d249bb15cf936529e67334cf2aa876aaa3ed7",
+    "status": "PASS",
+    "target": "windows-x64",
+    "deployable": false,
+    "base_manifest_sha256": "fb9f353dbdd58e88fe4df9f85b2694d19c8e80dbb1c9fc637858bb400c800530"
+  },
+  "patch": {
+    "path": "third_party/patches/sherpa-onnx-v1.12.40-tts-frontend-preflight.patch",
+    "sha256": "5b8b64b38b03a67a9c7de419a2967e0c8a16d65075338ed1cc1e60f7e17bfc59"
+  },
+  "binaries": {
+    "tts_demo": {
+      "path": "build/host/tts_win03/runtime-v2/tts_demo.exe",
+      "sha256": "7c97cb428beef7a94f6f7cec9eac8883fc79621a55c0225a78a1bd1084dac769"
+    },
+    "tts_engine_contract": {
+      "path": "build/host/tts_win03/runtime-v2/tts_engine_contract.exe",
+      "sha256": "84d0929a79bc20c17fb5e33fdbcd95db0598868b7393d6b7b09988d6e64b7cff"
+    }
+  },
+  "profiles": {
+    "aishell3-low": {
+      "path": "build/host/tts_profiles/aishell3-low/profile.json",
+      "sha256": "3e3730a9a657a2619fd1635d07354b7c996c60b983934bb165f6f175ec4f0571",
+      "deployable": false,
+      "cpp_contract": {"status": "PASS", "exit_code": 0, "evidence": "cpp/aishell3-low.log"},
+      "cli": {"status": "PASS", "cases": 15, "passed": 15, "exit_code": 0, "evidence": "cli/aishell3-low/summary.json"}
+    },
+    "huayan-x-low": {
+      "path": "build/host/tts_profiles/huayan-x-low/profile.json",
+      "sha256": "beee14a9aa38462c39bfb75ba789c6c32188b68e942fc4655923cfc5e488814c",
+      "deployable": false,
+      "cpp_contract": {"status": "PASS", "exit_code": 0, "evidence": "cpp/huayan-x-low.log"},
+      "cli": {"status": "PASS", "cases": 15, "passed": 15, "exit_code": 0, "evidence": "cli/huayan-x-low/summary.json"}
+    }
+  },
+  "oracle_self_test": {
+    "status": "PASS",
+    "tests_passed": 14,
+    "command": "python -m unittest discover -s tests/ps_only/tts -p \"test_*.py\" -v",
+    "exit_code": 0,
+    "evidence": "oracle-tests.log"
+  },
+  "acceptance": {
+    "T-TTS-01_host_asset_identity": "PASS",
+    "T-TTS-02_host_frontend_and_boundary": "PASS_FOR_TESTED_PROFILE_DOMAIN",
+    "T-TTS-03_host_wav_format_and_pcm_ownership": "PASS_FORMAT_QUALITY_LISTENING_NOT_RUN",
+    "T-TTS-05_host_engine_subitems": "PASS_TESTED_API_CONTRACT",
+    "T-TTS-06_host_pcm_capacity": "PARTIAL_TWO_BLOCK_ONLY",
+    "arm32": "NOT_RUN",
+    "playback_hardware": "NOT_RUN",
+    "full_m9_m11_lifecycle": "NOT_RUN"
+  }
+}

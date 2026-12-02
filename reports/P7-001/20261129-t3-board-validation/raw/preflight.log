@@ -1,0 +1,14 @@
+Linux navigator-linux 6.12.40-xilinx-g31626ef92ff1 #1 SMP PREEMPT Fri Nov  7 15:28:23 UTC 2025 armv7l GNU/Linux
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+unknown
+od: invalid option -- 'A'
+BusyBox v1.36.1 () multi-call binary.
+
+Usage: od [-aBbcDdeFfHhIiLlOovXx] [FILE]
+
+Print FILE (or stdin) unambiguously, as octal bytes by default
+ls: /dev/asr-*: No such file or directory
+sha256sum: can't open '/lib/firmware/asr/asr-navigator-joint-probe.bin': No such file or directory
+Filesystem                Size      Used Available Use% Mounted on
+tmpfs                   502.1M     48.0K    502.0M   0% /var/volatile
+

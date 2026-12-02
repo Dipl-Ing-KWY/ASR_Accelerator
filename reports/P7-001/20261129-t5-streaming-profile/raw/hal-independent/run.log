@@ -1,0 +1,2 @@
+PASS out direct/template bytes=1011904 works=24
+PASS ffn3 direct/template bytes=266432 works=24

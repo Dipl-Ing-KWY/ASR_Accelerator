@@ -1,0 +1,49 @@
+{
+  "task": "P8-001",
+  "base_commit": "96562768d8986a09bf61e2df3b9915d419843713",
+  "spec_version": "0.1",
+  "spec_sha256": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+  "deployable": false,
+  "gate": {
+    "APP-G0": "PENDING"
+  },
+  "verification": {
+    "T-APP-01_static_subset": "PASS",
+    "host_cpp_dependency_smoke": "PASS",
+    "armhf_object_compile": "PASS",
+    "target_link_run": "NOT_RUN",
+    "board": "NOT_RUN"
+  },
+  "input_sha256": {
+    "configs/application/dependency_candidates.json": "34c311fa175a66e2cccd06bfc6091a3230748ede41185c54e1b2ce2ec94cb484",
+    "configs/application/host_mock_v1.json": "667f31c652ff94a4c7c73c8b3feaadbb422850aed176674e05c5f54656486452",
+    "docs/spec/09_PS_APPLICATION_SERVICE.md": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+    "docs/spec/schemas/application_v1/wire.schema.json": "d5325f130e265d030da2cbe2b7857b80eaf54b3034a19a1cd651e71e9f9b7a06",
+    "tests/ps_only/application/fixtures/wire_cases.json": "e88a92f21e6bc111eb7d23e2dbd782c2c83c6b1efb9552bb3e152998505c1d4f",
+    "tests/ps_only/application/native_dependency_smoke.cc": "62db3465e904567a97cea92edb8c99ebc4252bbd4c1d0af8e5da3adeb06b0f4f",
+    "tests/ps_only/application/test_wire_contract.py": "12c452066f8f4feb1c41a4e86f8ee154ca2d0be92bb98b68bbbfcbc1ca14a42d"
+  },
+  "package_sha256": {
+    "libc6-dev_2.41-12+deb13u5_armhf.deb": "adcaa6b9a0b6d8be481b0005682690829c85e88c989daa9c5ecb86069416c404",
+    "libcap-dev_1%3a2.75-10+deb13u1+b3_armhf.deb": "f1e519bae8ebc86ab94cd6679651d6cbae8380e48cae3057a0e60a6e21962441",
+    "libsqlite3-dev_3.46.1-7+deb13u2_armhf.deb": "3d37eca75f767799345869190349ed6e7e69604d26575dee14d7286cff3a785d",
+    "libssl-dev_3.5.9-1~deb13u1_armhf.deb": "216ef3b40096d70df05b8ea80b501bb83db8980db68370b3937c1e247d7d4fc3",
+    "libwebsockets-dev_4.3.5-1+deb13u3_armhf.deb": "52d62f9dca03eb49724660ba8d5cbc11baf8d35ae7429ff2244a62e6618511d9",
+    "linux-libc-dev_6.12.117-1_all.deb": "8b4848725a2705e5b1612f2135c44300716690ba762368ab87df127e9a5ed416",
+    "zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1+deb13u1_armhf.deb": "7c7484ebf3081c860b7993b3617b06e7e36bd6efc6fff81c63051e7b2b5558fa",
+    "g++-14-arm-linux-gnueabihf_14.2.0-19cross1_amd64.deb": "382249ab49a8aa22fbf3b31b2ab03980343c0f37b881bce208167449816f0dc5",
+    "libcap-dev_1%3a2.75-10+deb13u1+b3_amd64.deb": "795983cf2cbc2e12e9440383d701229966c35bc40712ccbfd03e5c93d9af619d",
+    "libsqlite3-0_3.46.1-7+deb13u2_amd64.deb": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468",
+    "libsqlite3-dev_3.46.1-7+deb13u2_amd64.deb": "56e1945d52292b506c1f0bcb77543fea289ccee857c478dcddded40226e1594d",
+    "libstdc++-14-dev-armhf-cross_14.2.0-19cross1_all.deb": "0df89229644682665c5ffae6ce00b125309c44e49a6922234c24d0f12a1f26ac",
+    "libwebsockets-dev_4.3.5-1+deb13u3_amd64.deb": "faaaf665469cff1e3b2e07e7b0b7516c08724d4c05b609835849addcf9340a2a",
+    "libwebsockets19t64_4.3.5-1+deb13u3_amd64.deb": "034930199c0246b2c293e76443271c6a43ee4d4b38992cb7c5daf5d0cc1d4d50",
+    "nlohmann-json3-dev_3.11.3-2.1_all.deb": "741a6a32f61a14eaf9560ba1814b27da8e78fa3b9bed9e8867ab46316ddf3793"
+  },
+  "raw_sha256": {
+    "arm-dependency-smoke.log": "a6c48aa2b82dd6d9f39974367ab4e2008fe79337e1471d3a99c767049ed6b1ed",
+    "native-dependency-smoke.log": "981b427d528776ef806c3a5f93e915a345df74808cc2da57c61d737e296ffab8",
+    "wire-fixtures.log": "c7ab05a94bfa19f2ae3600e86b4f8c8c01f4e58443c8f9262f70f2abc3ac01d2"
+  },
+  "issue": "https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/7"
+}

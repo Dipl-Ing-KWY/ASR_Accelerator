@@ -1,0 +1,45 @@
+{
+  "task": "P9-T03-ES8388-playback-init",
+  "run_id": "20261128-final-codec",
+  "bound_snapshot": {
+    "head": "cf90696c73876d43f8353c0809c93a6776dab7bd",
+    "origin_main": "68fedf9817bde693e6ac3b7ded8fa589ce3e2e50",
+    "tree_policy": "uncommitted shared-tree snapshot; tested inputs bound by hashes below",
+    "spec_sha256": {
+      "docs\\spec\\11_AUDIO_PLAYBACK.md": "920c890e94c08919f340b5ed36220b9e20f08a55d52fb99300be773c2f601ead",
+      "docs\\spec\\implementation\\M11_P9_T03_NAVIGATOR_TX.md": "0a46598550cc2686a66349dad6abe246bf513b9ae2a197b4388073584ceaedcc",
+      "docs\\TTS_DEVELOPMENT_PLAN.md": "1bbd297ec1dd82f908fef82c6cc35f049e3ac6eef0748f0eb4765ed5fe56e424",
+      "docs\\AGENT_DEVELOPMENT_PLAN.md": "07ed70017276c26a41b3787a07eb008912d4bcd2956467ebdb5c297ae585aa1f",
+      "docs\\verification\\TEST_PLAN.md": "551c91b75f205d0f50aaad4ce9625ca0cc8014a5c6a4e7a20eaf2ad3147ebee0"
+    }
+  },
+  "compile_command": [
+    "D:\\iverilog\\bin\\iverilog.EXE",
+    "-g2012",
+    "-s",
+    "tb_es8388_playback_runtime",
+    "-o",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T04\\codec-bound\\tb_es8388_playback_runtime.vvp",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\audio\\tb_es8388_playback_runtime.sv",
+    "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\audio\\es8388_capture_init.sv"
+  ],
+  "compile_exit_code": 0,
+  "tested_behavior": [
+    "ENABLE_PLAYBACK=1 initialization with 30 expected register writes, 90 independently observed ACKs, and 30 STOPs",
+    "runtime dac_play=1 sends ES8388 R19=0x32; dac_unmuted changes only after successful STOP and settle",
+    "runtime dac_play=0 sends ES8388 R19=0x36; dac_unmuted changes only after successful STOP and settle",
+    "no repeated runtime writes while request and acknowledged state agree"
+  ],
+  "ack_count_note": "RTL ack_count is 6-bit saturating at 63; I2C BFM independently observes all ACK pulses.",
+  "source_sha256": {
+    "pl\\tb\\audio\\tb_es8388_playback_runtime.sv": "29d4ad4628a2588acc9fe98eb92601312031f5590ffbc24013b3f111a42777aa",
+    "pl\\rtl\\audio\\es8388_capture_init.sv": "d9d54ff6659d5866bd26c9f852a3be0ebafe1977e897dfab4dada0bd5061fb35",
+    "scripts\\verification\\run_es8388_playback_runtime_tests.py": "ebdcf888f557ded946f5e4ff97edb2c81791f406a2360c6c804d2920ce3d647a"
+  },
+  "simulation_command": [
+    "D:\\iverilog\\bin\\vvp.EXE",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\verification\\P9-T04\\codec-bound\\tb_es8388_playback_runtime.vvp"
+  ],
+  "simulation_exit_code": 0,
+  "status": "PASS"
+}

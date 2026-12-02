@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "source": {
+    "p1_006_manifest_sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+    "t0a_ledger_sha256": "d2c01c1931f59d84e5dbb1b1652c567a639febd67ab45d55bb0335f35873e22e",
+    "frozen_panel_oracle": {
+      "input_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132",
+      "golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487",
+      "tx_bytes": 1278336,
+      "rx_bytes": 49152,
+      "fill_count": 4,
+      "hit_count": 44
+    },
+    "oracle_command": [
+      "D:\\anaconda3\\python.exe",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-003\\20261129-throughput-t5-20261128T235649Z\\raw\\t5_panel_oracle.py",
+      "--bundle",
+      "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate",
+      "--baseline",
+      "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\reports\\P4-001\\20261129-throughput-t0a-20261128T235649Z\\raw\\ledger.json",
+      "--out",
+      "reports\\P7-001\\20261129-t5-board-validation\\raw\\t5-hal-tx-independent-r1\\oracle"
+    ]
+  },
+  "projection_results": {
+    "p1": {
+      "projection": "p1",
+      "works": 24,
+      "tx_bytes": 1011904,
+      "direct_sha256": "44a7a962c2cabfacf600c927d18f894dcff6222b4dcaac0187dcc95f5d271d17",
+      "template_sha256": "44a7a962c2cabfacf600c927d18f894dcff6222b4dcaac0187dcc95f5d271d17",
+      "byte_for_byte_matches_p1_006_frozen_reference": true
+    },
+    "p2": {
+      "projection": "p2",
+      "works": 24,
+      "tx_bytes": 266432,
+      "direct_sha256": "d187f737507a5d94867713b8e2ad1c4bebfcfbf5b56beeed9ddd3c12eb5bb4a9",
+      "template_sha256": "d187f737507a5d94867713b8e2ad1c4bebfcfbf5b56beeed9ddd3c12eb5bb4a9",
+      "byte_for_byte_matches_p1_006_frozen_reference": true
+    }
+  },
+  "scope": "public PreparedJob direct packing and BuildPacketTemplate packing compared byte-for-byte, each work, against fresh oracle derived from hash-locked P1-006 input_packets.bin; raw HAL tx evidence is separate from board M5_READY totals"
+}

@@ -180,6 +180,22 @@ tts_end 必须带 `confirmed_output_frames`（完整内容 frame 在数字输出
 
 **M09V-FR-003 — 上位机。** PC 显示“等待当前录音结束 / 合成中 / 播放中 / 正在收尾 / 可录音 / 故障”，状态由板端事件驱动。完整 final 后可让 PC 总结，再显式提交短文本播报；partial 不触发自动播报。首版使用固定回复 stub 验证控制，再接外部模型。发送 speak 时校验实例、文本限值和队列；界面取消立即提交 cancel_tts，不等待模型线程。无端口独占证据时只保留阶段 A 被动显示，禁止向自动登录 shell 注入 JSON/文本。
 
+### 7.1 领航者复读演示 profile
+
+此资格 profile 保持 `validation_mode=true`、`deployable=false`。原 v1 与仅播报 v2 的客户端仍可使用各自能力。复读机的板端模式由同一独占、115200 8N1 的 v2 UART 控制，启动默认为手工 `tts`。
+
+| 能力 | 命令或事件 | 约定 |
+| --- | --- | --- |
+| `voice_modes` | `set_mode`，`mode: "asr"\|"tts"` | ASR 进入待录状态，手动录制后发布 `asr_final`。TTS 通过 `speak` 播报用户提供的文本。活动 TTS 拒绝切换。录制中的切换等待当前有限采集安全结束，并丢弃旧模式的未完成文本。 |
+| `capture_controls` | `capture_start`、`capture_stop`、`capture_restart`，无附加字段 | 开始与重录直接进入手动采集，由停止或句长上限结束。停止让当前有限窗安全结束，转录已有音频，随后回到待录状态。重录丢弃旧轮结果并开启新采集。收尾及播报期间拒绝录制命令。 |
+| `manual_replay` | ASR 模式使用 `speak` | 只有待录状态下的显式命令可播报本轮非空定稿。`text` 必须和板端最后一次 ASR 定稿一致。开始、重录和切换模式清除板端定稿，过期或不匹配的复读返回 `REPLAY_TEXT_MISMATCH`。排空后保持待录。 |
+| `audio_controls` | `set_audio`，`mic_sensitivity`、`speaker_level` | 两字段为 0–100 整数，默认 50 和 100。手动采集 profile 仅使用扬声器数字电平，保留灵敏度字段供协议兼容。扬声器电平是下一条播报的数字衰减，100 保持原固定 0.25 满量程增益。 |
+| `waveform` | `waveform`，`channel: "input"\|"output"`、`seq`、`bins` | 每帧最多 24 对有符号 16 位 PCM 最小值和最大值。输入来自 ADC，输出来自衰减后提交的数字 PCM。每路序号按本实例递增。可覆盖旧预览，最高约 7 帧/秒。控制回复及终态优先，预览不负责声音实发证明。 |
+
+hello 公布 `voice_modes` 列表、布尔 `audio_controls` 和能力集合。hello、状态广播和成功控制回复带 `mode`、`voice_state`、`capture_armed`、`mic_sensitivity`、`speaker_level`。状态包括 IDLE、LISTENING、RECORDING、TRANSCRIBING、SYNTHESIZING、PLAYING、DRAINING 和 FAULT。定稿 `asr_final` 带 `text` 和十进制字符串 `epoch`。停止时没有可公布的转录，板端报告 `NO_SPEECH`。
+
+手动采集复用 E 镜像同一套 RX 和 TX。RX 按 2×4096 样本安全排空及重臂，ASR 流与重采样相位跨窗保留。待录时 RX 资源关闭。ASR 流关闭和 RX 退出后才受理手动复读，TX 确认实际末帧、安全排空和静音消响后回到待录。短窗之间仍有未采样间隙，原始 PCM 留在板内。
+
 ## 8. 参数与测量
 
 | 参数 | 状态 / 权威 | 取证任务与阻塞 |

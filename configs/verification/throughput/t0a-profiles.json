@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "profiles": {
+    "w8_board_historical": {
+      "part": "xc7z020clg400-2",
+      "tile": [
+        16,
+        16,
+        64
+      ],
+      "dsp_rows": 12,
+      "max_k": 4096,
+      "a": "uint8 runtime Za",
+      "b": "int8 Zb=0",
+      "acc_bits": 32,
+      "flags": {
+        "MAC_PIPELINE": 0,
+        "BROADCAST_OPERANDS": 0,
+        "WEIGHT_MODE": 0,
+        "OVERLAP_LOAD": 0
+      },
+      "compute_mhz": 100,
+      "clock_domain": "AXI/M6/M7/M8 same compute domain",
+      "dma": {
+        "mode": "Simple HP0",
+        "axis_bits": 64,
+        "btt_bits": 17
+      },
+      "layout": "layout v2 PARAM64; A row-major; B K-major; C row-major INT32",
+      "board_identity": [
+        "fixture=f6001000",
+        "build=f6000010",
+        "config=f6000310"
+      ],
+      "work_table": "navigator-16x16-candidate control_profile and pair schedule hashes in ledger"
+    },
+    "w4_f319_ooc": {
+      "part": "xc7z020clg400-2",
+      "tile": [
+        16,
+        32,
+        64
+      ],
+      "dsp_rows": 12,
+      "dsp": 192,
+      "max_k": 4096,
+      "a": "uint8 runtime Za",
+      "b": "int4 signed byte-extension Zb=0",
+      "acc_bits": 32,
+      "flags": {
+        "MAC_PIPELINE": 1,
+        "BROADCAST_OPERANDS": 1,
+        "WEIGHT_MODE": 2,
+        "W4_EXTRA_PIPELINE": 1,
+        "W4_TILE_PIPELINE": 1
+      },
+      "clock_domain": "standalone clk_compute",
+      "ooc_target_mhz": 160,
+      "dma": null,
+      "layout": "direct M8; lane 0 low byte; W4 compact DMA separate candidate",
+      "deployable": false
+    },
+    "next_rounds": {
+      "t1": {
+        "inherits": "w4_f319_ooc",
+        "hypothesis": "4x8/4x16 control banks; no arithmetic or external protocol delta",
+        "deployable": false
+      },
+      "t3": {
+        "inherits": "w8_board_historical",
+        "flags": {
+          "OVERLAP_LOAD": 1
+        },
+        "hypothesis": "2 slice banks; same packets, outputs and clock",
+        "deployable": false
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate/generated/p1006_reference_constants.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/dataflow/tile_ram.sv" into library work
+INFO: [VRFC 10-311] analyzing module tile_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/dataflow/operand_reader.sv" into library work
+INFO: [VRFC 10-311] analyzing module operand_reader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/dataflow/m7_projection_feed.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_projection_feed
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/dataflow/m7_projection_feed_overlap.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_projection_feed_overlap
+INFO: [VRFC 10-311] analyzing module m7_overlap_tile_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/dataflow/result_store.sv" into library work
+INFO: [VRFC 10-311] analyzing module result_store
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/dataflow/axis_tx_packer.sv" into library work
+INFO: [VRFC 10-311] analyzing module axis_tx_packer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/dataflow/m7_projection_work.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_projection_work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/compute/compute_engine_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module compute_engine_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/compute/m8_w4_broadcast_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module m8_w4_pack_pair
+INFO: [VRFC 10-311] analyzing module m8_w4_packed_product
+INFO: [VRFC 10-311] analyzing module m8_w4_pair_product
+INFO: [VRFC 10-311] analyzing module m8_w4_broadcast_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/rtl/compute/systolic_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module systolic_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/tb/dataflow/tb_t3_work_replay.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_t3_work_replay

@@ -1,0 +1,28 @@
+test_axi_stall_holds_frame_payload_and_last (test_i2s_tx_oracle.I2sTxOracleTests.test_axi_stall_holds_frame_payload_and_last) ... ERROR
+test_drain_ack_is_after_final_right_pad_at_next_left_tick (test_i2s_tx_oracle.I2sTxOracleTests.test_drain_ack_is_after_final_right_pad_at_next_left_tick) ... ok
+test_early_ack_is_rejected (test_i2s_tx_oracle.I2sTxOracleTests.test_early_ack_is_rejected) ... ok
+test_fixture_is_explicit_frozen_leaf_contract (test_i2s_tx_oracle.I2sTxOracleTests.test_fixture_is_explicit_frozen_leaf_contract) ... ok
+test_known_signed_extremes_and_serial_slot_encoding (test_i2s_tx_oracle.I2sTxOracleTests.test_known_signed_extremes_and_serial_slot_encoding) ... ok
+test_reference_encoder_and_independent_decoder_round_trip (test_i2s_tx_oracle.I2sTxOracleTests.test_reference_encoder_and_independent_decoder_round_trip) ... ok
+test_slot_polarity_or_padding_corruption_is_rejected (test_i2s_tx_oracle.I2sTxOracleTests.test_slot_polarity_or_padding_corruption_is_rejected) ... ok
+test_stop_finishes_frame_without_natural_done (test_i2s_tx_oracle.I2sTxOracleTests.test_stop_finishes_frame_without_natural_done) ... ok
+test_underrun_after_nonlast_frame_is_fault_not_done (test_i2s_tx_oracle.I2sTxOracleTests.test_underrun_after_nonlast_frame_is_fault_not_done) ... ok
+
+======================================================================
+ERROR: test_axi_stall_holds_frame_payload_and_last (test_i2s_tx_oracle.I2sTxOracleTests.test_axi_stall_holds_frame_payload_and_last)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator\pl\tb\audio\test_i2s_tx_oracle.py", line 127, in test_axi_stall_holds_frame_payload_and_last
+    validate_accepted_frames(transactions, expected)
+  File "D:\Github_Project\ASR_Accelerator\pl\tb\audio\i2s_tx_oracle.py", line 220, in validate_accepted_frames
+    actual = [(int(row["frame_data"], 16), bool(int(row["frame_last"]))) for row in accepted]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Github_Project\ASR_Accelerator\pl\tb\audio\i2s_tx_oracle.py", line 220, in <listcomp>
+    actual = [(int(row["frame_data"], 16), bool(int(row["frame_last"]))) for row in accepted]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: int() can't convert non-string with explicit base
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+FAILED (errors=1)

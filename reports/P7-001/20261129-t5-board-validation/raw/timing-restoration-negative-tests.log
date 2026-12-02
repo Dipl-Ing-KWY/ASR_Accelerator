@@ -1,0 +1,9 @@
+Synthetic timing/restoration predicate checks; no board access.
+CASE valid_timing expected=ACCEPT actual=ACCEPT work_count=24
+CASE missing_rx expected=REJECT actual=REJECT reason=T5_panel_out[1]: incomplete or non-monotonic completion timestamps
+CASE pl_length_mismatch expected=REJECT actual=REJECT reason=T5_panel_out[1]: PL IRQ length differs from validated per-work length
+CASE completion_before_start expected=REJECT actual=REJECT reason=T5_panel_out[1]: incomplete or non-monotonic completion timestamps
+CASE event_wrong_epoch expected=REJECT actual=REJECT reason=T5_panel_out[1]: completion event belongs to another epoch or has no START
+CASE valid_same_boot_restore expected=ACCEPT actual=ACCEPT
+CASE different_boot_id expected=REJECT actual=REJECT reason=actual paired runs/restoration do not share one uninterrupted boot ID
+CASE restore_not_joint_idle expected=REJECT actual=REJECT reason=actual campaign lacks restore.result=RESTORED_JOINT_IDLE

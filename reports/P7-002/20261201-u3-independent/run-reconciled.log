@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "basis": {
+    "U0a_evidence_commit": "eca2d541ac4000d17446f376fb783284a466b935",
+    "U3_snapshot_copy_commit": "7dd9a1962bb4fa17a18fc8a40577f2e2b48c2519",
+    "U0a_ledger_sha256": "817dc2e6ed89bf4940c14723941d5ba639398893ca748e2a919337463c1b4232",
+    "U3_group_ledger_sha256": "acc490a3d554515d3fb2533744d6bf57c02bf84173b82c8b21e995b1b0fb8504",
+    "U0a_capture_sha256": "fe479ea21b88e16ebbf665dc101e4892a6f6e9c790ccb666e744d8013cf438a3",
+    "candidate_manifest_sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+    "candidate_p1_original_input_sha256": "add1f6551ce19f1c0efb12319788a31a24447f2f4dd4f4dd05e4e0bd1aa4d8c0",
+    "candidate_p1_golden_sha256": "394070a7485c727f6b007d8bd5ceb6f909238a8f0a91e9e4e9598694eb8b1fa0",
+    "archived_final_T5_manifest_sha256": "e7867aadeefe61af95fc46571c69d587199f6db37bb298c80e98cc0923eb0ab2",
+    "U0a_full_input_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132",
+    "U0a_full_golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487"
+  },
+  "group": {
+    "node": "p1",
+    "generation": 1,
+    "m0": 0,
+    "n0s": [
+      0,
+      16
+    ],
+    "k": 2432,
+    "m_valid": 16,
+    "n_valid_each": 16,
+    "Za": 114,
+    "mode_sequence": [
+      "FILL",
+      "HIT"
+    ],
+    "tx_bytes": 116752,
+    "rx_bytes": 2048,
+    "tx_sha256": "d5362861068ba0fb58f0a7aba6c35f211b2e3bdec3ce0a61a236cc0e65155fe2",
+    "rx_golden_sha256": "8e000284d7a93358c227ed0f6ee609fedbd22a50e623ef81f24fc8baa697ec1f",
+    "leaf_tx_bytes": [
+      77832,
+      38920
+    ],
+    "leaf_rx_bytes": [
+      1024,
+      1024
+    ],
+    "match_u0a_oracle_prefix": true,
+    "match_archived_T5_work_slots": true,
+    "match_U3_fixture_hashes": true,
+    "independent_int64_bytewise_golden": "PASS"
+  },
+  "superseded_mismatch": {
+    "incorrect_contiguous_suffix_sha256": "49ac2251c412d5eb6e1a3edf19f7bc07a1f2672fbbbc12afe0e60ff1dd802a35",
+    "first_differing_group_byte": 77840,
+    "byte_wrong": 142,
+    "byte_correct": 0,
+    "mismatched_bytes": 37258
+  },
+  "limits": [
+    "host vector reconciliation only; no RTL simulation, DMA provider, physical IRQ, board, or recovery claim"
+  ]
+}

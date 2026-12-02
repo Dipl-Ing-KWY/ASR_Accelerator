@@ -1,0 +1,37 @@
+{
+  "task": "P8-001",
+  "status": "host_candidates",
+  "deployable": false,
+  "package_source": "https://deb.debian.org/debian/",
+  "distribution": "trixie",
+  "libraries": {
+    "http_websocket": {
+      "name": "libwebsockets",
+      "upstream_version": "4.3.5",
+      "debian_version": "4.3.5-1+deb13u3",
+      "upstream_license": "MIT",
+      "package_licenses": "usr/share/doc/libwebsockets-dev/copyright"
+    },
+    "json": {
+      "name": "nlohmann/json",
+      "upstream_version": "3.11.3",
+      "debian_version": "3.11.3-2.1",
+      "upstream_license": "MIT",
+      "package_licenses": "usr/share/doc/nlohmann-json3-dev/copyright"
+    },
+    "sqlite": {
+      "name": "SQLite",
+      "upstream_version": "3.46.1",
+      "debian_version": "3.46.1-7+deb13u2",
+      "upstream_license": "public-domain",
+      "package_licenses": "usr/share/doc/libsqlite3-dev/copyright"
+    }
+  },
+  "fixture_validator": {"name": "jsonschema", "version": "4.26.0"},
+  "target": {
+    "architecture": "ARMv7-A hard-float",
+    "rootfs_abi": "TBD",
+    "package_versions": "TBD",
+    "license_review": "TBD"
+  }
+}

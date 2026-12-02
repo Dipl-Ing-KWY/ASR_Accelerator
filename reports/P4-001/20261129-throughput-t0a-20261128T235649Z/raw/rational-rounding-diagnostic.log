@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z\scripts\benchmark\throughput_baseline.py", line 129, in <module>
+    main()
+  File "D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z\scripts\benchmark\throughput_baseline.py", line 113, in main
+    assert sha(probe) == sha(args.w4_reference), "independent W4 replay differs"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: independent W4 replay differs

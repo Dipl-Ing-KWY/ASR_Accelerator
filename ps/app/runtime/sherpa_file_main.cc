@@ -1,4 +1,5 @@
 #include "audio_types.h"
+#include "asr_warm_ipc.h"
 #include "host_projection_backend.h"
 #include "inference_worker.h"
 #include "sherpa_adapter.h"
@@ -32,6 +33,12 @@
 #else
 #include <cerrno>
 #include <sys/wait.h>
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <signal.h>
 #include <time.h>
 #include <unistd.h>
 #endif
@@ -66,7 +73,7 @@ bool MatchesSha256(const std::string& path, const char* expected) {
   size_t bytes = 0;
   while (child > 0 && bytes < prefix.size()) {
     const ssize_t count = read(output[0], prefix.data() + bytes, prefix.size() - bytes);
-    if (count < 0 && errno == EINTR) continue;
+    if (count < 0 && (errno == EINTR || errno == EAGAIN)) continue;
     if (count <= 0) break;
     bytes += static_cast<size_t>(count);
   }
@@ -235,12 +242,341 @@ bool DrainResults(asr::runtime::InferenceWorker* worker, bool stream_output,
   }
 }
 
+#ifndef _WIN32
+bool WaitFd(int fd, short events, int timeout_ms) {
+  pollfd item{fd, events, 0};
+  int result;
+  do { result = poll(&item, 1, timeout_ms); } while (result < 0 && errno == EINTR);
+  return result > 0 && (item.revents & (events | POLLHUP | POLLERR | POLLNVAL));
+}
+
+bool WriteTimed(int fd, const void* data, std::size_t size) {
+  const auto* cursor = static_cast<const unsigned char*>(data);
+  while (size) {
+    if (!WaitFd(fd, POLLOUT, asr::warm_ipc::kNoProgressTimeoutMs)) return false;
+    const ssize_t count = ::write(fd, cursor, size);
+    if (count < 0 && errno == EINTR) continue;
+    if (count <= 0) return false;
+    cursor += count;
+    size -= static_cast<std::size_t>(count);
+  }
+  return true;
+}
+
+bool SendByte(int fd, char value) {
+  ssize_t count;
+  do { count = send(fd, &value, 1, MSG_NOSIGNAL); } while (count < 0 && errno == EINTR);
+  return count == 1;
+}
+
+bool ReceiveByte(int fd, char* value) {
+  if (!value || !WaitFd(fd, POLLIN, asr::warm_ipc::kNoProgressTimeoutMs)) return false;
+  char packet[2]{};
+  iovec vector{packet, sizeof(packet)};
+  msghdr message{};
+  message.msg_iov = &vector;
+  message.msg_iovlen = 1;
+  ssize_t count;
+  do { count = recvmsg(fd, &message, 0); } while (count < 0 && errno == EINTR);
+  if (count != 1 || (message.msg_flags & MSG_TRUNC)) return false;
+  *value = packet[0];
+  return true;
+}
+
+bool ReceiveDecision(int fd, char* value) {
+  if (!ReceiveByte(fd, value)) return false;
+  pollfd pending{fd, POLLIN, 0};
+  int status;
+  do { status = poll(&pending, 1, 0); } while (status < 0 && errno == EINTR);
+  return status == 0;
+}
+
+bool NoQueuedControlPacket(int fd) {
+  pollfd pending{fd, POLLIN, 0};
+  int status;
+  do { status = poll(&pending, 1, 0); } while (status < 0 && errno == EINTR);
+  return status == 0;
+}
+
+struct WarmDescriptors {
+  int fds[3] = {-1, -1, -1};
+  std::size_t count = 0;
+  void Close() {
+    for (std::size_t i = 0; i < count && i < 3; ++i)
+      if (fds[i] >= 0) close(fds[i]);
+    count = 0;
+  }
+};
+
+bool ReceiveWarmHello(int socket_fd, WarmDescriptors* descriptors) {
+  char payload[128]{};
+  iovec vector{payload, sizeof(payload)};
+  alignas(cmsghdr) char control[CMSG_SPACE(sizeof(int) * 16)]{};
+  msghdr message{};
+  message.msg_iov = &vector;
+  message.msg_iovlen = 1;
+  message.msg_control = control;
+  message.msg_controllen = sizeof(control);
+  ssize_t count;
+  do { count = recvmsg(socket_fd, &message, MSG_CMSG_CLOEXEC); }
+  while (count < 0 && errno == EINTR);
+  if (count < 0) return false;
+  bool valid = count == static_cast<ssize_t>(sizeof(asr::warm_ipc::kSessionHello) - 1) &&
+      std::memcmp(payload, asr::warm_ipc::kSessionHello, count) == 0 &&
+      !(message.msg_flags & (MSG_TRUNC | MSG_CTRUNC));
+  for (cmsghdr* header = CMSG_FIRSTHDR(&message); header;
+       header = CMSG_NXTHDR(&message, header)) {
+    if (header->cmsg_level != SOL_SOCKET || header->cmsg_type != SCM_RIGHTS ||
+        header->cmsg_len < CMSG_LEN(0)) {
+      valid = false;
+      continue;
+    }
+    const std::size_t bytes = header->cmsg_len - CMSG_LEN(0);
+    if (bytes % sizeof(int)) valid = false;
+    const std::size_t number = bytes / sizeof(int);
+    const int* received = reinterpret_cast<const int*>(CMSG_DATA(header));
+    for (std::size_t i = 0; i < number; ++i) {
+      if (descriptors->count < 3) descriptors->fds[descriptors->count++] = received[i];
+      else { close(received[i]); valid = false; }
+    }
+  }
+  if (descriptors->count != 3) valid = false;
+  if (valid) {
+    const int expected[] = {O_RDONLY, O_WRONLY, O_WRONLY};
+    for (int i = 0; i < 3; ++i) {
+      struct stat info{};
+      const int flags = fcntl(descriptors->fds[i], F_GETFL);
+      if (flags < 0 || (flags & O_ACCMODE) != expected[i] ||
+          fstat(descriptors->fds[i], &info) != 0 || !S_ISFIFO(info.st_mode) ||
+          (i > 0 && fcntl(descriptors->fds[i], F_SETFL, flags | O_NONBLOCK) != 0)) {
+        valid = false;
+        break;
+      }
+    }
+  }
+  if (!valid) descriptors->Close();
+  return valid;
+}
+
+bool EmitWarmResult(int fd, const asr::runtime::InferenceResult& result,
+                    std::uint64_t started_ns) {
+  const char* type = result.kind == asr::runtime::InferenceResultKind::kPartial ? "partial" :
+      result.kind == asr::runtime::InferenceResultKind::kFinal ? "final" :
+      result.kind == asr::runtime::InferenceResultKind::kInterrupted ? "interrupted" : nullptr;
+  if (!type) return true;
+  const std::uint64_t now = ClockNs(CLOCK_MONOTONIC);
+  nlohmann::ordered_json line;
+  line["type"] = type;
+  line["epoch"] = result.epoch;
+  line["generation"] = result.generation;
+  line["chunk"] = result.chunk;
+  line["samples"] = result.samples;
+  if (result.samples == 0) line["last_sample_index"] = nullptr;
+  else line["last_sample_index"] = result.samples - 1;
+  line["monotonic_us"] = (now - started_ns) / 1000;
+  line["text"] = result.text;
+  const std::string encoded = line.dump(-1, ' ', false, nlohmann::json::error_handler_t::replace) + "\n";
+  return WriteTimed(fd, encoded.data(), encoded.size());
+}
+
+bool DrainWarmResults(asr::runtime::InferenceWorker* worker, int output_fd,
+                      std::uint64_t started_ns, bool* have_final) {
+  asr::runtime::InferenceResult result;
+  for (;;) {
+    const auto status = worker->TryPopResult(&result);
+    if (status == asr::audio::AudioStatus::kEmpty) return true;
+    if (!IsOk(status)) return false;
+    if (result.kind == asr::runtime::InferenceResultKind::kFinal) *have_final = true;
+    if (!EmitWarmResult(output_fd, result, started_ns)) return false;
+  }
+}
+
+bool WarmSession(int control_fd, WarmDescriptors* descriptors,
+                 asr::runtime::InferenceBackend& backend,
+                 std::uint64_t sequence) {
+  const std::uint64_t start = ClockNs(CLOCK_MONOTONIC);
+  std::fprintf(stderr, "ASR_WARM_SESSION start_ns=%" PRIu64 " stream_seq=%" PRIu64 "\n", start, sequence);
+  bool ok = false;
+  bool started = false;
+  bool have_final = false;
+  bool feed_logged = false;
+  std::uint64_t total_samples = 0;
+  const std::uint64_t session_epoch = 1;
+  const std::uint64_t session_generation = 1;
+  {
+    asr::audio::WaveQueue queue(4, kBlockSamples, 4 * kBlockSamples);
+    asr::runtime::InferenceWorker worker(queue, backend, 4);
+    if (IsOk(worker.Start(session_epoch, session_generation, kSampleRate))) {
+      started = true;
+      const std::uint64_t ready_ns = ClockNs(CLOCK_MONOTONIC);
+      std::fprintf(stderr, "ASR_WARM_STREAM_READY t_ns=%" PRIu64 " stream_seq=%" PRIu64 "\n",
+                   ready_ns, sequence);
+      if (!WriteTimed(descriptors->fds[2], &asr::warm_ipc::kReady, 1)) goto done;
+      close(descriptors->fds[2]); descriptors->fds[2] = -1;
+      std::array<unsigned char, kReadBytes + 3> bytes{};
+      std::size_t residual = 0;
+      bool eof = false;
+      bool finish_received = false;
+      while (!eof) {
+        pollfd active[2] = {{descriptors->fds[0], POLLIN, 0}, {control_fd, POLLIN, 0}};
+        int polled;
+        do { polled = poll(active, 2, asr::warm_ipc::kNoProgressTimeoutMs); }
+        while (polled < 0 && errno == EINTR);
+        if (polled <= 0) goto done;
+        if (active[1].revents & (POLLIN | POLLHUP | POLLERR | POLLNVAL)) {
+          char decision = 0;
+          if (!ReceiveDecision(control_fd, &decision)) goto done;
+          if (decision == asr::warm_ipc::kAbort) goto done;
+          if (decision != asr::warm_ipc::kFinish || finish_received) goto done;
+          finish_received = true;
+        }
+        if (active[0].revents & (POLLERR | POLLNVAL)) goto done;
+        if (!(active[0].revents & (POLLIN | POLLHUP))) continue;
+        ssize_t got;
+        do { got = read(descriptors->fds[0], bytes.data() + residual, kReadBytes); }
+        while (got < 0 && errno == EINTR);
+        if (got < 0) goto done;
+        eof = got == 0;
+        const std::size_t available = residual + static_cast<std::size_t>(got);
+        const std::size_t complete = available - available % 4;
+        const std::size_t samples_count = complete / 4;
+        if (samples_count > (std::numeric_limits<std::uint64_t>::max)() - total_samples) goto done;
+        if (samples_count) {
+          if (!feed_logged) {
+            std::fprintf(stderr, "ASR_WARM_FEED stream=%" PRIu64 " t_ns=%" PRIu64
+                                 " samples=%zu\n", sequence,
+                         ClockNs(CLOCK_MONOTONIC), samples_count);
+            feed_logged = true;
+          }
+          std::vector<float> samples(samples_count);
+          for (std::size_t i = 0; i < samples_count; ++i) {
+            const std::uint32_t bits = static_cast<std::uint32_t>(bytes[4 * i]) |
+                (static_cast<std::uint32_t>(bytes[4 * i + 1]) << 8) |
+                (static_cast<std::uint32_t>(bytes[4 * i + 2]) << 16) |
+                (static_cast<std::uint32_t>(bytes[4 * i + 3]) << 24);
+            std::memcpy(&samples[i], &bits, sizeof(float));
+            if (!std::isfinite(samples[i])) goto done;
+          }
+          asr::audio::WaveBlock block;
+          block.epoch = session_epoch;
+          block.first_model_sample_index = total_samples;
+          block.sample_rate_hz = kSampleRate;
+          block.samples = samples;
+          if (!IsOk(queue.TryPushData(block))) goto done;
+          const auto step = worker.Step();
+          total_samples += samples_count;
+          if (!DrainWarmResults(&worker, descriptors->fds[1], start, &have_final) || !IsOk(step)) goto done;
+        }
+        residual = available - complete;
+        for (std::size_t i = 0; i < residual; ++i) bytes[i] = bytes[complete + i];
+        if (eof && residual) goto done;
+      }
+      if (!finish_received) {
+        char decision = 0;
+        if (!ReceiveDecision(control_fd, &decision) || decision != asr::warm_ipc::kFinish) goto done;
+      } else if (!NoQueuedControlPacket(control_fd)) goto done;
+      asr::audio::EndOfInput end;
+      end.epoch = session_epoch;
+      end.total_source_samples = total_samples;
+      end.total_output_samples = total_samples;
+      if (!IsOk(queue.PublishEof(end))) goto done;
+      const auto step = worker.Step();
+      if (!DrainWarmResults(&worker, descriptors->fds[1], start, &have_final) ||
+          !IsOk(step) || !have_final) goto done;
+      ok = true;
+    }
+  }
+done:
+  if (!started) backend.Destroy();
+  for (int i = 0; i < 3; ++i) {
+    if (descriptors->fds[i] >= 0) close(descriptors->fds[i]);
+    descriptors->fds[i] = -1;
+  }
+  const std::uint64_t end = ClockNs(CLOCK_MONOTONIC);
+  std::fprintf(stderr, "ASR_WARM_SESSION end_ns=%" PRIu64 " stream_seq=%" PRIu64 " status=%s\n",
+               end, sequence, ok ? "success" : "failure");
+  SendByte(control_fd, ok ? asr::warm_ipc::kSuccess : asr::warm_ipc::kFailure);
+  return ok;
+}
+
+int RunWarmServer(const char* model, const char* tokens, const char* path) {
+  if (!model || !tokens || !path || !*path) return 2;
+  sockaddr_un address{};
+  socklen_t address_length = 0;
+  if (!asr::warm_ipc::Connect(path, &address, &address_length)) return 2;
+  struct stat existing{};
+  if (lstat(path, &existing) == 0 || errno != ENOENT) {
+    std::fprintf(stderr, "warm socket path already exists or cannot be checked\n");
+    return 1;
+  }
+  std::unique_ptr<asr::runtime::InferenceBackend> backend =
+      asr::runtime::make_sherpa_backend(model, tokens, nullptr);
+  const std::uint64_t preload_start = ClockNs(CLOCK_MONOTONIC);
+  const bool prepared = asr::runtime::prepare_sherpa_backend(backend.get());
+  const std::uint64_t preload_end = ClockNs(CLOCK_MONOTONIC);
+  std::fprintf(stderr, "ASR_WARM_MODEL_LOADED start_ns=%" PRIu64 " end_ns=%" PRIu64
+                       " status=%s\n", preload_start, preload_end,
+               prepared ? "success" : "failure");
+  if (!prepared) {
+    std::fprintf(stderr, "warm recognizer preload failed\n");
+    return 1;
+  }
+  ProfiledBackend profiled(*backend);
+  const int listener = socket(AF_UNIX, SOCK_SEQPACKET | SOCK_CLOEXEC, 0);
+  if (listener < 0) return 1;
+  bool bound = false;
+  int result = 1;
+  mode_t old_mask = umask(0077);
+  if (bind(listener, reinterpret_cast<sockaddr*>(&address), address_length) == 0) {
+    bound = true;
+    if (chmod(path, 0600) == 0 && listen(listener, 4) == 0) {
+      std::fprintf(stderr, "ASR_WARM_READY t_ns=%" PRIu64 " socket=%s\n",
+                   ClockNs(CLOCK_MONOTONIC), path);
+      std::fflush(stderr);
+      signal(SIGPIPE, SIG_IGN);
+      std::uint64_t sequence = 0;
+      result = 0;
+      for (;;) {
+        int client;
+        do { client = accept4(listener, nullptr, nullptr, SOCK_CLOEXEC); }
+        while (client < 0 && errno == EINTR);
+        if (client < 0) { result = 1; break; }
+        WarmDescriptors descriptors;
+        const bool received = WaitFd(client, POLLIN, asr::warm_ipc::kHandshakeTimeoutMs) &&
+                              ReceiveWarmHello(client, &descriptors);
+        if (received && sequence != (std::numeric_limits<std::uint64_t>::max)()) {
+          ++sequence;
+          WarmSession(client, &descriptors, profiled, sequence);
+        } else {
+          descriptors.Close();
+          SendByte(client, asr::warm_ipc::kFailure);
+        }
+        close(client);
+      }
+    }
+  }
+  umask(old_mask);
+  close(listener);
+  if (bound) unlink(path);
+  return result;
+}
+
+#endif
+
 bool Run(const std::string& mode, const std::string& model,
          const std::string& tokens, const std::string& input_path,
          bool from_stdin, std::string* transcript,
          std::uint64_t* decode_calls) {
   const bool stream_output = from_stdin;
   const auto started = std::chrono::steady_clock::now();
+#ifndef _WIN32
+  if (const char* warm_socket = std::getenv("ASR_WARM_SOCKET")) {
+    if (*warm_socket && mode != "CPU_ONLY") {
+      std::cerr << "ASR_WARM_SOCKET is valid only in CPU_ONLY mode\n";
+      return false;
+    }
+  }
+#endif
   InputReader input(from_stdin, input_path);
   if (!input.Open()) {
     std::cerr << (from_stdin ? "stdin: cannot set binary mode\n" : "wave input open failed\n");
@@ -394,6 +730,10 @@ bool Run(const std::string& mode, const std::string& model,
 }  // namespace
 
 int main(int argc, char** argv) {
+#ifndef _WIN32
+  if (argc == 5 && std::strcmp(argv[1], "--warm-server") == 0)
+    return RunWarmServer(argv[2], argv[3], argv[4]);
+#endif
   if (argc != 5) {
     std::cerr << "usage: asr-sherpa-file MODE MODEL TOKENS WAVE.f32le|-\n";
     return 2;

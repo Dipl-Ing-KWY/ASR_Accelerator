@@ -1,0 +1,7 @@
+ctrl_to_ce_r: from=112, to=32768
+axis_operand_to_dsp: from=384, to=192
+dsp_to_contribution: from=192, to=6672
+contribution_to_acc: from=6672, to=16384
+feedback: from=16384, to=16384
+result_mux_select: from=105, to=32
+result_mux_data: from=16384, to=32

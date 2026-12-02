@@ -24,6 +24,18 @@ case "$firmware" in
             "$vectors/asr_projection_full_replay_vectors_generated.h" || {
             echo "vector table is not bound to the supplied P4-006 validation" >&2; exit 2;
         } ;;
+    navigator_t5_projection_full_replay_v1.bin)
+        validation=("$vectors/t5-oracle-ledger.json")
+        validation_sha=$(sha256sum "${validation[0]}" | cut -d' ' -f1)
+        grep -Fq "#define ASR_P4_FULL_REPLAY_VALIDATION_SHA256 \"$validation_sha\"" \
+            "$vectors/asr_projection_full_replay_vectors_generated.h" || {
+            echo "T5 work rows do not match the frozen independent ledger" >&2; exit 2;
+        }
+        firmware_sha=$(sha256sum "$vectors/$firmware" | cut -d' ' -f1)
+        grep -Fq "#define ASR_P4_FULL_REPLAY_FW_SHA256 \"$firmware_sha\"" \
+            "$vectors/asr_projection_full_replay_vectors_generated.h" || {
+            echo "T5 firmware differs from the generated rows" >&2; exit 2;
+        } ;;
     *) echo "unexpected generated firmware name: $firmware" >&2; exit 2 ;;
 esac
 for file in "$src/Makefile" "$src/drivers/dma/xilinx/xilinx_dma.c" \
