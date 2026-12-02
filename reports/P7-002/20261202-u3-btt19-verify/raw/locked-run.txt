@@ -1,0 +1,15 @@
+# Locked verification run
+RTL_COMMIT=bc0781fcc4b88be0cf6dd9130405a4891effdce2
+GENERATOR_COMMIT=9d73a45d8cc7e27bb6d6d2d81e6c63b9a71d1a3e
+PROFILE=build/u3-btt19/profile-r3
+TB=pl/tb/integration/tb_u3_btt19_group.sv
+TB_SHA256=2BF6E9247B82085ACD23A3ED6CBE1D17EE7AA59BDB2AEAF47F484424A1283011
+COMMANDS:
+  xvlog -sv -work work -f filelist.f
+  xelab tb_u3_btt19_group -s u3_btt19_group -timescale 1ns/1ps
+  xsim --% u3_btt19_group --runall --testplusarg "packet=packet.hex" --testplusarg "gold=golden.hex"
+EXIT_CODES:
+  xvlog=0
+  xelab=0
+  xsim=0
+

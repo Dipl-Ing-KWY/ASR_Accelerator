@@ -1,0 +1,614 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Wed Dec  2 00:24:47 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -report_unconstrained -file D:/Github_Project/ASR_Accelerator-int8-btt19-20261202/build/u3-btt19-ooc-r1/timing.rpt
+| Design       : navigator_u3_btt19_group_trial
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (181)
+6. checking no_output_delay (115)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (181)
+--------------------------------
+ There are 181 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (115)
+---------------------------------
+ There are 115 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.588        0.000                      0                28552        0.179        0.000                      0                28552        3.870        0.000                       0                  8104  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock        Waveform(ns)       Period(ns)      Frequency(MHz)
+-----        ------------       ----------      --------------
+clk_compute  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_compute         0.588        0.000                      0                28552        0.179        0.000                      0                28552        3.870        0.000                       0                  8104  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                                    
+(none)        clk_compute                 
+(none)                      clk_compute   
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_compute
+  To Clock:  clk_compute
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.588ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.179ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.870ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.588ns  (required time - arrival time)
+  Source:                 control/frontend/awaddr_q_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]/CEB1
+                            (rising edge-triggered cell DSP48E1 clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_compute
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_compute rise@10.000ns - clk_compute rise@0.000ns)
+  Data Path Delay:        8.921ns  (logic 1.610ns (18.047%)  route 7.311ns (81.953%))
+  Logic Levels:           10  (LUT4=1 LUT6=9)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 10.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_compute rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.787     0.787    control/frontend/clk_compute
+                         FDRE                                         r  control/frontend/awaddr_q_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 f  control/frontend/awaddr_q_reg[26]/Q
+                         net (fo=3, unplaced)         0.797     2.017    control/frontend/wr_addr[26]
+                         LUT6 (Prop_lut6_I0_O)        0.232     2.249 f  control/frontend/s_axis_tready_INST_0_i_17/O
+                         net (fo=2, unplaced)         0.949     3.198    control/frontend/s_axis_tready_INST_0_i_17_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.105     3.303 f  control/frontend/s_axis_tready_INST_0_i_8/O
+                         net (fo=6, unplaced)         0.614     3.917    control/frontend/s_axis_tready_INST_0_i_8_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.105     4.022 r  control/frontend/s_axis_tready_INST_0_i_1/O
+                         net (fo=73, unplaced)        0.439     4.461    group_trial/work_leaf/parallel_feed.feed/reader/matrix_array.rows[11].cols[10].acc_reg[11][10]
+                         LUT4 (Prop_lut4_I0_O)        0.105     4.566 r  group_trial/work_leaf/parallel_feed.feed/reader/m7_in_fire_i_2/O
+                         net (fo=11, unplaced)        0.628     5.194    group_trial/work_leaf/parallel_feed.feed/reader/state_q_reg[2]_0
+                         LUT6 (Prop_lut6_I3_O)        0.105     5.299 f  group_trial/work_leaf/parallel_feed.feed/reader/compute_state[1]_i_8/O
+                         net (fo=2, unplaced)         0.593     5.892    group_trial/work_leaf/parallel_feed.feed/reader/s_axis_tvalid_0
+                         LUT6 (Prop_lut6_I1_O)        0.105     5.997 f  group_trial/work_leaf/parallel_feed.feed/reader/compute_state[1]_i_5/O
+                         net (fo=4, unplaced)         0.352     6.349    group_trial/work_leaf/parallel_feed.feed/reader/fault_reg_0
+                         LUT6 (Prop_lut6_I5_O)        0.105     6.454 r  group_trial/work_leaf/parallel_feed.feed/reader/stopping_i_2/O
+                         net (fo=17, unplaced)        0.403     6.857    group_trial/work_leaf/parallel_feed.feed/stop_event
+                         LUT6 (Prop_lut6_I0_O)        0.105     6.962 r  group_trial/work_leaf/parallel_feed.feed/last_mac_index_q[6]_i_4/O
+                         net (fo=7, unplaced)         0.382     7.344    group_trial/work_leaf/parallel_feed.feed/compute_state_reg[2]_0
+                         LUT6 (Prop_lut6_I1_O)        0.105     7.449 f  group_trial/work_leaf/parallel_feed.feed/matrix_array.rows[12].cols[0].systolic_links.a_link[12][0][8]_i_6/O
+                         net (fo=42, unplaced)        0.425     7.874    group_trial/work_leaf/parallel_feed.feed/reader/fault_reg_10
+                         LUT6 (Prop_lut6_I4_O)        0.105     7.979 r  group_trial/work_leaf/parallel_feed.feed/reader/matrix_array.rows[12].cols[0].systolic_links.a_link[12][0][8]_i_1/O
+                         net (fo=4310, unplaced)      1.729     9.708    group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[11].cols[10].acc_reg[11][10]_0
+                         DSP48E1                                      r  group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]/CEB1
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_compute rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.748    10.748    group_trial/work_leaf/compute/standard_weights.array_inst/clk_compute
+                         DSP48E1                                      r  group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]/CLK
+                         clock pessimism              0.000    10.748    
+                         clock uncertainty           -0.035    10.712    
+                         DSP48E1 (Setup_dsp48e1_CLK_CEB1)
+                                                     -0.416    10.296    group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]
+  -------------------------------------------------------------------
+                         required time                         10.296    
+                         arrival time                          -9.708    
+  -------------------------------------------------------------------
+                         slack                                  0.588    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.179ns  (arrival time - required time)
+  Source:                 group_trial/work_leaf/parallel_feed.feed/reader/pending_q_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            group_trial/work_leaf/parallel_feed.feed/reader/fifo_q_reg_0_1_0_5/RAMC/I
+                            (rising edge-triggered cell RAMD32 clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_compute
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_compute rise@0.000ns - clk_compute rise@0.000ns)
+  Data Path Delay:        0.291ns  (logic 0.164ns (56.367%)  route 0.127ns (43.633%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.021ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.411ns
+    Source Clock Delay      (SCD):    0.390ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_compute rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.390     0.390    group_trial/work_leaf/parallel_feed.feed/reader/clk_compute
+                         FDRE                                         r  group_trial/work_leaf/parallel_feed.feed/reader/pending_q_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.164     0.554 r  group_trial/work_leaf/parallel_feed.feed/reader/pending_q_reg[4]/Q
+                         net (fo=1, unplaced)         0.127     0.681    group_trial/work_leaf/parallel_feed.feed/reader/fifo_q_reg_0_1_0_5/DIC0
+                         RAMD32                                       r  group_trial/work_leaf/parallel_feed.feed/reader/fifo_q_reg_0_1_0_5/RAMC/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_compute rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.411     0.411    group_trial/work_leaf/parallel_feed.feed/reader/fifo_q_reg_0_1_0_5/WCLK
+                         RAMD32                                       r  group_trial/work_leaf/parallel_feed.feed/reader/fifo_q_reg_0_1_0_5/RAMC/CLK
+                         clock pessimism              0.000     0.411    
+                         RAMD32 (Hold_ramd32_CLK_I)
+                                                      0.091     0.502    group_trial/work_leaf/parallel_feed.feed/reader/fifo_q_reg_0_1_0_5/RAMC
+  -------------------------------------------------------------------
+                         required time                         -0.502    
+                         arrival time                           0.681    
+  -------------------------------------------------------------------
+                         slack                                  0.179    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_compute
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { clk_compute }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     DSP48E1/CLK  n/a            3.272         10.000      6.728                group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]/CLK
+Low Pulse Width   Slow    RAMD32/CLK   n/a            1.130         5.000       3.870                group_trial/work_leaf/parallel_feed.feed/reader/fifo_a_reg_0_1_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK   n/a            1.130         5.000       3.870                group_trial/work_leaf/parallel_feed.feed/reader/fifo_a_reg_0_1_0_5/RAMA/CLK
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay             4 Endpoints
+Min Delay             4 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rst_compute
+                            (input port)
+  Destination:            s_axis_tready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.816ns  (logic 0.525ns (13.758%)  route 3.291ns (86.242%))
+  Logic Levels:           5  (LUT4=1 LUT6=4)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  rst_compute (IN)
+                         net (fo=4995, unset)         0.787     0.787    control/frontend/rst_compute
+                         LUT4 (Prop_lut4_I1_O)        0.105     0.892 f  control/frontend/active_tag[31]_i_6/O
+                         net (fo=8, unplaced)         0.566     1.458    control/frontend/active_tag[31]_i_6_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.105     1.563 f  control/frontend/s_axis_tready_INST_0_i_10/O
+                         net (fo=1, unplaced)         0.347     1.910    control/frontend/s_axis_tready_INST_0_i_10_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.105     2.015 r  control/frontend/s_axis_tready_INST_0_i_1/O
+                         net (fo=73, unplaced)        0.439     2.454    group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/s_axis_tready_2
+                         LUT6 (Prop_lut6_I4_O)        0.105     2.559 r  group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/s_axis_tready_INST_0_i_4/O
+                         net (fo=3, unplaced)         0.365     2.924    group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/leaf_in_ready
+                         LUT6 (Prop_lut6_I4_O)        0.105     3.029 r  group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/s_axis_tready_INST_0/O
+                         net (fo=2, unset)            0.787     3.816    s_axis_tready
+                                                                      r  s_axis_tready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rst_compute
+                            (input port)
+  Destination:            s_axi_arready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.826ns  (logic 0.045ns (5.451%)  route 0.781ns (94.549%))
+  Logic Levels:           1  (LUT2=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  rst_compute (IN)
+                         net (fo=4995, unset)         0.390     0.390    control/frontend/rst_compute
+                         LUT2 (Prop_lut2_I0_O)        0.045     0.435 r  control/frontend/s_axi_arready_INST_0/O
+                         net (fo=0)                   0.390     0.826    s_axi_arready
+                                                                      r  s_axi_arready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_compute
+  To Clock:  
+
+Max Delay           115 Endpoints
+Min Delay           115 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 control/frontend/awaddr_q_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            s_axis_tready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.036ns  (logic 1.085ns (21.545%)  route 3.951ns (78.455%))
+  Logic Levels:           5  (LUT6=5)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_compute rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.787     0.787    control/frontend/clk_compute
+                         FDRE                                         r  control/frontend/awaddr_q_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 f  control/frontend/awaddr_q_reg[26]/Q
+                         net (fo=3, unplaced)         0.797     2.017    control/frontend/wr_addr[26]
+                         LUT6 (Prop_lut6_I0_O)        0.232     2.249 f  control/frontend/s_axis_tready_INST_0_i_17/O
+                         net (fo=2, unplaced)         0.949     3.198    control/frontend/s_axis_tready_INST_0_i_17_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.105     3.303 f  control/frontend/s_axis_tready_INST_0_i_8/O
+                         net (fo=6, unplaced)         0.614     3.917    control/frontend/s_axis_tready_INST_0_i_8_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.105     4.022 r  control/frontend/s_axis_tready_INST_0_i_1/O
+                         net (fo=73, unplaced)        0.439     4.461    group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/s_axis_tready_2
+                         LUT6 (Prop_lut6_I4_O)        0.105     4.566 r  group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/s_axis_tready_INST_0_i_4/O
+                         net (fo=3, unplaced)         0.365     4.931    group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/leaf_in_ready
+                         LUT6 (Prop_lut6_I4_O)        0.105     5.036 r  group_trial/work_leaf/parallel_feed.feed/t5_panel_storage.panel_ram/s_axis_tready_INST_0/O
+                         net (fo=2, unset)            0.787     5.823    s_axis_tready
+                                                                      r  s_axis_tready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 group_trial/work_leaf/packer/m_axis_tkeep_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            m_axis_tkeep[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.554ns  (logic 0.164ns (29.588%)  route 0.390ns (70.412%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_compute rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.390     0.390    group_trial/work_leaf/packer/clk_compute
+                         FDRE                                         r  group_trial/work_leaf/packer/m_axis_tkeep_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.164     0.554 r  group_trial/work_leaf/packer/m_axis_tkeep_reg[3]/Q
+                         net (fo=5, unset)            0.390     0.945    m_axis_tkeep[3]
+                                                                      r  m_axis_tkeep[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_compute
+
+Max Delay         17522 Endpoints
+Min Delay         17522 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rst_compute
+                            (input port)
+  Destination:            group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]/CEA2
+                            (rising edge-triggered cell DSP48E1 clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        7.701ns  (logic 1.050ns (13.635%)  route 6.651ns (86.365%))
+  Logic Levels:           10  (LUT4=2 LUT6=8)
+  Clock Path Skew:        0.748ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  rst_compute (IN)
+                         net (fo=4995, unset)         0.787     0.787    control/frontend/rst_compute
+                         LUT4 (Prop_lut4_I1_O)        0.105     0.892 f  control/frontend/active_tag[31]_i_6/O
+                         net (fo=8, unplaced)         0.566     1.458    control/frontend/active_tag[31]_i_6_n_0
+                         LUT6 (Prop_lut6_I2_O)        0.105     1.563 f  control/frontend/s_axis_tready_INST_0_i_10/O
+                         net (fo=1, unplaced)         0.347     1.910    control/frontend/s_axis_tready_INST_0_i_10_n_0
+                         LUT6 (Prop_lut6_I4_O)        0.105     2.015 r  control/frontend/s_axis_tready_INST_0_i_1/O
+                         net (fo=73, unplaced)        0.439     2.454    group_trial/work_leaf/parallel_feed.feed/reader/matrix_array.rows[11].cols[10].acc_reg[11][10]
+                         LUT4 (Prop_lut4_I0_O)        0.105     2.559 r  group_trial/work_leaf/parallel_feed.feed/reader/m7_in_fire_i_2/O
+                         net (fo=11, unplaced)        0.628     3.187    group_trial/work_leaf/parallel_feed.feed/reader/state_q_reg[2]_0
+                         LUT6 (Prop_lut6_I3_O)        0.105     3.292 f  group_trial/work_leaf/parallel_feed.feed/reader/compute_state[1]_i_8/O
+                         net (fo=2, unplaced)         0.593     3.885    group_trial/work_leaf/parallel_feed.feed/reader/s_axis_tvalid_0
+                         LUT6 (Prop_lut6_I1_O)        0.105     3.990 f  group_trial/work_leaf/parallel_feed.feed/reader/compute_state[1]_i_5/O
+                         net (fo=4, unplaced)         0.352     4.342    group_trial/work_leaf/parallel_feed.feed/reader/fault_reg_0
+                         LUT6 (Prop_lut6_I5_O)        0.105     4.447 r  group_trial/work_leaf/parallel_feed.feed/reader/stopping_i_2/O
+                         net (fo=17, unplaced)        0.403     4.850    group_trial/work_leaf/parallel_feed.feed/stop_event
+                         LUT6 (Prop_lut6_I0_O)        0.105     4.955 r  group_trial/work_leaf/parallel_feed.feed/last_mac_index_q[6]_i_4/O
+                         net (fo=7, unplaced)         0.382     5.337    group_trial/work_leaf/parallel_feed.feed/compute_state_reg[2]_0
+                         LUT6 (Prop_lut6_I1_O)        0.105     5.442 f  group_trial/work_leaf/parallel_feed.feed/matrix_array.rows[12].cols[0].systolic_links.a_link[12][0][8]_i_6/O
+                         net (fo=42, unplaced)        0.425     5.867    group_trial/work_leaf/parallel_feed.feed/reader/fault_reg_10
+                         LUT6 (Prop_lut6_I4_O)        0.105     5.972 r  group_trial/work_leaf/parallel_feed.feed/reader/matrix_array.rows[12].cols[0].systolic_links.a_link[12][0][8]_i_1/O
+                         net (fo=4310, unplaced)      1.729     7.701    group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[11].cols[10].acc_reg[11][10]_0
+                         DSP48E1                                      r  group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]/CEA2
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_compute rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.748     0.748    group_trial/work_leaf/compute/standard_weights.array_inst/clk_compute
+                         DSP48E1                                      r  group_trial/work_leaf/compute/standard_weights.array_inst/matrix_array.rows[0].cols[10].acc_reg[0][10]/CLK
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 rst_compute
+                            (input port)
+  Destination:            control/counters/cycles_snapshot_q_reg[32]/R
+                            (rising edge-triggered cell FDRE clocked by clk_compute  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.390ns  (logic 0.000ns (0.000%)  route 0.390ns (100.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.411ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.411ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  rst_compute (IN)
+                         net (fo=4995, unset)         0.390     0.390    control/counters/rst_compute
+                         FDRE                                         r  control/counters/cycles_snapshot_q_reg[32]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_compute rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=8103, unset)         0.411     0.411    control/counters/clk_compute
+                         FDRE                                         r  control/counters/cycles_snapshot_q_reg[32]/C
+
+
+
+
+
