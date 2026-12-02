@@ -1,7 +1,7 @@
 # ASR Accelerator v0.5 — INT8 系统级集成与性能突破
 
 **日期：** 2026-12-02（Europe/Berlin）  
-**状态：** ACTIVE / 任务待领取；本文为当前 P4/P7 加速优化唯一排程入口，替代旧 U0～U8 的重复领取。  
+**状态：** ACTIVE / FAST_DEV（快速开发验证）；本文为当前 P4/P7 加速优化唯一排程入口。按用户 2026-12-02 决定，各任务只要求核心功能和性能的最小证据；全面验证集中到后续用户单独安排的 QUALIFICATION 阶段。  
 **实现基线：** `develop` 在 `67d6fb43106c9834177ffddaca436fcc656913f2`（[PR #21](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/pull/21)）。  
 **项目里程碑：** v0.5 是项目阶段名，不是主计划文档修订号或 Git release tag。本文不重新命名历史阶段、不宣告版本已交付。
 
@@ -54,25 +54,41 @@ PR #21 已合并 13 个远端及 5 个本地开发分支，保留 opt-in 候选�
 
 | ID | 优先级 | 依赖 | 主要负责人/写域 | 退出证据 |
 |---|---|---|---|---|
-| V05-01 | P0 | 无 | 集成/P3-001/P7-001；部署、clock、测试工具 | 合并后可重现 T5 与三路基线；#20 按关闭判据；全模型 profile 初版 |
-| V05-02 | P0 | 01 冻结合同/基线 | M5/M6/M7、M3、P4-005/P7-002；单集成 owner | BTT19 四组整机 route、48 work、物理 IRQ 各4、全 job 原子发布及实板负例 |
+| V05-01 | P0 | 无 | 集成/P3-001/P7-001；部署、clock、测试工具 | 可重现 T5 核心路径、实际 100 MHz 及三路代表性基线；全模型 profile 初版；#20 全部关闭条件留待专项 |
+| V05-02 | P0 | 01 冻结合同/基线 | M5/M6/M7、M3、P4-005/P7-002；单集成 owner | BTT19 四组 Golden、整机可用及物理 IRQ 各4、核心发布/停机检查、简短 A/B |
 | V05-03 | P0 | 01；02 接口冻结，最终验收依赖02 | M3/M4 pack、M5 staging/HAL | Group 热路径降低；精确槽、静态池和安全验证，不回退 |
-| V05-06a | P0 | 01 | P3-001/P7-001；独立带宽测试 | HP0 真实方向/并发矩阵，周期与字节闭合 |
+| V05-06a | P0 | 01 | P3-001/P7-001；独立带宽测试 | HP0 代表性 MM2S/S2MM 与必要双向/并发测量、有效 bytes/s |
 | V05-04 | P1 | 02 稳定合同，06a 提供带宽 | M3/M7/P4-003 | A/B 双复用完整候选；独立 byte/INT32、route/板测及收益取舍 |
 | V05-05 | P1 | 02；04 候选可测 | M7/M8/P4-001/P4-003 | U5/U6 单因素与组合 A/B；择优保留 |
 | V05-06b | P2/CONDITIONAL | 04/05、06a | P3/P4/P7 集成 | 带宽扩展有实测收益或有证据 DEFERRED |
 | V05-07 | P1 | 01 profile 可并行；启用依赖02/03 局部净收益 | M3/M4/M5/P7 | 有收益的静态白名单及独立新节点数值/系统配对 |
-| V05-08 | P0 发布门 | 已选候选；所有影响的门 | 独立验证/P7-003/集成 | 多语料净加速、G0～G5 影响项、PPA、实麦、恢复；未通过不得 release |
+| V05-08 | P0 开发阶段出口 | 已选候选；核心集成证据 | 独立验证/P7-003/集成 | 最佳组合代表性 ASR smoke + 性能筛选、部署/PPA 检查、集中验证 backlog；不等于发布门 |
 
 全部 V05 任务初始 NOT_STARTED；旧 U 项分范围继承证据，不重置为未开发。V05-06b 可明确 NOT_NEEDED，V05-04/05 可记录 FAIL/DEFERRED 并保留更优候选，不为了完成表格而把无收益实验纳入生产。V05-07 分析可以先做，实际扩展仅在基础完整路径安全且具备净收益后启用。
 
+### 3.1 当前验证模式：FAST_DEV（所有 V05 任务适用）
+
+用户要求加速开发，当前阶段追求可工作的功能和实际优化收益，不追求产品级 coverage。此节及各任务精简验收覆盖主计划 §15.3 和 TEST_PLAN 的日常执行范围；规格中的数值、协议、所有权、DMA 停写后回收、边界/超时和原子发布等设计硬约束不变。完整 Test ID、历史证据、G0～G5、质量与发布门保留，仅调整何时执行。
+
+**每个任务的默认最小测试包（通常 1～3 个复用用例，不以数量作硬上限）：**
+
+1. CORE_FUNCTIONAL：使用一个真实代表性输入或一组已有固定向量跑通修改后的关键路径；INT32 与独立 Golden 精确对照，检查与变更有关的关键状态/字节/握手。不重复建设 oracle，不重跑所有历史用例；如变更涉及两个不同 shape 或完整 job 的两组，主用例必须涵盖真实工作量和全部输出，不用单 tile 代替整 job。
+2. CRITICAL_GUARD：仅当修改直接触及 DMA/内存所有权、发布、复位、CDC、协议或缓存生命周期时，选择一个最能证明新边界的定向检查（必要时少量补充）。例如末组失败不发布且停写后回收；若发现真实越界、错误输出、无法停写或恢复不安全，立即阻止该路径上板/继续启用，保持 CPU/T5 安全回退。不是要求每项都测试异常矩阵。未经验证的故障场景不主动在真实板上注入。
+3. PERF_SCREEN：用固定代表性 workload 做旧/新同边界 A/B，功能一致后测关键指标（如 cycles、bytes、IRQ、pack/verify、完整调用或系统 wall），沿用旧有效基线与脚本。确定性 RTL cycle/byte 比较通常一次即可；真实板端性能默认同一 19.114667 s 录音或同一真实算子输入，预热后两轮反序配对 A→B/B→A，保存各轮原始值，主结果 trace-off；仅当方向不一致/收益接近波动时增加少量重复或标 INCONCLUSIVE，不追求 p95/p99、显著性或全套报告。无合理性能指标的纯功能任务记 N/A，缺板则相关实测 NOT_RUN/BLOCKED，不伪造收益。
+
+最小相关构建：PS 改动编译受影响目标（涉及 ARM32/ABI 则实际 ARM32 build）；RTL 改动复用相关 TB 跑定向仿真，OOC 仅在需要判断资源/可行性时做；无需每次小改动都运行综合、实现或上板。准备加载新 bitstream 时，必须有对应的整机实现、基本 DRC/时序/资源和部署身份检查（不能用未验证时序的 bitstream 实测性能）；不变的硬件复用同身份已验证包。独立验证者可复核已有 Golden、简短结果和原始日志，不必重复整个测试套件。只在新增失败、接口风险或性能差异无法判断时扩大测试。
+
+**开发状态与正式门分离：** V05 任务可记 DEV_DONE（核心功能及适用性能筛选完成，记录目标达成/未达），或 DEV_DEFERRED（候选被拒绝/暂缓，有原因及证据）。DEV_DONE 可释放下一任务依赖，但不等于任一完整 Test ID、G0～G5、Issue 或发布门 PASS。必需的真实集成/性能证据缺失则相应子项 BLOCKED，其他工作继续；严禁把 RTL 估算写作 BOARD/PERF PASS。对无收益候选保留开关关闭，不反复优化只为达成全部局部预算。
+
+**后续集中验证（QUALIFICATION_BACKLOG，默认不领取，等待用户另行安排）：** 将每次未跑的需求/Test ID、相关模块/源码、场景和已知风险登记在任务简报的 deferred_tests；统一汇总到 V05-08 的 qualification_backlog.md。后续对冻结的最佳集成快照执行：随机/边界组合、完整协议/AXI/CDC/复位、首中末故障与迟到事件、DMA 超时/取消/同 fd/重启/泄漏、真实 MIC/HP0+HP1 并发与长时稳定、全语料 CER/logits/state、双线程矩阵、多轮正式 BENCH、跨模块全回归与覆盖率。未执行状态 NOT_RUN，不关闭未满足判据的 Issue、不签 release、不将实验包改为 deployable=true。集中阶段由用户启动，不自动追加到本轮任务。
+
 ## 4. V05-01：合并后基线、实际 FCLK0 与全模型 profile
 
-- 固定 develop 的源 SHA 和本文 blob，核对 PR #21 合并后 T1～T5、U1～U6 opt-in 参数实际取值、BD 生成入口、M5 ioctl dispatch、HAL profile、M3 生成常量和相关测试清单；确认 `CONTINUOUS_K` 默认关闭及 W4 历史功能未被生产启用。逐项写入候选启用矩阵，原板包证据只在身份匹配时复用。主机/ARM32 构建、现行 cloud checks、受影响 RTL 和冻结 Golden 回归；合并修改影响过的路径必须复跑。
-- 解决 #20：发布镜像/overlay/启动和恢复生命周期明确由 Linux 时钟框架配置 100 MHz；DMA/provider 绑定后读实际父钟、分频及速率，核验 100 MHz 名义值及实现约束，允许已核实的整数舍入 99,999,999 Hz，拒绝 50 MHz/未知/不匹配。测试冷启动、重载、错误时钟拒绝、恢复与重启；不能只打印目标 XDC 时钟。恢复原已签核安全状态；#10 overlay 警告单独核对。
+- 固定 develop 的源 SHA 和本文 blob，核对 PR #21 合并后 T1～T5、U1～U6 opt-in 参数实际取值、BD 生成入口、M5 ioctl dispatch、HAL profile、M3 生成常量和相关测试清单；确认 `CONTINUOUS_K` 默认关闭及 W4 历史功能未被生产启用。逐项写入候选启用矩阵，原板包证据只在身份匹配时复用。复用现有 cloud checks 与 Golden，仅编译/运行合并后受影响的核心路径；无关大回归留待集中验证。
+- 解决 #20：发布镜像/overlay/启动和恢复生命周期明确由 Linux 时钟框架配置 100 MHz；DMA/provider 绑定后读实际父钟、分频及速率，核验 100 MHz 名义值及实现约束，允许已核实的整数舍入 99,999,999 Hz，拒绝 50 MHz/未知/不匹配。当前只做实际加载后回读、错误时钟拒绝的定向检查和一次正常退出/恢复；冷启动、反复重载/重启、#10 overlay 专项进入 backlog。不能只打印目标 XDC 时钟。#20 未满足完整关闭判据则保留 open。
 - 原图 CPU_ONLY、同改图 CPU_CUSTOM、T5 HYBRID 使用同音频/线程/频率/优化图与 warm-up，分别记录冷启动、稳态以及各节点/完整 Custom Op。trace 开关不能改变 ORT thread 配置（已有失败记录）；核验实际配置、线程池/affinity、CPU governor/频率、温度和后台负载。CPU_CUSTOM 区分量化 A/Za→INT32 小图和包含量化/反量化/重排的完整调用；内外 session 线程池独立列出，避免误归因。
 - Profile 全模型：节点名/op/shape/调用次数、核耗时/完整图 wall/线程重叠、激活/权重/输出字节、尾 tile 和潜在融合。以固定输入、ORT 优化图/映射和非重叠时间账本建立原图临界路径占比；若 profiler 无法可靠取得归因，标区间/TBD 并用受控消融估计。提交候选排序及 Amdahl 预算，说明当前双投影和全整数 GEMM 上限、是否必须迁移其他 CPU 热点。
-- 出口：合并后 baseline_manifest、配置开关矩阵、回归记录、CPU profile/候选账本、trace-off 配对和 clock 原始寄存器/日志。无板时只完成 HOST/RTL 等，板门 BLOCKED，禁止宣称 #20 关闭或 E2E PASS。
+- 出口：合并后 baseline_manifest、配置开关矩阵、回归记录、CPU profile/候选账本、trace-off 配对和 clock 原始寄存器/日志。无板时只完成 HOST/RTL 等，板门 BLOCKED，禁止宣称 #20 关闭或 E2E PASS；真实时钟不匹配不得启用该 PL 路径。
 
 ## 5. V05-02：BTT19 固定组生产候选（首要实现）
 
@@ -80,18 +96,18 @@ PR #21 已合并 13 个远端及 5 个本地开发分支，保留 opt-in 候选�
 
 1. 生成同源 BTT19 profile/manifest、四组 selector、M6 ROM、M5/HAL 和独立 oracle；OUT 每个 panel TX 505,952 B，FFN3 133,216 B，各 RX 12,288 B；每个投影两组/24 work、每 Decode 四组/48 work。BTT19 max 524,287 B，核验 IP/DT/provider/BTT 实际参数、无 DRE 对齐、组实际长、guard、CMA 配额和组尾 TLAST；禁用不匹配旧 ABI。UAPI 固定大小及 ARM32 offset 静态断言。
 2. 正式组路径：M5 受控输入快照/复用 buffer → S2MM arm → M6 START → MM2S issue → 三方完成、实际长度、tag/generation 与 ACK → 私有 job 聚合；M6 局部退休推进 12 work，只有组末外部 TLAST/DONE。每投影两组全部成功才发布整结果；组内 FILL/HIT 有明确身份，组失败 invalidate 缓存及未发布结果。保持 T5 兼容和原输出顺序。
-3. 独立正负例：全部 48 work/12,288 INT32 对照 INT64；非法 selector/版本/长度/偏移/TKEEP/TLAST/尾拍额外数据；首/中/末 work fault、第二组失败、任意边沿 cancel、重复/迟到/前代事件、输出背压、复位及同 fd 重试；不得部分发布。实际 DMA 停写/回调和 IRQ 排空证明、缓存和 buffer 隔离，恢复失败进入 OFFLINE/quarantine。只有确证静止才回收。
-4. 实施整机 100 MHz route（而非 OOC），编译实际 ARM32 driver/HAL、生成绑定的 bitstream/DT/profile、独立板测四组和故障。核对 30 Decode 下每路成功物理 IRQ 120 次（48→4/Decode，12×下降），实际 START、doorbell、内 work、TX/RX 和中断均由独立原始计数重算。不要用 ioctl 数或逻辑 BD 数代替物理 IRQ。
-5. 同边界比较 T5 与 BTT19 的组热路径、单投影完整调用/原图系统结果，验证不因超长 DMA buffer、复制或排队回退。输出候选仍 deployable=false，直到 V05-08。
+3. 精简功能测试：复用四组 XSim/板测真实固定向量，核对全部 48 work/12,288 INT32、组尾 TLAST、实际长度、tag/generation 和整 job 输出。新增发布/停写边界用一个受控末组失败或取消用例验证无部分发布、无提前回收（优先 mock/RTL；真实板异常注入仅在具备安全停机能力且为当前集成所必需时做）。实际正常退出须完成 DMA 静止/回调同步与 IRQ 清理。全面非法字段、首中末故障、所有取消时序、迟到/重复事件、背压与同 fd 恢复矩阵进入 backlog；设计合同与 OFFLINE/quarantine 规则不变。
+4. 实施整机 100 MHz route（而非 OOC），编译实际 ARM32 driver/HAL、生成绑定的 bitstream/DT/profile、板测四组正向功能及一次正常停机，按 §3.1 做关键保护检查。核对 30 Decode 下每路成功物理 IRQ 120 次（48→4/Decode，12×下降），实际 START、doorbell、内 work、TX/RX 和中断均由独立原始计数重算。不要用 ioctl 数或逻辑 BD 数代替物理 IRQ。
+5. 同边界比较 T5 与 BTT19 的组热路径、单投影完整调用/原图系统结果，验证不因超长 DMA buffer、复制或排队回退。输出候选仍 deployable=false，V05-08 也不签 release；待后续集中验证。
 
 ## 6. V05-03：Group-aware PS 热路径
 
 在 V05-02 协议冻结后，由单 M5 owner 整合 U1 精确槽；另一 owner 可独立改 M3/M4 pack（`ps/ort_custom_op/fixed_projection_op.cc`），不并行写公共 UAPI/HAL。对当前 T5 与 BTT19 分别记录实际分项，先定位再改变。
 
 - 复用已验证 U2 权重身份与持久 slot；模型初始化冻结节点/shape/hash/布局/scale，静态权重模板只初始化一次，仅更新动态 A/Za 与必要元数据。比较精确容量、模板复用、常驻 cacheable CPU buffer、受控 coherent staging；记录 copy 数、字节和实际缓存属性、读写性能、冷启动/RSS/PSS/CMA。避免 U1 direct scan 的历史回退；DDR 预打包不等于 PL cache，不能把 CPU copy 减少算作 AXIS 流量下降。
-- 保留必要 payload/guard/实际长度校验、输入快照、隔离、错误恢复。只有明确诊断/性能模式合同并证明替代措施满足全部安全要求后，才可移除冗余重读。不得直接信任用户虚拟地址或把 CPU cacheable 内存未经 DMA mapping/sync 交 PL。持久 buffer handle、映射、引用计数、所有权、barrier、取消/迟到、DMA 完成后归还全部验证。
+- 保留必要 payload/guard/实际长度校验、输入快照、隔离、错误恢复。只有明确诊断/性能模式合同并证明替代措施满足全部安全要求后，才可移除冗余重读。不得直接信任用户虚拟地址或把 CPU cacheable 内存未经 DMA mapping/sync 交 PL。持久 buffer handle、映射、引用计数、所有权、barrier、取消/迟到、DMA 完成后归还均为设计约束；当前定向检查实际被修改的核心生命周期，异常组合后移。
 - 对完整 OUT+FFN3 每 Decode（不含冷启动，边界同旧计数）校验目标≤1.55 ms，pack≤2.10 ms，完整 Custom Op 第一预算≤10 ms，最终低于同边界 CPU；历史 50 MHz 旧数字仅供定位，不作新条件的百分比验收分母。分别报告已达到/未达到，不删安全功能凑数字。若某目标不可行，记录保留必要检查的实际成本与替代方案；采用配置依据为完整路径净收益。
-- 验收：独立 bytes/INT64、交替输入及同形异节点、取消失败、同 fd 重试、错长度/guard 注入、低内存/分配失败、缓存同步和泄漏；ARM32 真实模型 trace-off/trace-on 配对，实测 PS 热路径、内存余量及完整 job 发布。
+- 精简验收：用真实 OUT/FFN3 或直接受影响的 shape，复用独立 bytes/INT64；一次不同动态 A/Za 的 buffer 复用（必要时同形异节点），核对完整 job 结果、当前关键所有权/guard 检查和真实 ARM32 pack/verify/full-op A/B。错长度/guard 组合、低内存、全部取消/迟到、反复分配与泄漏进入 backlog。
 
 ## 7. V05-04：A/B 双复用及资源控制
 
@@ -99,47 +115,47 @@ PR #21 已合并 13 个远端及 5 个本地开发分支，保留 opt-in 候选�
 
 - 冻结 U4 新表、组包语法、A/B key（节点/shape/权重/输入 generation/M/N/K/Za）、bank credit、读写口、退休/invalidate、N-major→原行优先重排及故障边界。原 BTT19 M-panel 合同不能直接套用 N-major。若需跨组保留 A、分割 B 或改变 group count，版本化身份和原子 job 语义，重新核对每组 BTT19 max、容量、偏移、跨组 cache lifetime；禁止缓存跨 job 未授权复用。四组 IRQ 是旧布局目标，新布局尽力保持≤4；若容量/复用需要更多组，先独立预算总成本、评审并记录例外，不以破坏正确性换数字。
 - 单 B bank 先跑功能；结合 V05-06a 及 bank 深度/端口/BRAM 分配/route，比较双 B bank 或 K-slice ping-pong。K 外循环必须明示部分和数量/容量/读写和次序，不接受静默覆盖。考虑 loader 与 compute 完整并行所需的真实 beat/credit；片上每有效拍 16 B A + 16 B B，要求3.2 GB/s 内部供数。比较面积和动态时序，不把叶 OOC 当系统 Fmax。
-- 验收：48 tile/两完整投影逐值 INT64，实际 TX/RX 字节、组与 hit 数、重排、错包/cancel/reset/迟到 RAM、长短 K/尾 tile；保持原输出和数值精度。目标 688,128 B 有效 A+B（旧 PARAM 另加384 B、新 header/padding 单列）；在真实 HP0 与实际 100 MHz 下测完整 M6、PS、系统 wall 和 PPA。优选能提供净收益且资源可路由的方案；达不到则回退 T5/U3 并记录原因。
+- 精简验收：一个真实双投影 fixture 核对全部 48 tile/两完整投影 INT64、TX/RX 字节、组与 hit 数、重排及关键缓存换 bank/失效。目标 688,128 B 有效 A+B（旧 PARAM 另加384 B、新 header/padding 单列）；OOC 先筛选 BRAM 可行性，最终采用的配置在实际 100 MHz/HP0 下测 M6、PS、系统 wall 和 PPA。错包/cancel/reset/迟到 RAM、长短 K/尾 tile 全组合进入 backlog；不必为明显无收益的布局做整机 route/板测。
 
 ## 8. V05-05：U5/U6 条件联合流水
 
 U5 的连续 K 只在最后有效 K 排空，保留 K64 bank 预取及完整 work 累加语义；U6 保留 credit 结果预读、常 ready 时 AXIS II=1 和 stall 稳定性，评估跨 work result store/计算 overlap。先验证与 V05-02 的组内退休、末 TLAST、tag、cancel、generation 一致；U5 只在新的 feeder 有足够数据时预期收益。若 U4 被阻塞，先测 U3+U6 或 U3+U5 局部对照，不等待无关任务。
 
-按同一快照 feature flags（不改变数值/shape/模型/频率）比较：A=U3；B=U3+U4；C=B+U5；D=B+U6；E=B+U5+U6；另测 U3+U6 必要的隔离收益。报告 K=1/63/64/65/4096、尾 tile、连续 II/银行边界、随机背压/取消/最后组故障与全 work Golden。统计 73,728 有效 K fire、drain/空闲/ready_without_valid、RAM inflight、TX/RX fire/stall、真实 M6/完整调用/route/系统收益。U5 排空减少不等于 wall 改善；U6 局部减少约4.75% 不等于端到端加速。只有增量收益超过噪声且无功能/PPA 回退才启用；保留开关与拒绝结果。
+按同一快照 feature flags 和真实双投影 fixture 做最小增量 A/B：U3 基线→U3+U4，随后只对有希望的 U5 或 U6 单独开关，必要时测最终组合；已明显无收益的组合不强制运行。核心功能检查完整 Golden、一次相关 bank 边界或 AXIS stall（U5/U6 对应）；记录有效 K fire、drain/供数等待、TX/RX 及 M6 cycles，只有最终可获利组合再做整机 route/板测。K=1/63/64/65/4096 全矩阵、随机背压/取消/末组故障与穷举组合进入 backlog。U5 排空减少、U6 局部改善均不等于系统加速；只启用有可复核增量收益的配置。
 
 ## 9. V05-06：带宽诊断与有条件扩展
 
-06a 可与组开发并行，仅使用受控微基准和独立测试工具。实测 HP0 MM2S、S2MM、双向、不同 BTT/包长/burst、连续大包，空载和 CPU/实际音频 HP1 并发；记录 payload/beat、有效带宽、DDR 争用、p50/p95/样本数、音频 discontinuity、温度及实读时钟。M6 总窗口中的 TX+RX/时间不是 HP0 峰值；主机计时与 PL cycle 分开，观测重叠区间不重复相加。明确 U0 计数器 64-bit 原子快照、清零/wrap 与 work/group/job 相位账本。
+06a 可与组开发并行，仅使用受控微基准和独立测试工具。用真实组大小或一个代表性大包测 HP0 MM2S、S2MM，再测一次双向；仅当结论依赖并发时补一个代表性 CPU/HP1 负载，不做全 burst/包长/压力矩阵。记录实际 FCLK0、payload bytes、传输时间和有效 GB/s；M6 窗口 TX+RX/时间不等于 HP0 峰值，计数重叠不重复相加。完整并发、p95/p99、频率和 burst 扫描进入 backlog。
 
-06b 仅当已选 U3/U4/U5/U6 在实测中仍由 ready_without_valid 或传输瓶颈主导，且真实 DDR/HP 有余量时，才对独立 150/200 MHz 数据时钟或多 HP 进行最小实验；先评审 CDC、reset/credit、AXI width、DDR 仲裁与实际音频并发，所有相应 BD/DT/provider/route/恢复重验。双 HP 共享 DDR，不假定两倍带宽。若系统仍由 CPU/调度/结果回收支配或无实质收益，标 DEFERRED/NOT_NEEDED，保留 64-bit 100 MHz。不得改变 M8 时钟、阵列或 INT8 格式。
+06b 仅当已选 U3/U4/U5/U6 在实测中仍由 ready_without_valid 或传输瓶颈主导，且真实 DDR/HP 有余量时，才对独立 150/200 MHz 数据时钟或多 HP 进行最小实验；先评审 CDC、reset/credit、AXI width、DDR 仲裁与实际音频并发，当前仅验证新路径的核心数据传输、真实时钟/CDC 基本约束和采用配置的整机 route、正常停机；完整跨时钟/恢复组合后移。双 HP 共享 DDR，不假定两倍带宽。若系统仍由 CPU/调度/结果回收支配或无实质收益，标 DEFERRED/NOT_NEEDED，保留 64-bit 100 MHz。不得改变 M8 时钟、阵列或 INT8 格式。
 
 ## 10. V05-07：全模型可获利节点扩展
 
 V05-01 立即启动排序，实际启用须 V05-02/03 有安全且同边界完整路径净收益。对于每个节点记录原图优化 kernel 和 graph context、完整 CPU / PL 边界，M/N/K、MAC、调用次数、有效 lane 比率、tile padding、量化/反量化、复用收益、TX/RX/组数、PS 复制/调度、资源和模型状态依赖。建立用非重叠临界路径估计的全链收益区间；优先可共享已验证接口的其他 FFN / projection，按实际成本筛选 Conv1（历史 [#11](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/11) 回退）；小 M、小 K、低复用、高输出流量保留 CPU。对剩余非 GEMM 热点先分析 CPU 图/线程/融合开销，不自动开发新核。若覆盖不足，即使现有核心优化完成也不宣称 2×可达。
 
-每次只加入一个节点或一个同构集合；固定生成表、白名单、ABI/manifest、独立 INT64、FP32 量化/反量化规则、logits/state/token/partial/final 与样本边界等价。新节点完整调用目标≥1.25×同边界优化 CPU，且原图端到端不能回退；不满足则不启用。对原图/CPU_CUSTOM/HYBRID 做相同线程和输入的配对，区分图融合/内外线程池影响。更新实际白名单、收益预算、失败/排除清单和原有需求追踪，不改模型权重/精度，不引入运行时动态分区。
+每次只加入一个节点或一个同构集合；固定生成表、白名单、ABI/manifest，复用独立 INT64 对照代表性真实节点输入及全部输出，并用一段固定录音核对 partial/final、样本边界和完整路径 A/B。新节点完整调用目标≥1.25×同边界优化 CPU，且原图端到端筛选不回退；不满足则不启用。CPU_CUSTOM 用于必要归因，不要求每轮全部三路复跑。全量 logits/state、CER、多语料/线程/质量与异常矩阵进入 backlog。更新实际白名单、收益预算、失败/排除清单，不改模型权重/精度，不引入运行时动态分区。
 
-## 11. V05-08：阶段性能及发布验收
+## 11. V05-08：快速开发阶段出口（非正式发布验收）
 
 **以下为本轮工程门槛/目标而非已有实测。** 固定双投影诊断指标与扩大白名单后的全模型指标分别报告，不能将两个 workload 的 MAC/bytes/IRQ 混用。
 
 | 指标 | v0.5 判据 |
 |---|---|
-| 部署身份 | 实际 100 MHz，driver/bitstream/DT/profile/model hash 匹配；#20 关闭条件全满足 |
+| 部署身份 | 实际 100 MHz，driver/bitstream/DT/profile/model hash 匹配；实际时钟及身份匹配的核心检查；#20 完整关闭条件另验 |
 | BTT19 T5 布局 | 48 内 work、4 外 START、各路物理成功 IRQ 4/Decode；完整 job 正确 |
 | U4 布局（如采用） | 裸 TX 688,128 B；实际 PARAM/header/padding 单列；组数与新表一致 |
 | PS 热路径 | verify≤1.55 ms/Decode、pack≤2.10 ms/Decode、完整 Custom Op≤10 ms 第一预算；最终同边界净收益，保留安全，未达需取舍报告 |
 | M6 有效利用率 | ≥65% 为 U4/流水优化目标，不是无条件发布门；同双投影实际 MAC/(256×M6 cycles)；group 间 wall 另列 |
 | 局部净收益 | 同边界完整 CPU/PL cost，超过配对噪声；新节点目标≥1.25× |
-| 最低系统性能门 | 原图 CPU_ONLY / HYBRID 配对总服务时间 ≥1.05× 且收益稳定；1.2× 为进阶目标 |
+| 系统性能筛选目标 | 原图 CPU_ONLY / HYBRID 同边界时间比≥1.05×，两轮方向一致；1.2× 为进阶目标；不等于正式统计签核 |
 | 长期目标 | 完整 ASR 2×、离线 RTF≤1、实时 MIC 无持续积压；未达不虚报 |
-| 数值/功能 | 独立 INT32 零错误，约定 FP32/logits/state/token/转录/样本边界与质量门无回退 |
+| 数值/功能 | 代表性真实输入全部 INT32 零错误，固定录音转录/样本边界一致；完整 FP32/logits/state/token/CER 质量门后移 |
 | PPA | XC7Z020 整机实际资源合法，DSP 不增加（192），100 MHz WNS/WHS≥0，TNS/THS=0，无未约束功能路径；记录 LUT/FF/BRAM/CDC/DRC |
-| 故障与资源 | 真 DMA 停写、隔离和恢复，CMA/RSS/PSS/音频零丢样按既有门；不得降低 #1～#4/#10/#11 门槛 |
+| 故障与资源 | 基本正常停机、关键保护与无明显资源异常；完整故障恢复、CMA/RSS/PSS、实麦零丢样门后移，原 #1～#4/#10/#11 判据不降低 |
 
-正式性能：至少三段固定录音（应包含已知 19.115 s 与不同长度、含静音/尾处理），每输入每配置至少五轮交错配对（先冻结语料哈希、运行顺序与统计方法；1/2线程各按现行 BENCH 规定报告，双线程作为主目标且不能与单线程分母混用）；trace-off 主结果、trace-on 归因。按 BENCH-001/004 计算总服务时间比与加权 RTF，记录每条、配对比/差、均值/中位及范围，p95/p99 样本不足明确标注；按预先声明的配对 bootstrap 或保守重复判据验证收益超噪声（例如配对收益区间下界>1），必要时增加 N。报告全图质量、首/末结果、队列/backlog、内存、实际 IRQ、温度与频率。实际 MIC 运行时长、声源、延迟/丢样、CMA 阈值必须按已有 G0～G5/TBD 在正式测试前冻结，不能拿录音回放代替 MIC 真实实时。通过受影响的 T-ARCH/DMA/CTRL/DATA/COMPUTE/INTEG/RUNTIME/E2E/PERF、BENCH-001～006 及相关音频/串口/TTS 共用资源回归；保留原门和 traceability。
+**本轮出口测试：** 对最佳集成快照，用一段已知 19.114667 s 录音（如确有必要，加一段短录音）做 CPU_ONLY 与 HYBRID 两轮反序配对，预热、同模型/线程/时钟、trace-off，记录时间、转录/样本边界、RTF 筛选值和实际 IRQ；CPU_CUSTOM/trace-on 仅用于必要归因。核对采用 bitstream 的整机资源与时序、正常启动/退出；不强制在本轮执行全部 G0～G5、多语料/长时 MIC 或完整故障回归。若收益小于波动，标 INCONCLUSIVE 并记录，不用不断扩大统计实验拖慢开发。1.05×仍是阶段技术目标，未达到时如实记录实际收益和瓶颈；功能可用但性能未达的候选可交付 develop，但不作为已达标性能版本。V05-08 完成即交接最佳候选和集中验证 backlog；不自动进入 QUALIFICATION。
 
-v0.5 最低性能门≥1.05×是新增建议工程门，不降低已有 G0～G5 或质量/恢复门；1.2×和65%均为进阶优化预算。若只得到可重复的 1.00～1.05×、或局部净收益但系统不达标，记录真实结果、仍标 PERF 门未达/待裁定，保留最佳安全候选与 CPU 回退，报告覆盖率及下一步（不自动启用 INT4）。功能通过但性能失败仍可提交 develop；不得把实验候选置为 deployable=true 或移动 release。仅由用户/发布责任人按 AGENTS.md 签收后推进 release。
+**后续正式验证（保留原门）：** 冻结集成版本、至少三段固定录音、每输入/配置至少五轮交错配对，按 BENCH-001～006 及现有 1/2 线程、TBD-08/09、G0～G5、完整质量与实际 MIC 稳定性验收；正式统计与收益超噪声判据预先冻结。测试计划和需求追踪均保持原义，只有各完整门实际满足时才标 PASS/关闭 Issue。发布前必须完成适用的全量功能、故障恢复、PPA、资源、精度与性能签核。用户未安排集中验证前，不将候选置为 deployable=true、不移动 release；不因目标未达自动切换 INT4。
 
 ## 12. Agent 开工、证据与交接
 
@@ -159,6 +175,6 @@ git worktree add --detach "../ASR-v05-verify-$(date -u +%Y%m%dT%H%M%SZ)" "$sourc
 
 主 Agent 管任务 ledger、单一共享写域 owner、集成及技术裁决；通常最多两个子 Agent，开发/独立验证分开。首批领取：V05-01（集成与 profile）和 02 合同审阅；01 冻结后启动 02 实现/03 pack 或 06a 独立测量（同一时刻最多两名子 Agent，硬件测试串行独占板卡）。03 driver 和 02 共享写域串行，04/05 同样由唯一 owner 集成。功能与独立 oracle 分开，不能用被测 packer 作为唯一参考。后续只在 develop 经过审查顺序提交；不自动重置/强推或创建 codex/*；main PR/release 另经门签收。
 
-每个任务在 `reports/<既有P工作包>/<YYYYMMDD>-v05-<任务号>-<run_id>/` 写 summary.md、manifest.json、复跑命令、原始测试/计数/时间/日志/资源/route/board/quality、独立 checker、source/plan/spec/model/pack/table/input/Golden/driver/DT/bitstream/tool hash 和配置开关。单独列 HOST_FUNCTIONAL/RTL/SYNTH/ROUTE/BOARD/PERF/QUALITY 的 PASS/FAIL/NOT_RUN/BLOCKED/N/A；未执行不得填 PASS。记录为何启用/拒绝候选、Issue 链接、剩余门、后续 owner；更新 reports/README.md、需求追踪与本文任务 ledger（不改历史报告）。发现新风险登记 Issue，#20 优先，#3/#11/#1/#2/#4/#10 继续按原判据，#17/#18 历史任务不领取。连续两轮无增量证据、数值/接口冲突或性能预算不闭合时交技术/架构裁决。无板或 Vivado 仅阻塞对应门，继续 HOST、独立参考和可执行 RTL，不模拟宣称板测。
+每个任务在 `reports/<既有P工作包>/<YYYYMMDD>-v05-<任务号>-<run_id>/` 只需一份精简 summary.md + manifest.json（复用脚本输出，不重复撰写评审报告）：source/plan SHA、相关输入/Golden/部署身份、改动、复跑命令、核心用例结果、A/B 原始数字、已知问题、deferred_tests（Test ID/场景/理由/后续集中验证）、下一步。HOST_FUNCTIONAL/RTL/SYNTH/ROUTE/BOARD/PERF/QUALITY 仅记录实际范围的 PASS/FAIL/NOT_RUN/BLOCKED/N/A；未跑的完整 Test ID 仍 NOT_RUN，任务单独 DEV_DONE/DEV_DEFERRED。原始日志及现有 checker 留存，不重复人工整理大篇幅报告。主 Agent 更新任务 ledger，V05-08 汇总 backlog；不改历史报告、不因精简测试关闭未满足门的 Issue。连续两轮无增量证据、关键合同冲突或性能差异无法判断才升级裁决。
 
-**交付定义：** 本次文档提交只改变排程与入口，未执行新 RTL/驱动/板测、未更改发布状态。下一阶段以 V05-01 的冻结报告和 V05-02 的完整 group 实现为首个交付包；保留旧 U0～U8 作为详细设计和证据参考。
+**交付定义：** v0.5 FAST_DEV 以核心功能可用、实际性能结果和最小证据为开发交付，后续 QUALIFICATION_BACKLOG 等待用户安排。本次只修改测试排程与门的执行时机，不改变架构/设计硬约束，不新增测试 PASS 或发布状态。

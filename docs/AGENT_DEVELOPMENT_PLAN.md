@@ -1,6 +1,6 @@
 # ASR Accelerator — Agent Development Plan
 
-**Version:** 1.21  
+**Version:** 1.22  
 **Date:** 2026-12-02  
 **Status:** M1 ES8388 到 PL 短样本板测通过，M2 本机验证，M3 双投影 PC CPU Reference 通过，M4 最小 Custom Op 与 ARM32 CPU_ONLY 探索性基线完成，M8 4×4 合成原型板测通过  
 **Target:** 领航者 XC7Z020 / 1 GB DDR3 / ES8388 / Zipformer Small CTC INT8 / ARM32 Linux  
@@ -466,6 +466,8 @@ Gate 定义沿用现有 TEST_PLAN，不新增降低要求的替代门槛。一�
 
 ## 15. 单任务交付、Git 与回归管理
 
+**当前开发模式 FAST_DEV（2026-12-02）：** 用户要求精简各活动开发任务的测试，按 [v0.5 §3.1](DEVELOPMENT_PLAN_V0.5.md#31-当前验证模式fast_dev所有-v05-任务适用) 选择核心功能、直接相关的关键保护及性能筛选；本节完整回归表、报告字段和各正式门作为后续集中验证参考，非每项任务必须执行的清单。开发报告采用最小 summary/manifest，未执行项登记 deferred_tests；DEV_DONE 与完整验收 PASS 严格分离。其他模块如 P8/P9 若当前领取开发任务，也按此精简执行，原功能合同和正式门不改变。集中验证由用户另行启动。
+
 ### 15.1 任务包与交接报告
 
 主 Agent 用同一紧凑任务包分派功能和验证，分别标记可写范围，验证包提供独立参考入口。任务包沿用现有 Task/M/S ID 与报告目录。
@@ -491,7 +493,7 @@ Gate 定义沿用现有 TEST_PLAN，不新增降低要求的替代门槛。一�
 # Task Completion Report
 
 Task ID:
-Task Status: NOT_STARTED / IN_PROGRESS / BLOCKED / DONE
+Task Status: NOT_STARTED / IN_PROGRESS / BLOCKED / DEV_DONE / DEV_DEFERRED / DONE (正式完成须满足相应完整门)
 Objective / Scope:
 Owner Role:
 Input Spec / Model / ABI / Bitstream Versions:
@@ -525,7 +527,7 @@ Review Rounds / Usage (when visible) / Escaped Findings:
 
 ### 15.3 变更影响与回归
 
-| 变更 | 最小相关回归 |
+| 变更 | 正式相关回归范围（FAST_DEV 仅取直接相关核心子项，剩余进入 backlog） |
 |---|---|
 | 模型版本、子图边界、dtype/量化 | T-MODEL-01/02、T-COMPUTE-01、T-RUNTIME-01/02、T-E2E-01；重新评估性能 |
 | pack、Tile、work 表或计算接口 | T-MODEL-02、T-DATA-01/02、T-COMPUTE-01/02、T-INTEG-01、T-E2E-01 |
@@ -718,4 +720,4 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 
 ## 28. 项目 v0.5 排程（2026-12-02）
 
-[V05-01～08 执行计划](DEVELOPMENT_PLAN_V0.5.md) 以 develop `67d6fb4` 为源码锚点。PR #21 已整合历史分支，opt-in 候选未因合并取得新的板测或发布资格。V05-01 复核合并后基线、关闭实际时钟问题并冻结全模型性能预算；V05-02 完成 BTT19 四组系统执行，V05-03 优化 PS group 热路径，V05-06a 并行完成 HP0 实测；再按增量收益执行 V05-04/05、条件 V05-06b 和 V05-07 静态节点扩展。V05-08 以相同精度原图 CPU 多语料净加速与既有 G0～G5 门验收。本文 §14–15 与 AGENTS 分工继续生效。项目阶段 v0.5 不等于主文档修订号或 release；本次文档提交不增加测试 PASS。
+[V05-01～08 执行计划](DEVELOPMENT_PLAN_V0.5.md) 以 develop `67d6fb4` 为源码锚点。PR #21 已整合历史分支，opt-in 候选未因合并取得新的板测或发布资格。V05-01 复核合并后基线、关闭实际时钟问题并冻结全模型性能预算；V05-02 完成 BTT19 四组系统执行，V05-03 优化 PS group 热路径，V05-06a 并行完成 HP0 实测；再按增量收益执行 V05-04/05、条件 V05-06b 和 V05-07 静态节点扩展。V05-08 以代表性固定录音的核心集成与性能筛选作为开发阶段出口，并汇总集中验证 backlog；多语料、正式 G0～G5、异常/稳定性回归留待用户另行安排的 QUALIFICATION，release 门不变。本文 §14–15 与 AGENTS 分工继续生效。项目阶段 v0.5 不等于主文档修订号或 release；本次文档提交不增加测试 PASS。

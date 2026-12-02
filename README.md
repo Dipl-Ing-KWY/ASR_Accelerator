@@ -19,6 +19,8 @@
 
 7. 当前加速优化任务从 [v0.5 系统级集成与性能突破](docs/DEVELOPMENT_PLAN_V0.5.md) 领取 V05-01～08；以 `develop` 合并后 `67d6fb4` 为锚点，先固定实际 100 MHz 部署与全模型 profile，再完成 BTT19 四组调度和 PS 热路径、A/B 复用及流水增量评估，按收益扩大静态白名单。历史 [U0～U8 计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 保留设计依据，不重复领取；INT4、扩大阵列、M8 提频不在排程。候选的实际结果见 [任务证据索引](reports/README.md)，合并不等于已通过发布门。
 
+当前各活动开发任务采用 [FAST_DEV 精简验证](docs/DEVELOPMENT_PLAN_V0.5.md#31-当前验证模式fast_dev所有-v05-任务适用)：核心功能和性能筛选优先，完整测试矩阵留待用户单独安排的集中验证；开发完成不等于正式验收或 release。
+
 8. 无开发板时按[云端开发指南](docs/CLOUD_DEVELOPMENT.md)配置 Codex Cloud，运行 Linux/ARM32 PS 检查、RTL 仿真与综合。
 
 ## 许可与署名
