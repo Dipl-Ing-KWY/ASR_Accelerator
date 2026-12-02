@@ -203,3 +203,7 @@ T-MODEL-03 验证 schema 负例、输出完整覆盖、空/非法 shape 拒绝�
 **M03-IF-201**：manifest 的逻辑schema、implementation_profile与生成C/SV常量必须经过同一validator。每个部署必填字段附来源和冻结证据；Proposed参数不得自动转成Fixed。未知Tensor stride、动态shape、PARAM布局、arith模式或位宽证明缺失时，生成器拒绝生产包，允许另行输出明确non-deployable的synthetic包。原图、改图Ref、RTL和板级证据分别记录，不能通过同一脚本标签冒用下一层PASS。
 
 验证：T-MODEL-01/03 与 T-COMPUTE-01 用参数缺失、错误axis、NaN/Inf/nonpositive scale、zero-point越界、未知opset/mode、未证明累加范围作负例；提交/DMA次数必须为0。实际模型支持清单当前TBD-01，未产生真实ArithmeticRecord。
+
+### V06-01 独立 matrix profile（候选）
+
+M3 在模型加载前绑定固定双节点的 raw B 与 panel-major hash，并保持 A 的原始量化。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)

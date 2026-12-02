@@ -194,3 +194,7 @@ T-DATA-03 用不同 BRAM 延迟、独立 A/B 读延迟、末结果/末 AXIS stal
 **M07-IF-201**：PARAM加载/校验结束才形成公共param_snapshot；整个work不可修改，first_k与后续片均携带同一快照/arith_cfg_id及batch/m0/n0。每片k0/k_valid/first/last按完整静态K表验证并推进，不能因参数快照恒定而固定k0。片内A/B存储的覆盖权仅在前片rsp接收后返回LOAD；参数区、M7结果区、M8累加/结果区分别记容量与所有者。当前V1单缓冲，ping-pong为V2 Proposed，不成为本版隐含必需功能。
 
 验证：T-DATA-03延迟最后result写提交并提前保持slice_rsp.valid，验证ready在commit前为0、result通道仍可推进，TX无早读；改变PARAM或片间origin必须拒绝，不使用旧work参数。T-DATA-01独立byte oracle验证地址/结果覆盖。
+
+### V06-01 独立 matrix profile（候选）
+
+M7 保持双 A panel 与每个 B panel 的合法复用，私有 C 按行主序写回。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)

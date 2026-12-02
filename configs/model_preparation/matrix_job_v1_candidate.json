@@ -1,0 +1,24 @@
+{
+  "profile": "matrix_job_v1_candidate",
+  "deployable": false,
+  "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "layout": "Bpanel-v1[j,k,c]",
+  "nodes": [
+    {
+      "node": "OUT",
+      "m": 32,
+      "n": 192,
+      "k": 2432,
+      "b_sha256": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+      "panel_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c"
+    },
+    {
+      "node": "FFN3",
+      "m": 32,
+      "n": 192,
+      "k": 640,
+      "b_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+      "panel_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36"
+    }
+  ]
+}

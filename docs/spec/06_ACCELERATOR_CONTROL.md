@@ -193,3 +193,7 @@ ELAPSED_CYCLES 在 START commit 后为 0；之后每个 pre busy=1 的边沿加 
 **M06-TM-201**：M5 不能假设普通CPU MMIO写返回AXI BRESP。START后按平台ordering做ACTIVE_TAG和STATUS读回；本epoch唯一HOST_TAG匹配且状态为BUSY或对应sticky终态/ERROR，才构成已接受见证。BUSY可能在软件读到前已消失，不能只等BUSY=1。无匹配见证到配置deadline时进入恢复，保存读回状态，禁止继续正常MM2S启动；平台总线fault按驱动错误处理。
 
 验证：T-CTRL-03/T-INTEG-01覆盖非法地址高位alias、RO零strobe、busy普通RW零/非零strobe、START后迅速失败/完成、写未生效与旧tag。预期合法NOP不改寄存器/计数；非法访问不污染在途work；无接受见证不正常启动TX。
+
+### V06-01 独立 matrix profile（候选）
+
+M6 独占新 mover 的 CMD/STS；双向退休与结果计数齐全才完成 job。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)

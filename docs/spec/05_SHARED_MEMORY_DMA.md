@@ -263,3 +263,7 @@ submit/config guard只包围一次有界编程操作和RECOVERING检查。等待
 [M11 播放](11_AUDIO_PLAYBACK.md) 增加音频 TX 消费者，M5 仍是 DMA 唯一 owner。新 TX 通道、coherent period、lease、用户映射/UAPI、提交/完成与取消证据由 P9-T03/04 冻结；旧 Audio RX、固定加速器 work 和任意在途区域不得被播放复用覆盖。模型权重和普通 ORT 中间结果不因此迁入 DMA pool。
 
 通道绑定、provider、末 period 有效帧/对齐、复位影响与回调同步必须有明确证据。TX descriptor 完成可证明该 period 设备读结束的条件须由 provider 核验；它不证明 FIFO/移位器/DAC 已播完。M11 与 M9B 使用分别可观测的停止/输出静默证明，再允许复用内存与恢复采集。参见 [M00-IF-302](00_INTERFACE_CONTRACT.md#m00-if-302)、[M00-TM-302](00_INTERFACE_CONTRACT.md#m00-tm-302)。既有 CMA 和故障恢复 Issues 继续跟踪，不以新文档关闭。
+
+### V06-01 独立 matrix profile（候选）
+
+M5 独占 DMA 映射、job lease、提交与回收；停写不明则隔离资源。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)
