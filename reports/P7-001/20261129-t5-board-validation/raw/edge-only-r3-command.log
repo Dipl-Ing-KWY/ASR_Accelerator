@@ -1,0 +1,4 @@
+cwd=D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t5
+command=pwsh -NoProfile -File reports/P4-003/20261129-throughput-t5-20261128T235649Z/raw/run_t5_xsim.ps1 -OutputDirectory build/t5-timing-r3-verified-edge -EdgeOnly
+exit_code=0
+PASS T5_EDGE cold HIT, wrong Za counts PARAM only, same-low fresh generation rebuild

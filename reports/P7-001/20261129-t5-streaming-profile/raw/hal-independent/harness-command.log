@@ -1,0 +1,9 @@
+T5 HAL byte verification (formal scope: P1-006 frozen input -> public HAL PreparedJob)
+Baseline commit: a24c8aa0770b68b07cf5eaea1f37dc6972478a00
+Generated table SHA-256: FE917E8F2414554958A683E5C25AADA9379A36E70C4627540E17EE0B40BD8674
+Remote compiler: g++ -std=c++11 -Wall -Wextra -Werror -pedantic
+Remote compile: g++ -std=c++11 -Wall -Wextra -Werror -pedantic -I . job_planner.cc t5_hal_tx_harness.cc -o t5_hal_tx_harness
+Run 1: ./t5_hal_tx_harness out p1.a.bin p1.b.bin 114 p1.direct.bin p1.template.bin p1.works.tsv
+Run 2: ./t5_hal_tx_harness ffn3 p2.a.bin p2.b.bin 1 p2.direct.bin p2.template.bin p2.works.tsv
+Checker: python tests/dma/board/check_t5_hal_tx_outputs.py reports/P7-001/20261129-t5-board-validation/raw/t5-hal-tx-independent-r1 --result-json reports/P7-001/20261129-t5-board-validation/raw/t5-hal-tx-independent-r1/check-result.json
+Reference builder: python tests/dma/board/prepare_t5_hal_tx_inputs.py --bundle D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate --baseline reports/P4-001/20261129-throughput-t0a-20261128T235649Z/raw/ledger.json --out reports/P7-001/20261129-t5-board-validation/raw/t5-hal-tx-independent-r1

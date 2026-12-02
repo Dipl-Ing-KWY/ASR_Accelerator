@@ -1,0 +1,35 @@
+{
+  "implementation_commit": "7cdb15dea8c0ddb22576005121e3bdf8effe4131",
+  "verification_commit": "e73c43ccbb480a678a93ed402ad0fe5929d061e0",
+  "firmware_sha256": {
+    "asr-t3-overlap16.bin": "04aed241621cb9c13f2697ad2a67845859efc59c13c6f109815f77810dc6c712",
+    "asr-t5-panel16.bin": "64e28eedb0e558ae66a6d48c5a9778e83fdabec1742011e46df351415519988e"
+  },
+  "source_sha256": {
+    "ps/pl_hal/job_planner.cc": "8efc5116ce3df2e86a819b76826b12a0c02611837205ab98ac37b884d38103c3",
+    "ps/pl_hal/job_planner.h": "8f55b24d3cbbd509b2583ae822fcc5a6f3b0c7020791736e003a0607ae26a86d",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "c2476042f8e11ebecb40f518111639eab6d3ee9f75a7820330cfbcd1a3bb7e26",
+    "build/t5-product-final/hal_projection_tables.inc": "fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674",
+    "tests/dma/board/t5_hal_tx_harness.cc": "14ceb473e64e290116244dab69cc118a55893b2f381ae8bf19beb9c2d314852b",
+    "tests/dma/board/prepare_t5_hal_tx_inputs.py": "1b402e518f3b3ac3ded343f7b30d5468d359abc98bf42091e28397bc47845a4e",
+    "tests/dma/board/check_t5_hal_tx_outputs.py": "e834aabdea88882fb56f6721b9c7924849a4aa02fe97a329ca4d939829effb25",
+    "tests/dma/board/check_t5_streaming_pair.py": "156544f938c3ec8c2af2c036767d2b7431f5dfc4cc8b1faa2e9018597b787eb3",
+    "tests/dma/board/test_t5_streaming_pair.py": "f84e67a6a2b3180e4a319780d1a91b3a96e1e2a5bc9f59b6e2c411f455d2031e"
+  },
+  "stream_campaigns": {
+    "t5-stream-profile-01": {
+      "root_bundle_sha256": "e19490d8bcc695b67b95ecf036fd5c866bbffbe6c0733a94d519780e7235ce62",
+      "inputs_manifest_sha256": "c763e044301952f78850f7c8d881e3750916b48b14ca83f98650968f2b3df197",
+      "host_check_json_sha256": "7fa93a8fea7974305edea8b2aeef461c68bed649a36a968f513b2b19cfd50b7e"
+    },
+    "t5-stream-profile-02": {
+      "root_bundle_sha256": "17f5d1fc2fc3131ecb1ef43f25f7f64d0889406d5773360d1a80dacad5eb446a",
+      "inputs_manifest_sha256": "c763e044301952f78850f7c8d881e3750916b48b14ca83f98650968f2b3df197",
+      "host_check_json_sha256": "6eb46e4de7a67b95b13baa82469ab6b0cc70297c1f48bb3292ba4c9694981e7a"
+    }
+  },
+  "t5_hal_oracle_check_sha256": "e24fbb1005c2669b8bb26be2da51802eb409cb451d7124592b4ddc013adc77df",
+  "independent_p1_manifest_sha256": "d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde",
+  "independent_t0a_ledger_sha256": "d2c01c1931f59d84e5dbb1b1652c567a639febd67ab45d55bb0335f35873e22e",
+  "t5_generated_hal_table_sha256": "fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674"
+}

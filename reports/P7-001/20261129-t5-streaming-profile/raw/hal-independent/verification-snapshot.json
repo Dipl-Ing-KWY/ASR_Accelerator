@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "7cdb15dea8c0ddb22576005121e3bdf8effe4131",
+  "verified_candidate_board_commit": "7cdb15d",
+  "generated_T5_table_sha256": "fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674",
+  "files_sha256": {
+    "ps/pl_hal/job_planner.cc": "8efc5116ce3df2e86a819b76826b12a0c02611837205ab98ac37b884d38103c3",
+    "ps/pl_hal/job_planner.h": "8f55b24d3cbbd509b2583ae822fcc5a6f3b0c7020791736e003a0607ae26a86d",
+    "scripts/model_preparation/generate_hal_projection_tables.py": "c2476042f8e11ebecb40f518111639eab6d3ee9f75a7820330cfbcd1a3bb7e26",
+    "build/t5-product-final/hal_projection_tables.inc": "fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674",
+    "tests/dma/board/t5_hal_tx_harness.cc": "14ceb473e64e290116244dab69cc118a55893b2f381ae8bf19beb9c2d314852b",
+    "tests/dma/board/prepare_t5_hal_tx_inputs.py": "1b402e518f3b3ac3ded343f7b30d5468d359abc98bf42091e28397bc47845a4e",
+    "tests/dma/board/check_t5_hal_tx_outputs.py": "e834aabdea88882fb56f6721b9c7924849a4aa02fe97a329ca4d939829effb25",
+    "tests/dma/board/check_t5_streaming_pair.py": "4a27cffafd056232a4c2a5cb1e9b724b8434426180e36f4e96b91d3b7c6a0a72",
+    "tests/dma/board/test_t5_streaming_pair.py": "f84e67a6a2b3180e4a319780d1a91b3a96e1e2a5bc9f59b6e2c411f455d2031e"
+  },
+  "campaign_01_checker_sha256": "ba9144aa45c2a223aa543fc2164c03143ee94bca5b95e4b5ac8076e45962174d",
+  "campaign_01_raw_bundle_sha256": "e19490d8bcc695b67b95ecf036fd5c866bbffbe6c0733a94d519780e7235ce62",
+  "reference_identity_sha256": "bb200629ce2cc55a7f804bb8562b61f8ec2ce33206aeedc8454ebf60f653f074"
+}

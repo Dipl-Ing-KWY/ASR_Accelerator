@@ -1,0 +1,17 @@
+{
+  "commands": [
+    "D:/Github_Project/ASR_Accelerator/build/host/m3_pc_venv/Scripts/python.exe",
+    "scripts/benchmark/throughput_baseline.py",
+    "--model",
+    "D:/Github_Project/ASR_Accelerator/model/original/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/model.int8.onnx",
+    "--capture",
+    "D:/Github_Project/ASR_Accelerator/reports/P1-005/20261123-dual-projection/raw/capture_final.npz",
+    "--w8-bundle",
+    "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate",
+    "--w4-reference",
+    "D:/Github_Project/ASR_Accelerator/reports/P4-001/20261128-w4a8-16x32-verify/vectors.txt",
+    "--out",
+    "build/throughput-t0a"
+  ],
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z"
+}

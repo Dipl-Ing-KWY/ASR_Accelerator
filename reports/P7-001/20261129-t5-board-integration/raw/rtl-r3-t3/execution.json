@@ -1,0 +1,119 @@
+{
+  "elaborate": [
+    "xelab",
+    "tb_t3_work_replay",
+    "-s",
+    "t3_replay",
+    "-timescale",
+    "1ns/1ps",
+    "-generic_top",
+    "OVERLAP_LOAD=1"
+  ],
+  "source_sha256": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "995A50CCD9E7F138EB268B1E379738F4F3CB7D162CE4744FEC52448945323C4F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\generated\\p1006_reference_constants.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "F4F7E872E52124438A3609623D7211F0F896C649B30DBE0738ABA0FC078838F5",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\tile_ram.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "FBE1109A2E6EF95576456F49118DC0E5CD381538629D1F59EDC5E53D950E571F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\operand_reader.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "481F547D3A0989180F4F1781539B769D517294E19A7D450B9F15A8206D158A91",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "89B9E727CF19D785DCE3FA9649CEA970EC47D63252CA2BF55D0BF1B01E595BF8",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "3BF6F9242B5B44805D09DE517DA7B125601105F8824D72424247678315A1EEE4",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\result_store.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "55F316716E0F9A0469ADADB23017BB15A009915BFDBE5CF783780C3A4F564AA0",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\axis_tx_packer.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "91BFEE0EF42C7B253D78EC365A8EC1B13824EF2C0AE258B0F2BBB9838342F924",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_work.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "29F9C6653092DECB1AF16D7AE3D1D3EB71340F3195951C132FF78AA68B9BE672",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\compute_engine_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "9E35B5309C831DDDACFE4A0B22A1C4A4A566B1035D05FDC839FBA60FCCD0B521",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\systolic_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "CF26121317DFFF412E7B70FCD0993574929C2EBE92853A1FEEBE5B5074F73C7E",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\tb\\dataflow\\tb_t3_work_replay.sv"
+    }
+  ],
+  "simulation": [
+    "xsim",
+    "t3_replay",
+    "--runall",
+    "--testplusarg",
+    "packet=packet.hex",
+    "--testplusarg",
+    "gold=golden.hex",
+    "--testplusarg",
+    "schedule=works.txt"
+  ],
+  "compile": [
+    "xvlog",
+    "-sv",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\navigator-16x16-candidate\\generated\\p1006_reference_constants.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\tile_ram.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\operand_reader.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_feed_overlap.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\result_store.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\axis_tx_packer.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\dataflow\\m7_projection_work.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\compute_engine_top.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\rtl\\compute\\systolic_array.sv",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\pl\\tb\\dataflow\\tb_t3_work_replay.sv"
+  ],
+  "fixtures": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "877C402A2B9B44BD613833723F7364CB05084BD560608E633F1A694119CD9866",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-t3-regression\\packet.hex"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "6169209C1C1769FCE53110A71A64B48C7CEBEBC37A1E8100A871BC7E8D3DDDF9",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-t3-regression\\golden.hex"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "7A51851F8CBF47691736566B633BCB40853DDFE381CF581B52B16E51A4806899",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-t3-regression\\works.txt"
+    }
+  ],
+  "commit": "2820bea74ec1554f15edfbea53a5cd1a8dc223af"
+}

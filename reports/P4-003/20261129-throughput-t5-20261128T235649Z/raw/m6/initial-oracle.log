@@ -1,0 +1,3 @@
+FAIL terminal contribution waits for quiescence at 2030000
+FATAL: pl/tb/control/tb_t5_control_generation.sv:33: 
+       Time: 2030000  Scope: tb_t5_control_generation.check

@@ -115,25 +115,36 @@ public:
         // One build uses one frozen M3 table. The executor also checks the
         // profile-specific TX length before any DMA programming.
         const std::size_t packet_bytes = job.work(0).tx_bytes;
-        if (!packet_bytes || packet_bytes > (std::numeric_limits<std::size_t>::max)() / works)
+        if (!packet_bytes || (!job.variable_packets() &&
+            packet_bytes > (std::numeric_limits<std::size_t>::max)() / works))
             throw std::length_error("projection TX byte count overflow");
-        const std::size_t packed_tx_bytes = packet_bytes * works;
-        if (packed_tx_bytes > (std::numeric_limits<std::uint32_t>::max)())
+        const std::size_t packed_tx_bytes = job.variable_packets()
+            ? job.tx().size() : packet_bytes * works;
+        if (packed_tx_bytes > (std::numeric_limits<__u32>::max)())
             throw std::length_error("projection TX byte count exceeds UAPI");
         const auto pack_start_ns = profile_ ? monotonic_ns() : 0;
         std::vector<std::uint8_t> packed_tx;
-        packed_tx.reserve(packed_tx_bytes);
+        const std::uint8_t *tx_data = job.tx().data();
+        if (!job.variable_packets()) packed_tx.reserve(packed_tx_bytes);
+        std::size_t expected_tx_offset = 0;
         for (std::size_t index = 0; index < job.work_count(); ++index) {
             const Work &work = job.work(index);
-            if (work.rx_bytes != tile_bytes || work.tx_bytes != packet_bytes ||
+            if (work.rx_bytes != tile_bytes || !work.tx_bytes ||
+                (!job.variable_packets() && work.tx_bytes != packet_bytes) ||
                 work.tx_offset > job.tx().size() ||
-                work.tx_bytes > job.tx().size() - work.tx_offset)
+                work.tx_bytes > job.tx().size() - work.tx_offset ||
+                (job.variable_packets() && work.tx_offset != expected_tx_offset))
                 throw std::invalid_argument("projection work packet bounds do not match executor profile");
-            packed_tx.insert(packed_tx.end(), job.tx().begin() + work.tx_offset,
-                             job.tx().begin() + work.tx_offset + work.tx_bytes);
+            if (!job.variable_packets()) {
+                packed_tx.insert(packed_tx.end(), job.tx().begin() + work.tx_offset,
+                                 job.tx().begin() + work.tx_offset + work.tx_bytes);
+            }
+            expected_tx_offset += work.tx_bytes;
         }
-        if (packed_tx.size() != packed_tx_bytes)
+        if ((job.variable_packets() && expected_tx_offset != packed_tx_bytes) ||
+            (!job.variable_packets() && packed_tx.size() != packed_tx_bytes))
             throw std::runtime_error("projection packed TX byte count mismatch");
+        if (!job.variable_packets()) tx_data = packed_tx.data();
         const auto pack_end_ns = profile_ ? monotonic_ns() : 0;
 
         if (run.cancelled()) {
@@ -144,10 +155,10 @@ public:
         std::vector<std::uint8_t> rx(ASR_PROJECTION_EXEC_RX_BYTES, 0);
 
         asr_projection_exec_request request{};
-        request.tx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(packed_tx.data()));
+        request.tx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(tx_data));
         request.rx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(rx.data()));
         request.projection = projection;
-        request.tx_bytes = static_cast<__u32>(packed_tx.size());
+        request.tx_bytes = static_cast<__u32>(packed_tx_bytes);
         request.rx_bytes = static_cast<__u32>(rx.size());
 
         std::uint64_t submit_ns = 0;
@@ -172,7 +183,7 @@ public:
         result.raw_status = 0;
         result.completed_works = request.completed_works;
         if (!request.job_id || request.projection != projection ||
-            request.tx_bytes != packed_tx.size() || request.rx_bytes != rx.size() ||
+            request.tx_bytes != packed_tx_bytes || request.rx_bytes != rx.size() ||
             request.completed_works != works)
             throw std::runtime_error("projection executor returned an invalid completion record");
 
@@ -219,12 +230,13 @@ public:
                                                       complete_ns - submit_ns : 0));
         if (profile_) {
             std::fprintf(stderr,
-                         "ASR_HYBRID_HAL_PROFILE job_id=%llu projection=%u total_ns=%llu pack_ns=%llu ioctl_ns=%llu assemble_ns=%llu\n",
+                     "ASR_HYBRID_HAL_PROFILE job_id=%llu projection=%u total_ns=%llu pack_ns=%llu ioctl_ns=%llu assemble_ns=%llu tx_bytes=%u rx_bytes=%u\n",
                          static_cast<unsigned long long>(request.job_id), projection,
                          static_cast<unsigned long long>(complete_ns - enter_ns),
                          static_cast<unsigned long long>(pack_end_ns - pack_start_ns),
                          static_cast<unsigned long long>(ioctl_end_ns - submit_ns),
-                         static_cast<unsigned long long>(complete_ns - ioctl_end_ns));
+                         static_cast<unsigned long long>(complete_ns - ioctl_end_ns),
+                         request.tx_bytes, request.rx_bytes);
         }
         return result;
     }

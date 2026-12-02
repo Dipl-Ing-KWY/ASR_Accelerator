@@ -1,0 +1,40 @@
+README.txt: OK
+array16.dtbo: OK
+asr-navigator-joint-probe.bin: OK
+asr_projection_full_replay.ko: OK
+check_p6_002_full_projection.py: OK
+check_t3_navigator_board_pair.py: OK
+joint.dtbo: OK
+mic.dtbo: OK
+navigator_16x16_projection_full_replay_v1.bin: OK
+overlap16.bin: OK
+reference/manifest.json: OK
+reference/p1/output_packets.bin: OK
+reference/p1/schedule.json: OK
+reference/p2/output_packets.bin: OK
+reference/p2/schedule.json: OK
+run_p6_002_full_projection.sh: OK
+run_t3_navigator_board_pair.sh: OK
+serial16.bin: OK
+manifest.json: OK
+asr_projection_full_replay.ko: OK
+navigator_t5_projection_full_replay_v1.bin: OK
+panel16.bin: OK
+panel16.dtbo: OK
+run_p6_002_full_projection.sh: OK
+run_t5_navigator_board_pair.sh: OK
+manifest.json: OK
+run-exec-pair.sh: OK
+t5-exec-check: OK
+baseline/asr_projection_exec.ko: OK
+candidate/asr_projection_exec.ko: OK
+fpga_manager fpga0: writing asr/asr-t5-panel16.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+fpga_manager fpga0: writing asr/asr-navigator-joint-probe.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_dma
+xilinx-vdma 40410000.dma: Xilinx AXI DMA Engine Driver Probed!!
+CAMPAIGN_EXIT=0
+7bb6046ad1d9ff6731e90aff01c6ecb8fcb62d99798cb3356e2ca0fc9c03e8fb  /tmp/t5-m5-exec-05.tgz

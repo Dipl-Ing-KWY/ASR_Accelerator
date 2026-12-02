@@ -3,7 +3,8 @@ module register_file #(
     parameter logic [31:0] IP_ID = 32'hxxxxxxxx,
     parameter logic [31:0] ABI_VERSION = 32'hxxxxxxxx,
     parameter logic [31:0] BUILD_ID = 32'hxxxxxxxx,
-    parameter logic [31:0] CONFIG_ID = 32'hxxxxxxxx
+    parameter logic [31:0] CONFIG_ID = 32'hxxxxxxxx,
+    parameter bit T5_PANEL_CACHE = 1'b0
 ) (
     input wire logic clk_compute, rst_compute,
     input wire logic wr_commit,
@@ -22,24 +23,39 @@ module register_file #(
     output logic [2:0] clear_mask, irq_enable,
     output logic read_cycles_lo,
     output logic [31:0] block_id, shape_id, work_id, host_tag,
-    output logic [31:0] expect_in_bytes, expect_out_bytes
+    output logic [31:0] expect_in_bytes, expect_out_bytes,
+    input wire logic [31:0] panel_gen_lo_addr, panel_gen_hi_addr,
+    input wire logic panel_drop_binding,
+    output logic [63:0] panel_generation,
+    output logic panel_rebind
 );
     import m6_control_params_pkg::*;
     logic [31:0] byte_mask;
     logic write_ok;
+    logic panel_pending, panel_bound;
+    logic [31:0] panel_low_q;
+    logic panel_wr_lo, panel_wr_hi, panel_rd_lo, panel_rd_hi;
+    assign panel_wr_lo = T5_PANEL_CACHE && wr_addr == panel_gen_lo_addr;
+    assign panel_wr_hi = T5_PANEL_CACHE && wr_addr == panel_gen_hi_addr;
+    assign panel_rd_lo = T5_PANEL_CACHE && rd_addr == panel_gen_lo_addr;
+    assign panel_rd_hi = T5_PANEL_CACHE && rd_addr == panel_gen_hi_addr;
+    assign panel_rebind = wr_commit && panel_wr_lo && !busy && wr_strb == 4'hf;
     always_comb begin
         byte_mask = {{8{wr_strb[3]}}, {8{wr_strb[2]}}, {8{wr_strb[1]}}, {8{wr_strb[0]}}};
         write_ok = 1'b0;
         case (wr_addr)
             REG_COMMAND: write_ok = (wr_strb == 4'hf) && !(|(wr_data & ~MASK_COMMAND)) &&
                                      ((wr_data & (CMD_START | CMD_ABORT)) != (CMD_START | CMD_ABORT)) &&
-                                     (!(|(wr_data & CMD_START)) || start_allowed);
+                                     (!(|(wr_data & CMD_START)) || (start_allowed && (!T5_PANEL_CACHE || panel_bound)));
             REG_IRQ_STATUS: write_ok = (wr_strb == 0) || (!busy && !(|(wr_data & byte_mask & ~MASK_IRQ_STATUS)));
             REG_IRQ_ENABLE: write_ok = (wr_strb == 0) || !(|(wr_data & byte_mask & ~MASK_IRQ_ENABLE));
             REG_BLOCK_ID, REG_SHAPE_ID, REG_WORK_ID, REG_HOST_TAG, REG_EXPECT_IN_BYTES, REG_EXPECT_OUT_BYTES:
                 write_ok = (wr_strb == 0) || !busy;
             default: write_ok = 1'b0;
         endcase
+        if (panel_wr_lo) write_ok = !busy && wr_strb == 4'hf;
+        if (panel_wr_hi)
+            write_ok = !busy && wr_strb == 4'hf && panel_pending && (|{wr_data, panel_low_q});
         wr_resp = write_ok ? 2'b00 : 2'b10;
         start = wr_commit && write_ok && wr_addr == REG_COMMAND && (|(wr_data & CMD_START));
         clear_mask = (wr_commit && write_ok && wr_addr == REG_IRQ_STATUS) ? (wr_data[2:0] & byte_mask[2:0]) : 3'b0;
@@ -68,6 +84,10 @@ module register_file #(
             REG_ELAPSED_CYCLES_HI: rd_data = cycles_hi_snapshot;
             default: begin rd_resp = 2'b10; rd_data = 32'b0; end
         endcase
+        if (panel_rd_lo || panel_rd_hi) begin
+            rd_resp = 2'b00;
+            rd_data = panel_rd_lo ? panel_generation[31:0] : panel_generation[63:32];
+        end
     end
     // A legal ABORT has no dependency on START eligibility.
     assign abort = wr_commit && wr_addr == REG_COMMAND && wr_strb == 4'hf && wr_data == CMD_ABORT;
@@ -87,6 +107,27 @@ module register_file #(
                 REG_EXPECT_OUT_BYTES: expect_out_bytes <= (expect_out_bytes & ~byte_mask) | (wr_data & byte_mask);
                 default: ;
             endcase
+        end
+    end
+    always_ff @(posedge clk_compute) begin
+        if (rst_compute) begin
+            panel_generation <= 0;
+            panel_low_q <= 0;
+            panel_bound <= 1'b0;
+            panel_pending <= 1'b0;
+        end else if (T5_PANEL_CACHE) begin
+            if (panel_drop_binding) begin
+                panel_bound <= 1'b0;
+                panel_pending <= 1'b0;
+            end else if (panel_rebind) begin
+                panel_low_q <= wr_data;
+                panel_bound <= 1'b0;
+                panel_pending <= 1'b1;
+            end else if (wr_commit && write_ok && panel_wr_hi) begin
+                panel_generation <= {wr_data, panel_low_q};
+                panel_bound <= 1'b1;
+                panel_pending <= 1'b0;
+            end
         end
     end
 endmodule

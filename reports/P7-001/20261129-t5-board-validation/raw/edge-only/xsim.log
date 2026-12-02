@@ -1,0 +1,31 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Nov 29 10:18:22 2026
+# Process ID         : 17860
+# Current directory  : D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/build/t5-timing-r2-verified-edge
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/t5_m6/xsim_script.tcl}
+# Log file           : D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/build/t5-timing-r2-verified-edge/xsim.log
+# Journal file       : D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/build/t5-timing-r2-verified-edge\xsim.jou
+# Running On         : wujie14
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13500H
+# CPU Frequency      : 3187 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 16
+# Host memory        : 16890 MB
+# Swap memory        : 3517 MB
+# Total Virtual      : 20408 MB
+# Available Virtual  : 1390 MB
+#-----------------------------------------------------------
+source xsim.dir/t5_m6/xsim_script.tcl
+# xsim {t5_m6} -testplusarg packet=packet.hex -testplusarg gold=golden.hex -testplusarg schedule=schedule.txt -testplusarg EDGE_ONLY -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS T5_EDGE cold HIT, wrong Za counts PARAM only, same-low fresh generation rebuild
+$finish called at time : 268850 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/pl/tb/integration/tb_t5_projection_m6.sv" Line 195
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 10:18:29 2026...

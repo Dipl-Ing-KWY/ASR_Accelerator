@@ -1,0 +1,22 @@
+PASS first K vector: all 16 A rows and 16 B columns match independent oracle
+FAIL B16 col=0 expected=05 got=xx
+FAIL B16 col=1 expected=10 got=xx
+FAIL B16 col=2 expected=1b got=xx
+FAIL B16 col=3 expected=26 got=xx
+FAIL B16 col=4 expected=31 got=xx
+FAIL B16 col=5 expected=3c got=xx
+FAIL B16 col=6 expected=47 got=xx
+FAIL B16 col=7 expected=52 got=xx
+FAIL B16 col=8 expected=5d got=xx
+FAIL B16 col=9 expected=68 got=xx
+FAIL B16 col=10 expected=73 got=xx
+FAIL B16 col=11 expected=7e got=xx
+FAIL B16 col=12 expected=89 got=xx
+FAIL B16 col=13 expected=94 got=xx
+FAIL B16 col=14 expected=9f got=xx
+FAIL B16 col=15 expected=aa got=xx
+PASS full banks hold third slice until authenticated response; write commits next edge
+PASS bad response plus valid input inhibits write and completion
+PASS cancel pending read, coordinated reset, and clean retry
+FATAL: pl\tb\dataflow\tb_focused_t3_16x16.sv:164: focused T3 checks failed: 16
+       Time: 33505000  Scope: tb_focused_t3_16x16

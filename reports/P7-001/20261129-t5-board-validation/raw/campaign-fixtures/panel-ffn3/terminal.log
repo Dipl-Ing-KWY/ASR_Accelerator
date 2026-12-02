@@ -1,0 +1,27 @@
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=0 block=2 shape=1 work_id=0 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=1 block=2 shape=1 work_id=1 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=2 block=2 shape=1 work_id=2 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=3 block=2 shape=1 work_id=3 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=4 block=2 shape=1 work_id=4 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=5 block=2 shape=1 work_id=5 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=6 block=2 shape=1 work_id=6 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=7 block=2 shape=1 work_id=7 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=8 block=2 shape=1 work_id=8 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=9 block=2 shape=1 work_id=9 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=10 block=2 shape=1 work_id=10 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=11 block=2 shape=1 work_id=11 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=12 block=2 shape=1 work_id=12 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=13 block=2 shape=1 work_id=13 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=14 block=2 shape=1 work_id=14 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=15 block=2 shape=1 work_id=15 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=16 block=2 shape=1 work_id=16 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=17 block=2 shape=1 work_id=17 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=18 block=2 shape=1 work_id=18 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=19 block=2 shape=1 work_id=19 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=20 block=2 shape=1 work_id=20 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=21 block=2 shape=1 work_id=21 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=22 block=2 shape=1 work_id=22 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 WORK projection=ffn3 index=23 block=2 shape=1 work_id=23 in=10248 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 AGGREGATE projection=ffn3 works=24 bytes=24576 sha256=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb golden_sha256=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb golden=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 FINAL_STOP projection=ffn3 works=24 mm2s_halted=1 s2mm_halted=1 callbacks_drained=1 irq_drained=1 m6_reset=1 buffers_freed=1 channels_released=1 firmware_released=1 pass=1
+ASR_P6_002_FULL_REPLAY T5_panel_ffn3 PASS

@@ -1,0 +1,4 @@
+$ iverilog -g2012 -s tb_t5_panel_cache_edges -o build/tests/t5-m7-cache-edges/tb_t5_panel_cache_edges.vvp build/t5-product-final/generated/p1006_reference_constants.sv pl/rtl/dataflow/m7_a_panel_cache.sv pl/rtl/dataflow/operand_reader.sv pl/rtl/dataflow/m7_projection_feed_overlap.sv pl/tb/dataflow/tb_t5_panel_cache_edges.sv
+EXIT_CODE=0
+`$ vvp build/tests/t5-m7-cache-edges/tb_t5_panel_cache_edges.vvp
+EXIT_CODE=0

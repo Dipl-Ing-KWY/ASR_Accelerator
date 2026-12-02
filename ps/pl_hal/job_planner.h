@@ -76,6 +76,7 @@ public:
     std::size_t rx_bytes() const noexcept { return rx_bytes_; }
     std::size_t aggregate_bytes() const noexcept { return output_bytes_; }
     Projection projection() const noexcept { return projection_; }
+    bool variable_packets() const noexcept { return variable_packets_; }
     // SHA-256 hex identity of the corresponding M3 schedule.
     const char *schedule_sha256() const noexcept { return schedule_sha256_; }
 
@@ -85,6 +86,7 @@ private:
     std::size_t count_, rx_bytes_, output_bytes_, cols_;
     const char *schedule_sha256_;
     Projection projection_;
+    bool variable_packets_ = false;
 };
 
 } // namespace hal

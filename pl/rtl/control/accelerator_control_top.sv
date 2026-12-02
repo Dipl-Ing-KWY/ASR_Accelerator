@@ -1,6 +1,7 @@
 `default_nettype none
 module accelerator_control_top #(
-    parameter bit REQUIRE_M7_READY_FOR_START = 1'b0
+    parameter bit REQUIRE_M7_READY_FOR_START = 1'b0,
+    parameter bit T5_PANEL_CACHE = 1'b0
 ) (
     input wire logic clk_compute, rst_compute,
     input wire logic [31:0] s_axi_awaddr,
@@ -27,7 +28,11 @@ module accelerator_control_top #(
     output logic cancel_req, input wire logic m7_quiescent,
     input wire logic m7_in_fire, m7_out_fire,
     input wire logic [m6_control_params_pkg::STREAM_KEEP_WIDTH-1:0] m7_in_keep, m7_out_keep,
-    output logic irq, abort_commit_active
+    output logic irq, abort_commit_active,
+    input wire logic [31:0] panel_gen_lo_addr, panel_gen_hi_addr,
+    input wire logic panel_job_last,
+    output logic [63:0] panel_job_gen,
+    output logic panel_retire_ok, panel_invalidate
 );
     import m6_control_params_pkg::*;
     logic wr_commit, rd_capture;
@@ -45,15 +50,30 @@ module accelerator_control_top #(
     logic done_set, error_set, aborted_set;
     logic [31:0] fault_code, fault_tag;
 
+    logic [63:0] panel_generation;
+    logic panel_rebind, panel_drop_binding;
+
     assign abort_commit_active = busy && abort;
+    assign panel_retire_ok = T5_PANEL_CACHE && done_set;
+    assign panel_drop_binding = T5_PANEL_CACHE && (abort || error_set || (done_set && panel_job_last));
+    // Response-derived errors revoke the binding above. STOPPING conveys
+    // their cancellation without driving a combinational response loop.
+    assign panel_invalidate = T5_PANEL_CACHE && (abort || cancel_req || panel_rebind);
+    always_ff @(posedge clk_compute)
+        if (rst_compute)
+            panel_job_gen <= 0;
+        else if (T5_PANEL_CACHE && start)
+            panel_job_gen <= panel_generation;
 
     axil_frontend frontend (.*);
-    register_file #(.IP_ID(IP_ID), .ABI_VERSION(ABI_VERSION), .BUILD_ID(BUILD_ID), .CONFIG_ID(CONFIG_ID)) registers (
+    register_file #(.IP_ID(IP_ID), .ABI_VERSION(ABI_VERSION), .BUILD_ID(BUILD_ID), .CONFIG_ID(CONFIG_ID),
+                    .T5_PANEL_CACHE(T5_PANEL_CACHE)) registers (
         .clk_compute, .rst_compute, .wr_commit, .wr_addr, .wr_data, .wr_strb, .wr_resp,
         .rd_capture, .rd_addr, .rd_data, .rd_resp, .busy, .start_allowed, .irq_status,
         .active_tag(work_req_tag), .in_bytes, .out_bytes, .error_code, .cycles_lo, .cycles_hi_snapshot,
         .start, .abort, .clear_mask, .irq_enable, .read_cycles_lo,
-        .block_id, .shape_id, .work_id, .host_tag, .expect_in_bytes, .expect_out_bytes
+        .block_id, .shape_id, .work_id, .host_tag, .expect_in_bytes, .expect_out_bytes,
+        .panel_gen_lo_addr, .panel_gen_hi_addr, .panel_drop_binding, .panel_generation, .panel_rebind
     );
     control_counters #(.KEEP_WIDTH(STREAM_KEEP_WIDTH)) counters (
         .clk_compute, .rst_compute, .start, .busy, .count_enable(busy || irq_status[1] || irq_status[2]),

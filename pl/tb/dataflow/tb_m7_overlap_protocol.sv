@@ -36,7 +36,8 @@ module tb_m7_overlap_protocol;
   wire [31:0] feed_done_tag;
   wire fault, quiescent;
 
-  m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_K)) dut (.*);
+  m7_projection_feed_overlap #(.MAX_TOTAL_K(MAX_K)) dut (.panel_cache_cmd(2'b0), .panel_job_gen(64'b0), .panel_block_id(8'b0), .panel_shape_id(8'b0),
+        .panel_job_last(1'b0), .panel_retire_ok(1'b0), .panel_invalidate(1'b0), .panel_retire_tag(32'b0), .*);
 
   integer errors = 0;
   integer expected_k = 0, expected_za = 0;

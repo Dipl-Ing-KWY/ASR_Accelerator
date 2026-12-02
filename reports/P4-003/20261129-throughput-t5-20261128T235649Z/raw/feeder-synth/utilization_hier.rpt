@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 01:58:49 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t5/reports/P4-003/20261129-throughput-t5-20261128T235649Z/raw/feeder-synth/utilization_hier.rpt
+| Design       : m7_projection_feed_overlap
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|            Instance            |        Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| m7_projection_feed_overlap     |               (top) |       1120 |        944 |     176 |    0 | 602 |     18 |      0 |          0 |
+|   (m7_projection_feed_overlap) |               (top) |        143 |        143 |       0 |    0 | 581 |      0 |      0 |          0 |
+|   reader                       |      operand_reader |        446 |        270 |     176 |    0 |  21 |      0 |      0 |          0 |
+|   t5_panel_storage.panel_ram   |    m7_a_panel_cache |        401 |        401 |       0 |    0 |   0 |     16 |      0 |          0 |
+|   t5_panel_storage.storage     | m7_overlap_tile_ram |        130 |        130 |       0 |    0 |   0 |      2 |      0 |          0 |
++--------------------------------+---------------------+------------+------------+---------+------+-----+--------+--------+------------+
+
+
