@@ -1,7 +1,8 @@
 # INT8 加速器供数、调度与利用率优化执行计划
 
 **版本：** 2.0 · 2026-11-29（Europe/Berlin）  
-**状态：** 当前 P4/P7 唯一加速器优化执行入口；U0～U8 为新增工作，尚未实现或验收。  
+**状态：** 当前 P4/P7 唯一加速器优化执行入口；U0～U8 以各任务证据及发布门记录当前状态。
+
 **范围：** 固定 Zipformer Small CTC INT8、16×16 输出驻留阵列、100 MHz、U8 A/动态 Za、S8 B/Zb=0、INT32 累加/输出；继承 T3/T5。先解决 PS 热路径、M5/M6 组调度、M7 数据供给与结果回收，取得可重复的完整 ASR CPU 净加速。  
 **排程决定：** 取消此前 I0～I7 INT4 开发计划；本轮不领取 INT4 量化/紧凑格式/新阵列、W4A4、M8 提频或扩大 DSP 阵列任务。历史实验与规格保留，不改变其证据状态。恢复精度切换必须由用户另行决定，不能由 agent 自动启动。
 
@@ -9,21 +10,21 @@
 
 ## 1. 领取与身份
 
-本文件在 main；实现基线是 `codex/throughput-t5-20261128T235649Z` 的 `53c3208664c4cd798eaae8079f2c6589ed9feb2d`（本次核对该分支与此 SHA 一致）。计划提交不是 RTL 基线。开工前重新检查分支尖端及后代差异、工作区状态、板包/工具能力；仅采用明确审阅并冻结的源码 SHA。建立隔离 worktree，不覆盖其他 agent 的修改，不为取得文档而把旧 main RTL 合入实现分支。可从固定 plan_commit 用 git show 读取本文件。
+计划版本从 `origin/main` 固定。历史实现基线为 T5 提交 `53c3208664c4cd798eaae8079f2c6589ed9feb2d`，已并入 `develop`。开工前复核后代差异、工作区状态及板包与工具能力，记录审阅后的源码 SHA。隔离验证使用 detached worktree，交付提交核对后纳入 `develop`，以 PR 合入 `main`。分支规则见 [AGENTS.md](../AGENTS.md)。
 
 ```bash
 (
 set -eu
-git fetch origin refs/heads/main:refs/remotes/origin/main refs/heads/codex/throughput-t5-20261128T235649Z:refs/remotes/origin/codex/throughput-t5-20261128T235649Z
+git fetch origin main develop
 plan_commit=$(git rev-parse origin/main)
 plan_blob=$(git rev-parse "$plan_commit:docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md")
 source_commit=53c3208664c4cd798eaae8079f2c6589ed9feb2d
 git cat-file -e "$source_commit^{commit}"
-git merge-base --is-ancestor "$source_commit" origin/codex/throughput-t5-20261128T235649Z
+git merge-base --is-ancestor "$source_commit" origin/develop
 git show "$plan_commit:docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md"
 printf '%s\n' "plan_commit=$plan_commit" "plan_blob=$plan_blob" "source_commit=$source_commit"
 run_id=$(date -u +%Y%m%dT%H%M%SZ)
-git worktree add -b "codex/int8-util-$run_id" "../ASR_Accelerator-int8-util-$run_id" "$source_commit"
+git worktree add --detach "../ASR_Accelerator-int8-util-$run_id" "$source_commit"
 )
 ```
 
