@@ -8,7 +8,23 @@
 #include <linux/spinlock.h>
 #include <linux/string.h>
 #include "asr_m6_control_generated.h"
+#ifdef ASR_BTT19_GROUP_EXEC
+#include <linux/clk.h>
+#include <linux/workqueue.h>
+#include "asr_btt19_board_generated.h"
+#include "asr_btt19_groups_generated.h"
+#define ASR_M6_JOINT_DMA_BASE ASR_BTT19_DMA_BASE
+#define ASR_M6_JOINT_M6_BASE ASR_BTT19_M6_BASE
+#define ASR_M6_JOINT_GPIO_BASE ASR_BTT19_GPIO_BASE
+#define ASR_M6_JOINT_WINDOW_BYTES ASR_BTT19_WINDOW_BYTES
+#define ASR_M6_JOINT_BTT_BITS ASR_BTT19_BTT_BITS
+#define ASR_M6_JOINT_FIXTURE_ID ASR_BTT19_USERID
+#define ASR_M6_JOINT_GPIO_RESET 0x00u
+#define ASR_M6_JOINT_GPIO_STATUS 0x08u
+#define ASR_M6_JOINT_RESET_BIT 1u
+#else
 #include "asr_m6_joint_board_generated.h"
+#endif
 #ifndef ASR_M6_JOINT_BTT_BITS
 #define ASR_M6_JOINT_BTT_BITS 16u
 #endif
@@ -96,6 +112,19 @@ static_assert(ASR_M6_JOINT_BTT_BITS == 16u, "legacy full replay requires 16-bit 
 #define ASR_P4_FULL_EXPECT_FFN3_TX_BYTES 20488u
 #define ASR_P4_FULL_EXPECT_M_VALID 16u
 #define ASR_P4_FULL_EXPECT_N_VALID 16u
+#ifdef ASR_BTT19_GROUP_EXEC
+static_assert(ASR_M6_JOINT_BTT_BITS == 19u, "BTT19 length width changed");
+static_assert(ASR_M6_JOINT_FIXTURE_ID == 0xf6060400u, "BTT19 fixture identity changed");
+static_assert(ASR_M6_ABI_VERSION == 0x80000004u, "BTT19 M6 ABI identity changed");
+static_assert(ASR_M6_BUILD_ID == 0xf6060002u, "BTT19 M6 build identity changed");
+static_assert(ASR_M6_CONFIG_ID == 0xf6060401u, "BTT19 M6 config identity changed");
+static_assert(sizeof(struct asr_projection_exec_request) == 40);
+static_assert(sizeof(struct asr_projection_exec_u3_request) == 48);
+static_assert(offsetof(struct asr_projection_exec_u3_request, cancel_ptr) == 40);
+#if !defined(ASR_P4_FULL_T5_PANEL_CACHE) || defined(ASR_U1_EXACT_TX_SLOTS) || defined(ASR_P4_FULL_CONV1_WORK_COUNT)
+#error "BTT19 requires compact T5 source records and its own group DMA buffer"
+#endif
+#else
 static_assert(ASR_M6_JOINT_BTT_BITS == 17u, "16x16 full replay requires 17-bit BTT");
 #ifdef ASR_P4_FULL_CONV1_WORK_COUNT
 static_assert(ASR_M6_JOINT_FIXTURE_ID == 0xf7001000u, "native Conv1 fixture identity changed");
@@ -109,6 +138,7 @@ static_assert(ASR_M6_BUILD_ID == 0xf6050001u, "T5 M6 build identity changed");
 static_assert(ASR_M6_CONFIG_ID == 0xf6050301u, "T5 M6 config identity changed");
 #else
 static_assert(ASR_M6_JOINT_FIXTURE_ID == 0xf6001000u, "16x16 replay fixture identity changed");
+#endif
 #endif
 #endif
 #else
@@ -128,6 +158,7 @@ static_assert(ASR_P4_FULL_TILE_BYTES == ASR_P4_FULL_EXPECT_TILE_BYTES,
 	"full replay tile size does not match generated array profile");
 static_assert(ASR_P4_FULL_OUT_K == 2432u && ASR_P4_FULL_FFN3_K == 640u,
 	"full replay K dimensions changed");
+#ifndef ASR_BTT19_GROUP_EXEC
 static_assert(ASR_M6_WORK_OUT_0_BLOCK_ID == 1u && ASR_M6_WORK_OUT_0_SHAPE_ID == 1u,
 	"full replay OUT identity changed");
 static_assert(ASR_M6_WORK_OUT_0_EXPECT_IN_BYTES == ASR_P4_FULL_EXPECT_OUT_TX_BYTES &&
@@ -138,6 +169,7 @@ static_assert(ASR_M6_WORK_FFN3_0_BLOCK_ID == 2u && ASR_M6_WORK_FFN3_0_SHAPE_ID =
 static_assert(ASR_M6_WORK_FFN3_0_EXPECT_IN_BYTES == ASR_P4_FULL_EXPECT_FFN3_TX_BYTES &&
 	ASR_M6_WORK_FFN3_0_EXPECT_OUT_BYTES == ASR_P4_FULL_EXPECT_TILE_BYTES,
 	"full replay FFN3 M6 profile changed");
+#endif
 static_assert(ASR_P4_FULL_OUT_WORK_COUNT == ASR_P4_FULL_EXPECT_WORKS &&
 	ASR_P4_FULL_FFN3_WORK_COUNT == ASR_P4_FULL_EXPECT_WORKS,
 	"full replay record count changed");
@@ -212,11 +244,23 @@ static_assert(ASR_P4_FULL_EXPECT_TILE_BYTES == 1024u, "native Conv1 output tile 
 #elif defined(ASR_PROJECTION_FULL_REPLAY)
 #define TRACE_PREFIX "ASR_P6_002_FULL_REPLAY_TRACE"
 #define RESULT_PREFIX "ASR_P6_002_FULL_REPLAY"
+#ifdef ASR_BTT19_GROUP_EXEC
+#define CONSUMER_COMPAT "asr,navigator-u3-btt19-test-v1"
+#define ASR_BTT19_POLL_MS 10
+/* Development recovery bound. Board evidence is required for qualification. */
+#define ASR_BTT19_RECOVERY_MS 3000
+#else
 #define CONSUMER_COMPAT "asr,navigator-projection-replay-v1"
+#endif
 #define TRACE_FIXTURE ASR_M6_JOINT_FIXTURE_ID
 #undef MAX_LEN
+#ifdef ASR_BTT19_GROUP_EXEC
+#define MAX_LEN ASR_BTT19_MAX_GROUP_TX_BYTES
+#define REPLAY_RX_BYTES ASR_BTT19_MAX_GROUP_RX_BYTES
+#else
 #define MAX_LEN ASR_M6_WORK_OUT_0_EXPECT_IN_BYTES
 #define REPLAY_RX_BYTES ASR_P4_FULL_EXPECT_TILE_BYTES
+#endif
 #undef BUF_SIZE
 #define BUF_SIZE (GUARD + MAX_LEN + 32 + 32)
 #else
@@ -246,6 +290,10 @@ struct callback_state {
 	u32 tag, epoch;
 	const char *name;
 	bool result_valid, seen;
+#ifdef ASR_BTT19_GROUP_EXEC
+	u64 generation;
+	u32 residue;
+#endif
 #ifdef ASR_PROJECTION_EXEC
 	u64 when_ns;
 #endif
@@ -274,6 +322,12 @@ struct probe_state {
 	void __iomem *regs, *m6, *gpio;
 	struct resource *m6_region, *gpio_region;
 	int irq;
+#ifdef ASR_BTT19_GROUP_EXEC
+	int tx_irq, rx_irq;
+	struct clk *fclk;
+	u64 cancel_ptr;
+	bool callback_conflict, dma_irqs_fenced;
+#endif
 	bool irq_requested, irq_disabled;
 	struct completion irq_done, activity;
 	u32 irq_status, irq_tag, irq_state, irq_error, irq_in, irq_out;
@@ -343,6 +397,94 @@ static bool test_guard_fault_consumed;
 static bool exec_offline;
 static bool exec_initialized;
 #endif
+#ifdef ASR_BTT19_GROUP_EXEC
+static int projection_exec_batch_cancelled(u64 cancel_ptr);
+
+static void btt19_stop_expired(struct work_struct *work)
+{
+	WRITE_ONCE(exec_offline, true);
+	pr_err("ASR_BTT19 retirement deadline expired; retaining resources\n");
+}
+
+static DECLARE_DELAYED_WORK(btt19_stop_watchdog, btt19_stop_expired);
+
+static unsigned long btt19_arm_stop_watchdog(void)
+{
+	unsigned long delay = msecs_to_jiffies(ASR_BTT19_RECOVERY_MS);
+	unsigned long deadline = jiffies + delay;
+
+	schedule_delayed_work(&btt19_stop_watchdog, delay);
+	return deadline;
+}
+
+static bool btt19_stop_watchdog_expired(unsigned long deadline)
+{
+	cancel_delayed_work_sync(&btt19_stop_watchdog);
+	if (time_after_eq(jiffies, deadline))
+		WRITE_ONCE(exec_offline, true);
+	return READ_ONCE(exec_offline);
+}
+
+static int btt19_cancelled(void)
+{
+	if (signal_pending(current))
+		return -ERESTARTSYS;
+	return p.cancel_ptr ? projection_exec_batch_cancelled(p.cancel_ptr) : 0;
+}
+
+static bool btt19_clock_ready(void)
+{
+	unsigned long hz = clk_get_rate(p.fclk);
+
+	return hz == ASR_BTT19_FCLK_HZ || hz == ASR_BTT19_FCLK_HZ - 1;
+}
+
+static int btt19_dma_irq(struct device_node *channel, u32 spi)
+{
+	struct of_phandle_args irq;
+	bool valid;
+
+	if (of_irq_parse_one(channel, 0, &irq))
+		return -EINVAL;
+	valid = irq.args_count == 3 && !irq.args[0] &&
+		irq.args[1] == spi && irq.args[2] == 4;
+	of_node_put(irq.np);
+	return valid ? of_irq_get(channel, 0) : -EINVAL;
+}
+
+static int btt19_bind_clock(struct device_node *dma)
+{
+	struct of_phandle_args assigned, input;
+	u32 rate;
+	bool valid;
+	int ret;
+
+	if (of_property_read_u32(dma, "assigned-clock-rates", &rate) || rate != ASR_BTT19_FCLK_HZ)
+		return -EINVAL;
+	ret = of_parse_phandle_with_args(dma, "assigned-clocks", "#clock-cells", 0, &assigned);
+	if (ret)
+		return ret;
+	ret = of_parse_phandle_with_args(dma, "clocks", "#clock-cells", 0, &input);
+	if (ret) {
+		of_node_put(assigned.np);
+		return ret;
+	}
+	valid = assigned.np == input.np && of_node_name_eq(input.np, "clkc") &&
+		assigned.args_count == 1 && input.args_count == 1 &&
+		assigned.args[0] == ASR_BTT19_FCLK_INDEX && input.args[0] == ASR_BTT19_FCLK_INDEX;
+	of_node_put(input.np);
+	of_node_put(assigned.np);
+	if (!valid)
+		return -EINVAL;
+	p.fclk = of_clk_get(dma, 0);
+	if (IS_ERR(p.fclk)) {
+		ret = PTR_ERR(p.fclk);
+		p.fclk = NULL;
+		return ret;
+	}
+	return btt19_clock_ready() ? 0 : -ERANGE;
+}
+#endif
 
 static void done_cb(void *arg, const struct dmaengine_result *res)
 {
@@ -354,10 +496,18 @@ static void done_cb(void *arg, const struct dmaengine_result *res)
 
 	spin_lock_irqsave(&p.event_lock, flags);
 	duplicate = cb->seen;
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (duplicate && (cb->result_valid != !!res ||
+	    (res && (cb->result != res->result || cb->residue != res->residue))))
+		p.callback_conflict = true;
+#endif
 	if (!duplicate) {
 		cb->seen = true;
 		cb->result = res ? res->result : DMA_TRANS_ABORTED;
 		cb->result_valid = !!res;
+#ifdef ASR_BTT19_GROUP_EXEC
+		cb->residue = res ? res->residue : 0;
+#endif
 #ifdef ASR_PROJECTION_EXEC
 		cb->when_ns = when;
 #endif
@@ -367,6 +517,10 @@ static void done_cb(void *arg, const struct dmaengine_result *res)
 	trace_info(TRACE_PREFIX " %s EVENT kind=%s epoch=%u tag=%u seq=%u ns=%llu cookie=%d valid=%d result=%d duplicate=%d\n",
 		run_id, cb->name, cb->epoch, cb->tag, seq, (unsigned long long)when, cb->cookie, cb->result_valid, cb->result, duplicate);
 	if (!duplicate) { complete(&cb->done); complete(&p.activity); }
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (duplicate && READ_ONCE(p.callback_conflict))
+		complete(&p.activity);
+#endif
 }
 
 #ifndef ASR_PROJECTION_EXEC
@@ -555,6 +709,19 @@ static int validate_dt(struct device_node **consumer)
 			of_node_put(ch);
 			goto out_b;
 		}
+#ifdef ASR_BTT19_GROUP_EXEC
+		if (of_device_is_compatible(ch, "xlnx,axi-dma-mm2s-channel")) {
+			p.tx_irq = btt19_dma_irq(ch, ASR_BTT19_MM2S_SPI);
+			val = p.tx_irq > 0;
+		} else {
+			p.rx_irq = btt19_dma_irq(ch, ASR_BTT19_S2MM_SPI);
+			val = p.rx_irq > 0;
+		}
+		if (!val) {
+			of_node_put(ch);
+			goto out_b;
+		}
+#endif
 		tx_channels += !!of_device_is_compatible(ch, "xlnx,axi-dma-mm2s-channel");
 		rx_channels += !!of_device_is_compatible(ch, "xlnx,axi-dma-s2mm-channel");
 		channels++;
@@ -590,6 +757,28 @@ static bool ready_to_start(void)
 		(tc & irqs) == irqs && (rc & irqs) == irqs;
 }
 
+#ifdef ASR_BTT19_GROUP_EXEC
+static void btt19_fence_dma_irqs(void)
+{
+	if (!p.dma_irqs_fenced) {
+		disable_irq_nosync(p.tx_irq);
+		disable_irq_nosync(p.rx_irq);
+		p.dma_irqs_fenced = true;
+	}
+	synchronize_irq(p.tx_irq);
+	synchronize_irq(p.rx_irq);
+}
+
+static void btt19_unfence_dma_irqs(void)
+{
+	if (p.dma_irqs_fenced) {
+		enable_irq(p.rx_irq);
+		enable_irq(p.tx_irq);
+		p.dma_irqs_fenced = false;
+	}
+}
+#endif
+
 /* Provider's terminate reports success even when reset fails. Read back both. */
 static bool stop_and_prove(void)
 {
@@ -597,13 +786,26 @@ static bool stop_and_prove(void)
 	int t, r, poll;
 	bool stopped;
 
+#ifdef ASR_BTT19_GROUP_EXEC
+	/* Fixed provider resets may re-enable hardware IRQs. Fence IRQ handlers first. */
+	btt19_fence_dma_irqs();
+	t = dmaengine_terminate_async(p.tx);
+	r = dmaengine_terminate_async(p.rx);
+#else
 	t = dmaengine_terminate_sync(p.tx);
 	r = dmaengine_terminate_sync(p.rx);
+#endif
 	poll = readl_poll_timeout(p.regs + RX_CR, v,
 		!(v & (CR_RUN | CR_RESET)) &&
 		!(readl(p.regs + TX_CR) & (CR_RUN | CR_RESET)) &&
 		(readl(p.regs + RX_SR) & SR_HALTED) &&
 		(readl(p.regs + TX_SR) & SR_HALTED), 100, 1000000);
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (!poll) {
+		dmaengine_synchronize(p.tx);
+		dmaengine_synchronize(p.rx);
+	}
+#endif
 	tc = readl(p.regs + TX_CR); ts = readl(p.regs + TX_SR);
 	rc = readl(p.regs + RX_CR); rs = readl(p.regs + RX_SR);
 	trace_info(TRACE_PREFIX " %s STOP tx_cr=%08x tx_sr=%08x rx_cr=%08x rx_sr=%08x terminate_tx=%d terminate_rx=%d\n",
@@ -611,6 +813,9 @@ static bool stop_and_prove(void)
 	stopped = !t && !r && !poll &&
 		!(tc & (CR_RUN | CR_RESET)) && !(rc & (CR_RUN | CR_RESET)) &&
 		(ts & SR_HALTED) && (rs & SR_HALTED);
+#ifdef ASR_BTT19_GROUP_EXEC
+	stopped = stopped && !((ts | rs) & GENMASK(14, 12));
+#endif
 	if (!stopped) {
 #ifdef ASR_PROJECTION_EXEC
 		pr_err("ASR_HYBRID M5_STOP_FAIL tx_cr=%08x tx_sr=%08x rx_cr=%08x rx_sr=%08x terminate_tx=%d terminate_rx=%d poll=%d\n",
@@ -691,6 +896,9 @@ static irqreturn_t joint_irq(int irq, void *data)
 		duplicate = true;
 		seq = 0;
 	} else {
+		/* Before rebinding a tag, the group path drains the previous M6 ISR
+		 * and clears its event register. A different live tag is a fault.
+		 */
 		unexpected = true;
 		seq = 0;
 		st->unexpected_irq = true;
@@ -819,9 +1027,16 @@ static const u8 *projection_tx(const struct work_case *w)
 {
 	const struct asr_full_replay_record *r = w->full_record;
 #ifdef ASR_PROJECTION_EXEC
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (!p.user_tx || w->in_len > p.user_tx_bytes ||
+	    p.user_tx_offset > p.user_tx_bytes - w->in_len)
+		return NULL;
+	(void)r;
+#else
 	if (!p.user_tx || !r || r->in_len > p.user_tx_bytes ||
 	    p.user_tx_offset > p.user_tx_bytes - r->in_len)
 		return NULL;
+#endif
 	return p.user_tx + p.user_tx_offset;
 #else
 	if (!r || r->tx_offset > p.vectors->size || r->in_len > p.vectors->size - r->tx_offset)
@@ -1122,6 +1337,9 @@ static int m6_config(const struct work_case *w)
 	p.irq_when_ns = 0;
 #endif
 	p.unexpected_irq = false;
+#ifdef ASR_BTT19_GROUP_EXEC
+	p.callback_conflict = false;
+#endif
 	p.current_tag = w->tag;
 	spin_unlock_irqrestore(&p.event_lock, flags);
 	writel(w->block, p.m6 + ASR_M6_REG_BLOCK_ID);
@@ -1166,7 +1384,13 @@ static bool wait_until(struct completion *done, unsigned long deadline)
 
 	if (time_after_eq(now, deadline)) return false;
 #ifdef ASR_PROJECTION_EXEC
-	return wait_for_completion_interruptible_timeout(done, deadline - now) > 0;
+	return wait_for_completion_interruptible_timeout(done,
+#ifdef ASR_BTT19_GROUP_EXEC
+		min(deadline - now, msecs_to_jiffies(ASR_BTT19_POLL_MS))
+#else
+		deadline - now
+#endif
+		) > 0;
 #else
 	return wait_for_completion_timeout(done, deadline - now) != 0;
 #endif
@@ -1177,7 +1401,12 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 #ifndef ASR_PROJECTION_EXEC
 	size_t i;
 #endif
+#ifdef ASR_BTT19_GROUP_EXEC
+	size_t cap = w->out_len;
+	unsigned long retire_deadline;
+#else
 	size_t cap = ALIGN(w->out_len + 32, 8);
+#endif
 	u32 cr, sr, addr, btt, actual = 0, state, ev, in_count, out_count;
 	bool armed = false, tx = false, rx = false, irq = false, guards = true;
 #if defined(ASR_PROJECTION_REPLAY) || defined(ASR_PROJECTION_FULL_REPLAY)
@@ -1216,7 +1445,7 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	/* The payload copy initializes every submitted byte. Keep the full
 	 * leading and trailing guard, including bytes left by a longer work.
 	 */
-	if (p.txbuf_bytes < GUARD || w->in_len > p.txbuf_bytes - GUARD) {
+	if (p.txbuf_bytes < 2 * GUARD || w->in_len > p.txbuf_bytes - 2 * GUARD) {
 		ret = -EINVAL;
 		goto stop;
 	}
@@ -1234,8 +1463,16 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 #endif
 	p.txcb.name = "TX"; p.txcb.tag = w->tag; p.txcb.epoch = p.epoch;
 	p.rxcb.name = "RX"; p.rxcb.tag = w->tag; p.rxcb.epoch = p.epoch;
+#ifdef ASR_BTT19_GROUP_EXEC
+	p.txcb.generation = p.job_gen;
+	p.rxcb.generation = p.job_gen;
+#endif
 	ret = m6_config(w);
 	if (ret) goto stop;
+#ifdef ASR_BTT19_GROUP_EXEC
+	ret = btt19_cancelled();
+	if (ret) goto stop;
+#endif
 	if (time_after_eq(jiffies, deadline)) { ret = -ETIMEDOUT; goto stop; }
 	ret = submit(p.rx, p.rxdma + GUARD, cap, DMA_DEV_TO_MEM, &p.rxcb);
 	if (ret) goto stop;
@@ -1256,6 +1493,10 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 #ifdef ASR_PROJECTION_EXEC
 	phase_ns = ktime_get_ns();
 	start_when_ns = phase_ns;
+#endif
+#ifdef ASR_BTT19_GROUP_EXEC
+	ret = btt19_cancelled();
+	if (ret) goto stop;
 #endif
 	ret = m6_start(w);
 	if (ret || time_after_eq(jiffies, prep_deadline)) { if (!ret) ret = -ETIMEDOUT; goto stop; }
@@ -1282,6 +1523,10 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 #ifdef ASR_PROJECTION_EXEC
 	if (signal_pending(current)) { ret = -ERESTARTSYS; goto stop; }
 #endif
+#ifdef ASR_BTT19_GROUP_EXEC
+	ret = btt19_cancelled();
+	if (ret) goto stop;
+#endif
 	if (completion_done(&p.irq_done) || READ_ONCE(p.unexpected_irq) ||
 	    (readl(p.m6 + ASR_M6_REG_STATUS) & (ASR_M6_STATUS_ERROR | ASR_M6_STATUS_ABORTED | ASR_M6_STATUS_DONE))) {
 		ret = -EIO; goto stop;
@@ -1300,7 +1545,9 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	wait_loop_begin_ns = ktime_get_ns();
 #endif
 	while (time_before(jiffies, deadline)) {
-#ifdef ASR_PROJECTION_EXEC
+#ifdef ASR_BTT19_GROUP_EXEC
+		if (READ_ONCE(p.callback_conflict)) { ret = -EIO; goto stop; }
+#elif defined(ASR_PROJECTION_EXEC)
 		if (signal_pending(current)) { ret = -ERESTARTSYS; break; }
 #endif
 		if (READ_ONCE(p.unexpected_irq) ||
@@ -1311,6 +1558,10 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 			break;
 		if (completion_done(&p.txcb.done) && completion_done(&p.rxcb.done) && completion_done(&p.irq_done))
 			break;
+#ifdef ASR_BTT19_GROUP_EXEC
+		ret = btt19_cancelled();
+		if (ret) goto stop;
+#endif
 		wait_until(&p.activity, deadline);
 	}
 	#ifdef ASR_PROJECTION_EXEC
@@ -1339,6 +1590,12 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	    !(cr & SR_IDLE) || !(sr & SR_IDLE) || (cr & (SR_ERRORS | SR_SG | SR_HALTED)) ||
 	    (sr & (SR_ERRORS | SR_SG | SR_HALTED)) || actual != w->out_len)
 		ret = -EIO;
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (p.txcb.generation != p.job_gen || p.rxcb.generation != p.job_gen ||
+	    p.txcb.epoch != p.epoch || p.rxcb.epoch != p.epoch ||
+	    p.txcb.tag != w->tag || p.rxcb.tag != w->tag)
+		ret = -EIO;
+#endif
 #ifdef ASR_PROJECTION_EXEC
 	phase_end_ns = ktime_get_ns();
 	p.work_profile.wait_ns = phase_end_ns - phase_ns;
@@ -1412,8 +1669,28 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 		#ifdef ASR_PROJECTION_EXEC
 		phase_end_ns = ktime_get_ns();
 		#endif
+#ifdef ASR_BTT19_GROUP_EXEC
+		retire_deadline = btt19_arm_stop_watchdog();
+		btt19_fence_dma_irqs();
+#endif
 		dmaengine_synchronize(p.tx); dmaengine_synchronize(p.rx);
 		synchronize_irq(p.irq);
+#ifdef ASR_BTT19_GROUP_EXEC
+		cr = readl(p.regs + TX_SR);
+		sr = readl(p.regs + RX_SR);
+		if (READ_ONCE(p.callback_conflict) || READ_ONCE(p.unexpected_irq) ||
+		    !(cr & SR_IDLE) || !(sr & SR_IDLE) ||
+		    ((cr | sr) & (SR_ERRORS | SR_SG | SR_HALTED | GENMASK(14, 12))) ||
+		    readl(p.m6 + ASR_M6_REG_STATUS) != ASR_M6_STATUS_DONE ||
+		    readl(p.m6 + ASR_M6_REG_IRQ_STATUS) != ASR_M6_IRQ_DONE ||
+		    readl(p.m6 + ASR_M6_REG_ACTIVE_TAG) != w->tag ||
+		    readl(p.m6 + ASR_M6_REG_ERROR_CODE) ||
+		    readl(p.regs + RX_LEN) != w->out_len) {
+			ret = -EIO;
+			btt19_stop_watchdog_expired(retire_deadline);
+			goto stop;
+		}
+#endif
 		#ifdef ASR_PROJECTION_EXEC
 		p.work_profile.callback_sync_ns = ktime_get_ns() - phase_end_ns;
 		phase_end_ns = ktime_get_ns();
@@ -1422,6 +1699,12 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 		if (readl_poll_timeout(p.m6 + ASR_M6_REG_STATUS, state,
 			!state && !readl(p.m6 + ASR_M6_REG_IRQ_STATUS), 10, 100000))
 			ret = -EIO;
+#ifdef ASR_BTT19_GROUP_EXEC
+		if (btt19_stop_watchdog_expired(retire_deadline) && !ret)
+			ret = -ETIMEDOUT;
+		if (!ret)
+			btt19_unfence_dma_irqs();
+#endif
 		#ifdef ASR_PROJECTION_EXEC
 		p.work_profile.ack_readback_ns = ktime_get_ns() - phase_end_ns;
 		#endif
@@ -1434,6 +1717,11 @@ static int run_work(const struct work_case *w, bool missing, bool retry)
 	p.work_profile.pl_when_ns = p.irq_when_ns;
 #endif
 stop:
+#ifdef ASR_BTT19_GROUP_EXEC
+	/* The group ioctl owns recovery and the private two-panel result. */
+	if (ret)
+		return ret;
+#endif
 	if (missing || ret) {
 		writel(0, p.m6 + ASR_M6_REG_IRQ_ENABLE);
 		readl(p.m6 + ASR_M6_REG_IRQ_ENABLE);
@@ -1496,6 +1784,11 @@ static bool timeout_guards(const struct work_case *w)
 static void cleanup(void)
 {
 	if (p.irq_requested) free_irq(p.irq, &p);
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (p.fclk)
+		clk_put(p.fclk);
+	btt19_unfence_dma_irqs();
+#endif
 #ifdef ASR_PROJECTION_EXEC
 	{
 		unsigned int i;
@@ -1604,6 +1897,7 @@ static unsigned int exec_projection_slot(u32 id)
 	return 3;
 }
 
+#ifndef ASR_BTT19_GROUP_EXEC
 static size_t exec_work_tx_capacity(u32 id, bool hits_only)
 {
 	const struct asr_full_replay_record *records;
@@ -1638,6 +1932,7 @@ static size_t exec_work_tx_capacity(u32 id, bool hits_only)
 	}
 	return max;
 }
+#endif
 
 static int projection_exec_alloc_tx(struct exec_dma_buffer *buf, size_t work_bytes)
 {
@@ -1653,13 +1948,20 @@ static int projection_exec_alloc_tx(struct exec_dma_buffer *buf, size_t work_byt
 
 static int projection_exec_alloc_buffers(void)
 {
+#ifndef ASR_BTT19_GROUP_EXEC
 	static const u32 projection_ids[] = {
 		ASR_PROJECTION_EXEC_OUT, ASR_PROJECTION_EXEC_FFN3,
 		ASR_PROJECTION_EXEC_CONV1,
 	};
 	unsigned int i;
+#endif
 	int ret;
 
+#ifdef ASR_BTT19_GROUP_EXEC
+	ret = projection_exec_alloc_tx(&p.exec_tx[0], MAX_LEN);
+	if (ret)
+		return ret;
+#else
 	for (i = 0; i < ARRAY_SIZE(projection_ids); ++i) {
 		size_t work_bytes = exec_work_tx_capacity(projection_ids[i], false);
 
@@ -1680,6 +1982,7 @@ static int projection_exec_alloc_buffers(void)
 		if (ret)
 			return ret;
 	}
+#endif
 #endif
 	p.exec_rx.bytes = GUARD + REPLAY_RX_BYTES + 64u;
 	p.exec_rx.cpu = dma_alloc_coherent(p.dma_dev, p.exec_rx.bytes,
@@ -1737,6 +2040,10 @@ static int projection_exec_open(struct inode *inode, struct file *file)
 {
 	if (!capable(CAP_SYS_RAWIO))
 		return -EPERM;
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (READ_ONCE(exec_offline) || !btt19_clock_ready())
+		return -ESHUTDOWN;
+#endif
 	if (atomic_cmpxchg(&exec_opened, 0, 1))
 		return -EBUSY;
 	return nonseekable_open(inode, file);
@@ -1771,6 +2078,11 @@ static int projection_exec_reacquire_channels(void)
 	if (dmaengine_get_dma_device(p.tx) != p.dma_dev ||
 	    dmaengine_get_dma_device(p.rx) != p.dma_dev || !ready_to_start())
 		return -EIO;
+#ifdef ASR_BTT19_GROUP_EXEC
+	if ((readl(p.regs + TX_SR) | readl(p.regs + RX_SR)) & GENMASK(14, 12))
+		return -EIO;
+	btt19_unfence_dma_irqs();
+#endif
 	return 0;
 }
 
@@ -1805,10 +2117,39 @@ static void projection_exec_quarantine(void)
 
 static bool projection_exec_stop_session(void)
 {
+#ifdef ASR_BTT19_GROUP_EXEC
+	bool stopped, expired;
+	unsigned long deadline;
+
+	if (p.quarantine)
+		return false;
+	deadline = btt19_arm_stop_watchdog();
+	writel(0, p.m6 + ASR_M6_REG_IRQ_ENABLE);
+	readl(p.m6 + ASR_M6_REG_IRQ_ENABLE);
+	synchronize_irq(p.irq);
+	if (readl(p.m6 + ASR_M6_REG_STATUS) & ASR_M6_STATUS_BUSY)
+		writel(ASR_M6_CMD_ABORT, p.m6 + ASR_M6_REG_COMMAND);
+	stopped = stop_and_prove() && reset_local();
+	expired = btt19_stop_watchdog_expired(deadline);
+	if (!stopped) {
+		projection_exec_quarantine();
+		return false;
+	}
+	if (expired) {
+		WRITE_ONCE(exec_offline, true);
+		exec_needs_stop = false;
+		exec_needs_rearm = false;
+		pr_info("ASR_BTT19 late stop proof permits cleanup; device remains offline\n");
+		return false;
+	}
+	pr_info("ASR_BTT19 STOP job_id=%llu mm2s_halted=1 s2mm_halted=1 provider_irqs_drained=1 callbacks_drained=1 m6_reset=1\n",
+		(unsigned long long)p.job_id);
+#else
 	if (p.quarantine || !stop_and_prove() || !reset_local()) {
 		projection_exec_quarantine();
 		return false;
 	}
+#endif
 	exec_needs_stop = false;
 	/* Shared DMA reset clears the peer channel's interrupt enables. */
 	exec_needs_rearm = true;
@@ -1854,6 +2195,167 @@ static int projection_exec_batch_cancelled(u64 cancel_ptr)
 	return value ? -ECANCELED : 0;
 }
 
+#ifdef ASR_BTT19_GROUP_EXEC
+static long btt19_projection_ioctl(unsigned long arg)
+{
+	struct asr_projection_exec_u3_request u3;
+	struct asr_projection_exec_request *req = &u3.run;
+	const struct asr_btt19_group_record *groups;
+	void __user *request = (void __user *)arg;
+	u8 *input;
+	u32 tag, tx_bytes = 0, rx_bytes = 0;
+	unsigned int i;
+	int ret;
+
+	if (!capable(CAP_SYS_RAWIO))
+		return -EPERM;
+	if (READ_ONCE(exec_offline))
+		return -ESHUTDOWN;
+	if (copy_from_user(&u3, request, sizeof(u3)))
+		return -EFAULT;
+	if (req->projection == ASR_PROJECTION_EXEC_OUT)
+		groups = &asr_btt19_groups[0];
+	else if (req->projection == ASR_PROJECTION_EXEC_FFN3)
+		groups = &asr_btt19_groups[2];
+	else
+		return -EINVAL;
+	if (req->job_id || req->completed_works || !req->tx_ptr || !req->rx_ptr || !u3.cancel_ptr)
+		return -EINVAL;
+	if (upper_32_bits(req->tx_ptr | req->rx_ptr | u3.cancel_ptr) ||
+	    !access_ok(u64_to_user_ptr(req->tx_ptr), req->tx_bytes) ||
+	    !access_ok(u64_to_user_ptr(req->rx_ptr), req->rx_bytes))
+		return -EFAULT;
+	for (i = 0; i < 2; ++i) {
+		const struct asr_btt19_group_record *g = &groups[i];
+
+		if (g->block_id != req->projection || g->job_tx_offset_bytes != tx_bytes ||
+		    g->job_rx_offset_bytes != rx_bytes || !g->tx_bytes ||
+		    !g->rx_bytes || g->tx_bytes > MAX_LEN || g->rx_bytes > REPLAY_RX_BYTES ||
+		    (g->tx_bytes | g->rx_bytes) & 7u)
+			return -EINVAL;
+		tx_bytes += g->tx_bytes;
+		rx_bytes += g->rx_bytes;
+	}
+	if (req->tx_bytes != tx_bytes || req->rx_bytes != rx_bytes ||
+	    rx_bytes != ASR_PROJECTION_EXEC_RX_BYTES)
+		return -EINVAL;
+	ret = projection_exec_batch_cancelled(u3.cancel_ptr);
+	if (ret)
+		return ret;
+	if (mutex_lock_interruptible(&exec_lock))
+		return -ERESTARTSYS;
+	input = NULL;
+	if (!exec_initialized || READ_ONCE(exec_offline) || p.quarantine ||
+	    !btt19_clock_ready()) {
+		ret = -ESHUTDOWN;
+		goto out;
+	}
+	p.cancel_ptr = u3.cancel_ptr;
+	ret = btt19_cancelled();
+	if (ret)
+		goto out;
+	input = vmemdup_user(u64_to_user_ptr(req->tx_ptr), tx_bytes);
+	if (IS_ERR(input)) {
+		ret = PTR_ERR(input);
+		input = NULL;
+		goto out;
+	}
+	if (exec_needs_rearm) {
+		ret = projection_exec_reacquire_channels();
+		if (ret) {
+			WRITE_ONCE(exec_offline, true);
+			goto out;
+		}
+		exec_needs_rearm = false;
+	}
+	if (exec_needs_stop ? !projection_exec_job_idle() : !ready_to_start()) {
+		ret = -EBUSY;
+		goto out;
+	}
+	tag = atomic_read(&exec_tag_sequence);
+	p.job_gen = atomic64_inc_return(&exec_job_sequence);
+	if (!p.job_gen || !tag || tag > U32_MAX - (2 * ASR_BTT19_LEAF_COUNT - 1)) {
+		WRITE_ONCE(exec_offline, true);
+		ret = -EOVERFLOW;
+		goto out;
+	}
+	atomic_set(&exec_tag_sequence, tag + 2 * ASR_BTT19_LEAF_COUNT);
+	p.job_id = p.job_gen;
+	p.user_tx = input;
+	p.user_tx_bytes = tx_bytes;
+	/* Both projections reuse one coherent group pair and a private staging result. */
+	ret = projection_exec_select_buffers(ASR_PROJECTION_EXEC_OUT);
+	if (ret)
+		goto out;
+	for (i = 0; i < 2; ++i) {
+		const struct asr_btt19_group_record *g = &groups[i];
+		struct work_case work = {
+			.block = g->block_id, .shape = g->shape_id, .work = g->selector,
+			.in_len = g->tx_bytes, .out_len = g->rx_bytes,
+			.tag = tag + i * ASR_BTT19_LEAF_COUNT,
+		};
+
+		ret = btt19_cancelled();
+		if (ret && !i)
+			goto out;
+		if (ret)
+			goto recover;
+		exec_needs_stop = true;
+		p.user_tx_offset = g->job_tx_offset_bytes;
+		ret = t5_program_job_generation();
+		if (!ret)
+			ret = run_work(&work, false, false);
+		if (ret)
+			goto recover;
+		memcpy(p.aggregate + g->job_rx_offset_bytes, p.rxbuf + GUARD, g->rx_bytes);
+		if (profile_detail)
+			pr_info("ASR_BTT19 GROUP job_id=%llu tag=%u selector=%08x tx=%u rx=%u cycles=%llu\n",
+				(unsigned long long)p.job_id, work.tag, work.work, work.in_len,
+				work.out_len, (unsigned long long)p.work_profile.m6_cycles);
+	}
+	ret = btt19_cancelled();
+	if (ret)
+		goto recover;
+	/* Userspace receives only private scratch. HAL publishes after final arbitration. */
+	if (copy_to_user(u64_to_user_ptr(req->rx_ptr), p.aggregate, rx_bytes)) {
+		ret = -EFAULT;
+		goto recover;
+	}
+	ret = btt19_cancelled();
+	if (ret)
+		goto recover;
+	req->completed_works = 2 * ASR_BTT19_LEAF_COUNT;
+	req->job_id = p.job_id;
+	if (copy_to_user(request, &u3, sizeof(u3))) {
+		ret = -EFAULT;
+		goto recover;
+	}
+	goto out;
+
+recover:
+	pr_err("ASR_BTT19 job_id=%llu group=%u first_error=%d\n",
+	       (unsigned long long)p.job_id, i, ret);
+	/* A signal after accepting a group may not transparently replay the job. */
+	if (ret == -ERESTARTSYS)
+		ret = -EINTR;
+	if (projection_exec_stop_session()) {
+		if (!++p.epoch)
+			projection_exec_quarantine();
+	} else {
+		ret = -ESHUTDOWN;
+	}
+out:
+	p.cancel_ptr = 0;
+	p.user_tx = NULL;
+	p.user_tx_offset = 0;
+	p.user_tx_bytes = 0;
+	memzero_explicit(p.aggregate, p.aggregate_bytes);
+	mutex_unlock(&exec_lock);
+	kvfree(input);
+	return ret;
+}
+#endif
+
 static long projection_exec_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
 	struct asr_projection_exec_request req;
@@ -1874,6 +2376,11 @@ static long projection_exec_ioctl(struct file *file, unsigned int cmd, unsigned 
 	unsigned int work;
 	int ret;
 
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (cmd == ASR_PROJECTION_EXEC_U3_RUN)
+		return btt19_projection_ioctl(arg);
+	return -ENOTTY;
+#endif
 	ioctl_start_ns = ktime_get_ns();
 	batch = cmd == ASR_PROJECTION_EXEC_CONV1_BATCH;
 	if (!batch && cmd != ASR_PROJECTION_EXEC_RUN)
@@ -2293,6 +2800,10 @@ static int __init joint_init(void)
 	of_node_put(provider.np);
 	if (ret) goto unlock;
 	p.dma_dev = get_device(txdev);
+#ifdef ASR_BTT19_GROUP_EXEC
+	ret = btt19_bind_clock(txdev->of_node);
+	if (ret) goto unlock;
+#endif
 	p.m6_region = request_mem_region(ASR_M6_JOINT_M6_BASE, ASR_M6_JOINT_WINDOW_BYTES, "asr-m6-joint");
 	if (!p.m6_region) { ret = -EBUSY; goto unlock; }
 	p.gpio_region = request_mem_region(ASR_M6_JOINT_GPIO_BASE, ASR_M6_JOINT_WINDOW_BYTES, "asr-m6-joint-reset");
@@ -2306,6 +2817,12 @@ static int __init joint_init(void)
 		run_id, TRACE_FIXTURE, ASR_M6_IP_ID, ASR_M6_ABI_VERSION, ASR_M6_BUILD_ID, ASR_M6_CONFIG_ID);
 	p.irq = platform_get_irq(p.consumer, 0);
 	if (p.irq < 0) { ret = p.irq; goto unlock; }
+#ifdef ASR_BTT19_GROUP_EXEC
+	if (p.irq == p.tx_irq || p.irq == p.rx_irq || p.tx_irq == p.rx_irq) {
+		ret = -EINVAL;
+		goto unlock;
+	}
+#endif
 	init_completion(&p.irq_done);
 	init_completion(&p.activity);
 	writel(0, p.m6 + ASR_M6_REG_IRQ_ENABLE);

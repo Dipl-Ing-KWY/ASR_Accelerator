@@ -1,0 +1,133 @@
+{
+  "task": "V05-02",
+  "status": "IN_PROGRESS",
+  "deployable": false,
+  "source_commit": "e2e8721a416dc73423670dadd07879311f0c0915",
+  "plan_git_blob": "a8bec4d20a2d0d57dd0b08767fe755c714d64ae1",
+  "public_contract_sha256": "eb2c6b0784395af958c47f194abb07750a2e74a4afe01122a64e95a584ed25d2",
+  "artifacts": {
+    "generated_candidate_manifest_sha256": "e49480d079d14bc0660f26e9cc12c540400cfac36e86eb56f0341cb9cbd9a00c",
+    "dtbo_sha256": "81093eb2072e1151d71d88092ed4bcdecce7604068cec990656fc151d46e72f0",
+    "r3_group_profile_sha256": "e143bd5ff9a477f00268be577cb0a0778a0198e1b4076dd7618084f295e245bb",
+    "arm32_hal_sha256": "4c688426a3a67268e6a5d4d41283c55b637c5a463ea1b9a09e4bbff0c40f8740",
+    "arm32_t5_hal_sha256": "e24055934cf28b58353a1444a1a6f168a28c004751a345aea4b92b9a47899171",
+    "arm32_numeric_tool_sha256": "5b48ab9f05d5195fc92c83c338a97c5efbd4c4a532d580f16569412ccfda9ac1",
+    "axis_tx_hex_sha256": "3ad03536462626bf1f3df5ad3c4f4ff7abae8326b9d1064c74424a63583b8808",
+    "axis_int32_hex_sha256": "7ec1c812bbcb4fe0718f6ea8f19f8edf29f337ed536238faec576f984d2fc0ea",
+    "original_xsim_log_sha256": "0243bc492d7a08096d4136cbec700f1806a72c486503d6d4019e545b3fb7ec77"
+  },
+  "verification": {
+    "HOST_FUNCTIONAL": "PASS: independent table/offset comparison and first-error publication reference",
+    "DT": "PASS: native DTC compiled and decompiled; BTT19, FCLK0 index 15, 100000000 Hz and fixup",
+    "RTL": "PASS: four groups, 48 tiles, all 12288 independent INT32; three directed checks",
+    "ARM32": "PASS: two HAL objects, numeric client link, UAPI and cancel-byte layouts",
+    "ARM32_KERNEL": "BLOCKED: exact PetaLinux kernel-source/output absent, Kbuild preflight exit 2",
+    "SYNTH": "PASS: Vivado 2025.2 XC7Z020 full PS/PL top, 0 errors and 0 critical warnings",
+    "ROUTE": "RUNNING during source commit; final disposition recorded with implementation evidence",
+    "BOARD": "NOT_RUN: user deferred board validation",
+    "PERF": "NOT_RUN: user deferred board validation",
+    "QUALITY": "NOT_RUN",
+    "CLOCK_HOST": "PASS: T5 default and BTT19 accepted at mocked 99,999,999 Hz; BTT19 rejected a legacy width",
+    "INPUT_ARCHIVE": "PASS: independent extraction and regeneration reproduced the candidate manifest exactly"
+  },
+  "xsim_commands": [
+    "Vivado 2025.2 xvlog -sv -work work -f filelist.f",
+    "xelab tb_u3_btt19_group -s u3_btt19_group -timescale 1ns/1ps",
+    "xsim u3_btt19_group --runall --testplusarg packet=packet.hex --testplusarg gold=golden.hex"
+  ],
+  "xsim_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "technical_review": "Fixed actual DMA-provider IRQ fences, bounded retirement, first-error/signal semantics and live DT assignment requirement; kernel runtime pending.",
+  "issues": [
+    22,
+    20,
+    3
+  ],
+  "deferred_tests": [
+    {
+      "ids": [
+        "T-DMA-01",
+        "T-CTRL-01",
+        "T-CTRL-02",
+        "T-INTEG-01"
+      ],
+      "scenario": "Matched overlay, actual FCLK0/provider/BTT/CMA, fixed four-group INT32, runtime leaf and doorbell observation, actual IRQ and normal stop",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "T-DMA-02",
+        "T-DMA-04",
+        "T-RUNTIME-02",
+        "T-RUNTIME-03"
+      ],
+      "scenario": "M5/HAL末组零发布与停写，同 fd 恢复、独立迟停证据、完整故障矩阵",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "T-E2E-01",
+        "T-PERF-01",
+        "BENCH-001"
+      ],
+      "scenario": "固定录音同条件 T5/BTT19 trace-off A/B 与原图 CPU 净加速",
+      "status": "NOT_RUN"
+    }
+  ],
+  "raw_sha256": {
+    "arm32.log": "a21f6d786b3d50463a90893e6dded74b30f882acf8f4cb82fdc3f4b64c239766",
+    "clock-cases.log": "69d39b9de764a3a245e2dd665b37d206036f9e3f8ebfcdb346a14581c0588fbd",
+    "decoded-overlay.dts": "86039ffe5457afe0cc4b1f021b3a51d9e8c36ed12563944a724f4388b76280f6",
+    "filelist.f": "0ba2e2cce433e0fb0909fab55c42dbef5633caa02a7398e4dd1e231c94606b5e",
+    "first-error-oracle.log": "7083549d3c2f9830b0dc2830743bd95c517bbb3371aff0193f436bb908b2c8fc",
+    "generated-profile-ledger-check.log": "dc71d70083dc4e734ae4d28db19a688355621c5f97809f40dd3fb79c7ff82e70",
+    "generated-profile-manifest.json": "e49480d079d14bc0660f26e9cc12c540400cfac36e86eb56f0341cb9cbd9a00c",
+    "historical-length-counterexample.log": "98986e612170996b9039c1bb2e0084723b158b0821e5974e7d9583b9b29d5c22",
+    "kbuild-preflight.txt": "9594dfe9adf42249c091e5e807aab6d6fc3c9403bf8088a3e46e1b862763e2b2",
+    "navigator-u3-btt19-test.dtso": "64948830447343f7d9b091b63b049aa8f09656345983e459e8bca45ba1c404de",
+    "r3-build-inputs.tar.gz": "a072bd4023eb8c6b52e8b9ea484063a79d35cbb105bd207605557a00ec5d21ee",
+    "uapi_layout.c": "067b52e885323e15736cfcccf2ef55259ec25ab52719d230365d6baf13489e0f",
+    "xelab.log": "cbb85fc1cc129ced00eb68bc8d67e8a20c2139361329bc03e156191d317410cb",
+    "xsim.log": "0243bc492d7a08096d4136cbec700f1806a72c486503d6d4019e545b3fb7ec77",
+    "xvlog.log": "e346db12f133feb9e0268b8b048f572e3f3b09318077c6e27c52ce63629a5404"
+  },
+  "archived_build_input_sha256": {
+    "t5/control_profile.json": "efe11f82273251ddc655119cb45ee1a85db907f1c635a1b0960edfbd92c45a03",
+    "t5/generated/p1006_reference_constants.sv": "995a50ccd9e7f138eb268b1e379738f4f3cb7d162ce4744fec52448945323c4f",
+    "t5/asr_projection_full_replay_vectors_generated.h": "74c1688e537ff4cbf388024f2fd47b3c5d40746507a31bb6222f2dfcd50493d8",
+    "t5/hal_projection_tables.inc": "381b6142e3ef2412ab6f2f00fc61641ad2df365d3637561ef1e5204ac620e0fd",
+    "btt17/m6_control_params_pkg.sv": "48d05bb1b96ba2c5a489ca358626574c6113c20ac4328e1fd0cd56166e81d9ae",
+    "validated-bd/navigator_ps.bd": "fb28bc58b9240739569a9cd9ca4d06dd2baa94163ca204a035fc580f55a398c0",
+    "btt17/m6_t5_cache_rom.sv": "8f9ba1cc7ed118afa27d898ff0539a0ae7e55ca70bcea534b310fd805f02f4b9"
+  },
+  "numeric_input_files_sha256": {
+    "golden.bin": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487",
+    "input.bin": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132"
+  },
+  "bound_source_sha256": {
+    "ps/driver/asr_m6_joint_probe.c": "fb2da7e4a2e577cb1778e19ae9a183ae2505a584ef642cb363fe066cd2634600",
+    "ps/include/asr_projection_exec_uapi.h": "6e8e0e5a9bbbbfa73b220b786b421c326c4ce43b5dc2ab02c7cfaca04dfffa45",
+    "ps/pl_hal/linux_projection_backend.cc": "1be8ef7c46a1d3099f3d945776e52577af1ea931afe1987ca7bf1c6bcd64107c",
+    "scripts/build/build_p6_002_projection_exec.sh": "0ccf01e83e18f9f91851aefa79ffb41cdfe33dbb96b00bc0b432429db84b5560",
+    "scripts/build/build_p6_002_navigator_runtime.ps1": "eeaf24c588047c941edcd7ca5dc3f81c9b20eeb56d4fa8b9005714759160494c",
+    "scripts/build/build_navigator_u3_group_board_refine.tcl": "8f915e8a2db9e3975b26f0a5486c2769781ae5853662b4cb3e42e78562db45a7",
+    "scripts/model_preparation/generate_u3_btt19_group_profile.py": "e4906601c3372d8c589151d7860b528b415d67c4d33353b4bb20ac0717b90e5a",
+    "pl/rtl/integration/navigator_u3_btt19_group_board_top.sv": "182cfbb39bcdbe65e8f8967b631a97b9e53a2a4d6bcfed8335f05c9b2f06329c",
+    "pl/rtl/integration/navigator_u3_btt19_group_trial.sv": "a4bf14a6fa22633a18742ceda2e0ff17ff44fc93b2b573ab7c0d05bd393fc43f",
+    "pl/rtl/dataflow/m7_u3_btt19_group_trial.sv": "4fc7ff1bb5bba4d1417ad41585c8a6f4b1c3be5e6e343493e393eb4ca5dc30ca",
+    "pl/rtl/dataflow/axis_tx_packer.sv": "d9c4e51c110cf950529586e98816ac0269c2df7d2967a23a90b95e1a023b9b46",
+    "pl/tb/integration/tb_u3_btt19_group.sv": "2bf6e9247b82085acd23a3ed6cbe1d17ee7aa59bdb2aeaf47f484424a1283011",
+    "tests/dma/board/p7_002_btt19_numeric.c": "499a1b2451a769702ceaafce1891de21640a40582f054934dbda2ee7f3b83371",
+    "tests/dma/v05_02_publication_oracle.py": "6b5cf19a478bf2d647bd93a9aefe21d8b99b2dff019e3be2f18e07115004e71a",
+    "tests/dma/board/check_navigator_t5_fclk100.sh": "fd37bfec1ed73ddf548ab71e92ebdce7ca31418acdd8fb55d8b5ad5dae2a8313"
+  },
+  "raw_text_normalization": "UTF-8 LF; trailing whitespace trimmed. SHA-256 of original XSim stdout retained separately.",
+  "development_limitations": [
+    "Driver final target Kbuild and full runtime link not run.",
+    "A stop proof that finishes late in the original recovery permits cleanup; there is no separate retry for a proof that initially failed.",
+    "BTT19 physical IRQ, doorbell and leaf mappings and actual FCLK0 remain for the unified board campaign."
+  ]
+}

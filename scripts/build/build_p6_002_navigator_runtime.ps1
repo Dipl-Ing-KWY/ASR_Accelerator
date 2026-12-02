@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+$')][string]$RunId,
     [string]$HalTable,
     [string]$ShapeTable,
-    [string]$PointwiseModels
+    [string]$PointwiseModels,
+    [string]$Btt19Profile
 )
 $ErrorActionPreference='Stop'
 $out="build/arm/$RunId"
@@ -36,6 +37,21 @@ if (!$ShapeTable) { $ShapeTable='build/host/m4_sherpa_fixed_win02/generated/fixe
 if (!(Test-Path -LiteralPath $ShapeTable -PathType Leaf)) { throw "Missing $ShapeTable" }
 if ($PointwiseModels -and (!$HalTable -or !(Test-Path -LiteralPath $PointwiseModels -PathType Leaf))) {
     throw 'Pointwise runtime requires a generated HAL table and model identities'
+}
+if ($Btt19Profile) {
+    if (!$HalTable -or $PointwiseModels) {
+        throw 'BTT19 requires a T5 HAL table and excludes the Conv1 profile'
+    }
+    $btt19Header = Join-Path $Btt19Profile 'asr_btt19_groups_generated.h'
+    $groupProfile = Join-Path $Btt19Profile 'group_profile.json'
+    $btt19Manifest = Join-Path $Btt19Profile 'manifest.json'
+    $profileIdentity = Get-Content -LiteralPath $btt19Manifest -Raw | ConvertFrom-Json
+    if ($profileIdentity.deployable -ne $false -or
+        $profileIdentity.group_profile_sha256 -ne (Get-FileHash -LiteralPath $groupProfile).Hash.ToLowerInvariant() -or
+        $profileIdentity.generated.'asr_btt19_groups_generated.h' -ne (Get-FileHash -LiteralPath $btt19Header).Hash.ToLowerInvariant()) {
+        throw 'BTT19 generated HAL inputs differ from their candidate manifest'
+    }
+    $inputs += $btt19Header,'tests/dma/board/p7_002_btt19_numeric.c'
 }
 New-Item -ItemType Directory $out | Out-Null
 $guest="/home/ubuntu/p3-002-work/$RunId"
@@ -73,6 +89,10 @@ if [ -f pointwise_conv1_models.inc ]; then
     sha256sum pointwise_conv1_models.inc
     pointwise=-DASR_POINTWISE_CONV1
 fi
+btt19=
+if [ -f asr_btt19_groups_generated.h ]; then
+    btt19=-DASR_BTT19_GROUP_EXEC
+fi
 sha256sum *.cc *.h "$lib/"*.a "$ort" "$table"
 defs=$(grep -A5 -F 'sherpa_adapter.cc.o:' "$base/obj/build.ninja" | sed -n 's/^  DEFINES = //p')
 includes=$(grep -A5 -F 'sherpa_adapter.cc.o:' "$base/obj/build.ninja" | sed -n 's/^  INCLUDES = //p')
@@ -85,7 +105,7 @@ test -n "$op_flags" && test -n "$op_includes"
 "$cxx" -std=c++17 $pointwise $op_defs $op_flags $op_includes -c job_planner.cc -o job_planner.o
 "$cxx" -std=c++17 $pointwise $op_defs $op_flags $op_includes -c host_projection_backend.cc -o host_projection_backend.o
 "$cxx" -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O2 -DNDEBUG -std=c++17 -Wall -Wextra -Werror \
- $pointwise -I "$base/ps/include" -I "$base/ps/pl_hal" -c linux_projection_backend.cc -o linux_projection_backend.o
+ $pointwise $btt19 -I "$out" -I "$base/ps/include" -I "$base/ps/pl_hal" -c linux_projection_backend.cc -o linux_projection_backend.o
 "$cxx" -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O1 -DNDEBUG -std=c++17 -DASR_LINUX_PROJECTION_EXEC $pointwise \
  -I "$base/ps/include" -I "$base/ps/app/runtime" -I "$base/ps/app/audio" -I "$base/ps/pl_hal" \
  -isystem "$json" -pthread sherpa_file_main.cc host_projection_backend.o sherpa_adapter.o linux_projection_backend.o fixed_projection_op.o job_planner.o -o asr-sherpa-hybrid \
@@ -99,6 +119,11 @@ if [ -f p6_002_projection_exec_numeric.c ]; then
     sha256sum p6_002_projection_exec_numeric.c
     "$cxx" -x c -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O2 -Wall -Wextra -Werror \
         p6_002_projection_exec_numeric.c -o p6-002-projection-numeric
+fi
+if [ -n "$btt19" ]; then
+    sha256sum p7_002_btt19_numeric.c
+    "$cxx" -x c -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -O2 -Wall -Wextra -Werror \
+        -I "$out" p7_002_btt19_numeric.c -o p7-002-btt19-numeric
 fi
 file asr-sherpa-hybrid mic-live-stream
 sha256sum asr-sherpa-hybrid mic-live-stream
@@ -117,5 +142,6 @@ Get-Content -LiteralPath "$out/build.log"
 if ($buildRc -ne '0') { exit 1 }
 $outputs=@("${remote}:$guest/asr-sherpa-hybrid", "${remote}:$guest/mic-live-stream")
 if (!$HalTable) { $outputs += "${remote}:$guest/p6-002-projection-numeric" }
+if ($Btt19Profile) { $outputs += "${remote}:$guest/p7-002-btt19-numeric" }
 & scp.exe -P 22422 @key @outputs $out
 exit $LASTEXITCODE

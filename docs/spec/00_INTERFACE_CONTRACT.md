@@ -105,6 +105,15 @@
 
 ## 6. 提交、联合完成与恢复
 
+### V05-02 BTT19 固定组开发候选 v1.0
+
+本节限定于 M6 ABI `0x80000004`、BUILD `0xf6060002`、CONFIG `0xf6060401`、USERID `0xf6060400`。`deployable=false`。候选基于冻结的 r3 四组表。外部 `WORK_ID` 解释为固定 group selector，每组一对 DMA packet、一次 START、一次三方完成和一次 ACK。M6/M7 按固定表自主退休组内 12 个 work，每个 work 保留单 tile 完整 K 归约。外部仅组尾发送 TLAST/DONE。M00-IF-009、M00-FR-004、M00-TM-002/003 对该 ABI 按此粒度解释。T5 等旧 profile 继续使用每 work 的包与完成语义。[r3 规格](../../reports/P7-002/20261201-u3-int8/btt19-contract-draft.md) · [接口审查](../../reports/P7-002/20261202-v05-02-contract/summary.md)
+
+- BTT19 HAL 按 M00-IF-011/013 使用 M5 专用 `_IOWR('P', 0x22, struct asr_projection_exec_u3_request)`。固定 40 B 原 request，偏移 40 加 `__u64 cancel_ptr`，总长 48 B。三个地址字段是定宽用户拷贝地址，由 M5 验证且始终与 DMA 地址分离。取消字段指向 1 B 原子 0/1，引用保留到 ioctl 同步返回。错 profile、旧 ioctl、错误尺寸和非法地址在 DMA 前拒绝。
+- OUT、FFN3 各有两组。组级三方汇合绑定 epoch、64 位 generation、group tag、方向及适用的 cookie。完全相同的重复事件幂等，旧代身份仅退休旧引用，本组矛盾或硬件错误锁存首错，随后补到的成功不能恢复发布。实收由重编程前的 S2MM LENGTH 与 M6 握手字节共同证明。
+- 同一投影的两组均成功并 ACK 后，M5 才可向 HAL 私有 scratch 返回完整 24,576 B 与 24 个已完成 work。HAL 重排及 RunContext 最终仲裁后才发布 ORT 输出。任何失败或取消的有效输出及成功计数均为零。取消发生在最后一次核验之后时，由 RunContext 的最终发布仲裁决定。
+- M5 独占 DMA 编程。按 M00-TM-001/004 和 M00-ERR-001，停止新组，证明双通道停写、真实两路 provider IRQ 及回调、M6 IRQ 和本地域静止后才回收。缺证据由监督路径在恢复限时内转 OFFLINE 并保留引用，迟到的完整证明只授权清理。实测用户取消响应和恢复期限保留 TBD。
+
 <a id="m00-tm-002"></a>
 **M00-TM-002**（兼容别名 `IF-C01`）：M5 在提交串行化保护下执行以下顺序：验证部署/任务/Buffer → 等待空闲并清旧完成状态 → 固定配置 M6 → 预先 arm S2MM → START M6 → 提交/启动 MM2S → 释放短临界区后中断驱动等待。不得持有回调需要的锁睡眠。接收通路必须先于可能产生输出的计算准备好。具体 DMAEngine 调用与 IP 模式兼容性由 TBD-04 PoC 关闭。
 

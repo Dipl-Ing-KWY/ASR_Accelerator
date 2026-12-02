@@ -1,0 +1,18 @@
+arm-amd-linux-gnueabi-g++.exe (GCC) 13.4.0
+BTT19 and T5 ARM32 HAL: -Wall -Wextra -Werror -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -I build/v05-02-work/ps/include
+BTT19 HAL exit=0
+T5 HAL exit=0
+BTT19 numeric tool link exit=0
+C UAPI layout and three ioctl encodings exit=0
+C++ ARMv7 flag representation check exit=0
+
+    10: 00000000     1 OBJECT  GLOBAL DEFAULT    2 cancel_set
+    11: 00000000     1 OBJECT  GLOBAL DEFAULT    3 cancel_clear
+  0x00000000 01                                  .
+  Class:                             ELF32
+  Machine:                           ARM
+  Tag_CPU_arch: v7
+  Tag_ABI_VFP_args: VFP registers
+btt19-hal.arm.o 4c688426a3a67268e6a5d4d41283c55b637c5a463ea1b9a09e4bbff0c40f8740
+t5-hal.arm.o e24055934cf28b58353a1444a1a6f168a28c004751a345aea4b92b9a47899171
+p7-002-btt19-numeric 5b48ab9f05d5195fc92c83c338a97c5efbd4c4a532d580f16569412ccfda9ac1

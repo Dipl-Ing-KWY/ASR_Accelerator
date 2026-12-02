@@ -6,7 +6,11 @@
 
 #include "asr_projection_exec_uapi.h"
 #include "job_planner.h"
+#ifdef ASR_BTT19_GROUP_EXEC
+#include "asr_btt19_groups_generated.h"
+#endif
 
+#include <cstddef>
 #include <cerrno>
 #include <cstdio>
 #include <cstdlib>
@@ -27,6 +31,24 @@ namespace hal {
 namespace {
 
 const char kDevicePath[] = "/dev/asr-projection-exec";
+
+#ifdef ASR_BTT19_GROUP_EXEC
+#ifdef ASR_POINTWISE_CONV1
+#error "BTT19 supports only the fixed OUT and FFN3 projections"
+#endif
+static_assert(sizeof(asr_projection_exec_request) == 40);
+static_assert(offsetof(asr_projection_exec_request, tx_ptr) == 0);
+static_assert(offsetof(asr_projection_exec_request, rx_ptr) == 8);
+static_assert(offsetof(asr_projection_exec_request, projection) == 16);
+static_assert(offsetof(asr_projection_exec_request, tx_bytes) == 20);
+static_assert(offsetof(asr_projection_exec_request, rx_bytes) == 24);
+static_assert(offsetof(asr_projection_exec_request, completed_works) == 28);
+static_assert(offsetof(asr_projection_exec_request, job_id) == 32);
+static_assert(sizeof(asr_projection_exec_u3_request) == 48);
+static_assert(offsetof(asr_projection_exec_u3_request, run) == 0);
+static_assert(offsetof(asr_projection_exec_u3_request, cancel_ptr) == 40);
+static_assert(sizeof(std::atomic<bool>) == 1 && std::atomic<bool>::is_always_lock_free);
+#endif
 
 std::uint64_t monotonic_ns() noexcept
 {
@@ -107,6 +129,13 @@ public:
 #endif
         const std::size_t works = job.work_count();
         const std::size_t tile_bytes = job.rx_bytes();
+#ifdef ASR_BTT19_GROUP_EXEC
+        const auto *groups = &asr_btt19_groups[projection == ASR_PROJECTION_EXEC_OUT ? 0 : 2];
+        if (!job.variable_packets() || works != 2 * ASR_BTT19_LEAF_COUNT ||
+            tile_bytes != ASR_BTT19_MAX_GROUP_RX_BYTES / ASR_BTT19_LEAF_COUNT ||
+            job.tx().size() != groups[0].tx_bytes + groups[1].tx_bytes)
+            throw std::invalid_argument("BTT19 requires the frozen compact 16x16 projection schedule");
+#endif
         if (!works || !tile_bytes || job.tx().empty() ||
             ASR_PROJECTION_EXEC_RX_BYTES % tile_bytes ||
             works != ASR_PROJECTION_EXEC_RX_BYTES / tile_bytes ||
@@ -154,7 +183,14 @@ public:
 
         std::vector<std::uint8_t> rx(ASR_PROJECTION_EXEC_RX_BYTES, 0);
 
+#ifdef ASR_BTT19_GROUP_EXEC
+        asr_projection_exec_u3_request group_request{};
+        auto &request = group_request.run;
+        group_request.cancel_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(
+            &fixed::cancellation_flag(run)));
+#else
         asr_projection_exec_request request{};
+#endif
         request.tx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(tx_data));
         request.rx_ptr = static_cast<__u64>(reinterpret_cast<std::uintptr_t>(rx.data()));
         request.projection = projection;
@@ -170,18 +206,27 @@ public:
                 return result;
             }
             submit_ns = monotonic_ns();
-            if (ioctl(fd_, ASR_PROJECTION_EXEC_RUN, &request) < 0) {
+#ifdef ASR_BTT19_GROUP_EXEC
+            const int rc = ioctl(fd_, ASR_PROJECTION_EXEC_U3_RUN, &group_request);
+#else
+            const int rc = ioctl(fd_, ASR_PROJECTION_EXEC_RUN, &request);
+#endif
+            if (rc < 0) {
                 const int error = errno;
                 result.status = status_for_errno(error, run.cancelled());
                 result.raw_status = static_cast<std::uint32_t>(error);
+#ifndef ASR_BTT19_GROUP_EXEC
                 result.completed_works = request.completed_works;
+#endif
                 return result;
             }
             if (profile_) ioctl_end_ns = monotonic_ns();
         }
 
         result.raw_status = 0;
+#ifndef ASR_BTT19_GROUP_EXEC
         result.completed_works = request.completed_works;
+#endif
         if (!request.job_id || request.projection != projection ||
             request.tx_bytes != packed_tx_bytes || request.rx_bytes != rx.size() ||
             request.completed_works != works)
@@ -212,6 +257,9 @@ public:
             result.status = fixed::BackendStatus::cancelled;
             return result;
         }
+#ifdef ASR_BTT19_GROUP_EXEC
+        result.completed_works = request.completed_works;
+#endif
         result.status = fixed::BackendStatus::success;
         result.output_le = std::move(aggregate);
         const std::uint64_t complete_ns = monotonic_ns();

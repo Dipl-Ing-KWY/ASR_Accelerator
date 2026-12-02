@@ -1,8 +1,12 @@
 #!/bin/sh
-# Read-only V05-01 gate after applying the T5 overlay and binding the DMA provider.
+# Read-only Navigator clock gate after applying the overlay and binding the DMA provider.
 set -eu
 
-test "$#" -eq 0 || exit 2
+expected_btt=17
+if [ "$#" -ne 0 ]; then
+    test "$#" -eq 1 && [ "$1" = --btt19 ] || exit 2
+    expected_btt=19
+fi
 dma=/sys/bus/platform/devices/40400000.dma
 driver=$(readlink "$dma/driver") || driver=
 if [ "${driver##*/}" != xilinx-vdma ]; then
@@ -64,6 +68,6 @@ test "$#" -eq 8 || exit 1
 phandle=$(( ($1 << 24) | ($2 << 16) | ($3 << 8) | $4 ))
 index=$(( ($5 << 24) | ($6 << 16) | ($7 << 8) | $8 ))
 printf 'DMA assigned_fclk0_hz=%s btt_bits=%s\n' "$assigned_hz" "$btt_bits"
-test "$assigned_hz" -eq 100000000 && test "$btt_bits" -eq 17 &&
+test "$assigned_hz" -eq 100000000 && test "$btt_bits" -eq "$expected_btt" &&
     test "$phandle" -eq "$clkc_phandle" && test "$index" -eq 15 &&
     test "$assigned_clock" = "$dma_clock"

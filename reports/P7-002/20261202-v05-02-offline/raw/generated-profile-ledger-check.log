@@ -1,0 +1,5 @@
+PASS independent r3 ledger -> generated group_profile: 4 selectors, 48 leaves, per-node offsets, byte totals
+PASS generated M5 C records match independent selector/block/shape/length/offset tuples
+PASS platform constants: candidate-only BTT19=19, AXIS=64, address=32, DRE=0, IRQ=29/30/31, DT=19
+PASS generated hashes match all checked artifacts; deployable=false
+exit=0

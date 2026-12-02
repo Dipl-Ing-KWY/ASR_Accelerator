@@ -1,0 +1,5 @@
+PASS positive exact two-group publication
+PASS exact duplicate completion is idempotent and contributes no extra vote
+PASS final-group short RX latches first error; later success cannot ACK/publish
+RESULT: private_group_acks=1 external_published_bytes=0
+exit=0

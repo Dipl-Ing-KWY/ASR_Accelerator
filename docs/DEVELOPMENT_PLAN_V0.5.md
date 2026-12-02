@@ -1,7 +1,8 @@
 # ASR Accelerator v0.5 — INT8 系统级集成与性能突破
 
 **日期：** 2026-12-02（Europe/Berlin）  
-**状态：** ACTIVE / FAST_DEV（快速开发验证）；本文为当前 P4/P7 加速优化唯一排程入口。按用户 2026-12-02 决定，各任务只要求核心功能和性能的最小证据；全面验证集中到后续用户单独安排的 QUALIFICATION 阶段。  
+**状态：** ACTIVE / FAST_DEV（快速开发验证）；本文为当前 P4/P7 加速优化唯一排程入口。按用户 2026-12-02 决定，各任务只要求核心功能和性能的最小证据；全面验证集中到后续用户单独安排的 QUALIFICATION 阶段。开发板暂不可用，板级验证集中到后续同一批次。已冻结的离线接口、构建和独立验证可继续推进。
+
 **实现基线：** `develop` 在 `67d6fb43106c9834177ffddaca436fcc656913f2`（[PR #21](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/pull/21)）。  
 **项目里程碑：** v0.5 是项目阶段名，不是主计划文档修订号或 Git release tag。本文不重新命名历史阶段、不宣告版本已交付。
 
@@ -55,7 +56,7 @@ PR #21 已合并 13 个远端及 5 个本地开发分支，保留 opt-in 候选�
 | ID | 优先级 | 依赖 | 主要负责人/写域 | 退出证据 |
 |---|---|---|---|---|
 | V05-01 | P0 | 无 | 集成/P3-001/P7-001；部署、clock、测试工具 | 可重现 T5 核心路径、实际 100 MHz 及三路代表性基线；全模型 profile 初版；#20 全部关闭条件留待专项 |
-| V05-02 | P0 | 01 冻结合同/基线 | M5/M6/M7、M3、P4-005/P7-002；单集成 owner | BTT19 四组 Golden、整机可用及物理 IRQ 各4、核心发布/停机检查、简短 A/B |
+| V05-02 | P0 | 01 冻结合同/离线基线；板基线随统一板验 | M5/M6/M7、M3、P4-005/P7-002；单集成 owner | BTT19 四组 Golden、整机可用及物理 IRQ 各4、核心发布/停机检查、简短 A/B |
 | V05-03 | P0 | 01；02 接口冻结，最终验收依赖02 | M3/M4 pack、M5 staging/HAL | Group 热路径降低；精确槽、静态池和安全验证，不回退 |
 | V05-06a | P0 | 01 | P3-001/P7-001；独立带宽测试 | HP0 代表性 MM2S/S2MM 与必要双向/并发测量、有效 bytes/s |
 | V05-04 | P1 | 02 稳定合同，06a 提供带宽 | M3/M7/P4-003 | A/B 双复用完整候选；独立 byte/INT32、route/板测及收益取舍 |
@@ -69,7 +70,7 @@ PR #21 已合并 13 个远端及 5 个本地开发分支，保留 opt-in 候选�
 | 首批任务 | 2026-12-02 当前状态 | 剩余门与风险 |
 |---|---|---|
 | V05-01 | IN_PROGRESS，板级基线 BLOCKED。合并开关、T5 时钟配置与主机定向验证、全模型 profile 初版已记录。 | 取得匹配部署身份及可访问 Navigator，验证实际 FCLK0、三路物理 IRQ、正常退出/恢复和同录音配对。[基线报告](../reports/P7-001/20261202-v05-01-baseline/summary.md) · [#20](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/20) |
-| V05-02 | IN_PROGRESS。架构与技术合同审查已完成，生产接口冻结待 V05-01。 | 冻结组级 ABI 与原子发布、停止并回收的接口条件及独立计数点，再实施并验收。[合同审查](../reports/P7-002/20261202-v05-02-contract/summary.md) · [#22](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/22) |
+| V05-02 | IN_PROGRESS。固定组开发接口 v1.0 已冻结，处于离线集成，独立四组 RTL 回放通过。 | 目标内核构建和整机实现状态见报告。四组板级联调、正常停机、物理 IRQ 与 T5 配对随统一板验。[离线报告](../reports/P7-002/20261202-v05-02-offline/summary.md) · [#22](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/22) |
 | V05-07 | 分析已启动。原图 profile 已给出静态候选初排。 | 节点启用依赖 V05-02/03 的完整调用净收益。 |
 
 ### 3.1 当前验证模式：FAST_DEV（所有 V05 任务适用）

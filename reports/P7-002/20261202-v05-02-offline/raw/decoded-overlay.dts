@@ -1,0 +1,73 @@
+/dts-v1/;
+
+/ {
+
+	fragment@0 {
+		target-path = "/";
+
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			dma@40400000 {
+				compatible = "xlnx,axi-dma-1.00.a";
+				reg = <0x40400000 0x10000>;
+				interrupt-parent = <0xffffffff>;
+				clocks = <0xffffffff 0x0f 0xffffffff 0x0f 0xffffffff 0x0f>;
+				clock-names = "m_axi_mm2s_aclk\0m_axi_s2mm_aclk\0s_axi_lite_aclk";
+				#dma-cells = <0x01>;
+				xlnx,addrwidth = <0x20>;
+				xlnx,sg-length-width = <0x13>;
+				assigned-clocks = <0xffffffff 0x0f>;
+				assigned-clock-rates = <0x5f5e100>;
+				phandle = <0x01>;
+
+				dma-channel-mm2s {
+					compatible = "xlnx,axi-dma-mm2s-channel";
+					interrupts = <0x00 0x1d 0x04>;
+					xlnx,datawidth = <0x40>;
+					dma-channels = <0x01>;
+				};
+
+				dma-channel-s2mm {
+					compatible = "xlnx,axi-dma-s2mm-channel";
+					interrupts = <0x00 0x1e 0x04>;
+					xlnx,datawidth = <0x40>;
+					dma-channels = <0x01>;
+				};
+			};
+
+			u3_m6@43c00000 {
+				compatible = "asr,navigator-u3-btt19-test-v1";
+				reg = <0x43c00000 0x10000 0x43c10000 0x10000>;
+				reg-names = "m6\0gpio";
+				interrupt-parent = <0xffffffff>;
+				interrupts = <0x00 0x1f 0x04>;
+				dmas = <0x01 0x00 0x01 0x01>;
+				dma-names = "mm2s\0s2mm";
+			};
+		};
+	};
+
+	__symbols__ {
+		u3_dma = "/fragment@0/__overlay__/dma@40400000";
+	};
+
+	__fixups__ {
+		intc = "/fragment@0/__overlay__/dma@40400000:interrupt-parent:0\0/fragment@0/__overlay__/u3_m6@43c00000:interrupt-parent:0";
+		clkc = "/fragment@0/__overlay__/dma@40400000:clocks:0\0/fragment@0/__overlay__/dma@40400000:clocks:8\0/fragment@0/__overlay__/dma@40400000:clocks:16\0/fragment@0/__overlay__/dma@40400000:assigned-clocks:0";
+	};
+
+	__local_fixups__ {
+
+		fragment@0 {
+
+			__overlay__ {
+
+				u3_m6@43c00000 {
+					dmas = <0x00 0x08>;
+				};
+			};
+		};
+	};
+};

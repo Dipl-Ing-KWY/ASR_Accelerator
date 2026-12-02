@@ -1,8 +1,15 @@
-# Build a test-only U3 BTT17 Navigator system image from the validated T5 DMA BD.
-if {$argc != 4} {
-    error {usage: build_navigator_u3_group_board.tcl <new-dir> <validated-dma-bd> <m6-package.sv> <t5-reference-constants.sv>}
+# Build a test-only U3 Navigator system image. Four arguments retain the BTT17 default.
+# BTT19 is opt-in and requires its generated profile, M7 package, board header and selection file.
+set btt19 0
+if {$argc == 4} {
+    lassign $argv out input_bd m6_package reference_constants
+} elseif {$argc == 9 && [lindex $argv 4] eq {--btt19}} {
+    set btt19 1
+    lassign [lrange $argv 0 3] out input_bd m6_package reference_constants
+    lassign [lrange $argv 5 8] group_profile m7_group_package board_header platform_selection
+} else {
+    error {usage: build_navigator_u3_group_board_refine.tcl <new-dir> <validated-dma-bd> <m6-package.sv> <t5-reference-constants.sv> ?--btt19 <group_profile.json> <m7-package.sv> <board-header.h> <platform-selection.tcl>?}
 }
-lassign $argv out input_bd m6_package reference_constants
 set out [file normalize $out]
 set input_bd [file normalize $input_bd]
 set m6_package [file normalize $m6_package]
@@ -12,6 +19,37 @@ if {[file exists $out] || [file tail $input_bd] ne {navigator_ps.bd}} {
 }
 foreach input [list $input_bd $m6_package $reference_constants] {
     if {![file isfile $input]} { error "missing input $input" }
+}
+if {$btt19} {
+    foreach input [list $group_profile $m7_group_package $board_header $platform_selection] {
+        if {![file isfile $input]} { error "missing BTT19 generated input $input" }
+    }
+    source $platform_selection
+    if {$projection_profile_id ne {navigator-u3-btt19-fixed-panel-v1} ||
+        $projection_contract_sha256 ne {73641b4042d0d92febca550663d44b4c79880ac2abfd0938c5276d4d1c40eb8c} ||
+        $projection_dt_compatible ne {asr,navigator-u3-btt19-test-v1} || $projection_btt_bits != 19 ||
+        $projection_dma_mode ne {Simple} || $projection_dma_addr_width != 32 ||
+        $projection_dma_data_width != 64 || $projection_dma_has_dre != 0 ||
+        $projection_fclk_output ne {FCLK0} || $projection_fclk_owner ne {Linux} ||
+        $projection_fclk_expected_hz != 100000000} {
+        error {BTT19 platform selection does not match the frozen profile contract}
+    }
+    set group_text [read [set f [open $group_profile r]]]
+    close $f
+    set board_text [read [set f [open $board_header r]]]
+    close $f
+    foreach required [list "\"profile_id\": \"$projection_profile_id\"" \
+                           "\"contract_sha256\": \"$projection_contract_sha256\"" \
+                           "\"selector\": 2147483664" "\"selector\": 2147483665" \
+                           "\"selector\": 2147483666" "\"selector\": 2147483667"] {
+        if {[string first $required $group_text] < 0} { error "BTT19 profile mismatch: $required" }
+    }
+    foreach required [list "#define ASR_BTT19_PROFILE_ID \"$projection_profile_id\"" \
+                           "#define ASR_BTT19_GROUP_PROFILE_SHA256 \"$projection_group_profile_sha256\"" \
+                           "#define ASR_BTT19_BTT_BITS 0x00000013u" \
+                           "#define ASR_BTT19_USERID 0xf6060400u"] {
+        if {[string first $required $board_text] < 0} { error "BTT19 board/profile mismatch: $required" }
+    }
 }
 set root [file normalize [file join [file dirname [info script]] ../..]]
 set rtl [file join $root pl rtl]
@@ -23,14 +61,24 @@ add_files -norecurse $cache_rom
 foreach name {axil_frontend register_file work_validator work_sequencer event_irq control_counters accelerator_control_top} {
     add_files -norecurse [file join $rtl control ${name}.sv]
 }
-foreach name {tile_ram operand_reader m7_projection_feed result_store axis_tx_packer m7_projection_work m7_projection_feed_overlap m7_a_panel_cache m7_u3_group_trial} {
+foreach name {tile_ram operand_reader m7_projection_feed result_store axis_tx_packer m7_projection_work m7_projection_feed_overlap m7_a_panel_cache} {
     add_files -norecurse [file join $rtl dataflow ${name}.sv]
 }
 foreach name {systolic_array compute_engine_top} {
     add_files -norecurse [file join $rtl compute ${name}.sv]
 }
-foreach name {navigator_projection_core.sv navigator_u3_group_trial.sv navigator_u3_group_board_top.sv} {
-    add_files -norecurse [file join $rtl integration $name]
+if {$btt19} {
+    add_files -norecurse [list $m7_group_package]
+    foreach name {navigator_projection_core.sv navigator_u3_btt19_group_trial.sv} {
+        add_files -norecurse [file join $rtl integration $name]
+    }
+    add_files -norecurse [file join $rtl dataflow m7_u3_btt19_group_trial.sv]
+    add_files -norecurse [file join $rtl integration navigator_u3_btt19_group_board_top.sv]
+} else {
+    add_files -norecurse [file join $rtl dataflow m7_u3_group_trial.sv]
+    foreach name {navigator_projection_core.sv navigator_u3_group_trial.sv navigator_u3_group_board_top.sv} {
+        add_files -norecurse [file join $rtl integration $name]
+    }
 }
 set bd_copy [file join $out project navigator_u3_group_board.srcs sources_1 bd navigator_ps navigator_ps.bd]
 file mkdir [file dirname $bd_copy]
@@ -50,8 +98,9 @@ if {[get_property CONFIG.c_include_sg $dma] != 0 || [get_property CONFIG.c_micro
     [get_property CONFIG.c_m_axis_mm2s_tdata_width $dma] != 64 || [get_property CONFIG.c_s_axis_s2mm_tdata_width $dma] != 64} {
     error {base BD does not match the T5 Simple DMA data profile}
 }
-set_property CONFIG.c_sg_length_width 17 $dma
-if {[get_property CONFIG.c_sg_length_width $dma] != 17} { error {DMA rejected BTT17} }
+set requested_btt_bits [expr {$btt19 ? 19 : 17}]
+set_property CONFIG.c_sg_length_width $requested_btt_bits $dma
+if {[get_property CONFIG.c_sg_length_width $dma] != $requested_btt_bits} { error "DMA rejected BTT$requested_btt_bits" }
 set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_USE_S_AXI_HP0 1 \
     CONFIG.PCW_EN_CLK0_PORT 1 CONFIG.PCW_EN_RST0_PORT 1 \
     CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ 100 CONFIG.PCW_USE_FABRIC_INTERRUPT 1 \
@@ -105,10 +154,11 @@ set bd [get_files navigator_ps.bd]
 set_property source_mgmt_mode None [current_project]
 set_property SYNTH_CHECKPOINT_MODE None $bd
 generate_target all $bd
-set_property top navigator_u3_group_board_top [current_fileset]
+set board_top [expr {$btt19 ? {navigator_u3_btt19_group_board_top} : {navigator_u3_group_board_top}}]
+set_property top $board_top [current_fileset]
 set_param general.maxThreads 1
 report_compile_order -file [file join $out compile_order.txt]
-synth_design -top navigator_u3_group_board_top -part xc7z020clg400-2
+synth_design -top $board_top -part xc7z020clg400-2
 opt_design
 place_design
 route_design
@@ -127,7 +177,14 @@ set hold [get_timing_paths -max_paths 1 -delay_type min]
 if {![llength $setup] || ![llength $hold] || [get_property SLACK $setup] < 0.0 || [get_property SLACK $hold] < 0.0} {
     error {U3 candidate has timing violation or unconstrained setup/hold}
 }
-set_property BITSTREAM.CONFIG.USERID 0xF6060300 [current_design]
-write_bitstream [file join $out navigator_u3_btt17_diagnostic.bit]
-write_hw_platform -fixed -force -file [file join $out navigator_u3_btt17_diagnostic.xsa]
-puts {PASS: NAVIGATOR_U3_BTT17_DIAGNOSTIC_IMPLEMENTED}
+if {$btt19} {
+    set_property BITSTREAM.CONFIG.USERID 0xF6060400 [current_design]
+    write_bitstream [file join $out navigator_u3_btt19_candidate.bit]
+    write_hw_platform -fixed -force -file [file join $out navigator_u3_btt19_candidate.xsa]
+    puts {PASS: NAVIGATOR_U3_BTT19_CANDIDATE_IMPLEMENTED}
+} else {
+    set_property BITSTREAM.CONFIG.USERID 0xF6060300 [current_design]
+    write_bitstream [file join $out navigator_u3_btt17_diagnostic.bit]
+    write_hw_platform -fixed -force -file [file join $out navigator_u3_btt17_diagnostic.xsa]
+    puts {PASS: NAVIGATOR_U3_BTT17_DIAGNOSTIC_IMPLEMENTED}
+}

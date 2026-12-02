@@ -1,0 +1,3 @@
+historical short RX rejected transiently: actual length
+historical oracle accepted later success: published=True, successful_groups=2
+exit=0

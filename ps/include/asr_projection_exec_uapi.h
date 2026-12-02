@@ -40,9 +40,18 @@ struct asr_projection_exec_conv1_batch_request {
 	__u64 cancel_ptr;
 };
 
+/* BTT19 fixed OUT/FFN3. TX is compact; successful RX contains both M panels. */
+struct asr_projection_exec_u3_request {
+	struct asr_projection_exec_request run;
+	/* Userspace one-byte atomic 0/1 cancellation flag. */
+	__u64 cancel_ptr;
+};
+
 #define ASR_PROJECTION_EXEC_RUN \
 	_IOWR('P', 0x20, struct asr_projection_exec_request)
 #define ASR_PROJECTION_EXEC_CONV1_BATCH \
 	_IOWR('P', 0x21, struct asr_projection_exec_conv1_batch_request)
+#define ASR_PROJECTION_EXEC_U3_RUN \
+	_IOWR('P', 0x22, struct asr_projection_exec_u3_request)
 
 #endif /* ASR_PROJECTION_EXEC_UAPI_H */

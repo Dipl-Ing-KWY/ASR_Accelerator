@@ -165,6 +165,8 @@ P3-004 的物理回环探针位于 `ps/driver/asr_dma_loopback.c`，经 `scripts
 
 P3-004 的联合探针位于 `ps/driver/asr_m6_joint_probe.c`。`pl/rtl/integration/` 包含 `navigator_m6_joint_top.v`、`navigator_m6_joint_probe.v` 和 `m6_joint_axis_stub.sv`，由 `scripts/build/build_navigator_m6_joint_probe.tcl` 接入领航者测试 BD。`scripts/model_preparation/generate_navigator_m6_joint_config.py` 从 `configs/verification/navigator_m6_joint_probe.json` 和 `ps/driver/dts/navigator-m6-joint-test.dtso.in` 生成设备树和映射常量。独立验证入口分别是 `scripts/verification/run_m6_joint_probe_rtl.py` 和 `tests/dma/board/run_p3_004_m6_joint_probe.sh`。[联合探针规格](spec/implementation/M5_P3_004_M6_JOINT_PROBE.md) · [实板证据](../reports/P3-004/20261124-navigator-m6-joint/summary.md)
 
+V05-02 的 BTT19 候选复用同一 M5 执行器与 Linux HAL，显式选择 `ASR_BTT19_GROUP_EXEC`。M3 的 `generate_u3_btt19_group_profile.py --v05-platform` 生成配套 M6/M7 表、PS 头、DT 及平台 manifest。整机入口使用 `build_navigator_u3_group_board_refine.tcl --btt19` 与 `pl/rtl/integration/navigator_u3_btt19_group_board_top.sv`。独立末组发布判据位于 `tests/dma/v05_02_publication_oracle.py`。[BTT19 公共合同](spec/00_INTERFACE_CONTRACT.md#v05-02-btt19-固定组开发候选-v10)
+
 P3-004 的异步联合探针复用同一硬件和 `asr_completion.c`。`ps/driver/asr_m6_async_probe.c` 提供测试文件设备，`ps/driver/asr_m6_async_test.h` 保存测试接口。构建入口为 `scripts/build/build_p3_004_m6_async_probe.sh`。`tests/dma/board/p3_004_m6_async_smoke.c` 和 `run_p3_004_m6_async_probe.sh` 核对文件关闭、完成事件、恢复及原始轨迹。[异步板测合同](spec/implementation/M5_P3_004_M6_ASYNC_BOARD.md) · [实板验收](../reports/P3-004/20261124-navigator-m6-async/summary.md)
 
 | 子模块 | 源码或规划目标 | 文件责任 |

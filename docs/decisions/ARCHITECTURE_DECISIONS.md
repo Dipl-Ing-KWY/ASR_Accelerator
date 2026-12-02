@@ -174,6 +174,10 @@ ADR-001/003/004/005/006 保留用户确认的架构事实。ADR-002 的原模型
 | ADR-040 / Fixed 首版时序 | 有限 ASR 自然结束后播报；全请求前端预检，每短句完整生成后播放，非末片取得实际发送 ACK 后再生成下一片。M9 适配器唯一发播放 EOF | 保留句间等待，取消不能中断当前 ORT Run。恢复前分别证明 model_safe/output_safe；已授权 owner 必须真实静止，NOT_STARTED 只能由 M9 原子证明。T05/07 验证取消/迟到结果/末帧/guard |
 | ADR-041 / Proposed wire v2 | 在既有串口基础上显式选择 voice_serial_v2；新增 speak/cancel_tts，受理 reply 与业务终态分开，板内传 PCM | 保留 v1；无自动重发/重连开麦。真 UART 先满足 Issue #12 的独占/回退证据；T06/07 记录 wire fixture、队列、未知结果及真实链路 |
 
+## 15. BTT19 固定组（v0.5）
+
+ADR-042 冻结 BTT19 v1.0 的离线开发接口。ABI `0x80000004` 把外部包、START、三方完成及 ACK 提升至固定组，组内保持 12 个 tile 和完整 K 归约。M5 每次仅提交当前组，两个成功且退役的组才向 HAL 私有缓冲返回一个投影。T5 等旧 ABI 遵循 ADR-008。候选仍为 `deployable=false`，真实板包与验证条件由 V05-02 管理。[公共合同](../spec/00_INTERFACE_CONTRACT.md#v05-02-btt19-固定组开发候选-v10) · [#22](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/22)
+
 ### 14.1 TTS 开放参数唯一登记
 
 下表是 TBD-TTS-* 的唯一关闭状态记录；计划与模块只引用。当前全部 OPEN，不能以文档审查、公开模型说明或 host/mock 成功关闭板级项。允许按子项记录证据，不阻塞不依赖该子项的 PC/仿真工作。正式生产参数变更必须更新 profile、版本及关联测试，不在失败后放宽阈值。
