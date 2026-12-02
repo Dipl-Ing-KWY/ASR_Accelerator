@@ -1,0 +1,21 @@
+{
+  "source_commit": "b055daa",
+  "plan_baseline_blob": "5f5fc749148ef91d0a49c1ec367cd3865c0056b5",
+  "deployment": null,
+  "fixture": "two known 64-bit beats, diagnostic transport only",
+  "command": "scripts/verification/run_matrix_w0.sh",
+  "sha256": {
+    "pl/rtl/control/matrix_w0_transfer.sv": "99479805cda679227150b5900253a9e96354970361775b614ae8863e467ea7c2",
+    "pl/tb/control/tb_matrix_w0_transfer.sv": "cfce095c46242e7d4de15590fd3893743f5808009bb0d17ecbc2add382e0a06d",
+    "scripts/verification/run_matrix_w0.sh": "a7dfed720ec725f10d077e812528c55925d6c9a1a45bdad3b56ca8925010ce5a",
+    "ps/include/asr_matrix_job_v1.h": "b4ab314f3a40cfbc299963cf2357ecaf770489ecbd201a25099b82d558689791",
+    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "a09adf3c8ffbe802fcc9972dca07f3e1af65acebb7db49176168fae1fcdb22b6",
+    "configs/model_preparation/matrix_job_v1_candidate.json": "ce18142c013a5737a4227efc562c37a0441289674fff979d8156f8cb499910ad",
+    "reports/P4-003/20261202-v06-02-w0/rtl.log": "bce24a610ee059040307ffc2573b54eccab5cdc59fde6717282669631b4a7726"
+  },
+  "deferred_tests": [
+    "actual IP coupled to new RTL",
+    "whole-job scheduling/IRQ",
+    "SYNTH/ROUTE/BOARD/PERF"
+  ]
+}

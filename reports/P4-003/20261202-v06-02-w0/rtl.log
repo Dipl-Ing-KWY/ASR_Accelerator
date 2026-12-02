@@ -1,0 +1,3 @@
+Protection: stalled CMD held on cancel; wrong-tag status isolated
+W0 PASS: 1 read CMD, 1 write CMD, 16+16 bytes, 3 stalled W cycles, 4 delayed status cycles; crossing rejected
+pl/tb/control/tb_matrix_w0_transfer.sv:68: $finish called at 280000 (1ps)
