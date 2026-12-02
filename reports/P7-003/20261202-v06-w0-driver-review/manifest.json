@@ -6,9 +6,9 @@
     "identity_cases": 2,
     "log": "host.log"
   },
-  "target_module": "BLOCKED: matching configured output tree and Module.symvers unavailable",
-  "DT": "disabled review source; target DTB composition deferred",
-  "BOARD": "DEFERRED",
+  "target_module": "Operator verified exact target Kbuild, ARMv7 vermagic",
+  "DT": "Disabled overlay composed offline with captured initial boot FDT",
+  "BOARD": "Module load/unload with no matching W0 node; no MMIO or FPGA state change. W0 identity unobserved.",
   "PERF": "DEFERRED",
   "offline_pack": {
     "evidence": "offline-pack-host.log",
@@ -22,5 +22,7 @@
     "published": 1,
     "quarantined": 4,
     "late_writes_after_close_and_unbind": 3
-  }
+  },
+  "target_module_sha256": "081c55350fc1a3cc66651332d8be899c5d0e5291c6eb2d73947d2c34214b0d88",
+  "combined_dtb_sha256": "464e60a0a169f22c28b32b4929050de2456044b10d018c0f030da4d889e92707"
 }
