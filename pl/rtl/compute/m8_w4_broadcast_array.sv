@@ -53,6 +53,8 @@ module m8_w4_broadcast_array #(
     parameter integer ACC_WIDTH = 32,
     parameter integer CTRL_BANK_ROWS = 4,
     parameter integer CTRL_BANK_COLS = 8,
+    parameter bit NARROW_ACC = 1'b0,
+    parameter integer MAX_TOTAL_K = 4096,
     parameter DSP_MAPPING = "no",
     parameter integer DSP_ROWS = -1,
     parameter bit PAIR_DSP = 1'b0,
@@ -72,6 +74,11 @@ module m8_w4_broadcast_array #(
     localparam integer ROW_BANKS = (M_ROWS + BANK_ROWS - 1) / BANK_ROWS;
     localparam integer COL_BANKS = (N_COLS + BANK_COLS - 1) / BANK_COLS;
     wire [M_ROWS*N_COLS*13-1:0] contribution_bus;
+    // The W4 centered-A / S4 range is bounded by 255*8 per K step.
+    // Only use the 24-bit accumulator when the caller opts in and its
+    // configured full-work K bound is within the proven 4096 limit.
+    localparam bit USE_NARROW_ACC = NARROW_ACC && (MAX_TOTAL_K > 0) &&
+        (MAX_TOTAL_K <= 4096) && (ACC_WIDTH == 32);
     localparam bit PREPACK_WEIGHTS = PAIR_DSP && REGISTER_CONTRIBUTION;
     wire signed [17:0] pair_weights [0:((N_COLS+1)/2)-1];
     if (PREPACK_WEIGHTS) begin : register_pairs
@@ -151,7 +158,7 @@ module m8_w4_broadcast_array #(
                 else assign bank_col_mask[lc] = 1'b0;
             end
             (* keep_hierarchy = "yes" *) m8_w4_accum_bank #(.M_ROWS(BANK_ROWS), .N_COLS(BANK_COLS), .ACC_WIDTH(ACC_WIDTH),
-                               .REGISTER_CONTRIBUTION(REGISTER_CONTRIBUTION),
+                               .REGISTER_CONTRIBUTION(REGISTER_CONTRIBUTION), .USE_NARROW_ACC(USE_NARROW_ACC),
                                .ROW_BASE(rb*BANK_ROWS), .COL_BASE(cb*BANK_COLS),
                                .DSP_MAPPING(DSP_MAPPING), .DSP_ROWS(DSP_ROWS), .PAIR_DSP(PAIR_DSP),
                                .TOTAL_ROWS(M_ROWS), .TOTAL_COLS(N_COLS)) bank_inst (
@@ -169,6 +176,7 @@ module m8_w4_accum_bank #(
     parameter integer N_COLS = 8,
     parameter integer ACC_WIDTH = 32,
     parameter bit REGISTER_CONTRIBUTION = 1'b0,
+    parameter bit USE_NARROW_ACC = 1'b0,
     parameter integer ROW_BASE = 0,
     parameter integer COL_BASE = 0,
     parameter DSP_MAPPING = "no",
@@ -184,6 +192,7 @@ module m8_w4_accum_bank #(
     input wire logic [M_ROWS*N_COLS*13-1:0] contributions,
     output wire logic [M_ROWS*N_COLS*ACC_WIDTH-1:0] accumulators
 );
+    localparam integer INTERNAL_ACC_WIDTH = USE_NARROW_ACC ? 24 : ACC_WIDTH;
     (* keep = "true" *) logic accum_valid;
     if (REGISTER_CONTRIBUTION) begin : contribution_valid_stage
         always_ff @(posedge clk)
@@ -205,13 +214,13 @@ module m8_w4_accum_bank #(
             localparam bit PAIR_ROW = PAIR_DSP && MAP_ROW_TO_DSP;
             localparam PE_USE_DSP = MAP_ROW_TO_DSP ? "yes" : "no";
             localparam ACC_USE_DSP = PAIR_ROW && (GLOBAL_COL % 2 != 0 || GLOBAL_COL+1 < TOTAL_COLS) ? "no" : PE_USE_DSP;
-            (* use_dsp = ACC_USE_DSP *) logic signed [ACC_WIDTH-1:0] acc;
+            (* use_dsp = ACC_USE_DSP *) logic signed [INTERNAL_ACC_WIDTH-1:0] acc;
             always_ff @(posedge clk) begin
                 if (rst_compute || clear_acc) acc <= '0;
                 else if (!flush && accum_valid && row_mask[m] && col_mask[n])
                     acc <= acc + contribution;
             end
-            assign accumulators[(m*N_COLS+n)*ACC_WIDTH +: ACC_WIDTH] = acc;
+            assign accumulators[(m*N_COLS+n)*ACC_WIDTH +: ACC_WIDTH] = $signed(acc);
         end
     end
 endmodule

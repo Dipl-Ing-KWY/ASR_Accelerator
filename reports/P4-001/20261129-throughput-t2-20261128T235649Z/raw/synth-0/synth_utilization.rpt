@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 01:28:38 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t2/reports/P4-001/20261129-throughput-t2-20261128T235649Z/raw/synth-0/synth_utilization.rpt
+| Design       : compute_engine_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------+-----------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|             Instance            |         Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------+-----------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| compute_engine_top              |                 (top) |      26901 |      26901 |       0 |    0 | 25375 |      0 |      0 |        192 |
+|   (compute_engine_top)          |                 (top) |        444 |        444 |       0 |    0 |   642 |      0 |      0 |          0 |
+|   narrow_weights.array_inst     | m8_w4_broadcast_array |      26457 |      26457 |       0 |    0 | 24733 |      0 |      0 |        192 |
+|     (narrow_weights.array_inst) | m8_w4_broadcast_array |      25837 |      25837 |       0 |    0 | 24733 |      0 |      0 |          0 |
++---------------------------------+-----------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

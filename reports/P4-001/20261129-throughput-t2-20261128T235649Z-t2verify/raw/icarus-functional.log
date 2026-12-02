@@ -1,0 +1,23 @@
+COMMAND: iverilog -g2012 -s tb_t2_w4_narrow_independent -o build/t2_w4_independent.vvp pl/rtl/compute/m8_w4_broadcast_array.sv pl/rtl/compute/systolic_array.sv pl/rtl/compute/compute_engine_top.sv pl/tb/compute/tb_t2_w4_narrow_independent.sv; vvp build/t2_w4_independent.vvp
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:105: syntax error
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:105: error: Syntax error between internal '}' and closing '}' of repeat concatenation.
+COMPILE_EXIT=2
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:22: warning: Port 13 (tile_req_k0) of compute_engine_top expects 32 bits, got 16.
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:22:        : Padding 16 high bits of the port.
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:24: warning: Port 13 (tile_req_k0) of compute_engine_top expects 32 bits, got 16.
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:24:        : Padding 16 high bits of the port.
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:26: warning: Port 13 (tile_req_k0) of compute_engine_top expects 32 bits, got 16.
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:26:        : Padding 16 high bits of the port.
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:28: warning: Port 13 (tile_req_k0) of compute_engine_top expects 32 bits, got 16.
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:28:        : Padding 16 high bits of the port.
+COMPILE_EXIT=0
+PASS T2 W4 narrow independent: works=4 output_checks=78336 variants=DSP32,DSP24,LUT32,LUT24
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:184: $finish called at 135890000 (1ps)
+RUN_EXIT=0
+--- FINAL REBUILD AFTER WIDTH AND D3 PRECHECK UPDATE ---
+COMMAND: iverilog -g2012 -s tb_t2_w4_narrow_independent -o build/t2_w4_independent.vvp pl/rtl/compute/m8_w4_broadcast_array.sv pl/rtl/compute/systolic_array.sv pl/rtl/compute/compute_engine_top.sv pl/tb/compute/tb_t2_w4_narrow_independent.sv
+COMPILE_EXIT=0
+COMMAND: vvp build/t2_w4_independent.vvp
+PASS T2 W4 narrow independent: works=4 output_checks=78336 variants=DSP32,DSP24,LUT32,LUT24
+pl/tb/compute/tb_t2_w4_narrow_independent.sv:198: $finish called at 135980000 (1ps)
+RUN_EXIT=0
