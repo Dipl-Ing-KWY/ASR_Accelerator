@@ -1,0 +1,16 @@
+{
+  "baseline": "74eef5f",
+  "rtl": "AXI-Lite master + W0 wrapper/projection + M8 + behavioral DataMover",
+  "outputs_checked": 12288,
+  "deployable": false,
+  "full_c_vendor_sim": "xelab interrupted before snapshot",
+  "kernel_irq_cache": "unverified",
+  "board": null,
+  "perf": null,
+  "sha256": {
+    "pl/rtl/integration/matrix_w0_mmio.sv": "17ed9ab7ff572a2ed1d333060a7f58b0baf7dc9ec9fb008946842614546b5d53",
+    "pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "configs/model_preparation/matrix_job_v1_candidate.json": "ce18142c013a5737a4227efc562c37a0441289674fff979d8156f8cb499910ad",
+    "pl/tb/dataflow/matrix_mmio_driver.svh": "c6ccc42ca0330ecf433cfbcabd6653832765aa542671980312efe061ab59d2e1"
+  }
+}

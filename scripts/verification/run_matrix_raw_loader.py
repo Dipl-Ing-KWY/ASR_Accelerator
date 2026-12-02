@@ -18,7 +18,10 @@ def main():
     parser.add_argument("--fixtures-only", action="store_true")
     parser.add_argument("--ps-boundary", action="store_true",
                         help="connect portable M5 admission and retirement using Verilator DPI")
+    parser.add_argument("--mmio", action="store_true", help="drive experimental W0 over AXI-Lite")
     args = parser.parse_args()
+    if args.mmio and (not args.private_c or args.ps_boundary or args.fixtures_only):
+        parser.error("--mmio requires --private-c and a separate run from --ps-boundary")
     if args.ps_boundary and (args.sim != "verilator" or not args.private_c or args.fixtures_only):
         parser.error("--ps-boundary requires --sim verilator --private-c")
     simulator = args.sim
@@ -41,6 +44,9 @@ def main():
     if args.ps_boundary:
         flags.append("-DMATRIX_PS_BOUNDARY")
         files.append("tests/ps_only/runtime/custom_op/matrix_rtl_owner.cc")
+    if args.mmio:
+        flags.append("-DMATRIX_MMIO")
+        files.extend(["pl/rtl/integration/matrix_w0_mmio.sv","pl/rtl/control/axil_frontend.sv"])
     sources = [ROOT/f for f in files]
     if simulator == "verilator":
         subprocess.run(["verilator","--binary","--timing","-Wno-fatal","-j","4",

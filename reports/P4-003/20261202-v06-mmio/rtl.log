@@ -1,0 +1,5 @@
+private C node=1 commands=390 short=12 bytes=24576 cycles=138140 delayed_final=32
+private C node=2 commands=390 short=12 bytes=24576 cycles=44758 delayed_final=32
+MMIO_W0 two IRQ/ACK jobs, generation replay, overlapping C and timeout isolated
+node=1 6144 INT32 matched independent golden
+node=2 6144 INT32 matched independent golden

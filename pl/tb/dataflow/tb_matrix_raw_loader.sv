@@ -52,7 +52,13 @@ module tb_matrix_raw_loader;
 `endif
     compute_engine_top #(.M_ROWS(16),.N_COLS(16),.MAX_SLICE_K(4096),.MAX_TOTAL_K(4096),
         .DSP_MAPPING("yes"),.DSP_ROWS(12)) m8(
-        .clk_compute(clk),.rst_compute(!rstn),.cancel(cancel),
+        .clk_compute(clk),.rst_compute(!rstn),.cancel(
+`ifdef MATRIX_MMIO
+        mm_cancel
+`else
+        cancel
+`endif
+        ),
         .tile_req_valid(vec_valid && vec_k==0),.tile_req_ready(),.tile_req_tag(tag),
         .tile_req_slice_id(16'd0),.tile_req_first_k(1'b1),.tile_req_last_k(1'b1),
         .tile_req_m_valid(16'd16),.tile_req_n_valid(16'd16),.tile_req_k_valid(ffn3?16'd640:16'd2432),
@@ -74,7 +80,11 @@ module tb_matrix_raw_loader;
         end
     end
 `ifdef MATRIX_PRIVATE_C
-    `define INPUT_PATH full_path.input_path
+    `ifdef MATRIX_MMIO
+        `define INPUT_PATH full_path.path.input_path
+    `else
+        `define INPUT_PATH full_path.input_path
+    `endif
 `else
     matrix_w0_projection_input dut(.*);
     `define INPUT_PATH dut
@@ -134,6 +144,10 @@ module tb_matrix_raw_loader;
         path=$sformatf("p%0d.c.hex",id); $readmemh({fixture_root,path},gold);
         results=0;requests=0;loaded=0;cmds=0;vectors=0;stalls=0;t0=cycles;
         start=1;allow_mac=1;@(negedge clk);start=0;
+`ifdef MATRIX_MMIO
+        program_job(id);mm_write(16,1);mm_write(16,1,2);mm_write(32,99,2);
+        mm_expect(20,1);mm_expect(32,generation);
+`endif
         for(integer j=0;j<12;j++) for(integer m=0;m<2;m++) begin
             wait(vec_valid); @(negedge clk);
             if(j==1 && m==0) begin
@@ -162,12 +176,22 @@ module tb_matrix_raw_loader;
         if(short_cmds==0) $fatal(1,"missing page split");
         $display("private C node=%0d commands=%0d short=%0d bytes=%0d cycles=%0d delayed_final=32",id,writes,short_cmds,write_bytes,cycles-t0);
 `endif
+`ifdef MATRIX_MMIO
+        wait(irq);mm_expect(20,2);mm_expect(24,0);mm_expect(64,224*k);mm_expect(68,24576);
+        mm_expect(72,0);mm_expect(76,0);mm_expect(80,24*k);mm_expect(60,writes);
+        mm_write(16,4);mm_expect(20,0);mm_write(16,4,2);
+        if(irq) $fatal(1,"duplicate IRQ");
+`endif
         ack=1;@(negedge clk);ack=0;
     endtask
     initial begin
         fd=$fopen("vectors.txt","w"); if(!fd) $fatal(1,"trace open");
         repeat(24) @(negedge clk);rstn=1;
         repeat(24) @(negedge clk);
+`ifdef MATRIX_MMIO
+        mm_expect(0,32'h4d4a5631);mm_expect(4,32'hf6060001);
+        mm_expect(8,32'hf6064001);mm_expect(12,1);mm_write(0,0,2);
+`endif
         run_job(1,2432);run_job(2,640);
 `ifdef MATRIX_ACTUAL_IP
         if (physical_bytes!=688128 || bursts==0 || outstanding!=0) $fatal(1,"physical read accounting");
@@ -183,6 +207,20 @@ module tb_matrix_raw_loader;
 `else
         $display("REAL_IP_PROJECTIONS_MATCHED bytes=%0d bursts=%0d outputs=12288",physical_bytes,bursts);
 `endif
+`else
+`ifdef MATRIX_MMIO
+        mm_write(16,1,2);mm_expect(20,3);mm_expect(24,1); // replayed generation
+        mm_write(16,4);if(irq) $fatal(1,"isolated IRQ");
+        mm_write(16,1,2);mm_expect(20,3);
+        rstn=0;repeat(4) @(negedge clk);rstn=1;
+        generation=3;program_job(2);mm_write(48,a_base);mm_write(16,1,2);
+        mm_expect(24,1);if(cmd_valid || cv) $fatal(1,"invalid descriptor issued");
+        rstn=0;repeat(4) @(negedge clk);rstn=1;
+        requests=0;cmd_ready=0;program_job(2);mm_write(16,1);wait(cmd_valid);
+        mm_write(16,2);mm_expect(20,3);mm_expect(24,4);mm_expect(32,3);
+        cmd_ready=1;mm_write(16,4);mm_write(16,1,2);repeat(8) @(negedge clk);
+        if(irq || job_done || cv) $fatal(1,"late publication");
+        $display("MMIO_W0 two IRQ/ACK jobs, generation replay, overlapping C and timeout isolated");
 `else
 `ifdef MATRIX_PRIVATE_C
         // Leave the final response outstanding, then replace the software generation.
@@ -209,6 +247,7 @@ module tb_matrix_raw_loader;
         if(!c_offline || job_done || cv || wv) $fatal(1,"cancelled C published");
 `endif
         $display("cancel: stalled CMD preserved, no new payload or request");
+`endif
 `endif
         passed=1;$fclose(fd);$finish;
     end

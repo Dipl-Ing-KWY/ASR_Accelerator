@@ -19,8 +19,15 @@ integer write_addr,remaining,delay_b,writes,short_cmds,write_bytes;
 logic [31:0] private_c[6144];
 bit seen[6144];
 wire data_accept=cycles%7!=0;
-matrix_w0_projection full_path(.input_done(done),.input_offline(offline),
-    .c_base(C_BASE),.result_ready(c_ready),.result_value(value),.result_row(rr),.result_col(cc),
+ `ifdef MATRIX_MMIO
+`include "matrix_mmio_driver.svh"
+wire mm_ffn,mm_cancel;
+matrix_w0_mmio full_path(.ffn3(mm_ffn),.cancel(mm_cancel),
+`else
+matrix_w0_projection full_path(.c_base(C_BASE),
+`endif
+.input_done(done),.input_offline(offline),
+    .result_ready(c_ready),.result_value(value),.result_row(rr),.result_col(cc),
     .c_cmd_valid(cv),.c_cmd_ready(1'b1),.c_cmd(cw),.wr_valid(wv),.wr_ready(data_accept),
     .wr_data(wd),.wr_last(wl),.wr_keep(wk),.c_sts_valid(delay_b==1),
     .c_sts_last(1'b1),.c_sts_keep(1'b1),.c_sts(8'h86),.c_sts_ready(sr),
