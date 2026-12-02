@@ -1,0 +1,21 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec  1 21:54:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/u3_group_final/xsim_script.tcl
+# xsim {u3_group_final} -testplusarg packet=packet.hex -testplusarg gold=golden.hex -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS U3_GROUP two works TX=116752 RX=2048, one terminal DONE
+Fatal: abort did not retain the single committed output beat
+Time: 620650 ns  Iteration: 0  Process: /tb_u3_group/abort_stalled_result/aborted_transfer_::_Block137_805  Scope: tb_u3_group.abort_stalled_result  File: D:/Github_Project/ASR_Accelerator-int8-u3-20261201/build/u3-trial/tb_u3_group.sv Line: 142
+$finish called at time : 620650 ns
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:13 . Memory (MB): peak = 223.266 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 19200 KB (Peak: 19200 KB), Simulation CPU Usage: 12546 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 21:54:25 2026...

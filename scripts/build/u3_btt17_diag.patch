@@ -1,0 +1,342 @@
+--- asr_u3_btt17_diag.c
++++ asr_u3_btt17_diag.c
+@@ -1,5 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0
+-/* P3-004 test-only DMAEngine transport probe; no production UAPI. */
++/* U3 BTT17 single-group board diagnostic, derived from the reviewed M5 stop/IRQ engine. */
+ #include <linux/completion.h>
+ #include <linux/interrupt.h>
+ #include <linux/ioport.h>
+@@ -8,7 +8,11 @@
+ #include <linux/spinlock.h>
+ #include <linux/string.h>
+ #include "asr_m6_control_generated.h"
+-#include "asr_m6_joint_board_generated.h"
++#include "asr_u3_btt17_board.h"
++#ifdef ASR_U3_BTT17
++/* Legacy log selector is an alias only; U3 programs the group selector below. */
++#define ASR_M6_WORK_OUT_0_BLOCK_ID ASR_M6_WORK_U3_TRIAL_BLOCK_ID
++#endif
+ #ifndef ASR_M6_JOINT_BTT_BITS
+ #define ASR_M6_JOINT_BTT_BITS 16u
+ #endif
+@@ -20,7 +24,19 @@
+ #include <linux/vmalloc.h>
+ #define ASR_P4_REPLAY_SHA256_SOURCE_SHA256 "09ad1c8a9821eb3f620867c350765943e5b3f97d34f5e1c073dea7e9e2e0ad9c"
+ void asr_p4_replay_sha256(const u8 *data, unsigned int len, u8 *out);
+-#if ASR_M6_JOINT_BTT_BITS == 17u
++#ifdef ASR_U3_BTT17
++#define REPLAY_OUT_TX_BYTES 116752u
++#define REPLAY_FFN3_TX_BYTES 116752u
++#define REPLAY_RX_BYTES 2048u
++static_assert(ASR_M6_ABI_VERSION == 0x80000003u, "U3 diagnostic ABI changed");
++static_assert(ASR_M6_BUILD_ID == 0xf6060001u, "U3 diagnostic build changed");
++static_assert(ASR_M6_CONFIG_ID == 0xf6060301u, "U3 diagnostic config changed");
++static_assert(ASR_M6_JOINT_FIXTURE_ID == (ASR_M6_CONFIG_ID & ~1u), "U3 GPIO effective-reset identity changed");
++static_assert(ASR_M6_JOINT_GPIO_STATUS == 0x08u, "U3 AXI GPIO2 DATA register offset changed");
++static_assert(ASR_M6_WORK_U3_TRIAL_WORK_ID == 0x80000000u, "U3 group selector changed");
++static_assert(ASR_M6_WORK_U3_TRIAL_EXPECT_IN_BYTES == 116752u, "U3 group TX size changed");
++static_assert(ASR_M6_WORK_U3_TRIAL_EXPECT_OUT_BYTES == 2048u, "U3 group RX size changed");
++#elif ASR_M6_JOINT_BTT_BITS == 17u
+ #define REPLAY_OUT_TX_BYTES 77832u
+ #define REPLAY_FFN3_TX_BYTES 20488u
+ #define REPLAY_RX_BYTES 1024u
+@@ -30,6 +46,7 @@
+ #define REPLAY_FFN3_TX_BYTES 10248u
+ #define REPLAY_RX_BYTES 256u
+ #endif
++#ifndef ASR_U3_BTT17
+ static_assert(ASR_M6_WORK_OUT_0_BLOCK_ID == 1u, "P4 OUT block identity changed");
+ static_assert(ASR_M6_WORK_OUT_0_SHAPE_ID == 1u, "P4 OUT shape identity changed");
+ static_assert(ASR_M6_WORK_OUT_0_WORK_ID == 0u, "P4 OUT work identity changed");
+@@ -47,6 +64,7 @@
+ static_assert(ASR_P4_OUT_GOLD_OFFSET + ASR_P4_OUT_GOLD_BYTES == ASR_P4_FFN3_TX_OFFSET, "P4 OUT/FFN3 layout mismatch");
+ static_assert(ASR_P4_FFN3_TX_OFFSET + ASR_P4_FFN3_TX_BYTES == ASR_P4_FFN3_GOLD_OFFSET, "P4 FFN3 TX/GOLD layout mismatch");
+ static_assert(ASR_P4_FFN3_GOLD_OFFSET + ASR_P4_FFN3_GOLD_BYTES == ASR_P4_REPLAY_FW_BYTES, "P4 firmware size mismatch");
++#endif
+ #endif
+ #ifdef ASR_PROJECTION_FULL_REPLAY
+ #include <linux/build_bug.h>
+@@ -201,9 +219,15 @@
+ #endif
+ 
+ #ifdef ASR_PROJECTION_REPLAY
++#ifdef ASR_U3_BTT17
++#define TRACE_PREFIX "ASR_U3_BTT17_TRACE"
++#define RESULT_PREFIX "ASR_U3_BTT17"
++#define CONSUMER_COMPAT "asr,navigator-u3-btt17-test-v1"
++#else
+ #define TRACE_PREFIX "ASR_P4_005_REPLAY_TRACE"
+ #define RESULT_PREFIX "ASR_P4_005_REPLAY"
+ #define CONSUMER_COMPAT "asr,navigator-projection-replay-v1"
++#endif
+ #define TRACE_FIXTURE ASR_M6_JOINT_FIXTURE_ID
+ #undef MAX_LEN
+ #define MAX_LEN REPLAY_OUT_TX_BYTES
+@@ -313,6 +337,11 @@
+ 	u64 profile_phase_ns[7];
+ 	u64 profile_split_ns[4];
+ #endif
++#endif
++#ifdef ASR_U3_BTT17
++	u64 u3_generation;
++	u64 u3_start_ns;
++	u32 u3_irq_count;
+ #endif
+ };
+ static struct probe_state p;
+@@ -668,6 +697,9 @@
+ 	epoch = st->epoch;
+ 	if (tag == st->current_tag && !completion_done(&st->irq_done)) {
+ 		seq = ++st->seq;
++#ifdef ASR_U3_BTT17
++		st->u3_irq_count++;
++#endif
+ 		st->irq_status = event; st->irq_tag = tag; st->irq_state = state;
+ 		st->irq_error = error; st->irq_in = in_count; st->irq_out = out_count;
+ #ifdef ASR_PROJECTION_EXEC
+@@ -680,10 +712,19 @@
+ 		   in_count == st->irq_in && out_count == st->irq_out) {
+ 		duplicate = true;
+ 		seq = 0;
++#ifdef ASR_U3_BTT17
++		st->u3_irq_count++;
++		st->unexpected_irq = true;
++		unexpected = true;
++		complete(&st->activity);
++#endif
+ 	} else {
+ 		unexpected = true;
+ 		seq = 0;
+ 		st->unexpected_irq = true;
++	#ifdef ASR_U3_BTT17
++		st->u3_irq_count++;
++	#endif
+ 		complete(&st->activity);
+ 	}
+ 	spin_unlock_irqrestore(&st->event_lock, flags);
+@@ -710,7 +751,7 @@
+ 		ASR_M6_REG_ACTIVE_TAG, ASR_M6_REG_IN_BYTES_ACCEPTED, ASR_M6_REG_OUT_BYTES_ACCEPTED,
+ 		ASR_M6_REG_ERROR_CODE, ASR_M6_REG_ELAPSED_CYCLES_HI, ASR_M6_REG_ELAPSED_CYCLES_LO,
+ 		ASR_M6_REG_ELAPSED_CYCLES_HI,
+-#ifdef ASR_P4_FULL_T5_PANEL_CACHE
++#if defined(ASR_P4_FULL_T5_PANEL_CACHE) || defined(ASR_U3_BTT17)
+ 		ASR_M6_REG_JOB_GEN_LO, ASR_M6_REG_JOB_GEN_HI,
+ #endif
+ 	};
+@@ -727,7 +768,7 @@
+ 	}
+ 	trace_info(TRACE_PREFIX " %s RESET_STATE ip=%08x abi=%08x build=%08x config=%08x status=%08x irq=%08x enable=%08x block=%08x shape=%08x work=%08x host=%08x expect_in=%08x expect_out=%08x active=%08x in=%08x out=%08x error=%08x hi_before=%08x lo=%08x hi_after=%08x\n",
+ 		run_id, ip, abi, build, config, values[0], values[1], values[2], values[3], values[4], values[5], values[6], values[7], values[8], values[9], values[10], values[11], values[12], values[13], values[14], values[15]);
+-#ifdef ASR_P4_FULL_T5_PANEL_CACHE
++#if defined(ASR_P4_FULL_T5_PANEL_CACHE) || defined(ASR_U3_BTT17)
+ 	trace_info(TRACE_PREFIX " %s RESET_JOB_GEN lo=%08x hi=%08x\n",
+ 		run_id, values[ARRAY_SIZE(offsets) - 2], values[ARRAY_SIZE(offsets) - 1]);
+ #endif
+@@ -780,21 +821,37 @@
+ #ifdef ASR_PROJECTION_REPLAY
+ static const u8 *projection_tx(const struct work_case *w)
+ {
++#ifdef ASR_U3_BTT17
++	if (w->block == ASR_M6_WORK_U3_TRIAL_BLOCK_ID &&
++	    w->shape == ASR_M6_WORK_U3_TRIAL_SHAPE_ID &&
++	    w->work == ASR_M6_WORK_U3_TRIAL_WORK_ID)
++		return p.vectors->data + ASR_U3_TX_OFFSET;
++	return NULL;
++#else
+ 	if (w->block == ASR_M6_WORK_OUT_0_BLOCK_ID)
+ 		return p.vectors->data + ASR_P4_OUT_TX_OFFSET;
+ 	if (w->block == ASR_M6_WORK_FFN3_0_BLOCK_ID)
+ 		return p.vectors->data + ASR_P4_FFN3_TX_OFFSET;
+ 	return NULL;
++#endif
+ }
+ 
+ #ifndef ASR_PROJECTION_EXEC
+ static const u8 *projection_golden(const struct work_case *w)
+ {
++#ifdef ASR_U3_BTT17
++	if (w->block == ASR_M6_WORK_U3_TRIAL_BLOCK_ID &&
++	    w->shape == ASR_M6_WORK_U3_TRIAL_SHAPE_ID &&
++	    w->work == ASR_M6_WORK_U3_TRIAL_WORK_ID)
++		return p.vectors->data + ASR_U3_GOLD_OFFSET;
++	return NULL;
++#else
+ 	if (w->block == ASR_M6_WORK_OUT_0_BLOCK_ID)
+ 		return p.vectors->data + ASR_P4_OUT_GOLD_OFFSET;
+ 	if (w->block == ASR_M6_WORK_FFN3_0_BLOCK_ID)
+ 		return p.vectors->data + ASR_P4_FFN3_GOLD_OFFSET;
+ 	return NULL;
++#endif
+ }
+ 
+ #endif
+@@ -1073,12 +1130,28 @@
+ static int m6_config(const struct work_case *w)
+ {
+ 	unsigned long flags;
+-
+ 	writel(0, p.m6 + ASR_M6_REG_IRQ_ENABLE);
+ 	readl(p.m6 + ASR_M6_REG_IRQ_ENABLE);
+ 	synchronize_irq(p.irq);
+ 	if (readl(p.m6 + ASR_M6_REG_STATUS) || readl(p.m6 + ASR_M6_REG_IRQ_STATUS))
+ 		return -EBUSY;
++#ifdef ASR_U3_BTT17
++	u64 generation = ktime_get_ns();
++	u32 gen_lo, gen_hi;
++	if (!generation)
++		generation = 1;
++	writel(lower_32_bits(generation), p.m6 + ASR_M6_REG_JOB_GEN_LO);
++	readl(p.m6 + ASR_M6_REG_JOB_GEN_LO);
++	writel(upper_32_bits(generation), p.m6 + ASR_M6_REG_JOB_GEN_HI);
++	gen_lo = readl(p.m6 + ASR_M6_REG_JOB_GEN_LO);
++	gen_hi = readl(p.m6 + ASR_M6_REG_JOB_GEN_HI);
++	if (gen_lo != lower_32_bits(generation) || gen_hi != upper_32_bits(generation))
++		return -EIO;
++	p.u3_generation = generation;
++	trace_info(TRACE_PREFIX " %s JOB_GEN value=%08x%08x lo=%08x hi=%08x writes=1 readback=1\n",
++		run_id, upper_32_bits(generation), lower_32_bits(generation), gen_lo, gen_hi);
++#endif
++
+ 	spin_lock_irqsave(&p.event_lock, flags);
+ 	reinit_completion(&p.irq_done);
+ 	reinit_completion(&p.activity);
+@@ -1115,6 +1188,9 @@
+ {
+ 	u32 status, tag;
+ 
++#ifdef ASR_U3_BTT17
++	p.u3_start_ns = ktime_get_ns();
++#endif
+ 	writel(ASR_M6_CMD_START, p.m6 + ASR_M6_REG_COMMAND);
+ 	tag = readl(p.m6 + ASR_M6_REG_ACTIVE_TAG);
+ 	status = readl(p.m6 + ASR_M6_REG_STATUS);
+@@ -1158,6 +1234,10 @@
+ #if defined(ASR_P4_FULL_T5_PANEL_CACHE) && !defined(ASR_PROJECTION_EXEC)
+ 	u64 diagnostic_cycles, diagnostic_complete_ns;
+ 	u32 diagnostic_cycles_lo, diagnostic_cycles_hi;
++#endif
++#ifdef ASR_U3_BTT17
++	u64 u3_cycles, u3_elapsed_ns;
++	u32 u3_cycles_lo, u3_cycles_hi;
+ #endif
+ 
+ 	trace_info(TRACE_PREFIX " %s CASE epoch=%u tag=%u in=%u out=%u begin_ns=%llu budget_ms=%u\n",
+@@ -1298,6 +1378,18 @@
+ 	#endif
+ 	trace_info(TRACE_PREFIX " %s COMPLETE epoch=%u tag=%u tx_sr=%08x rx_sr=%08x actual=%u irq=%08x irq_state=%08x irq_tag=%08x status=%08x in=%u out=%u\n",
+ 		run_id, p.epoch, w->tag, cr, sr, actual, p.irq_status, p.irq_state, p.irq_tag, state, in_count, out_count);
++#ifdef ASR_U3_BTT17
++	/* LO latches the 64-bit M6 snapshot; take HI before W1C ACK/reset. */
++	u3_cycles_lo = readl(p.m6 + ASR_M6_REG_ELAPSED_CYCLES_LO);
++	u3_cycles_hi = readl(p.m6 + ASR_M6_REG_ELAPSED_CYCLES_HI);
++	u3_cycles = ((u64)u3_cycles_hi << 32) | u3_cycles_lo;
++	u3_elapsed_ns = ktime_get_ns() - p.u3_start_ns;
++	trace_info(TRACE_PREFIX " %s OBSERVED tag=%u tx_cookie=%d tx_callback=%d tx_dma_complete=%d rx_cookie=%d rx_callback=%d rx_dma_complete=%d rx_actual_btt=%u m6_irq_events=%u m6_cycles=%llu m6_elapsed_ns=%llu start_ns=%llu observe_ns=%llu\n",
++		run_id, w->tag, p.txcb.cookie, completion_done(&p.txcb.done), tx,
++		p.rxcb.cookie, completion_done(&p.rxcb.done), rx, actual, p.u3_irq_count,
++		(unsigned long long)u3_cycles, (unsigned long long)u3_elapsed_ns,
++		(unsigned long long)p.u3_start_ns, (unsigned long long)ktime_get_ns());
++#endif
+ 	if (time_after_eq(jiffies, deadline) || READ_ONCE(p.unexpected_irq) || !tx || !rx || !irq || p.irq_status != ASR_M6_IRQ_DONE || p.irq_tag != w->tag || p.irq_error ||
+ 	    state != ASR_M6_STATUS_DONE || ev != ASR_M6_IRQ_DONE ||
+ 	    in_count != w->in_len || out_count != w->out_len ||
+@@ -1305,6 +1397,10 @@
+ 	    !(cr & SR_IDLE) || !(sr & SR_IDLE) || (cr & (SR_ERRORS | SR_SG | SR_HALTED)) ||
+ 	    (sr & (SR_ERRORS | SR_SG | SR_HALTED)) || actual != w->out_len)
+ 		ret = -EIO;
++#ifdef ASR_U3_BTT17
++	if (p.u3_irq_count != 1u)
++		ret = -EIO;
++#endif
+ #ifdef ASR_PROJECTION_EXEC
+ 	phase_end_ns = ktime_get_ns();
+ 	p.work_profile.wait_ns = phase_end_ns - phase_ns;
+@@ -1431,9 +1527,15 @@
+ 			run_id, projection, p.epoch, w->tag, w->block, w->shape, w->work,
+ 			w->in_len, w->out_len, actual, armed, tx, rx, irq, golden, guards);
+ #elif defined(ASR_PROJECTION_REPLAY)
++#ifdef ASR_U3_BTT17
++		pr_info(RESULT_PREFIX " %s GROUP_COMPLETE epoch=%u tag=%u block=%u shape=%u work=%u in=%u out=%u actual=%u armed=%d start=1 tx=%d rx=%d m6=%d golden=%d guards=%d pass=1\n",
++			run_id, p.epoch, w->tag, w->block, w->shape, w->work,
++			w->in_len, w->out_len, actual, armed, tx, rx, irq, golden, guards);
++#else
+ 		pr_info(RESULT_PREFIX " %s %s block=%u shape=%u work=%u in=%u out=%u actual=%u armed=%d start=1 tx=%d rx=%d m6=%d golden=%d guards=%d pass=1\n",
+ 			run_id, retry ? "RETRY projection=ffn3" : (w->block == ASR_M6_WORK_OUT_0_BLOCK_ID ? "OUT" : "FFN3"),
+ 			w->block, w->shape, w->work, w->in_len, w->out_len, actual, armed, tx, rx, irq, golden, guards);
++#endif
+ #else
+ 		pr_info(RESULT_PREFIX " %s %s in=%u out=%u actual=%u armed=%d start=1 tx=%d rx=%d pl=%d guards=%d pass=1\n",
+ 			run_id, retry ? "RETRY" : (w->in_len == ASR_M6_WORK_SYNTH_FULL_EXPECT_IN_BYTES ? "FULL" : "TAIL"),
+@@ -2101,7 +2203,11 @@
+ 	struct of_phandle_args provider, irqspec;
+ 	struct resource m6res, gpiores, extra;
+ 	struct work_case cases[] = {
+-#ifdef ASR_PROJECTION_REPLAY
++#ifdef ASR_U3_BTT17
++		{ ASR_M6_WORK_U3_TRIAL_BLOCK_ID, ASR_M6_WORK_U3_TRIAL_SHAPE_ID,
++		  ASR_M6_WORK_U3_TRIAL_WORK_ID, ASR_M6_WORK_U3_TRIAL_EXPECT_IN_BYTES,
++		  ASR_M6_WORK_U3_TRIAL_EXPECT_OUT_BYTES, 1 },
++#elif defined(ASR_PROJECTION_REPLAY)
+ 		{ ASR_M6_WORK_OUT_0_BLOCK_ID, ASR_M6_WORK_OUT_0_SHAPE_ID,
+ 		  ASR_M6_WORK_OUT_0_WORK_ID, ASR_M6_WORK_OUT_0_EXPECT_IN_BYTES,
+ 		  ASR_M6_WORK_OUT_0_EXPECT_OUT_BYTES, 1 },
+@@ -2118,7 +2224,7 @@
+ 		{ ASR_M6_WORK_SYNTH_TAIL_BLOCK_ID, ASR_M6_WORK_SYNTH_TAIL_SHAPE_ID,
+ 		  ASR_M6_WORK_SYNTH_TAIL_WORK_ID, ASR_M6_WORK_SYNTH_TAIL_EXPECT_IN_BYTES,
+ 		  ASR_M6_WORK_SYNTH_TAIL_EXPECT_OUT_BYTES, 2 },
+-#endif
++	#endif
+ 	};
+ 	int ret;
+ 
+@@ -2164,11 +2270,18 @@
+ 			run_id, ASR_P4_REPLAY_FW_SHA256, ret);
+ 		goto fail;
+ 	}
++#ifdef ASR_U3_BTT17
++	trace_info(TRACE_PREFIX " %s VECTOR firmware=%s bytes=%u sha256=%s sha256_impl=kernel_private:%s validation_sha256=%s group_tx_sha256=%s group_rx_sha256=%s tx_bytes=%u rx_bytes=%u\n",
++		run_id, ASR_P4_REPLAY_FW_NAME, ASR_P4_REPLAY_FW_BYTES, ASR_P4_REPLAY_FW_SHA256,
++		ASR_P4_REPLAY_SHA256_SOURCE_SHA256, ASR_P4_REPLAY_VALIDATION_SHA256,
++		ASR_P4_OUT_TX_SHA256, ASR_P4_OUT_GOLD_SHA256, ASR_P4_OUT_TX_BYTES, ASR_P4_OUT_GOLD_BYTES);
++#else
+ 	trace_info(TRACE_PREFIX " %s VECTOR firmware=%s bytes=%u sha256=%s sha256_impl=kernel_private:%s manifest_sha256=%s validation_sha256=%s out_tx_sha256=%s out_golden_sha256=%s ffn3_tx_sha256=%s ffn3_golden_sha256=%s\n",
+ 		run_id, ASR_P4_REPLAY_FW_NAME, ASR_P4_REPLAY_FW_BYTES, ASR_P4_REPLAY_FW_SHA256,
+ 		ASR_P4_REPLAY_SHA256_SOURCE_SHA256, ASR_P4_REPLAY_MANIFEST_SHA256, ASR_P4_REPLAY_VALIDATION_SHA256,
+ 		ASR_P4_OUT_TX_SHA256, ASR_P4_OUT_GOLD_SHA256,
+ 		ASR_P4_FFN3_TX_SHA256, ASR_P4_FFN3_GOLD_SHA256);
++#endif
+ #elif defined(ASR_PROJECTION_FULL_REPLAY)
+ 	ret = request_firmware(&p.vectors, ASR_P4_FULL_REPLAY_FW_NAME, &p.consumer->dev);
+ 	if (ret) goto fail;
+@@ -2237,6 +2350,18 @@
+ 	    !IS_ALIGNED(p.txdma + GUARD, 8) || !IS_ALIGNED(p.rxdma + GUARD, 8)) { ret = -ERANGE; goto unlock; }
+ #endif
+ 	if (!ready_to_start()) { ret = -EIO; goto unlock; }
++#ifdef ASR_U3_BTT17
++	__module_get(THIS_MODULE); p.pinned = true;
++	ret = run_work(&cases[0], false, false);
++	if (ret) goto unlock;
++	if (!stop_and_prove()) { p.quarantine = true; ret = -EBUSY; goto unlock; }
++	if (!reset_local()) { p.quarantine = true; ret = -EIO; goto unlock; }
++	dma_free_coherent(p.dma_dev, BUF_SIZE, p.rxbuf, p.rxdma); p.rxbuf = NULL;
++	dma_free_coherent(p.dma_dev, BUF_SIZE, p.txbuf, p.txdma); p.txbuf = NULL;
++	pr_info(RESULT_PREFIX " %s FINAL_STOP halted=1 callbacks_drained=1 irq_drained=1 effective_reset=1 buffers_freed=1 pass=1\n", run_id);
++	ret = 0;
++	goto unlock;
++#endif
+ #ifdef ASR_PROJECTION_EXEC
+ 	atomic_set(&exec_tag_sequence, 1);
+ 	ret = misc_register(&projection_exec_misc);
+@@ -2358,7 +2483,11 @@
+ #ifdef ASR_PROJECTION_FULL_REPLAY
+ MODULE_DESCRIPTION("P6-002 full P1-006 projection DMA replay diagnostic");
+ #elif defined(ASR_PROJECTION_REPLAY)
++#ifdef ASR_U3_BTT17
++MODULE_DESCRIPTION("U3 BTT17 single-group diagnostic with M5 DMA stop/recovery");
++#else
+ MODULE_DESCRIPTION("P4-005 fixed P1-006 projection DMA replay probe");
++#endif
+ #else
+ MODULE_DESCRIPTION("P3-004 synthetic M6 and DMAEngine joint probe");
+ #endif

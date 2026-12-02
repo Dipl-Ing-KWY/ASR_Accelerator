@@ -67,6 +67,7 @@
 
     task automatic abort_stalled_result;
         logic [72:0] held;
+        m_axis_tready=0;
         start_group(505,GROUP_TX_BYTES);
         fork : aborted_transfer
             send_group(-1,-1,0);
@@ -75,7 +76,7 @@
                 held={m_axis_tdata,m_axis_tkeep,m_axis_tlast};
                 write_reg(REG_COMMAND,CMD_ABORT);
                 if (irq || !m_axis_tvalid || {m_axis_tdata,m_axis_tkeep,m_axis_tlast} !== held)
-                    $fatal(1,"abort did not retain the single committed output beat");
+                    $fatal(1,"abort stall irq=%0b valid=%0b ready=%0b actual=%h held=%h",irq,m_axis_tvalid,m_axis_tready,{m_axis_tdata,m_axis_tkeep,m_axis_tlast},held);
                 m_axis_tready=1;
                 @(posedge clk_compute);
                 @(negedge clk_compute);
@@ -84,6 +85,15 @@
         join_any
         disable aborted_transfer;
         @(negedge clk_compute);
+        s_axis_tvalid=0; s_axis_tlast=0;
+        // Model the upstream DMA still offering beats while termination is pending.
+        s_axis_tvalid=1; s_axis_tdata=64'hfeedfeed; s_axis_tlast=1;
+        repeat (3) begin
+            @(posedge clk_compute);
+            if (!s_axis_tready || m_axis_tvalid)
+                $fatal(1,"stopped input was not discarded or created new output");
+            @(negedge clk_compute);
+        end
         s_axis_tvalid=0; s_axis_tlast=0;
         wait_terminal(IRQ_ABORTED,ERR_NONE);
         if (m_axis_tvalid) $fatal(1,"new output was committed after abort");

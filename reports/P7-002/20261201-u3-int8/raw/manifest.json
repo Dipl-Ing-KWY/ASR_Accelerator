@@ -1,0 +1,13 @@
+{
+  "deployable": false,
+  "source_profile_sha256": "efe11f82273251ddc655119cb45ee1a85db907f1c635a1b0960edfbd92c45a03",
+  "trial_group_sha256": "95a4b353f605dc4058ed2ff3e617ef6a59323fd634ad79636b2892c543811bd4",
+  "control_sha256": "cd5b7dd66c29f11090f89cfc8938f998dd4e260c886df3eeb1c3de72f58c7837",
+  "abi": {
+    "ABI_VERSION": 2147483651,
+    "BUILD_ID": 4127588353,
+    "CONFIG_ID": 4127589121
+  },
+  "tx_bytes": 116752,
+  "rx_bytes": 2048
+}

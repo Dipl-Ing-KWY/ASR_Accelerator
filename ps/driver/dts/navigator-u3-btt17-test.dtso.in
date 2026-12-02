@@ -1,0 +1,47 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <1>;
+
+            u3_dma: dma@$DMA_UNIT {
+                compatible = "xlnx,axi-dma-1.00.a";
+                reg = <$DMA_BASE $WINDOW_BYTES>;
+                interrupt-parent = <&intc>;
+                clocks = <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>;
+                clock-names = "m_axi_mm2s_aclk", "m_axi_s2mm_aclk", "s_axi_lite_aclk";
+                #dma-cells = <1>;
+                xlnx,addrwidth = <32>;
+                xlnx,sg-length-width = <17>;
+
+                dma-channel-mm2s {
+                    compatible = "xlnx,axi-dma-mm2s-channel";
+                    interrupts = <0 29 4>;
+                    xlnx,datawidth = <64>;
+                    dma-channels = <1>;
+                };
+
+                dma-channel-s2mm {
+                    compatible = "xlnx,axi-dma-s2mm-channel";
+                    interrupts = <0 30 4>;
+                    xlnx,datawidth = <64>;
+                    dma-channels = <1>;
+                };
+            };
+
+            u3_m6@43c00000 {
+                compatible = "asr,navigator-u3-btt17-test-v1";
+                reg = <0x43c00000 0x00010000>, <0x43c10000 0x00010000>;
+                reg-names = "m6", "gpio";
+                interrupt-parent = <&intc>;
+                interrupts = <0 31 4>;
+                dmas = <&u3_dma 0>, <&u3_dma 1>;
+                dma-names = "mm2s", "s2mm";
+            };
+        };
+    };
+};

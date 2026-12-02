@@ -1,0 +1,33 @@
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe tb_u3_group -s u3_group_drain -timescale 1ns/1ps 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package work.m6_control_params_pkg
+Compiling package work.p1006_reference_constants
+Compiling module work.axil_frontend
+Compiling module work.register_file(IP_ID=32'b01001101...
+Compiling module work.control_counters_default
+Compiling module work.work_validator(L_VALIDATE=2)
+Compiling module work.work_sequencer(REQUIRE_M7_READY_...
+Compiling module work.event_irq
+Compiling module work.accelerator_control_top(REQUIRE_...
+Compiling module work.m7_a_panel_cache_default
+Compiling module work.m7_overlap_tile_ram(M_ROWS=16,N_...
+Compiling module work.operand_reader(M_ROWS=16,N_COLS=...
+Compiling module work.m7_projection_feed_overlap(M_ROW...
+Compiling module work.systolic_array(M_ROWS=16,N_COLS=...
+Compiling module work.compute_engine_top(M_ROWS=16,N_C...
+Compiling module work.result_store_default
+Compiling module work.axis_tx_packer_default
+Compiling module work.m7_projection_work(T5_PANEL_CACH...
+Compiling module work.m7_u3_group_trial_default
+Compiling module work.navigator_u3_group_trial_default
+Compiling module work.tb_u3_group
+Built simulation snapshot u3_group_drain

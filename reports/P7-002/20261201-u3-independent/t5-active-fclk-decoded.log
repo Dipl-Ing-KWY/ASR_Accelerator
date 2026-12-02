@@ -1,0 +1,4 @@
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+e33bcd6d-0a1d-4240-9c8d-2f0048b56c3f
+FCLK0 ctrl=0x00600600 gate=0x00000000 pll=IO pll_ctrl=0x00036000 lock_status=0x0000003F ps_hz=33333333 fbdiv=54 div0=6 div1=6 actual_hz=49999999 expected_hz=50000000

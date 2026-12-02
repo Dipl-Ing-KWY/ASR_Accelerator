@@ -1,0 +1,16 @@
+fpga.bin: OK
+asr_u3_btt17_diag_test.ko: OK
+u3_btt17_group_v1.bin: OK
+panel-u3.dtbo: OK
+t5-50mhz.dtbo: OK
+check_navigator_fclk0.sh: OK
+run_u3_btt17_diag.sh: OK
+/lib/firmware/asr/asr-u6-reference-t5.bin: OK
+fpga_manager fpga0: writing asr/asr-u3-btt17-diagnostic.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/u3_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+FCLK0 ctrl=0x00101200 gate=0x00000000 pll=IO pll_ctrl=0x00036000 lock_status=0x0000003F ps_hz=33333333 fbdiv=54 div0=18 div1=1 actual_hz=99999999 expected_hz=100000000
+U3 BTT17 diagnostic completed result=0 run_id=u3_live_02 logs=/tmp/u3-btt17-u3_live_02
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+CAMPAIGN_EXIT=0
+c630821271fd48995cd528ecebae5f3a932ccb397866a12b22c062f167060957  /tmp/u3-clocked-live-02.tgz
