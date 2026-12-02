@@ -1,0 +1,77 @@
+{
+  "task": "P8-004",
+  "status": "PASS",
+  "scope": "primary cursor and ACK host core; deployable=false",
+  "base_commit": "d6d017b27c48e2371f0ed6e94e9416b2e5123991",
+  "input_sha256": {
+    "tests/ps_only/application/test_ws_hub.cc": "55b8d79939d9ec6a810cca0222cb305502d3861c5a6182d5a9da102f04f6777e",
+    "ps/app/service/event_codec.cc": "cb599b8acc39cf3c81d47a4e4c56e7e88360e0e859027e68a5fec55779d16dcf",
+    "ps/app/service/event_journal.cc": "fcbc7d7adc66575f406990d6281d44c0a07b6eea785c7b192c470d40acd3b37a",
+    "ps/app/service/runtime_bridge.cc": "159f3b5f9c3846aa76026e975aa8c104f733e4d39c44bd58590d180408e6833a",
+    "ps/app/service/ws_hub.cc": "dc907525850d563c6d444413c213507c4daf836238c92995cdd8a7449e1cb90e",
+    "ps/app/service/event_codec.h": "6811c3977a87fb4ef7c499f89bbe2c06e8838c91d1db6cc8c126a34a6e6cdc60",
+    "ps/app/service/event_journal.h": "ee2f4613850706dd8c08d8a20b21dc223819036088841781deb85d1923bcb526",
+    "ps/app/service/runtime_bridge.h": "c1fa6f96e1ed441124aa0ccb8c83c8f889ebb6256dc74d19ed3f13696d31e06d",
+    "ps/app/service/ws_hub.h": "8210cc3423694dc1e2f3ea9decf645b348f878e922e56d7dea40e63896e94266",
+    "ps/app/service/session_manager.h": "dbaa1b16abfb6fd438f28c7c1456ae8b4c44af827c7bb4a02e39f6339fcc605c",
+    "docs/spec/09_PS_APPLICATION_SERVICE.md": "31f61df05265d23c01f0f6afc8f2378fffd7fae54d7c5c44f42ea9d4d16fa857",
+    "scripts/verification/run_p8_004_ws_hub.py": "9217fbb9af33ba46654254f6fafb11f5e1b6374df61dcc3aa46bd128b86f4dbd"
+  },
+  "input_unchanged": true,
+  "steps": [
+    {
+      "name": "compiler",
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ws_hub_build",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "ps/app/service",
+        "-isystem",
+        "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/include",
+        "tests/ps_only/application/test_ws_hub.cc",
+        "ps/app/service/event_codec.cc",
+        "ps/app/service/event_journal.cc",
+        "ps/app/service/runtime_bridge.cc",
+        "ps/app/service/ws_hub.cc",
+        "-L",
+        "/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu",
+        "-Wl,-rpath,/workspace/asr-ps-app/build/tests/p8-001-wire/sysroot/usr/lib/x86_64-linux-gnu",
+        "-lsqlite3",
+        "-o",
+        "/workspace/asr-ps-app/build/tests/p8-004-ws-hub-independent-final/test_ws_hub"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ws_hub_run",
+      "command": [
+        "/workspace/asr-ps-app/build/tests/p8-004-ws-hub-independent-final/test_ws_hub",
+        "/workspace/asr-ps-app/build/tests/p8-004-ws-hub-independent-final/sqlite-fixtures"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "dependency_versions": {
+    "sqlite": "3.46.1",
+    "nlohmann_json": "3.11.3"
+  },
+  "log_sha256": {
+    "codec-regression.log": "dfe6e44e8a443a9f24aca894f2c2208b126ac6d082a459eba493a76bfa731f53",
+    "journal-regression.log": "b2128b8482caf02b9b2aed3fc0aeedcb3bce212f238706b5d45e15423ae81435",
+    "session-regression.log": "b1ab33e7d9a9bf48d2b75db5ae797ade157ede0d4232a0e40eaa2e2d2cc3808b",
+    "wire-regression.log": "4971a4d7134764b8fee79b2139eb8053b96cd141d11e5c6a06cc858c54222f2a",
+    "ws_hub_run.log": "1eef954c8d1f0773a1203718599c44e664bd2067465f4393c2daae1390a7cc1c"
+  }
+}

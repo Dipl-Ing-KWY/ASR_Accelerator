@@ -1,0 +1,10 @@
+test_fragmented_message_uses_one_aggregate_byte_limit (test_ws_host.HostWebSocketTests.test_fragmented_message_uses_one_aggregate_byte_limit) ... ok
+test_handshake_rejects_unauthorized_wrong_route_and_wrong_subprotocol (test_ws_host.HostWebSocketTests.test_handshake_rejects_unauthorized_wrong_route_and_wrong_subprotocol) ... ok
+test_lost_final_ack_reconnects_without_a_fictitious_eighth_event (test_ws_host.HostWebSocketTests.test_lost_final_ack_reconnects_without_a_fictitious_eighth_event) ... ok
+test_replacement_fences_the_delayed_ack (test_ws_host.HostWebSocketTests.test_replacement_fences_the_delayed_ack) ... ok
+test_second_host_cannot_serve_the_same_journal (test_ws_host.HostWebSocketTests.test_second_host_cannot_serve_the_same_journal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.990s
+
+OK
