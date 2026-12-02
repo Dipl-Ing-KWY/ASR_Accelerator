@@ -1,0 +1,10 @@
+node=1 cycles=138069 requests=13 cmds=146 bytes=544768 vectors=58368 stalls=26 M8_results=6144
+private C node=1 commands=390 short=12 bytes=24576 cycles=138110 delayed_final=32
+W0_EVENTS node=1 sampled=138110 bins_000_to_111='{'h21ff, 'hb7f, 'he3b8, 'h48, 'h109c7, 'h39, 'h0, 'h0}  stalls_R_M_W=0,26,393 status_wait=420
+node=2 cycles=44687 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+private C node=2 commands=390 short=12 bytes=24576 cycles=44728 delayed_final=32
+W0_EVENTS node=2 sampled=44728 bins_000_to_111='{'h2138, 'hb80, 'h3bb8, 'h48, 'h45c8, 'h38, 'h0, 'h0}  stalls_R_M_W=0,26,391 status_wait=420
+wrong generation with final response pending: quarantined
+cancel: stalled CMD preserved, no new payload or request
+node=1 6144 INT32 matched independent golden
+node=2 6144 INT32 matched independent golden

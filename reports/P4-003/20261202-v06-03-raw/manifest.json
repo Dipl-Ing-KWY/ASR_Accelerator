@@ -31,7 +31,29 @@
     "new reader actual-IP integration",
     "C writeback and whole job IRQ",
     "dual bank and K-slice comparison",
-    "OOC BRAM/timing",
     "route/board/performance"
-  ]
+  ],
+  "windows_ooc": {
+    "scope": "matrix_w0_projection_input isolated synthesis only",
+    "source": "independently verified Windows operator report; raw .rpt files retained on Windows",
+    "input_commit": "33a63df",
+    "archive_sha256": "dd4ed388ff87ac640db803ee2b4e5500fc10feb6458d86fb46eb0a32a9d458aa",
+    "tool": "Vivado 2025.2 Win64 build 6299465",
+    "part": "xc7z020clg400-2",
+    "exit": 0,
+    "checksum": "c7471fcb",
+    "lut": 699,
+    "ff": 290,
+    "ramb36": 46,
+    "ramb18": 2,
+    "bram36eq_A": 32,
+    "bram36eq_B": 15,
+    "dsp": 0,
+    "period_ns": 10,
+    "wns_ns": 0.889,
+    "whs_ns": 0.186,
+    "failing_endpoints": 0,
+    "utilization_sha256": "5109b980057bdeab423f81e948211b61e177d727307d85263e6f1530f2fb53cd",
+    "timing_sha256": "7e14c45eb5b9cceb93eaa0cbf5ee8cce2a28e9a134d5c06bc83824816d9ce1d8"
+  }
 }

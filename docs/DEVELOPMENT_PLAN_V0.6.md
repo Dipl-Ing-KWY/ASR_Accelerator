@@ -197,7 +197,8 @@ git status --short
 |V06-00|DEV_DONE（离线）；BOARD/PERF BLOCKED|[真实双投影基线](../reports/P7-001/20261202-v06-00-baseline/summary.md)|
 |V06-01|DEV_DONE（v1 开发接口冻结）|Windows 双方向实际 IP + HOST 租约，首版不可恢复隔离；部署仍关闭|
 |V06-02|DEV_DONE（W0 离线开发范围）|[W0 页内双拍与隔离 RTL](../reports/P4-003/20261202-v06-02-w0/summary.md)，[分页连续调度 RTL 已验证](../reports/P4-003/20261202-v06-02-extent/summary.md)，真实 IP 288 B 联跑已核验，M7 接缝已冻结，整机 IRQ/停写待验|
-|V06-03|开发中|[单 B bank 真实双投影、16×16 M8 位精确](../reports/P4-003/20261202-v06-03-raw/summary.md)；OOC 与重叠筛选待验|
+|V06-03|开发中|[单 B bank 真实双投影、16×16 M8 位精确](../reports/P4-003/20261202-v06-03-raw/summary.md)；Windows OOC 已归档；重叠筛选待验|
 |V06-04|开发中（HOST 定向通过）|[raw A / 常驻 B、ARM32 编译与部署门](../reports/P7-001/20261202-v06-04-raw-ps/summary.md)|
 |V06-05|离线 RTL 定向通过，部署待验|[私有行主序 C 与双向退休](../reports/P4-003/20261202-v06-05-private-c/summary.md)|
-|V06-06～08|DEV_DEFERRED|按各自依赖推进，07 需要收益证据，08 需要匹配板包与板测|
+|V06-06|W0 RTL 基线已采集，板测待验|[事件窗口、配对与上板流程](../reports/P4-003/20261202-v06-06-w0-events/summary.md)|
+|V06-07～08|DEV_DEFERRED|按各自依赖推进，07 需要收益证据，08 需要匹配板包与板测|

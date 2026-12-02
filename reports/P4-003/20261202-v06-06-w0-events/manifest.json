@@ -1,0 +1,45 @@
+{
+  "baseline": "a32fbd5",
+  "deployable": false,
+  "classification": "RTL behavioral DataMover",
+  "events": "accepted read beat, MAC vector, write beat (mask 4,2,1)",
+  "jobs": [
+    {
+      "node": 1,
+      "bins": [
+        8703,
+        2943,
+        58296,
+        72,
+        68039,
+        57,
+        0,
+        0
+      ],
+      "cycles": 138110,
+      "read_mac": 0,
+      "mac_write": 72,
+      "read_write": 57
+    },
+    {
+      "node": 2,
+      "bins": [
+        8504,
+        2944,
+        15288,
+        72,
+        17864,
+        56,
+        0,
+        0
+      ],
+      "cycles": 44728,
+      "read_mac": 0,
+      "mac_write": 72,
+      "read_write": 56
+    }
+  ],
+  "fixture_helper_sha256": "757ded748153ca3ddd77bb42e5a1d38b04fef78316f0c07a99fc5237b7662023",
+  "board": null,
+  "perf": null
+}

@@ -22,4 +22,4 @@ W0 单 job 终态控制叶独立试验：
 
 ## 存储与后续
 
-OUT 最大 A 存储为 16×608×8 = 77824 B，B 为 2×2432×8 = 38912 B，单 B bank 总逻辑容量 116736 B。FFN3 使用其中 20480+10240 B。Vivado OOC 入口为 `vivado -mode batch -source scripts/build/synth_matrix_w0_projection_input.tcl -tclargs build/v06-loader-ooc`，需要新输出目录。未运行该 OOC，无推断 BRAM 个数、时序、物理 FCLK 或板上带宽结论。双 B/重叠与 K-slice 筛选、真实 IP 对该新 reader 的联跑、SYNTH/ROUTE/BOARD/PERF 仍待验证。
+OUT 最大 A 存储为 16×608×8 = 77824 B，B 为 2×2432×8 = 38912 B，单 B bank 总逻辑容量 116736 B。FFN3 使用其中 20480+10240 B。Vivado OOC 入口为 `vivado -mode batch -source scripts/build/synth_matrix_w0_projection_input.tcl -tclargs build/v06-loader-ooc`，需要新输出目录。Windows 独立 OOC 已完成，Vivado 2025.2 build 6299465，699 LUT、290 FF、0 DSP，46 RAMB36 + 2 RAMB18（折合 47，A 32、B 15）。10 ns 下 WNS +0.889 ns、WHS +0.186 ns，无失败端点。未设置 I/O delay 或 HD.CLK_SRC。原始报告由 Windows 端保留，报告哈希与归档身份见 manifest。整机及布线时序、双 B 收益、板上时钟和吞吐仍待验证。

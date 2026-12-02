@@ -37,3 +37,36 @@ always @(posedge clk) begin
         if(job_done && (delay_b || write_bytes!=24576 || !done)) $fatal(1,"early completion");
     end
 end
+
+// Mutually exclusive bins indexed by accepted {read beat, MAC vector, write beat}.
+// Window includes each edge after START through the first observed job DONE.
+integer activity[8], sampled, read_stall, mac_stall, write_stall, status_wait;
+bit measuring;
+wire [2:0] accepted = {rd_valid && rd_ready, vec_valid && vec_ready, wv && data_accept};
+always @(posedge clk) begin
+    if(!rstn) measuring<=0;
+    else if(start) begin
+        measuring<=1;
+        for(integer i=0;i<8;i++) activity[i]=0;
+        sampled=0;read_stall=0;mac_stall=0;write_stall=0;status_wait=0;
+    end else if(measuring) begin
+        activity[accepted]++;
+        sampled++;
+        read_stall+=rd_valid && !rd_ready;
+        mac_stall+=vec_valid && !vec_ready;
+        write_stall+=wv && !data_accept;
+        status_wait+=sr && delay_b!=1;
+        if(c_offline || cancel) measuring<=0;
+        else if(job_done) begin
+            measuring<=0;
+            if(activity[4]+activity[5]+activity[6]+activity[7]!=loaded/8 ||
+               activity[2]+activity[3]+activity[6]+activity[7]!=vectors ||
+               activity[1]+activity[3]+activity[5]+activity[7]!=write_bytes/8 ||
+               activity.sum()!=sampled || sampled!=cycles-profile_start ||
+               write_stall==0 || status_wait<31 || mac_stall!=stalls) $fatal(1,"event ledger");
+            $display("W0_EVENTS node=%0d sampled=%0d bins_000_to_111=%p stalls_R_M_W=%0d,%0d,%0d status_wait=%0d",generation,sampled,activity,read_stall,mac_stall,write_stall,status_wait);
+        end
+    end
+end
+integer profile_start;
+always @(posedge clk) if(start) profile_start<=cycles;
