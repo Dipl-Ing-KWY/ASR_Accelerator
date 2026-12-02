@@ -41,3 +41,7 @@ Run both commands from the repository root with Verilator 5.032:
     python scripts/verification/run_matrix_raw_loader.py --sim verilator --private-c --ps-boundary
 
 The MMIO test additionally aborts during the read stream and compares two separated terminal snapshots with an independent byte count on accepted handshakes. The PS test separately exercises modeled handler exit and generation ownership. Only a fresh integrated route can measure slack for the pipeline.
+
+### Second integrated Windows route and physical preflight
+
+The operator reports 100 MHz e39db1d setup WNS +0.050 ns, TNS 0 (0 failures); hold WHS +0.052 ns, THS 0 (0 failures). All 46,670 routable nets routed, zero errors and zero unconstrained internal endpoints. Same actual Tcl and pinned XCI as the first run. The manifest records operator-supplied timing and DCP hashes; bytes were not available in cloud. Resource totals from the first run are not attributed to this run. Audio warnings remain. See [identity-only handoff](identity-board.md).

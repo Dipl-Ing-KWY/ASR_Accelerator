@@ -18,9 +18,22 @@
   },
   "static": "archived BD checks, engine lint, legacy preprocessor comparison",
   "VIVADO_BD": "Windows adjusted c874614 validated and audited",
-  "ROUTE": "first candidate fully routed; 100 MHz setup FAIL; timing fix awaits reroute",
-  "BOARD": "unverified",
-  "PERF": "unverified",
+  "ROUTE": "e39db1d integrated 100 MHz setup and hold met; audio CDC/external timing open",
+  "BOARD": "COM6 maintenance inventory only; W0 identity pending",
+  "PERF": "unmeasured",
   "deployable": false,
-  "windows_hashes": "windows-first-route.sha256"
+  "windows_hashes": "windows-first-route.sha256",
+  "second_route": {
+    "rtl": "e39db1d",
+    "WNS_ns": 0.05,
+    "TNS_ns": 0,
+    "WHS_ns": 0.052,
+    "THS_ns": 0,
+    "routed_nets": 46670,
+    "routable_nets": 46670,
+    "route_errors": 0,
+    "unconstrained_internal_endpoints": 0,
+    "timing_sha256": "e7750b4cec266ae0c4ba213c14afa5218dfb104e597e30e4f1cf76222bc1bd62",
+    "dcp_sha256": "c41c8eae7a37d3c060a2ae284d6ed0d7811dfbfec41b44d6cf442351debb791b"
+  }
 }
