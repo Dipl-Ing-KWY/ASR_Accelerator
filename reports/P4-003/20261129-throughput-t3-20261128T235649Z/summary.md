@@ -24,6 +24,9 @@ Vivado 2025.2、`xc7z020clg400-2`、10 ns 的 feeder OOC 综合映射出 1,701 L
 
 [独立定向验证](focused-fixed/report.md) · [修正前失败](focused-report.md) · [回放账本](raw/full-work-ledger.json) · [综合资源](raw/ram/utilization_hier.rpt) · [RAM 原语表](raw/ram/ram_cells.txt)
 
-实际命令、工作目录、退出码与 stdout 按模式存于 `raw/{serial,overlap}-{steady,stressed}/`，RAM 综合存于 `raw/ram/`。以 `scripts/verification/run_t3_xsim.ps1` 配合 T0a ledger、冻结 16×16 包和基线或候选源码复跑。定向负例确认早期 bank 1 写地址扩大产生未写入，修改后的独立测试和四组完整回放均通过。8×8 有实现编译检查，额外的全模型 8×8 回归未运行。
+实际命令、工作目录、退出码与 stdout 按模式存于 `raw/{serial,overlap}-{steady,stressed}/`，RAM 综合存于 `raw/ram/`。以 `scripts/verification/run_t3_xsim.ps1` 配合 T0a ledger、冻结 16×16 包和基线或候选源码复跑。定向负例确认早期 bank 1 写地址扩大产生未写入，修改后的独立测试和四组完整回放均通过。8×8 兼容性补验记录在下节。
 
 本任务达到 §8 主机和 RTL 退出条件，允许 T5 起草并评审缓存合同。T3 可用基线为本 worktree 的 opt-in 候选。保留串行路径，板端与部署继续保持待验。
+## 8×8 兼容性补验
+
+现有 Icarus runner 已通过双缓冲、默认串行及 M6 AXI-Lite/board bridge 仿真。双缓冲/串行均回放代表性 OUT 和 FFN3 以及 K=1/63/64/65/4096、部分有效 tile 和恢复。board bridge 仿真覆盖 aborted beat 排空、ABORT 与读响应同拍、错包及无效 work。三组的源和输入哈希、命令及结果见 [双缓冲](raw/regression-8x8/overlap/manifest.json) · [串行](raw/regression-8x8/serial/manifest.json) · [M6 联合](raw/regression-8x8/m6/manifest.json)。

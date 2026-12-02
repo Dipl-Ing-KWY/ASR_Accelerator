@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "reports/P4-003/20261129-throughput-t6-20261128T235649Z/raw/group_oracle.py",
+    "--bundle",
+    "D:/Github_Project/ASR_Accelerator/build/tests/navigator-16x16-candidate",
+    "--ledger",
+    "reports/P4-001/20261129-throughput-t0a-20261128T235649Z/raw/ledger.json"
+  ],
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z",
+  "exit": 0
+}
