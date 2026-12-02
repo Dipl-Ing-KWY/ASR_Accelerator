@@ -1,0 +1,18 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/v05-04-work/build/v05-04-profile-reviewed/m7_u4_ab_group_pkg.sv" into library work
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/v05-04-work/pl/rtl/dataflow/m7_a_panel_cache.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_a_panel_cache
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/v05-04-work/pl/rtl/dataflow/m7_u4_ab_group_feed.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_u4_ab_group_feed
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/v05-04-work/pl/rtl/compute/m8_w4_broadcast_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module m8_w4_pack_pair
+INFO: [VRFC 10-311] analyzing module m8_w4_packed_product
+INFO: [VRFC 10-311] analyzing module m8_w4_pair_product
+INFO: [VRFC 10-311] analyzing module m8_w4_broadcast_array
+INFO: [VRFC 10-311] analyzing module m8_w4_accum_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/v05-04-work/pl/rtl/compute/systolic_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module systolic_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/v05-04-work/pl/rtl/compute/compute_engine_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module compute_engine_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/ASR_Accelerator/build/v05-04-work/pl/tb/integration/tb_u4_ab_group_feed.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_u4_ab_group_feed
+4_ab_group_feed

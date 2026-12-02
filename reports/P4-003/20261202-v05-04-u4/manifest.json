@@ -1,0 +1,121 @@
+{
+  "task": "V05-04",
+  "base_commit": "4f3025799544900022f6c38c9523c648c648a224",
+  "plan_blob": "afb9b6f56e5dd1580c5936a50b78607fc40268f7",
+  "deployable": false,
+  "status": "IN_PROGRESS",
+  "tool": "Vivado/XSim 2025.2",
+  "source_sha256": {
+    "docs/spec/implementation/M7_U4_AB_GROUP_V1.md": "2c23e3fed3dcd2026d39eefc2c6e01aa000e2f0b67f016c99ad8205c65d95fb9",
+    "pl/rtl/dataflow/m7_u4_ab_group_feed.sv": "404adca3a22bf5a31104bba3be044faad082ecd029512da07315a9b2af345620",
+    "pl/tb/integration/tb_u4_ab_group_feed.sv": "fda4dd97958faacb64d98475f7c7c84c69ae48bb9a566dd65fad1224a4d53fc8",
+    "scripts/build/synth_m7_u4_ab_group_feed.tcl": "05dbd6793304120e2b7d6a349ddb78229377bcc9dacbabdf76484327b3f61793",
+    "scripts/model_preparation/generate_u4_ab_group_profile.py": "61ab583bebb6a1b9b0e51813343beb043a127f27a1e09c77b68e0402803f79a4",
+    "scripts/verification/prepare_u4_ab_group_vectors.py": "66228a0cdcdaf39c15d7eefe430753cd1fa0e9286bf99a143d2769c7b96c408f",
+    "scripts/verification/run_u4_ab_group_xsim.py": "75e6503acdae92471100ab4fa2f42557e535565c45d8d1ac3da4e041bb0a5eb4"
+  },
+  "result": {
+    "HOST_FUNCTIONAL": "PASS",
+    "RTL": "PASS",
+    "SYNTH": "PASS",
+    "ROUTE": "NOT_RUN",
+    "BOARD": "BLOCKED",
+    "PERF": "NOT_RUN",
+    "QUALITY": "NOT_RUN"
+  },
+  "scope": "Standalone M7 feeder to real M8 via testbench K64 adapter. Input AXIS and raw INT32 result seam only.",
+  "metrics": {
+    "tiles": 48,
+    "int32_results": 12288,
+    "mac_vectors": 73728,
+    "payload_bytes": 688128,
+    "tx_bytes_including_header": 688256,
+    "rx_bytes": 49152,
+    "no_test_stalls_cycles": [
+      85794,
+      76066,
+      24866,
+      22306
+    ],
+    "test_stalls_cycles": [
+      87824,
+      78094,
+      25595,
+      23035
+    ],
+    "test_stall_mac_cycles": 39823,
+    "test_stall_result_cycles": 1021,
+    "ooc": {
+      "part": "xc7z020clg400-2",
+      "period_ns": 10,
+      "ramb36": 46,
+      "ramb18": 2,
+      "lut": 746,
+      "ff": 633,
+      "dsp": 0,
+      "wns_ns": 2.588,
+      "whs_ns": 0.258,
+      "tns_ns": 0,
+      "ths_ns": 0
+    }
+  },
+  "deferred_tests": [
+    {
+      "test_ids": [
+        "T-CTRL-01",
+        "T-DATA-01",
+        "T-DATA-02",
+        "T-DATA-03",
+        "T-INTEG-01"
+      ],
+      "scenario": "U4 M5/M6 transport, output framing, final private row-major publish, stale completion and physical DMA stop",
+      "tracking_issues": [
+        3,
+        22,
+        23
+      ]
+    },
+    {
+      "test_ids": [
+        "T-COMPUTE-01",
+        "T-DATA-03"
+      ],
+      "scenario": "Full fault/cancel/reset/late RAM/timing matrix and system route/DRC",
+      "tracking_issues": [
+        23
+      ]
+    },
+    {
+      "test_ids": [
+        "BENCH-001",
+        "BENCH-002",
+        "BENCH-003"
+      ],
+      "scenario": "HP0 and paired 100 MHz whole-application CPU benefit, Navigator unavailable",
+      "tracking_issues": [
+        20,
+        23
+      ]
+    }
+  ],
+  "raw_sha256": {
+    "check_u4_packets.py": "f772173627388ba34d061779710ff7f1d4d281d4f0049a1607bba166b2405ee1",
+    "criteria.md": "e0870fa525586b01f16ec8b1d991a0082cb5750718efd0b8a8f253a27b77038e",
+    "fixture-hex-binding.json": "e875c04bc65456e8559787b2730c27b6d1ac58637e4fc0966213b4c7bf075d65",
+    "group-profile.json": "788d425d65de0ae47099bf8f784c173ea55a727f551435b9a918e1891c9199be",
+    "group-vectors.json": "41607be339e63874892bb15e0ba552606909f6fd857e457691ceabdcfb544bc9",
+    "independent-host.json": "50d8fdf67b7690651e31e854e743c3c55c43ea80087d89338cf576e858b5f1c1",
+    "ooc-inputs.json": "66fa15136bd2e10af173a4964cc68927a189950968f808d191967a6beba81fc2",
+    "ooc-run.log.gz": "daddb60dd16546edf77251e9c2e5f987b1d5e44fd48df42c1768ec2ac9d6ce89",
+    "ooc-timing.rpt.gz": "38ff72237ae38bc8b419eec2a1a38ee62fb613331a0945e37fd23f729dc8be59",
+    "ooc-utilization.rpt.gz": "c08407cf0eea480a34d520e192ac846d758f951fcf7cfa4e6fdab5336e96e0f6",
+    "xsim-stalled-execution.json": "884494597e54b8040676f2ed2a439c4b78d0081f8a9d05fb6a974763c2953e85",
+    "xsim-stalled-simulation.log": "1b95619735d82ecb5c8dad20f69e96502bb5dabaadef20ca2a5c5e9b92716e56",
+    "xsim-stalled-xelab.log.gz": "f39817bb05f8f259334e2060e8af9f7a38bc9564dfe050cded00505a0da2c777",
+    "xsim-stalled-xvlog.log": "082dd58ffcfa142c381650946c2144aedac8c171039a660454121cca32e3dadb",
+    "xsim-unstalled-execution.json": "34c1de997f74424a48dded02ec0395efbdc95df111490f0bb8f124b44de65cdc",
+    "xsim-unstalled-xelab.log.gz": "f39817bb05f8f259334e2060e8af9f7a38bc9564dfe050cded00505a0da2c777",
+    "xsim-unstalled-xvlog.log": "082dd58ffcfa142c381650946c2144aedac8c171039a660454121cca32e3dadb",
+    "xsim-unstalled.log": "11429dd747d50e1bcb1adba31163a46de1d39ceb80ccc22c55a2d950c48bcd25"
+  }
+}

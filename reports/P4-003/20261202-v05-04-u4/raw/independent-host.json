@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "deployable": false,
+  "snapshot": "4f3025799544900022f6c38c9523c648c648a224",
+  "criteria": [
+    "exact ASR4 header and payload bytes",
+    "independent INT64 -> INT32 exact tiles",
+    "N-major output mapping",
+    "all 48 tiles",
+    "same-job A reuse and stale-job invalidation"
+  ],
+  "projections": {
+    "out": {
+      "K": 2432,
+      "Za": 114,
+      "groups": 2
+    },
+    "ffn3": {
+      "K": 640,
+      "Za": 1,
+      "groups": 2
+    }
+  },
+  "u0a_fixture_binding": {
+    "out": {
+      "a_bytes": 77824,
+      "a_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+      "b_bytes": 466944,
+      "b_sha256": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+      "source_tx_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132"
+    },
+    "ffn3": {
+      "a_bytes": 20480,
+      "a_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+      "b_bytes": 122880,
+      "b_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+      "source_tx_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132"
+    }
+  },
+  "packet_files": {
+    "out-0.bin": {
+      "bytes": 311328,
+      "sha256": "d0fc312ec2104cdb0e26ebf259543571730b3a2a977393cce320e15b2d47ae73",
+      "payload_sha256": "a9d686e36728fcb17e6dd2c9989aaed3d3dbe36c1eb2f1ad7745a0b9fc1bffe2"
+    },
+    "out-1.bin": {
+      "bytes": 233504,
+      "sha256": "c2c5d9189de60ed5dd8a54b7ab3b343674e32a01014a5885a3789dc5d6184e30",
+      "payload_sha256": "3288d93f796753564af766db49d4d40a2d8fe05196beec8dc045c90c111994b4"
+    },
+    "ffn3-0.bin": {
+      "bytes": 81952,
+      "sha256": "f5657660c3dbad6f9b7d6150695ceab868808917d9c5ace2e2e3627f60bcbcb6",
+      "payload_sha256": "38236b6a85a167925ceb8ea64f8b75c59e369f0bc59b326cd80d162a4ff49faa"
+    },
+    "ffn3-1.bin": {
+      "bytes": 61472,
+      "sha256": "ade93f47c350df22c8a6ba2ac9295fe0fd2864a9aa7aece22af5a8adfc07ac78",
+      "payload_sha256": "b01ec15fcb1d6e31ab32ced4daff03664092ee946dac70069d53ed6fd0757496"
+    }
+  },
+  "rx_files": {
+    "out-0.rx.bin": {
+      "bytes": 12288,
+      "sha256": "8aa2ac80d5a135a666f1cee0ec07b27f2a43c1adb6d917addd696350bb618823",
+      "tiles": 12,
+      "int32_values": 3072
+    },
+    "out-1.rx.bin": {
+      "bytes": 12288,
+      "sha256": "6805fd80c20aa849f30533a33e9340715600fad0eace51b18ea2775b64eb3a26",
+      "tiles": 12,
+      "int32_values": 3072
+    },
+    "ffn3-0.rx.bin": {
+      "bytes": 12288,
+      "sha256": "0f6b5a8c1b18547336e141b6ba70e27e90c5443b91dbb7223fd079c9a5f24cf3",
+      "tiles": 12,
+      "int32_values": 3072
+    },
+    "ffn3-1.rx.bin": {
+      "bytes": 12288,
+      "sha256": "4373049334fae10933da849c7ce02cfcb7af8990e23a743b30b0f4e811dfc2eb",
+      "tiles": 12,
+      "int32_values": 3072
+    }
+  },
+  "packet_total_bytes": 688256,
+  "rx_total_bytes": 49152,
+  "rx_int32_tile_count": 48,
+  "retained_a_lifecycle": {
+    "same_job_group1": "PASS",
+    "stale_after_job_end": "PASS",
+    "generation_mismatch": "PASS",
+    "unretired_group0": "PASS",
+    "invalidation_reasons": {
+      "cancel": "PASS",
+      "reset": "PASS",
+      "fault": "PASS",
+      "job_end": "PASS",
+      "rebind": "PASS"
+    },
+    "cross_projection": "PASS",
+    "scope": "abstract generation/cache acceptance model; not RTL/M5 evidence"
+  },
+  "checker_negative_case": {
+    "stale_group_generation": {
+      "status": "PASS",
+      "expected": "reject stale/mismatched group generation",
+      "observed": "out-1.bin: generation 2"
+    }
+  },
+  "limitations": [
+    "host fixture/checker only",
+    "no RTL, synthesis, route, board, or performance claim"
+  ]
+}

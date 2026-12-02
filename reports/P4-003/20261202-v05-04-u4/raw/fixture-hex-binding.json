@@ -1,0 +1,12 @@
+{
+  "packet.hex": {
+    "file_sha256": "b8fde24015a6c8d191c8bd1a065cd87970af7d68fd0dbd10e64d05db764f067b",
+    "decoded_sha256": "32f2cb8ec21c7a0546931e97e71d4e70a26cc9ce4bf2cf9bf0f1d82012302a1c",
+    "bytes": 688256
+  },
+  "golden.hex": {
+    "file_sha256": "b95f8f9ebd6e26dc7c5f22e446650419527a86fc5e88238f7f7a9ecb43260eda",
+    "decoded_sha256": "a752a364709105db1b0153000f20d5de0be0bb98419079041b78c7cfe13f9435",
+    "bytes": 49152
+  }
+}

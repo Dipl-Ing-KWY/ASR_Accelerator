@@ -1,0 +1,23 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 14:47:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/u4_replay/xsim_script.tcl
+# xsim {u4_replay} -testplusarg NO_TEST_STALLS -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS group=0 TX=311328 RX=12288 cycles_including_ack=85794
+PASS group=1 TX=233504 RX=12288 cycles_including_ack=76066
+PASS group=2 TX=81952 RX=12288 cycles_including_ack=24866
+PASS group=3 TX=61472 RX=12288 cycles_including_ack=22306
+PASS 48 tiles, 12288 INT32, 73728 MAC vectors, 35328 vector stalls, 0 result stalls; bad keep, stale generation, naked/repeated group1, fault/cancel drain+reset contained
+$finish called at time : 2090850 ns : File "D:/Github_Project/ASR_Accelerator/build/v05-04-work/pl/tb/integration/tb_u4_ab_group_feed.sv" Line 250
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:39 . Memory (MB): peak = 222.309 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 19928 KB (Peak: 19928 KB), Simulation CPU Usage: 97468 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 14:49:04 2026...

@@ -18,7 +18,7 @@
 | M4 | 7 | [运行时与 Custom Op](04_ASR_RUNTIME_IMPL.md) · [固定投影离线后端](M4_P5_001_FIXED_PROJECTION_BACKEND.md) · [固定投影 ORT Run 绑定](M4_FIXED_ORT_RUN_BINDING.md) | P1-003/004，P5，P6 |
 | M5 | 8 | [驱动、HAL 与 DMA](05_SHARED_MEMORY_DMA_IMPL.md) · [提交与 Buffer 主机参考](M5_P3_002_SUBMIT_MOCK.md) · [Linux staging](M5_P3_002_LINUX_STAGING.md) · [固定投影 HAL](M5_P3_002_HAL_STAGING.md) · [固定提交](M5_P3_002_FIXED_SUBMIT.md) | P3-001/002/004/005/006，P5-001 |
 | M6 | 6 | [寄存器与工作控制](06_ACCELERATOR_CONTROL_IMPL.md) | P3-003，P4-004 |
-| M7 | 7 | [包处理、存储与供数](07_DATAFLOW_BUFFER_IMPL.md) | P4-001/003/004 |
+| M7 | 7 | [包处理、存储与供数](07_DATAFLOW_BUFFER_IMPL.md) · [U4 A/B 双复用离线组接口](M7_U4_AB_GROUP_V1.md) | P4-001/003/004 |
 | M8 | 6 | [折叠计算与结果提交](08_COMPUTE_ENGINE_IMPL.md) | P4-001/002 |
 | M9（当前串口原型） | 依任务交付，不新增 S 编号 | [串口原型](../09A_PS_SERIAL_PROTOTYPE.md)，§7 归属、§8 验收 | P8-S01～S04 |
 | M9（后续网口规划） | 8 | [PS 应用服务与外部接口](../09_PS_APPLICATION_SERVICE.md)，§3 实现单元、§14 任务包 | P8-001～008（延期） |

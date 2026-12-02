@@ -1,0 +1,93 @@
+{
+  "profile_id": "navigator-u4-ab-group-v1",
+  "deployable": false,
+  "version": 1,
+  "design": {
+    "precision": "U8 x S8 -> INT32",
+    "array": [
+      16,
+      16
+    ],
+    "clock_mhz": 100,
+    "btt_bits": 19,
+    "axis_bytes": 8
+  },
+  "contract_sha256": "2c23e3fed3dcd2026d39eefc2c6e01aa000e2f0b67f016c99ad8205c65d95fb9",
+  "header_bytes": 32,
+  "groups": [
+    {
+      "name": "out",
+      "projection": 1,
+      "group": 0,
+      "selector": 2147483680,
+      "k": 2432,
+      "first_n": 0,
+      "n_count": 6,
+      "flags": 1,
+      "a_loads": 2,
+      "b_loads": 6,
+      "panel_bytes": 38912,
+      "payload_bytes": 311296,
+      "tx_offset": 0,
+      "tx_bytes": 311328,
+      "rx_bytes": 12288
+    },
+    {
+      "name": "out",
+      "projection": 1,
+      "group": 1,
+      "selector": 2147483681,
+      "k": 2432,
+      "first_n": 6,
+      "n_count": 6,
+      "flags": 0,
+      "a_loads": 0,
+      "b_loads": 6,
+      "panel_bytes": 38912,
+      "payload_bytes": 233472,
+      "tx_offset": 311328,
+      "tx_bytes": 233504,
+      "rx_bytes": 12288
+    },
+    {
+      "name": "ffn3",
+      "projection": 2,
+      "group": 0,
+      "selector": 2147483682,
+      "k": 640,
+      "first_n": 0,
+      "n_count": 6,
+      "flags": 1,
+      "a_loads": 2,
+      "b_loads": 6,
+      "panel_bytes": 10240,
+      "payload_bytes": 81920,
+      "tx_offset": 544832,
+      "tx_bytes": 81952,
+      "rx_bytes": 12288
+    },
+    {
+      "name": "ffn3",
+      "projection": 2,
+      "group": 1,
+      "selector": 2147483683,
+      "k": 640,
+      "first_n": 6,
+      "n_count": 6,
+      "flags": 0,
+      "a_loads": 0,
+      "b_loads": 6,
+      "panel_bytes": 10240,
+      "payload_bytes": 61440,
+      "tx_offset": 626784,
+      "tx_bytes": 61472,
+      "rx_bytes": 12288
+    }
+  ],
+  "tx_bytes": 688256,
+  "payload_bytes": 688128,
+  "rx_bytes": 49152,
+  "generated": {
+    "m7_u4_ab_group_pkg.sv": "ba12e57ce0bf1b0dbc366d3777ec0b12a46e0fa007c6fe3d923967bc4d1f5b11"
+  }
+}
