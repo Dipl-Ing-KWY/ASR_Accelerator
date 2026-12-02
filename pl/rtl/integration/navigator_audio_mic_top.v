@@ -67,6 +67,12 @@ module navigator_audio_mic_top #(
     wire [7:0] in_keep, out_keep;
     wire in_valid, in_ready, in_last, out_valid, out_ready, out_last;
 
+ `ifdef NAVIGATOR_W0_EXPERIMENT
+    wire [71:0] read_cmd,write_cmd;
+    wire [7:0] read_status,write_status;
+    wire rc_valid,rc_ready,wc_valid,wc_ready,rs_valid,rs_ready,ws_valid,ws_ready;
+    wire rs_keep,rs_last,ws_keep,ws_last,mm2s_err,s2mm_err;
+`endif
     navigator_ps ps_bd (
         .DDR_addr(DDR_addr), .DDR_ba(DDR_ba), .DDR_cas_n(DDR_cas_n),
         .DDR_ck_n(DDR_ck_n), .DDR_ck_p(DDR_ck_p), .DDR_cke(DDR_cke), .DDR_cs_n(DDR_cs_n),
@@ -84,6 +90,13 @@ module navigator_audio_mic_top #(
         .PLAYBACK_AXIS_tdata(tx_data), .PLAYBACK_AXIS_tkeep(tx_keep),
         .PLAYBACK_AXIS_tlast(tx_last), .PLAYBACK_AXIS_tvalid(tx_valid), .PLAYBACK_AXIS_tready(tx_ready),
 `endif
+`ifdef NAVIGATOR_W0_EXPERIMENT
+        .RD_CMD_tdata(read_cmd), .RD_CMD_tvalid(rc_valid), .RD_CMD_tready(rc_ready),
+        .WR_CMD_tdata(write_cmd), .WR_CMD_tvalid(wc_valid), .WR_CMD_tready(wc_ready),
+        .RD_STS_tdata(read_status), .RD_STS_tvalid(rs_valid), .RD_STS_tready(rs_ready), .RD_STS_tkeep(rs_keep), .RD_STS_tlast(rs_last),
+        .WR_STS_tdata(write_status), .WR_STS_tvalid(ws_valid), .WR_STS_tready(ws_ready), .WR_STS_tkeep(ws_keep), .WR_STS_tlast(ws_last),
+        .mm2s_err(mm2s_err), .s2mm_err(s2mm_err),
+`endif
         .joint_clk(clk_compute), .joint_rst(rst_compute), .joint_gpio_reset(local_reset),
         .joint_gpio_status(probe_status), .joint_irq(irq),
         .M6_AXI_awaddr(awaddr), .M6_AXI_awprot(awprot), .M6_AXI_awvalid(awvalid), .M6_AXI_awready(awready),
@@ -97,6 +110,23 @@ module navigator_audio_mic_top #(
         .M6_OUT_AXIS_tvalid(out_valid), .M6_OUT_AXIS_tready(out_ready)
     );
 
+ `ifdef NAVIGATOR_W0_EXPERIMENT
+    assign probe_status=0;
+    navigator_matrix_w0_engine engine(
+        .clk(clk_compute),.rstn(!rst_compute),.irq(irq),.mover_fault(mm2s_err || s2mm_err),
+        .s_axi_awaddr(awaddr), .s_axi_awprot(awprot), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
+        .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
+        .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
+        .s_axi_araddr(araddr), .s_axi_arprot(arprot), .s_axi_arvalid(arvalid), .s_axi_arready(arready),
+        .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready),
+        .cmd(read_cmd),.cmd_valid(rc_valid),.cmd_ready(rc_ready),
+        .sts(read_status),.sts_valid(rs_valid),.sts_ready(rs_ready),.sts_keep(rs_keep),.sts_last(rs_last),
+        .rd_data(in_data),.rd_keep(in_keep),.rd_valid(in_valid),.rd_ready(in_ready),.rd_last(in_last),
+        .c_cmd(write_cmd),.c_cmd_valid(wc_valid),.c_cmd_ready(wc_ready),
+        .c_sts(write_status),.c_sts_valid(ws_valid),.c_sts_ready(ws_ready),.c_sts_keep(ws_keep),.c_sts_last(ws_last),
+        .wr_data(out_data),.wr_keep(out_keep),.wr_valid(out_valid),.wr_ready(out_ready),.wr_last(out_last)
+    );
+`else
     navigator_m6_joint_probe #(.AXIL_BASE_ADDR(AXIL_BASE_ADDR), .FIXTURE_ID(M6_FIXTURE_ID),
                                .PROJECTION_REPLAY(PROJECTION_REPLAY)) fixture (
         .clk_compute(clk_compute), .rst_compute(rst_compute), .local_reset(local_reset),
@@ -112,6 +142,7 @@ module navigator_audio_mic_top #(
         .m_axis_tvalid(out_valid), .m_axis_tready(out_ready)
     );
 
+`endif
     navigator_audio_mic_source #(.FIXTURE_ID(FIXTURE_ID), .ENABLE_PLAYBACK(ENABLE_PLAYBACK)) mic_source (
         .clk_sample(adc_bclk), .clk_audio(audio_clk),
         .rst_audio(audio_rst || !lock_sync[1]), .mclk_locked(lock_sync[1]),
