@@ -4,7 +4,8 @@ module m7_projection_feed_overlap #(
     parameter integer MAX_TOTAL_K = 4096,
     parameter integer M_ROWS = p1006_reference_constants::TILE_M,
     parameter integer N_COLS = p1006_reference_constants::TILE_N,
-    parameter bit T5_PANEL_CACHE = 1'b0
+    parameter bit T5_PANEL_CACHE = 1'b0,
+    parameter bit WHOLE_WORK_K = 1'b0
 ) (
     input wire logic clk_compute, rst_compute, cancel,
     input wire logic work_valid, output logic work_ready,
@@ -61,7 +62,8 @@ module m7_projection_feed_overlap #(
     logic [7:0] za_q;
     logic fill_last_q, compute_last_q;
     logic [WORD_W-1:0] word_q;
-    logic [15:0] kv;
+    logic [15:0] kv, reader_q;
+    logic issue_slot, reader_start, retire_slice, local_last_fire;
     logic reset_done, active, axis_fire, bad_axis, bad_work, bad_work_base, bad_rsp, rsp_error_fire;
     logic reject_idle_work, stop_event, reader_drained, reader_last_fire;
     logic wr_a, wr_b, reader_rd_en;
@@ -124,16 +126,18 @@ module m7_projection_feed_overlap #(
          s_axis_tdata[7:0] != panel_committed_za_q);
     assign wr_a = axis_fire && fill_state == F_A && !bad_axis && !rsp_error_fire && !stop_event;
     assign wr_b = axis_fire && fill_state == F_B && !bad_axis && !rsp_error_fire && !stop_event;
-    assign tile_req_valid = active && compute_state == C_ISSUE &&
-        !stop_event &&
+    assign issue_slot = active && compute_state == C_ISSUE && !stop_event &&
         (compute_bank ? slot1_q == SLOT_READY : slot0_q == SLOT_READY);
+    assign tile_req_valid = issue_slot && (!WHOLE_WORK_K || compute_slice_q == 0);
+    assign reader_start = (tile_req_valid && tile_req_ready) ||
+                          (issue_slot && WHOLE_WORK_K && compute_slice_q != 0);
     assign tile_req_tag = tag_q;
-    assign tile_req_slice_id = compute_slice_q;
+    assign tile_req_slice_id = WHOLE_WORK_K ? 16'd0 : compute_slice_q;
     assign tile_req_first_k = compute_slice_q == 0;
-    assign tile_req_last_k = compute_last_q;
+    assign tile_req_last_k = WHOLE_WORK_K || compute_last_q;
     assign tile_req_m_valid = mv_q;
     assign tile_req_n_valid = nv_q;
-    assign tile_req_k_valid = compute_last_q ? compute_remaining_k_q : SLICE_K;
+    assign tile_req_k_valid = WHOLE_WORK_K ? compute_remaining_k_q : kv;
     assign tile_req_k0 = compute_k0_q;
     assign tile_req_batch = 0;
     assign tile_req_m0 = m0_q;
@@ -143,11 +147,17 @@ module m7_projection_feed_overlap #(
     assign tile_req_b_signed = 1;
     assign tile_req_za = za_q;
     assign tile_req_zb = 0;
-    assign kv = tile_req_k_valid;
+    assign kv = compute_last_q ? compute_remaining_k_q : SLICE_K;
     assign mac_tag = tag_q;
-    assign mac_slice_id = compute_slice_q;
+    assign mac_slice_id = tile_req_slice_id;
+    // K64 pages have disjoint local index bits, so no addition is required.
+    assign mac_q = WHOLE_WORK_K ? {compute_slice_q[9:0], reader_q[5:0]} : reader_q;
     assign slice_rsp_ready = active && compute_state == C_WAIT_RSP && !(axis_fire && bad_axis);
-    assign bad_rsp = slice_rsp_tag != tag_q || slice_rsp_slice_id != compute_slice_q || slice_rsp_last_k != compute_last_q;
+    assign bad_rsp = slice_rsp_tag != tag_q || slice_rsp_slice_id != tile_req_slice_id ||
+                     slice_rsp_last_k != tile_req_last_k;
+    assign local_last_fire = WHOLE_WORK_K && !compute_last_q && reader_last_fire;
+    assign retire_slice = (compute_state == C_FEED && local_last_fire && reader_drained) ||
+                          (slice_rsp_valid && slice_rsp_ready);
     assign rsp_error_fire = slice_rsp_valid && slice_rsp_ready && bad_rsp;
     assign feed_done_valid = active && compute_state == C_DONE && !stop_event;
     assign feed_done_tag = tag_q;
@@ -192,11 +202,11 @@ module m7_projection_feed_overlap #(
         );
     end endgenerate
     operand_reader #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) reader (.clk(clk_compute), .rst(rst_compute),
-        .start(tile_req_valid && tile_req_ready), .enable(active && compute_state == C_FEED),
+        .start(reader_start), .enable(active && compute_state == C_FEED),
         .stop(stop_event), .k_valid(kv), .m_valid(mv_q), .n_valid(nv_q),
         .rd_en(reader_rd_en), .rd_q(rd_q), .rd_a_words(rd_a_words),
         .rd_b_words(rd_b_words),
-        .mac_valid(mac_valid), .mac_ready(mac_ready), .mac_q(mac_q), .mac_a(mac_a), .mac_b(mac_b),
+        .mac_valid(mac_valid), .mac_ready(mac_ready), .mac_q(reader_q), .mac_a(mac_a), .mac_b(mac_b),
         .last_fire(reader_last_fire), .drained(reader_drained));
 
     always_ff @(posedge clk_compute) begin
@@ -283,23 +293,16 @@ module m7_projection_feed_overlap #(
                 default: ;
             endcase
             case (compute_state)
-                C_ISSUE: if (tile_req_valid && tile_req_ready) begin
+                C_ISSUE: if (reader_start) begin
                     if (compute_bank) slot1_q <= SLOT_COMPUTE;
                     else slot0_q <= SLOT_COMPUTE;
                     compute_state <= C_FEED;
                 end
-                C_FEED: if (reader_last_fire) compute_state <= C_WAIT_RSP;
-                C_WAIT_RSP: if (slice_rsp_valid && slice_rsp_ready) begin
-                    if (compute_bank) slot1_q <= SLOT_FREE;
-                    else slot0_q <= SLOT_FREE;
-                    if (compute_last_q) compute_state <= C_DONE;
-                    else begin
-                        compute_remaining_k_q <= compute_remaining_k_q - SLICE_K;
-                        compute_last_q <= compute_remaining_k_q <= TWO_SLICES_K;
-                        compute_k0_q <= compute_k0_q + {16'b0, SLICE_K};
-                        compute_slice_q <= compute_slice_q + 1'b1;
-                        compute_state <= C_ISSUE;
-                    end
+                C_FEED: if (reader_last_fire) begin
+                    if (local_last_fire && !reader_drained) begin
+                        fault <= 1'b1;
+                        compute_state <= C_STOP;
+                    end else compute_state <= C_WAIT_RSP;
                 end
                 C_DONE: if (feed_done_valid && feed_done_ready) begin
                     fill_state <= F_IDLE;
@@ -307,6 +310,18 @@ module m7_projection_feed_overlap #(
                 end
                 default: ;
             endcase
+            if (retire_slice) begin
+                if (compute_bank) slot1_q <= SLOT_FREE;
+                else slot0_q <= SLOT_FREE;
+                if (compute_last_q) compute_state <= C_DONE;
+                else begin
+                    compute_remaining_k_q <= compute_remaining_k_q - SLICE_K;
+                    compute_last_q <= compute_remaining_k_q <= TWO_SLICES_K;
+                    compute_k0_q <= compute_k0_q + {16'b0, SLICE_K};
+                    compute_slice_q <= compute_slice_q + 1'b1;
+                    compute_state <= C_ISSUE;
+                end
+            end
         end
     end
 

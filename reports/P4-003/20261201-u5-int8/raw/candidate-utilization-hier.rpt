@@ -1,0 +1,39 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec  1 21:48:53 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file {D:\Github_Project\ASR_Accelerator-int8-u5-20261201\reports\P4-003\20261201-u5-int8\raw/candidate-utilization-hier.rpt}
+| Design       : m7_projection_work
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|             Instance            |           Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| m7_projection_work              |                      (top) |      12399 |      11929 |     176 |  294 | 7051 |     18 |      2 |        192 |
+|   (m7_projection_work)          |                      (top) |          0 |          0 |       0 |    0 |    4 |      0 |      0 |          0 |
+|   compute                       |         compute_engine_top |      10717 |      10423 |       0 |  294 | 6343 |      0 |      0 |        192 |
+|     (compute)                   |         compute_engine_top |         94 |         94 |       0 |    0 |  307 |      0 |      0 |          0 |
+|     standard_weights.array_inst |             systolic_array |      10623 |      10329 |       0 |  294 | 6036 |      0 |      0 |        192 |
+|   packer                        |             axis_tx_packer |         51 |         51 |       0 |    0 |   36 |      0 |      0 |          0 |
+|   parallel_feed.feed            | m7_projection_feed_overlap |       1545 |       1369 |     176 |    0 |  514 |     18 |      0 |          0 |
+|     (parallel_feed.feed)        | m7_projection_feed_overlap |        417 |        417 |       0 |    0 |  493 |      0 |      0 |          0 |
+|     reader                      |             operand_reader |        556 |        380 |     176 |    0 |   21 |      0 |      0 |          0 |
+|     t5_panel_storage.panel_ram  |           m7_a_panel_cache |        401 |        401 |       0 |    0 |    0 |     16 |      0 |          0 |
+|     t5_panel_storage.storage    |        m7_overlap_tile_ram |        171 |        171 |       0 |    0 |    0 |      2 |      0 |          0 |
+|   store                         |               result_store |         88 |         88 |       0 |    0 |  154 |      0 |      2 |          0 |
++---------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+
+
