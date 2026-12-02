@@ -1,0 +1,3 @@
+EXTENT_288_DONE cmds=5/5 sts=5/5 bytes=288/288 cycles_since_start=103 idle=11
+EXTENT_CANCEL_ISOLATED
+pl/tb/control/tb_matrix_w0_extent.sv:84: $finish called at 1710000 (1ps)

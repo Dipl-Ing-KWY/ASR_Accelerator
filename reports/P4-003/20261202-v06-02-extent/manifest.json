@@ -1,0 +1,23 @@
+{
+  "base": "7d6a3975e3f58e60b0e0145cdab91792861e4a89",
+  "plan_baseline_blob": "5f5fc749148ef91d0a49c1ec367cd3865c0056b5",
+  "mode": "W0 serial extent; offline diagnostic path",
+  "sha256": {
+    "pl/rtl/control/matrix_w0_extent.sv": "3ca02a4937e4c3ed698d25ad2fb746ac163313dd9fc9ab3c9760223532ec0cb6",
+    "pl/rtl/control/matrix_w0_transfer.sv": "99479805cda679227150b5900253a9e96354970361775b614ae8863e467ea7c2",
+    "pl/tb/control/tb_matrix_w0_extent.sv": "110966564ff7a106d289f674e1a7491dcd1209ba52e3c7e3c206640bf6eab006",
+    "pl/tb/control/matrix_w0_axi_slave.svh": "a72d0eb651539fdaa33e580f5d41b0d45fd47cd6336142eee1ae93ab930b1b1a",
+    "scripts/verification/xsim_matrix_w0_extent.tcl": "abc95ac80460352e68742d3bf228752ba7ef0229fe3314efe3d8c0942dc3cf86",
+    "scripts/verification/run_matrix_w0_extent.sh": "5280ef1945de3ea85e7c4497a62314e6f1d8315d50a6adaa16192dc9fdd115ea",
+    "reports/P4-003/20261202-v06-02-extent/rtl.log": "91b52c24264519d592e52ab58b6daad4a9c12e62b716f5603db04848c1f062f5",
+    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "a09adf3c8ffbe802fcc9972dca07f3e1af65acebb7db49176168fae1fcdb22b6"
+  },
+  "model_fixture": "synthetic deterministic diagnostic bytes",
+  "deployment": null,
+  "actual_ip_joint_sim": "pending",
+  "deferred_tests": [
+    "M7 loader seam",
+    "job IRQ integration",
+    "SYNTH/ROUTE/BOARD/PERF"
+  ]
+}
