@@ -6,9 +6,9 @@
 
 2026-11-27 P9 中文 TTS 增量见[开发计划](TTS_DEVELOPMENT_PLAN.md)、[M9 模式控制](spec/09B_SPEECH_MODE_CONTROL.md)、[M10 TTS](spec/10_TTS_RUNTIME.md)和[M11 播放](spec/11_AUDIO_PLAYBACK.md)。§8 登记源码归属，已建立的运行入口和验收见[PS 复跑指南](verification/TTS_PS_RUNTIME.md)。
 
-2026-11-29 文档增量：[加速核心吞吐优化执行计划 v2.0](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 为当前 INT8 任务入口（U0～U8），先解决 PS 调度、数据供给及利用率。源码沿用 M3/M4/M5/M6/M7/M8 归属，历史 [微架构与 RTL 评估依据](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md) 保留固定提交证据。
+2026-12-02 文档增量：[项目 v0.5 开发计划](DEVELOPMENT_PLAN_V0.5.md) 为当前 INT8 V05-01～08 排程入口，从 develop 领取；[历史 U0～U8 计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 与[微架构评估](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md) 保留设计和证据。源码沿用 M3/M4/M5/M6/M7/M8 归属。
 
-2026-11-29 排程变更：取消此前 INT4 I0～I7；旧计划撤回，不再列入任务入口，已存在实验和报告作为历史保留。当前以 INT8 U0～U8 及主开发计划 §26/27 为准。
+2026-11-29 排程变更：取消此前 INT4 I0～I7；旧计划撤回，实验与报告保留。当前以项目 v0.5 和主开发计划 §28 为准。
 
 ## 1. 目录权威与边界
 
@@ -27,7 +27,8 @@ ASR_Accelerator/
 ├── docs/
 │   ├── OVERALL_DESIGN.md                当前总体设计入口
 │   ├── AGENT_DEVELOPMENT_PLAN.md
-│   ├── ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md  当前 INT8 U0～U8 任务入口
+│   ├── DEVELOPMENT_PLAN_V0.5.md  当前 INT8 V05-01～08 任务入口
+│   ├── ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md  历史 INT8 U0～U8 设计依据
 │   ├── reviews/                        固定版本评估与设计依据
 │   ├── PROJECT_STRUCTURE.md             本文：目录与文件归属
 │   ├── spec/implementation/             公共/父规格及 53 个子模块规划

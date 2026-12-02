@@ -1,7 +1,7 @@
 # ASR Accelerator — Agent Development Plan
 
-**Version:** 1.20  
-**Date:** 2026-11-29  
+**Version:** 1.21  
+**Date:** 2026-12-02  
 **Status:** M1 ES8388 到 PL 短样本板测通过，M2 本机验证，M3 双投影 PC CPU Reference 通过，M4 最小 Custom Op 与 ARM32 CPU_ONLY 探索性基线完成，M8 4×4 合成原型板测通过  
 **Target:** 领航者 XC7Z020 / 1 GB DDR3 / ES8388 / Zipformer Small CTC INT8 / ARM32 Linux  
 **Project Root:** `D:\Github_Project\ASR_Accelerator`  
@@ -11,7 +11,7 @@
 
 2026-11-27 增量：[中文 TTS 开发计划](TTS_DEVELOPMENT_PLAN.md) 为 P9 的任务权威入口；M9 模式扩展、M10 合成和 M11 播放按固定 ASR、互斥推理、有限窗口和 M5 DMA 所有权实施。P9 任务状态按 §25 与对应实测证据核对。
 
-2026-11-29 最新增量：[INT8 供数、调度与利用率优化计划 v2.0](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 是当前 P4/P7 唯一加速器优化执行入口。固定 16×16、100 MHz 与原 INT8 数值语义，继承 T3/T5；先完成 U0a、并行 U1/U2，再冻结 U3 固定组合同，推进 U4～U6，U7 仅按测量决定，U8 用同精度完整 ASR CPU 净加速验收。取消 INT4 I0～I7，不再排入开发；见 §26/27。
+2026-12-02 当前增量：[v0.5 INT8 系统级集成与性能突破](DEVELOPMENT_PLAN_V0.5.md) 是当前 P4/P7 加速优化唯一排程入口。实现基线为整合后的 develop `67d6fb4`，不再重新领取旧 U0～U8；历史 [v2.0 吞吐计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 和 §26/27 保留，当前任务、门槛及证据见 §28。
 
 ## 1. 当前基线与计划范围
 
@@ -566,7 +566,7 @@ Review Rounds / Usage (when visible) / Escaped Findings:
 
 ## 17. 当前下一任务与排期方式
 
-**2026-11-29 当前优化工作流：** 按用户最新决定执行 [INT8 U0～U8](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md)。以 `53c32086` T5 或审阅后的后代为实现锚点，不把 main 文档提交当作 RTL 基线。U0a 先冻结独立数值/字节/周期/版本判据，随后并行 U1（M5 driver）与 U2（M3/M4 pack、M5 接口单 owner）；U0b 缺板仅阻塞实板门。U3 设计可提前，组包界/缓存/整 job 发布与 DMA 合同冻结后再集成；U4～U6 以单因素对照并由共享文件唯一 owner 整合；U7 根据计数证据决定，U8 最终验收。INT4 与 M8 提频暂不开发。本节其他历史条目保留其原有证据。
+**2026-12-02 当前优化工作流：** 按 [v0.5 执行计划](DEVELOPMENT_PLAN_V0.5.md) 从 develop 领取 V05-01～08；先合并后冻结基线、实际 FCLK0 及全模型 profile，完成 BTT19 与 PS group 热路径，再择优采用 A/B 双复用与 U5/U6。独立验证使用 detached worktree，单一共享写域 owner，开发与验证分开。旧 U0～U8 是设计与历史证据，不重复领取；INT4 与 M8 提频暂不开发。
 
 按 PS 推理优先级，先交付了文件和 stdin 流式推理。两种模式能在 EOF 前发布非空 partial，正常结束与锁定语音基线一致。领航者实板的 CPU_ONLY 管道重放已通过，接入 M2 的真实采集输出和验证板端实时性仍待完成。[流式推理验收](../reports/P6-001/20261125-m4-stdin-streaming/summary.md) · [领航者实板重放](../reports/P6-001/20261125-m4-stdin-navigator-b1/summary.md)
 
@@ -694,9 +694,9 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 
 规格：[M9 模式](spec/09B_SPEECH_MODE_CONTROL.md)、[M10](spec/10_TTS_RUNTIME.md)、[M11](spec/11_AUDIO_PLAYBACK.md)。T-TTS-01～06、T-PLAY-01～06、T-SWITCH-01～08 由对应规格定义执行合同，测试追踪和 TBD-TTS-01～06 已登记。按 P9 计划核对已执行证据；模型、软件、RTL、UART、板级与性能状态均不得自动改 PASS。继续按 §14～15 的角色、单文件 owner、单板 owner 与证据快照执行。
 
-## 26. INT8 加速器供数、调度与利用率优化（2026-11-29）
+## 26. INT8 加速器供数、调度与利用率优化（2026-11-29，历史排程）
 
-当前执行权威为 [吞吐优化计划 v2.0](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md)，延续 P4-001/P4-003/P4-004、P7-001/P7-002 与 M5 DMA 所有权。历史微架构评估见 [固定版本报告](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)。已完成 T0a 主机冻结、T3 16×16 W8 双缓冲、T5 A panel 复用及匹配 M5/HAL、100 MHz R2 完整实现、实板与单录音流式配对；不重复领取。T5 仍比原图 CPU 慢，完整 Custom Op 约41.78 ms/Decode，M6 仅2.138 ms、有效利用率34.5%；当前单64-bit AXIS @100 MHz 带宽上限和 PS 逐 work 诊断/调度共同限制收益。[原始配对](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-streaming-profile/raw/paired-profile-02.json)
+本节历史执行权威为 [吞吐优化计划 v2.0](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md)，延续 P4-001/P4-003/P4-004、P7-001/P7-002 与 M5 DMA 所有权。历史微架构评估见 [固定版本报告](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)。已完成 T0a 主机冻结、T3 16×16 W8 双缓冲、T5 A panel 复用及匹配 M5/HAL、100 MHz R2 完整实现、实板与单录音流式配对；不重复领取。T5 仍比原图 CPU 慢，完整 Custom Op 约41.78 ms/Decode，M6 仅2.138 ms、有效利用率34.5%；当前单64-bit AXIS @100 MHz 带宽上限和 PS 逐 work 诊断/调度共同限制收益。[原始配对](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/53c3208664c4cd798eaae8079f2c6589ed9feb2d/reports/P7-001/20261129-t5-streaming-profile/raw/paired-profile-02.json)
 
 | 任务 | 优先级 | 主要交付 | 初始状态 |
 |---|---|---|---|
@@ -715,3 +715,7 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 ## 27. 当前排程变更与历史证据（2026-11-29）
 
 用户明确先解决 INT8 供数与 PS 调度、去掉 INT4 开发计划。撤销原 I0～I7 及 W4A8/W4A4 紧凑传输、新阵列、低精度累加的当前执行授权；不因某项 INT8 指标未达到而自动切换精度。恢复 INT4 需用户另行决定。已存在 INT4 原型、规格、实验报告与 Git 历史继续保留，不把历史设计发布视作新增任务或已验收实现。旧计划内容可在 [历史固定提交](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/bc74c535f90da9f5e925373b85eb7cabe045e1e1/docs/ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) 查阅，仅供追溯，不能用于领取。P8/P9 既有独立计划未改变。此次修改仅为开发排程与验收设计，不新增 RTL/驱动/模型实现或测试通过。
+
+## 28. 项目 v0.5 排程（2026-12-02）
+
+[V05-01～08 执行计划](DEVELOPMENT_PLAN_V0.5.md) 以 develop `67d6fb4` 为源码锚点。PR #21 已整合历史分支，opt-in 候选未因合并取得新的板测或发布资格。V05-01 复核合并后基线、关闭实际时钟问题并冻结全模型性能预算；V05-02 完成 BTT19 四组系统执行，V05-03 优化 PS group 热路径，V05-06a 并行完成 HP0 实测；再按增量收益执行 V05-04/05、条件 V05-06b 和 V05-07 静态节点扩展。V05-08 以相同精度原图 CPU 多语料净加速与既有 G0～G5 门验收。本文 §14–15 与 AGENTS 分工继续生效。项目阶段 v0.5 不等于主文档修订号或 release；本次文档提交不增加测试 PASS。

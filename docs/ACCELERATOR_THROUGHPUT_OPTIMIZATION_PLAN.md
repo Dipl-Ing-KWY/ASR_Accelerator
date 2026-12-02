@@ -1,14 +1,14 @@
 # INT8 加速器供数、调度与利用率优化执行计划
 
 **版本：** 2.0 · 2026-11-29（Europe/Berlin）  
-**状态：** 当前 P4/P7 唯一加速器优化执行入口；U0～U8 以各任务证据及发布门记录当前状态。
+**状态：** 历史排程 / 设计依据。2026-12-02 起当前执行入口为 [项目 v0.5 开发计划](DEVELOPMENT_PLAN_V0.5.md)，基于合并后的 develop。下方 U0～U8 任务、脚本和初始目标保留供追溯，不再用于独立领取；以 v0.5 的当前证据和任务依赖为准。
 
 **范围：** 固定 Zipformer Small CTC INT8、16×16 输出驻留阵列、100 MHz、U8 A/动态 Za、S8 B/Zb=0、INT32 累加/输出；继承 T3/T5。先解决 PS 热路径、M5/M6 组调度、M7 数据供给与结果回收，取得可重复的完整 ASR CPU 净加速。  
 **排程决定：** 取消此前 I0～I7 INT4 开发计划；本轮不领取 INT4 量化/紧凑格式/新阵列、W4A4、M8 提频或扩大 DSP 阵列任务。历史实验与规格保留，不改变其证据状态。恢复精度切换必须由用户另行决定，不能由 agent 自动启动。
 
 导航：[主开发计划](AGENT_DEVELOPMENT_PLAN.md) · [项目约定](../AGENTS.md) · [目录归属](PROJECT_STRUCTURE.md) · [性能基准](verification/PERFORMANCE_BENCHMARK.md) · [历史微架构评估](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md)
 
-## 1. 领取与身份
+## 1. 历史领取与身份（不再执行下方旧领取脚本）
 
 计划版本从 `origin/main` 固定。历史实现基线为 T5 提交 `53c3208664c4cd798eaae8079f2c6589ed9feb2d`，已并入 `develop`。开工前复核后代差异、工作区状态及板包与工具能力，记录审阅后的源码 SHA。隔离验证使用 detached worktree，交付提交核对后纳入 `develop`，以 PR 合入 `main`。分支规则见 [AGENTS.md](../AGENTS.md)。
 
@@ -184,7 +184,7 @@ T0a 主机冻结、T3 16×16 双缓冲和 T5 A panel FILL/HIT（4 FILL/44 HIT）
 
 按主计划 §15，在 reports/<主归属task_id>/<YYYYMMDD>-int8-u<编号>-<run_id>/ 保存 summary.md、manifest、原始 profile/计数/测试/综合/route/board、独立 checker、复跑命令与 source/plan/spec/input/deploy hash；HOST_FUNCTIONAL/RTL/SYNTH/ROUTE/BOARD/PERF/QUALITY 各自 PASS/FAIL/NOT_RUN/BLOCKED/N/A。保存互斥周期、重叠计数、有效 MAC、TX/RX 和实际 IRQ 的可核对账本。所有共享协议/规格先冻结后实现；验证者独立，不用被测 packer/旧 RTL 充当唯一 oracle。连续两轮无新增证据或合同歧义交技术裁决；单一集成 owner 管 UAPI/BD/DT/生成表及部署包。Issue #3/#11 继续跟踪恢复和完整调用；#17/#18 属历史提频问题，当前不领取、不关闭。
 
-**第一批领取指令：** 读取本文件、AGENTS 和直接依赖。固定 53c 或明确审阅的后代，完成 U0a 并行 U1/U2，U0b 按板卡能力执行，随后冻结 U3 group 合同并集成。U4～U6 以单因素 A/B 继续；U7 只有测量支持才启动；U8 以同精度完整 ASR 净收益决定发布。不开发 INT4、不提升 M8 主频、不扩大阵列。旧 T3/T5、HAL 优化和回归证据复用，不重做。此版计划只修改文档，没有新增硬件/软件功能或测试通过。
+**历史第一批领取指令（已被 v0.5 替代）：** 读取本文件、AGENTS 和直接依赖。固定 53c 或明确审阅的后代，完成 U0a 并行 U1/U2，U0b 按板卡能力执行，随后冻结 U3 group 合同并集成。U4～U6 以单因素 A/B 继续；U7 只有测量支持才启动；U8 以同精度完整 ASR 净收益决定发布。不开发 INT4、不提升 M8 主频、不扩大阵列。旧 T3/T5、HAL 优化和回归证据复用，不重做。此版计划只修改文档，没有新增硬件/软件功能或测试通过。
 
 ## 证据索引
 
