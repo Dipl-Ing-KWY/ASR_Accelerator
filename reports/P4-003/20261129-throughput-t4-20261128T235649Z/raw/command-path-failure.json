@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:/Github_Project/ASR_Accelerator/build/host/m3_pc_venv/Scripts/python.exe",
+    "reports/P4-003/20261129-throughput-t4-20261128T235649Z/raw/t4_compact_oracle.py",
+    "--baseline",
+    "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z/reports/P4-001/20261129-throughput-t0a-20261128T235649Z/raw/ledger.json",
+    "--out",
+    "build/t4-compact-oracle"
+  ],
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t4",
+  "exit": 1
+}

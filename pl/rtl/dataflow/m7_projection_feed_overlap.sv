@@ -5,7 +5,8 @@ module m7_projection_feed_overlap #(
     parameter integer M_ROWS = p1006_reference_constants::TILE_M,
     parameter integer N_COLS = p1006_reference_constants::TILE_N,
     parameter bit T5_PANEL_CACHE = 1'b0,
-    parameter bit WHOLE_WORK_K = 1'b0
+    parameter bit WHOLE_WORK_K = 1'b0,
+    parameter bit W4_COMPACT = 1'b0
 ) (
     input wire logic clk_compute, rst_compute, cancel,
     input wire logic work_valid, output logic work_ready,
@@ -40,7 +41,7 @@ module m7_projection_feed_overlap #(
     import p1006_reference_constants::*;
     localparam integer BYTE_LANES = 8;
     localparam integer A_WORDS_PER_ROW = TILE_K / BYTE_LANES;
-    localparam integer B_WORDS_PER_K = N_COLS / BYTE_LANES;
+    localparam integer B_WORDS_PER_K = W4_COMPACT ? (N_COLS / 16) : (N_COLS / BYTE_LANES);
     localparam integer A_SEGMENT_BEATS = M_ROWS * A_WORDS_PER_ROW;
     localparam integer B_SEGMENT_BEATS = TILE_K * B_WORDS_PER_K;
     localparam integer MAX_SEGMENT_BEATS = (A_SEGMENT_BEATS > B_SEGMENT_BEATS) ? A_SEGMENT_BEATS : B_SEGMENT_BEATS;
@@ -69,7 +70,8 @@ module m7_projection_feed_overlap #(
     logic wr_a, wr_b, reader_rd_en;
     logic [5:0] rd_q;
     logic [M_ROWS*64-1:0] rd_a_words;
-    logic [((N_COLS*8 < 128) ? 128 : N_COLS*8)-1:0] rd_b_words;
+    localparam integer B_RAM_W = ((B_WORDS_PER_K * 64) < 128) ? 128 : (B_WORDS_PER_K * 64);
+    logic [B_RAM_W-1:0] rd_b_words;
     logic compute_bank, fill_bank, fill_bank_available;
     logic panel_bad_desc, panel_static_hit;
     logic panel_invalidate_active, panel_invalidate_event;
@@ -106,7 +108,8 @@ module m7_projection_feed_overlap #(
         (panel_cache_cmd == PANEL_HIT && work_n0 == 0) ||
         (panel_job_last != (work_m0 == 16 && work_n0 == 176)) ||
         (panel_cache_cmd == PANEL_HIT && !panel_static_hit);
-    assign bad_work_base = work_m_valid == 0 || work_m_valid > M_ROWS ||
+    assign bad_work_base = (W4_COMPACT && (M_ROWS != 16 || N_COLS != 32)) ||
+        work_m_valid == 0 || work_m_valid > M_ROWS ||
         work_n_valid == 0 || work_n_valid > N_COLS || work_k_total == 0 || work_k_total > MAX_TOTAL_K;
     assign bad_work = bad_work_base || (T5_PANEL_CACHE && panel_bad_desc);
     assign work_ready = active && fill_state == F_IDLE && compute_state == C_IDLE &&
@@ -195,13 +198,13 @@ module m7_projection_feed_overlap #(
             .rd_a_words(), .rd_b_words(rd_b_words)
         );
     end else begin : t3_dual_page_storage
-        m7_overlap_tile_ram #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) storage (
+        m7_overlap_tile_ram #(.M_ROWS(M_ROWS), .N_COLS(N_COLS), .W4_COMPACT(W4_COMPACT)) storage (
             .clk(clk_compute), .wr_a(wr_a), .wr_b(wr_b), .wr_bank(fill_bank), .wr_index(word_q),
             .wr_data(s_axis_tdata), .rd_en(reader_rd_en), .rd_bank(compute_bank), .rd_q(rd_q),
             .rd_a_words(rd_a_words), .rd_b_words(rd_b_words)
         );
     end endgenerate
-    operand_reader #(.M_ROWS(M_ROWS), .N_COLS(N_COLS)) reader (.clk(clk_compute), .rst(rst_compute),
+    operand_reader #(.M_ROWS(M_ROWS), .N_COLS(N_COLS), .W4_COMPACT(W4_COMPACT)) reader (.clk(clk_compute), .rst(rst_compute),
         .start(reader_start), .enable(active && compute_state == C_FEED),
         .stop(stop_event), .k_valid(kv), .m_valid(mv_q), .n_valid(nv_q),
         .rd_en(reader_rd_en), .rd_q(rd_q), .rd_a_words(rd_a_words),
@@ -416,19 +419,27 @@ endmodule
 module m7_overlap_tile_ram #(
     parameter integer M_ROWS = p1006_reference_constants::TILE_M,
     parameter integer N_COLS = p1006_reference_constants::TILE_N,
-    parameter bit STORE_A = 1'b1
+    parameter bit STORE_A = 1'b1,
+    parameter bit W4_COMPACT = 1'b0,
+    localparam integer B_GROUPS_PER_K = W4_COMPACT ? (N_COLS / 16) : (N_COLS / 8),
+    localparam integer B_RAM_W = (B_GROUPS_PER_K * 64 < 128) ? 128 : B_GROUPS_PER_K * 64,
+    localparam integer MAX_WR_BEATS = ((M_ROWS*p1006_reference_constants::TILE_K/8) >
+        (B_GROUPS_PER_K*p1006_reference_constants::TILE_K)) ?
+        (M_ROWS*p1006_reference_constants::TILE_K/8) : (B_GROUPS_PER_K*p1006_reference_constants::TILE_K),
+    localparam integer WR_INDEX_W = $clog2(MAX_WR_BEATS)
 ) (
     input wire logic clk, wr_a, wr_b, wr_bank,
-    input wire logic [$clog2(((M_ROWS*p1006_reference_constants::TILE_K/8) > (N_COLS*p1006_reference_constants::TILE_K/8)) ? (M_ROWS*p1006_reference_constants::TILE_K/8) : (N_COLS*p1006_reference_constants::TILE_K/8))-1:0] wr_index,
+    input wire logic [WR_INDEX_W-1:0] wr_index,
     input wire logic [63:0] wr_data,
     input wire logic rd_en, rd_bank,
     input wire logic [5:0] rd_q,
     output logic [M_ROWS*64-1:0] rd_a_words,
-    output logic [((N_COLS*8 < 128) ? 128 : N_COLS*8)-1:0] rd_b_words
+    output logic [B_RAM_W-1:0] rd_b_words
 );
     import p1006_reference_constants::*;
     localparam integer A_WORDS_PER_ROW = TILE_K / 8;
-    localparam integer B_WORDS_PER_K = N_COLS / 8;
+    // A compact W4 beat carries 16 columns; a W8 beat carries 8 columns.
+    localparam integer B_WORDS_PER_K = B_GROUPS_PER_K;
     localparam integer B_INDEX_W = $clog2(TILE_K);
     logic [B_INDEX_W-1:0] b_wr_k_index;
     assign b_wr_k_index = wr_index / B_WORDS_PER_K;
@@ -450,9 +461,9 @@ module m7_overlap_tile_ram #(
             if (rd_en) rd_b_words[g*64 +: 64] <= mem[{rd_bank, rd_q}];
         end
     end endgenerate
-    generate if (B_WORDS_PER_K == 1) begin: single_b_group
+    generate if (B_WORDS_PER_K * 64 < 128) begin: zero_b_groups
         always_ff @(posedge clk)
-            if (rd_en) rd_b_words[127:64] <= '0;
+            if (rd_en) rd_b_words[B_WORDS_PER_K*64 +: 128-B_WORDS_PER_K*64] <= '0;
     end endgenerate
 endmodule
 `default_nettype wire

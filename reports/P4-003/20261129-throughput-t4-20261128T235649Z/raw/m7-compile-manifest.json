@@ -1,0 +1,48 @@
+{
+  "task": "T4 M7 implementation",
+  "contract_commit": "65048e44204a50f95cd0ffebe012c4041f1e1d87",
+  "base_commit": "65048e44204a50f95cd0ffebe012c4041f1e1d87",
+  "compiler": "Icarus Verilog 12.0",
+  "compile_fixture": "TILE_M=8,TILE_N=8,TILE_K=64,AXIS_BYTES=8; explicit top parameters used for 16x16 and 16x32 W4 compile",
+  "commands": [
+    "iverilog -g2012 -s m7_projection_feed_overlap -o build/t4-20261129-m7-compile/m7-compile-default-w8-8x8.vvp <fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv",
+    "iverilog -g2012 -s m7_projection_feed_overlap -Pm7_projection_feed_overlap.M_ROWS=16 -Pm7_projection_feed_overlap.N_COLS=16 -o build/t4-20261129-m7-compile/m7-compile-w8-16x16.vvp <fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv",
+    "iverilog -g2012 -s m7_projection_feed_overlap -Pm7_projection_feed_overlap.M_ROWS=16 -Pm7_projection_feed_overlap.N_COLS=32 -Pm7_projection_feed_overlap.W4_COMPACT=1 -o build/t4-20261129-m7-compile/m7-compile-w4-compact-16x32.vvp <fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv",
+    "iverilog -g2012 -s m7_projection_feed -o build/t4-20261129-m7-compile/m7-compile-serial-w8.vvp <fixture> pl/rtl/dataflow/{tile_ram,operand_reader,m7_projection_feed,m7_projection_feed_overlap}.sv"
+  ],
+  "exit_codes": {
+    "default_w8_8x8": 0,
+    "serial_w8": 0,
+    "w4_compact_16x32": 0,
+    "w8_16x16": 0
+  },
+  "results": [
+    {
+      "exit_code": 0,
+      "log": "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-default-w8-8x8.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-w8-16x16.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-w4-compact-16x32.log"
+    },
+    {
+      "exit_code": 0,
+      "log": "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-serial-w8.log"
+    }
+  ],
+  "iverilog_version_exit": 0,
+  "sha256": {
+    "pl/rtl/dataflow/m7_projection_feed_overlap.sv": "44b692c0143978014fedf648b385a496bc15cda602cf6ffeec9f9c4980fb70c8",
+    "pl/rtl/dataflow/operand_reader.sv": "974a6ff9fa4d6bda37d6d4c8c4ff1c63debdfc9f77b64f1a0850176e39538539",
+    "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7_compile_constants_stub.sv": "4efb97ca1b7d9abc7b537b0fad7ba7d0adbae10d423f619291c797745b8cc32b",
+    "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-iverilog-version.log": "afe39246ebea2fc44b4de97450548f6e0b4281f87666efc2d35d2cf11968b282",
+    "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-default-w8-8x8.log": "53616312a1cf57de28da967fef4763b1f52cc87d1b01972dbbf8b8e502e3d285",
+    "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-w8-16x16.log": "53616312a1cf57de28da967fef4763b1f52cc87d1b01972dbbf8b8e502e3d285",
+    "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-w4-compact-16x32.log": "53616312a1cf57de28da967fef4763b1f52cc87d1b01972dbbf8b8e502e3d285",
+    "reports\\P4-003\\20261129-throughput-t4-20261128T235649Z\\raw\\m7-compile-serial-w8.log": "53616312a1cf57de28da967fef4763b1f52cc87d1b01972dbbf8b8e502e3d285"
+  }
+}

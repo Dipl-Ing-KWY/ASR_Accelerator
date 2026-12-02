@@ -1,0 +1,121 @@
+{
+  "profile_id": "navigator-xc7z020-16x32-w4-compact-v1",
+  "layout_version": 3,
+  "deployable": false,
+  "hardware_validation": "NOT_RUN",
+  "quality_validation": "BLOCKED",
+  "schema_version": 1,
+  "state": "REFERENCE_READY",
+  "model": {
+    "path": "D:\\Github_Project\\ASR_Accelerator\\model\\original\\sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01\\model.int8.onnx",
+    "sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "bytes": 26342340
+  },
+  "capture": {
+    "path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P1-005\\20261123-dual-projection\\raw\\capture_final.npz",
+    "sha256": "e5a0618bb8a59af1c7f2a669cbd18b5ed79ef47452e5e59a021c49d50ef8dc1d",
+    "bytes": 148936
+  },
+  "build_id": 4127195156,
+  "config_id": 4127195924,
+  "work_table_sha256": "9c52b206e7a4a8ab664347888d1f47a439d4bcdf6e78fcec6983d222603e4bfd",
+  "blocks": [
+    {
+      "node": "/out/MatMul_quant",
+      "projection_id": 1,
+      "k": 2432,
+      "m": 32,
+      "n": 192,
+      "work_count": 12
+    },
+    {
+      "node": "/feed_forward3/out_proj/MatMul_quant",
+      "projection_id": 2,
+      "k": 640,
+      "m": 32,
+      "n": 192,
+      "work_count": 12
+    }
+  ],
+  "generator_sha256": {
+    "prepare_navigator_w4_compact.py": "f5805bc1123d43cfa04df68c51e521b4a1f4b45687de7968466d52d339aef60f",
+    "compile_work_schedule.py": "59c46bf2ba0e854b32ffcc6e1f4e2a5bc6d868454a7ba9da95c82f16369d70c3",
+    "reference_pack.py": "77da612c2562144d4afd959e63ed6df521a86a82d623bbcd8fcfe72b11cbeec5",
+    "generate_m6_control_profile.py": "cf4d3f89d021bec5b94045bd53021613405fa2babc5d28c66cf641a96f7c0b65",
+    "validate_bundle.py": "e998e059c496c23d4c6b84348c5aa0b0e5046964d9b524836af4f71f3b9b6a39"
+  },
+  "generated_files": {
+    "control/asr_m6_control_generated.h": {
+      "sha256": "59ad0aa0c29df683d64b192bcd817f0ca5dadbeb41654428a480a6a3c630ee27",
+      "bytes": 10151
+    },
+    "control/m6_control_params_pkg.sv": {
+      "sha256": "68974ba3b8ae8a6093d2411149445b7765fafbc90ab04d2e5155a7e5953beb83",
+      "bytes": 21747
+    },
+    "control_profile.json": {
+      "sha256": "13165aa3dfbfee17494e87c9956814a67c091f3e113500090e53b833f4c0fd0e",
+      "bytes": 10931
+    },
+    "generated/p1006_reference_constants.h": {
+      "sha256": "1f988b7233587442bf1cb6f65fc5b2738e2060f1c1c01139abd358c73f8f2bf6",
+      "bytes": 520
+    },
+    "generated/p1006_reference_constants.sv": {
+      "sha256": "b23a424e2861aac87b710469a9baaac994e87377374b1eda1dc45ef697462b2f",
+      "bytes": 568
+    },
+    "model.w4_cpu_reference.onnx": {
+      "sha256": "8849be9e40b7d4f5f92aeb1683289fe1c45af4ea4db284d141a981e233f766d2",
+      "bytes": 26343878
+    },
+    "p1/input_packets.bin": {
+      "sha256": "346151aec03f7e2be78b0316b594b6b4ee9edf396daef9c6f9de6507ea7596ce",
+      "bytes": 934656
+    },
+    "p1/output_packets.bin": {
+      "sha256": "342930acd12e5b0fab1fdcbcd9bbc0e4f27ef5f8e4e850a5c40b48a53c1f5852",
+      "bytes": 24576
+    },
+    "p1/schedule.json": {
+      "sha256": "68139b270878ab69965b6b8881ef1ebc19548067f0ce79777f4af0154fde2435",
+      "bytes": 442210
+    },
+    "p1/w4_weight_scale_f32.npy": {
+      "sha256": "5a1cfaea73694a012a7a6db1108cbfce2a10209f76f9f37cbd057bed12c25042",
+      "bytes": 896
+    },
+    "p1/weights_w4_expanded.i8": {
+      "sha256": "20631c0c88f7ae00a54cc661a09cc2fc86b94da106598ee6f7abe7e940cb618d",
+      "bytes": 466944
+    },
+    "p2/input_packets.bin": {
+      "sha256": "5e48bbeae6e5480e52add60859da38c4b1d52c9b5096a36769afc4934c3b15f4",
+      "bytes": 246528
+    },
+    "p2/output_packets.bin": {
+      "sha256": "89e18f0356ea85f0238882f48f7ce3edfa8fbfaab75e95009e97e29fde53f4a1",
+      "bytes": 24576
+    },
+    "p2/schedule.json": {
+      "sha256": "adf8e4787f9ed8a148fb4cdca19d94d9f4371b50d6d02108001eb9f92734b89c",
+      "bytes": 137934
+    },
+    "p2/w4_weight_scale_f32.npy": {
+      "sha256": "4a90273e5910bcba068d1c4464fa8cbc166c9967729e8a7faff79ea316d08067",
+      "bytes": 896
+    },
+    "p2/weights_w4_expanded.i8": {
+      "sha256": "c40b54ba0cb958e891d33d4a5beb8c29db5fdcc90da84837ff7ba65634d4a2fb",
+      "bytes": 122880
+    },
+    "schedule_profile.json": {
+      "sha256": "f1715d889c266f30111aa8412a2e3c8dca1941311f7471326da2dd7d6ee719a1",
+      "bytes": 1343
+    },
+    "work_table.json": {
+      "sha256": "9c52b206e7a4a8ab664347888d1f47a439d4bcdf6e78fcec6983d222603e4bfd",
+      "bytes": 5535
+    }
+  }
+}

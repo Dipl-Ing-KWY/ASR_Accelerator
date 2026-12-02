@@ -1,0 +1,21 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 02:02:48 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/t4_replay/xsim_script.tcl
+# xsim {t4_replay} -testplusarg "packet=packet.hex" -testplusarg "gold=golden.hex" -testplusarg "schedule=works.txt" -testplusarg "work_count=4" -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS T4_WORK id=1 m0=0 n0=0 extent=5x31 K=1 tx_bytes=2056 rx_bytes=620 cycles=660 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=2 m0=0 n0=0 extent=5x31 K=63 tx_bytes=2056 rx_bytes=620 cycles=722 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=3 m0=0 n0=0 extent=5x31 K=64 tx_bytes=2056 rx_bytes=620 cycles=723 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_WORK id=4 m0=0 n0=0 extent=5x31 K=65 tx_bytes=4104 rx_bytes=620 cycles=916 src_stall=0 src_idle=0 dst_stall=0
+PASS T4_COMPLETE works=4 cycles=3021 tx_bytes=10272 rx_bytes=2480 src_stall=0 dst_stall=0 stress=0
+$finish called at time : 30270 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/tb/dataflow/tb_t4_compact_work_replay.sv" Line 117
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 02:02:51 2026...

@@ -2,14 +2,17 @@
 // Two credits cover one synchronous RAM response and buffered MAC vectors.
 module operand_reader #(
     parameter integer M_ROWS = p1006_reference_constants::TILE_M,
-    parameter integer N_COLS = p1006_reference_constants::TILE_N
+    parameter integer N_COLS = p1006_reference_constants::TILE_N,
+    parameter bit W4_COMPACT = 1'b0,
+    localparam integer B_GROUPS_PER_K = W4_COMPACT ? (N_COLS / 16) : (N_COLS / 8),
+    localparam integer B_RAM_W = (B_GROUPS_PER_K * 64 < 128) ? 128 : B_GROUPS_PER_K * 64
 ) (
     input wire logic clk, rst, start, enable, stop,
     input wire logic [15:0] k_valid, m_valid, n_valid,
     output logic rd_en,
     output logic [$clog2(p1006_reference_constants::TILE_K)-1:0] rd_q,
     input wire logic [M_ROWS*64-1:0] rd_a_words,
-    input wire logic [((N_COLS*8 < 128) ? 128 : N_COLS*8)-1:0] rd_b_words,
+    input wire logic [B_RAM_W-1:0] rd_b_words,
     output logic mac_valid, input wire logic mac_ready,
     output logic [15:0] mac_q,
     output logic [8*M_ROWS-1:0] mac_a,
@@ -48,9 +51,15 @@ module operand_reader #(
         for (integer i=0; i<M_ROWS; i=i+1)
             if (i < m_valid)
                 assembled_a[i*8 +: 8] = rd_a_words[i*64 + pending_q[2:0]*8 +: 8];
-        for (integer i=0; i<N_COLS; i=i+1)
-            if (i < n_valid)
-                assembled_b[i*8 +: 8] = rd_b_words[i*8 +: 8];
+        for (integer i=0; i<N_COLS; i=i+1) begin
+            if (i < n_valid) begin
+                // Compact W4 stores even columns in low nibbles, then sign-extends each code.
+                if (W4_COMPACT)
+                    assembled_b[i*8 +: 8] = {{4{rd_b_words[i*4+3]}}, rd_b_words[i*4 +: 4]};
+                else
+                    assembled_b[i*8 +: 8] = rd_b_words[i*8 +: 8];
+            end
+        end
     end
 
     always_ff @(posedge clk) begin

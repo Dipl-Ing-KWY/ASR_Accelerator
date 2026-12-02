@@ -1,0 +1,19 @@
+CRITICAL WARNING: [Common 17-183] Failed to open handle xsim.log. Please check access permission of directory 'D:\Github_Project\ASR_Accelerator-throughput-20261128T235649Z-t4\build\t4-m6-core'. You should restart the application from a writable working directory.
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sun Nov 29 01:45:31 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/t4_m6/xsim_script.tcl
+# xsim {t4_m6} -testplusarg packet=packet.hex -testplusarg gold=golden.hex -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS T4 M6 selected two work identities and exact 2048 B/output
+PASS T4 M6 selection/length rejects, malformed input, cancel drain and reset recovery
+$finish called at time : 247800 ns : File "D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t4/pl/tb/integration/tb_t4_projection_m6.sv" Line 165
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Nov 29 01:45:38 2026...
