@@ -9,3 +9,5 @@ The last argument selects both generated channels. The bench uses physical AW ad
 Cloud Verilator executed the same generated binding and AXI scoreboard with a locally constructed functional MM2S/S2MM pin stub. The independent behavioral PS-owner regression also passed. These runs exercise testbench wiring and branch behavior. Vivado compile/elaboration and vendor-IP behavior remain pending. The earlier verified 288-byte extent had a different scope.
 
 Board access alone cannot supply the experimental register/IRQ integration, target kernel DMA lifetime/cache implementation, matching routed BD/DT/bitstream, model/profile identity and actual clock readback. Follow the V06-08 readiness checklist before authorizing this profile to submit jobs. No deployment selection changed.
+
+The Windows operator independently completed the earlier input-only XSim regression (fcabb37); see the V06-03 manifest. Full bidirectional vendor-IP verification remains pending. Read-only JTAG enumerated xc7z020 and two running Cortex-A9 cores. This establishes connectivity only. No programming, board workload or performance measurement was reported.

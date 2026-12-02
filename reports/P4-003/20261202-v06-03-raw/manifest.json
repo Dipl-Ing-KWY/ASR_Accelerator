@@ -28,7 +28,6 @@
   "deployment": null,
   "rtl_scope": "modeled read transport + production reader/loader + repository M8; terminal tested separately",
   "deferred_tests": [
-    "new reader actual-IP integration",
     "C writeback and whole job IRQ",
     "dual bank and K-slice comparison",
     "route/board/performance"
@@ -55,5 +54,42 @@
     "failing_endpoints": 0,
     "utilization_sha256": "5109b980057bdeab423f81e948211b61e177d727307d85263e6f1530f2fb53cd",
     "timing_sha256": "7e14c45eb5b9cceb93eaa0cbf5ee8cce2a28e9a134d5c06bc83824816d9ce1d8"
+  },
+  "windows_input_xsim": {
+    "source": "operator-verified on Windows; original logs and vector trace retained there",
+    "tool": "Vivado 2025.2 Win64 build 6299465",
+    "ip": "AXI DataMover v5.1 Rev.37",
+    "xci_sha256": "6737f63d335455875062b01c5d5f47ebb4e955fb55204311dad88ae7120589ce",
+    "bench_git_blob": "fcabb37",
+    "exit": 0,
+    "passed": 1,
+    "marker": "REAL_IP_PROJECTIONS_MATCHED bytes=688128 bursts=5402 outputs=12288",
+    "nodes": [
+      {
+        "node": "OUT",
+        "model_cycles": 139311,
+        "commands": 146,
+        "bytes": 544768,
+        "vectors": 58368,
+        "extent_requests": 13,
+        "stalls": 26,
+        "matched_m8_results": 6144
+      },
+      {
+        "node": "FFN3",
+        "model_cycles": 41913,
+        "commands": 48,
+        "bytes": 143360,
+        "vectors": 15360,
+        "extent_requests": 13,
+        "stalls": 26,
+        "matched_m8_results": 6144
+      }
+    ],
+    "win_log_sha256": "22db0de47d3f24bbb0e0389aeb48237634fbdf45be2fc32e5ba57aaca891caad",
+    "sim_log_sha256": "0322b214441145d9ea38a90195f864c6dcfd7bb35ca329ebab7509b7c39f9c32",
+    "vector_trace_lines": 73728,
+    "vector_trace_sha256": "7d2bb7ada31f5e2c81a3c9f26db6f4b6847b8c64d1999799c115673b7434ae0e",
+    "private_c_writeback": "unobserved"
   }
 }
