@@ -251,6 +251,12 @@ struct callback_state {
 #endif
 };
 #ifdef ASR_PROJECTION_EXEC
+enum {
+	EXEC_TX_OUT_HIT_SLOT = 3,
+	EXEC_TX_FFN_HIT_SLOT = 4,
+	EXEC_TX_SLOT_COUNT = 5,
+};
+
 struct exec_dma_buffer {
 	u8 *cpu;
 	dma_addr_t dma;
@@ -277,7 +283,7 @@ struct probe_state {
 	dma_addr_t txdma, rxdma;
 	size_t txbuf_bytes, rxbuf_bytes;
 #ifdef ASR_PROJECTION_EXEC
-	struct exec_dma_buffer exec_tx[3];
+	struct exec_dma_buffer exec_tx[EXEC_TX_SLOT_COUNT];
 	struct exec_dma_buffer exec_rx;
 #endif
 	struct callback_state txcb, rxcb;
@@ -777,6 +783,10 @@ struct work_case {
 };
 static int run_work(const struct work_case *w, bool missing, bool retry);
 
+#if defined(ASR_PROJECTION_EXEC) && defined(ASR_P4_FULL_T5_PANEL_CACHE)
+static int projection_exec_select_t5_tx(const struct work_case *w);
+#endif
+
 #ifdef ASR_PROJECTION_REPLAY
 static const u8 *projection_tx(const struct work_case *w)
 {
@@ -1017,6 +1027,12 @@ static int run_full_projection(void)
 		trace_info(TRACE_PREFIX " %s TABLE projection=%s index=%u block=%u shape=%u work=%u cache_cmd=%u job_last=%u m0=%u n0=%u in=%u out=%u pass=1\n",
 			run_id, projection, i, r->block, r->shape, r->work,
 			r->cache_cmd, r->job_last, r->m0, r->n0, r->in_len, r->out_len);
+#endif
+#if defined(ASR_PROJECTION_EXEC) && defined(ASR_P4_FULL_T5_PANEL_CACHE)
+		/* The previous synchronous work already verified/acked all three sides. */
+		ret = projection_exec_select_t5_tx(&w);
+		if (ret)
+			return ret;
 #endif
 		ret = run_work(&w, false, false);
 		if (ret)
@@ -1584,7 +1600,7 @@ static unsigned int exec_projection_slot(u32 id)
 	return 3;
 }
 
-static size_t exec_work_tx_capacity(u32 id)
+static size_t exec_work_tx_capacity(u32 id, bool hits_only)
 {
 	const struct asr_full_replay_record *records;
 	unsigned int count, i;
@@ -1606,9 +1622,29 @@ static size_t exec_work_tx_capacity(u32 id)
 	} else {
 		return 0;
 	}
-	for (i = 0; i < count; ++i)
+	for (i = 0; i < count; ++i) {
+#ifdef ASR_P4_FULL_T5_PANEL_CACHE
+		if (hits_only && records[i].cache_cmd != 2u)
+			continue;
+#else
+		if (hits_only)
+			return 0;
+#endif
 		max = max_t(size_t, max, records[i].in_len);
+	}
 	return max;
+}
+
+static int projection_exec_alloc_tx(struct exec_dma_buffer *buf, size_t work_bytes)
+{
+	buf->bytes = GUARD + work_bytes + 64u;
+	buf->cpu = dma_alloc_coherent(p.dma_dev, buf->bytes, &buf->dma, GFP_KERNEL);
+	if (!buf->cpu)
+		return -ENOMEM;
+	if (upper_32_bits((u64)buf->dma + buf->bytes - 1) ||
+	    !IS_ALIGNED(buf->dma + GUARD, 8))
+		return -ERANGE;
+	return 0;
 }
 
 static int projection_exec_alloc_buffers(void)
@@ -1618,21 +1654,29 @@ static int projection_exec_alloc_buffers(void)
 		ASR_PROJECTION_EXEC_CONV1,
 	};
 	unsigned int i;
+	int ret;
 
 	for (i = 0; i < ARRAY_SIZE(projection_ids); ++i) {
-		struct exec_dma_buffer *buf = &p.exec_tx[i];
-		size_t work_bytes = exec_work_tx_capacity(projection_ids[i]);
+		size_t work_bytes = exec_work_tx_capacity(projection_ids[i], false);
 
 		if (!work_bytes)
 			continue;
-		buf->bytes = GUARD + work_bytes + 64u;
-		buf->cpu = dma_alloc_coherent(p.dma_dev, buf->bytes, &buf->dma, GFP_KERNEL);
-		if (!buf->cpu)
-			return -ENOMEM;
-		if (upper_32_bits((u64)buf->dma + buf->bytes - 1) ||
-		    !IS_ALIGNED(buf->dma + GUARD, 8))
-			return -ERANGE;
+		ret = projection_exec_alloc_tx(&p.exec_tx[i], work_bytes);
+		if (ret)
+			return ret;
 	}
+#ifdef ASR_P4_FULL_T5_PANEL_CACHE
+	for (i = 0; i < 2; ++i) {
+		size_t work_bytes = exec_work_tx_capacity(projection_ids[i], true);
+
+		if (!work_bytes)
+			return -EINVAL;
+		ret = projection_exec_alloc_tx(&p.exec_tx[EXEC_TX_OUT_HIT_SLOT + i],
+					       work_bytes);
+		if (ret)
+			return ret;
+	}
+#endif
 	p.exec_rx.bytes = GUARD + REPLAY_RX_BYTES + 64u;
 	p.exec_rx.cpu = dma_alloc_coherent(p.dma_dev, p.exec_rx.bytes,
 					   &p.exec_rx.dma, GFP_KERNEL);
@@ -1643,6 +1687,32 @@ static int projection_exec_alloc_buffers(void)
 		return -ERANGE;
 	return 0;
 }
+
+#ifdef ASR_P4_FULL_T5_PANEL_CACHE
+static int projection_exec_select_t5_tx(const struct work_case *w)
+{
+	unsigned int slot;
+	struct exec_dma_buffer *buf;
+
+	switch (w->block) {
+	case ASR_PROJECTION_EXEC_OUT:
+		slot = w->full_record->cache_cmd == 2u ? EXEC_TX_OUT_HIT_SLOT : 0u;
+		break;
+	case ASR_PROJECTION_EXEC_FFN3:
+		slot = w->full_record->cache_cmd == 2u ? EXEC_TX_FFN_HIT_SLOT : 1u;
+		break;
+	default:
+		return -EINVAL;
+	}
+	buf = &p.exec_tx[slot];
+	if (!buf->cpu || buf->bytes != GUARD + w->in_len + 64u)
+		return -EINVAL;
+	p.txbuf = buf->cpu;
+	p.txdma = buf->dma;
+	p.txbuf_bytes = buf->bytes;
+	return 0;
+}
+#endif
 
 static int projection_exec_select_buffers(u32 id)
 {

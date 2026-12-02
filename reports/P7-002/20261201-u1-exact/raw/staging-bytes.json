@@ -1,0 +1,7 @@
+{
+  "tx_baseline_scanned_bytes": 2363136,
+  "tx_candidate_scanned_bytes": 1281792,
+  "extra_coherent_requested_bytes": 49312,
+  "prefix_bytes_each_work": 8,
+  "trailer_bytes_each_work": 64
+}
