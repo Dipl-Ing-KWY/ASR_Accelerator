@@ -1,11 +1,15 @@
 // One outstanding burst per direction. W backpressures until AW acceptance.
-integer ar_count=0, aw_count=0, ax_read=0, ax_write=0;
-integer ar_addr=0, aw_addr=0, nr=0, nw=0;
-logic bvalid=0;
+integer ar_count, aw_count, ax_read, ax_write;
+integer ar_addr, aw_addr, nr, nw;
+logic bvalid;
+wire arready=rstn && nr==0;
 wire [63:0] rdata=payload(ar_addr-'h1ff8);
 wire rvalid=nr!=0, rlast=nr==1, wready=nw!=0, awready=nw==0&&!bvalid;
-always @(posedge clk) if(rstn) begin
-    if(ip.m_axi_mm2s_arvalid && nr==0) begin
+always @(posedge clk) if(!rstn) begin
+    ar_count<=0; aw_count<=0; ax_read<=0; ax_write<=0;
+    ar_addr<=0; aw_addr<=0; nr<=0; nw<=0; bvalid<=0;
+end else begin
+    if(ip.m_axi_mm2s_arvalid && arready) begin
         if(ip.m_axi_mm2s_araddr!==32'h1ff8+ax_read ||
            ip.m_axi_mm2s_arsize!==3 || ip.m_axi_mm2s_arburst!==1 ||
            ((ip.m_axi_mm2s_araddr&4095)+8*(1+ip.m_axi_mm2s_arlen)>4096))

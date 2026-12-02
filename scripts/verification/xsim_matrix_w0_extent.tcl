@@ -32,7 +32,7 @@ foreach {bus prefix fields} {
         dict set pins $pin $signal
     }
 }
-foreach {pin val} {m_axi_mm2s_arready (nr==0) m_axi_mm2s_rvalid rvalid
+foreach {pin val} {m_axi_mm2s_arready arready m_axi_mm2s_rvalid rvalid
     m_axi_mm2s_rlast rlast m_axi_mm2s_rdata rdata m_axi_s2mm_awready awready
     m_axi_s2mm_wready wready m_axi_s2mm_bvalid bvalid} {
     if {![dict exists $pins $pin]} {error "missing port $pin"}

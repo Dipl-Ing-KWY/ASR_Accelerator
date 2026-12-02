@@ -11,3 +11,5 @@ Windows 交接包含两个 RTL、同一 TB、AXI memory slave include、生成 b
 匹配 VEO SHA-256 为 55700c06fe20a6352b8c6aaac209fe17653091822a00139bcd3bf88275bb684d。ACTUAL_IP 模式由 Tcl 设置，直接连接生产 W0 RTL、实际 IP、TB 的 AXI slave；核验物理 AR/AW 地址与分页、WLAST/strb、每个写字节与最终累计。验收取 exit 0、passed=1、EXTENT_288_DONE 和 REAL_IP_EXTENT_RETIRED 两个独立 marker。云端仅用示意 VEO/占位模块静态展开该分支；Windows 实际结果待回传。SYNTH/ROUTE/BOARD/PERF 均未签收。
 
 V06-03 的 M7 loader 仍需明确独立读流目的、panel/驻留标记与反压/取消；本次内部串行 copy 叶无向 M7 交付的端口。故未以此冻结 M7 seam，未启动 03。整 job IRQ、故障隔离与 BD/M5 联调和实板停写仍待实施或验证。
+
+8bb5521 Windows 实际 IP 联跑：编译与展开成功，100 us timeout，exit 1，passed=0。3000 ns 首条读命令已接收，ARVALID=1、ar_count=0、nr=X、bvalid=X。修复测试存储器全状态同步复位，显式共享 ARREADY 并将声明置于实例连接之前。HOST 用占位端口注入 X 后复位，再驱动首笔 AR：ar_count=1、RVALID=1。各改动的独立因果与实际 IP 完整结果需 Windows 复跑。

@@ -14,10 +14,39 @@
   },
   "model_fixture": "synthetic deterministic diagnostic bytes",
   "deployment": null,
-  "actual_ip_joint_sim": "pending",
+  "actual_ip_joint_sim": {
+    "8bb5521": "Windows XSim compile/elaborate succeeded, timeout at 100 us, exit=1, passed=0",
+    "snapshot_3000ns": {
+      "rc": 1,
+      "wc": 0,
+      "rs": 0,
+      "ws": 0,
+      "rb": 0,
+      "wb": 0,
+      "ar_count": 0,
+      "aw_count": 0,
+      "ax_read": 0,
+      "ax_write": 0,
+      "nr": "X",
+      "nw": 0,
+      "bvalid": "X",
+      "mm2s_arvalid": 1,
+      "mm2s_rready": 1,
+      "mm2s_err": 0,
+      "s2mm_err": 0
+    },
+    "repair": "synchronous slave reset, declare nets before binding, shared explicit ARREADY",
+    "host_check": "stub: injected unknown nr/bvalid reset to zero, first AR accepted, RVALID asserted",
+    "fixed_xsim": "pending"
+  },
   "deferred_tests": [
     "M7 loader seam",
     "job IRQ integration",
     "SYNTH/ROUTE/BOARD/PERF"
-  ]
+  ],
+  "repair_sha256": {
+    "pl/tb/control/tb_matrix_w0_extent.sv": "a1cbfe47e570bb9c0b4e17045cc538e4611ddd2e7f789e00755447e9d34bd763",
+    "pl/tb/control/matrix_w0_axi_slave.svh": "09be6cbc50bcec8ec953e43a3559b6dc0c975397da446c72e275a7599560d8ce",
+    "scripts/verification/xsim_matrix_w0_extent.tcl": "88f131e55ed819ef5bbe1848176a8e935a1c71e97b8e982eaa29f7d78bc8a6f4"
+  }
 }

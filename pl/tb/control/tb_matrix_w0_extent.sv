@@ -85,8 +85,8 @@ module tb_matrix_w0_extent;
     end
     initial #100000 $fatal(1,"timeout");
 `ifdef ACTUAL_IP
-    `include "matrix_mover_binding.svh"
     `include "matrix_w0_axi_slave.svh"
+    `include "matrix_mover_binding.svh"
 `else
     integer read_left=0,write_left=0,read_offset=0;
     bit rstsv,wstsv;
