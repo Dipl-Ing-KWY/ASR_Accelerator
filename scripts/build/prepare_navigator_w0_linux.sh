@@ -15,7 +15,7 @@ pack)
     cd "$root"
     list=(scripts/verification/check_w0_linux_dt.py scripts/build/prepare_navigator_w0_linux.sh "$overlay" ps/driver/asr_matrix_w0_probe.c
           ps/driver/asr_matrix_w0_review.h ps/driver/asr_matrix_submit_v1.h ps/include/asr_matrix_job_v1.h
-          tests/dma/mock/w0_driver_retire.c reports/P3-002/20261124-linux-staging/manifest.json
+          tests/dma/mock/w0_driver_retire.c tests/dma/mock/w0_driver_lifetime.cc reports/P3-002/20261124-linux-staging/manifest.json
           reports/P7-001/20261202-v05-03-kbuild/raw/navigator-kernel.config.gz)
     mkdir "$out"
     tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - "${list[@]}" | gzip -n > "$out/w0-review.tar.gz"

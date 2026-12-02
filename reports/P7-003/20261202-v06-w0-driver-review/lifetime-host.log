@@ -1,0 +1,10 @@
+/tmp/tmp.s1zDWei4vL/archived.config: OK
+W0 HOST: 2 identity checks; 14 retirement cases with duplicate/late IRQ and next START checked
+W0 HOST lifetime: 5 schedules; concurrent close/unbind; private C published 1/5; unresolved leases pinned 4/4
+/tmp/tmp.s1zDWei4vL/fit: OK
+/tmp/tmp.s1zDWei4vL/fit-out/base.dtb: OK
+Checked enabled direct GIC consumers and CPU-translated reg spans
+/tmp/tmp.s1zDWei4vL/fit: FAILED
+SPI31 already used by /bus@43c30000/consumer
+W0 MMIO overlap at /bus@43c30000/consumer, CPU address 0x43c3fff8
+HOST verified deterministic pack, extracted entry, disabled overlay, SPI31 and crossing-window rejection

@@ -16,6 +16,8 @@ gzip -dc reports/P7-001/20261202-v05-03-kbuild/raw/navigator-kernel.config.gz > 
 echo "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486  $t/archived.config" | sha256sum -c -
 cc -std=c11 -Wall -Wextra -Werror tests/dma/mock/w0_driver_retire.c -o "$t/retire"
 "$t/retire"
+c++ -std=c++17 -Wall -Wextra -Werror -pthread tests/dma/mock/w0_driver_lifetime.cc -o "$t/lifetime"
+timeout 10 "$t/lifetime"
 for scenario in clear spi overlap; do
     case $scenario in
     clear) extra='status = "disabled"; interrupts = <0 31 4>;' ;;

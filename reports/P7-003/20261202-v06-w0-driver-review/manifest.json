@@ -15,5 +15,12 @@
     "input_guide": "offline-pack.md",
     "dt_scope": "synthetic FIT and translated DT conflicts",
     "target_symvers_sha256": "5ecd00489905f2c56a59cfa9ed4ee1b97ee5928b157de9a6d3b9be1e45b4ee96"
+  },
+  "host_teardown": {
+    "log": "lifetime-host.log",
+    "schedules": 5,
+    "published": 1,
+    "quarantined": 4,
+    "late_writes_after_close_and_unbind": 3
   }
 }
