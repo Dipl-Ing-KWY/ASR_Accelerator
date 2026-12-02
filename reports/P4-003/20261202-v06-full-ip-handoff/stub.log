@@ -1,0 +1,12 @@
+CLOUD PIN STUB ONLY; matrix_mover is a test implementation. Marker names come from the shared Windows bench.
+node=1 cycles=142701 requests=13 cmds=146 bytes=544768 vectors=58368 stalls=26 M8_results=6144
+REAL_IP_PRIVATE_C node=1 AW=390 B=390 bytes=24576 statuses=390
+private C node=1 commands=390 short=12 bytes=24576 cycles=142744 delayed_final=32
+node=2 cycles=46185 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+REAL_IP_PRIVATE_C node=2 AW=390 B=390 bytes=24576 statuses=390
+private C node=2 commands=390 short=12 bytes=24576 cycles=46228 delayed_final=32
+REAL_IP_LATE_B_QUARANTINED bytes=24576 B=390
+- pl/tb/dataflow/tb_matrix_raw_loader.sv:213: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 2ms; walltime 0.918 s; speed 2.565 ms/s
+- Verilator: cpu 0.917 s on 1 threads; alloced 34 MB

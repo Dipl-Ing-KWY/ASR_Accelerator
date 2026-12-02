@@ -8,7 +8,9 @@ wire [63:0] rdata=read_addr>=b_base ? memory_b[(read_addr-b_base)>>3] :
 wire [31:0] axi_addr=ip.m_axi_mm2s_araddr;
 wire [31:0] burst_bytes=(1+ip.m_axi_mm2s_arlen)*8;
 wire [31:0] node_k=ffn3 ? 640 : 2432;
-wire [31:0] offset_in_node=ffn3 ? physical_bytes-544768 : physical_bytes;
+integer job_origin;
+always @(posedge clk) if(!rstn || start) job_origin<=rstn ? physical_bytes : 0;
+wire [31:0] offset_in_node=physical_bytes-job_origin;
 wire [31:0] expected_ar=offset_in_node<32*node_k ? a_base+offset_in_node :
                                                     b_base+offset_in_node-32*node_k;
 always @(posedge clk) begin

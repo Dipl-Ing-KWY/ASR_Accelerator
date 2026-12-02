@@ -22,7 +22,7 @@ module tb_matrix_raw_loader;
     wire [63:0] rd_data;
     wire [7:0] rd_keep,sts;
     `include "matrix_projection_axi_read.svh"
-    `include "matrix_projection_binding.svh"
+
 `else
     localparam fixture_root="";
     bit cmd_ready=1,sts_valid;
@@ -39,9 +39,16 @@ module tb_matrix_raw_loader;
     logic [31:0] gold[0:6143];
     integer results=0;
 `ifdef MATRIX_PRIVATE_C
-    `include "matrix_private_c_transport.svh"
+    `ifdef MATRIX_ACTUAL_IP
+        `include "matrix_projection_axi_write.svh"
+    `else
+        `include "matrix_private_c_transport.svh"
+    `endif
 `else
     wire c_ready=1;
+`endif
+`ifdef MATRIX_ACTUAL_IP
+    `include "matrix_projection_binding.svh"
 `endif
     compute_engine_top #(.M_ROWS(16),.N_COLS(16),.MAX_SLICE_K(4096),.MAX_TOTAL_K(4096),
         .DSP_MAPPING("yes"),.DSP_ROWS(12)) m8(
@@ -147,6 +154,11 @@ module tb_matrix_raw_loader;
         check_retirement(active_generation,job_done,c_offline,write_bytes,1);
 `endif
         for(integer i=0;i<6144;i++) if(!seen[i] || private_c[i]!==gold[i]) $fatal(1,"private C index %d",i);
+`ifdef MATRIX_ACTUAL_IP
+        if(aw_count!=b_count || status_count!=390 || writes!=390 || short_cmds!=12)
+            $fatal(1,"final AXI ledger");
+        $display("REAL_IP_PRIVATE_C node=%0d AW=%0d B=%0d bytes=%0d statuses=%0d",id,aw_count,b_count,write_bytes,status_count);
+`endif
         if(short_cmds==0) $fatal(1,"missing page split");
         $display("private C node=%0d commands=%0d short=%0d bytes=%0d cycles=%0d delayed_final=32",id,writes,short_cmds,write_bytes,cycles-t0);
 `endif
@@ -159,7 +171,18 @@ module tb_matrix_raw_loader;
         run_job(1,2432);run_job(2,640);
 `ifdef MATRIX_ACTUAL_IP
         if (physical_bytes!=688128 || bursts==0 || outstanding!=0) $fatal(1,"physical read accounting");
+`ifdef MATRIX_PRIVATE_C
+        requests=0;generation=3;start=1;@(negedge clk);start=0;
+        wait(write_bytes==24576 && b_delay>1);@(negedge clk);
+        generation=4;@(negedge clk);
+        if(!c_offline || job_done) $fatal(1,"generation quarantine");
+        wait(b_count==aw_count);repeat(32) @(negedge clk);
+        if(!c_offline || job_done || c_cmd_valid || req_valid || writes!=390)
+            $fatal(1,"late physical B released job");
+        $display("REAL_IP_LATE_B_QUARANTINED bytes=%0d B=%0d",write_bytes,b_count);
+`else
         $display("REAL_IP_PROJECTIONS_MATCHED bytes=%0d bursts=%0d outputs=12288",physical_bytes,bursts);
+`endif
 `else
 `ifdef MATRIX_PRIVATE_C
         // Leave the final response outstanding, then replace the software generation.

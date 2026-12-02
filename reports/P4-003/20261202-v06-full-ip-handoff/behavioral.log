@@ -1,0 +1,9 @@
+node=1 cycles=138069 requests=13 cmds=146 bytes=544768 vectors=58368 stalls=26 M8_results=6144
+PS_RTL generation=1 done=1 offline=0 private_bytes=24576 cpu_access=1
+node=2 cycles=44687 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+PS_RTL generation=2 done=1 offline=0 private_bytes=24576 cpu_access=1
+PS_RTL generation=3 done=0 offline=1 private_bytes=24576 cpu_access=0
+wrong generation with final response pending: quarantined
+cancel: stalled CMD preserved, no new payload or request
+node=1 6144 INT32 matched independent golden
+node=2 6144 INT32 matched independent golden

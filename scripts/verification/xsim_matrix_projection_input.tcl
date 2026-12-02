@@ -1,6 +1,7 @@
 # Supply a fresh copy of the generated XPR and its matching VEO.
-if {$argc != 3 || ![string match "2025.2*" [version -short]]} {error "need Vivado 2025.2, xpr, veo, fixture directory"}
+if {($argc != 3 && !($argc == 4 && [lindex $argv 3] eq "private_c")) || ![string match "2025.2*" [version -short]]} {error "need Vivado 2025.2, xpr, veo, fixture directory"}
 lassign $argv xpr veo fixtures
+set full [expr {$argc==4}]
 set fixtures [file normalize $fixtures]
 foreach node {1 2} {
     foreach kind {a b c} {
@@ -22,22 +23,26 @@ foreach line [split $template "\n"] {
     if {[string match *allow_addr_req $pin]} {set val 1'b1}
     dict set pins $pin $val
 }
-foreach {bus prefix fields} {
+set buses {
     s_axis_mm2s_cmd cmd {valid ready data}
     m_axis_mm2s_sts sts {valid ready data keep last}
     m_axis_mm2s rd {valid ready data keep last}
-} {
+}
+if {$full} {lappend buses s_axis_s2mm_cmd c_cmd {valid ready data} m_axis_s2mm_sts c_sts {valid ready data keep last} s_axis_s2mm wr {valid ready data keep last}}
+foreach {bus prefix fields} $buses {
     foreach field $fields {
         set pin ${bus}_t${field}
         if {![dict exists $pins $pin]} {error "missing port $pin"}
         set signal ${prefix}_${field}
-        if {$field eq "data" && $prefix ne "rd"} {set signal $prefix}
+        if {$field eq "data" && $prefix ni {rd wr}} {set signal $prefix}
         dict set pins $pin $signal
     }
 }
-foreach {pin val} {m_axi_mm2s_arready arready m_axi_mm2s_rvalid rvalid
+set axi {m_axi_mm2s_arready arready m_axi_mm2s_rvalid rvalid
     m_axi_mm2s_rlast rlast m_axi_mm2s_rdata rdata
-} {
+}
+if {$full} {lappend axi m_axi_s2mm_awready awready m_axi_s2mm_wready wready m_axi_s2mm_bvalid bvalid}
+foreach {pin val} $axi {
     if {![dict exists $pins $pin]} {error "missing port $pin"}
     dict set pins $pin $val
 }
@@ -51,7 +56,14 @@ foreach src {pl/rtl/integration/matrix_w0_projection_input.sv pl/rtl/control/mat
     add_files -fileset sim_1 -norecurse [file join $root $src]
 }
 set_property include_dirs [list $dir [file join $root pl/tb/dataflow]] $sim
-set_property verilog_define MATRIX_ACTUAL_IP $sim
+set defines MATRIX_ACTUAL_IP
+if {$full} {
+    foreach src {pl/rtl/integration/matrix_w0_projection.sv pl/rtl/dataflow/matrix_private_c_writer.sv} {
+        add_files -fileset sim_1 -norecurse [file join $root $src]
+    }
+    lappend defines MATRIX_PRIVATE_C
+}
+set_property verilog_define $defines $sim
 set_property top tb_matrix_raw_loader $sim
 set_property xsim.simulate.runtime 0ns $sim
 launch_simulation -simset sim_1 -mode behavioral

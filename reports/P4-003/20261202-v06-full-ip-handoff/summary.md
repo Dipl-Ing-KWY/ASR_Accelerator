@@ -1,0 +1,11 @@
+# Bidirectional XSim handoff
+
+The ZIP contains complete files for extraction over a fresh isolated 33a63df source tree or the verified input-only simulation copy. Verify the archive and its seven members using manifest.json. Retain the already verified baseline reader, loader, cache and three compute sources. Use the existing six real HEX files and a fresh copy of the matched matrix_mover project (Vivado Win64 2025.2 build 6299465, DataMover 5.1 Rev.37). Run from the repository root:
+
+    vivado -mode batch -source scripts/verification/xsim_matrix_projection_input.tcl -tclargs <xpr> <matching.veo> <absolute-fixtures-directory> private_c
+
+The last argument selects both generated channels. The bench uses physical AW addresses, accepted WDATA/WSTRB and WLAST to update private C. Every word must be written once and match the independent row-major Golden. A single-outstanding AXI slave delays the final BVALID for 32 clocks after physical WLAST. Both jobs require 390 successful command statuses. The third job changes generation during the last physical B delay, allows the B handshake and checks quarantine and suppressed DONE. Require process exit 0, passed=1, two REAL_IP_PRIVATE_C markers and REAL_IP_LATE_B_QUARANTINED. Archive original xsim.log plus Vivado log, source hashes and per-job AW/B counts. Input-only mode still takes three arguments.
+
+Cloud Verilator executed the same generated binding and AXI scoreboard with a locally constructed functional MM2S/S2MM pin stub. The independent behavioral PS-owner regression also passed. These runs exercise testbench wiring and branch behavior. Vivado compile/elaboration and vendor-IP behavior remain pending. The earlier verified 288-byte extent had a different scope.
+
+Board access alone cannot supply the experimental register/IRQ integration, target kernel DMA lifetime/cache implementation, matching routed BD/DT/bitstream, model/profile identity and actual clock readback. Follow the V06-08 readiness checklist before authorizing this profile to submit jobs. No deployment selection changed.

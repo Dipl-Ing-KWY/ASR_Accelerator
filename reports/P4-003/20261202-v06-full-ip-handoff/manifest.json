@@ -1,0 +1,19 @@
+{
+  "baseline": "62ff6c0",
+  "windows_base": "33a63df",
+  "archive_bytes": 10763,
+  "zip_sha256": "22748d0c83a94b5f8cf05ed309c55e0a849e5759197e514d61da7724e43ca665",
+  "files": {
+    "pl/rtl/integration/matrix_w0_projection.sv": "39ca351847c2c264b02da5b3032859b810157817a1186076e85b2551188ebcb2",
+    "pl/rtl/dataflow/matrix_private_c_writer.sv": "8db0f8809cd97a727ea35e8d7d50a5302405117cf0d011c30476b22ac22dc822",
+    "pl/tb/dataflow/tb_matrix_raw_loader.sv": "ef1b6fa81576511f386dd9d4d9b94c210caaefa85032609e404bbb718d635361",
+    "pl/tb/dataflow/matrix_projection_axi_read.svh": "f92c8bbbd14c16e596159a18fb41d6ef5a9b9c94eca31e5e0e9f59f93b217285",
+    "pl/tb/dataflow/matrix_projection_axi_write.svh": "b0576b6b67a43940758cf5fb2614ae521a8a83d51ddfd288bbb751f1e45aa8f3",
+    "pl/tb/dataflow/matrix_private_c_transport.svh": "b3c9787cdc96912cf85133a33c3a29bdf7e8add82a6dcedbc0a5edb2bcf817e1",
+    "scripts/verification/xsim_matrix_projection_input.tcl": "4e1521b32eac69820c8cde945f0141d3ab7f6fbb50f951b25da3e87e32c26e46"
+  },
+  "cloud_run": "Verilator functional pin stub plus separate behavioral PS-boundary regression",
+  "vendor_xsim_full": "pending",
+  "BOARD": "unverified",
+  "deployable": false
+}
