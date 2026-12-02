@@ -1,0 +1,35 @@
+{
+  "patch_snapshot_sha256": "6bb3912c64f497031ae5cc92eb89eed0a64406df530a098d48ca28b73fd6380a",
+  "simulation_command": [
+    "D:\\iverilog\\bin\\vvp.exe",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\reports\\P4-001-20261128-m8-counter-verify\\w4a8_16x32\\projection_w4_mode2.vvp",
+    "+STIM=D:/Github_Project/ASR_Accelerator/build/tests/reports/P4-001-20261128-m8-counter-verify/w4a8_16x32/vectors_first_out_ffn3.txt",
+    "+STEADY"
+  ],
+  "compile_command": [
+    "D:\\iverilog\\bin\\iverilog.exe",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_projection_replay",
+    "-Ptb_projection_replay.M_ROWS=16",
+    "-Ptb_projection_replay.N_COLS=32",
+    "-Ptb_projection_replay.MAX_SLICE_K=64",
+    "-Ptb_projection_replay.MAX_TOTAL_K=4096",
+    "-Ptb_projection_replay.ACC_WIDTH=32",
+    "-Ptb_projection_replay.WEIGHT_MODE=2",
+    "-Ptb_projection_replay.DSP_ROWS=12",
+    "-Ptb_projection_replay.MAC_PIPELINE=1",
+    "-Ptb_projection_replay.BROADCAST_OPERANDS=1",
+    "-o",
+    "build\\tests\\reports\\P4-001-20261128-m8-counter-verify\\w4a8_16x32\\projection_w4_mode2.vvp",
+    "pl/tb/compute/tb_projection_replay.sv",
+    "pl/rtl/compute/compute_engine_top.sv",
+    "pl/rtl/compute/systolic_array.sv",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv"
+  ],
+  "patch_snapshot": "patch_snapshot.diff",
+  "compile_exit_code": 0,
+  "stimulus_sha256": "89ff46b1590c2adbcfec20c134332505123741a70fc81b5644a7efcadba60afe",
+  "simulation_exit_code": 0
+}

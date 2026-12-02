@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:asr:serial:v1",
+  "description": "Phase B frame content after UTF-8 decoding. Frame byte limits and active-session checks apply separately.",
+  "oneOf": [{"$ref": "#/$defs/request"}, {"$ref": "#/$defs/board"}],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}(?![\\s\\S])"},
+    "session": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "counter": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "state": {"enum": ["READY", "STARTING", "RUNNING", "DRAINING", "FAULT"]},
+    "error": {
+      "enum": ["INVALID_REQUEST", "UNSUPPORTED_VERSION", "INSTANCE_MISMATCH", "BUSY",
+               "SESSION_MISMATCH", "UNSUPPORTED_PROFILE", "SOURCE_ERROR", "OUTPUT_TOO_LARGE", "IO_ERROR"]
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "v": {"type": "integer", "const": 1}, "instance": {"$ref": "#/$defs/id"},
+        "id": {"$ref": "#/$defs/id"}, "op": {"enum": ["start", "status", "stop"]},
+        "profile": {"$ref": "#/$defs/id"}, "session": {"$ref": "#/$defs/id"}
+      },
+      "required": ["v", "instance", "id", "op"],
+      "additionalProperties": false,
+      "oneOf": [
+        {"properties": {"op": {"const": "start"}}, "required": ["profile"], "not": {"required": ["session"]}},
+        {"properties": {"op": {"const": "status"}}, "not": {"anyOf": [{"required": ["session"]}, {"required": ["profile"]}]}},
+        {"properties": {"op": {"const": "stop"}}, "required": ["session"], "not": {"required": ["profile"]}}
+      ]
+    },
+    "status": {
+      "properties": {
+        "state": {"$ref": "#/$defs/state"}, "session": {"$ref": "#/$defs/session"},
+        "stop_pending": {"type": "boolean"}, "processed_samples": {"$ref": "#/$defs/counter"},
+        "selected_window_samples": {"allOf": [{"$ref": "#/$defs/counter"}, {"minimum": 1}]},
+        "sample_rate_hz": {"allOf": [{"$ref": "#/$defs/counter"}, {"minimum": 1}]},
+        "outcome": {"enum": ["COMPLETED", "FAILED", null]},
+        "stop_policy": {"const": "finish_finite_window"}, "partial_suppressed": {"type": "boolean"}
+      },
+      "required": ["state", "session", "stop_pending", "processed_samples", "selected_window_samples",
+                   "sample_rate_hz", "outcome", "stop_policy", "partial_suppressed"]
+    },
+    "board": {
+      "type": "object",
+      "properties": {
+        "v": {"type": "integer", "const": 1}, "instance": {"$ref": "#/$defs/id"},
+        "type": {"type": "string"}
+      },
+      "required": ["v", "instance", "type"],
+      "oneOf": [
+        {
+          "allOf": [{"$ref": "#/$defs/status"}],
+          "properties": {
+            "type": {"const": "hello"},
+            "profiles": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true}
+          },
+          "required": ["profiles"]
+        },
+        {
+          "allOf": [{"$ref": "#/$defs/status"}],
+          "properties": {
+            "type": {"const": "reply"}, "id": {"$ref": "#/$defs/id"},
+            "ok": {"type": "boolean"}, "error": {"$ref": "#/$defs/error"}
+          },
+          "required": ["id", "ok"],
+          "if": {"properties": {"ok": {"const": true}}},
+          "then": {"not": {"required": ["error"]}},
+          "else": {"required": ["error"]}
+        },
+        {"allOf": [{"$ref": "#/$defs/status"}], "properties": {"type": {"const": "state"}}},
+        {
+          "properties": {
+            "type": {"enum": ["partial", "final"]},
+            "session": {"$ref": "#/$defs/id"}, "text": {"type": "string"}
+          },
+          "required": ["session", "text"]
+        },
+        {
+          "properties": {
+            "type": {"const": "error"}, "session": {"$ref": "#/$defs/session"},
+            "error": {"$ref": "#/$defs/error"}
+          },
+          "required": ["session", "error"]
+        }
+      ]
+    }
+  }
+}

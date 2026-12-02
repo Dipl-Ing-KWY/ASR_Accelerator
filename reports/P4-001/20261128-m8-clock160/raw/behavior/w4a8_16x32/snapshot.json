@@ -1,0 +1,24 @@
+{
+  "git_head": "caa2be75ad100b649bf1adc4e7013982e204c8c3",
+  "selected_input": "reports/P4-001/20261128-w4a8-16x32-verify/vectors.txt",
+  "selected_input_sha256": "aa8aefebadaf343ab35d11008e5625f5754486eae89a40645b29ae0dbf566071",
+  "selected_works": [
+    "work 0 /out",
+    "work 2 /feed_forward3/out_proj"
+  ],
+  "work_count": 4,
+  "verified_files": {
+    "pl/rtl/compute/compute_engine_top.sv": "ef3164c14e92bf53419db7c825691864faa6238f0c2611a40b7c1eb06f056df6",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv": "c1f39d3fa02fbdb53803d08e42c81a790a471c950e162363d5b978729a5ef3a5",
+    "pl/tb/compute/tb_projection_replay.sv": "26441dde60c4fe08ab648737560cdc40b38d0a56e350d7e2892a34fdca9292cf",
+    "scripts/verification/run_m8_systolic_tests.py": "d41679c15c6177570443b69e9c8232fcc194ef742375057220e1d6c4738ac140",
+    "scripts/verification/run_m8_w4a8.py": "3e8230d0c8e9b1ec46999d43b1c377ce44e1728e39fd362154a1fd9556d15f3a",
+    "reports/P4-001/20261128-w4a8-16x32-verify/vectors.txt": "aa8aefebadaf343ab35d11008e5625f5754486eae89a40645b29ae0dbf566071",
+    "docs/spec/implementation/08_COMPUTE_ENGINE_IMPL.md": "ab8dbb21ec1420332a0de3fa1eed57116f6f167c4b5640351a716f94894fa293",
+    "docs/spec/implementation/M8_SYSTOLIC_PROTOTYPE.md": "3ec08f1a268f1397a14319423317979a009a94894eaf59b4d54907ba03394e6d",
+    "docs/spec/00_INTERFACE_CONTRACT.md": "d04ae1f7e0d4373749a3ae86b69f4585609304adc2372acc1bea72de37c82c49",
+    "docs/verification/TEST_PLAN.md": "119265af62225cae1fabc9f2b700502c23bd02f36de5282ebf85684ae770b14e",
+    "reports/P4-001/20261128-w4a8-16x32-verify/result.json": "9a4b36a7c707a753173e312bd8197fb5b24e44f8e157a76828597be7ae52dbea"
+  }
+}

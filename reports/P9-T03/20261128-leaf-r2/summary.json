@@ -1,0 +1,30 @@
+{
+  "task": "P9-T03",
+  "run_id": "20261128-leaf-r2",
+  "oracle_contract": {
+    "id": "i2s_tx_serializer_v1",
+    "source": "Root-agent frozen leaf contract, 2026-11-28",
+    "slot_count": 2,
+    "slot_bits": 32,
+    "valid_bits": 16,
+    "frame_data_layout": "low16=left, high16=right; each is signed two's complement",
+    "lrck_left": 0,
+    "lrck_right": 1,
+    "bclk_launch_edge": "falling",
+    "bclk_sample_edge": "rising",
+    "i2s_delay_rising_samples": 1,
+    "padding_after_valid_bits": "zero",
+    "sent_done_drain_boundary": "subsequent left LRCK transition tick, one BCLK after final right-slot pad sample",
+    "serializer_only": true,
+    "axis_byte_packing": "TBD; this fixture begins at frame_data and does not freeze AXIS TDATA/TKEEP packing",
+    "board_deployable": false
+  },
+  "fixture_sha256": "32ba3abc62020779265e1ed5c3ff9d26f949694171a51ceba69371edee99fd9c",
+  "oracle_tests": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "count": 5,
+    "evidence": "oracle-tests.log"
+  },
+  "dut_execution": "PENDING"
+}

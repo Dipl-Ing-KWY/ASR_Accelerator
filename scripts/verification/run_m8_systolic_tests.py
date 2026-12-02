@@ -34,8 +34,9 @@ def tool(name):
 
 def exercise(args, profile, raw, record):
     sources = sorted(RTL.glob("*.sv"))
+    replay_tb = ROOT / "pl/tb/compute/tb_projection_replay.sv"
     record["source_sha256"] = {p.relative_to(ROOT).as_posix(): sha256(p) for p in (
-        *sources, TB, TCL, Path(__file__).resolve())}
+        *sources, TB, replay_tb, TCL, Path(__file__).resolve())}
 
     def run(name, command, marker=None, timeout=120, exit_codes=(0,)):
         argv = [str(item) for item in command]
@@ -63,6 +64,9 @@ def exercise(args, profile, raw, record):
         variants.append(("m8_total_k_budget", dict(test_params, M_ROWS=budget["rows"],
                          N_COLS=budget["cols"], TEST_SEED=budget["seed"],
                          MAX_SLICE_K=budget["max_slice_k"], MAX_TOTAL_K=budget["max_total_k"])))
+        for _, generics in variants:
+            generics["MAC_PIPELINE"] = int(args.mac_pipeline)
+            generics["BROADCAST_OPERANDS"] = int(args.broadcast_operands)
         if args.simulator == "iverilog":
             compiler, sim = tool("iverilog"), tool("vvp")
             run("iverilog_version", [compiler, "-V"])
@@ -89,6 +93,26 @@ def exercise(args, profile, raw, record):
                 run(f"{name}_elaborate", [elaborator, "--timescale", "1ns/1ps", name, "-s", name])
                 run(name, [sim, name, "-runall", "-onerror", "quit"], marker=r"^\s*PASS\b")
         record["simulation_variants"] = len(variants)
+        if args.projection_stimulus:
+            if args.simulator != "iverilog":
+                raise RuntimeError("--projection-stimulus currently requires --simulator iverilog")
+            replay_params = {
+                "M_ROWS": 16, "N_COLS": 16, "MAX_SLICE_K": 64,
+                "MAX_TOTAL_K": 4096, "ACC_WIDTH": 32, "MAC_PIPELINE": int(args.mac_pipeline),
+                "BROADCAST_OPERANDS": int(args.broadcast_operands),
+            }
+            replay = raw / "m8_projection_16x16.vvp"
+            compile_options = [f"-Ptb_projection_replay.{k}={v}" for k, v in replay_params.items()]
+            run("projection_16x16_compile", [compiler, "-g2012", "-Wall", "-s", "tb_projection_replay",
+                                                *compile_options, "-o", replay, *sources, replay_tb])
+            run("projection_16x16_out_ffn3_steady", [sim, replay,
+                f"+STIM={args.projection_stimulus.resolve()}", "+STEADY"], marker=r"^PASS projection replay works=2")
+            record["projection_replay"] = {
+                "stimulus": str(args.projection_stimulus.resolve()),
+                "stimulus_sha256": sha256(args.projection_stimulus.resolve()),
+                "parameters": replay_params,
+                "mode": "steady",
+            }
     if args.synth or args.synth_only:
         setting = profile["synthesis"]
         vivado = tool("vivado")
@@ -96,7 +120,9 @@ def exercise(args, profile, raw, record):
         run("vivado_synthesis", [vivado, "-mode", "batch", "-source", TCL, "-tclargs",
                                  setting["part"], setting["rows"], setting["cols"],
                                  profile["max_slice_k"], profile["max_total_k"], profile["acc_width"],
-                                 setting["constraint_period_ns"]], marker=r"^PASS: M8_SYNTHETIC_OOC", timeout=300)
+                                  setting["constraint_period_ns"], -1, int(args.mac_pipeline),
+                                  int(args.broadcast_operands)],
+            marker=r"^PASS: M8_SYNTHETIC_OOC", timeout=300)
         record["synthesis_reports"] = {p.name: sha256(p) for p in sorted(raw.glob("m8_*.rpt"))}
 
 
@@ -106,6 +132,12 @@ def main():
     parser.add_argument("--simulator", choices=("iverilog", "xsim"), default="iverilog")
     parser.add_argument("--synth", action="store_true")
     parser.add_argument("--synth-only", action="store_true")
+    parser.add_argument("--mac-pipeline", action="store_true",
+                        help="exercise the opt-in centered/product pipeline (commit delay D+2)")
+    parser.add_argument("--broadcast-operands", action="store_true",
+                        help="broadcast the complete outer product without systolic skew (delay 0, or 2 with --mac-pipeline)")
+    parser.add_argument("--projection-stimulus", type=Path,
+                        help="also replay the supplied 16x16 OUT/FFN3 vector stream in steady mode (Icarus only)")
     args = parser.parse_args()
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -115,6 +147,8 @@ def main():
     record = {"status": "FAIL", "argv": sys.argv, "environment": platform.platform(),
               "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "profile": profile, "profile_sha256": sha256(PROFILE), "deployable": False,
+              "mac_pipeline": int(args.mac_pipeline),
+              "broadcast_operands": int(args.broadcast_operands),
               "submodule_ids": [f"M8.S0{i}" for i in range(1, 7)],
               "test_ids": ["T-COMPUTE-01", "T-COMPUTE-02", "T-COMPUTE-03"],
               "requirement_ids": ["M00-IF-014", "M08-NUM-002", "M08-NUM-003", "M08-NUM-005",

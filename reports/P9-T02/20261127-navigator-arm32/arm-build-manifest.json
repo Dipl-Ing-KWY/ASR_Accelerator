@@ -1,0 +1,104 @@
+{
+  "target": "linux-armhf",
+  "deployable": false,
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=nowarn",
+        "D:\\Github_Project\\ASR_Accelerator\\third_party\\patches\\sherpa-onnx-v1.12.40-tts-frontend-preflight.patch"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator\\build\\arm\\tts_arm03\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\gnu\\aarch32\\nt\\gcc-arm-linux-gnueabi\\bin\\arm-linux-gnueabihf-g++.exe",
+        "--version"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\tps\\win64\\cmake-3.24.2\\bin\\cmake.exe",
+        "-S",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\arm\\tts_arm03\\src\\sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2",
+        "-B",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\arm\\tts_arm03\\obj",
+        "-G",
+        "Ninja",
+        "-DCMAKE_MAKE_PROGRAM=D:/vivado/2025.2/Vivado/bin/ninja.exe",
+        "-DCMAKE_C_COMPILER=D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-g++.exe",
+        "-DFETCHCONTENT_SOURCE_DIR_ONNXRUNTIME=D:/Github_Project/ASR_Accelerator/build/arm/tts_arm03/sdk/onnxruntime-linux-arm-1.24.4",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_SHARED_LIBS=ON",
+        "-DSHERPA_ONNX_USE_PRE_INSTALLED_ONNXRUNTIME_IF_AVAILABLE=OFF",
+        "-DSHERPA_ONNX_ENABLE_TTS=ON",
+        "-DSHERPA_ONNX_ENABLE_C_API=ON",
+        "-DSHERPA_ONNX_BUILD_C_API_EXAMPLES=OFF",
+        "-DASR_TTS_BUILD_CONTRACT_TESTS=ON",
+        "-DSHERPA_ONNX_ENABLE_PORTAUDIO=OFF",
+        "-DSHERPA_ONNX_ENABLE_WEBSOCKET=OFF",
+        "-DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=OFF",
+        "-DSHERPA_ONNX_ENABLE_BINARY=OFF",
+        "-DCMAKE_SYSTEM_NAME=Linux",
+        "-DCMAKE_SYSTEM_PROCESSOR=armv7l",
+        "-DCMAKE_SKIP_RPATH=ON",
+        "-DCMAKE_C_FLAGS=-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard",
+        "-DCMAKE_CXX_FLAGS=-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard",
+        "-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG",
+        "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDI_NATIVE_FBANK=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldi_native_fbank-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDI_DECODER=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldi_decoder-src",
+        "-DFETCHCONTENT_SOURCE_DIR_EIGEN=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/eigen-src",
+        "-DFETCHCONTENT_SOURCE_DIR_JSON=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/json-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KISSFFT=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kissfft-src",
+        "-DFETCHCONTENT_SOURCE_DIR_OPENFST=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/openfst-src",
+        "-DFETCHCONTENT_SOURCE_DIR_KALDIFST=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/kaldifst-src",
+        "-DFETCHCONTENT_SOURCE_DIR_SIMPLE-SENTENCEPIECE=D:/Github_Project/ASR_Accelerator/build/host/p1_arm/obj/_deps/simple-sentencepiece-src",
+        "-DFETCHCONTENT_SOURCE_DIR_ESPEAK_NG=D:/Github_Project/ASR_Accelerator/build/host/tts_prebuild/obj/_deps/espeak_ng-src",
+        "-DFETCHCONTENT_SOURCE_DIR_PIPER_PHONEMIZE=D:/Github_Project/ASR_Accelerator/build/host/tts_prebuild/obj/_deps/piper_phonemize-src"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\tps\\win64\\cmake-3.24.2\\bin\\cmake.exe",
+        "--build",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\arm\\tts_arm03\\obj",
+        "--parallel",
+        "6",
+        "--target",
+        "tts_demo",
+        "tts_engine_contract"
+      ],
+      "cwd": "D:\\Github_Project\\ASR_Accelerator",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/build/build_tts.py": "bad458198f3597edf40056ec780bb4ca73c7e208d0c7d8f5d424cc0b7eddb7ee",
+    "scripts/build/build_p1_003_sherpa.py": "7ab9a7bc5111ae33995181284f05b979ceaba28c8b6cf3c19b91dc0f2c93fb53",
+    "configs/toolchains/p1_003_runtime_sources.json": "8ffc825fe8a5bc6f1ebc4b68ed860f8b3a42dcc3472feb0e7df69ea2482f7d2e",
+    "model/metadata/tts/candidate_sources.json": "cb3cfa17cb89f146a44f13cd6d88159cd85638772b3caed2055bfc5b25d338de",
+    "third_party/patches/sherpa-onnx-v1.12.40-tts-frontend-preflight.patch": "5b8b64b38b03a67a9c7de419a2967e0c8a16d65075338ed1cc1e60f7e17bfc59",
+    "scripts/build/tts_demo.cmake": "f892c709c429de155f3fd950f2e22b6fe782d3a9d8767c9c0141fedad55bc029",
+    "tests/ps_only/tts/tts_engine_contract.cc": "a3bad3bafde49293e52fcfad215c487d381fe3cb1420db359b0056ed253c9631",
+    "ps/app/tts/tts_engine.cc": "c4e1ff5a4de06dd5ee8b80f2ae73a21fa72d7b7904be3cb48a5a34704b9bba53",
+    "ps/app/tts/tts_engine.h": "345ea2655cb7b629a4bb18512a91290d26c7081907cea0f85cde6cafcf2a53ea",
+    "ps/app/tts/tts_main.cc": "d9fcfd972ee1701392b36f3fb4622be30322f3aa17a3839c259b3e832e36c8e0",
+    "ps/app/tts/tts_profile.cc": "8358ba3e3f6067b954a7723646da8312219b1a572bab1b84fe7767841e1be584",
+    "ps/app/tts/tts_profile.h": "3d0494bd779c234be67c9a3831b926a7ed2cfe8ceb15d204faad236eb9383adb"
+  },
+  "artifacts": {
+    "libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+    "libsherpa-onnx-c-api.so": "3f1b2a8921c66e5e0865149b7af27a2007e9261dcf8bc46efc784a283ceba1a2",
+    "tts_demo": "350bbd093db08bf06863038c74466cb598b9c046d22c5b67f2420c0fdafab066",
+    "tts_engine_contract": "1721c11820503b31b8387d64b21edbf0a86f88f443026628afa360e1d58f1c96"
+  }
+}

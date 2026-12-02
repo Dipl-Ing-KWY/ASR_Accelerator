@@ -1,0 +1,2 @@
+PASS: ENABLE_PLAYBACK extended init and ACKed R19 32/36 mute cycles
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_es8388_playback_runtime.sv:200: $finish called at 150380000 (1ps)

@@ -4,7 +4,7 @@
 
 导航：[项目入口](../README.md) · [开发计划](AGENT_DEVELOPMENT_PLAN.md) · [子模块实现规格](spec/implementation/00_IMPLEMENTATION_INDEX.md) · [需求追踪](verification/REQUIREMENTS_TRACEABILITY.md)
 
-2026-11-27 文档增量：新增 [P9 中文 TTS 计划](TTS_DEVELOPMENT_PLAN.md)、[M9 模式控制](spec/09B_SPEECH_MODE_CONTROL.md)、[M10 TTS](spec/10_TTS_RUNTIME.md)、[M11 播放](spec/11_AUDIO_PLAYBACK.md)。§8 登记计划源码归属；这些目标文件/目录按后续任务创建，本轮只创建设计文档。
+2026-11-27 P9 中文 TTS 增量见[开发计划](TTS_DEVELOPMENT_PLAN.md)、[M9 模式控制](spec/09B_SPEECH_MODE_CONTROL.md)、[M10 TTS](spec/10_TTS_RUNTIME.md)和[M11 播放](spec/11_AUDIO_PLAYBACK.md)。§8 登记源码归属，已建立的运行入口和验收见[PS 复跑指南](verification/TTS_PS_RUNTIME.md)。
 
 2026-11-29 文档增量：[加速核心吞吐优化执行计划 v2.0](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 为当前 INT8 任务入口（U0～U8），先解决 PS 调度、数据供给及利用率。源码沿用 M3/M4/M5/M6/M7/M8 归属，历史 [微架构与 RTL 评估依据](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md) 保留固定提交证据。
 
@@ -238,6 +238,8 @@ Navigator 16×16 双投影候选由 [M3 生成入口](../scripts/model_preparati
 
 JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/compute/`，板测约束在 `pl/constraints/`，构建与采集入口分别在 `scripts/build/`、`scripts/verification/`。[JTAG 复跑与适用范围](verification/PL_BOARD_SMOKE.md)
 
+16×32 W4A8 频率自检位于 `pl/tb/compute/m8_w4_clock_board_smoke*.sv`，构建入口为 `scripts/build/build_m8_w4_clock_board_smoke.tcl`，JTAG 探测使用 `m8_w4_clock` 变体。[频率验证记录](../reports/P4-001/20261128-m8-clock-validation/summary.md)
+
 | 子模块 | 折叠参考方案的源码目标 | 文件责任 |
 |---|---|---|
 | M8.S01 | `pl/rtl/compute/compute_context.sv` | 分片上下文与参数快照 |
@@ -249,7 +251,7 @@ JTAG 板上自检电路与 VIO 顶层分别位于 `pl/tb/audio/` 和 `pl/tb/comp
 
 ### 3.9 M9 — PS 应用服务与外部接口（规划）
 
-2026-11-27 调整为[串口原型优先](spec/09A_PS_SERIAL_PROTOTYPE.md)：阶段 A 的 PC 工具规划在 `scripts/host/serial_app.py`；阶段 B 板端包装与串口适配规划在 `ps/app/serial/`；独立测试为 `tests/ps_only/serial_app/`、`tests/end_to_end/serial_app/`。P8-S01～S04 归属见串口规格 §7，尚未创建源码或空目录。M4/音频/M5 仍由原 owner 维护。
+串口 PC 工具入口为 `scripts/host/serial_app.py`，工作台、Linux 手动终端和 Profile 窗口位于 `scripts/host/serial_gui.py`、`console_panel.py`、`profile_window.py`。阶段 B 板端包装与串口适配位于 `ps/app/serial/`。独立测试位于 `tests/ps_only/serial_app/`、`tests/end_to_end/serial_app/`。P8-S01～S04 归属及实机边界见[串口规格](spec/09A_PS_SERIAL_PROTOTYPE.md)。
 
 以下 8 个 M9.S 单元属于后续网口工作包，不是串口原型必须实现的模块清单。
 
@@ -276,6 +278,7 @@ M9.S01 配置/启动，S02 会话，S03 RuntimeBridge，S04 结果分发/codec�
 | `ps/driver/dts/` | M5 与板级集成 | Linux 硬件描述，与 BD 地址/中断/IP 身份匹配 |
 | `pl/rtl/integration/navigator_audio_mic_*.{sv,v}`、`pl/constraints/navigator_audio_mic.xdc` | M1/M5 板级集成 | ES8388 到 Audio SG 的有限录音验证配置 |
 | `ps/driver/asr_mic_live_probe.c`、`ps/app/audio/mic_live_cpu_only.cc` | M5 与 M2/M4 板级集成 | 一次性 SG 采集和 `CPU_ONLY` 流式验证，板测入口在 `tests/dma/board/` |
+| `ps/driver/asr_audio_tx.c`、`ps/include/asr_audio_tx_uapi.h`、`pl/rtl/audio/navigator_audio_tx.sv`、`pl/rtl/audio/i2s_tx_serializer.sv` | M5 与 M11 板级集成 | 领航者固定 WAV 的 MM2S 与 I²S 播放。接口、配套构建与板测证据按 [P9-T03](spec/implementation/M11_P9_T03_NAVIGATOR_TX.md) 管理。 |
 | `configs/` | 对应配置责任方；集成任务协调组合 | 板级身份/工具链/运行/验证输入，不复制接口常量 |
 | `configs/model_preparation/fixed_source.json` | M3.S01 | 固定原模型发行资产、来源身份和文件 SHA-256 |
 | `configs/verification/p1_pc_baseline.json` | P1 主机验证 | 原模型的 PC 波形/尾处理与 FLEURS 小样本清单 |

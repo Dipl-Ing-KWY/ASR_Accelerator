@@ -1,0 +1,20 @@
+
+
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\control\register_file.sv:30: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+D:\Github_Project\ASR_Accelerator\pl\rtl\dataflow\operand_reader.sv:42: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+
+PASS physical base and alias rejection, fixture and GPIO reset readback
+PASS joint real out and ffn3, sequential work and physical byte counts
+PASS joint abort, actual drain, coordinated reset and first work
+PASS joint abort commit suppresses new beat on RAM response edge
+PASS joint malformed packet and invalid schedule selection
+PASS Navigator projection core
+D:\Github_Project\ASR_Accelerator\pl\tb\integration\tb_navigator_projection_core.sv:217: $finish called at 177710000 (1ps)

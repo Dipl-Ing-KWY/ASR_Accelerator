@@ -1,0 +1,16 @@
+{
+  "tts-1": {
+    "frame_count": 96000,
+    "peak_s16": 4491,
+    "sha256": "db398421369a30b2da6c3f656146a7e89468fd74d980ce6d44a1de41194f7e55"
+  },
+  "tts-2": {
+    "frame_count": 89088,
+    "peak_s16": 4318,
+    "sha256": "1813ea0c7026fb7c025e8fbf3813f83b6f0a8d881d90196efc74dd4b4ca1cb80"
+  },
+  "min_observed_mem_available_kib": 783656,
+  "min_observed_cma_free_kib": 604,
+  "peak_asr_hwm_kib": 75836,
+  "peak_lab_hwm_kib": 77196
+}

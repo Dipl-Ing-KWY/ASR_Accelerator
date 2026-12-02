@@ -1,0 +1,3 @@
+PASS waveform latest-only, control priority, rate limit and terminal priority
+P9_TELEMETRY_QUEUE_PASS
+

@@ -1,0 +1,86 @@
+
+*** Running vivado
+    with args -log m8_w4_clock_board_smoke_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source m8_w4_clock_board_smoke_top.tcl -notrace
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Nov 28 21:04:52 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp server ready on port 9999
+source m8_w4_clock_board_smoke_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 539.797 ; gain = 219.551
+Command: link_design -top m8_w4_clock_board_smoke_top -part xc7z020clg400-2
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint 'd:/Github_Project/ASR_Accelerator/build/pl/20261128-m8-clock-validation/board_100/project/m8_w4_clock_board_smoke.gen/sources_1/ip/m8_w4_clock_smoke_vio/m8_w4_clock_smoke_vio.dcp' for cell 'vio'
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.649 . Memory (MB): peak = 908.945 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 9326 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Chipscope 16-324] Core: vio UUID: 1be27d51-1a4c-50dc-974f-3e22d2c609b9 
+Parsing XDC File [d:/Github_Project/ASR_Accelerator/build/pl/20261128-m8-clock-validation/board_100/project/m8_w4_clock_board_smoke.gen/sources_1/ip/m8_w4_clock_smoke_vio/m8_w4_clock_smoke_vio.xdc] for cell 'vio'
+Finished Parsing XDC File [d:/Github_Project/ASR_Accelerator/build/pl/20261128-m8-clock-validation/board_100/project/m8_w4_clock_board_smoke.gen/sources_1/ip/m8_w4_clock_smoke_vio/m8_w4_clock_smoke_vio.xdc] for cell 'vio'
+Parsing XDC File [D:/Github_Project/ASR_Accelerator/pl/constraints/m8_board_smoke.xdc]
+Finished Parsing XDC File [D:/Github_Project/ASR_Accelerator/pl/constraints/m8_board_smoke.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.015 . Memory (MB): peak = 1062.453 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+10 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1062.453 ; gain = 501.672
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.861 . Memory (MB): peak = 1062.453 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-2] Deriving generated clocks
+Ending Cache Timing Information Task | Checksum: 11876ac29
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1656.590 ; gain = 594.137
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+
+Phase 1.1.1 Generate And Synthesize Debug Cores
+INFO: [Chipscope 16-329] Generating Script for core instance : dbg_hub 
+ERROR: [Chipscope 16-302] Could not generate core for dbg_hub. Aborting IP Generation operaion. The current Vivado temporary directory path, 'D:/Github_Project/ASR_Accelerator/build/pl/20261128-m8-clock-validation/board_100/project/m8_w4_clock_board_smoke.runs/impl_1/.Xil/Vivado-7904-wujie14', is 150 characters. Errors on the host OS will occur when trying to insert logic for debug core 'dbg_hub' when temporary directory paths exceed 146 characters. Please move this Vivado project or the Vivado working directory to a shorter path; alternately consider using the OS subst command to map part of the path to a drive letter.
+  
+	
+Phase 1.1.1 Generate And Synthesize Debug Cores | Checksum: 11876ac29
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 2118.176 ; gain = 0.000
+Phase 1.1 Core Generation And Design Setup | Checksum: 11876ac29
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.047 . Memory (MB): peak = 2118.176 ; gain = 0.000
+Phase 1 Initialization | Checksum: 11876ac29
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 2118.176 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+17 Infos, 0 Warnings, 0 Critical Warnings and 2 Errors encountered.
+opt_design failed
+opt_design: Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2118.176 ; gain = 1055.723
+ERROR: [Chipscope 16-338] Implementing debug Cores failed due to earlier errors
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 28 21:05:43 2026...

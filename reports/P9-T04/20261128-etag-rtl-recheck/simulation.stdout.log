@@ -1,0 +1,2 @@
+PASS: navigator_audio_tx prefill/TLAST/serial/CDC-count/mute-gated-drain
+D:\Github_Project\ASR_Accelerator\pl\tb\audio\tb_navigator_audio_tx.sv:278: $finish called at 6910000 (1ps)

@@ -2,7 +2,9 @@
 // One fixed P1-006 work, including the real M8 and 64-bit S2MM output.
 module m7_projection_work #(
     parameter integer MAX_TOTAL_K = 4096,
-    parameter bit OVERLAP_LOAD = 1'b0
+    parameter bit OVERLAP_LOAD = 1'b0,
+    parameter bit MAC_PIPELINE = 1'b0,
+    parameter bit BROADCAST_OPERANDS = 1'b0
 ) (
     input wire logic clk_compute, rst_compute, cancel, abort_commit_active,
     input wire logic work_valid, output logic work_ready,
@@ -106,7 +108,8 @@ module m7_projection_work #(
 
     compute_engine_top #(.M_ROWS(TILE_M), .N_COLS(TILE_N), .MAX_SLICE_K(TILE_K),
                          .MAX_TOTAL_K(MAX_TOTAL_K), .DSP_MAPPING("yes"),
-                         .DSP_ROWS((TILE_M == 16) ? 12 : -1)) compute (
+                         .DSP_ROWS((TILE_M == 16) ? 12 : -1), .MAC_PIPELINE(MAC_PIPELINE),
+                         .BROADCAST_OPERANDS(BROADCAST_OPERANDS)) compute (
         .cancel(cancel_all), .fault(m8_fault), .quiescent(m8_quiet),
         .tile_req_valid(tile_req_valid && (!tile_req_last_k || store_start_ready)),
         .tile_req_ready(m8_tile_ready), .slice_rsp_valid(m8_rsp_valid), .slice_rsp_ready(m8_rsp_ready),

@@ -14,8 +14,8 @@
 2. 阅读[总体设计](docs/OVERALL_DESIGN.md)、[公共接口](docs/spec/00_INTERFACE_CONTRACT.md)及对应的[子模块实现规格](docs/spec/implementation/00_IMPLEMENTATION_INDEX.md)。
 3. 按[开发计划](docs/AGENT_DEVELOPMENT_PLAN.md)的任务依赖工作，以[测试计划](docs/verification/TEST_PLAN.md)和[需求追踪](docs/verification/REQUIREMENTS_TRACEABILITY.md)交接。
 4. 开发约定见 [AGENTS.md](AGENTS.md)；未决模型、参数和板级证据见 [ADR / TBD](docs/decisions/ARCHITECTURE_DECISIONS.md)。
-5. PS 上层应用当前优先读取 [M9 串口上位机原型](docs/spec/09A_PS_SERIAL_PROTOTYPE.md)：先复用现有串口接收转录并在 PC 总结，再加入串口独占后的简单控制；P8-S01～S04 / T-SER-01～06 为当前任务与验收。[原网口方案](docs/spec/09_PS_APPLICATION_SERVICE.md)及 P8-001～008 保留为后续扩展，不要求先做 HTTP/WS、SQLite 或可靠补传。当前仅完成规格，应用实现与板测待执行。
-6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。当前为设计交付，TTS 实现、模型选型、播放与切换板测均未执行；先做来源/PC 基线与可并行的播放合同，不把待测参数当成部署值。
+5. PS 上层应用优先推进串口原型。PC 串口工作台可在 Linux 串口调试和 ASR 控制（PTY）之间切换，并导入性能 Profile。实机 ASR 控制按 P8-S04 验证串口独占后启用。[串口操作指南](docs/verification/SERIAL_PROTOTYPE.md) · [M9 串口规格](docs/spec/09A_PS_SERIAL_PROTOTYPE.md) · [网口扩展规格](docs/spec/09_PS_APPLICATION_SERVICE.md)
+6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。独立 PS 中文合成、模型准备和 ARM32 测量见 [TTS 复跑指南](docs/verification/TTS_PS_RUNTIME.md)。实板播放与半双工闭环继续按 P9 验收。
 
 7. 当前加速器优化从 [INT8 供数、调度与利用率优化执行计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) v2.0 领取 U0～U8。保持 16×16、100 MHz、原 INT8 数值合同，继承已板测 T3/T5；先做 U0a 计数/CPU 参考冻结、并行 U1 M5 轻量化与 U2 权重池/buffer 复用，再推进 U3 固定组自主执行、U4 A/B 复用、U5 连续 K、U6 结果流水；U7 物理带宽扩展依测量决定，U8 以同精度完整 ASR CPU 净加速验收。实现锚点为吞吐分支 `53c32086`，领取时核对后代。此前 INT4 I0～I7 已撤销，不领取精度切换、扩大阵列或 M8 提频任务。新增实现与板测待执行。
 

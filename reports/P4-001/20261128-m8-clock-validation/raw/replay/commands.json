@@ -1,0 +1,55 @@
+{
+  "inputs": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "3AE63F93FACE995E879EBCF67665B06D715C31E3FED1B7B4D83F2773DB421B0A",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\tb\\compute\\tb_projection_replay.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EF3164C14E92BF53419DB7C825691864FAA6238F0C2611A40B7C1EB06F056DF6",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\compute_engine_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\systolic_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "C1F39D3FA02FBDB53803D08E42C81A790A471C950E162363D5B978729A5EF3A5",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "45DE839CFE8A10598634D1749EAE0AB10A8A84328C4399A8F241DA68B606759D",
+      "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\tests\\20261128-m8-clock-validation-guard\\one_work.txt"
+    }
+  ],
+  "sim": [
+    "vvp",
+    "build/tests/20261128-m8-clock-validation-guard/replay.vvp",
+    "+STIM=build/tests/20261128-m8-clock-validation-guard/one_work.txt"
+  ],
+  "compile": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_projection_replay",
+    "-Ptb_projection_replay.M_ROWS=16",
+    "-Ptb_projection_replay.N_COLS=32",
+    "-Ptb_projection_replay.MAX_SLICE_K=64",
+    "-Ptb_projection_replay.MAX_TOTAL_K=4096",
+    "-Ptb_projection_replay.ACC_WIDTH=32",
+    "-Ptb_projection_replay.WEIGHT_MODE=2",
+    "-Ptb_projection_replay.DSP_ROWS=12",
+    "-Ptb_projection_replay.MAC_PIPELINE=1",
+    "-Ptb_projection_replay.BROADCAST_OPERANDS=1",
+    "-o",
+    "build/tests/20261128-m8-clock-validation-guard/replay.vvp",
+    "pl/tb/compute/tb_projection_replay.sv",
+    "pl/rtl/compute/compute_engine_top.sv",
+    "pl/rtl/compute/systolic_array.sv",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv"
+  ]
+}

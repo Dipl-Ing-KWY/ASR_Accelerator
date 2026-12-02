@@ -1,0 +1,10 @@
+PASS work tag=1 m0=0 n0=0 za=114 slices=38
+CYCLE_METRIC work=0 cycles=7366 mode=                  stressed
+PASS work tag=2 m0=16 n0=160 za=114 slices=38
+CYCLE_METRIC work=1 cycles=7367 mode=                  stressed
+PASS work tag=3 m0=0 n0=0 za=1 slices=10
+CYCLE_METRIC work=2 cycles=3447 mode=                  stressed
+PASS work tag=4 m0=16 n0=160 za=1 slices=10
+CYCLE_METRIC work=3 cycles=3447 mode=                  stressed
+PASS projection replay works=4 MAC_PIPELINE=1 BROADCAST_OPERANDS=1 delay=2
+pl/tb/compute/tb_projection_replay.sv:239: $finish called at 216340000 (1ps)

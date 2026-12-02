@@ -1,0 +1,2 @@
+PASS exhaustive m8_w4_pair_product checks=130816
+build/tests/20261128-m8-clock-validation/tb_m8_w4_pair_exhaustive.sv:14: $finish called at 130816000 (1ps)

@@ -1,0 +1,45 @@
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-1", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "ok": true, "speaker_level": 40, "type": "reply", "v": 2, "voice_state": "IDLE", "host_elapsed_sec": 41.953}
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-2", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "asr", "ok": true, "speaker_level": 40, "type": "reply", "v": 2, "voice_state": "LISTENING", "host_elapsed_sec": 42.015}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "asr", "speaker_level": 40, "state": "LISTENING", "type": "voice_state", "v": 2, "voice_state": "LISTENING", "host_elapsed_sec": 42.031}
+PLAY_FIXED_ASR_STIMULUS
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "asr", "speaker_level": 40, "state": "RECORDING", "type": "voice_state", "v": 2, "voice_state": "RECORDING", "host_elapsed_sec": 43.75}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "asr", "speaker_level": 40, "state": "TRANSCRIBING", "type": "voice_state", "v": 2, "voice_state": "TRANSCRIBING", "host_elapsed_sec": 50.656}
+{"epoch": "1", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "text": "\u4ecb\u8d77", "type": "asr_final", "v": 2, "host_elapsed_sec": 55.015}
+ASR_FINAL_PASS
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-3", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "ok": true, "speaker_level": 40, "type": "reply", "v": 2, "voice_state": "TRANSCRIBING", "host_elapsed_sec": 55.062}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "LISTENING", "type": "voice_state", "v": 2, "voice_state": "LISTENING", "host_elapsed_sec": 55.531}
+PLAY_FIXED_ASR_STIMULUS
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "RECORDING", "type": "voice_state", "v": 2, "voice_state": "RECORDING", "host_elapsed_sec": 56.781}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "TRANSCRIBING", "type": "voice_state", "v": 2, "voice_state": "TRANSCRIBING", "host_elapsed_sec": 63.937}
+{"epoch": "2", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "text": "\u4e0a\u662f\u5927\u5bb6\u505a\u6709\u671f", "type": "asr_final", "v": 2, "host_elapsed_sec": 68.047}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "SYNTHESIZING", "type": "voice_state", "v": 2, "voice_state": "SYNTHESIZING", "host_elapsed_sec": 68.062}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "PLAYING", "type": "voice_state", "v": 2, "voice_state": "PLAYING", "host_elapsed_sec": 72.64}
+{"confirmed_output_frames": "64512", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "outcome": "COMPLETED", "partial_played": false, "request_id": "echo-2", "resources_safe": true, "type": "tts_end", "v": 2, "host_elapsed_sec": 74.453}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "LISTENING", "type": "voice_state", "v": 2, "voice_state": "LISTENING", "host_elapsed_sec": 74.468}
+REPEAT_DRAIN_AND_RX_RESUME_PASS 1
+PLAY_FIXED_ASR_STIMULUS
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "RECORDING", "type": "voice_state", "v": 2, "voice_state": "RECORDING", "host_elapsed_sec": 76.187}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "TRANSCRIBING", "type": "voice_state", "v": 2, "voice_state": "TRANSCRIBING", "host_elapsed_sec": 83.14}
+{"epoch": "3", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "text": "\u4ecb\u90a3\u4e48\u6211\u8bf4\u662f\u8be5\u8bf4\u8fd9\u4e00\u6bb5\u5174", "type": "asr_final", "v": 2, "host_elapsed_sec": 87.406}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "SYNTHESIZING", "type": "voice_state", "v": 2, "voice_state": "SYNTHESIZING", "host_elapsed_sec": 87.422}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "PLAYING", "type": "voice_state", "v": 2, "voice_state": "PLAYING", "host_elapsed_sec": 95.156}
+{"confirmed_output_frames": "109824", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "outcome": "COMPLETED", "partial_played": false, "request_id": "echo-3", "resources_safe": true, "type": "tts_end", "v": 2, "host_elapsed_sec": 97.922}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "repeat", "speaker_level": 40, "state": "LISTENING", "type": "voice_state", "v": 2, "voice_state": "LISTENING", "host_elapsed_sec": 97.937}
+REPEAT_DRAIN_AND_RX_RESUME_PASS 2
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-4", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "ok": true, "speaker_level": 40, "type": "reply", "v": 2, "voice_state": "TRANSCRIBING", "host_elapsed_sec": 98.203}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 40, "state": "TRANSCRIBING", "type": "voice_state", "v": 2, "voice_state": "TRANSCRIBING", "host_elapsed_sec": 98.218}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 40, "state": "IDLE", "type": "voice_state", "v": 2, "voice_state": "IDLE", "host_elapsed_sec": 98.406}
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-5", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "ok": true, "speaker_level": 0, "type": "reply", "v": 2, "voice_state": "IDLE", "host_elapsed_sec": 98.437}
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-6", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "ok": true, "request_id": "tts-1", "type": "reply", "v": 2, "host_elapsed_sec": 98.5}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 0, "state": "SYNTHESIZING", "type": "voice_state", "v": 2, "voice_state": "SYNTHESIZING", "host_elapsed_sec": 98.515}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 0, "state": "PLAYING", "type": "voice_state", "v": 2, "voice_state": "PLAYING", "host_elapsed_sec": 100.14}
+{"confirmed_output_frames": "23040", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "outcome": "COMPLETED", "partial_played": false, "request_id": "tts-1", "resources_safe": true, "type": "tts_end", "v": 2, "host_elapsed_sec": 101.093}
+TTS_DIGITAL_LEVEL_PASS 0
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 0, "state": "IDLE", "type": "voice_state", "v": 2, "voice_state": "IDLE", "host_elapsed_sec": 101.109}
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-7", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "ok": true, "speaker_level": 100, "type": "reply", "v": 2, "voice_state": "IDLE", "host_elapsed_sec": 101.156}
+{"accepted": true, "id": "gee9baef98f944c51948d82e59a40daf0-8", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "ok": true, "request_id": "tts-2", "type": "reply", "v": 2, "host_elapsed_sec": 101.218}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 100, "state": "SYNTHESIZING", "type": "voice_state", "v": 2, "voice_state": "SYNTHESIZING", "host_elapsed_sec": 101.234}
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 100, "state": "PLAYING", "type": "voice_state", "v": 2, "voice_state": "PLAYING", "host_elapsed_sec": 102.812}
+{"confirmed_output_frames": "22272", "instance": "run-e7c217b6984c21e52ed64341a0fe050e", "outcome": "COMPLETED", "partial_played": false, "request_id": "tts-2", "resources_safe": true, "type": "tts_end", "v": 2, "host_elapsed_sec": 103.734}
+TTS_DIGITAL_LEVEL_PASS 100
+{"instance": "run-e7c217b6984c21e52ed64341a0fe050e", "mic_sensitivity": 50, "mode": "tts", "speaker_level": 100, "state": "IDLE", "type": "voice_state", "v": 2, "voice_state": "IDLE", "host_elapsed_sec": 103.75}

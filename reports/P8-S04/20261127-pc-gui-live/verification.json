@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "board": {
+    "source_final": "我做了介绍那么我想说的是大家如果对我的研究感兴趣对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍看那么我想说的是呢大家如果对我的研究感兴趣呢",
+    "window_samples": 305835,
+    "hp1_irq_delta": 224,
+    "m4_partials": 30,
+    "live_nonempty": 14,
+    "text_changes": 11,
+    "pcm_sha256": "720d4fee5c9dc47f122f69eb07d0159db85573291df0675a497e7034c43b792f"
+  },
+  "gui": {
+    "status": "PASS",
+    "mode": "physical_gui",
+    "port": "COM3",
+    "baud": 115200,
+    "profile": "navigator_mic_finite",
+    "selected_window_samples": 305835,
+    "instance": "run-bfa9ad1b002b46b172744c5787e55efb",
+    "session": "s1",
+    "live_partial": "我做了介",
+    "stop_pending_samples": 66896,
+    "final_text": "我做了介绍那么我想说的是大家如果对我的研究感兴趣对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍看那么我想说的是呢大家如果对我的研究感兴趣呢",
+    "final_identity": [
+      "run-bfa9ad1b002b46b172744c5787e55efb",
+      "s1"
+    ],
+    "final_wire_count": 1,
+    "completed_wire_count": 1,
+    "saved_path": "D:\\Github_Project\\ASR_Accelerator\\reports\\P8-S04\\20261127-pc-gui-live\\raw\\gui\\final.txt",
+    "summary": "Summary stub (79 characters): 我做了介绍那么我想说的是大家如果对我的研究感兴趣对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍看那么我想说的是呢大家如果对我的研究感兴趣呢",
+    "reconnect_instance": "run-bfa9ad1b002b46b172744c5787e55efb",
+    "reconnect_state": "READY",
+    "reconnect_active_session": null,
+    "elapsed_s": 58.39
+  },
+  "extra_board_sessions": 0
+}

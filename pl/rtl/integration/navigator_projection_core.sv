@@ -1,6 +1,9 @@
 `default_nettype none
 // Offline projection core. The board/BD shell and coordinated reset live outside it.
-module navigator_projection_core (
+module navigator_projection_core #(
+    parameter bit MAC_PIPELINE = 1'b0,
+    parameter bit BROADCAST_OPERANDS = 1'b0
+) (
     input wire logic clk_compute, rst_compute,
     input wire logic [31:0] s_axi_awaddr,
     input wire logic [2:0] s_axi_awprot,
@@ -75,7 +78,7 @@ module navigator_projection_core (
     accelerator_control_top #(.REQUIRE_M7_READY_FOR_START(1'b1)) control (
         .m7_in_keep(s_axis_tkeep), .m7_out_keep(m_axis_tkeep), .*
     );
-    m7_projection_work projection (
+    m7_projection_work #(.MAC_PIPELINE(MAC_PIPELINE), .BROADCAST_OPERANDS(BROADCAST_OPERANDS)) projection (
         .cancel(cancel_req), .work_valid(work_req_valid), .work_ready(work_req_ready),
         .work_tag(work_req_tag), .work_m0(m0), .work_n0(n0), .work_m_valid(mv), .work_n_valid(nv),
         .work_k_total(total_k), .work_rsp_bytes(out_bytes), .fault(m7_fault_valid),

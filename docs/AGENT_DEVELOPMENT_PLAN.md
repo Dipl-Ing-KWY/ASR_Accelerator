@@ -9,7 +9,7 @@
 
 导航：[总体设计](OVERALL_DESIGN.md) · [公共接口](spec/00_INTERFACE_CONTRACT.md) · [测试计划](verification/TEST_PLAN.md) · [性能基准](verification/PERFORMANCE_BENCHMARK.md) · [架构决策与 TBD](decisions/ARCHITECTURE_DECISIONS.md)
 
-2026-11-27 增量：[中文 TTS 开发计划](TTS_DEVELOPMENT_PLAN.md) 为 P9 的任务权威入口；M9 模式扩展、M10 合成和 M11 播放按固定 ASR、互斥推理、有限窗口和 M5 DMA 所有权实施。当前只交付 Spec / 计划，P9 实现与板测均未开始，既有 ASR 任务与 Gate 状态保持各自证据。
+2026-11-27 增量：[中文 TTS 开发计划](TTS_DEVELOPMENT_PLAN.md) 为 P9 的任务权威入口；M9 模式扩展、M10 合成和 M11 播放按固定 ASR、互斥推理、有限窗口和 M5 DMA 所有权实施。P9 任务状态按 §25 与对应实测证据核对。
 
 2026-11-29 最新增量：[INT8 供数、调度与利用率优化计划 v2.0](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 是当前 P4/P7 唯一加速器优化执行入口。固定 16×16、100 MHz 与原 INT8 数值语义，继承 T3/T5；先完成 U0a、并行 U1/U2，再冻结 U3 固定组合同，推进 U4～U6，U7 仅按测量决定，U8 用同精度完整 ASR CPU 净加速验收。取消 INT4 I0～I7，不再排入开发；见 §26/27。
 
@@ -683,16 +683,16 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 
 | Task | 交付与依赖 | 状态 |
 |---|---|---|
-| P9-T01 | 候选来源/hash、中文前端、PC 文本到 WAV；先领取 | NOT_STARTED |
-| P9-T02 | T01 后 ARM32 兼容性、1/2线程、选型、常驻/切换内存预算 | NOT_STARTED |
-| P9-T03 | 播放物理/格式/时钟/DMA/停止合同；可与 T01 并行 | NOT_STARTED |
-| P9-T04 | T03 后独立固定 WAV 播放、M5 TX、FIFO/I²S、板级排空 | NOT_STARTED |
-| P9-T05 | 有限 ASR 收尾、互斥许可、常驻生命周期、取消与新 epoch；host 可先行 | NOT_STARTED |
-| P9-T06 | 复用 P8 串口基础，显式 v2 的 speak/cancel/status 与 PC UI | NOT_STARTED |
-| P9-T07 | 匹配构建的真实 ASR→TTS→ASR、负例、内存/长期稳定与 Gate | NOT_STARTED |
+| P9-T01 | 候选来源/hash、中文前端、PC 文本到 WAV | Windows API 和 CLI 已验，人工听感待验 |
+| P9-T02 | T01 后 ARM32 兼容性、1/2线程、选型、常驻/切换内存预算 | 实板合成与对照已验，生产选型和驻留预算待冻结 |
+| P9-T03 | 播放物理/格式/时钟/DMA/停止合同；可与 T01 并行 | V3.9 播放合同已冻结 |
+| P9-T04 | T03 后独立固定 WAV 播放、M5 TX、FIFO/I²S、板级排空 | 固定 WAV 实板资格通过，完整部署门见 P9 计划 |
+| P9-T05 | 有限 ASR 收尾、互斥许可、常驻生命周期、取消与新 epoch | 双驻留主机/ARM 仿真控制已验，真实 owner 与期限监督待集成 |
+| P9-T06 | 复用 P8 串口基础，显式 v2 的 speak/cancel/status 与 PC UI | 统一工作台与连续两轮复读已在实体 UART 验证，取消和部署验收待执行。[验证](../reports/P9-T06/20261128-voice-workbench/summary.md) |
+| P9-T07 | 匹配构建的真实 ASR→TTS→ASR、负例、内存/长期稳定与 Gate | 初始实板闭环通过，完整 Gate 待验。见 [P9-T07 实测](../reports/P9-T07/20261128-initial/summary.md)。 |
 | P9-T08 | 功能闭环后可选句间预生成/固定提示缓存/测得瓶颈优化 | NOT_STARTED / OPTIONAL |
 
-规格：[M9 模式](spec/09B_SPEECH_MODE_CONTROL.md)、[M10](spec/10_TTS_RUNTIME.md)、[M11](spec/11_AUDIO_PLAYBACK.md)。T-TTS-01～06、T-PLAY-01～06、T-SWITCH-01～08 由对应规格定义执行合同，测试追踪和 TBD-TTS-01～06 已登记。这里只完成文档；模型、软件、RTL、UART、板级与性能状态均不得自动改 PASS。继续按 §14～15 的角色、单文件 owner、单板 owner 与证据快照执行。
+规格：[M9 模式](spec/09B_SPEECH_MODE_CONTROL.md)、[M10](spec/10_TTS_RUNTIME.md)、[M11](spec/11_AUDIO_PLAYBACK.md)。T-TTS-01～06、T-PLAY-01～06、T-SWITCH-01～08 由对应规格定义执行合同，测试追踪和 TBD-TTS-01～06 已登记。按 P9 计划核对已执行证据；模型、软件、RTL、UART、板级与性能状态均不得自动改 PASS。继续按 §14～15 的角色、单文件 owner、单板 owner 与证据快照执行。
 
 ## 26. INT8 加速器供数、调度与利用率优化（2026-11-29）
 

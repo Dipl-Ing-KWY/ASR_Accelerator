@@ -1,0 +1,47 @@
+[
+  {
+    "Path": "inputs.json",
+    "Algorithm": "SHA256",
+    "Hash": "F5A6F080139ABB64E10C449CD585B35E61D916E825F1990EE851071A108AB70A"
+  },
+  {
+    "Path": "rtl/compute_engine_top.sv",
+    "Algorithm": "SHA256",
+    "Hash": "EE5AB5385BC53673D062BE97BE6E9706F0175B8115FE2BB2AD4C75C33F77C105"
+  },
+  {
+    "Path": "rtl/m8_w4_broadcast_array.sv",
+    "Algorithm": "SHA256",
+    "Hash": "59507C97E758FABF2E16A014A8FD0F54BF844EC10A41EE4A68BF67234ADE1E31"
+  },
+  {
+    "Path": "rtl/systolic_array.sv",
+    "Algorithm": "SHA256",
+    "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE"
+  },
+  {
+    "Path": "rtl/tb_m8_w4_clock_pipeline.sv",
+    "Algorithm": "SHA256",
+    "Hash": "1CD57A79B7146C2B4C63A81DEFB01070849B7C29446AA5107BB7C3CC267A1A4A"
+  },
+  {
+    "Path": "rtl/tb_m8_w4_count185r2_overaccept_guard.sv",
+    "Algorithm": "SHA256",
+    "Hash": "7DB1E7A3ABFCD97A225E9D1D054F3D90BCFAAF1907A10831713BBC4D170606CB"
+  },
+  {
+    "Path": "rtl/tb_m8_w4_tile190_prefetch.sv",
+    "Algorithm": "SHA256",
+    "Hash": "7DC4A075DE2644C5B5733AAA202B7A7F2D4910D34632D2452481AB6B3176520A"
+  },
+  {
+    "Path": "M8_W4A8_BROADCAST_CANDIDATE.md",
+    "Algorithm": "SHA256",
+    "Hash": "B81D19ACF9E1AB7E1AFA70C535E0569D90261AE68734FAEDC0F6B0C259A9F305"
+  },
+  {
+    "Path": "M8_SYSTOLIC_PROTOTYPE.md",
+    "Algorithm": "SHA256",
+    "Hash": "E1340D4407CC5F571A86397B0E695E6B798C22DD7C530071A050E9E564D77BBB"
+  }
+]

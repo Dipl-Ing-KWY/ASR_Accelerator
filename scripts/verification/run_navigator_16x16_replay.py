@@ -153,6 +153,8 @@ def main() -> int:
     parser.add_argument("--model", type=Path, default=SOURCE_MODEL)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--software-only", action="store_true", help="stop after independent tensor/packet/golden checks and emit RTL fixtures")
+    parser.add_argument("--broadcast-operands", action="store_true")
+    parser.add_argument("--mac-pipeline", action="store_true")
     args = parser.parse_args()
     out = args.output_dir.resolve()
     if out.exists() and any(out.iterdir()):
@@ -253,7 +255,9 @@ def main() -> int:
     sources = [const_pkg, m6_pkg, ROOT / "pl/tb/integration/tb_navigator_16x16_replay.sv", *rtl_paths]
     iverilog = "iverilog"
     exe = out / "navigator_16x16_replay.vvp"
-    compile_cmd = [iverilog, "-g2012", "-s", "tb_navigator_16x16_replay", "-o", str(exe), *map(str, sources)]
+    top = "tb_navigator_16x16_replay"
+    compile_cmd = [iverilog, "-g2012", "-s", top, f"-P{top}.BROADCAST_OPERANDS={int(args.broadcast_operands)}",
+                   f"-P{top}.MAC_PIPELINE={int(args.mac_pipeline)}", "-o", str(exe), *map(str, sources)]
     comp = subprocess.run(compile_cmd, cwd=ROOT, text=True, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, check=False)
     (out / "compile.log").write_text(comp.stdout, encoding="utf-8")
@@ -269,6 +273,7 @@ def main() -> int:
     require(sim.returncode == 0 and "PASS Navigator 16x16 replay" in sim.stdout,
             "Icarus simulation failed; see simulation.log")
     result["rtl"] = {"status": "PASS", "selected_works": sim_fixtures,
+                      "broadcast_operands": args.broadcast_operands, "mac_pipeline": args.mac_pipeline,
                       "compile_command": compile_cmd, "compile_exit_code": comp.returncode,
                       "simulation_command": sim_cmd, "simulation_exit_code": sim.returncode,
                       "checks": ["OUT_0 and FFN3_0 selected by M6", "16x16 1024-byte output", "three-cycle AXIS backpressure",

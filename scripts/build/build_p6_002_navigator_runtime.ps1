@@ -11,6 +11,7 @@ $remote='ubuntu@127.0.0.1'
 $inputs=@(
     'ps/app/runtime/sherpa_file_main.cc',
     'ps/app/runtime/sherpa_adapter.cc',
+    'ps/app/runtime/sherpa_adapter.h',
     'ps/app/audio/mic_live_cpu_only.cc',
     'ps/pl_hal/linux_projection_backend.cc',
     'ps/pl_hal/linux_projection_backend.h',
@@ -20,7 +21,8 @@ $inputs=@(
     'ps/ort_custom_op/fixed_projection_op.cc',
     'ps/ort_custom_op/fixed_projection_op.h',
     'ps/include/asr_projection_exec_uapi.h',
-    'ps/include/asr_fixed_projection_backend.h'
+    'ps/include/asr_fixed_projection_backend.h',
+    'ps/include/asr_warm_ipc.h'
 )
 if (!$HalTable) {
     $inputs += 'tests/dma/board/p6_002_projection_exec_numeric.c',

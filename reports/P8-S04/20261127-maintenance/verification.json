@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "boot_id": "aa350375-b27b-43dd-b0e6-29b1372e0dc2",
+  "sessions": {
+    "s1": {
+      "source_final": "大家如果对我的研究感兴趣呢对我做来介绍那么我想说的是呢大家如果对我研究感兴趣呢对我做来介绍那么我想说的是呢大家如果对我研究感兴趣呢对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢",
+      "window_samples": 305835,
+      "hp1_irq_delta": 224,
+      "m4_partials": 30,
+      "live_nonempty": 19,
+      "text_changes": 16,
+      "pcm_sha256": "0a67dc96c691875a9d826eb66b8353430d9145e01f29021191b3058dcdcd4d51"
+    },
+    "s2": {
+      "source_final": "大家如果做的研究感兴趣呢对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我说来介绍那么我想说的是呢大家如果对我的研究感兴趣呢对我做了介绍那么我想说的是呢大家如果对我的研究感兴趣",
+      "window_samples": 305835,
+      "hp1_irq_delta": 224,
+      "m4_partials": 30,
+      "live_nonempty": 18,
+      "text_changes": 15,
+      "pcm_sha256": "a799b7156bc393221c56d4bc723fc30b0d9f1566a80e9ef5f1754f878ba85952"
+    },
+    "s3": {
+      "source_final": "家研究感兴趣呢",
+      "window_samples": 305835,
+      "hp1_irq_delta": 224,
+      "m4_partials": 30,
+      "live_nonempty": 18,
+      "text_changes": 2,
+      "pcm_sha256": "72ed1895d217976117abb6aebbcd690008f5e06c443736ac8e79064520e383e7"
+    },
+    "s4": {
+      "source_final": "",
+      "window_samples": 305835,
+      "hp1_irq_delta": 224,
+      "m4_partials": 30,
+      "live_nonempty": 0,
+      "text_changes": 0,
+      "pcm_sha256": "3c7864c8bc28784db128698a1ff3172623c60721be56eac91362269735d01e7c"
+    },
+    "s5": {
+      "source_final": "",
+      "window_samples": 305835,
+      "hp1_irq_delta": 224,
+      "m4_partials": 30,
+      "live_nonempty": 0,
+      "text_changes": 0,
+      "pcm_sha256": "1ac0a1ec32347e6a66206abe980d6ff79838747ba4ebd61a7034d0d6235253c4"
+    }
+  },
+  "disconnect_session": "s5",
+  "reconnect_extra_starts": 0
+}

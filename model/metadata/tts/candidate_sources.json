@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "model_sources": {
+    "aishell3-low": {
+      "repository": "csukuangfj/icefall-tts-aishell3-vits-low-2024-04-06",
+      "revision": "57345c004e13ed640e408c4c29ab56187b18f065",
+      "license": "Apache-2.0 (repository metadata)",
+      "roles": {
+        "model": "exp/vits-epoch-960.onnx",
+        "tokens": "data/tokens.txt",
+        "lexicon": "data/lexicon.txt"
+      },
+      "sample_rate": 8000,
+      "files": {
+        "data/date.fst": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
+        "data/lexicon.txt": "ab2e61d357551e7b24ddd965d924aca784c20165ff58c150794e539c6b5e9e35",
+        "data/new_heteronym.fst": "ca14b2127e27baa571664e4bb791e143e7425f56a6bc29db08d74f97e6aa4e29",
+        "data/number.fst": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
+        "data/phone.fst": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
+        "data/rule.far": "b090ed05e333fe125b62d8b1de5f1a1d4579fb237c606e7ac0b84707c863a01f",
+        "data/speakers.txt": "50a825fc9a89172eee04a4d68869d933d0eca0d847f3b6fcffff9514cc72442d",
+        "data/tokens.txt": "50b45a7b7de1752fd3c7b4755661c285f1547f59186eca2281089a81307ad953",
+        "exp/vits-epoch-960.onnx": "5511d651b7840c0a93a6bbfd4afd070a2c7f39ca1ec3ff2ecd73191519bbb852",
+        "README.md": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74"
+      }
+    },
+    "huayan-x-low": {
+      "repository": "csukuangfj/vits-piper-zh_CN-huayan-x_low",
+      "revision": "bf8284cf534fd7328467afd3c8b3eb992eedc02a",
+      "license": "Huayan training dataset license unknown per upstream MODEL_CARD. Model redistribution license not stated in mirror.",
+      "roles": {
+        "model": "zh_CN-huayan-x_low.onnx",
+        "tokens": "tokens.txt",
+        "lexicon": "lexicon.txt"
+      },
+      "sample_rate": 16000,
+      "files": {
+        "export-onnx-zh-hf-fanchen-models.py": "0f77372ea5ad1472b1febab82e248bcde3eb980b5ba59f743d3849d10b8b987f",
+        "lexicon.txt": "13e5192297791d93f8d63c353a0568f8ebb57a3a229dfb041043bcd230b3059d",
+        "MODEL_CARD": "dc6f68f3036a32d0a74eae7ae07682a0cae06a84be17e681b59e3d11ccb1353d",
+        "tokens.txt": "42d1a69ed2b91a51928a711aa228ed9f3dc021c6d359a3e9c4f37eb1d20f80bd",
+        "zh_CN-huayan-x_low.onnx": "74ab713ba7c6d5e8b0b690a85d468c8fe7a4bc531759dbada9a47ced6007af71",
+        "zh_CN-huayan-x_low.onnx.json": "5521dcb09adf68a9bee289032f7f5af18d29bff020953429b5d223ec1f881816"
+      }
+    }
+  },
+  "rules": {
+    "source": "aishell3-low",
+    "files": [
+      "data/date.fst",
+      "data/number.fst",
+      "data/phone.fst"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "navigator-tx-wav-v1",
+  "deployable": false,
+  "board": "Navigator V3.9 / xc7z020clg400-2",
+  "codec": "ES8388",
+  "clock_master": "codec",
+  "mclk_hz": 12288000,
+  "bclk_hz": 3072000,
+  "sample_rate_hz": 48000,
+  "pins": { "mclk": "E19", "bclk": "M18", "lrck": "L20", "dac_data": "G17" },
+  "serial": {
+    "format": "Philips I2S",
+    "channels": 2,
+    "left_lrck": 0,
+    "valid_bits": 16,
+    "slot_bits": 32,
+    "msb_delay_bits": 1,
+    "sample_edge": "rising"
+  },
+  "pcm": { "encoding": "S16LE interleaved L,R", "frame_bytes": 4, "max_frames": 480000 },
+  "axis": { "data_bits": 32, "keep": "0xf", "last": "on final frame only" },
+  "fifo": { "frames": 256, "prefill_frames": 64, "ingress_clock_hz": 100000000 },
+  "dma": {
+    "base": "0x40420000",
+    "direction": "MM2S",
+    "port": "HP1",
+    "address_bits": 32,
+    "length_bits": 23,
+    "descriptor_count": 1,
+    "data_alignment_bytes": 8,
+    "dre": false,
+    "irq_f2p": 4,
+    "gic_spi": 33
+  },
+  "gpio": {
+    "base": "0x43c30000",
+    "control_offset": 0,
+    "status_offset": 8,
+    "arm_bit": 31,
+    "stop_bit": 30,
+    "drain_input_bit": 29,
+    "tag": "0xe0000000",
+    "ready_bit": 27,
+    "drained_muted_bit": 26,
+    "stopped_muted_bit": 25,
+    "fault_bit": 24,
+    "frame_mask": "0x00ffffff"
+  },
+  "uapi_version": 1,
+  "quiet_guard_ms": 50
+}

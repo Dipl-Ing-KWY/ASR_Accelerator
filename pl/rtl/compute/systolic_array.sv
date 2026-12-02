@@ -9,7 +9,9 @@ module systolic_array #(
     parameter DSP_MAPPING = "no",
     // -1 preserves the legacy all-PE DSP_MAPPING behavior. Otherwise the
     // first DSP_ROWS physical rows use DSPs and remaining rows use LUT logic.
-    parameter integer DSP_ROWS = -1
+    parameter integer DSP_ROWS = -1,
+    parameter bit REGISTER_PRODUCT = 1'b0,
+    parameter bit BROADCAST_OPERANDS = 1'b0
 ) (
     input wire logic clk,
     input wire logic rst_compute,
@@ -27,12 +29,24 @@ module systolic_array #(
         localparam PE_USE_DSP = (DSP_ROWS < 0) ? DSP_MAPPING :
                                 ((DSP_ROWS > 0) ? "yes" : "no");
         (* use_dsp = PE_USE_DSP *) logic signed [17:0] product;
+        logic signed [17:0] contribution;
+        logic contribution_valid;
+        wire operand_valid = in_valid && row_mask[0] && col_mask[0];
         assign product = $signed(in_a[8:0]) * $signed(in_b[8:0]);
+        if (REGISTER_PRODUCT) begin : product_stage
+            always_ff @(posedge clk) begin
+                contribution <= product;
+                contribution_valid <= !rst_compute && !flush && !clear_acc && operand_valid;
+            end
+        end else begin : product_bypass
+            assign contribution = product;
+            assign contribution_valid = operand_valid;
+        end
         assign accumulators = acc_q;
         always_ff @(posedge clk) begin
             if (rst_compute || clear_acc) acc_q <= '0;
-            else if (!flush && in_valid && row_mask[0] && col_mask[0])
-                acc_q <= acc_q + $signed(product);
+            else if (!flush && contribution_valid)
+                acc_q <= acc_q + $signed(contribution);
         end
     end else begin : matrix_array
     logic signed [8:0] a_link [0:M_ROWS-1][0:N_COLS-1];
@@ -49,7 +63,7 @@ module systolic_array #(
             wire [m:0] skew_av;
             assign skew_a[0] = $signed(in_a[m*9 +: 9]);
             assign skew_av[0] = in_valid && row_mask[m];
-            for (d = 1; d <= m; d = d + 1) begin : delay_a
+            for (d = 1; !BROADCAST_OPERANDS && d <= m; d = d + 1) begin : delay_a
                 logic signed [8:0] a_q;
                 logic av_q;
                 assign skew_a[d] = a_q;
@@ -72,31 +86,35 @@ module systolic_array #(
                 localparam PE_USE_DSP = (DSP_ROWS < 0) ? DSP_MAPPING :
                                         ((m < DSP_ROWS) ? "yes" : "no");
                 (* use_dsp = PE_USE_DSP *) logic signed [17:0] product;
-                if (n == 0) begin : first_col
-                    assign a_in = skew_a[m];
-                    assign av_in = skew_av[m];
-                end else begin : other_col
-                    assign a_in = a_link[m][n-1];
-                    assign av_in = av_link[m][n-1];
-                end
-                if (m == 0) begin : first_row
-                    assign b_in = b_edge[n];
-                    assign bv_in = bv_edge[n];
-                end else begin : other_row
-                    assign b_in = b_link[m-1][n];
-                    assign bv_in = bv_link[m-1][n];
-                end
-                assign product = a_in * b_in;
-                assign accumulators[(m*N_COLS+n)*ACC_WIDTH +: ACC_WIDTH] = acc[m][n];
-                always_ff @(posedge clk) begin
-                    if (rst_compute) begin
-                        a_link[m][n] <= '0;
-                        b_link[m][n] <= '0;
-                        av_link[m][n] <= 1'b0;
-                        bv_link[m][n] <= 1'b0;
-                        acc[m][n] <= '0;
-                    end else begin
-                        if (flush) begin
+                logic signed [17:0] contribution;
+                logic contribution_valid;
+                if (BROADCAST_OPERANDS) begin : outer_product
+                    assign a_in = $signed(in_a[m*9 +: 9]);
+                    assign b_in = $signed(in_b[n*9 +: 9]);
+                    assign av_in = in_valid && row_mask[m];
+                    assign bv_in = col_mask[n];
+                end else begin : systolic_links
+                    if (n == 0) begin : first_col
+                        assign a_in = skew_a[m];
+                        assign av_in = skew_av[m];
+                    end else begin : other_col
+                        assign a_in = a_link[m][n-1];
+                        assign av_in = av_link[m][n-1];
+                    end
+                    if (m == 0) begin : first_row
+                        assign b_in = b_edge[n];
+                        assign bv_in = bv_edge[n];
+                    end else begin : other_row
+                        assign b_in = b_link[m-1][n];
+                        assign bv_in = bv_link[m-1][n];
+                    end
+                    always_ff @(posedge clk) begin
+                        if (rst_compute) begin
+                            a_link[m][n] <= '0;
+                            b_link[m][n] <= '0;
+                            av_link[m][n] <= 1'b0;
+                            bv_link[m][n] <= 1'b0;
+                        end else if (flush) begin
                             av_link[m][n] <= 1'b0;
                             bv_link[m][n] <= 1'b0;
                         end else begin
@@ -105,14 +123,27 @@ module systolic_array #(
                             av_link[m][n] <= av_in;
                             bv_link[m][n] <= bv_in;
                         end
-                        if (clear_acc) acc[m][n] <= '0;
-                        else if (!flush && av_in && bv_in)
-                            acc[m][n] <= acc[m][n] + $signed(product);
                     end
+                end
+                assign product = a_in * b_in;
+                if (REGISTER_PRODUCT) begin : product_stage
+                    always_ff @(posedge clk) begin
+                        contribution <= product;
+                        contribution_valid <= !rst_compute && !flush && !clear_acc && av_in && bv_in;
+                    end
+                end else begin : product_bypass
+                    assign contribution = product;
+                    assign contribution_valid = av_in && bv_in;
+                end
+                assign accumulators[(m*N_COLS+n)*ACC_WIDTH +: ACC_WIDTH] = acc[m][n];
+                always_ff @(posedge clk) begin
+                    if (rst_compute || clear_acc) acc[m][n] <= '0;
+                    else if (!flush && contribution_valid)
+                        acc[m][n] <= acc[m][n] + $signed(contribution);
                 end
             end
         end
-        for (n = 0; n < N_COLS; n = n + 1) begin : col_skew
+        for (n = 0; !BROADCAST_OPERANDS && n < N_COLS; n = n + 1) begin : col_skew
             wire [n:0][8:0] skew_b;
             wire [n:0] skew_bv;
             assign b_edge[n] = skew_b[n];

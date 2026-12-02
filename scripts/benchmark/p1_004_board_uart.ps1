@@ -4,7 +4,8 @@ param(
     [string] $RemoteFile,
     [string] $LocalFile,
     [string] $Port = 'COM3',
-    [int] $TimeoutSeconds = 1200
+    [int] $TimeoutSeconds = 1200,
+    [switch] $PassThru
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,12 +16,18 @@ $serial.ReadTimeout = 1000
 $serial.WriteTimeout = 15000
 $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
 
-function Read-Until([string] $Prefix, [bool] $PrintLines = $false) {
+function Read-Until([string] $Prefix, [Collections.Generic.List[string]] $OutputLines = $null) {
     while ([DateTime]::UtcNow -lt $deadline) {
         try { $line = $serial.ReadLine().TrimEnd("`r") }
         catch [System.TimeoutException] { continue }
         if ($line.StartsWith($Prefix, [StringComparison]::Ordinal)) { return $line }
-        if ($PrintLines) { Write-Host $line }
+        if ($null -ne $OutputLines) {
+            Write-Host $line
+            if ($line.Trim()) {
+                if (!$PassThru) { $OutputLines.Clear() }
+                $OutputLines.Add($line)
+            }
+        }
     }
     throw "Board serial timed out while waiting for $Prefix"
 }
@@ -29,9 +36,15 @@ function Invoke-Board([string] $Line) {
     $wire = 'printf ''\n{0}_BEGIN\n''; ( {1} ); printf ''\n{0}_END %s\n'' "$?"' -f $tag,$Line
     $serial.Write("$wire`r")
     $null = Read-Until "${tag}_BEGIN"
-    $end = Read-Until "${tag}_END " $true
+    $outputLines = [Collections.Generic.List[string]]::new()
+    $end = Read-Until "${tag}_END " $outputLines
     $status = [int]($end.Split(' ')[1])
-    if ($status -ne 0) { throw "Board command exited $status" }
+    if ($status -ne 0) {
+        $detail = $outputLines | Select-Object -Last 1
+        if ($detail) { throw "Board command exited ${status}: $detail" }
+        throw "Board command exited $status"
+    }
+    if ($PassThru) { $outputLines.ToArray() }
 }
 
 function Confirm-Shell {

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "oracle_basis": "docs/spec/10_TTS_RUNTIME.md at 68fedf9817bde693e6ac3b7ded8fa589ce3e2e50",
+  "request_contract": {
+    "encoding": "strict UTF-8",
+    "max_bytes": 1024,
+    "max_unicode_scalars": 200,
+    "empty_rejected": true,
+    "nul_rejected": true,
+    "control_characters_rejected": true,
+    "per_segment_max_unicode_scalars": 40,
+    "per_segment_max_frontend_ids": 256,
+    "whole_plan_preflight_before_any_generate_or_onnx_run": true
+  },
+  "cases": [
+    {"id":"valid-short","kind":"valid","text":"你好。","expected":"accept"},
+    {"id":"valid-max-scalars","kind":"generated-boundary","scalar_count":200,"text_generator":"repeat U+4E00 exactly 200 times","expected":"accept only if frontend can form a valid complete plan within per-segment scalar and token limits; no request-level 200-scalar rejection"},
+    {"id":"invalid-201-scalars","kind":"generated-boundary","scalar_count":201,"text_generator":"repeat U+4E00 exactly 201 times","expected":"reject TEXT_TOO_LARGE; zero request-scoped ONNX Run and zero audio/WAV outputs"},
+    {"id":"invalid-empty","kind":"valid-utf8-negative","text":"","expected":"reject INVALID_TEXT; zero request-scoped ONNX Run and zero outputs"},
+    {"id":"invalid-nul","kind":"raw-bytes-negative","hex":"e4bda000e5a5bd","decoded_surrogate_view":"你\\u0000好","expected":"reject INVALID_TEXT; zero request-scoped ONNX Run and zero outputs"},
+    {"id":"invalid-control-lf","kind":"raw-bytes-negative","hex":"e4bda00ae5a5bd","expected":"reject INVALID_TEXT; zero request-scoped ONNX Run and zero outputs"},
+    {"id":"invalid-utf8-continuation","kind":"raw-bytes-negative","hex":"e4bda080","expected":"reject INVALID_TEXT; zero request-scoped ONNX Run and zero outputs"},
+    {"id":"invalid-utf8-truncated","kind":"raw-bytes-negative","hex":"e4bda0e5a5","expected":"reject INVALID_TEXT; zero request-scoped ONNX Run and zero outputs"},
+    {"id":"invalid-utf8-overlong","kind":"raw-bytes-negative","hex":"c0af","expected":"reject INVALID_TEXT; zero request-scoped ONNX Run and zero outputs"},
+    {"id":"invalid-scalar-surrogate","kind":"raw-bytes-negative","hex":"eda080","expected":"reject INVALID_TEXT; zero request-scoped ONNX Run and zero outputs"},
+    {"id":"request-byte-limit-early-guard","kind":"wire-boundary","note":"A valid UTF-8 request of at most 200 Unicode scalars cannot exceed 800 bytes, so 1024 bytes is an independent defensive early guard, not a reachable positive-boundary case under the scalar bound. Exercise the byte guard at the ingestion layer if its envelope can contain >1024 raw bytes; do not invent a 1023-byte valid positive text."},
+    {"id":"segment-40-scalars","kind":"generated-boundary","scalar_count":40,"text_generator":"repeat U+4E00 exactly 40 times","expected":"may be one segment only if frontend token count <=256; preserve scalar boundaries"},
+    {"id":"segment-41-scalars","kind":"generated-boundary","scalar_count":41,"text_generator":"repeat U+4E00 exactly 41 times","expected":"whole request accepted only if frontend splits at a natural word/reading boundary into compliant segments; otherwise stable rejection; never cut UTF-8 scalar, morpheme or reading unit"},
+    {"id":"segment-256-frontend-ids","kind":"model-boundary","expected":"accept segment at exactly 256 actual fixed-profile token/phoneme IDs"},
+    {"id":"segment-257-frontend-ids","kind":"model-boundary","expected":"split at a natural boundary or reject TOKEN_LIMIT; before any request-scoped ONNX Run"},
+    {"id":"oov-known-rare-character","kind":"profile-dependent","text":"龘字不在常用字表中。","expected":"either produce a profile-supported, preflighted reading or reject UNSUPPORTED_PRONUNCIATION before any request-scoped ONNX Run; no silent deletion/substitution"},
+    {"id":"late-bad-segment","kind":"whole-plan-preflight","text":"valid first segment followed by a later segment containing profile-confirmed unsupported pronunciation","expected":"reject the entire plan with zero request-scoped ONNX Run, no partial PCM/WAV, no first-segment output"}
+  ]
+}

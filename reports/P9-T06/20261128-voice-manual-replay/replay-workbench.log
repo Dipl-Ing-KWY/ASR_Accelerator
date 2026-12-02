@@ -1,0 +1,5 @@
+P9_TTS_SERIAL_RUNNING pid=6497
+ttyPS0_console=N
+
+Opened the Tk physical serial workbench on COM3 using verified pySerial 3.5 environment (PID 12684).
+The workbench connects to COM3 automatically and waits for the board's TTS hello.

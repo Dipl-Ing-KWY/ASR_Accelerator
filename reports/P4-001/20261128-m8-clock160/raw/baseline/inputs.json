@@ -1,0 +1,22 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EBD623154B8867BFF55DE1F21E91DE3600F0B493DE7D715CF453421F05F46C03",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\pl\\20261128-m8-clock-baseline-source\\pl\\rtl\\compute\\compute_engine_top.sv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "C1F39D3FA02FBDB53803D08E42C81A790A471C950E162363D5B978729A5EF3A5",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\pl\\20261128-m8-clock-baseline-source\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\pl\\20261128-m8-clock-baseline-source\\pl\\rtl\\compute\\systolic_array.sv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "6F3BBD0D3EC1B7FF1EB4872C13CFAFC7A7DB16F8D48566C0B28FAA9D1B097C91",
+    "Path": "D:\\Github_Project\\ASR_Accelerator\\build\\pl\\20261128-m8-clock-baseline-source\\scripts\\build\\synth_m8_systolic.tcl"
+  }
+]

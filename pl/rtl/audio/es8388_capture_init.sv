@@ -6,7 +6,8 @@ module es8388_capture_init #(
     parameter integer BUS_FREE_TIMEOUT_CYCLES=5000000,
     parameter integer SCL_HIGH_TIMEOUT_CYCLES=50000,
     parameter integer STOP_TIMEOUT_CYCLES=50000,
-    parameter integer TOTAL_TIMEOUT_CYCLES=50000000
+    parameter integer TOTAL_TIMEOUT_CYCLES=50000000,
+    parameter bit ENABLE_PLAYBACK=0
 ) (
     input wire logic clk, rst_n, start_valid, scl_in, sda_in,
     output logic start_ready, scl_drive_low, sda_drive_low, busy, done, ready,
@@ -16,7 +17,9 @@ module es8388_capture_init #(
     output logic [4:0] write_count, write_index,
     output logic [1:0] byte_index,
     output logic [31:0] last_write,
-    output logic [2:0] phase
+    output logic [2:0] phase,
+    input wire logic dac_play,
+    output logic dac_unmuted
 );
     localparam [2:0] P_IDLE=0,P_WAIT_BUS=1,P_TRANSFER=2,P_STOP=3,
                      P_SETTLE=4,P_DONE=5,P_FAILED=6;
@@ -35,6 +38,12 @@ module es8388_capture_init #(
             12:config_word=16'h0d02; 13:config_word=16'h1802;
             14:config_word=16'h1000; 15:config_word=16'h1100;
             16:config_word=16'h0f30; 17:config_word=16'h0255;
+            18:config_word=16'h1718; 19:config_word=16'h1a0a;
+            20:config_word=16'h1b0a; 21:config_word=16'h2600;
+            22:config_word=16'h27b8; 23:config_word=16'h2838;
+            24:config_word=16'h2938; 25:config_word=16'h2ab8;
+            26:config_word=16'h3018; 27:config_word=16'h3118;
+            28:config_word=16'h0200; 29:config_word=16'h040c;
             default:config_word=0;
         endcase
     endfunction
@@ -44,9 +53,10 @@ module es8388_capture_init #(
     logic [7:0] tx_byte;
     logic [31:0] quarter_count, wait_count, total_count, settle_count, free_count;
     logic [1:0] reset_qualified;
-    logic consumed;
+    logic consumed, runtime_write, dac_requested;
     wire tick = quarter_count == QUARTER_CYCLES-1;
-    wire [15:0] current = config_word(write_index);
+    wire [15:0] current = runtime_write ? (dac_requested ? 16'h1932 : 16'h1936) :
+                          config_word(write_index);
     wire nack_now = phase == P_TRANSFER && state == I_ACK_HIGH && tick &&
                     scl_sync[1] && wait_count != SCL_HIGH_TIMEOUT_CYCLES-1 &&
                     (sda_sync[1] !== 1'b0);
@@ -68,11 +78,19 @@ module es8388_capture_init #(
             phase<=P_IDLE; state<=I_IDLE; bit_index<=7; tx_byte<=8'h20;
             quarter_count<=0; wait_count<=0; total_count<=0; settle_count<=0; free_count<=0;
             reset_qualified<=0; consumed<=0;
+            runtime_write<=0; dac_requested<=0; dac_unmuted<=0;
         end else begin
             reset_qualified <= {reset_qualified[0],1'b1};
             if (start_valid && start_ready) begin
                 consumed<=1; busy<=1; phase<=P_WAIT_BUS; state<=I_IDLE;
                 quarter_count<=0; wait_count<=0; total_count<=0; free_count<=0;
+            end
+            if (ENABLE_PLAYBACK && phase == P_DONE && !busy && !fault && dac_play != dac_unmuted) begin
+                runtime_write<=1; dac_requested<=dac_play;
+                busy<=1; phase<=P_WAIT_BUS; state<=I_IDLE;
+                quarter_count<=0; wait_count<=0; total_count<=0; free_count<=0;
+                write_index<=0; write_count<=0; ack_count<=0; stop_completed<=0;
+                byte_index<=0; bit_index<=7; tx_byte<=8'h20;
             end
             if (busy) begin
                 if (total_count < TOTAL_TIMEOUT_CYCLES) total_count<=total_count+1'b1;
@@ -92,6 +110,10 @@ module es8388_capture_init #(
                 end else if (phase == P_SETTLE) begin
                     if (settle_count == SETTLE_CYCLES-1) begin
                         ready<=1; done<=1; busy<=0; phase<=P_DONE;
+                        if (runtime_write) begin
+                            dac_unmuted<=dac_requested;
+                            runtime_write<=0;
+                        end
                     end else settle_count<=settle_count+1'b1;
                 end else if (phase == P_TRANSFER || phase == P_STOP) begin
                     if (tick) quarter_count<=0; else quarter_count<=quarter_count+1'b1;
@@ -127,7 +149,10 @@ module es8388_capture_init #(
                                 if (sda_sync[1] !== 1'b0) begin
                                     fault<=1; fault_code<=E_NACK; phase<=P_STOP;
                                     state<=I_STOP_PRE; wait_count<=0;
-                                end else begin ack_count<=ack_count+1'b1; state<=I_ACK_FALL; end
+                                end else begin
+                                    if (ack_count != 63) ack_count<=ack_count+1'b1;
+                                    state<=I_ACK_FALL;
+                                end
                             end
                             I_ACK_FALL: begin
                                 scl_drive_low<=1; bit_index<=7;
@@ -149,7 +174,9 @@ module es8388_capture_init #(
                                 else begin
                                     write_count<=write_count+1'b1;
                                     last_write<={11'b0,write_index, current};
-                                    if (write_index==17) begin phase<=P_SETTLE; settle_count<=0; end
+                                    if (runtime_write || write_index==(ENABLE_PLAYBACK ? 29 : 17)) begin
+                                        phase<=P_SETTLE; settle_count<=0;
+                                    end
                                     else begin
                                         write_index<=write_index+1'b1; byte_index<=0; bit_index<=7;
                                         tx_byte<=8'h20; stop_completed<=0; phase<=P_WAIT_BUS;

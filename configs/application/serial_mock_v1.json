@@ -1,0 +1,15 @@
+{
+  "profile": "mock_finite_1s",
+  "deployable": false,
+  "transport": "linux_pty",
+  "baud": 115200,
+  "sample_rate_hz": 16000,
+  "selected_window_samples": 16000,
+  "stop_policy": "finish_finite_window",
+  "encoded_frame_bytes": 16384,
+  "request_and_partial_bytes": 1024,
+  "queue_frames": 8,
+  "queue_bytes": 131072,
+  "hello_interval_ms": 2000,
+  "write_timeout_ms": 5000
+}

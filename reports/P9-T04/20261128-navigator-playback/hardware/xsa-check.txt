@@ -1,0 +1,2 @@
+PASS: XSA integrity, TX DMA MM2S-only SG width/alignment parameters, TX GPIO and RX DMA present
+{'C_INCLUDE_MM2S': '1', 'C_INCLUDE_S2MM': '0', 'C_INCLUDE_SG': '1', 'C_INCLUDE_MM2S_DRE': '0', 'C_SG_LENGTH_WIDTH': '23', 'C_M_AXI_MM2S_ADDR_WIDTH': '32', 'C_M_AXI_MM2S_DATA_WIDTH': '64', 'C_M_AXIS_MM2S_TDATA_WIDTH': '32'}

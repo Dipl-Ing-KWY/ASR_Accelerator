@@ -1,0 +1,17 @@
+--w-------    1 root     root          4096 Mar  9 13:20 bind
+lrwxrwxrwx    1 root     root             0 Mar  9 13:20 module -> ..asr-audio-tx 43c30000.asr-audio-tx: registered /dev/asr-playback SG MM2S addr=0x3f100000 max_frames=480000
+/../../../module/asr_audio_tx
+--w-------    1 root     root          4096 Mar  9 13:20 uevent
+--w-------    1 root     root          4096 Mar  9 13:20 unbind
+crw-------    1 root     root       10, 124 Mar  9 13:20 /dev/asr-playback
+ext4: Unknown parameter 'umask'
+FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+fpga_manager fpga0: writing asr-p9-audio-tx-wav.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_dma
+xilinx-vdma 40410000.dma: Xilinx AXI DMA Engine Driver Probed!!
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/audio_tx_dma
+xilinx-vdma 40420000.dma: Xilinx AXI DMA Engine Driver Probed!!
+asr_audio_tx: loading out-of-tree module taints kernel.
+asr-audio-tx 43c30000.asr-audio-tx: probe with driver asr-audio-tx failed with error -16
+asr-audio-tx 43c30000.asr-audio-tx: registered /dev/asr-playback SG MM2S addr=0x3f100000 max_frames=480000
+

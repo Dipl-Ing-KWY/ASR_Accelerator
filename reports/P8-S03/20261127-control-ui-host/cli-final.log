@@ -1,0 +1,1 @@
+PASS serial control-ui CLI opens under Xvfb using the system Python and Tk

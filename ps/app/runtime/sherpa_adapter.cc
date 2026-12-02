@@ -32,6 +32,29 @@ class SherpaBackend final : public InferenceBackend {
 #endif
     if (model_path_.empty() || tokens_path_.empty()) return false;
     try {
+      if (!PrepareRecognizer()) return false;
+      stream_ = recognizer_->CreateStream();
+      if (!stream_) return false;
+      finished_ = false;
+      return true;
+    } catch (...) {
+      stream_.reset();
+      return false;
+    }
+  }
+
+  bool Prepare() {
+    if (projection_backend_ || model_path_.empty() || tokens_path_.empty()) return false;
+    try {
+      return PrepareRecognizer();
+    } catch (...) {
+      recognizer_.reset();
+      return false;
+    }
+  }
+
+ private:
+  bool PrepareRecognizer() {
       if (!recognizer_) {
         sherpa_onnx::OnlineRecognizerConfig config;
         config.model_config.zipformer2_ctc.model = model_path_;
@@ -55,15 +78,10 @@ class SherpaBackend final : public InferenceBackend {
 #endif
         recognizer_.reset(new sherpa_onnx::OnlineRecognizer(config));
       }
-      stream_ = recognizer_->CreateStream();
-      if (!stream_) return false;
-      finished_ = false;
       return true;
-    } catch (...) {
-      stream_.reset();
-      return false;
-    }
   }
+
+ public:
 
   bool Feed(const float* samples, std::size_t count,
             std::uint32_t rate) override {
@@ -161,6 +179,11 @@ std::unique_ptr<InferenceBackend> make_sherpa_backend(
     std::shared_ptr<fixed::Backend> projection_backend) {
   return std::unique_ptr<InferenceBackend>(
       new SherpaBackend(model, tokens, std::move(projection_backend)));
+}
+
+bool prepare_sherpa_backend(InferenceBackend* backend) {
+  SherpaBackend* sherpa = dynamic_cast<SherpaBackend*>(backend);
+  return sherpa && sherpa->Prepare();
 }
 
 }  // namespace runtime

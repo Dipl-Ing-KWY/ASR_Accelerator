@@ -1,0 +1,65 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Nov 28 20:49:30 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp: port 9999 busy, exiting (not sliding to another port)
+source {D:\Github_Project\ASR_Accelerator\reports\P4-005\20261125-projection-core-ooc\raw\native-env.tcl}
+# set ::env(RDI_LIBDIR) [file normalize D:/vivado/2025.2/Vivado/lib/win64.o]
+# set_param general.maxThreads 1
+# set rtl_flow [lindex $argv 0]
+# set argv [lrange $argv 1 end]
+# set argc [llength $argv]
+# source $rtl_flow
+## open_hw_manager
+open_hw_manager: Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 746.387 ; gain = 403.672
+## connect_hw_server -url localhost:3121
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2025.2
+  **** Build date : Oct 28 2025 at 10:03:13
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2025.2.0
+  ****** Build date   : Nov 14 2025-00:16:52
+    **** Build number : 2025.2.1763075812
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+connect_hw_server: Time (s): cpu = 00:00:00 ; elapsed = 00:00:05 . Memory (MB): peak = 746.387 ; gain = 0.000
+## set targets [get_hw_targets -quiet]
+## puts "TARGET_COUNT=[llength $targets]"
+TARGET_COUNT=1
+## foreach target $targets {
+##     open_hw_target $target
+##     foreach device [get_hw_devices -quiet] {
+##         puts "TARGET=$target DEVICE=$device PART=[get_property PART $device]"
+##     }
+##     close_hw_target
+## }
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+TARGET=localhost:3121/xilinx_tcf/Digilent/210512180081 DEVICE=arm_dap_0 PART=arm_dap
+TARGET=localhost:3121/xilinx_tcf/Digilent/210512180081 DEVICE=xc7z020_1 PART=xc7z020
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+## disconnect_hw_server
+## close_hw_manager
+## puts {PASS: hardware scan complete}
+PASS: hardware scan complete
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 28 20:50:02 2026...
