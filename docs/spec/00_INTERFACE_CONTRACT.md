@@ -330,3 +330,7 @@ M9消费M4.S06的不可变结果，控制经M4.S07/音频owner转交；Inference
 **M00-IF-302 — TX 数据与共享配置。** 模型/ORT 中间张量留普通内存；共享 TX pool、DMA channel/地址/descriptor/cache/屏障/停止归 M5。Audio RX/TX 与加速器按用途分区并分别持 lease，不覆盖在途数据；M11 管播放数据面和 FIFO/I²S TX，M1 既有 audio profile owner 唯一协调共享 Codec/时钟。新 TX profile/UAPI/BD/DT 必须同源冻结，未知物理字段不能用 ADC 或加速器默认值替代。
 
 上述四条对应 T-TTS、T-PLAY、T-SWITCH，逐项映射见[追踪表](../verification/REQUIREMENTS_TRACEABILITY.md)。TTS 输出设备不是自动存在的 ALSA 声卡；首版使用已经验证或按 P9-T03/04 明确建立的输出通路，运行时不通过反复重配 FPGA 实现切换。
+
+## v0.6 Matrix Job 独立开发 profile（Proposed，未冻结 ABI）
+
+用户要求 PL 自主访存、矩阵布局转换和宽数据通路。[v0.6 §3、V06-01](../DEVELOPMENT_PLAN_V0.6.md) 与 [ADR-043](../decisions/ARCHITECTURE_DECISIONS.md) 定义新 profile 的设计方向，不修改旧 M00/旧 ABI 的行为。M5 仍独占内存注册/授权、job 接纳与回收；在冻结新合同后 M6 才能作为专属 DataMover 的唯一 CMD/STS owner，M7 完成矩阵布局及输出写回，M8 保持原 INT8 语义。禁止旧 DMAEngine 与 PL 控制同一实例。新 descriptor/寄存器/ABI、真实停写与 completion、cache mapping、合法地址范围、原子发布、错误/取消等在 V06-01 联合冻结，同步 M5/M6/M7 规格与追踪；冻结前不能启用新路径。旧 Simple/BTT19 与 audio profile 保留原所有权和门槛，新增候选 deployable=false，全部新增验收 NOT_RUN。

@@ -6,9 +6,9 @@
 
 2026-11-27 P9 中文 TTS 增量见[开发计划](TTS_DEVELOPMENT_PLAN.md)、[M9 模式控制](spec/09B_SPEECH_MODE_CONTROL.md)、[M10 TTS](spec/10_TTS_RUNTIME.md)和[M11 播放](spec/11_AUDIO_PLAYBACK.md)。§8 登记源码归属，已建立的运行入口和验收见[PS 复跑指南](verification/TTS_PS_RUNTIME.md)。
 
-2026-12-02 文档增量：[项目 v0.5 开发计划](DEVELOPMENT_PLAN_V0.5.md) 为当前 INT8 V05-01～08 排程入口，从 develop 领取；[历史 U0～U8 计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 与[微架构评估](reviews/ACCELERATOR_THROUGHPUT_REVIEW_20261128.md) 保留设计和证据。源码沿用 M3/M4/M5/M6/M7/M8 归属。 V05-04 的 U4 固定组生成器在 `scripts/model_preparation/`，M7 供数叶在 `pl/rtl/dataflow/`，双投影回放在 `pl/tb/integration/`，入口及归属见[U4 接口](spec/implementation/M7_U4_AB_GROUP_V1.md)。
+2026-12-02 当前增量：[项目 v0.6](DEVELOPMENT_PLAN_V0.6.md) 为 V06-00～08 排程入口；[v0.5](DEVELOPMENT_PLAN_V0.5.md)、[U0～U8](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 与历史微架构评估保留证据。新 matrix profile 仍按 M3/M4/M5/M6/M7/M8 归属，专属访存与控制在 pl/rtl/control/ 和 pl/rtl/dataflow/，硬件生成在 scripts/build/，M5 driver/HAL 和模型准备沿用现有目录。V06-01 冻结规格与具体文件归属，旧 U4 接口保留。
 
-2026-11-29 排程变更：取消此前 INT4 I0～I7；旧计划撤回，实验与报告保留。当前以项目 v0.5 和主开发计划 §28 为准。
+2026-11-29 排程变更：取消此前 INT4 I0～I7；旧计划撤回，实验与报告保留。当前以项目 v0.6 和主开发计划 §29 为准。
 
 ## 1. 目录权威与边界
 
@@ -27,7 +27,8 @@ ASR_Accelerator/
 ├── docs/
 │   ├── OVERALL_DESIGN.md                当前总体设计入口
 │   ├── AGENT_DEVELOPMENT_PLAN.md
-│   ├── DEVELOPMENT_PLAN_V0.5.md  当前 INT8 V05-01～08 任务入口
+│   ├── DEVELOPMENT_PLAN_V0.6.md  当前 PL 自主访存与带宽优化任务入口
+│   ├── DEVELOPMENT_PLAN_V0.5.md  历史 INT8 集成与 FAST_DEV 规则
 │   ├── ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md  历史 INT8 U0～U8 设计依据
 │   ├── reviews/                        固定版本评估与设计依据
 │   ├── PROJECT_STRUCTURE.md             本文：目录与文件归属

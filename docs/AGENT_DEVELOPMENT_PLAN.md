@@ -1,6 +1,6 @@
 # ASR Accelerator — Agent Development Plan
 
-**Version:** 1.22  
+**Version:** 1.23  
 **Date:** 2026-12-02  
 **Status:** M1 ES8388 到 PL 短样本板测通过，M2 本机验证，M3 双投影 PC CPU Reference 通过，M4 最小 Custom Op 与 ARM32 CPU_ONLY 探索性基线完成，M8 4×4 合成原型板测通过  
 **Target:** 领航者 XC7Z020 / 1 GB DDR3 / ES8388 / Zipformer Small CTC INT8 / ARM32 Linux  
@@ -11,7 +11,7 @@
 
 2026-11-27 增量：[中文 TTS 开发计划](TTS_DEVELOPMENT_PLAN.md) 为 P9 的任务权威入口；M9 模式扩展、M10 合成和 M11 播放按固定 ASR、互斥推理、有限窗口和 M5 DMA 所有权实施。P9 任务状态按 §25 与对应实测证据核对。
 
-2026-12-02 当前增量：[v0.5 INT8 系统级集成与性能突破](DEVELOPMENT_PLAN_V0.5.md) 是当前 P4/P7 加速优化唯一排程入口。实现基线为整合后的 develop `67d6fb4`，不再重新领取旧 U0～U8；历史 [v2.0 吞吐计划](ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 和 §26/27 保留，当前任务、门槛及证据见 §28。
+2026-12-02 当前增量：[v0.6 PL 自主访存、硬件矩阵重排与宽数据通路](DEVELOPMENT_PLAN_V0.6.md) 为当前 P4/P7 唯一任务领取入口，基线 develop `23ec9b8`，继承 [v0.5](DEVELOPMENT_PLAN_V0.5.md) 的离线成果与 FAST_DEV；不重复领取旧排程。新 matrix profile 先冻结控制权、DDR 描述符与布局，再实施；见 §29。
 
 ## 1. 当前基线与计划范围
 
@@ -84,7 +84,7 @@ M1 的合成 I²S 与实板 ES8388 输入都已通过接收、XPM FIFO、PCM/AXI
 
 ### 2.2 必须贯穿计划的接口约束
 
-- **DMA 控制权：** M5 独占 DMA 编程；M6 只控制本地计算。不得让 DMAEngine 与另一驱动同时写同一 DMA 寄存器。
+- **DMA 控制权：** 旧 Simple/BTT19/音频 profile 仍由 M5 独占 DMA 编程、M6 控制本地计算；v0.6 新独立 matrix profile 在 V06-01 版本化冻结后由 M5 独占内存授权/job、M6 独占其专属 DataMover CMD/STS。禁止双重控制同一实例，未冻结不得改变旧路径。
 - **V1 任务：** 一个设备一个在途逻辑 job；job 顺序执行静态 work 表。每个 work 产生一个输出 Tile，完整完成 K 维归约，一次 MM2S packet、一次 S2MM packet。
 - **完成与内存：** MM2S、S2MM 和本地 M6 完成且长度/epoch 正确后才发布成功；timeout 不授予 Buffer 复用权，必须停止 DMA、同步回调并清理本地状态。
 - **音频内存：** Audio DMA 独立于加速 DMA。按现规格评估 SG period 归还/重挂，不将纯 cyclic ring 的自动覆盖当作安全的 CPU 所有权。
@@ -568,7 +568,7 @@ Review Rounds / Usage (when visible) / Escaped Findings:
 
 ## 17. 当前下一任务与排期方式
 
-**2026-12-02 当前优化工作流：** 按 [v0.5 执行计划](DEVELOPMENT_PLAN_V0.5.md) 从 develop 领取 V05-01～08；先合并后冻结基线、实际 FCLK0 及全模型 profile，完成 BTT19 与 PS group 热路径，再择优采用 A/B 双复用与 U5/U6。独立验证使用 detached worktree，单一共享写域 owner，开发与验证分开。旧 U0～U8 是设计与历史证据，不重复领取；INT4 与 M8 提频暂不开发。
+**2026-12-02 当前优化工作流：** 按 [v0.6](DEVELOPMENT_PLAN_V0.6.md) 从 develop 领取 V06-00～08，先完成基线与新矩阵接口冻结，优先单 HP0 自主访存和硬件 layout/结果写回，再对宽数据通路、独立数据时钟与 HP0+HP2 做单因素筛选。FAST_DEV、detached worktree、单一共享写域 owner 和独立验证继续适用；不领取旧 V05/U/INT4/M8 提频任务。
 
 按 PS 推理优先级，先交付了文件和 stdin 流式推理。两种模式能在 EOF 前发布非空 partial，正常结束与锁定语音基线一致。领航者实板的 CPU_ONLY 管道重放已通过，接入 M2 的真实采集输出和验证板端实时性仍待完成。[流式推理验收](../reports/P6-001/20261125-m4-stdin-streaming/summary.md) · [领航者实板重放](../reports/P6-001/20261125-m4-stdin-navigator-b1/summary.md)
 
@@ -718,6 +718,10 @@ P0-002 的上述组织子项完成，依赖版本/许可清单、P0-001 环境�
 
 用户明确先解决 INT8 供数与 PS 调度、去掉 INT4 开发计划。撤销原 I0～I7 及 W4A8/W4A4 紧凑传输、新阵列、低精度累加的当前执行授权；不因某项 INT8 指标未达到而自动切换精度。恢复 INT4 需用户另行决定。已存在 INT4 原型、规格、实验报告与 Git 历史继续保留，不把历史设计发布视作新增任务或已验收实现。旧计划内容可在 [历史固定提交](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/blob/bc74c535f90da9f5e925373b85eb7cabe045e1e1/docs/ACCELERATOR_INT4_NEXT_PHASE_PLAN.md) 查阅，仅供追溯，不能用于领取。P8/P9 既有独立计划未改变。此次修改仅为开发排程与验收设计，不新增 RTL/驱动/模型实现或测试通过。
 
-## 28. 项目 v0.5 排程（2026-12-02）
+## 28. 项目 v0.5 排程（2026-12-02，历史）
 
 [V05-01～08 执行计划](DEVELOPMENT_PLAN_V0.5.md) 以 develop `67d6fb4` 为源码锚点。PR #21 已整合历史分支，opt-in 候选未因合并取得新的板测或发布资格。V05-01 复核合并后基线、关闭实际时钟问题并冻结全模型性能预算；V05-02 完成 BTT19 四组系统执行，V05-03 优化 PS group 热路径，V05-06a 并行完成 HP0 实测；再按增量收益执行 V05-04/05、条件 V05-06b 和 V05-07 静态节点扩展。V05-08 以代表性固定录音的核心集成与性能筛选作为开发阶段出口，并汇总集中验证 backlog；多语料、正式 G0～G5、异常/稳定性回归留待用户另行安排的 QUALIFICATION，release 门不变。本文 §14–15 与 AGENTS 分工继续生效。项目阶段 v0.5 不等于主文档修订号或 release；本次文档提交不增加测试 PASS。
+
+## 29. 项目 v0.6 排程（2026-12-02）
+
+[当前 V06-00～08 开发计划](DEVELOPMENT_PLAN_V0.6.md) 以 `23ec9b8` 为源码锚点，继承 v0.5 BTT19 整机实现、U4 单 B 与连续 K 离线结果及待板验项。PS 热路径改为受控 DDR 矩阵池与描述符；PL 在独立 ABI/profile 下自主访存、Tile/Banking、复用和标准 C 写回。V06-01 必须先冻结 M5 内存授权与 M6 专属 DataMover 命令的所有权及停写语义；旧 profile 和 audio 不受影响。固定 INT8、16×16、100 MHz M8，宽数据通路和 HP0+HP2 依据实测筛选。FAST_DEV 只做核心功能、相关保护和性能筛选；后续集中验证由用户启动，release 门不变。v0.5 余项按新计划 §2 转移，不宣告完成。本文修订不增加实现或测试 PASS。

@@ -3,7 +3,7 @@
 面向领航者 Zynq-7020（XC7Z020、1 GB DDR3、ES8388）的 FPGA 语音识别加速器。ARM32 Linux 在处理系统（PS）上运行 Sherpa-ONNX 和流式 Zipformer Small CTC INT8。可编程逻辑（PL）实现 I²S 采集和矩阵运算，PS 与 PL 通过 AXI DMA 交换数据。
 
 - **软件基线**已验证 Windows x64 文件及流式推理，并在 ARM32 实板完成原模型和最小 Custom Op 会话验证。[推理复跑](#文件和流式推理) · [ARM32 烟测](reports/P1-003/20261122-arm32-board-smoke/summary.md)
-- **采集与加速**已有 ES8388 ADC、AXI DMA 回环及脉动阵列的分项板测。当前优化以 16×16 INT8、100 MHz 为基准，以同精度完整 ASR 对比 CPU 为验收目标。[ADC 板测](reports/P2-001/20261121-es8388-adc-diagnostics/summary.md) · [v0.5 优化计划](docs/DEVELOPMENT_PLAN_V0.5.md)
+- **采集与加速**已有 ES8388 ADC、AXI DMA 回环及脉动阵列的分项板测。当前优化以 16×16 INT8、100 MHz 为基准，以同精度完整 ASR 对比 CPU 为验收目标。[ADC 板测](reports/P2-001/20261121-es8388-adc-diagnostics/summary.md) · [v0.6 优化计划](docs/DEVELOPMENT_PLAN_V0.6.md)
 - **使用入口**可在 PC 复跑原模型、音频前处理及 RTL 仿真，也可按板测指南在 XC7Z020 上复现相应验证。[PC 原模型](#复跑原模型-pc-基线) · [RTL 原型](#复跑-m8-pl-矩阵原型) · [板测指南](docs/verification/PL_BOARD_SMOKE.md)
 
 [许可与署名](#许可与署名) · [贡献](#贡献)
@@ -17,7 +17,7 @@
 5. PS 上层应用优先推进串口原型。PC 串口工作台可在 Linux 串口调试和 ASR 控制（PTY）之间切换，并导入性能 Profile。实机 ASR 控制按 P8-S04 验证串口独占后启用。[串口操作指南](docs/verification/SERIAL_PROTOTYPE.md) · [M9 串口规格](docs/spec/09A_PS_SERIAL_PROTOTYPE.md) · [网口扩展规格](docs/spec/09_PS_APPLICATION_SERVICE.md)
 6. 中文语音输出从 [TTS 增量开发计划](docs/TTS_DEVELOPMENT_PLAN.md)领取 P9-T01～T08：保留现有 ASR，按[半双工模式](docs/spec/09B_SPEECH_MODE_CONTROL.md)切换，PS 运行[小型 TTS](docs/spec/10_TTS_RUNTIME.md)，经[DMA / I²S TX](docs/spec/11_AUDIO_PLAYBACK.md)播放。独立 PS 中文合成、模型准备和 ARM32 测量见 [TTS 复跑指南](docs/verification/TTS_PS_RUNTIME.md)。实板播放与半双工闭环继续按 P9 验收。
 
-7. 当前加速优化任务从 [v0.5 系统级集成与性能突破](docs/DEVELOPMENT_PLAN_V0.5.md) 领取 V05-01～08；以 `develop` 合并后 `67d6fb4` 为锚点，先固定实际 100 MHz 部署与全模型 profile，再完成 BTT19 四组调度和 PS 热路径、A/B 复用及流水增量评估，按收益扩大静态白名单。历史 [U0～U8 计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 保留设计依据，不重复领取；INT4、扩大阵列、M8 提频不在排程。候选的实际结果见 [任务证据索引](reports/README.md)，合并不等于已通过发布门。
+7. 当前加速优化从 [v0.6 PL 自主访存、硬件矩阵重排与宽数据通路](docs/DEVELOPMENT_PLAN_V0.6.md) 领取 V06-00～08；基于 develop `23ec9b8`，固定 INT8/16×16/100 MHz M8，PS 提交 DDR 矩阵描述符，PL 自主读写、Tile/Banking 与结果重排，按有效带宽筛选 AXIS 宽度、数据时钟及 HP0+HP2。旧 [v0.5](docs/DEVELOPMENT_PLAN_V0.5.md) 和 [U0～U8](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) 保留历史候选、证据及未验事项，不重复领取；新 profile 合同冻结前不得改变旧 DMA owner，候选不等于发布。
 
 当前各活动开发任务采用 [FAST_DEV 精简验证](docs/DEVELOPMENT_PLAN_V0.5.md#31-当前验证模式fast_dev所有-v05-任务适用)：核心功能和性能筛选优先，完整测试矩阵留待用户单独安排的集中验证；开发完成不等于正式验收或 release。
 

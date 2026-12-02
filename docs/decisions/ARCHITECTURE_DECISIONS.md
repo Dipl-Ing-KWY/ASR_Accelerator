@@ -198,3 +198,13 @@ TTS 新增参数与部署证据缺口统一跟踪于 [Issue #14](https://github.
 相关未决问题继续引用 [#1 CMA](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/1)、[#2 即时停采](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/2)、[#3 加速 DMA 恢复](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/3)、[#4 持续采集](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/4)、[#10 overlay 生命周期](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/10)、[#12 UART 独占](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/12)。本增量采用有限窗口、固定联合镜像、单 owner 和分层 Gate 控制范围；没有产生这些问题已解决的新证据。
 
 禁止把内存直接映射、普通 flush/invalidate、线程退出或等待截止当作设备停止与 DMA 可回收的证据。音频实际流与 DMA 生命周期继续遵从 M5 及 Linux DMA API；通用机制来源见 [DMA API](https://docs.kernel.org/core-api/dma-api.html) 和 [DMAEngine client](https://docs.kernel.org/driver-api/dmaengine/client.html)，目标 provider 行为仍须按固定版本实证。来源和接口具体论据在 M10/M11 内链接，不新增未经读取的寄存器地址、时序值或部署保证。
+
+## 16. v0.6 自主矩阵访存（2026-12-02）
+
+| ADR | 状态与决策 | 代价 / 验证 |
+|---|---|---|
+| ADR-043 | 用户方向确认 / Proposed profile：热路径不由 PS 构造每 work packet，M5 独占 DDR 内存 lease/授权与 job；M6 在独立版本合同下独占专属 DataMover 命令与状态。ADR-007 继续适用于旧 Simple/BTT19/音频，不允许双重控制 | V06-01 冻结接口、ABI、mapping、地址边界、完成/停写和 reset/quarantine；V06-02～05 取证。未冻结不得启用 |
+| ADR-044 | Proposed：A 原始 row-major，B 优先模型准备/加载时一次性 panel-major；PL 在线重排、复用及标准 C 写回。原始 B 访问可对照，不强制每次 PS pack | V06-03/04/05 比较 burst、资源、完整路径；不以一次性预布局计为热路径加速以外的收益 |
+| ADR-045 | Proposed：先单 HP0 自主搬运，再独立评估宽 AXIS、数据域时钟和 HP0+HP2；HP1 audio 保留，M8 100 MHz | 单 HP 64-bit，宽 AXIS 不等于物理带宽增加；V06-00/06 实测、CDC、route、DDR 争用后选型，未测为 TBD |
+
+[V06 执行计划](../DEVELOPMENT_PLAN_V0.6.md)。以上为新开发方向，未冻结详细 ABI，也未取得任何新硬件/性能证据；不关闭既有 Issue 或门。
