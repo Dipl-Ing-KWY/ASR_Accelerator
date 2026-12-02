@@ -1,0 +1,19 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <1>;
+			matrix@43c40000 {
+				compatible = "asr,matrix-job-v1";
+				reg = <0x43c40000 0x10000>;
+				interrupt-parent = <&intc>;
+				interrupts = <0 31 4>;
+				status = "disabled";
+			};
+		};
+	};
+};

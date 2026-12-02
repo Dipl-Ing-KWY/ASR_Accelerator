@@ -202,4 +202,4 @@ git status --short
 |V06-05|离线 RTL 定向通过，部署待验|[私有行主序 C 与双向退休](../reports/P4-003/20261202-v06-05-private-c/summary.md)|
 |V06-06|W0 RTL 基线已采集，板测待验|[事件窗口、配对与上板流程](../reports/P4-003/20261202-v06-06-w0-events/summary.md)|
 |V06-07|DEV_DEFERRED|实验范围仅 OUT/FFN3；等待同边界板测局部收益与原图无回退证据|
-|V06-08|离线交接已准备；整机 ROUTE/BOARD/PERF 待验|[PS/RTL 退休边界、恢复清单与验证范围](../reports/P7-003/20261202-v06-08-readiness/summary.md)，[实验 AXI-Lite/IRQ 定向验证](../reports/P4-003/20261202-v06-mmio/summary.md)，[W0 独立 BD/route 输入](../reports/P7-003/20261202-v06-w0-route-inputs/summary.md)|
+|V06-08|离线交接已准备；整机 ROUTE/BOARD/PERF 待验|[PS/RTL 退休边界、恢复清单与验证范围](../reports/P7-003/20261202-v06-08-readiness/summary.md)，[实验 AXI-Lite/IRQ 定向验证](../reports/P4-003/20261202-v06-mmio/summary.md)，[W0 独立 BD/route 输入](../reports/P7-003/20261202-v06-w0-route-inputs/summary.md)，[Linux probe 与租约 HOST 验证](../reports/P7-003/20261202-v06-w0-driver-review/summary.md)|

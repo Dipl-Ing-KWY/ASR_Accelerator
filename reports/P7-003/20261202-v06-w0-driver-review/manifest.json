@@ -1,0 +1,9 @@
+{
+  "baseline": "c874614",
+  "deployable": false,
+  "HOST": {"retirement_cases": 14, "identity_cases": 2, "log": "host.log"},
+  "target_module": "BLOCKED: matching configured output tree and Module.symvers unavailable",
+  "DT": "disabled review source; target DTB composition deferred",
+  "BOARD": "DEFERRED",
+  "PERF": "DEFERRED"
+}
