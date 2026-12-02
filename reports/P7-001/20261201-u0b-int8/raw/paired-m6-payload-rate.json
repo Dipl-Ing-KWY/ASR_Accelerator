@@ -1,0 +1,23 @@
+{
+  "source_archive_sha256": "0d75a3a97824223a5ea6f561194c5ab1ee5f877ca17751369251208f985cfb34",
+  "source_commit": "ee0483b",
+  "decode_count": 30,
+  "boundary": "M6 START-to-output, whole overlap-aware logical payload",
+  "frequency_hz": 50000000,
+  "profiles": {
+    "t5": {
+      "cycles": 6410969,
+      "tx_bytes": 38350080,
+      "aggregate_payload_bytes_per_second": 310597664.7211989,
+      "rx_bytes": 1474560
+    },
+    "u6": {
+      "cycles": 6053662,
+      "tx_bytes": 38350080,
+      "aggregate_payload_bytes_per_second": 328930158.307484,
+      "rx_bytes": 1474560
+    }
+  },
+  "observed_frequency_hz": 49999999,
+  "clock_evidence": "same boot e33bcd6d-0a1d-4240-9c8d-2f0048b56c3f active stock T5 overlay; FPGA0_CLK_CTRL=0x00600600, IOPLL=0x00036000"
+}

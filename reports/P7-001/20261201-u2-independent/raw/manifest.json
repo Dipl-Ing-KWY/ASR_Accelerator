@@ -1,0 +1,41 @@
+{
+  "timed": 200,
+  "baseline": "53c3208664c4cd798eaae8079f2c6589ed9feb2d",
+  "warmup": 20,
+  "timer": "QueryPerformanceCounter",
+  "candidate": "5a2c91813939b79d7fb999b9145ec79c4570bf57",
+  "rounds": 6,
+  "compiler": "g++.exe (MinGW.org GCC-6.3.0-1) 6.3.0",
+  "assets": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "FE917E8F2414554958A683E5C25AADA9379A36E70C4627540E17EE0B40BD8674",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t5\\build\\t5-product-final\\hal_projection_tables.inc"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "CCFE2B85F94F8248A55E5154BA9CEF44398D4ECC7C253C47509F2848E10C5132",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-t5-byte-02\\oracle\\input.bin"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "7A6034FA5FB4F3FDF197A23FFF9330764EFCAA7582FEB28678AD8D7A44A9F558",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-t5-byte-02\\p1.a.bin"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "82F9DD274B298967F2BAC24A44BE2E8E792A11B43CF518FFEC872BC75208F646",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-t5-byte-02\\p1.b.bin"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "0BF74A4774196A8363057E8E89E73DA4F7582CF82A2AA1EBF35B906B993C8A0C",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-t5-byte-02\\p2.a.bin"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "3666FAD16D5093DF478272DABBDE67D0745824BEA90D5E17B090327BC1C8B8E3",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\reports\\P7-001\\20261201-u2-t5-byte-02\\p2.b.bin"
+    }
+  ]
+}

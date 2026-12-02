@@ -1,0 +1,36 @@
+{
+  "serial": [],
+  "python": "Python 3.11.5",
+  "ps": "7.6.9",
+  "tools": [
+    {
+      "Name": "python.exe",
+      "Source": "D:\\anaconda3\\python.exe"
+    },
+    {
+      "Name": "vivado.bat",
+      "Source": "D:\\vivado\\2025.2\\Vivado\\bin\\vivado.bat"
+    },
+    {
+      "Name": "xvlog.bat",
+      "Source": "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.bat"
+    },
+    {
+      "Name": "xelab.bat",
+      "Source": "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.bat"
+    },
+    {
+      "Name": "xsim.bat",
+      "Source": "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.bat"
+    },
+    {
+      "Name": "ssh.exe",
+      "Source": "C:\\WINDOWS\\System32\\OpenSSH\\ssh.exe"
+    },
+    {
+      "Name": "iverilog.exe",
+      "Source": "D:\\iverilog\\bin\\iverilog.exe"
+    }
+  ],
+  "git": "git version 2.44.0.windows.1"
+}

@@ -316,7 +316,8 @@ def render_generated(output: Path, blocks: list[dict], profile_identity: dict,
         "inventory": inventory_identity, "schedule_profile": profile_identity,
         "blocks": [{"name": block["name"], "node": block["node"],
                     "a_shape": block["a_shape"], "b_shape": block["b_shape"],
-                    "y_shape": block["y_shape"], "projection_id": block["projection_id"]}
+                    "y_shape": block["y_shape"], "projection_id": block["projection_id"],
+                    "weight_sha256": block["weight_sha256"]}
                    for block in blocks],
         "files": table_manifest["files"], "profile": table_manifest["profile"],
         "reference_config": table_manifest["reference_config"],
@@ -340,8 +341,9 @@ def render_generated(output: Path, blocks: list[dict], profile_identity: dict,
                    "static const OpShape kBatchShapes[] = {"]
     for block in blocks:
         shape_lines.append(
-            "    {static_cast<hal::Projection>(%d), {%s}, {%s}, {%s}}," % (
-                block["projection_id"] - 1, ", ".join(map(str, block["a_shape"])),
+                '    {static_cast<hal::Projection>(%d), "%s", "%s", "%s", {%s}, {%s}, {%s}},' % (
+                block["projection_id"] - 1, block["node"], block["weight_sha256"], sha256(output / block["name"] / "schedule.json"),
+                ", ".join(map(str, block["a_shape"])),
                 ", ".join(map(str, block["b_shape"])), ", ".join(map(str, block["y_shape"]))))
     shape_lines.extend(("};", ""))
     (generated / "ffn_batch_shapes.inc").write_text("\n".join(shape_lines), encoding="ascii", newline="\n")

@@ -1,0 +1,61 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec  1 22:31:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script 'D:/vivado/2025.2/Vivado/scripts/Vivado_init.tcl'
+vivado-mcp server ready on port 9999
+source reports/P7-001/20261201-u0b-int8/raw/probe-device.tcl
+# open_hw_manager
+open_hw_manager: Time (s): cpu = 00:00:20 ; elapsed = 00:00:13 . Memory (MB): peak = 545.027 ; gain = 222.473
+# connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2025.2
+  **** Build date : Oct 28 2025 at 10:03:13
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2025.2.0
+  ****** Build date   : Nov 14 2025-00:16:52
+    **** Build number : 2025.2.1763075812
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+connect_hw_server: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 549.012 ; gain = 3.984
+# set targets [get_hw_targets -quiet]
+# puts "U0B_TARGET_COUNT [llength $targets]"
+U0B_TARGET_COUNT 1
+# foreach target $targets {
+#     current_hw_target $target
+#     open_hw_target
+#     set devices [get_hw_devices -quiet]
+#     puts "U0B_DEVICE_COUNT [llength $devices]"
+#     foreach device $devices {
+#         puts "U0B_DEVICE [get_property PART $device]"
+#     }
+#     close_hw_target
+# }
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+U0B_DEVICE_COUNT 2
+U0B_DEVICE arm_dap
+U0B_DEVICE xc7z020
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+# disconnect_hw_server
+# close_hw_manager
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 22:31:41 2026...

@@ -1,0 +1,191 @@
+{
+  "fclk0_hz": {
+    "t5-a": 99999999,
+    "u6": 99999999,
+    "t5-b": 99999999,
+    "restored": 49999999
+  },
+  "runs": {
+    "warm_cpu": {
+      "start_to_final_ns": 27521737245,
+      "rtf": 1.4398230283530908,
+      "first_ns": 1808342316,
+      "tail_ns": 8407070579,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {}
+    },
+    "warm_t5": {
+      "start_to_final_ns": 29098609693,
+      "rtf": 1.5223184479988252,
+      "first_ns": 1900443925,
+      "tail_ns": 9983943027,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "a_cpu": {
+      "start_to_final_ns": 28137266301,
+      "rtf": 1.4720249530193925,
+      "first_ns": 1830009552,
+      "tail_ns": 9022599635,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {}
+    },
+    "a_t5": {
+      "start_to_final_ns": 28556503190,
+      "rtf": 1.493957686470911,
+      "first_ns": 1882283953,
+      "tail_ns": 9441836524,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "a_u2": {
+      "start_to_final_ns": 28586161694,
+      "rtf": 1.4955092962644918,
+      "first_ns": 1934672635,
+      "tail_ns": 9471495028,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "a_both": {
+      "start_to_final_ns": 28345669710,
+      "rtf": 1.4829277541323567,
+      "first_ns": 1912729939,
+      "tail_ns": 9231003044,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "a_u6": {
+      "start_to_final_ns": 29119746278,
+      "rtf": 1.523424226371492,
+      "first_ns": 1898643949,
+      "tail_ns": 10005079612,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "b_cpu": {
+      "start_to_final_ns": 28248756520,
+      "rtf": 1.4778576583941776,
+      "first_ns": 1825218480,
+      "tail_ns": 9134089854,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {}
+    },
+    "b_t5": {
+      "start_to_final_ns": 29333675602,
+      "rtf": 1.5346161204148512,
+      "first_ns": 1905525073,
+      "tail_ns": 10219008936,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "b_u2": {
+      "start_to_final_ns": 28953720522,
+      "rtf": 1.5147384481206312,
+      "first_ns": 1941089893,
+      "tail_ns": 9839053856,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "b_both": {
+      "start_to_final_ns": 28841661557,
+      "rtf": 1.5088759883164369,
+      "first_ns": 1935222859,
+      "tail_ns": 9726994891,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    },
+    "b_u6": {
+      "start_to_final_ns": 28593266516,
+      "rtf": 1.4958809910538462,
+      "first_ns": 1878854449,
+      "tail_ns": 9478599850,
+      "events": 31,
+      "samples": 305835,
+      "irq_deltas": {
+        "62": 1440,
+        "61": 1440,
+        "63": 1440
+      }
+    }
+  },
+  "summary": {
+    "cpu": {
+      "median_start_to_final_ns": 28193011410.5,
+      "paired_delta_to_cpu_ns": [
+        0,
+        0
+      ]
+    },
+    "t5": {
+      "median_start_to_final_ns": 28945089396.0,
+      "paired_delta_to_cpu_ns": [
+        419236889,
+        1084919082
+      ]
+    },
+    "u2": {
+      "median_start_to_final_ns": 28769941108.0,
+      "paired_delta_to_cpu_ns": [
+        448895393,
+        704964002
+      ]
+    },
+    "both": {
+      "median_start_to_final_ns": 28593665633.5,
+      "paired_delta_to_cpu_ns": [
+        208403409,
+        592905037
+      ]
+    },
+    "u6": {
+      "median_start_to_final_ns": 28856506397.0,
+      "paired_delta_to_cpu_ns": [
+        982479977,
+        344509996
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec  1 21:46:20 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/Github_Project/ASR_Accelerator-int8-util-20261201/reports/P4-003/20261201-u4-int8/raw/ram-utilization.rpt
+| Design       : u4_panel_ram_probe
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------+--------+------------+------------+---------+------+-----+--------+--------+------------+
+|        Instance        | Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------+--------+------------+------------+---------+------+-----+--------+--------+------------+
+| u4_panel_ram_probe     |  (top) |         17 |         17 |       0 |    0 |   0 |     46 |      2 |          0 |
+|   (u4_panel_ram_probe) |  (top) |          1 |          1 |       0 |    0 |   0 |     14 |      2 |          0 |
++------------------------+--------+------------+------------+---------+------+-----+--------+--------+------------+
+
+

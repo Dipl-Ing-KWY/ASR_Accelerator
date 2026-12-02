@@ -1,0 +1,142 @@
+    localparam integer GROUP_TX_BYTES = 116752;
+    localparam integer GROUP_RX_BYTES = 2048;
+    localparam integer GROUP_TX_BEATS = GROUP_TX_BYTES / 8;
+    localparam [31:0] GROUP_ID = 32'h8000_0000;
+
+    task automatic start_group(input integer tag, input integer in_bytes);
+        write_reg(REG_JOB_GEN_LO,tag);
+        write_reg(REG_JOB_GEN_HI,37);
+        write_reg(REG_BLOCK_ID,1);
+        write_reg(REG_SHAPE_ID,1);
+        write_reg(REG_WORK_ID,GROUP_ID);
+        write_reg(REG_HOST_TAG,tag);
+        write_reg(REG_EXPECT_IN_BYTES,in_bytes);
+        write_reg(REG_EXPECT_OUT_BYTES,GROUP_RX_BYTES);
+        write_reg(REG_COMMAND,CMD_START);
+    endtask
+
+    task automatic send_group(input integer bad_keep_at, bad_last_at, input bit omit_tail);
+        for (integer beat=0; beat<GROUP_TX_BEATS; beat++) begin
+            @(negedge clk_compute);
+            if (stress && beat%17==3) begin
+                s_axis_tvalid=0;
+                @(negedge clk_compute);
+            end
+            s_axis_tvalid=1;
+            s_axis_tlast=beat==bad_last_at || (!omit_tail && beat==GROUP_TX_BEATS-1);
+            s_axis_tkeep=beat==bad_keep_at ? 8'h7f : 8'hff;
+            s_axis_tdata=packet[beat];
+            do @(posedge clk_compute); while (!s_axis_tready);
+            if (beat==bad_keep_at || beat==bad_last_at) break;
+        end
+        @(negedge clk_compute);
+        s_axis_tvalid=0; s_axis_tlast=0; s_axis_tkeep=8'hff;
+    endtask
+
+    task automatic consume_group;
+        integer word_index;
+        logic stalled;
+        logic [72:0] previous;
+        word_index=0; stalled=0;
+        while (word_index<GROUP_RX_BYTES/4) begin
+            @(negedge clk_compute);
+            m_axis_tready=!stress || active_cycle%9<5;
+            @(posedge clk_compute);
+            if (irq) $fatal(1,"premature terminal IRQ");
+            if (stalled && (!m_axis_tvalid ||
+                {m_axis_tdata,m_axis_tkeep,m_axis_tlast} !== previous))
+                $fatal(1,"AXIS instability during output backpressure");
+            stalled=m_axis_tvalid && !m_axis_tready;
+            previous={m_axis_tdata,m_axis_tkeep,m_axis_tlast};
+            if (m_axis_tvalid && m_axis_tready) begin
+                if (m_axis_tkeep!==8'hff || m_axis_tlast!==(word_index==GROUP_RX_BYTES/4-2) ||
+                    m_axis_tdata!=={golden[word_index+1],golden[word_index]})
+                    $fatal(1,"wrong grouped datum or external TLAST at word %0d",word_index);
+                word_index+=2;
+            end
+        end
+        @(negedge clk_compute);
+        m_axis_tready=0;
+    endtask
+
+    task automatic wait_terminal(input logic [2:0] reason, input logic [31:0] error_code);
+        while (!irq) @(negedge clk_compute);
+        check_reg(REG_IRQ_STATUS,32'(reason));
+        check_reg(REG_ERROR_CODE,error_code);
+    endtask
+
+    task automatic abort_stalled_result;
+        logic [72:0] held;
+        start_group(505,GROUP_TX_BYTES);
+        fork : aborted_transfer
+            send_group(-1,-1,0);
+            begin
+                while (!m_axis_tvalid) @(negedge clk_compute);
+                held={m_axis_tdata,m_axis_tkeep,m_axis_tlast};
+                write_reg(REG_COMMAND,CMD_ABORT);
+                if (irq || !m_axis_tvalid || {m_axis_tdata,m_axis_tkeep,m_axis_tlast} !== held)
+                    $fatal(1,"abort did not retain the single committed output beat");
+                m_axis_tready=1;
+                @(posedge clk_compute);
+                @(negedge clk_compute);
+                m_axis_tready=0;
+            end
+        join_any
+        disable aborted_transfer;
+        @(negedge clk_compute);
+        s_axis_tvalid=0; s_axis_tlast=0;
+        wait_terminal(IRQ_ABORTED,ERR_NONE);
+        if (m_axis_tvalid) $fatal(1,"new output was committed after abort");
+    endtask
+
+    initial begin
+        if (!$value$plusargs("packet=%s",filename)) $fatal(1,"missing packet fixture");
+        $readmemh(filename,packet);
+        if (!$value$plusargs("gold=%s",filename)) $fatal(1,"missing golden fixture");
+        $readmemh(filename,golden);
+        stress=$test$plusargs("STRESS");
+        reset_core();
+        start_group(500,GROUP_TX_BYTES);
+        fork send_group(-1,-1,0); consume_group(); join
+        wait_terminal(IRQ_DONE,ERR_NONE);
+        check_reg(REG_IN_BYTES_ACCEPTED,GROUP_TX_BYTES);
+        check_reg(REG_OUT_BYTES_ACCEPTED,GROUP_RX_BYTES);
+        write_reg(REG_IRQ_STATUS,IRQ_DONE);
+        check_reg(REG_STATUS,0);
+        $display("PASS U3_GROUP two works TX=%0d RX=%0d, one terminal DONE",GROUP_TX_BYTES,GROUP_RX_BYTES);
+
+        start_group(501,GROUP_TX_BYTES+8);
+        wait_terminal(IRQ_ERROR,ERR_EXPECT_IN);
+        reset_core();
+
+        start_group(502,GROUP_TX_BYTES);
+        m_axis_tready=1;
+        send_group(-1,9728,0);
+        wait_terminal(IRQ_ERROR,ERR_M7_INPUT);
+        reset_core();
+
+        start_group(503,GROUP_TX_BYTES);
+        m_axis_tready=1;
+        send_group(9729,-1,0);
+        wait_terminal(IRQ_ERROR,ERR_M7_INPUT);
+        reset_core();
+
+        start_group(504,GROUP_TX_BYTES);
+        m_axis_tready=1;
+        send_group(-1,-1,1);
+        wait_terminal(IRQ_ERROR,ERR_M7_INPUT);
+        reset_core();
+        abort_stalled_result();
+        reset_core();
+        start_group(506,GROUP_TX_BYTES);
+        fork send_group(-1,-1,0); consume_group(); join
+        wait_terminal(IRQ_DONE,ERR_NONE);
+        $display("PASS U3_GROUP_NEG length, early TLAST, middle TKEEP, missing TLAST, stalled abort and reset");
+        $finish;
+    end
+
+    initial begin
+        #8000000;
+        $fatal(1,"fixed group replay watchdog");
+    end
+endmodule

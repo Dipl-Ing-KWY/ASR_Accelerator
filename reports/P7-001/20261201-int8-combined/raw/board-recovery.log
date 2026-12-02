@@ -1,0 +1,19 @@
+UPTIME 2835.37 4093.79
+a_both          b_both          detached.txt    warm_cpu
+a_cpu           b_cpu           initial.txt     warm_t5
+a_t5            b_t5            module.sha256
+a_u2            b_u2            restore.result
+/tmp/u1u2-combined-live-01/a_both/adapter.exit 0
+/tmp/u1u2-combined-live-01/a_cpu/adapter.exit 0
+/tmp/u1u2-combined-live-01/a_t5/adapter.exit 0
+/tmp/u1u2-combined-live-01/a_u2/adapter.exit 0
+/tmp/u1u2-combined-live-01/b_both/adapter.exit 0
+/tmp/u1u2-combined-live-01/b_t5/adapter.exit 0
+/tmp/u1u2-combined-live-01/b_u2/adapter.exit 0
+/tmp/u1u2-combined-live-01/warm_cpu/adapter.exit 0
+/tmp/u1u2-combined-live-01/warm_t5/adapter.exit 0
+/tmp/u1u2-combined-live-01/restore.result DETACHED_TEST_OVERLAY_IDLE
+MemAvailable:     888976 kB
+CmaTotal:          16384 kB
+CmaFree:           16116 kB
+ 1351 root      2260 S    grep -E mic-live|asr-bench|asr-u2

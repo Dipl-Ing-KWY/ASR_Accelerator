@@ -1,0 +1,16 @@
+{
+  "a_bytes": 98304,
+  "b_bytes": 1179648,
+  "parameter_bytes": 384,
+  "tx_bytes": 1278336,
+  "rx_bytes": 49152,
+  "k_vectors": 73728,
+  "lane_macs": 18874368,
+  "min_tx_beats": 159792,
+  "ideal_k_time_ns": 737280,
+  "historical_m6_cycles": {
+    "steady": 195696,
+    "stress": 244703
+  },
+  "min_raw_ab_once_bytes": 688128
+}

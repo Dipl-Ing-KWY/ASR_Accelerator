@@ -1,0 +1,20 @@
+{
+  "source": "06db1b7e3f45a6fdff496fda555b02afb5a485e0",
+  "files": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "1F69A21D9B303F6CB034DA70AA70240755E1FABBD0619F43F20058E3E652C136",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\build\\arm\\u2-review-20261201-r9-t5-marker\\asr-sherpa-hybrid"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "B57F5660BD4AC0537AF8A1A90431E6C16E32A0C49DE73F4D54B7E24ADEC2F09D",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\build\\arm\\u2-review-20261201-r10-generic-marker\\asr-sherpa-hybrid"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "4C2722CF29057DDE0D2896A2B2409857CE42FB03E40B4CF5B0D6E81C7F9A912F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-int8-util-20261201\\build\\arm\\u2-review-20261201-r9-t5-marker\\mic-live-stream"
+    }
+  ]
+}

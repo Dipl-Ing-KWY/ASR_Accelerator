@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+$')][string]$RunId,
     [string]$HalTable,
+    [string]$ShapeTable,
     [string]$PointwiseModels
 )
 $ErrorActionPreference='Stop'
@@ -20,6 +21,7 @@ $inputs=@(
     'ps/pl_hal/job_planner.h',
     'ps/ort_custom_op/fixed_projection_op.cc',
     'ps/ort_custom_op/fixed_projection_op.h',
+    'ps/ort_custom_op/fixed_projection_sha256.h',
     'ps/include/asr_projection_exec_uapi.h',
     'ps/include/asr_fixed_projection_backend.h',
     'ps/include/asr_warm_ipc.h'
@@ -30,6 +32,8 @@ if (!$HalTable) {
 }
 foreach ($path in $inputs) { if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing $path" } }
 if ($HalTable -and !(Test-Path -LiteralPath $HalTable -PathType Leaf)) { throw "Missing $HalTable" }
+if (!$ShapeTable) { $ShapeTable='build/host/m4_sherpa_fixed_win02/generated/fixed_projection_op_shapes.inc' }
+if (!(Test-Path -LiteralPath $ShapeTable -PathType Leaf)) { throw "Missing $ShapeTable" }
 if ($PointwiseModels -and (!$HalTable -or !(Test-Path -LiteralPath $PointwiseModels -PathType Leaf))) {
     throw 'Pointwise runtime requires a generated HAL table and model identities'
 }
@@ -43,6 +47,8 @@ if ($HalTable) {
     & scp.exe -P 22422 @key $HalTable "${remote}:$guest/hal_projection_tables.inc"
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
+& scp.exe -P 22422 @key $ShapeTable "${remote}:$guest/fixed_projection_op_shapes.inc"
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 if ($PointwiseModels) {
     & scp.exe -P 22422 @key $PointwiseModels "${remote}:$guest/pointwise_conv1_models.inc"
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -97,8 +103,18 @@ fi
 file asr-sherpa-hybrid mic-live-stream
 sha256sum asr-sherpa-hybrid mic-live-stream
 '@
-& ssh.exe -p 22422 @key $remote (($build -replace "`r`n","`n").Replace('@RUN@',$RunId)) *>&1 | Tee-Object "$out/build.log"
+$remoteBuildFile="$out/remote-build.sh"
+[System.IO.File]::WriteAllText($remoteBuildFile, (($build -replace "`r`n","`n").Replace('@RUN@',$RunId)), [System.Text.UTF8Encoding]::new($false))
+& scp.exe -P 22422 @key $remoteBuildFile "${remote}:$guest/remote-build.sh"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$remoteBuildCommand="bash $guest/remote-build.sh > $guest/build.log 2>&1; echo `$? > $guest/build.rc"
+& ssh.exe -p 22422 @key $remote $remoteBuildCommand
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+& scp.exe -P 22422 @key "${remote}:$guest/build.log" "$out/build.log"
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$buildRc = (& ssh.exe -p 22422 @key $remote "cat $guest/build.rc").Trim()
+Get-Content -LiteralPath "$out/build.log"
+if ($buildRc -ne '0') { exit 1 }
 $outputs=@("${remote}:$guest/asr-sherpa-hybrid", "${remote}:$guest/mic-live-stream")
 if (!$HalTable) { $outputs += "${remote}:$guest/p6-002-projection-numeric" }
 & scp.exe -P 22422 @key @outputs $out

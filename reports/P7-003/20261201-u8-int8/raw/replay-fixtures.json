@@ -1,0 +1,31 @@
+{
+  "0": {
+    "source": "0.wav",
+    "wave_sha256": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+    "source_rate_hz": 16000,
+    "source_samples": 89784,
+    "replay_sha256": "3dbf92a906e56a97a02f888f9e57a024e8021663ece097235588c20a0a34e322",
+    "gzip_sha256": "60af6f29524bc20db09d4121279b39aaccba6dd75ebb71668826c603f121a557",
+    "periods": 66,
+    "input_frames": 270336,
+    "output_samples": 90112
+  },
+  "1": {
+    "source": "1.wav",
+    "wave_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+    "source_rate_hz": 16000,
+    "source_samples": 82449,
+    "replay_sha256": "7b642962f65b4a0f6dcfb5fbf33f2fa39d83607ef44610e9e754f55089bf965c",
+    "gzip_sha256": "3da974fec51c44083ece5c28b39d22e476265e635d398944e08be402826c11a3",
+    "periods": 61,
+    "input_frames": 249856,
+    "output_samples": 83286
+  },
+  "live": {
+    "replay_sha256": "638c4e0da29fdb68b4acf4a89cf2fcb8cf6f823d9e0b567c33bedec103793607",
+    "input_frames": 917504,
+    "output_samples": 305835,
+    "periods": 224,
+    "source": "microphone.pcm32le"
+  }
+}

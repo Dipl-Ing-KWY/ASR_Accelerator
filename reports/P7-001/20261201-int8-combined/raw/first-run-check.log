@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Github_Project\ASR_Accelerator-int8-util-20261201\reports\P7-001\20261201-int8-combined\raw\check_combined.py", line 27, in <module>
+    verify_process(path, "cpu" if cpu else "t5")
+  File "D:\Github_Project\ASR_Accelerator-int8-util-20261201\tests\dma\board\check_t5_streaming_pair.py", line 163, in verify_process
+    require(config == [{"intra_op_threads": "2", "fixed_backend": expected_backend}],
+  File "D:\Github_Project\ASR_Accelerator-int8-util-20261201\tests\dma\board\check_t5_streaming_pair.py", line 40, in require
+    raise EvidenceError(message)
+check_t5_streaming_pair.EvidenceError: t5: actual ORT thread/backend config differs from requested mode
+exit_code=1

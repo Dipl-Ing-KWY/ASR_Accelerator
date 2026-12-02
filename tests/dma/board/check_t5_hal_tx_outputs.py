@@ -25,8 +25,12 @@ def verify_projection(root: Path, node: str, ledger: dict, reference: bytes) -> 
     require(len(expected_rows) == 24, f"{node}: independent T5 oracle does not have 24 rows")
     direct = (root / f"{node}.direct.bin").read_bytes()
     template = (root / f"{node}.template.bin").read_bytes()
+    reused_path = root / f"{node}.reuse.bin"
+    reused = reused_path.read_bytes() if reused_path.exists() else None
     require(len(direct) == len(template) == sum(row["tx_bytes"] for row in expected_rows),
             f"{node}: public HAL TX size differs from frozen FILL/HIT schedule")
+    if reused is not None:
+        require(len(reused) == len(direct), f"{node}: reused TX buffer size differs from direct preparation")
     text = (root / f"{node}.works.tsv").read_text(encoding="ascii").splitlines()
     require(text and text[0].split() ==
             ["index", "tx_offset", "tx_bytes", "rx_bytes", "m0", "n0", "m_valid", "n_valid"],
@@ -46,12 +50,16 @@ def verify_projection(root: Path, node: str, ledger: dict, reference: bytes) -> 
                 f"{node}[{index}]: direct PreparedJob packet differs byte-for-byte from P1-006 oracle")
         require(template[local_offset:local_offset + length] == frozen,
                 f"{node}[{index}]: BuildPacketTemplate packet differs byte-for-byte from P1-006 oracle")
+        if reused is not None:
+            require(reused[local_offset:local_offset + length] == frozen,
+                    f"{node}[{index}]: reused TX slot differs byte-for-byte from P1-006 oracle")
         expected_size = (77832 if node == "p1" else 20488) if index in (0, 12) else (
             38920 if node == "p1" else 10248)
         require(length == expected_size, f"{node}[{index}]: FILL/HIT packet byte count mismatch")
         local_offset += length
     return {"projection": node, "works": 24, "tx_bytes": local_offset,
             "direct_sha256": sha(direct), "template_sha256": sha(template),
+            "reused_sha256": None if reused is None else sha(reused),
             "byte_for_byte_matches_p1_006_frozen_reference": True}
 
 

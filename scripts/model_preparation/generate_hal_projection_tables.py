@@ -135,6 +135,33 @@ def metadata_header(root, manifest):
     return lines
 
 
+def block_weight_sha256(root, block, schedule):
+    """Recover the fixed KxN weight bytes from packet segments independently."""
+    dims = schedule["gemm"]
+    weights = bytearray(dims["k"] * dims["n"])
+    seen = bytearray(len(weights))
+    packets = (root / block / "input_packets.bin").read_bytes()
+    for work in schedule["works"]:
+        packet_start = work["tx_slot_offset"]
+        for segment in work["segments"]:
+            if segment["role"] != "B":
+                continue
+            height, width = segment["valid_dims"]
+            if width != work["n_valid"]:
+                raise ValueError("weight segment N extent mismatch: " + block)
+            for row in range(height):
+                for col in range(width):
+                    dst = (segment["k0"] + row) * dims["n"] + work["n0"] + col
+                    src = packet_start + segment["byte_offset"] + row * width + col
+                    value = packets[src]
+                    if seen[dst] and weights[dst] != value:
+                        raise ValueError("repeated weight tile differs: " + block)
+                    weights[dst], seen[dst] = value, 1
+    if not all(seen):
+        raise ValueError("packet weights do not cover the fixed KxN matrix: " + block)
+    return hashlib.sha256(weights).hexdigest()
+
+
 def render_adapter(root, manifest):
     render(root, manifest)
     config_path = ROOT / manifest["reference_config"]["path"]
@@ -157,8 +184,13 @@ def render_adapter(root, manifest):
                 a[0] * a[1] != dims["m"] or a[2] != dims["k"] or
                 b != [dims["k"], dims["n"]] or y != [a[0], a[1], dims["n"]]):
             raise ValueError("shape config and validated schedule disagree")
-        lines.append("    {hal::Projection::%s, {%s}, {%s}, {%s}}," % (
-            name, ", ".join(map(str, a)), ", ".join(map(str, b)), ", ".join(map(str, y))))
+        weight_sha = block_weight_sha256(root, name, schedule)
+        if block.get("weight_sha256") != weight_sha:
+            raise ValueError("fixed weight identity differs from packet-derived bytes: " + name)
+        schedule_sha = manifest["files"][name + "/schedule.json"]["sha256"]
+        lines.append('    {hal::Projection::%s, "%s", "%s", "%s", false, {%s}, {%s}, {%s}},' % (
+            name, block["node"], weight_sha, schedule_sha,
+            ", ".join(map(str, a)), ", ".join(map(str, b)), ", ".join(map(str, y))))
     lines.extend(("};", ""))
     return "\n".join(lines)
 
@@ -184,6 +216,11 @@ def validate_t5_bundle(root):
     table_path = root / "work_table.json"
     if hashlib.sha256(table_path.read_bytes()).hexdigest() != manifest.get("work_table_sha256"):
         raise ValueError("T5 work table identity mismatch")
+    for relative, entry in manifest.get("generated_files", {}).items():
+        path = root / relative
+        if (not path.is_file() or path.stat().st_size != entry.get("bytes") or
+                hashlib.sha256(path.read_bytes()).hexdigest() != entry.get("sha256")):
+            raise ValueError("T5 generated file identity mismatch: " + relative)
     required = {
         "out": ("p1", 2432, 1011904,
                 "935fbd406ef993f29ecdce89ce03bb647729c72545170b401942358507dc08eb"),
@@ -300,6 +337,33 @@ def render_t5(root, manifest):
     return "\n".join(lines) + "\n"
 
 
+def render_t5_adapter(root, manifest):
+    """Emit M4 node/shape/weight/table identities from validated T5 packets."""
+    config = json.loads((ROOT / "configs/model_preparation/fixed_projection_reference.json").read_text(encoding="utf-8"))
+    by_node = {item["node"]: item for item in config["blocks"]}
+    lines = ["// Generated from the T5 profile and fixed M3 model configuration.",
+             "static const OpShape kOpShapes[] = {"]
+    for projection, name, source in (("out", "/out/MatMul_quant", "p1"),
+                                     ("ffn3", "/feed_forward3/out_proj/MatMul_quant", "p2")):
+        if name not in by_node:
+            raise ValueError("fixed config lacks T5 node: " + name)
+        schedule_path = source + "/schedule.json"
+        schedule = json.loads((root / schedule_path).read_text(encoding="utf-8"))
+        shape = by_node[name]
+        a, b, y = shape["a_shape"], shape["b_shape"], shape["y_shape"]
+        dims = schedule["gemm"]
+        if (a[0] * a[1] != dims["m"] or a[2] != dims["k"] or
+                b != [dims["k"], dims["n"]] or y != [a[0], a[1], dims["n"]]):
+            raise ValueError("T5 schedule and fixed model shape differ: " + name)
+        weight_sha = block_weight_sha256(root, source, schedule)
+        schedule_sha = manifest["generated_files"][schedule_path]["sha256"]
+        lines.append('    {hal::Projection::%s, "%s", "%s", "%s", true, {%s}, {%s}, {%s}},' % (
+            projection, name, weight_sha, schedule_sha,
+            ", ".join(map(str, a)), ", ".join(map(str, b)), ", ".join(map(str, y))))
+    lines.extend(("};", ""))
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle", type=Path, default=ROOT / "model/prepared/20261123-navigator-8x8-reference")
@@ -311,13 +375,22 @@ def main():
                         help="Generate legacy dual-projection dispatch tables for the locked 16x16 candidate")
     parser.add_argument("--t5-panel-cache", action="store_true",
                         help="Generate opt-in variable-length T5 FILL/HIT tables from the frozen T5 bundle")
+    parser.add_argument("--t5-adapter", action="store_true",
+                        help="Emit M4 OpShape identities alongside T5 HAL tables")
+    parser.add_argument("--shape-output", type=Path,
+                        help="Destination for the M4 OpShape include when --t5-adapter is selected")
     args = parser.parse_args()
     if args.t5_panel_cache:
         if args.navigator_16x16 or any((args.kernel, args.codec, args.adapter)):
             parser.error("--t5-panel-cache generates only HAL projection tables")
+        if args.t5_adapter and not args.shape_output:
+            parser.error("--t5-adapter requires --shape-output")
         manifest = validate_t5_bundle(args.bundle)
         with args.output.open("x", encoding="ascii", newline="\n") as stream:
             stream.write(render_t5(args.bundle, manifest))
+        if args.t5_adapter:
+            with args.shape_output.open("x", encoding="ascii", newline="\n") as stream:
+                stream.write(render_t5_adapter(args.bundle, manifest))
         return
     if args.navigator_16x16:
         if any((args.kernel, args.codec, args.adapter)):

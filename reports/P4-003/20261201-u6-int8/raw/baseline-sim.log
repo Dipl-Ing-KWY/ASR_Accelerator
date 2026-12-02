@@ -1,0 +1,6 @@
+PASS words=256 stalls=0 beats=128 first_to_last_cycles=382
+PASS words=255 stalls=1 beats=128 first_to_last_cycles=550
+PASS words=1 stalls=0 beats=1 first_to_last_cycles=1
+PASS deep_stall_then_cancel ready_on_cancel=0 prefetch_reads=1
+PASS deep_stall_then_cancel ready_on_cancel=1 prefetch_reads=1
+reports/P4-003/20261201-u6-int8/raw/tb_u6_tx_rate.sv:135: $finish called at 9950000 (1ps)

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+[ "$#" = 4 ]
+[ "$1" = HYBRID ]
+[ "$4" = - ]
+exec "${0%/*}/asr-cpu-custom" CPU_CUSTOM "$2" "$3" "$4"

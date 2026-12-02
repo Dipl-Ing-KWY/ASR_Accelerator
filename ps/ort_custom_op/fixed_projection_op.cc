@@ -1,5 +1,6 @@
 #include "fixed_projection_op.h"
 #include "job_planner.h"
+#include "fixed_projection_sha256.h"
 
 #include <algorithm>
 #include <chrono>
@@ -21,11 +22,16 @@ namespace asr {
 namespace fixed {
 struct OpShape {
     hal::Projection projection;
+    const char *node;
+    const char *weight_sha256;
+    const char *schedule_sha256;
+    bool t5_adapter;
     std::int64_t a[3], b[2], y[3];
 };
 #include "fixed_projection_op_shapes.inc"
 #ifdef ASR_POINTWISE_CONV1
-static constexpr OpShape kConv1Shape = {hal::Projection::conv1, {1, 608, 128}, {128, 384}, {1, 608, 384}};
+static constexpr OpShape kConv1Shape = {hal::Projection::conv1, "conv1", nullptr, nullptr, false,
+                                        {1, 608, 128}, {128, 384}, {1, 608, 384}};
 #endif
 #ifdef ASR_FFN_BATCH
 #include "ffn_batch_shapes.inc"
@@ -44,6 +50,17 @@ struct CachedPacket {
         : b_snapshot(std::move(weights)), packet_template(std::move(packet)) {}
     const std::vector<std::int8_t> b_snapshot;
     const hal::PacketTemplate packet_template;
+};
+struct SlotRelease {
+    std::mutex *lock = nullptr;
+    bool *busy = nullptr;
+    bool active = false;
+    ~SlotRelease() {
+        if (active) {
+            std::lock_guard<std::mutex> guard(*lock);
+            *busy = false;
+        }
+    }
 };
 
 struct SharedState {
@@ -146,8 +163,14 @@ struct FixedProjectionKernel {
 #endif
             if (!shape)
                 throw InputError("asr.fixed/invalid_input: unsupported projection shape");
+            const bool dynamic_conv1_identity = shape->node && std::strcmp(shape->node, "conv1") == 0;
+            if (!dynamic_conv1_identity &&
+                (!shape->node || !shape->weight_sha256 || !shape->schedule_sha256))
+                throw InputError("asr.fixed/invalid_input: generated model identity is incomplete");
             const hal::Projection projection = kind_ == ProjectionOpKind::ffn3_next
                                                 ? hal::Projection::ffn3_next : shape->projection;
+            const bool t5_static_path = shape->t5_adapter &&
+                (projection == hal::Projection::out || projection == hal::Projection::ffn3);
             const std::size_t rows = static_cast<std::size_t>(shape->a[0]*shape->a[1]);
             const std::size_t k = static_cast<std::size_t>(shape->b[0]);
             const std::size_t cols = static_cast<std::size_t>(shape->b[1]);
@@ -164,7 +187,14 @@ struct FixedProjectionKernel {
             bool cache_hit = false;
             std::size_t template_bytes = 0;
             std::shared_ptr<const CachedPacket> cached;
+            SlotRelease release;
+            std::shared_ptr<hal::ReusablePacketBuffer> overflow;
+            bool buffer_reused = false;
             std::unique_ptr<hal::PreparedJob> job_ptr;
+            if (legacy_pack_ && t5_static_path && shape->weight_sha256 &&
+                Sha256Hex(reinterpret_cast<const std::uint8_t *>(input.b), input.b_bytes) !=
+                    shape->weight_sha256)
+                throw InputError("asr.fixed/invalid_input: fixed weight identity mismatch");
             if (legacy_pack_) {
                 job_ptr.reset(new hal::PreparedJob(projection, input,
                                                    profile_ ? &pack_timing : nullptr));
@@ -175,19 +205,29 @@ struct FixedProjectionKernel {
                     std::lock_guard<std::mutex> guard(packet_lock_);
                     if (cached_packet_ &&
                         cached_packet_->packet_template.projection() == projection &&
-                        cached_packet_->b_snapshot.size() == input.b_bytes &&
-                        std::memcmp(cached_packet_->b_snapshot.data(), input.b, input.b_bytes) == 0) {
+                        ((t5_static_path && shape->schedule_sha256 &&
+                         (cached_packet_->packet_template.schedule_sha256() &&
+                          std::strcmp(cached_packet_->packet_template.schedule_sha256(), shape->schedule_sha256) == 0)) ||
+                         (!t5_static_path && cached_packet_->b_snapshot.size() == input.b_bytes &&
+                          std::memcmp(cached_packet_->b_snapshot.data(), input.b, input.b_bytes) == 0))) {
                         cached = cached_packet_;
                         cache_hit = true;
                     } else {
                         lookup_ns = ProfileNow() - lookup_start;
+                        if (t5_static_path && shape->weight_sha256 &&
+                            Sha256Hex(reinterpret_cast<const std::uint8_t *>(input.b), input.b_bytes) !=
+                                shape->weight_sha256)
+                            throw InputError("asr.fixed/invalid_input: fixed weight identity mismatch");
                         hal::PacketTemplate packet = hal::BuildPacketTemplate(
                             projection, input.b, input.b_bytes,
                             profile_ ? &template_timing : nullptr);
-                        const auto snapshot_start = ProfileNow();
-                        std::vector<std::int8_t> snapshot(input.b, input.b + input.b_bytes);
-                        if (profile_) template_timing.init_ns += ProfileNow() - snapshot_start;
-                        cached.reset(new CachedPacket(std::move(snapshot), std::move(packet)));
+                        if (t5_static_path && shape->schedule_sha256 &&
+                            std::strcmp(packet.schedule_sha256(), shape->schedule_sha256) != 0)
+                            throw InputError("asr.fixed/invalid_input: generated schedule identity mismatch");
+                        std::vector<std::int8_t> b_snapshot;
+                        if (!t5_static_path)
+                            b_snapshot.assign(input.b, input.b + input.b_bytes);
+                        cached.reset(new CachedPacket(std::move(b_snapshot), std::move(packet)));
                         cached_packet_ = cached;
                     }
                 }
@@ -196,14 +236,70 @@ struct FixedProjectionKernel {
                 pack_timing.weight_ns = template_timing.weight_ns;
                 template_bytes = cached->packet_template.size();
                 hal::PackTiming job_timing;
-                job_ptr.reset(new hal::PreparedJob(projection, input,
-                                                   cached->packet_template,
-                                                   profile_ ? &job_timing : nullptr));
+                if (!t5_static_path) {
+                    try {
+                        job_ptr.reset(new hal::PreparedJob(projection, input,
+                                                           cached->packet_template,
+                                                           profile_ ? &job_timing : nullptr));
+                    } catch (const std::invalid_argument &) {
+                        throw InputError("asr.fixed/invalid_input: fixed template weight or table mismatch");
+                    }
+                    pack_timing.init_ns += job_timing.init_ns;
+                    pack_timing.dynamic_ns += job_timing.dynamic_ns;
+                    if (profile_)
+                        std::fprintf(stderr,
+                            "ASR_PROJECTION_BUFFER chunk=%llu invocation=%llu retained=0 reused=0 tx_bytes=%llu dynamic_bytes=%llu template_bytes=%llu\n",
+                            static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
+                            static_cast<unsigned long long>(borrow.id_.invocation_sequence),
+                            static_cast<unsigned long long>(job_ptr->tx().size()),
+                            static_cast<unsigned long long>(job_ptr->dynamic_bytes()),
+                            static_cast<unsigned long long>(cached->packet_template.size()));
+                } else {
+                std::shared_ptr<hal::ReusablePacketBuffer> buffer;
+                {
+                    std::lock_guard<std::mutex> guard(packet_lock_);
+                    if (!reusable_slot_busy_) {
+                        if (reusable_slot_owner_ != cached) {
+                            auto replacement = std::make_shared<hal::ReusablePacketBuffer>();
+                            reusable_slot_owner_ = cached;
+                            reusable_slot_ = std::move(replacement);
+                        }
+                        buffer_reused = reusable_slot_->initialized_for(cached->packet_template);
+                        reusable_slot_busy_ = true;
+                        release.lock = &packet_lock_;
+                        release.busy = &reusable_slot_busy_;
+                        release.active = true;
+                        buffer = reusable_slot_;
+                    }
+                }
+                if (!buffer) {
+                    overflow.reset(new hal::ReusablePacketBuffer());
+                    buffer = overflow;
+                }
+                try {
+                    job_ptr.reset(new hal::PreparedJob(projection, input,
+                                                       cached->packet_template, buffer,
+                                                       profile_ ? &job_timing : nullptr));
+                } catch (const std::invalid_argument &) {
+                    throw InputError("asr.fixed/invalid_input: fixed template weight or table mismatch");
+                }
                 if (profile_) {
                     pack_timing.init_ns += job_timing.init_ns;
                     pack_timing.dynamic_ns += job_timing.dynamic_ns;
+                    std::fprintf(stderr,
+                        "ASR_PROJECTION_BUFFER chunk=%llu invocation=%llu retained=%u reused=%u tx_bytes=%llu dynamic_bytes=%llu template_bytes=%llu\n",
+                        static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
+                        static_cast<unsigned long long>(borrow.id_.invocation_sequence),
+                        release.active ? 1U : 0U, buffer_reused ? 1U : 0U,
+                        static_cast<unsigned long long>(job_ptr->tx().size()),
+                        static_cast<unsigned long long>(job_ptr->dynamic_bytes()),
+                        static_cast<unsigned long long>(cached->packet_template.size()));
+                }
                 }
             }
+            if (t5_static_path && shape->schedule_sha256 && job_ptr->schedule_sha256() &&
+                std::strcmp(job_ptr->schedule_sha256(), shape->schedule_sha256) != 0)
+                throw InputError("asr.fixed/invalid_input: generated schedule identity mismatch");
             const auto pack_end = ProfileNow();
             const hal::PreparedJob &job = *job_ptr;
             if (borrow.run_->cancelled()) throw std::runtime_error("asr.fixed/cancelled");
@@ -266,10 +362,10 @@ struct FixedProjectionKernel {
             if (profile_) {
                 const auto end = ProfileNow();
                 std::fprintf(stderr,
-                    "ASR_PROJECTION_PACK_PHASE chunk=%llu invocation=%llu mode=%s cache_hit=%u lookup_ns=%llu init_ns=%llu weight_ns=%llu dynamic_ns=%llu template_bytes=%llu\n",
+                    "ASR_PROJECTION_PACK_PHASE chunk=%llu invocation=%llu node=%s mode=%s cache_hit=%u lookup_ns=%llu init_ns=%llu weight_ns=%llu dynamic_ns=%llu template_bytes=%llu\n",
                     static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
                     static_cast<unsigned long long>(borrow.id_.invocation_sequence),
-                    legacy_pack_ ? "legacy" : "cached", cache_hit ? 1U : 0U,
+                    shape->node ? shape->node : "unknown", legacy_pack_ ? "legacy" : "cached", cache_hit ? 1U : 0U,
                     static_cast<unsigned long long>(lookup_ns),
                     static_cast<unsigned long long>(pack_timing.init_ns),
                     static_cast<unsigned long long>(pack_timing.weight_ns),
@@ -313,6 +409,9 @@ struct FixedProjectionKernel {
     const bool legacy_pack_;
     std::mutex packet_lock_;
     std::shared_ptr<const CachedPacket> cached_packet_;
+    std::shared_ptr<const CachedPacket> reusable_slot_owner_;
+    std::shared_ptr<hal::ReusablePacketBuffer> reusable_slot_;
+    bool reusable_slot_busy_ = false;
 };
 #ifdef ASR_POINTWISE_CONV1
 const std::atomic<bool> &cancellation_flag(const RunContext &run) noexcept {
