@@ -1,0 +1,48 @@
+apply-model-delta: OK
+asr_projection_full_replay.ko: OK
+asr-base: OK
+asr-u2: OK
+exec-t5.ko: OK
+exec-u1.ko: OK
+mic-live-stream: OK
+microphone.pcm32le.gz: OK
+model.delta: OK
+navigator_t5_projection_full_replay_v1.bin: OK
+panel16.dtbo: OK
+run_p6_002_full_projection.sh: OK
+t5.bin: OK
+u6.bin: OK
+asr-bench-threads: OK
+p1.a: OK
+p1.onnx: OK
+p1.y: OK
+p1.za: OK
+p2.a: OK
+p2.onnx: OK
+p2.y: OK
+p2.za: OK
+u0_cpu_projection: OK
+/run/media/mmcblk0p1/p1-003-smoke/model.int8.onnx: OK
+/run/media/mmcblk0p1/p1-003-smoke/tokens.txt: OK
+/run/media/mmcblk0p1/p1-003-smoke/runtime/libonnxruntime.so: OK
+/tmp/u6-int8-live-kit/model.offline.onnx: OK
+/tmp/u6-int8-live-kit/microphone.pcm32le: OK
+PASS_PROCESS cpu_off
+PASS_PROCESS cpu_on
+fpga_manager fpga0: writing asr/asr-u6-reference-t5.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+PASS_PROCESS t5_off
+PASS_PROCESS t5_on
+fpga_manager fpga0: writing asr/asr-u6-candidate.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+PASS_PROCESS u6_off
+PASS_PROCESS u6_on
+fpga_manager fpga0: writing asr/asr-u6-reference-t5.bin to Xilinx Zynq FPGA Manager
+OF: overlay: WARNING: memory leak will occur if overlay removed, property: /__symbols__/joint_dma
+xilinx-vdma 40400000.dma: Xilinx AXI DMA Engine Driver Probed!!
+PASS_PROCESS u1_on
+PASS_PROCESS u2_on
+CAMPAIGN_EXIT=0
+0d75a3a97824223a5ea6f561194c5ab1ee5f877ca17751369251208f985cfb34  /tmp/u6-int8-live-01.tgz
