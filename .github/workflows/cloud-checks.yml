@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: board-free-${{ github.ref }}
+  group: board-free-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.btt19_kbuild_object && 'kbuild' || 'checks' }}
   cancel-in-progress: true
 
 jobs:

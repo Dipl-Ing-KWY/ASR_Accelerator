@@ -1,0 +1,42 @@
+{
+  "basis": "Deterministic analysis of frozen group lengths and logical allocation; no DMA or performance measurement",
+  "group_ledger_sha256": "acc490a3d554515d3fb2533744d6bf57c02bf84173b82c8b21e995b1b0fb8504",
+  "group_tx_bytes": [
+    505952,
+    505952,
+    133216,
+    133216
+  ],
+  "group_rx_bytes": [
+    12288,
+    12288,
+    12288,
+    12288
+  ],
+  "decode_tx_bytes": 1278336,
+  "requested_allocation_bytes": {
+    "common": 518384,
+    "exact": 651672,
+    "increase": 133288
+  },
+  "group_tx_tail_bytes": {
+    "common": [
+      64,
+      64,
+      372800,
+      372800
+    ],
+    "exact": [
+      64,
+      64,
+      64,
+      64
+    ]
+  },
+  "decode_tail_fill_bytes_saved": 745472,
+  "decode_tail_verify_bytes_saved": 745472,
+  "guard_bytes": {
+    "front": 8,
+    "tail": 64
+  }
+}
