@@ -11,6 +11,11 @@ on:
       - 'tests/**'
       - 'third_party/**'
   workflow_dispatch:
+    inputs:
+      btt19_kbuild_object:
+        description: Compile BTT19 M5 with the pinned Navigator kernel
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +26,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name != 'workflow_dispatch' || !inputs.btt19_kbuild_object
     name: ${{ matrix.profile }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -47,4 +53,30 @@ jobs:
           path: |
             reports/**/${{ env.RUN_ID }}-${{ matrix.profile }}/
             build/tests/${{ env.RUN_ID }}-${{ matrix.profile }}/i2s_rx.json
+          retention-days: 30
+
+  btt19-kbuild-object:
+    if: github.event_name == 'workflow_dispatch' && inputs.btt19_kbuild_object
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install kernel build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex gcc-arm-linux-gnueabihf libelf-dev libssl-dev
+      - name: Compile the BTT19 ARM32 kernel object
+        run: bash scripts/verification/run_btt19_kbuild_object.sh "gha-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Upload compilation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: btt19-kbuild-object
+          path: |
+            build/btt19-kbuild/*/run.log
+            build/btt19-kbuild/*/module/*.log
+            build/btt19-kbuild/*/module/*.sha256
+            build/btt19-kbuild/*/module/build_identity.txt
           retention-days: 30

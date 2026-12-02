@@ -398,6 +398,10 @@ static bool exec_offline;
 static bool exec_initialized;
 #endif
 #ifdef ASR_BTT19_GROUP_EXEC
+static bool btt19_exact_tx_slots;
+module_param(btt19_exact_tx_slots, bool, 0400);
+MODULE_PARM_DESC(btt19_exact_tx_slots, "Allocate a separate exact-sized coherent TX slot for FFN3");
+
 static int projection_exec_batch_cancelled(u64 cancel_ptr);
 
 static void btt19_stop_expired(struct work_struct *work)
@@ -1961,6 +1965,18 @@ static int projection_exec_alloc_buffers(void)
 	ret = projection_exec_alloc_tx(&p.exec_tx[0], MAX_LEN);
 	if (ret)
 		return ret;
+	if (btt19_exact_tx_slots) {
+		const u32 ffn3_bytes = asr_btt19_groups[2].tx_bytes;
+
+		if (!ffn3_bytes || ffn3_bytes > MAX_LEN ||
+		    ffn3_bytes != asr_btt19_groups[3].tx_bytes ||
+		    asr_btt19_groups[0].tx_bytes != MAX_LEN ||
+		    asr_btt19_groups[1].tx_bytes != MAX_LEN)
+			return -EINVAL;
+		ret = projection_exec_alloc_tx(&p.exec_tx[1], ffn3_bytes);
+		if (ret)
+			return ret;
+	}
 #else
 	for (i = 0; i < ARRAY_SIZE(projection_ids); ++i) {
 		size_t work_bytes = exec_work_tx_capacity(projection_ids[i], false);
@@ -2283,8 +2299,9 @@ static long btt19_projection_ioctl(unsigned long arg)
 	p.job_id = p.job_gen;
 	p.user_tx = input;
 	p.user_tx_bytes = tx_bytes;
-	/* Both projections reuse one coherent group pair and a private staging result. */
-	ret = projection_exec_select_buffers(ASR_PROJECTION_EXEC_OUT);
+	/* Bind the slot once per job under exec_lock, after prior retirement. */
+	ret = projection_exec_select_buffers(btt19_exact_tx_slots ?
+					    req->projection : ASR_PROJECTION_EXEC_OUT);
 	if (ret)
 		goto out;
 	for (i = 0; i < 2; ++i) {
@@ -2309,9 +2326,12 @@ static long btt19_projection_ioctl(unsigned long arg)
 			goto recover;
 		memcpy(p.aggregate + g->job_rx_offset_bytes, p.rxbuf + GUARD, g->rx_bytes);
 		if (profile_detail)
-			pr_info("ASR_BTT19 GROUP job_id=%llu tag=%u selector=%08x tx=%u rx=%u cycles=%llu\n",
+			pr_info("ASR_BTT19 GROUP job_id=%llu tag=%u selector=%08x tx=%u rx=%u cycles=%llu tx_slot_bytes=%zu tx_tail_bytes=%zu stage_ns=%llu verify_ns=%llu\n",
 				(unsigned long long)p.job_id, work.tag, work.work, work.in_len,
-				work.out_len, (unsigned long long)p.work_profile.m6_cycles);
+				work.out_len, (unsigned long long)p.work_profile.m6_cycles,
+				p.txbuf_bytes, p.txbuf_bytes - GUARD - work.in_len,
+				(unsigned long long)p.work_profile.copy_ns,
+				(unsigned long long)p.work_profile.verify_ns);
 	}
 	ret = btt19_cancelled();
 	if (ret)

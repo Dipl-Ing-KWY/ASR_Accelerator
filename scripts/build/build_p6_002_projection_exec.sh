@@ -12,6 +12,14 @@ m6=$(realpath -- "$3")
 board=$(realpath -- "$4")
 vectors=$(realpath -- "$5")
 out=$(realpath -m -- "$6")
+target=modules
+artifact=asr_projection_exec.ko
+kernel_outputs=("$obj/Module.symvers")
+if [[ ${ASR_PROJECTION_EXEC_OBJECT_ONLY:-0} == 1 ]]; then
+    target=asr_projection_exec.o
+    artifact=$target
+    kernel_outputs=()
+fi
 board_inputs=("$board/asr_m6_joint_board_generated.h")
 kbuild_mode=
 if [[ ${ASR_BTT19_GROUP_EXEC:-0} == 1 ]]; then
@@ -19,7 +27,7 @@ if [[ ${ASR_BTT19_GROUP_EXEC:-0} == 1 ]]; then
     kbuild_mode="-DASR_BTT19_GROUP_EXEC"
 fi
 for file in "$src/Makefile" "$src/drivers/dma/xilinx/xilinx_dma.c" \
-            "$obj/.config" "$obj/Module.symvers" "$obj/include/generated/autoconf.h" \
+            "$obj/.config" "${kernel_outputs[@]}" "$obj/include/generated/autoconf.h" \
             "$m6/asr_m6_control_generated.h" "${board_inputs[@]}" \
             "$vectors/asr_projection_full_replay_vectors_generated.h" \
             "$vectors/control_profile.json"; do
@@ -83,10 +91,10 @@ if [[ -n $kbuild_mode ]]; then
     printf 'ccflags-y += %s\n' "$kbuild_mode" >> "$out/Makefile"
 fi
 {
-    printf 'command: make -C %q O=%q ARCH=arm CROSS_COMPILE=%q M=%q W=1 modules\n' "$src" "$obj" "$CROSS_COMPILE" "$out"
-    make -C "$src" O="$obj" ARCH=arm CROSS_COMPILE="$CROSS_COMPILE" M="$out" W=1 modules
+    printf 'command: make -C %q O=%q ARCH=arm CROSS_COMPILE=%q M=%q W=1 %q\n' "$src" "$obj" "$CROSS_COMPILE" "$out" "$target"
+    make -C "$src" O="$obj" ARCH=arm CROSS_COMPILE="$CROSS_COMPILE" M="$out" W=1 "$target"
 } 2>&1 | tee "$out/kbuild.log"
-sha256sum "$out/asr_projection_exec.ko" | tee "$out/build_hashes.sha256"
+sha256sum "$out/$artifact" | tee "$out/build_hashes.sha256"
 printf 'kernel_source=%s\nkernel_output=%s\nprovider_sha256=%s\ncontrol_profile_sha256=%s\n' \
     "$src" "$obj" "$actual" "$m6_sha" > "$out/build_identity.txt"
 if [[ -n $kbuild_mode ]]; then
