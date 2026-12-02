@@ -16,13 +16,14 @@ static irqreturn_t asr_w0_disabled_irq(int irq, void *data)
 }
 
 /* Reject another enabled DT consumer even when its driver has not bound. */
-static bool asr_w0_spi_conflicts(struct device_node *self, struct device_node *gic)
+static bool asr_w0_spi_conflicts(struct device_node *self, struct device_node *gic,
+				 const char *property)
 {
-	struct device_node *node;
+	struct device_node *node = NULL;
 	struct of_phandle_args spec;
 	int i;
 
-	for_each_of_allnodes(node) {
+	while ((node = of_find_node_with_property(node, property))) {
 		if (node == self || !of_device_is_available(node))
 			continue;
 		for (i = 0; !of_irq_parse_one(node, i, &spec); ++i) {
@@ -43,7 +44,7 @@ static int asr_w0_probe(struct platform_device *pdev)
 	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	struct of_phandle_args spec;
 	void __iomem *regs;
-	int irq, err;
+	int irq, err, len;
 	bool spi_ok;
 
 	if (!res || res->start != 0x43c40000 || resource_size(res) != SZ_64K)
@@ -55,9 +56,11 @@ static int asr_w0_probe(struct platform_device *pdev)
 		  of_device_is_compatible(spec.np, "arm,pl390")) &&
 		 spec.args_count == 3 && spec.args[0] == 0 && spec.args[1] == 31 &&
 		 spec.args[2] == IRQ_TYPE_LEVEL_HIGH &&
-		 !asr_w0_spi_conflicts(pdev->dev.of_node, spec.np);
+		 !asr_w0_spi_conflicts(pdev->dev.of_node, spec.np, "interrupts") &&
+		 !asr_w0_spi_conflicts(pdev->dev.of_node, spec.np, "interrupts-extended");
 	of_node_put(spec.np);
-	if (!spi_ok || of_irq_count(pdev->dev.of_node) != 1)
+	if (!spi_ok || of_find_property(pdev->dev.of_node, "interrupts-extended", NULL) ||
+	    !of_find_property(pdev->dev.of_node, "interrupts", &len) || len != 3 * sizeof(__be32))
 		return -EINVAL;
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0)
@@ -86,4 +89,5 @@ static struct platform_driver asr_w0_driver = {
 	.driver = { .name = "asr-matrix-w0-review", .of_match_table = asr_w0_matches },
 };
 module_platform_driver(asr_w0_driver);
+MODULE_DESCRIPTION("Navigator W0 read-only identity and resource probe");
 MODULE_LICENSE("GPL");

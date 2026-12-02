@@ -13,7 +13,7 @@ pack)
     [[ $# == 2 ]]
     out=$(realpath -m "$2")
     cd "$root"
-    list=(scripts/verification/check_w0_linux_dt.py scripts/build/prepare_navigator_w0_linux.sh "$overlay" ps/driver/asr_matrix_w0_probe.c
+    list=(scripts/verification/check_w0_of_exports.sh scripts/verification/check_w0_linux_dt.py scripts/build/prepare_navigator_w0_linux.sh "$overlay" ps/driver/asr_matrix_w0_probe.c
           ps/driver/asr_matrix_w0_review.h ps/driver/asr_matrix_submit_v1.h ps/include/asr_matrix_job_v1.h
           tests/dma/mock/w0_driver_retire.c tests/dma/mock/w0_driver_lifetime.cc reports/P3-002/20261124-linux-staging/manifest.json
           reports/P7-001/20261202-v05-03-kbuild/raw/navigator-kernel.config.gz)
@@ -69,6 +69,7 @@ module)
     git -C "$src" diff --quiet HEAD --
     check_hash "$config" "$kbuild/.config"
     check_hash "$symbols" "$kbuild/Module.symvers"
+    "$root/scripts/verification/check_w0_of_exports.sh" "$src" "$kbuild/Module.symvers"
     [[ $(cat "$kbuild/include/config/kernel.release") == "$kernel" ]]
     test -s "$kbuild/include/generated/autoconf.h"
     : "${CROSS_COMPILE:?source the target ARM SDK environment}"
