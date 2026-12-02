@@ -19,6 +19,8 @@
 
 7. 当前加速器优化从 [INT8 供数、调度与利用率优化执行计划](docs/ACCELERATOR_THROUGHPUT_OPTIMIZATION_PLAN.md) v2.0 领取 U0～U8。保持 16×16、100 MHz、原 INT8 数值合同，继承已板测 T3/T5；先做 U0a 计数/CPU 参考冻结、并行 U1 M5 轻量化与 U2 权重池/buffer 复用，再推进 U3 固定组自主执行、U4 A/B 复用、U5 连续 K、U6 结果流水；U7 物理带宽扩展依测量决定，U8 以同精度完整 ASR CPU 净加速验收。实现锚点为吞吐分支 `53c32086`，领取时核对后代。此前 INT4 I0～I7 已撤销，不领取精度切换、扩大阵列或 M8 提频任务。新增实现与板测待执行。
 
+8. 无开发板时按[云端开发指南](docs/CLOUD_DEVELOPMENT.md)配置 Codex Cloud，运行 Linux/ARM32 PS 检查、RTL 仿真与综合。
+
 ## 许可与署名
 
 项目原创代码和文档采用 [Apache License 2.0](LICENSE)，允许商业与研究使用、修改及再分发。再分发时须附上许可证，保留适用的版权与 [NOTICE](NOTICE) 署名，并对改过的文件作显著标记。Linux 驱动、UAPI 头文件及其他明确标注的文件沿用各自条款。模型、数据集、样例录音及第三方依赖按各自的来源和许可使用。[许可范围](NOTICE) · [第三方来源](third_party/README.md) · [固定模型来源](configs/model_preparation/fixed_source.json)
