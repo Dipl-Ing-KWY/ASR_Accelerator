@@ -1,0 +1,5 @@
+HOST: 12288 INT32 matched; 73728 logical M8 vectors
+reports/P7-001/20261201-u2-t5-byte-02/p2.a.bin: OK
+/tmp/tmp.RvNAfvUnsk/p2.bpanel.i8: OK
+/tmp/tmp.RvNAfvUnsk/p2.c.i32le: OK
+FFN3 HOST: 6144 Golden words; normal publish once; withheld B, missing IRQ exit and corrupt C quarantined; all retries denied

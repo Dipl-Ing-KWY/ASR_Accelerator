@@ -19,7 +19,7 @@
   "static": "archived BD checks, engine lint, legacy preprocessor comparison",
   "VIVADO_BD": "Windows adjusted c874614 validated and audited",
   "ROUTE": "e39db1d integrated 100 MHz setup and hold met; audio CDC/external timing open",
-  "BOARD": "COM6 maintenance inventory only; W0 identity pending",
+  "BOARD": "50 MHz read-only W0 identity and maintenance recovery verified by COM6 operator",
   "PERF": "unmeasured",
   "deployable": false,
   "windows_hashes": "windows-first-route.sha256",
@@ -35,5 +35,32 @@
     "unconstrained_internal_endpoints": 0,
     "timing_sha256": "e7750b4cec266ae0c4ba213c14afa5218dfb104e597e30e4f1cf76222bc1bd62",
     "dcp_sha256": "c41c8eae7a37d3c060a2ae284d6ed0d7811dfbfec41b44d6cf442351debb791b"
+  },
+  "board_identity": {
+    "clock_hz": 50000000,
+    "gate_transitions": [
+      1,
+      0,
+      1
+    ],
+    "fclk_ctrl": "0x00600600",
+    "gate_module_sha256": "95e0e63673b0091a4d8685d655cec2f8227abbcde7b6a0d9ea519ec06b764a5b",
+    "gate_log_sha256": "0ab7a4b1378cae83f8d005c2476bcb50d64b3a5cfc80f7ce34b4588ad6ef2732",
+    "bootgen_raw_sha256": "778076dd6c026e3c8caa1c95516a2536a9e74ba05cde4f17478232bdb078a922",
+    "identity_log_sha256": "9e2d7999e0bc1fc660de791454bffccc30d23fb1c916a93d5ed560440d5f4112",
+    "recovery_log_sha256": "f8688ad7b72d3e8490dfbba59d4adc302c357b734ac3b66827a9f8a77f465dec",
+    "id_build_config_abi": [
+      "4d4a5631",
+      "f6060001",
+      "f6064001",
+      "00000001"
+    ],
+    "status_error_rd_pending_wr_pending": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dma_started": false
   }
 }
