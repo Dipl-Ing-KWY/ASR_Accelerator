@@ -189,3 +189,12 @@ git status --short
 - Linux [DMA API](https://docs.kernel.org/core-api/dma-api.html) 与 [DMA API HOWTO](https://docs.kernel.org/core-api/dma-api-howto.html)：device mapping、DMA address、coherent/streaming buffer 与同步；最终以固定内核/设备配置为准。
 
 **本提交只规划 v0.6、记录候选架构决策、更新任务入口，不包含新增 RTL/驱动/板测，不修改既有正式发布门。**
+
+### V06 当前开发状态
+
+|任务|状态|证据或前置条件|
+|---|---|---|
+|V06-00|DEV_DONE（离线）；BOARD/PERF BLOCKED|[真实双投影基线](../reports/P7-001/20261202-v06-00-baseline/summary.md)|
+|V06-01|BLOCKED（硬件合同冻结）|需 Vivado 2025.2 实际生成的独立 DataMover 配置、端口与生命周期证据|
+|V06-02～05|BLOCKED|01 尚未冻结；沿用上表各直接依赖|
+|V06-06～08|DEV_DEFERRED|按各自依赖推进，07 需要收益证据，08 需要匹配板包与板测|
