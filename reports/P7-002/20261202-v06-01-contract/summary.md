@@ -15,3 +15,7 @@ S2MM 复跑：用生成工程的副本运行 scripts/verification/probe_matrix_d
 RTL 仅上述单写定向有实际 IP 仿真证据，SYNTH/ROUTE 未运行，BOARD/PERF BLOCKED。部署 hash 空。当前任务状态统一见开发计划。
 
 下一组：probe_matrix_read.tcl（同目录、同一 XPR/VEO 参数）。第一笔 MM2S 检查 AR、延迟 R、单拍流与 tag5 状态；第二笔 tag6 在 AR 接受后停止发命令、拒供 R 64 拍，记录仍有 outstanding 的事实。仅 HOST Tcl 展开及占位模块静态编译通过，真实 XSim 待跑。两个 marker 与 passed=1 均须出现。隔离策略、IRQ 验证边界见实现规格。
+
+### 上层所有者 HOST mock
+
+复跑：`python -B tests/dma/mock/check_matrix_lease.py`。独立定向脚本逐事件对照预期 START、隔离、发布和释放副作用，并核对最终 lease 与 OFFLINE；轨迹见 lease-traces.log。正常用例覆盖过早 IRQ、旧 generation、重复 handler 和下一代中的陈旧 IRQ。扣 R、扣 B 两例分别在超时后送来迟到响应与重复 IRQ，原 lease 保持，发布/回收/新 START 均为零。三条轨迹匹配。模型采用单槽、每方向一个响应、显式 handler 进入/退出和同步事件调度。生产 RTL、Linux IRQ 并发、DMA 映射及实板仍待联合验证；本轮未接收新的 MM2S 实际 IP 结果。

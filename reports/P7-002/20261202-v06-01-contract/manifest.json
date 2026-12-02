@@ -9,7 +9,10 @@
     "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "8373e6c2455bd3fb9ab273340dadc940dbe7a6fd9ae5e11740b2edb772ebc754",
     "scripts/build/probe_matrix_datamover.tcl": "b650d3707ce40f987dd59dcdd00962414ef9915b8902fa4efb3e09154c1400ad",
     "scripts/verification/probe_matrix_drain.tcl": "77fb82564b7740691f3fc7ea18d001f337eae28ccac381ea81f73f81f03201d5",
-    "scripts/verification/probe_matrix_read.tcl": "706f856eecc6f335e713bded744fe0f862e7d009bde1f9745e037042233a739d"
+    "scripts/verification/probe_matrix_read.tcl": "706f856eecc6f335e713bded744fe0f862e7d009bde1f9745e037042233a739d",
+    "tests/dma/mock/matrix_lease_mock.py": "4af8c756f1f4555649b2ec971473f4708dc7bc5b8373ed004b051aac78c6ef0e",
+    "tests/dma/mock/check_matrix_lease.py": "c49418d885e3e18f11d09fd5807d08997ff009b3f7a858823067753d98d4c44e",
+    "reports/P7-002/20261202-v06-01-contract/lease-traces.log": "24e3b2528e16f1520b3c3ee1551f4c725127683ab44261cf388810042a1d297a"
   },
   "generated_ip": {
     "provenance": "Windows coordinator supplied hashes and property/template excerpts; generation only",
@@ -69,5 +72,15 @@
       "xsim": "pending",
       "host": "Tcl emission and SV stub static elaboration only"
     }
+  },
+  "host_lease_mock": {
+    "baseline": "cb98fff74344286206379e49fc04587f5c472ee1",
+    "command": "python -B tests/dma/mock/check_matrix_lease.py",
+    "matched": [
+      "normal",
+      "timeout_missing_read",
+      "timeout_missing_write"
+    ],
+    "scope": "serialized single-slot verification model only"
   }
 }
