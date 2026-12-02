@@ -73,10 +73,14 @@ module matrix_w0_mmio(
     wire wr_status=c_sts_valid && c_sts_ready;
     wire bad_status=(rd_status && (!sts_last || !sts_keep || sts!=8'h85)) ||
                     (wr_status && (!c_sts_last || !c_sts_keep || c_sts!=8'h86));
-    assign cancel=abort_req || m8_fault || state==ISOLATED;
+    assign cancel=abort_req || m8_fault || state==ISOLATED || (state==BUSY && error_code!=0);
     matrix_w0_projection path(.*);
 
     logic [31:0] count[10];
+    // Capture the accepted beat before the 32-bit saturating accumulator.
+    logic [3:0] rd_step,wr_step;
+    logic flushing,snapshot_ready;
+    wire sampling=state==BUSY && !flushing && !snapshot_ready;
     wire rd_issue=cmd_valid && cmd_ready,wr_issue=c_cmd_valid && c_cmd_ready;
     function automatic [31:0] advance(input [31:0] v,input [3:0] step);
         logic [32:0] sum;
@@ -107,6 +111,7 @@ module matrix_w0_mmio(
     always_ff @(posedge clk) begin
         if(!rstn) begin
             state<=READY;irq<=0;error_code<=0;last_gen<=0;
+            rd_step<=0;wr_step<=0;flushing<=0;snapshot_ready<=0;
             node<=0;generation<=0;a_base<=0;b_base<=0;c_base<=0;za_word<=0;
             for(integer i=0;i<10;i++) count[i]<=0;
         end else begin
@@ -126,23 +131,38 @@ module matrix_w0_mmio(
                     for(integer i=0;i<10;i++) count[i]<=0;
                 end else begin state<=ISOLATED;irq<=1;error_code<=1;end
             end else if(state==BUSY) begin
-                count[0]<=advance(count[0],rd_issue);count[1]<=advance(count[1],wr_issue);
-                count[2]<=advance(count[2],rd_valid && rd_ready ? 4'($countones(rd_keep)) : 0);
-                count[3]<=advance(count[3],wr_valid && wr_ready ? 4'($countones(wr_keep)) : 0);
-                if(rd_issue!=rd_status) count[4]<=rd_issue;
-                if(wr_issue!=wr_status) count[5]<=wr_issue;
-                count[6]<=advance(count[6],vec_valid && vec_ready);
-                count[7]<=advance(count[7],1);
-                count[8]<=advance(count[8],rd_valid && !rd_ready);
-                count[9]<=advance(count[9],wr_valid && !wr_ready);
-                if(abort_req || bad_status || offline || m8_fault) begin
-                    state<=ISOLATED;irq<=1;
+                if(sampling) begin
+                    count[0]<=advance(count[0],rd_issue);count[1]<=advance(count[1],wr_issue);
+                    if(rd_issue!=rd_status) count[4]<=rd_issue;
+                    if(wr_issue!=wr_status) count[5]<=wr_issue;
+                    count[6]<=advance(count[6],vec_valid && vec_ready);
+                    count[7]<=advance(count[7],1);
+                    count[8]<=advance(count[8],rd_valid && !rd_ready);
+                    count[9]<=advance(count[9],wr_valid && !wr_ready);
+                    rd_step<=rd_valid && rd_ready ? 4'($countones(rd_keep)) : 0;
+                    wr_step<=wr_valid && wr_ready ? 4'($countones(wr_keep)) : 0;
+                end else begin
+                    rd_step<=0;wr_step<=0;
+                end
+                count[2]<=advance(count[2],rd_step);
+                count[3]<=advance(count[3],wr_step);
+                if(!error_code && (abort_req || bad_status || offline || m8_fault)) begin
                     error_code<=abort_req ? 4 : bad_status ? 2 : 3;
-                end else if(done) begin
-                    irq<=1;
-                    if(active_generation==last_gen && count[2]==(ffn3 ? 143360 : 544768) &&
+                    if(sampling) flushing<=1;
+                end
+                if(sampling && done) flushing<=1;
+                if(flushing) begin
+                    flushing<=0;snapshot_ready<=1;
+                end
+                if(snapshot_ready) begin
+                    snapshot_ready<=0;irq<=1;
+                    if(!error_code && !abort_req && !bad_status && !offline && !m8_fault &&
+                       active_generation==last_gen && count[2]==(ffn3 ? 143360 : 544768) &&
                        count[3]==24576 && count[4]==0 && count[5]==0) state<=COMPLETE;
-                    else begin state<=ISOLATED;error_code<=3;end
+                    else begin
+                        state<=ISOLATED;
+                        if(!error_code && !abort_req && !bad_status && !offline && !m8_fault) error_code<=3;
+                    end
                 end
             end else if(ack) begin state<=READY;irq<=0;end
             else if(clear_irq) irq<=0;

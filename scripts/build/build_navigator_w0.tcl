@@ -94,7 +94,9 @@ foreach {pin port mode bytes flags} {
     M_AXIS_MM2S_STS RD_STS Master 1 1 M_AXIS_S2MM_STS WR_STS Master 1 1
 } {
     set p [create_bd_intf_port -mode $mode -vlnv xilinx.com:interface:axis_rtl:1.0 $port]
-    set_property -dict [list CONFIG.TDATA_NUM_BYTES $bytes CONFIG.HAS_TREADY 1 CONFIG.HAS_TKEEP $flags CONFIG.HAS_TLAST $flags] $p
+    if {$mode eq "Slave"} {
+        set_property -dict [list CONFIG.TDATA_NUM_BYTES $bytes CONFIG.HAS_TREADY 1 CONFIG.HAS_TKEEP $flags CONFIG.HAS_TLAST $flags] $p
+    }
     connect_bd_intf_net [get_bd_intf_pins w0_mover/$pin] $p
 }
 set_property CONFIG.ASSOCIATED_BUSIF M6_AXI:M6_IN_AXIS:M6_OUT_AXIS:RD_CMD:WR_CMD:RD_STS:WR_STS [get_bd_ports joint_clk]
@@ -121,6 +123,12 @@ foreach space $spaces {
     assign_bd_address -offset 0 -range 0x40000000 -target_address_space $space [get_bd_addr_segs ps7/S_AXI_HP0/HP0_DDR_LOWOCM] -force
 }
 validate_bd_design
+foreach {port bytes flags} {RD_CMD 9 0 WR_CMD 9 0 RD_STS 1 1 WR_STS 1 1} {
+    set iface [get_bd_intf_ports $port]
+    foreach {key wanted} [list TDATA_NUM_BYTES $bytes HAS_TREADY 1 HAS_TKEEP $flags HAS_TLAST $flags] {
+        if {[get_property CONFIG.$key $iface] != $wanted} {error "unexpected $port $key"}
+    }
+}
 audit_owners
 foreach {port pin} {M6_IN_AXIS M_AXIS_MM2S M6_OUT_AXIS S_AXIS_S2MM RD_CMD S_AXIS_MM2S_CMD WR_CMD S_AXIS_S2MM_CMD RD_STS M_AXIS_MM2S_STS WR_STS M_AXIS_S2MM_STS} {
     same_bus [get_bd_intf_ports $port] [get_bd_intf_pins w0_mover/$pin]
@@ -141,6 +149,8 @@ foreach address {0x43c00000 0x40400000} {
 }
 foreach pin {In0 In1} {same_net [get_bd_pins inactive/dout] [get_bd_pins accel_irq/$pin]}
 dict for {p val} $expected {
+    if {$p eq "CONFIG.c_dummy" && $val eq "0" && [get_property $p $dm] eq "1" &&
+        [dict get $expected CONFIG.c_s2mm_include_sf] && [get_property CONFIG.c_s2mm_include_sf $dm]} continue
     if {![string equal -nocase [get_property $p $dm] $val]} {error "reference XCI mismatch $p expected $val"}
 }
 save_bd_design

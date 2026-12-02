@@ -219,9 +219,16 @@ module tb_matrix_raw_loader;
         mm_expect(24,1);if(cmd_valid || cv) $fatal(1,"invalid descriptor issued");
         rstn=0;repeat(4) @(negedge clk);rstn=1;
         requests=0;cmd_ready=0;program_job(2);mm_write(16,1);wait(cmd_valid);
-        mm_write(16,2);mm_expect(20,3);mm_expect(24,4);mm_expect(32,3);
+        mm_write(16,2);wait(irq);mm_expect(20,3);mm_expect(24,4);mm_expect(32,3);
         cmd_ready=1;mm_write(16,4);mm_write(16,1,2);repeat(8) @(negedge clk);
         if(irq || job_done || cv) $fatal(1,"late publication");
+        rstn=0;repeat(4) @(negedge clk);rstn=1;
+        generation=4;requests=0;loaded=0;left=0;program_job(2);mm_write(16,1);
+        wait(loaded>=64 && rd_valid && rd_ready);
+        mm_write(16,2);wait(irq);mm_expect(20,3);mm_expect(24,4);
+        if(loaded<=64) $fatal(1,"missing final read beats");
+        mm_expect(64,loaded);repeat(8) @(negedge clk);mm_expect(64,loaded);
+        $display("MMIO_LAST_ACCEPTED included bytes=%0d on in-stream ABORT",loaded);
         $display("MMIO_W0 two IRQ/ACK jobs, generation replay, overlapping C and timeout isolated");
 `else
 `ifdef MATRIX_PRIVATE_C

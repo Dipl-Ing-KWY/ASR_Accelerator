@@ -24,3 +24,20 @@ HOST checks passed on the archived BD, legacy DT, profile and 21-source inventor
 The Windows operator reports that c874614 ran validate_bd_design and the owner/address audit. Property comparison then stopped at CONFIG.c_dummy. Across the reference CONFIG.c_* properties, only c_dummy differed (standalone 0, BD 1). Both c_s2mm_include_sf values were true. The installed AMD BD propagation Tcl copies SF into the hidden dummy and restores SF from it when widths are equal.
 
 The Windows scratch revision allows only that exact pair with SF true on both sides and compares every other reference property. It sets only slave AXIS properties and checks both command interfaces for 9 bytes without KEEP/LAST and both status interfaces for 1 byte with KEEP/LAST after propagation. The read-only status warnings cleared. AXI USER width warnings still require review. The scratch source and final route report are pending reconciliation. This evidence adds no target driver, BOARD or PERF result.
+
+### First Windows integrated route
+
+Vivado 2025.2 exited 0 on the locally adjusted c874614 candidate. All 46,606 routable nets routed, zero route errors. The 10 ns setup gate **failed**. WNS −0.294 ns, TNS −12.195 ns over 68 endpoints. WHS +0.057 ns and THS 0.000 ns. The reported worst path goes from reader/addr_reg[0] through the page-room/size and RD_CMD logic to matrix_w0_mmio/count_reg[2][26]. Data delay 10.122 ns (5.230 logic and 4.892 route), 26 levels including 17 CARRY4. Totals were 19,863 LUT, 18,894 FF, 51 RAMB36, 7 RAMB18 and 192 DSP.
+
+Check timing reported zero unconstrained internal endpoints and zero missing clocks. External delays on aud_scl/aud_sda and two audio reset CDC-10 critical findings remain open (audio_gpio to sample_reset and audio_reset to bclk_reset). Review reset assertion/deassertion in each destination domain and board-level external timing requirements before qualification. AXI USER propagation warnings also remain open. No bitstream was produced or board programmed. Hashes below are operator-supplied Windows records.
+
+### Byte counter pipeline candidate
+
+Capture accepted read and write byte increments in 4-bit registers. A terminal edge still samples the last accepted events. The following cycle drains both increments and the next cycle exposes the stable snapshot and IRQ. BUSY rejects new jobs throughout. Cycle, command, vector, stall and pending diagnostics sample through the original terminal edge. Abort remains immediate at the datapath and a latched error keeps cancellation asserted during the drain. The Tcl implements the reported narrow dummy exception and checks propagated widths/flags; the Windows scratch script bytes were unavailable for a file identity comparison. Use the route command above in a fresh output directory.
+
+Run both commands from the repository root with Verilator 5.032:
+
+    python scripts/verification/run_matrix_raw_loader.py --sim verilator --private-c --mmio
+    python scripts/verification/run_matrix_raw_loader.py --sim verilator --private-c --ps-boundary
+
+The MMIO test additionally aborts during the read stream and compares two separated terminal snapshots with an independent byte count on accepted handshakes. The PS test separately exercises modeled handler exit and generation ownership. Only a fresh integrated route can measure slack for the pipeline.
