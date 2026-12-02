@@ -23,12 +23,13 @@
     "ARM32": "PASS: two HAL objects, numeric client link, UAPI and cancel-byte layouts",
     "ARM32_KERNEL": "BLOCKED: exact PetaLinux kernel-source/output absent, Kbuild preflight exit 2",
     "SYNTH": "PASS: Vivado 2025.2 XC7Z020 full PS/PL top, 0 errors and 0 critical warnings",
-    "ROUTE": "RUNNING during source commit; final disposition recorded with implementation evidence",
+    "ROUTE": "PASS: fully routed with WNS +0.329 ns, WHS +0.043 ns, TNS and THS 0",
     "BOARD": "NOT_RUN: user deferred board validation",
     "PERF": "NOT_RUN: user deferred board validation",
     "QUALITY": "NOT_RUN",
     "CLOCK_HOST": "PASS: T5 default and BTT19 accepted at mocked 99,999,999 Hz; BTT19 rejected a legacy width",
-    "INPUT_ARCHIVE": "PASS: independent extraction and regeneration reproduced the candidate manifest exactly"
+    "INPUT_ARCHIVE": "PASS: independent extraction and regeneration reproduced the candidate manifest exactly",
+    "XSA": "PASS: 19-bit length, Simple non-Micro, no TX/RX DRE, 64-bit AXIS and 32-bit DMA addresses"
   },
   "xsim_commands": [
     "Vivado 2025.2 xvlog -sv -work work -f filelist.f",
@@ -86,11 +87,13 @@
     "generated-profile-ledger-check.log": "dc71d70083dc4e734ae4d28db19a688355621c5f97809f40dd3fb79c7ff82e70",
     "generated-profile-manifest.json": "e49480d079d14bc0660f26e9cc12c540400cfac36e86eb56f0341cb9cbd9a00c",
     "historical-length-counterexample.log": "98986e612170996b9039c1bb2e0084723b158b0821e5974e7d9583b9b29d5c22",
+    "implemented-reports.tar.gz": "a3fee55cc0d5c391ee88d33c0a4e5b721682c152fa292a3edf172487cbc95bbf",
     "kbuild-preflight.txt": "9594dfe9adf42249c091e5e807aab6d6fc3c9403bf8088a3e46e1b862763e2b2",
     "navigator-u3-btt19-test.dtso": "64948830447343f7d9b091b63b049aa8f09656345983e459e8bca45ba1c404de",
     "r3-build-inputs.tar.gz": "a072bd4023eb8c6b52e8b9ea484063a79d35cbb105bd207605557a00ec5d21ee",
     "uapi_layout.c": "067b52e885323e15736cfcccf2ef55259ec25ab52719d230365d6baf13489e0f",
     "xelab.log": "cbb85fc1cc129ced00eb68bc8d67e8a20c2139361329bc03e156191d317410cb",
+    "xsa-dma-check.json": "95e56777cf2edaa41aa51e44b53546bf2720c7ea7fd0dd579d02eb8236461b40",
     "xsim.log": "0243bc492d7a08096d4136cbec700f1806a72c486503d6d4019e545b3fb7ec77",
     "xvlog.log": "e346db12f133feb9e0268b8b048f572e3f3b09318077c6e27c52ce63629a5404"
   },
@@ -129,5 +132,86 @@
     "Driver final target Kbuild and full runtime link not run.",
     "A stop proof that finishes late in the original recovery permits cleanup; there is no separate retry for a proof that initially failed.",
     "BTT19 physical IRQ, doorbell and leaf mappings and actual FCLK0 remain for the unified board campaign."
-  ]
+  ],
+  "hardware_implementation": {
+    "source_commit": "5e5bf85adbe6ae27d51b11a8c2e0542c6c3ba843",
+    "tool": "Vivado v2025.2 (build 6299465)",
+    "part": "xc7z020clg400-2",
+    "top": "navigator_u3_btt19_group_board_top",
+    "command": "vivado -mode batch -nojournal -nolog -source scripts/build/build_navigator_u3_group_board_refine.tcl -tclargs <output> <validated-bd/navigator_ps.bd> <profile/control/m6_control_params_pkg.sv> <t5/generated/p1006_reference_constants.sv> --btt19 <profile/group_profile.json> <profile/control/m7_u3_btt19_group_params_pkg.sv> <profile/asr_btt19_board_generated.h> <profile/u3_btt19_platform_selection.tcl>",
+    "faulted_first_build": "BTT17 leaf source was in the common file list and referenced unavailable BTT17 constants; corrected before selected run.",
+    "selected_run": "route-r2; r4 PL and Tcl inputs are byte-identical with final r5 after DT metadata correction.",
+    "fclk0_constraint_mhz": 100,
+    "actual_fclk0_hz": null,
+    "timing_ns": {
+      "wns": 0.329,
+      "whs": 0.043,
+      "tns": 0.0,
+      "ths": 0.0
+    },
+    "routable_nets": 35947,
+    "unrouted_nets": 0,
+    "unconstrained_internal_endpoints": 0,
+    "resources": {
+      "LUT": 15593,
+      "FF": 11336,
+      "RAMB36": 20,
+      "RAMB18": 4,
+      "DSP": 192
+    },
+    "drc_counts": {
+      "error": 0,
+      "warning": 209,
+      "advisory": 4
+    },
+    "report_sha256": {
+      "implemented_timing.rpt": "49fbb20605ec9b76cc75b7705fa0be0b20e51943c59d20555b3cbd13bdaaf7f5",
+      "implemented_utilization.rpt": "9cd86a870394284c1a1b14aa1086a0019c86cfa6405f2dd58743d410f9e67330",
+      "route_status.rpt": "7d21874c8ec0902267571c9f8a504137af0aef29b6a2fcc99c540b390289abe9",
+      "drc.rpt": "4dbe507a32c324eedfb982d685e43ed56a3886233ad52ceb70383f26d5a33e23",
+      "clocks.rpt": "1421a489aa6a0c474358f0d93026a3a18304e5949342a3002685d15a52e0173b",
+      "check_timing.rpt": "7f40bf3656a7a5975e546e2637298974768382fb8ee4ae936293d6c96203adfa",
+      "compile_order.txt": "1fe07f8bba182122cbc40c3fb1623b4a84db0c7375c37eb516e35d35abcd094c",
+      "validated_u3_bd.tcl": "fa0c00a9dc4a9801ca1a86d868461a797f90a831ec3e0a0f1cd6e683dc598c15"
+    },
+    "exit_code": 0,
+    "console_sha256": "8b83a85c6f6c679644b457066cf349252643d3a0d8fae251dbfe6e209b88eed1",
+    "local_artifacts": {
+      "navigator_u3_btt19_candidate.bit": {
+        "path": "build/v05-02-host/route-r2/navigator_u3_btt19_candidate.bit",
+        "sha256": "2252d69d2c94edd1109bc59db077eba44072bbec7580624d85eb415f7dfca5a0",
+        "bytes": 4045708
+      },
+      "navigator_u3_btt19_candidate.xsa": {
+        "path": "build/v05-02-host/route-r2/navigator_u3_btt19_candidate.xsa",
+        "sha256": "d02d1efa380ed09644590f3d5878ff52ea4f363a0193df30ce2f30e1bb114634",
+        "bytes": 283569
+      },
+      "postroute_aggressive_explore.dcp": {
+        "path": "build/v05-02-host/route-r2/postroute_aggressive_explore.dcp",
+        "sha256": "6aed1bb7d3c4bfb17f4852b2cab071acca6121ef0582ba48c0f3edc3429e3dcd",
+        "bytes": 38426163
+      }
+    },
+    "xsa_dma_metadata": {
+      "C_SG_LENGTH_WIDTH": "19",
+      "C_INCLUDE_SG": "0",
+      "C_MICRO_DMA": "0",
+      "C_INCLUDE_MM2S_DRE": "0",
+      "C_INCLUDE_S2MM_DRE": "0",
+      "C_M_AXIS_MM2S_TDATA_WIDTH": "64",
+      "C_S_AXIS_S2MM_TDATA_WIDTH": "64",
+      "C_M_AXI_MM2S_ADDR_WIDTH": "32",
+      "C_M_AXI_S2MM_ADDR_WIDTH": "32"
+    }
+  },
+  "github_ci": {
+    "commit": "5e5bf85adbe6ae27d51b11a8c2e0542c6c3ba843",
+    "url": "https://github.com/Dipl-Ing-KWY/ASR_Accelerator/actions/runs/46884633840",
+    "jobs": {
+      "ps": "PASS",
+      "rtl": "PASS",
+      "synth": "PASS"
+    }
+  }
 }

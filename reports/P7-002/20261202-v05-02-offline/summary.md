@@ -17,9 +17,11 @@
 | 独立发布判据 | 两组正常可发布。首组已进入私有 staging 时，末组短 RX 锁存首错，随后补到正确事件也无法 ACK 或发布。完全相同的重复事件幂等。此项验证参考判据。 |
 | ARM32 | BTT19/T5 HAL 严格交叉编译，数值检查器链接为 ARMv7 hard-float ELF。C/C++ 分别核对 ioctl 号、布局、取消标记大小与表示。 |
 | M5 内核模块 | 本地审计副本缺少完整的固定目标 kernel-source/Kbuild 输出，入口在 Makefile 预检停止。需用对应 Linux 构建环境编译实际模块并执行生产发布/停机路径检查。 |
+| XC7Z020 整机实现 | Vivado 2025.2 完成综合和布线。FCLK0 约束 10 ns，WNS +0.329 ns、WHS +0.043 ns，TNS/THS 均为 0。35,947 个可布线网络全部布通，0 个无约束内部端点。使用 15,593 LUT、11,336 FF、20 RAMB36、4 RAMB18、192 DSP。DRC 为 0 错误、209 条警告和 4 条 advisory，原始报告保留规则分布。 |
+| GitHub 离线 CI | `5e5bf85` 的 PS、RTL、综合三个作业通过。 |
 | 实板与性能 | DEFERRED。统一核对实际 FCLK0、provider、CMA、实际 BTT、内部 leaf 退休观测、三路物理 IRQ、完整发布、正常停机与同输入 T5 配对。 |
 
-[验证清单](manifest.json) · [独立 XSim](raw/xsim.log) · [同源产物对照](raw/generated-profile-ledger-check.log) · [独立发布判据](raw/first-error-oracle.log)
+Vivado 导出了 bitstream 和 XSA。XSA 回读确认 BTT19、Simple 非 Micro、两路无 DRE、64 位 AXIS 和 32 位 DMA 地址。两份本地产物及 routed checkpoint 的路径和 SHA-256 已记录。[验证清单](manifest.json) · [整机实现报告](raw/implemented-reports.tar.gz) · [XSA 回读](raw/xsa-dma-check.json) · [独立 XSim](raw/xsim.log) · [同源产物对照](raw/generated-profile-ledger-check.log) · [独立发布判据](raw/first-error-oracle.log) · [GitHub 离线 CI](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/actions/runs/46884633840)
 
 ## 复跑与板验交接
 

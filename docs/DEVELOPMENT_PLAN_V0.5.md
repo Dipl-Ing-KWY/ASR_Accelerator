@@ -70,7 +70,7 @@ PR #21 已合并 13 个远端及 5 个本地开发分支，保留 opt-in 候选�
 | 首批任务 | 2026-12-02 当前状态 | 剩余门与风险 |
 |---|---|---|
 | V05-01 | IN_PROGRESS，板级基线 BLOCKED。合并开关、T5 时钟配置与主机定向验证、全模型 profile 初版已记录。 | 取得匹配部署身份及可访问 Navigator，验证实际 FCLK0、三路物理 IRQ、正常退出/恢复和同录音配对。[基线报告](../reports/P7-001/20261202-v05-01-baseline/summary.md) · [#20](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/20) |
-| V05-02 | IN_PROGRESS。固定组开发接口 v1.0 已冻结，处于离线集成，独立四组 RTL 回放通过。 | 目标内核构建和整机实现状态见报告。四组板级联调、正常停机、物理 IRQ 与 T5 配对随统一板验。[离线报告](../reports/P7-002/20261202-v05-02-offline/summary.md) · [#22](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/22) |
+| V05-02 | IN_PROGRESS。固定组开发接口 v1.0 已冻结，独立四组 RTL 回放和 100 MHz 整机实现通过。 | 目标 ARM32 内核模块待构建。四组板级联调、正常停机、物理 IRQ 与 T5 配对随统一板验。[离线报告](../reports/P7-002/20261202-v05-02-offline/summary.md) · [#22](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/22) |
 | V05-07 | 分析已启动。原图 profile 已给出静态候选初排。 | 节点启用依赖 V05-02/03 的完整调用净收益。 |
 
 ### 3.1 当前验证模式：FAST_DEV（所有 V05 任务适用）
