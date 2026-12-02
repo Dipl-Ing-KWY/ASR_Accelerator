@@ -1,5 +1,16 @@
 // Independent byte-addressed transport scoreboard for the private C allocation.
-localparam logic [31:0] C_BASE=32'h401ff8;
+bit [31:0] C_BASE=32'h401ff8;
+`ifdef MATRIX_PS_BOUNDARY
+import "DPI-C" function void admit_projection(input int unsigned node,gen,zero_point,
+    output int unsigned a,b,c,select_ffn,output longint unsigned rtl_gen,output int unsigned rtl_za);
+import "DPI-C" function void check_retirement(input longint unsigned gen,
+    input int unsigned done_bit,offline_bit,bytes,success_expected);
+task drive_admitted(input int unsigned node,gen,zero_point);
+    int unsigned select_ffn,selected_za;
+    admit_projection(node,gen,zero_point,a_base,b_base,C_BASE,select_ffn,generation,selected_za);
+    ffn3=select_ffn[0];za=selected_za[7:0];
+endtask
+`endif
 wire c_ready,cv,wv,wl,sr,job_done,c_offline;
 wire [71:0] cw;
 wire [63:0] wd;

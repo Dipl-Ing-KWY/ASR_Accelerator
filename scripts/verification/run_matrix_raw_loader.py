@@ -16,7 +16,11 @@ def main():
     parser.add_argument("--sim", choices=("iverilog","verilator"), default="iverilog")
     parser.add_argument("--private-c", action="store_true")
     parser.add_argument("--fixtures-only", action="store_true")
+    parser.add_argument("--ps-boundary", action="store_true",
+                        help="connect portable M5 admission and retirement using Verilator DPI")
     args = parser.parse_args()
+    if args.ps_boundary and (args.sim != "verilator" or not args.private_c or args.fixtures_only):
+        parser.error("--ps-boundary requires --sim verilator --private-c")
     simulator = args.sim
     OUT.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, ROOT/"scripts/benchmark/matrix_job_baseline.py",
@@ -34,6 +38,9 @@ def main():
         flags = ["-DMATRIX_PRIVATE_C", "-I"+str(ROOT/"pl/tb/dataflow")]
         files.append("pl/rtl/integration/matrix_w0_projection.sv")
         files.append("pl/rtl/dataflow/matrix_private_c_writer.sv")
+    if args.ps_boundary:
+        flags.append("-DMATRIX_PS_BOUNDARY")
+        files.append("tests/ps_only/runtime/custom_op/matrix_rtl_owner.cc")
     sources = [ROOT/f for f in files]
     if simulator == "verilator":
         subprocess.run(["verilator","--binary","--timing","-Wno-fatal","-j","4",

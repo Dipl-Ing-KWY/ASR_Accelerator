@@ -201,4 +201,5 @@ git status --short
 |V06-04|开发中（HOST 定向通过）|[raw A / 常驻 B、ARM32 编译与部署门](../reports/P7-001/20261202-v06-04-raw-ps/summary.md)|
 |V06-05|离线 RTL 定向通过，部署待验|[私有行主序 C 与双向退休](../reports/P4-003/20261202-v06-05-private-c/summary.md)|
 |V06-06|W0 RTL 基线已采集，板测待验|[事件窗口、配对与上板流程](../reports/P4-003/20261202-v06-06-w0-events/summary.md)|
-|V06-07～08|DEV_DEFERRED|按各自依赖推进，07 需要收益证据，08 需要匹配板包与板测|
+|V06-07|DEV_DEFERRED|实验范围仅 OUT/FFN3；等待同边界板测局部收益与原图无回退证据|
+|V06-08|离线交接已准备；整机 ROUTE/BOARD/PERF 待验|[PS/RTL 退休边界、恢复清单与验证范围](../reports/P7-003/20261202-v06-08-readiness/summary.md)|

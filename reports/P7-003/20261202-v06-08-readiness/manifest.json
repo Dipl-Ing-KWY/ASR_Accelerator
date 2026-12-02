@@ -1,0 +1,25 @@
+{
+  "baseline": "c626708",
+  "deployable": false,
+  "scope": [
+    "OUT",
+    "FFN3"
+  ],
+  "HOST": "portable submit/retire with modeled IRQ exit; default host object link",
+  "RTL": "W0 and M8; behavioral DataMover",
+  "generations": [
+    1,
+    2,
+    3
+  ],
+  "cpu_grants": [
+    1,
+    1,
+    0
+  ],
+  "checked_int32": 12288,
+  "actual_ip_full_projection": "pending",
+  "ROUTE": "pending",
+  "BOARD": "pending",
+  "PERF": "pending"
+}

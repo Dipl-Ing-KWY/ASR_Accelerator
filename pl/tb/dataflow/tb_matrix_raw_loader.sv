@@ -119,7 +119,11 @@ module tb_matrix_raw_loader;
         @(negedge clk);
         path=$sformatf("p%0d.a.hex",id); $readmemh({fixture_root,path},memory_a,0,32*k/8-1);
         path=$sformatf("p%0d.b.hex",id); $readmemh({fixture_root,path},memory_b,0,192*k/8-1);
+`ifdef MATRIX_PS_BOUNDARY
+        drive_admitted(id,id,id==1 ? 114 : 1);
+`else
         generation=id;ffn3=id==2;za=id==1 ? 114 : 1;
+`endif
         path=$sformatf("p%0d.c.hex",id); $readmemh({fixture_root,path},gold);
         results=0;requests=0;loaded=0;cmds=0;vectors=0;stalls=0;t0=cycles;
         start=1;allow_mac=1;@(negedge clk);start=0;
@@ -139,6 +143,9 @@ module tb_matrix_raw_loader;
             id,cycles-t0,requests,cmds,loaded,vectors,stalls,results);
 `ifdef MATRIX_PRIVATE_C
         wait(job_done);@(negedge clk);
+`ifdef MATRIX_PS_BOUNDARY
+        check_retirement(active_generation,job_done,c_offline,write_bytes,1);
+`endif
         for(integer i=0;i<6144;i++) if(!seen[i] || private_c[i]!==gold[i]) $fatal(1,"private C index %d",i);
         if(short_cmds==0) $fatal(1,"missing page split");
         $display("private C node=%0d commands=%0d short=%0d bytes=%0d cycles=%0d delayed_final=32",id,writes,short_cmds,write_bytes,cycles-t0);
@@ -156,10 +163,16 @@ module tb_matrix_raw_loader;
 `else
 `ifdef MATRIX_PRIVATE_C
         // Leave the final response outstanding, then replace the software generation.
+`ifdef MATRIX_PS_BOUNDARY
+        drive_admitted(2,3,1);
+`endif
         requests=0;generation=3;start=1;@(negedge clk);start=0;
         wait(write_bytes==24576 && delay_b>1);@(negedge clk);
         generation=4;repeat(40) @(negedge clk);
         if(!c_offline || job_done || writes!=390) $fatal(1,"stale C retirement");
+`ifdef MATRIX_PS_BOUNDARY
+        check_retirement(active_generation,job_done,c_offline,write_bytes,0);
+`endif
         $display("wrong generation with final response pending: quarantined");
         rstn=0;repeat(4) @(negedge clk);rstn=1;
 `endif
