@@ -14,7 +14,10 @@ FIX = ROOT / "reports/P7-001/20261201-u2-t5-byte-02"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sim", choices=("iverilog","verilator"), default="iverilog")
-    simulator = parser.parse_args().sim
+    parser.add_argument("--private-c", action="store_true")
+    parser.add_argument("--fixtures-only", action="store_true")
+    args = parser.parse_args()
+    simulator = args.sim
     OUT.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, ROOT/"scripts/benchmark/matrix_job_baseline.py",
                     "--out", OUT], check=True)
@@ -22,17 +25,24 @@ def main():
         np.savetxt(OUT/f'p{i}.c.hex', np.fromfile(OUT/f'p{i}.c.i32le','<u4'), fmt='%08x')
         for name, source in [('a', FIX/f'p{i}.a.bin'), ('b', OUT/f'p{i}.bpanel.i8')]:
             np.savetxt(OUT/f'p{i}.{name}.hex', np.fromfile(source, '<u8'), fmt='%016x')
+    if args.fixtures_only:
+        return
+    flags = []
     files = ["pl/rtl/integration/matrix_w0_projection_input.sv","pl/rtl/compute/systolic_array.sv","pl/rtl/compute/compute_engine_top.sv","pl/rtl/dataflow/m7_a_panel_cache.sv", "pl/rtl/dataflow/matrix_raw_loader.sv",
              "pl/rtl/control/matrix_w0_panel_read.sv", "pl/tb/dataflow/tb_matrix_raw_loader.sv"]
+    if args.private_c:
+        flags = ["-DMATRIX_PRIVATE_C", "-I"+str(ROOT/"pl/tb/dataflow")]
+        files.append("pl/rtl/integration/matrix_w0_projection.sv")
+        files.append("pl/rtl/dataflow/matrix_private_c_writer.sv")
     sources = [ROOT/f for f in files]
     if simulator == "verilator":
         subprocess.run(["verilator","--binary","--timing","-Wno-fatal","-j","4",
                         "--top-module","tb_matrix_raw_loader","--Mdir",OUT/"obj",
-                        *sources],check=True)
+                        *flags,*sources],check=True)
         command = [OUT/"obj/Vtb_matrix_raw_loader"]
     else:
         subprocess.run(["iverilog","-g2012","-s","tb_matrix_raw_loader","-o",OUT/"sim",
-                        *sources],check=True)
+                        *flags,*sources],check=True)
         command = ["vvp","sim"]
     subprocess.run(command,cwd=OUT,check=True)
     with (OUT/'vectors.txt').open() as trace:

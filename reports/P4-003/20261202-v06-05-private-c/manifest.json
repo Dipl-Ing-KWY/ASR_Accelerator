@@ -1,0 +1,34 @@
+{
+  "baseline": "7caa256",
+  "deployable": false,
+  "classification": "RTL behavioral transport",
+  "cmd": "python scripts/verification/run_matrix_raw_loader.py --sim verilator --private-c",
+  "cycles": [
+    138110,
+    44728
+  ],
+  "write_cmds": [
+    390,
+    390
+  ],
+  "write_bytes": [
+    24576,
+    24576
+  ],
+  "int32_checked": 12288,
+  "windows_input_patch_sha256": "3847d2addb6f0ceddebbf7ad805b835227b5d46c22d94e17690ca0fbbb409b0f",
+  "hex_sha256_lf": {
+    "p1.a.hex": "087838a287a3aa1f7a89c22acbd8378e662ddbf32618135684e0ce2b10b63b37",
+    "p1.b.hex": "8ad6dc0e63b45e673927dea04f381609b4de076f1c1c1d93dcb17251280c34ee",
+    "p1.c.hex": "43d2ba23d11b2d2bbc9038260863473bcea906a7e40bc5498c2a8c5838f7c12f",
+    "p2.a.hex": "0f80b276a093122100246295c1e97b20ed5849f4f7a424f5d516ba78cb5ee64d",
+    "p2.b.hex": "e0c579817af445db6f22f098f673bda66d04699a8551080b3876082751f79f20",
+    "p2.c.hex": "295ff5a44aa31c5a2b2efa9914f72119c954a0215d521f591de9f35860ad7528"
+  },
+  "deferred_tests": [
+    "actual IP full-projection writes",
+    "writer synthesis / resource comparison",
+    "kernel IRQ and DMA publication",
+    "route / board / perf"
+  ]
+}

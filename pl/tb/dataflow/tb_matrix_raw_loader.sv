@@ -38,6 +38,11 @@ module tb_matrix_raw_loader;
     wire [31:0] tag={27'd0,panel,m_tile};
     logic [31:0] gold[0:6143];
     integer results=0;
+`ifdef MATRIX_PRIVATE_C
+    `include "matrix_private_c_transport.svh"
+`else
+    wire c_ready=1;
+`endif
     compute_engine_top #(.M_ROWS(16),.N_COLS(16),.MAX_SLICE_K(4096),.MAX_TOTAL_K(4096),
         .DSP_MAPPING("yes"),.DSP_ROWS(12)) m8(
         .clk_compute(clk),.rst_compute(!rstn),.cancel(cancel),
@@ -49,25 +54,30 @@ module tb_matrix_raw_loader;
         .tile_req_a_signed(1'b0),.tile_req_b_signed(1'b1),.tile_req_za(active_za),.tile_req_zb(8'd0),
         .mac_valid(vec_valid && allow_mac),.mac_ready(mac_ready),.mac_tag(tag),
         .mac_slice_id(16'd0),.mac_q({4'd0,vec_k}),.mac_a(avec),.mac_b(bvec),
-        .result_valid(result_valid),.result_ready(1'b1),.result_tag(result_tag),
+        .result_valid(result_valid),.result_ready(c_ready),.result_tag(result_tag),
         .result_row(rr),.result_col(cc),.result_value(value),.result_last(),
         .slice_rsp_valid(tile_retire),.slice_rsp_ready(1'b1),.slice_rsp_tag(),.slice_rsp_slice_id(),
         .slice_rsp_last_k(),.fault(m8_fault),.quiescent(),.accepted_count(),.committed_count());
     always @(posedge clk) if(rstn && generation<=2) begin
         if(m8_fault) $fatal(1,"M8 fault");
-        if(result_valid) begin
+        if(result_valid && c_ready) begin
             if(result_tag!==tag || rr!==(results%256)/16 || cc!==results%16 ||
                 value!==gold[(16*m_tile+rr)*192+16*panel+cc]) $fatal(1,"M8 golden");
             results<=results+1;
         end
     end
+`ifdef MATRIX_PRIVATE_C
+    `define INPUT_PATH full_path.input_path
+`else
     matrix_w0_projection_input dut(.*);
-    assign req_valid=dut.req_valid;
-    assign req_ready=dut.req_ready;
-    assign is_b=dut.is_b;
-    assign read_fault=dut.read_fault;
-    assign committed=dut.committed;
-    assign payload_valid=dut.payload_valid;
+    `define INPUT_PATH dut
+`endif
+    assign req_valid=`INPUT_PATH.req_valid;
+    assign req_ready=`INPUT_PATH.req_ready;
+    assign is_b=`INPUT_PATH.is_b;
+    assign read_fault=`INPUT_PATH.read_fault;
+    assign committed=`INPUT_PATH.committed;
+    assign payload_valid=`INPUT_PATH.payload_valid;
     always #5 clk=!clk;
     always @(posedge clk) if(rstn) begin
         cycles<=cycles+1;
@@ -96,7 +106,7 @@ module tb_matrix_raw_loader;
 `endif
         if(vec_valid && vec_ready) begin
             if(active_generation!==generation || active_za!==za) $fatal(1,"stale context");
-            $fdisplay(fd,"%0d %0d %0d %0d %032h %032h",generation,panel,m_tile,vec_k,avec,bvec);
+            if(generation<=2) $fdisplay(fd,"%0d %0d %0d %0d %032h %032h",generation,panel,m_tile,vec_k,avec,bvec);
             vectors<=vectors+1;
         end
         if(vec_valid && !vec_ready) stalls<=stalls+1;
@@ -127,6 +137,12 @@ module tb_matrix_raw_loader;
         if(requests!=13 || loaded!=224*k || vectors!=24*k || stalls<3 || results!=6144) $fatal(1,"counts");
         $display("node=%0d cycles=%0d requests=%0d cmds=%0d bytes=%0d vectors=%0d stalls=%0d M8_results=%0d",
             id,cycles-t0,requests,cmds,loaded,vectors,stalls,results);
+`ifdef MATRIX_PRIVATE_C
+        wait(job_done);@(negedge clk);
+        for(integer i=0;i<6144;i++) if(!seen[i] || private_c[i]!==gold[i]) $fatal(1,"private C index %d",i);
+        if(short_cmds==0) $fatal(1,"missing page split");
+        $display("private C node=%0d commands=%0d short=%0d bytes=%0d cycles=%0d delayed_final=32",id,writes,short_cmds,write_bytes,cycles-t0);
+`endif
         ack=1;@(negedge clk);ack=0;
     endtask
     initial begin
@@ -138,11 +154,24 @@ module tb_matrix_raw_loader;
         if (physical_bytes!=688128 || bursts==0 || outstanding!=0) $fatal(1,"physical read accounting");
         $display("REAL_IP_PROJECTIONS_MATCHED bytes=%0d bursts=%0d outputs=12288",physical_bytes,bursts);
 `else
+`ifdef MATRIX_PRIVATE_C
+        // Leave the final response outstanding, then replace the software generation.
+        requests=0;generation=3;start=1;@(negedge clk);start=0;
+        wait(write_bytes==24576 && delay_b>1);@(negedge clk);
+        generation=4;repeat(40) @(negedge clk);
+        if(!c_offline || job_done || writes!=390) $fatal(1,"stale C retirement");
+        $display("wrong generation with final response pending: quarantined");
+        rstn=0;repeat(4) @(negedge clk);rstn=1;
+`endif
         requests=0;generation=3;cmd_ready=0;start=1;@(negedge clk);start=0;
         wait(cmd_valid);@(negedge clk);cancel=1;@(negedge clk);cancel=0;
         if(!offline || !read_fault || !cmd_valid || vec_valid || done) $fatal(1,"cancel");
         cmd_ready=1;repeat(3) @(negedge clk);
         if(cmd_valid || req_valid || committed || payload_valid) $fatal(1,"isolated");
+`ifdef MATRIX_PRIVATE_C
+        generation=4;repeat(2) @(negedge clk);
+        if(!c_offline || job_done || cv || wv) $fatal(1,"cancelled C published");
+`endif
         $display("cancel: stalled CMD preserved, no new payload or request");
 `endif
         passed=1;$fclose(fd);$finish;
