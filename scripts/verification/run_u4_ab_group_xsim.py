@@ -41,6 +41,7 @@ def main():
     parser.add_argument("--profile-dir", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--no-test-stalls", action="store_true")
+    parser.add_argument("--continuous-k", action="store_true", help="compare one full K request per tile")
     args = parser.parse_args()
     out = args.out_dir.resolve()
     fixture = args.fixture_dir.resolve()
@@ -55,15 +56,16 @@ def main():
     sources = [package, *(ROOT / name for name in SOURCES)]
     for name in ("packet.hex", "golden.hex"):
         shutil.copyfile(fixture / name, out / name)
+    top = "tb_u4_ab_group_feed_continuous" if args.continuous_k else "tb_u4_ab_group_feed"
     steps = [
         (["xvlog", "-sv", *map(str, sources)], "xvlog.log"),
-        (["xelab", "tb_u4_ab_group_feed", "-s", "u4_replay", "-timescale", "1ns/1ps"], "xelab.log"),
+        (["xelab", top, "-s", "u4_replay", "-timescale", "1ns/1ps"], "xelab.log"),
         (["xsim", "u4_replay", "-runall"], "simulation.log"),
     ]
     if args.no_test_stalls:
         steps[-1][0].extend(("--testplusarg", "NO_TEST_STALLS"))
     execution = dict(
-        injected_test_stalls=not args.no_test_stalls,
+        injected_test_stalls=not args.no_test_stalls, continuous_k=args.continuous_k,
         base_commit=subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
         source_sha256={package.name: digest(package), **{name: digest(ROOT / name) for name in SOURCES}},
         fixture_sha256={**{name: digest(out / name) for name in ("packet.hex", "golden.hex")},

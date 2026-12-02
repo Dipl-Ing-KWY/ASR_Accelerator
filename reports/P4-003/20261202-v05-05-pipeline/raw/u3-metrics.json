@@ -1,0 +1,230 @@
+{
+  "u3-steady-k64-final": {
+    "groups": [
+      {
+        "group": 0,
+        "continuous": 0,
+        "m6": 69118,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 912,
+        "drain": 13680,
+        "output_stall": 0,
+        "output_gap": 67573
+      },
+      {
+        "group": 1,
+        "continuous": 0,
+        "m6": 69118,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 912,
+        "drain": 13680,
+        "output_stall": 0,
+        "output_gap": 67573
+      },
+      {
+        "group": 2,
+        "continuous": 0,
+        "m6": 22526,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 240,
+        "drain": 3600,
+        "output_stall": 0,
+        "output_gap": 20981
+      },
+      {
+        "group": 3,
+        "continuous": 0,
+        "m6": 22526,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 240,
+        "drain": 3600,
+        "output_stall": 0,
+        "output_gap": 20981
+      }
+    ],
+    "total": {
+      "m6": 183288,
+      "tiles": 48,
+      "mac": 73728,
+      "mac_wait": 2304,
+      "drain": 34560,
+      "output_stall": 0,
+      "output_gap": 177108
+    }
+  },
+  "u3-steady-whole-final": {
+    "groups": [
+      {
+        "group": 0,
+        "continuous": 1,
+        "m6": 69118,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 33176,
+        "drain": 360,
+        "output_stall": 0,
+        "output_gap": 67573
+      },
+      {
+        "group": 1,
+        "continuous": 1,
+        "m6": 69118,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 33176,
+        "drain": 360,
+        "output_stall": 0,
+        "output_gap": 67573
+      },
+      {
+        "group": 2,
+        "continuous": 1,
+        "m6": 22526,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 8088,
+        "drain": 360,
+        "output_stall": 0,
+        "output_gap": 20981
+      },
+      {
+        "group": 3,
+        "continuous": 1,
+        "m6": 22526,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 8088,
+        "drain": 360,
+        "output_stall": 0,
+        "output_gap": 20981
+      }
+    ],
+    "total": {
+      "m6": 183288,
+      "tiles": 48,
+      "mac": 73728,
+      "mac_wait": 82528,
+      "drain": 1440,
+      "output_stall": 0,
+      "output_gap": 177108
+    }
+  },
+  "u3-stress-k64-final": {
+    "groups": [
+      {
+        "group": 0,
+        "continuous": 0,
+        "m6": 70653,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 912,
+        "drain": 13680,
+        "output_stall": 883,
+        "output_gap": 43420
+      },
+      {
+        "group": 1,
+        "continuous": 0,
+        "m6": 70653,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 912,
+        "drain": 13680,
+        "output_stall": 883,
+        "output_gap": 43420
+      },
+      {
+        "group": 2,
+        "continuous": 0,
+        "m6": 23606,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 240,
+        "drain": 3600,
+        "output_stall": 908,
+        "output_gap": 13481
+      },
+      {
+        "group": 3,
+        "continuous": 0,
+        "m6": 23606,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 240,
+        "drain": 3600,
+        "output_stall": 908,
+        "output_gap": 13481
+      }
+    ],
+    "total": {
+      "m6": 188518,
+      "tiles": 48,
+      "mac": 73728,
+      "mac_wait": 2304,
+      "drain": 34560,
+      "output_stall": 3582,
+      "output_gap": 113802
+    }
+  },
+  "u3-stress-whole": {
+    "groups": [
+      {
+        "group": 0,
+        "continuous": 1,
+        "m6": 70653,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 33811,
+        "drain": 360,
+        "output_stall": 883,
+        "output_gap": 43420
+      },
+      {
+        "group": 1,
+        "continuous": 1,
+        "m6": 70653,
+        "tiles": 12,
+        "mac": 29184,
+        "mac_wait": 33811,
+        "drain": 360,
+        "output_stall": 883,
+        "output_gap": 43420
+      },
+      {
+        "group": 2,
+        "continuous": 1,
+        "m6": 23606,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 8242,
+        "drain": 360,
+        "output_stall": 908,
+        "output_gap": 13481
+      },
+      {
+        "group": 3,
+        "continuous": 1,
+        "m6": 23606,
+        "tiles": 12,
+        "mac": 7680,
+        "mac_wait": 8242,
+        "drain": 360,
+        "output_stall": 908,
+        "output_gap": 13481
+      }
+    ],
+    "total": {
+      "m6": 188518,
+      "tiles": 48,
+      "mac": 73728,
+      "mac_wait": 84106,
+      "drain": 1440,
+      "output_stall": 3582,
+      "output_gap": 113802
+    }
+  }
+}

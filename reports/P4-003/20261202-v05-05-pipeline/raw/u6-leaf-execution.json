@@ -1,0 +1,29 @@
+{
+  "simulator": "Icarus Verilog 12.0 (s20150603-1539-g2693dd32b)",
+  "compile": [
+    "iverilog",
+    "-g2012",
+    "-s",
+    "tb_u6_tx_rate",
+    "-o",
+    "build/v05-05-u6-leaf/u6.vvp",
+    "build/v05-05-inputs/t5/generated/p1006_reference_constants.sv",
+    "pl/rtl/dataflow/axis_tx_packer.sv",
+    "reports/P4-003/20261201-u6-int8/raw/tb_u6_tx_rate.sv"
+  ],
+  "run": [
+    "vvp",
+    "build/v05-05-u6-leaf/u6.vvp",
+    "+require_ii1"
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "source_sha256": {
+    "build/v05-05-inputs/t5/generated/p1006_reference_constants.sv": "995a50ccd9e7f138eb268b1e379738f4f3cb7d162ce4744fec52448945323c4f",
+    "pl/rtl/dataflow/axis_tx_packer.sv": "d9c4e51c110cf950529586e98816ac0269c2df7d2967a23a90b95e1a023b9b46",
+    "reports/P4-003/20261201-u6-int8/raw/tb_u6_tx_rate.sv": "aa011d30d5f165f824bd44006026ce32d5a00fc9108e8044063d6caa8a3928fb"
+  },
+  "simulation_log_sha256": "725d2e537c641f3dd0178ca3b104f8974f0d2af4b353889d25377e601fede139"
+}

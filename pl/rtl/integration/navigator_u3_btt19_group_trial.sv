@@ -1,7 +1,9 @@
 `default_nettype none
 
 // Test-only BTT19 shell with the same pin-level signature as the BTT17 trial.
-module navigator_u3_btt19_group_trial (
+module navigator_u3_btt19_group_trial #(
+    parameter bit CONTINUOUS_K = 1'b0
+) (
     input wire logic clk_compute, rst_compute,
     input wire logic [31:0] s_axi_awaddr,
     input wire logic [2:0] s_axi_awprot,
@@ -65,7 +67,9 @@ module navigator_u3_btt19_group_trial (
         .panel_job_last, .panel_retire_ok(), .*
     );
 
-    m7_u3_btt19_group_trial group_trial (.m7_quiescent(trial_quiescent), .*);
+    m7_u3_btt19_group_trial #(.CONTINUOUS_K(CONTINUOUS_K)) group_trial (
+        .m7_quiescent(trial_quiescent), .*
+    );
 endmodule
 
 `default_nettype wire

@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 `default_nettype none
-module tb_u4_ab_group_feed;
+module tb_u4_ab_group_feed #(parameter bit CONTINUOUS_K = 1'b0);
     import m7_u4_ab_group_pkg::*;
 
     localparam int TX_BEATS = 86032;
@@ -37,7 +37,9 @@ module tb_u4_ab_group_feed;
     logic [31:0] result_tag, response_tag;
     logic signed [31:0] result_value;
     logic [31:0] tag;
-    logic last_slice;
+    logic last_slice, last_vector;
+    logic [15:0] accepted, committed;
+    integer drain_cycles = 0, feeder_wait = 0;
     integer cycle_count = 0, result_count = 0, tile_count = 0, vector_count = 0;
     integer stalled_vectors = 0, stalled_results = 0, tx_count = 0;
     logic mac_stalled_q = 0;
@@ -45,7 +47,8 @@ module tb_u4_ab_group_feed;
     logic mac_enabled;
     logic [271:0] held_mac;
 
-    assign last_slice = ({10'd0, slice_id, 6'd0} + 32'd64 == {16'd0, saved_k});
+    assign last_slice = CONTINUOUS_K || ({10'd0, slice_id, 6'd0} + 32'd64 == {16'd0, saved_k});
+    assign last_vector = CONTINUOUS_K ? (mac_q + 16'd1 == saved_k) : (mac_q[5:0] == 6'd63);
     assign tag = 32'd1 + 32'(tile_count);
     assign tile_ready = state == WAIT_TILE && !cancel;
     assign mac_enabled = state == STREAM_SLICE && (!inject_stalls || cycle_count % 17 != 0);
@@ -53,24 +56,24 @@ module tb_u4_ab_group_feed;
     assign result_ready = !inject_stalls || cycle_count % 13 != 0;
     assign tile_retire = state == WAIT_RESPONSE && response_valid && last_slice;
 
-    compute_engine_top #(.M_ROWS(16), .N_COLS(16), .MAX_SLICE_K(64),
+    compute_engine_top #(.M_ROWS(16), .N_COLS(16), .MAX_SLICE_K(CONTINUOUS_K ? 2432 : 64),
                          .MAX_TOTAL_K(2432), .DSP_MAPPING("yes"), .DSP_ROWS(12)) compute (
         .clk_compute, .rst_compute, .cancel,
         .tile_req_valid(state == REQUEST_SLICE), .tile_req_ready(request_ready),
         .tile_req_tag(tag), .tile_req_slice_id(slice_id),
         .tile_req_first_k(slice_id == 0), .tile_req_last_k(last_slice),
-        .tile_req_m_valid(16'd16), .tile_req_n_valid(16'd16), .tile_req_k_valid(16'd64),
+        .tile_req_m_valid(16'd16), .tile_req_n_valid(16'd16), .tile_req_k_valid(CONTINUOUS_K ? saved_k : 16'd64),
         .tile_req_k0({10'd0, slice_id, 6'd0}), .tile_req_batch(32'd0),
         .tile_req_m0({27'd0, saved_m, 4'd0}), .tile_req_n0({24'd0, saved_n, 4'd0}),
         .tile_req_arith_cfg(32'd0), .tile_req_a_signed(1'b0), .tile_req_b_signed(1'b1),
         .tile_req_za(saved_za), .tile_req_zb(8'd0),
         .mac_valid(mac_valid && mac_enabled),
         .mac_ready(compute_ready), .mac_tag(tag), .mac_slice_id(slice_id),
-        .mac_q({10'd0, mac_q[5:0]}), .mac_a, .mac_b,
+        .mac_q(CONTINUOUS_K ? mac_q : {10'd0, mac_q[5:0]}), .mac_a, .mac_b,
         .result_valid, .result_ready, .result_tag, .result_row, .result_col, .result_value, .result_last,
         .slice_rsp_valid(response_valid), .slice_rsp_ready(state == WAIT_RESPONSE),
         .slice_rsp_tag(response_tag), .slice_rsp_slice_id(response_slice), .slice_rsp_last_k(response_last),
-        .fault(engine_fault), .quiescent(), .accepted_count(), .committed_count()
+        .fault(engine_fault), .quiescent(), .accepted_count(accepted), .committed_count(committed)
     );
 
     always @(posedge clk_compute) begin
@@ -79,6 +82,8 @@ module tb_u4_ab_group_feed;
             state <= WAIT_TILE;
             mac_stalled_q <= 0;
         end else begin
+            if (!compute_ready && accepted != committed) drain_cycles <= drain_cycles + 1;
+            if (mac_ready && !mac_valid) feeder_wait <= feeder_wait + 1;
             if (engine_fault) $fatal(1, "M8 fault at tile %0d", tile_count);
             if (s_axis_tvalid && s_axis_tready) tx_count <= tx_count + 1;
             if (mac_stalled_q && (!mac_valid || held_mac !== {mac_q, mac_a, mac_b}))
@@ -111,10 +116,10 @@ module tb_u4_ab_group_feed;
                 end
                 REQUEST_SLICE: if (request_ready) state <= STREAM_SLICE;
                 STREAM_SLICE: if (mac_valid && mac_ready) begin
-                    if ((mac_q / 64) != slice_id || mac_q >= saved_k)
+                    if ((!CONTINUOUS_K && (mac_q / 64) != slice_id) || mac_q >= saved_k)
                         $fatal(1, "unexpected K index %0d in slice %0d", mac_q, slice_id);
                     vector_count <= vector_count + 1;
-                    if (mac_q[5:0] == 6'd63) state <= WAIT_RESPONSE;
+                    if (last_vector) state <= WAIT_RESPONSE;
                 end
                 WAIT_RESPONSE: if (response_valid) begin
                     if (response_tag != tag || response_slice != slice_id || response_last != last_slice)
@@ -155,8 +160,10 @@ module tb_u4_ab_group_feed;
     endtask
 
     task automatic run_group(input int number, input int start, input int beats);
-        int started;
+        int started, drain_start, wait_start;
         started = cycle_count;
+        drain_start = drain_cycles;
+        wait_start = feeder_wait;
         request_group(32'h80000020 + 32'(number), (number < 2) ? 64'd1 : 64'd2);
         for (int i = 0; i < beats; i++) begin
             send_beat(packets[start+i], i == beats - 1, 8'hff);
@@ -174,6 +181,8 @@ module tb_u4_ab_group_feed;
         group_ack = 0;
         $display("PASS group=%0d TX=%0d RX=%0d cycles_including_ack=%0d",
                  number, beats*8, 12288, cycle_count-started);
+        $display("V05_05_U4 group=%0d continuous=%0d seam=%0d drain=%0d mac_wait=%0d",
+                 number, CONTINUOUS_K, cycle_count-started, drain_cycles-drain_start, feeder_wait-wait_start);
     endtask
 
     task automatic recover_stop(input bit expected_fault);
@@ -254,5 +263,8 @@ module tb_u4_ab_group_feed;
         $fatal(1, "U4 replay timeout");
     end
 endmodule
-`default_nettype wire
 
+module tb_u4_ab_group_feed_continuous;
+    tb_u4_ab_group_feed #(.CONTINUOUS_K(1'b1)) test();
+endmodule
+`default_nettype wire

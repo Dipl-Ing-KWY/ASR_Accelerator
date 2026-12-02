@@ -1,0 +1,83 @@
+{
+  "task": "V05-05",
+  "base_commit": "8c375a6cfc99d05ea643f9c8394d12d2397e0bc1",
+  "plan_blob": "6a1bcb152d8818b6942a1c077090e1190d21b5d0",
+  "status": "IN_PROGRESS",
+  "deployable": false,
+  "source_sha256": {
+    "pl/rtl/dataflow/m7_u3_btt19_group_trial.sv": "b9d05dd3eba4ceb6636c1906466d7ff6b3dae8837226165b0900309eb4f8d709",
+    "pl/rtl/integration/navigator_u3_btt19_group_trial.sv": "b15b0ac5deceaab536f568e5b0e5ef52a3cfd97b7dc55aecd4fd4d7f975d5040",
+    "pl/tb/integration/tb_u3_btt19_group.sv": "8f6149a6d2465ea40b2545c9909b049f080cc1fb2d574f68861464cc6c40dfa0",
+    "pl/tb/integration/tb_u4_ab_group_feed.sv": "f977db83b6106055b689d1ed3552a1d33e492f82ffe43697d19e6d8b88cc2683",
+    "scripts/verification/run_u3_btt19_group_xsim.py": "69f56631b5b84e1d351fcd95d2921ae7e9c8a33505602d8ecc91efa84709923a",
+    "scripts/verification/run_u4_ab_group_xsim.py": "e568fbcfc400f082518cc4ad1b6b23de1dde2832b02aad589dc381c8b3eedf11"
+  },
+  "run_results": {
+    "u3_default_and_u5_stalled_and_steady": "PASS",
+    "u4_k64_and_u5_steady_and_u5_stalled": "PASS",
+    "u6_leaf": "PASS",
+    "SYNTH": "NOT_RUN",
+    "ROUTE": "NOT_RUN",
+    "BOARD": "BLOCKED",
+    "PERF": "NOT_RUN"
+  },
+  "raw_sha256": {
+    "independent-criteria.md": "ce1a65fde8f7f7cd59cea5669d916126a9c53ba3668268924cc5e00757f6835e",
+    "u3-metrics.json": "533e0bce89cf68d2f4250a87f4bd057f5b553e2d71a1235fc4317929f3c5aeab",
+    "u3-steady-k64-execution.json": "1c2daedf4d8074f314484059946ad9b5977d212a21982d94279a722112a9a1d8",
+    "u3-steady-k64-simulation.log": "225cf48c60db7f075b60c5d51460b3d61e5268f7c840e0a286f51f1cbed27027",
+    "u3-steady-whole-execution.json": "6c851a9399967aa9ac0c13529f87294ea237ef41cd02e08f4246ecf6c3ce3e9a",
+    "u3-steady-whole-simulation.log": "c4c4dc08922261326448e6bf36d9c1e4d8fd480f503cace55f440fa3099b6316",
+    "u3-stress-k64-execution.json": "80d256988867451e5f808d00f043ecb4d65d86f5b7e2c7cd39b829be6bcf6955",
+    "u3-stress-k64-simulation.log": "f5685957143f572d71cc92d5f1dff772174d5d409b57348a564b849344b420d7",
+    "u3-stress-whole-execution.json": "511ab0c47236d269920536c71373a475ad15f1c2814c593fc804e82c6c36b4f7",
+    "u3-stress-whole-simulation.log": "8da3be573d9f0008268d8b365bb936ab882f32db540ddcf8382e2f45ea7ec576",
+    "u4-k64-execution.json": "3e99dcaa40a6a7011dbde81adc15beb3864d70849d4977d34098880ceff8ac93",
+    "u4-k64-simulation.log": "873cbe1b347cba8ff83c5469c951b3486b3293057c0b5c9b3e1a5b2508635881",
+    "u4-metrics.json": "4ebef11b6c31266eec083007800517494c9bcc8b6a61d4e26852fa525ce7b9f8",
+    "u4-whole-execution.json": "628fea3514bb24d90997ce3eda83016205a5353b7b52c69e1095dc3eb8aa3448",
+    "u4-whole-simulation.log": "6161e78501a320d99daf3853fabddbb982df8601972c18d7795c08d5e4a8b384",
+    "u4-whole-stress-execution.json": "f5910f055ccd141cb0ff9cf7588e4d29f5039ac540c4d56a05e7da26d026c251",
+    "u4-whole-stress-simulation.log": "79a4f260bd97afc92495717678ee6bfea83f4d9039874b79b23bdcfcd7847502",
+    "u6-leaf-execution.json": "51eb177156e7fd48d90baad3acb2d86eec1d3982afde82e4ca2913feb14e8bf4",
+    "u6-leaf.log": "725d2e537c641f3dd0178ca3b104f8974f0d2af4b353889d25377e601fede139"
+  },
+  "deferred_tests": [
+    {
+      "test_ids": [
+        "T-CTRL-01",
+        "T-DATA-01",
+        "T-DATA-02",
+        "T-DATA-03",
+        "T-INTEG-01"
+      ],
+      "scenario": "U4+U5 real M6/M5/HAL and S2MM integration, generation, late response, bank/reset/cancel and U6 cross-work overlap",
+      "tracking_issues": [
+        22,
+        23
+      ]
+    },
+    {
+      "test_ids": [
+        "T-COMPUTE-01",
+        "T-COMPUTE-02"
+      ],
+      "scenario": "Full K=1/63/64/65/4096 and fault/stall matrix on selected integrated snapshot",
+      "tracking_issues": [
+        23
+      ]
+    },
+    {
+      "test_ids": [
+        "BENCH-001",
+        "BENCH-002",
+        "BENCH-003"
+      ],
+      "scenario": "HP0 06a, system route and physical 100 MHz/IRQ and CPU_ONLY/HYBRID comparison, Navigator unavailable",
+      "tracking_issues": [
+        20,
+        23
+      ]
+    }
+  ]
+}

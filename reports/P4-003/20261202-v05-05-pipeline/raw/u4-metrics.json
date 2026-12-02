@@ -1,0 +1,113 @@
+{
+  "u4-k64": {
+    "groups": [
+      {
+        "group": 0,
+        "continuous": 0,
+        "seam": 85794,
+        "drain": 13680,
+        "mac_wait": 12
+      },
+      {
+        "group": 1,
+        "continuous": 0,
+        "seam": 76066,
+        "drain": 13680,
+        "mac_wait": 12
+      },
+      {
+        "group": 2,
+        "continuous": 0,
+        "seam": 24866,
+        "drain": 3600,
+        "mac_wait": 12
+      },
+      {
+        "group": 3,
+        "continuous": 0,
+        "seam": 22306,
+        "drain": 3600,
+        "mac_wait": 12
+      }
+    ],
+    "total": {
+      "seam": 209032,
+      "drain": 34560,
+      "mac_wait": 48
+    }
+  },
+  "u4-whole": {
+    "groups": [
+      {
+        "group": 0,
+        "continuous": 1,
+        "seam": 71586,
+        "drain": 360,
+        "mac_wait": 12
+      },
+      {
+        "group": 1,
+        "continuous": 1,
+        "seam": 61858,
+        "drain": 360,
+        "mac_wait": 12
+      },
+      {
+        "group": 2,
+        "continuous": 1,
+        "seam": 21410,
+        "drain": 360,
+        "mac_wait": 12
+      },
+      {
+        "group": 3,
+        "continuous": 1,
+        "seam": 18850,
+        "drain": 360,
+        "mac_wait": 12
+      }
+    ],
+    "total": {
+      "seam": 173704,
+      "drain": 1440,
+      "mac_wait": 48
+    }
+  },
+  "u4-whole-stress": {
+    "groups": [
+      {
+        "group": 0,
+        "continuous": 1,
+        "seam": 73664,
+        "drain": 360,
+        "mac_wait": 11
+      },
+      {
+        "group": 1,
+        "continuous": 1,
+        "seam": 63938,
+        "drain": 360,
+        "mac_wait": 11
+      },
+      {
+        "group": 2,
+        "continuous": 1,
+        "seam": 22147,
+        "drain": 360,
+        "mac_wait": 11
+      },
+      {
+        "group": 3,
+        "continuous": 1,
+        "seam": 19588,
+        "drain": 360,
+        "mac_wait": 12
+      }
+    ],
+    "total": {
+      "seam": 179337,
+      "drain": 1440,
+      "mac_wait": 45
+    }
+  }
+}

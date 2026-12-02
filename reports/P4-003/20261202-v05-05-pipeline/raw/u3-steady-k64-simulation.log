@@ -1,0 +1,31 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Wed Dec  2 15:09:25 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/u3_replay/xsim_script.tcl
+# xsim {u3_replay} -testplusarg NO_TEST_STALLS -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+V05_05_U3 group=0 continuous=0 m6=69118 tiles=12 mac=29184 mac_wait=912 drain=13680 output_stall=0 output_gap=67573
+PASS BTT19_GROUP index=0 selector=80000010 tx=505952 rx=12288 done=1
+V05_05_U3 group=1 continuous=0 m6=69118 tiles=12 mac=29184 mac_wait=912 drain=13680 output_stall=0 output_gap=67573
+PASS BTT19_GROUP index=1 selector=80000011 tx=505952 rx=12288 done=1
+V05_05_U3 group=2 continuous=0 m6=22526 tiles=12 mac=7680 mac_wait=240 drain=3600 output_stall=0 output_gap=20981
+PASS BTT19_GROUP index=2 selector=80000012 tx=133216 rx=12288 done=1
+V05_05_U3 group=3 continuous=0 m6=22526 tiles=12 mac=7680 mac_wait=240 drain=3600 output_stall=0 output_gap=20981
+PASS BTT19_GROUP index=3 selector=80000013 tx=133216 rx=12288 done=1
+PASS BTT19_COMPLETE groups=4 works=48 tx=1278336 rx=49152 DONE=4
+PASS BTT19_NEG bad first TKEEP rejected without output publication
+PASS BTT19_NEG post-TLAST extra beat suppresses pending DONE
+PASS BTT19_NEG cancel preserves stalled beat, aborts without DONE
+PASS BTT19_NEGATIVE bad_keep post_tlast cancel
+$finish called at time : 3165190 ns : File "D:/Github_Project/ASR_Accelerator/build/v05-05-work/pl/tb/integration/tb_u3_btt19_group.sv" Line 357
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:03:06 . Memory (MB): peak = 223.191 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 18692 KB (Peak: 18692 KB), Simulation CPU Usage: 181265 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 15:12:34 2026...

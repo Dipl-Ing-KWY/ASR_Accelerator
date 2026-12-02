@@ -1,7 +1,9 @@
 `default_nettype none
 
 // Test-only serial executor for one complete 12-leaf BTT19 M panel.
-module m7_u3_btt19_group_trial (
+module m7_u3_btt19_group_trial #(
+    parameter bit CONTINUOUS_K = 1'b0
+) (
     input wire logic clk_compute, rst_compute,
     input wire logic work_req_valid,
     output logic work_req_ready,
@@ -233,7 +235,7 @@ module m7_u3_btt19_group_trial (
         end
     end
 
-    m7_projection_work #(.T5_PANEL_CACHE(1'b1)) work_leaf (
+    m7_projection_work #(.T5_PANEL_CACHE(1'b1), .CONTINUOUS_K(CONTINUOUS_K)) work_leaf (
         .clk_compute, .rst_compute, .cancel(leaf_cancel), .abort_commit_active,
         .work_valid(leaf_req_valid), .work_ready(leaf_ready), .work_tag(leaf_child_tag),
         .work_m0(leaf_m0), .work_n0(leaf_n0),

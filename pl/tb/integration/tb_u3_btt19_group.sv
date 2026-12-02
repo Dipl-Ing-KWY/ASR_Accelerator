@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module tb_u3_btt19_group;
+module tb_u3_btt19_group #(parameter bit CONTINUOUS_K = 1'b0);
     reg clk_compute = 0;
     reg rst_compute = 1;
     always #5 clk_compute = ~clk_compute;
@@ -26,6 +26,7 @@ module tb_u3_btt19_group;
         REG_SHAPE=32'h24, REG_SELECTOR=32'h28, REG_HOST_TAG=32'h2c,
         REG_EXPECT_IN=32'h30, REG_EXPECT_OUT=32'h34, REG_ACTIVE_TAG=32'h38,
         REG_IN_BYTES=32'h3c, REG_OUT_BYTES=32'h40, REG_ERROR=32'h44,
+        REG_CYCLES_LO=32'h48, REG_CYCLES_HI=32'h4c,
         REG_JOB_GEN_LO=32'h50, REG_JOB_GEN_HI=32'h54;
     localparam [31:0] CMD_START=1, CMD_ABORT=2;
     localparam [31:0] STATUS_DONE=2, STATUS_ERROR=4, STATUS_ABORTED=8;
@@ -38,7 +39,7 @@ module tb_u3_btt19_group;
     localparam [31:0] GEN_LO [0:3] = '{32'h00001234,32'h00001234,32'h00005678,32'h00005678};
     localparam [31:0] GEN_HI [0:3] = '{32'h00000001,32'h00000001,32'h00000002,32'h00000002};
 
-    navigator_u3_btt19_group_trial dut (
+    navigator_u3_btt19_group_trial #(.CONTINUOUS_K(CONTINUOUS_K)) dut (
         .clk_compute(clk_compute), .rst_compute(rst_compute),
         .s_axi_awaddr(s_axi_awaddr), .s_axi_awprot(s_axi_awprot), .s_axi_awvalid(s_axi_awvalid), .s_axi_awready(s_axi_awready),
         .s_axi_wdata(s_axi_wdata), .s_axi_wstrb(s_axi_wstrb), .s_axi_wvalid(s_axi_wvalid), .s_axi_wready(s_axi_wready),
@@ -57,6 +58,33 @@ module tb_u3_btt19_group;
     integer golden_word_offset [0:3] = '{0,3072,6144,9216};
     integer total_tx=0, total_rx=0, done_count=0;
     integer active_group=-1;
+    bit measure_positive, no_test_stalls;
+    integer busy_cycles [0:3] = '{0,0,0,0};
+    integer mac_fire [0:3] = '{0,0,0,0};
+    integer mac_wait [0:3] = '{0,0,0,0};
+    integer drain_cycles [0:3] = '{0,0,0,0};
+    integer tiles [0:3] = '{0,0,0,0};
+    integer output_stalls [0:3] = '{0,0,0,0};
+    integer output_gaps [0:3] = '{0,0,0,0};
+    wire compute_ready = dut.group_trial.work_leaf.mac_ready;
+    wire operand_valid = dut.group_trial.work_leaf.mac_valid;
+    wire [15:0] accepted = dut.group_trial.work_leaf.compute.accepted_count;
+    wire [15:0] committed = dut.group_trial.work_leaf.compute.committed_count;
+
+    // Drain is the post-accept interval with uncommitted MACs. Measured event
+    // counts can overlap (e.g. output ready gaps and compute) and are not summed.
+    always @(posedge clk_compute) begin
+        if (measure_positive && dut.control.busy) begin
+            busy_cycles[active_group]++;
+            if (compute_ready && operand_valid) mac_fire[active_group]++;
+            if (compute_ready && !operand_valid) mac_wait[active_group]++;
+            if (!compute_ready && accepted != committed) drain_cycles[active_group]++;
+            if (dut.group_trial.local_retire) tiles[active_group]++;
+            if (m_axis_tvalid && !m_axis_tready) output_stalls[active_group]++;
+            if (!m_axis_tvalid && m_axis_tready) output_gaps[active_group]++;
+        end
+    end
+
 
     task automatic write_reg(input [31:0] addr, data, input [1:0] expected=0);
         bit aw_done, w_done;
@@ -133,7 +161,7 @@ module tb_u3_btt19_group;
             base=tx_word_offset[index]; accepted=0;
             @(negedge clk_compute);
             for (n=0; n<TX_BYTES[index]/8; n=n+1) begin
-                if ((n % 97)==31) begin s_axis_tvalid=0; repeat (1) @(negedge clk_compute); end
+                if (!no_test_stalls && (n % 97)==31) begin s_axis_tvalid=0; repeat (1) @(negedge clk_compute); end
                 s_axis_tdata=packet[base+n];
                 s_axis_tkeep=8'hff;
                 s_axis_tlast=(n==TX_BYTES[index]/8-1);
@@ -158,7 +186,7 @@ module tb_u3_btt19_group;
         begin
             base=golden_word_offset[index]; n=0; stalled=0; held=0; ready_cycle=0;
             while (n<RX_BYTES/8) begin
-                @(negedge clk_compute); m_axis_tready=(ready_cycle%11<7); ready_cycle=ready_cycle+1;
+                @(negedge clk_compute); m_axis_tready=no_test_stalls || (ready_cycle%11<7); ready_cycle=ready_cycle+1;
                 @(posedge clk_compute);
                 if (irq && n<RX_BYTES/8) $fatal(1,"group %0d terminal IRQ before final external output beat",index);
                 if (stalled && (!m_axis_tvalid || {m_axis_tdata,m_axis_tkeep,m_axis_tlast} !== held))
@@ -177,7 +205,7 @@ module tb_u3_btt19_group;
     endtask
 
     task automatic wait_done(input integer index);
-        reg [31:0] status_value;
+        reg [31:0] cycle_lo, cycle_hi;
         integer timeout;
         begin
             timeout=0;
@@ -186,6 +214,13 @@ module tb_u3_btt19_group;
             check_reg(REG_STATUS,STATUS_DONE); check_reg(REG_IRQ_STATUS,IRQ_DONE);
             check_reg(REG_ERROR,ERR_NONE); check_reg(REG_ACTIVE_TAG,TAG_BASE[index]);
             check_reg(REG_IN_BYTES,TX_BYTES[index]); check_reg(REG_OUT_BYTES,RX_BYTES);
+            read_reg(REG_CYCLES_LO,cycle_lo); read_reg(REG_CYCLES_HI,cycle_hi);
+            if ({cycle_hi,cycle_lo} !== 64'(busy_cycles[index]) ||
+                tiles[index] != 12 || mac_fire[index] != 12*(index < 2 ? 2432 : 640))
+                $fatal(1,"BTT19 performance monitor identity or work count mismatch for group %0d",index);
+            $display("V05_05_U3 group=%0d continuous=%0d m6=%0d tiles=%0d mac=%0d mac_wait=%0d drain=%0d output_stall=%0d output_gap=%0d",
+                     index,CONTINUOUS_K,{cycle_hi,cycle_lo},tiles[index],mac_fire[index],mac_wait[index],
+                     drain_cycles[index],output_stalls[index],output_gaps[index]);
             write_reg(REG_IRQ_STATUS,IRQ_DONE); check_reg(REG_STATUS,0);
             if (irq) $fatal(1,"group %0d DONE irq did not clear",index);
             total_tx=total_tx+TX_BYTES[index]; total_rx=total_rx+RX_BYTES; done_count=done_count+1;
@@ -195,12 +230,14 @@ module tb_u3_btt19_group;
 
     task automatic run_positive(input integer index);
         begin
+            measure_positive=1;
             start_group(index,GEN_LO[index],GEN_HI[index]);
             fork
                 send_group(index);
                 receive_group(index);
             join
             wait_done(index);
+            measure_positive=0;
         end
     endtask
 
@@ -301,9 +338,10 @@ module tb_u3_btt19_group;
     endtask
 
     initial begin
-        if (!$value$plusargs("packet=%s",filename)) $fatal(1,"missing packet vector");
+        no_test_stalls=$test$plusargs("NO_TEST_STALLS");
+        if (!$value$plusargs("packet=%s",filename)) filename="packet.hex";
         $readmemh(filename,packet);
-        if (!$value$plusargs("gold=%s",filename)) $fatal(1,"missing golden vector");
+        if (!$value$plusargs("gold=%s",filename)) filename="golden.hex";
         $readmemh(filename,golden);
         reset_core();
         check_reg(REG_IP_ID,32'h4d365359); check_reg(REG_ABI,32'h80000004);
@@ -323,4 +361,8 @@ module tb_u3_btt19_group;
         repeat (4000000) @(posedge clk_compute);
         $fatal(1,"BTT19 full-group watchdog");
     end
+endmodule
+
+module tb_u3_btt19_group_continuous;
+    tb_u3_btt19_group #(.CONTINUOUS_K(1'b1)) test();
 endmodule

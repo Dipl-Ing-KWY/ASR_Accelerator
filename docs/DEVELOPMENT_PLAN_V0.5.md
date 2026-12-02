@@ -73,6 +73,7 @@ PR #21 已合并 13 个远端及 5 个本地开发分支，保留 opt-in 候选�
 | V05-02 | IN_PROGRESS。固定组开发接口 v1.0 已冻结，独立四组 RTL 回放、100 MHz 整机实现和离线 ARM32 Kbuild 对象编译通过。 | 目标 PetaLinux `.ko` 仍需匹配的 `Module.symvers`。四组板级联调、正常停机、物理 IRQ 与 T5 配对随统一板验。[离线报告](../reports/P7-002/20261202-v05-02-offline/summary.md) · [ARM32 Kbuild](../reports/P7-001/20261202-v05-03-kbuild/summary.md) · [#22](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/22) |
 | V05-03 | IN_PROGRESS。M5 添加默认关闭的 BTT19 FFN3 精确 TX 槽。直接写有效 A 的构包候选通过独立字节核对，Windows x64 筛选较长两组慢 10.0% 和 11.3%，保留现有 U2 生产路径。 | 统一板验复测完整 Custom Op、pack、verify、CMA/RSS/PSS 与 CPU 净收益，另配对验证共享槽和精确槽的错误处理。[主机构包](../reports/P7-001/20261202-v05-03-pack/summary.md) · [精确 TX 槽](../reports/P7-001/20261202-v05-03-kbuild/summary.md) · [#22](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/22) |
 | V05-04 | IN_PROGRESS。冻结独立 U4 v1 N-major 组接口，完成单 B bank 供数、跨组 A 所有权及停机排空，记录独立双投影核验和 XC7Z020 叶综合。 | V05-06a HP0 实测和整机 BRAM、100 MHz route 后评估双 B/K-slice 重叠。M6/M5/HAL、S2MM 帧与原子发布、物理 IRQ 和完整 CPU 净收益待验证。[离线报告](../reports/P4-003/20261202-v05-04-u4/summary.md) · [#23](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/23) |
+| V05-05 | IN_PROGRESS。保持 U3 默认 K64。U3 连续 K 未缩短 M6 窗口，U4 单 B 的离线接缝周期减少 16.9%，保留 U4+U5 进入后续集成筛选。当前 U6 叶复测 II=1。 | U4 M6/M5/HAL、S2MM 与整机 100 MHz route 后测实际 HP0、IRQ 和同边界 CPU 净收益，再决定联合配置。U6 跨 work 结果重叠待验证。[单因素回放](../reports/P4-003/20261202-v05-05-pipeline/summary.md) · [#23](https://github.com/Dipl-Ing-KWY/ASR_Accelerator/issues/23) |
 | V05-07 | 分析已启动。原图 profile 已给出静态候选初排。 | 节点启用依赖 V05-02/03 的完整调用净收益。 |
 
 ### 3.1 当前验证模式：FAST_DEV（所有 V05 任务适用）

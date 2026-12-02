@@ -1,0 +1,64 @@
+{
+  "injected_test_stalls": true,
+  "continuous_k": true,
+  "base_commit": "8c375a6cfc99d05ea643f9c8394d12d2397e0bc1",
+  "source_sha256": {
+    "m7_u4_ab_group_pkg.sv": "ba12e57ce0bf1b0dbc366d3777ec0b12a46e0fa007c6fe3d923967bc4d1f5b11",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/dataflow/m7_u4_ab_group_feed.sv": "404adca3a22bf5a31104bba3be044faad082ecd029512da07315a9b2af345620",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv": "185722b2cc6a93fdabdef44f10d609c39f7b952b2beb8a1967b53a2725fab1bb",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/compute/compute_engine_top.sv": "6666b64ff127d6a9670380f887bd21dfa1543da1c80e91bc8ae82c4be18883d5",
+    "pl/tb/integration/tb_u4_ab_group_feed.sv": "f977db83b6106055b689d1ed3552a1d33e492f82ffe43697d19e6d8b88cc2683"
+  },
+  "fixture_sha256": {
+    "packet.hex": "b8fde24015a6c8d191c8bd1a065cd87970af7d68fd0dbd10e64d05db764f067b",
+    "golden.hex": "b95f8f9ebd6e26dc7c5f22e446650419527a86fc5e88238f7f7a9ecb43260eda",
+    "vectors.json": "41607be339e63874892bb15e0ba552606909f6fd857e457691ceabdcfb544bc9"
+  },
+  "profile_sha256": "788d425d65de0ae47099bf8f784c173ea55a727f551435b9a918e1891c9199be",
+  "contract_sha256": "2c23e3fed3dcd2026d39eefc2c6e01aa000e2f0b67f016c99ad8205c65d95fb9",
+  "runner_sha256": "e568fbcfc400f082518cc4ad1b6b23de1dde2832b02aad589dc381c8b3eedf11",
+  "commands": [
+    {
+      "command": [
+        "xvlog",
+        "-sv",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\v05-05-work\\build\\v05-05-u4-profile\\m7_u4_ab_group_pkg.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\v05-05-work\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\v05-05-work\\pl\\rtl\\dataflow\\m7_u4_ab_group_feed.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\v05-05-work\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\v05-05-work\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\v05-05-work\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\ASR_Accelerator\\build\\v05-05-work\\pl\\tb\\integration\\tb_u4_ab_group_feed.sv"
+      ],
+      "log": "xvlog.log",
+      "exit_code": 0,
+      "sha256": "f8301bd53f6f625ab8ebed57f10e5939d3f6816f6868e02519b8b655ffd1d5aa"
+    },
+    {
+      "command": [
+        "xelab",
+        "tb_u4_ab_group_feed_continuous",
+        "-s",
+        "u4_replay",
+        "-timescale",
+        "1ns/1ps"
+      ],
+      "log": "xelab.log",
+      "exit_code": 0,
+      "sha256": "f79a323b33cc19b161b25e9ac357d4c6716141be0e1c7fbbdf31a9e0316cb940"
+    },
+    {
+      "command": [
+        "xsim",
+        "u4_replay",
+        "-runall"
+      ],
+      "log": "simulation.log",
+      "exit_code": 0,
+      "sha256": "79a4f260bd97afc92495717678ee6bfea83f4d9039874b79b23bdcfcd7847502"
+    }
+  ],
+  "pre_post_identity_equal": true
+}
