@@ -194,6 +194,6 @@ ELAPSED_CYCLES 在 START commit 后为 0；之后每个 pre busy=1 的边沿加 
 
 验证：T-CTRL-03/T-INTEG-01覆盖非法地址高位alias、RO零strobe、busy普通RW零/非零strobe、START后迅速失败/完成、写未生效与旧tag。预期合法NOP不改寄存器/计数；非法访问不污染在途work；无接受见证不正常启动TX。
 
-### V06-01 独立 matrix profile（候选）
+### V06-01 独立 matrix profile（v1 开发接口冻结）
 
 M6 独占新 mover 的 CMD/STS；双向退休与结果计数齐全才完成 job。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)

@@ -195,6 +195,6 @@ T-DATA-03 用不同 BRAM 延迟、独立 A/B 读延迟、末结果/末 AXIS stal
 
 验证：T-DATA-03延迟最后result写提交并提前保持slice_rsp.valid，验证ready在commit前为0、result通道仍可推进，TX无早读；改变PARAM或片间origin必须拒绝，不使用旧work参数。T-DATA-01独立byte oracle验证地址/结果覆盖。
 
-### V06-01 独立 matrix profile（候选）
+### V06-01 独立 matrix profile（v1 开发接口冻结）
 
 M7 保持双 A panel 与每个 B panel 的合法复用，私有 C 按行主序写回。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)

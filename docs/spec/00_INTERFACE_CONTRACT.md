@@ -335,6 +335,6 @@ M9消费M4.S06的不可变结果，控制经M4.S07/音频owner转交；Inference
 
 用户要求 PL 自主访存、矩阵布局转换和宽数据通路。[v0.6 §3、V06-01](../DEVELOPMENT_PLAN_V0.6.md) 与 [ADR-043](../decisions/ARCHITECTURE_DECISIONS.md) 定义新 profile 的设计方向，不修改旧 M00/旧 ABI 的行为。M5 仍独占内存注册/授权、job 接纳与回收；在冻结新合同后 M6 才能作为专属 DataMover 的唯一 CMD/STS owner，M7 完成矩阵布局及输出写回，M8 保持原 INT8 语义。禁止旧 DMAEngine 与 PL 控制同一实例。新 descriptor/寄存器/ABI、真实停写与 completion、cache mapping、合法地址范围、原子发布、错误/取消等在 V06-01 联合冻结，同步 M5/M6/M7 规格与追踪；冻结前不能启用新路径。旧 Simple/BTT19 与 audio profile 保留原所有权和门槛，新增候选 deployable=false，全部新增验收 NOT_RUN。
 
-### V06-01 独立 matrix profile（候选）
+### V06-01 独立 matrix profile（v1 开发接口冻结）
 
-仅经独立 profile 提交固定 projection job；候选尚未分配二进制 ABI。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)
+仅经独立 profile 提交固定 projection job；提交 ABI、寄存器与 BD 身份见 v1 合同。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)

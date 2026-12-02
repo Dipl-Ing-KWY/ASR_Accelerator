@@ -3,16 +3,17 @@
   "plan_blob": "5f5fc749148ef91d0a49c1ec367cd3865c0056b5",
   "sha256": {
     "reports/P7-001/20261202-v06-00-baseline/manifest.json": "3fc8be5190ee6f0d8b1d4daea162b5138279c3ff54f8dbd61cb141e85ca76b78",
-    "configs/model_preparation/matrix_job_v1_candidate.json": "853d33ce998b343586298d537b7f3f9f4bf88ca818823458f727b6f0768a1b67",
+    "configs/model_preparation/matrix_job_v1_candidate.json": "ce18142c013a5737a4227efc562c37a0441289674fff979d8156f8cb499910ad",
     "reports/P7-002/20261202-v06-01-contract/address_reference.py": "0a9a35adeaed6eb90a4ba201bba192b4dc1c47fdb094d95b294fa28c1222514f",
     "reports/P7-002/20261202-v06-01-contract/host.log": "ca1b2924930ac75100806b5993acb48938671bd1d3aa49a80cbc860c3e2c2b30",
-    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "8373e6c2455bd3fb9ab273340dadc940dbe7a6fd9ae5e11740b2edb772ebc754",
+    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "a09adf3c8ffbe802fcc9972dca07f3e1af65acebb7db49176168fae1fcdb22b6",
     "scripts/build/probe_matrix_datamover.tcl": "b650d3707ce40f987dd59dcdd00962414ef9915b8902fa4efb3e09154c1400ad",
     "scripts/verification/probe_matrix_drain.tcl": "77fb82564b7740691f3fc7ea18d001f337eae28ccac381ea81f73f81f03201d5",
     "scripts/verification/probe_matrix_read.tcl": "706f856eecc6f335e713bded744fe0f862e7d009bde1f9745e037042233a739d",
     "tests/dma/mock/matrix_lease_mock.py": "4af8c756f1f4555649b2ec971473f4708dc7bc5b8373ed004b051aac78c6ef0e",
     "tests/dma/mock/check_matrix_lease.py": "c49418d885e3e18f11d09fd5807d08997ff009b3f7a858823067753d98d4c44e",
-    "reports/P7-002/20261202-v06-01-contract/lease-traces.log": "24e3b2528e16f1520b3c3ee1551f4c725127683ab44261cf388810042a1d297a"
+    "reports/P7-002/20261202-v06-01-contract/lease-traces.log": "24e3b2528e16f1520b3c3ee1551f4c725127683ab44261cf388810042a1d297a",
+    "ps/include/asr_matrix_job_v1.h": "b4ab314f3a40cfbc299963cf2357ecaf770489ecbd201a25099b82d558689791"
   },
   "generated_ip": {
     "provenance": "Windows coordinator supplied hashes and property/template excerpts; generation only",
@@ -69,8 +70,18 @@
       "scope": "single normal write, 32-cycle B delay"
     },
     "mm2s_read_and_cancel": {
-      "xsim": "pending",
-      "host": "Tcl emission and SV stub static elaboration only"
+      "xsim": "Windows actual IP compile/elaborate/simulate",
+      "host": "Tcl emission and SV stub static elaboration only",
+      "source_commit": "cb98fff",
+      "exit": 0,
+      "passed": 1,
+      "time_ns": 1400,
+      "markers": [
+        "MM2S_SINGLE_READ_RETIRED",
+        "MM2S_CANCEL_WITH_R_OUTSTANDING"
+      ],
+      "log_sha256": "c11588991984d39bde8bc84a13547a1831480cef365236562f609c4937b0c6ac",
+      "probe_sha256": "706f856eecc6f335e713bded744fe0f862e7d009bde1f9745e037042233a739d"
     }
   },
   "host_lease_mock": {

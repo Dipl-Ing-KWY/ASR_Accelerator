@@ -19,3 +19,5 @@ RTL 仅上述单写定向有实际 IP 仿真证据，SYNTH/ROUTE 未运行，BOA
 ### 上层所有者 HOST mock
 
 复跑：`python -B tests/dma/mock/check_matrix_lease.py`。独立定向脚本逐事件对照预期 START、隔离、发布和释放副作用，并核对最终 lease 与 OFFLINE；轨迹见 lease-traces.log。正常用例覆盖过早 IRQ、旧 generation、重复 handler 和下一代中的陈旧 IRQ。扣 R、扣 B 两例分别在超时后送来迟到响应与重复 IRQ，原 lease 保持，发布/回收/新 START 均为零。三条轨迹匹配。模型采用单槽、每方向一个响应、显式 handler 进入/退出和同步事件调度。生产 RTL、Linux IRQ 并发、DMA 映射及实板仍待联合验证；本轮未接收新的 MM2S 实际 IP 结果。
+
+最终裁决：Windows MM2S 两个 marker 依次出现，1400 ns，passed=1，exit 0；输入探针和完整日志摘要见 manifest。停止发 CMD 后 R 仍可在途。与 S2MM、HOST lease mock 合并，首版采用不可恢复的 OFFLINE/quarantine，冻结接口用于离线实现。无生产回收、物理 IRQ 或板测签收。

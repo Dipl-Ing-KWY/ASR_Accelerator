@@ -195,6 +195,7 @@ git status --short
 |任务|状态|证据或前置条件|
 |---|---|---|
 |V06-00|DEV_DONE（离线）；BOARD/PERF BLOCKED|[真实双投影基线](../reports/P7-001/20261202-v06-00-baseline/summary.md)|
-|V06-01|BLOCKED（硬件合同冻结）|Windows Vivado 已生成并记录实例配置；实际 IP 单条 S2MM 正常排空已观察，上层隔离/退役 HOST mock 三例匹配；MM2S 实际 IP 结果及生产联合验证待取证|
-|V06-02～05|BLOCKED|01 尚未冻结；沿用上表各直接依赖|
+|V06-01|DEV_DONE（v1 开发接口冻结）|Windows 双方向实际 IP + HOST 租约，首版不可恢复隔离；部署仍关闭|
+|V06-02|开发中|单 HP0 W0 transport，生产联调待验|
+|V06-03～05|待实施|沿用上表各直接依赖|
 |V06-06～08|DEV_DEFERRED|按各自依赖推进，07 需要收益证据，08 需要匹配板包与板测|

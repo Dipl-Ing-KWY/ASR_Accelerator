@@ -20,5 +20,43 @@
       "b_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
       "panel_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36"
     }
-  ]
+  ],
+  "interface": "frozen-development-v1",
+  "abi": 1,
+  "id": "0x4d4a5631",
+  "build": "0xf6060001",
+  "config": "0xf6064001",
+  "compatible": "asr,matrix-job-v1",
+  "bd": {
+    "base": "0x43c40000",
+    "size": "0x00010000",
+    "gic_spi": 31,
+    "exclusive_profile": true
+  },
+  "register_offsets": {
+    "ID": 0,
+    "BUILD": 4,
+    "CONFIG": 8,
+    "ABI": 12,
+    "CONTROL": 16,
+    "STATUS": 20,
+    "ERROR": 24,
+    "NODE": 28,
+    "GEN_LO": 32,
+    "GEN_HI": 36,
+    "A": 40,
+    "B": 44,
+    "C": 48,
+    "ZA": 52,
+    "RD_CMDS": 56,
+    "WR_CMDS": 60,
+    "RD_BYTES": 64,
+    "WR_BYTES": 68,
+    "RD_PENDING": 72,
+    "WR_PENDING": 76,
+    "M8_FIRE": 80,
+    "CYCLES": 84,
+    "RD_STALL": 88,
+    "WR_STALL": 92
+  }
 }

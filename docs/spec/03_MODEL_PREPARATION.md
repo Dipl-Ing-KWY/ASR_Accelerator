@@ -204,6 +204,6 @@ T-MODEL-03 验证 schema 负例、输出完整覆盖、空/非法 shape 拒绝�
 
 验证：T-MODEL-01/03 与 T-COMPUTE-01 用参数缺失、错误axis、NaN/Inf/nonpositive scale、zero-point越界、未知opset/mode、未证明累加范围作负例；提交/DMA次数必须为0。实际模型支持清单当前TBD-01，未产生真实ArithmeticRecord。
 
-### V06-01 独立 matrix profile（候选）
+### V06-01 独立 matrix profile（v1 开发接口冻结）
 
 M3 在模型加载前绑定固定双节点的 raw B 与 panel-major hash，并保持 A 的原始量化。[合同与开放项](implementation/M5_M6_M7_MATRIX_JOB_V1.md)

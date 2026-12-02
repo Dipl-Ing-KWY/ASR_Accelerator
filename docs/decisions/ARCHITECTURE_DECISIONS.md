@@ -209,6 +209,6 @@ TTS 新增参数与部署证据缺口统一跟踪于 [Issue #14](https://github.
 
 [V06 执行计划](../DEVELOPMENT_PLAN_V0.6.md)。以上为新开发方向，未冻结详细 ABI，也未取得任何新硬件/性能证据；不关闭既有 Issue 或门。
 
-### V06-01 独立 matrix profile（候选）
+### V06-01 独立 matrix profile（v1 开发接口冻结）
 
 ADR-007 的 Simple DMA/audio 所有权继续适用；独立 matrix profile 的 PL mover 由 M6 单独发命令。[合同与开放项](../spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md)

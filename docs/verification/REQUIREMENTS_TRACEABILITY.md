@@ -322,6 +322,6 @@ T-TTS-04/06 按子项分层取证：T02 只签 ARM32 引擎/ABI/资源与局部 
 | [M11-ERR-002](../spec/11_AUDIO_PLAYBACK.md#m11-err-002) | M11.S04、M11.S06 | P9-T04、P9-T07 | T-PLAY-03、T-PLAY-05、T-PLAY-06 | NOT_RUN |
 | [M11-ERR-003](../spec/11_AUDIO_PLAYBACK.md#m11-err-003) | M11.S03、M11.S05、M11.S06 | P9-T04、P9-T07 | T-PLAY-06 | NOT_RUN |
 
-### V06-01 独立 matrix profile（候选）
+### V06-01 独立 matrix profile（v1 开发接口冻结）
 
 真实双节点数值与布局已在 HOST 复核；停写、IRQ、DEPLOY、性能和板级门待验证。[合同与开放项](../spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md)
