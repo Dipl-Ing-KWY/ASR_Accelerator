@@ -3,7 +3,14 @@
 import subprocess
 import sys
 
-dtb, = sys.argv[1:]
+import argparse
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("dtb")
+parser.add_argument("--gate-only", action="store_true",
+                    help="recognize the audited devcfg clock list for the gate-only experiment")
+args = parser.parse_args()
+dtb = args.dtb
 
 
 def fdt(option, node, *args):
@@ -49,6 +56,12 @@ for node, props, enabled in nodes:
         if key not in props:
             continue
         words = cells(node, key)
+        if (args.gate_only and key == "clocks" and node.endswith("/devcfg@f8007000")
+                and fdt([], node, "compatible") == "xlnx,zynq-devcfg-1.0"
+                and fdt([], node, "clock-names").split() == ["ref_clk","fclk0","fclk1","fclk2","fclk3"]
+                and words == [word for index in (12,15,16,17,18) for word in (target[0],index)]):
+            print(f"{node}: audited clock list; verify live binding to ref_clk-only zynq driver")
+            continue
         while words:
             handle = words.pop(0)
             if not handle and key.startswith("assigned-"):
@@ -61,4 +74,4 @@ for node, props, enabled in nodes:
             del words[:width]
 if conflicts:
     sys.exit("FCLK0 reference(s): " + ", ".join(conflicts))
-print("DT contains no enabled standard FCLK0 references; non-DT and concurrent consumers remain unresolved")
+print("No unreviewed enabled standard FCLK0 references; verify live bindings and maintenance window")
