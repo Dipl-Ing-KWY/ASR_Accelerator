@@ -12,7 +12,10 @@ module tb_t4_compact_work_replay;
   logic m_axis_tready=0; wire [63:0] m_axis_tdata; wire [7:0] m_axis_tkeep;
   wire work_rsp_valid; logic work_rsp_ready=0; wire [31:0] work_rsp_tag;
   wire [11:0] work_rsp_bytes; wire fault,quiescent; wire [1:0] fault_class;
-  m7_projection_work #(.W4_COMPACT(1'b1)) dut (.*);
+  m7_projection_work #(.W4_COMPACT(1'b1)) dut (
+      .panel_cache_cmd(2'b0), .panel_job_gen(64'b0), .panel_block_id(8'b0), .panel_shape_id(8'b0),
+      .panel_job_last(1'b0), .panel_retire_ok(1'b0), .panel_invalidate(1'b0), .panel_retire_tag(32'b0), .*
+  );
 
   logic [63:0] packet[0:PACKET_WORDS-1];
   logic [63:0] golden[0:GOLD_WORDS-1];

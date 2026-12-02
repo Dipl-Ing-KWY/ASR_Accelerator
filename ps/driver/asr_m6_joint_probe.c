@@ -252,9 +252,13 @@ struct callback_state {
 };
 #ifdef ASR_PROJECTION_EXEC
 enum {
+#if defined(ASR_P4_FULL_T5_PANEL_CACHE) && defined(ASR_U1_EXACT_TX_SLOTS)
 	EXEC_TX_OUT_HIT_SLOT = 3,
 	EXEC_TX_FFN_HIT_SLOT = 4,
 	EXEC_TX_SLOT_COUNT = 5,
+#else
+	EXEC_TX_SLOT_COUNT = 3,
+#endif
 };
 
 struct exec_dma_buffer {
@@ -783,7 +787,7 @@ struct work_case {
 };
 static int run_work(const struct work_case *w, bool missing, bool retry);
 
-#if defined(ASR_PROJECTION_EXEC) && defined(ASR_P4_FULL_T5_PANEL_CACHE)
+#if defined(ASR_PROJECTION_EXEC) && defined(ASR_P4_FULL_T5_PANEL_CACHE) && defined(ASR_U1_EXACT_TX_SLOTS)
 static int projection_exec_select_t5_tx(const struct work_case *w);
 #endif
 
@@ -1028,7 +1032,7 @@ static int run_full_projection(void)
 			run_id, projection, i, r->block, r->shape, r->work,
 			r->cache_cmd, r->job_last, r->m0, r->n0, r->in_len, r->out_len);
 #endif
-#if defined(ASR_PROJECTION_EXEC) && defined(ASR_P4_FULL_T5_PANEL_CACHE)
+#if defined(ASR_PROJECTION_EXEC) && defined(ASR_P4_FULL_T5_PANEL_CACHE) && defined(ASR_U1_EXACT_TX_SLOTS)
 		/* The previous synchronous work already verified/acked all three sides. */
 		ret = projection_exec_select_t5_tx(&w);
 		if (ret)
@@ -1665,7 +1669,7 @@ static int projection_exec_alloc_buffers(void)
 		if (ret)
 			return ret;
 	}
-#ifdef ASR_P4_FULL_T5_PANEL_CACHE
+#if defined(ASR_P4_FULL_T5_PANEL_CACHE) && defined(ASR_U1_EXACT_TX_SLOTS)
 	for (i = 0; i < 2; ++i) {
 		size_t work_bytes = exec_work_tx_capacity(projection_ids[i], true);
 
@@ -1688,7 +1692,7 @@ static int projection_exec_alloc_buffers(void)
 	return 0;
 }
 
-#ifdef ASR_P4_FULL_T5_PANEL_CACHE
+#if defined(ASR_P4_FULL_T5_PANEL_CACHE) && defined(ASR_U1_EXACT_TX_SLOTS)
 static int projection_exec_select_t5_tx(const struct work_case *w)
 {
 	unsigned int slot;

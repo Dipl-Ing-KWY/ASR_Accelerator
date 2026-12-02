@@ -19,7 +19,11 @@ $vectors = Join-Path $out 'vectors'
 python scripts/model_preparation/package_u3_btt17_diag_vectors.py --oracle-dir $OracleVectorDir --out $vectors *>&1 |
     Tee-Object -FilePath (Join-Path $evidence 'vector-package.log')
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-python scripts/build/generate_u3_btt17_diag_source.py --base ps/driver/asr_m6_joint_probe.c `
+$base = Join-Path $out 'asr_m6_joint_probe.base.c'
+# Extract the exact bytes expected by the independent diagnostic source generator.
+python -c "import pathlib, subprocess, sys; pathlib.Path(sys.argv[1]).write_bytes(subprocess.check_output(['git', 'show', '0498de13dcd61bdc4745e3cbbb67f8b23a7f0006:ps/driver/asr_m6_joint_probe.c']))" $base
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+python scripts/build/generate_u3_btt17_diag_source.py --base $base `
     --patch scripts/build/u3_btt17_diag.patch --out "$out/asr_u3_btt17_diag.c" *>&1 |
     Tee-Object -FilePath (Join-Path $evidence 'source-generation.log')
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -36,7 +40,7 @@ ccflags-y += -DASR_PROJECTION_REPLAY -DASR_U3_BTT17 -I$(src)
 '@ | Set-Content -LiteralPath "$out/Makefile" -Encoding ascii
 Copy-Item "$out/Makefile" "$evidence/Makefile"
 Copy-Item "$out/vectors/manifest.json" "$evidence/vector-manifest.json"
-Get-FileHash "$out/asr_u3_btt17_diag.c", "ps/driver/asr_m6_joint_probe.c", "scripts/build/u3_btt17_diag.patch", `
+Get-FileHash "$out/asr_u3_btt17_diag.c", $base, "scripts/build/u3_btt17_diag.patch", `
     "$out/asr_m6_control_generated.h", "$out/asr_u3_btt17_board.h", `
     "$out/asr_projection_replay_vectors_generated.h", "$out/u3_btt17_group_v1.bin" -Algorithm SHA256 |
     Format-Table -AutoSize | Out-String | Set-Content -LiteralPath "$evidence/input-hashes.txt"
