@@ -1,0 +1,15 @@
+File: build/v06-ps/fixed_projection_op.cc.arm.o
+  Class:                             ELF32
+  Machine:                           ARM
+  Tag_CPU_arch: v7
+  Tag_ABI_VFP_args: VFP registers
+File: build/v06-ps/matrix_job_backend.cc.arm.o
+  Class:                             ELF32
+  Machine:                           ARM
+  Tag_CPU_arch: v7
+  Tag_ABI_VFP_args: VFP registers
+File: build/v06-ps/test_matrix_jobs.cc.arm.o
+  Class:                             ELF32
+  Machine:                           ARM
+  Tag_CPU_arch: v7
+  Tag_ABI_VFP_args: VFP registers

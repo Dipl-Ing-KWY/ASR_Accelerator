@@ -14,11 +14,23 @@ module tb_matrix_raw_loader;
     wire [11:0] vec_k;
     wire cmd_valid,rd_ready,sts_ready;
     wire [71:0] cmd;
-    bit cmd_ready=1,sts_valid;
-    integer left=0,addr,fd,cycles=0,vectors=0,cmds=0,loaded=0,requests=0,stalls=0;
+    integer fd,cycles=0,vectors=0,cmds=0,loaded=0,requests=0,stalls=0;
     logic [63:0] memory_a[0:9727],memory_b[0:58367];
-    wire rd_valid=left>0;
+    bit passed;
+`ifdef MATRIX_ACTUAL_IP
+    wire cmd_ready,rd_valid,rd_last,sts_valid,sts_keep,sts_last;
+    wire [63:0] rd_data;
+    wire [7:0] rd_keep,sts;
+    `include "matrix_projection_axi_read.svh"
+    `include "matrix_projection_binding.svh"
+`else
+    localparam fixture_root="";
+    bit cmd_ready=1,sts_valid;
+    integer left=0,addr;
+    wire rd_valid=left>0,rd_last=left==8,sts_keep=1,sts_last=1;
+    wire [7:0] rd_keep=8'hff,sts=8'h85;
     wire [63:0] rd_data=addr>=b_base ? memory_b[(addr-b_base)>>3] : memory_a[(addr-a_base)>>3];
+`endif
     wire mac_ready,tile_retire,result_valid,m8_fault;
     wire vec_ready=allow_mac && mac_ready;
     wire [15:0] rr,cc;
@@ -49,8 +61,7 @@ module tb_matrix_raw_loader;
             results<=results+1;
         end
     end
-    matrix_w0_projection_input dut(.rd_last(left==8),.rd_keep(8'hff),
-        .sts_keep(1'b1),.sts_last(1'b1),.sts(8'h85),.*);
+    matrix_w0_projection_input dut(.*);
     assign req_valid=dut.req_valid;
     assign req_ready=dut.req_ready;
     assign is_b=dut.is_b;
@@ -68,13 +79,21 @@ module tb_matrix_raw_loader;
         if(cmd_valid && cmd_ready) begin
             if(cmd[22:0]==0 || cmd[22:0]+cmd[43:32]>4096 || cmd[71:64]!=5 ||
                cmd[31:23]!=9'h081) $fatal(1,"CMD");
-            addr<=cmd[63:32];left<=cmd[22:0];cmds<=cmds+1;
+            cmds<=cmds+1;
+`ifndef MATRIX_ACTUAL_IP
+            addr<=cmd[63:32];left<=cmd[22:0];
+`endif
         end
         if(rd_valid && rd_ready) begin
-            left<=left-8;addr<=addr+8;loaded<=loaded+8;
+            loaded<=loaded+8;
+`ifndef MATRIX_ACTUAL_IP
+            left<=left-8;addr<=addr+8;
             if(left==8) sts_valid<=1;
+`endif
         end
+`ifndef MATRIX_ACTUAL_IP
         if(sts_valid && sts_ready) sts_valid<=0;
+`endif
         if(vec_valid && vec_ready) begin
             if(active_generation!==generation || active_za!==za) $fatal(1,"stale context");
             $fdisplay(fd,"%0d %0d %0d %0d %032h %032h",generation,panel,m_tile,vec_k,avec,bvec);
@@ -88,10 +107,10 @@ module tb_matrix_raw_loader;
         reg [127:0] saved_a,saved_b;
         string path;
         @(negedge clk);
-        path=$sformatf("p%0d.a.hex",id); $readmemh(path,memory_a,0,32*k/8-1);
-        path=$sformatf("p%0d.b.hex",id); $readmemh(path,memory_b,0,192*k/8-1);
+        path=$sformatf("p%0d.a.hex",id); $readmemh({fixture_root,path},memory_a,0,32*k/8-1);
+        path=$sformatf("p%0d.b.hex",id); $readmemh({fixture_root,path},memory_b,0,192*k/8-1);
         generation=id;ffn3=id==2;za=id==1 ? 114 : 1;
-        path=$sformatf("p%0d.c.hex",id); $readmemh(path,gold);
+        path=$sformatf("p%0d.c.hex",id); $readmemh({fixture_root,path},gold);
         results=0;requests=0;loaded=0;cmds=0;vectors=0;stalls=0;t0=cycles;
         start=1;allow_mac=1;@(negedge clk);start=0;
         for(integer j=0;j<12;j++) for(integer m=0;m<2;m++) begin
@@ -112,15 +131,21 @@ module tb_matrix_raw_loader;
     endtask
     initial begin
         fd=$fopen("vectors.txt","w"); if(!fd) $fatal(1,"trace open");
-        repeat(3) @(negedge clk);rstn=1;
+        repeat(24) @(negedge clk);rstn=1;
+        repeat(24) @(negedge clk);
         run_job(1,2432);run_job(2,640);
+`ifdef MATRIX_ACTUAL_IP
+        if (physical_bytes!=688128 || bursts==0 || outstanding!=0) $fatal(1,"physical read accounting");
+        $display("REAL_IP_PROJECTIONS_MATCHED bytes=%0d bursts=%0d outputs=12288",physical_bytes,bursts);
+`else
         requests=0;generation=3;cmd_ready=0;start=1;@(negedge clk);start=0;
         wait(cmd_valid);@(negedge clk);cancel=1;@(negedge clk);cancel=0;
         if(!offline || !read_fault || !cmd_valid || vec_valid || done) $fatal(1,"cancel");
         cmd_ready=1;repeat(3) @(negedge clk);
         if(cmd_valid || req_valid || committed || payload_valid) $fatal(1,"isolated");
         $display("cancel: stalled CMD preserved, no new payload or request");
-        $fclose(fd);$finish;
+`endif
+        passed=1;$fclose(fd);$finish;
     end
     initial #5000000 $fatal(1,"timeout");
 endmodule

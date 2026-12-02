@@ -1,0 +1,3 @@
+HOST ORT: 4 calls, 24576 INT32 matched; B uploads=2/589824 B raw A copies=4/196608 B descriptors=4 mock IRQ retirements=4 private C=98304 B cold_B_ns=4522854 stage_A_ns=8211 four_session_runs_ns=39320150
+HOST legacy selection: FFN3 delivered one 24-work packet job
+HOST protections: short A and bad B rejected; pre-START cancellation discarded; timeout and stale generation quarantine

@@ -1,6 +1,9 @@
 #include "fixed_projection_op.h"
 #include "job_planner.h"
 #include "fixed_projection_sha256.h"
+#ifdef ASR_MATRIX_HOST_DEV
+#include "matrix_job_backend.h"
+#endif
 
 #include <algorithm>
 #include <chrono>
@@ -181,6 +184,24 @@ struct FixedProjectionKernel {
             const hal::MatrixInputs input{static_cast<std::uint32_t>(rows),static_cast<std::uint32_t>(k),
                 static_cast<std::uint32_t>(cols), a.GetTensorData<std::uint8_t>(), rows*k,
                 b.GetTensorData<std::int8_t>(),k*cols,*za.GetTensorData<std::uint8_t>()};
+#ifdef ASR_MATRIX_HOST_DEV
+            if (auto* matrix=dynamic_cast<hal::MatrixJobBackend*>(state_->backend.get())) {
+                const unsigned node = projection==hal::Projection::out ? 1 :
+                                      projection==hal::Projection::ffn3 ? 2 : 0;
+                if (!node || !bound_shape_ || shape!=bound_shape_)
+                    throw InputError("asr.fixed/invalid_input: unbound matrix projection");
+                auto values=matrix->run(node,input.a,input.a_bytes,input.za,*borrow.run_);
+                auto output=ctx.GetOutput(0,std::vector<std::int64_t>(std::begin(shape->y),std::end(shape->y)));
+                if (!output.IsTensor() || output.GetTensorMemoryInfo().GetDeviceType()!=OrtMemoryInfoDeviceType_CPU ||
+                    output.GetTensorTypeAndShapeInfo().GetElementCount()!=values.size())
+                    throw std::runtime_error("asr.fixed/resource: matrix output");
+                auto* dst=output.GetTensorMutableData<std::int32_t>();
+                std::lock_guard<std::mutex> commit(borrow.run_->commit_mutex_);
+                if (borrow.run_->cancelled()) throw std::runtime_error("asr.fixed/cancelled");
+                std::memcpy(dst,values.data(),values.size()*sizeof(values[0]));
+                return nullptr;
+            }
+#endif
             const auto pack_start = ProfileNow();
             hal::PackTiming pack_timing;
             std::uint64_t lookup_ns = 0;
@@ -445,7 +466,35 @@ struct FixedProjectionOp : Ort::CustomOpBase<FixedProjectionOp,FixedProjectionKe
 #else
         (void)info;
 #endif
-        try { *kernel=new FixedProjectionKernel(api,state_,kind_,bound_shape); return nullptr; }
+        try {
+#ifdef ASR_MATRIX_HOST_DEV
+            if (auto* matrix=dynamic_cast<hal::MatrixJobBackend*>(state_->backend.get())) {
+                if (kind_!=ProjectionOpKind::legacy)
+                    throw InputError("asr.fixed/invalid_input: unsupported matrix op");
+                int is_constant=0;
+                auto weights=Ort::ConstKernelInfo(info).GetTensorConstantInput(1,&is_constant);
+                if (!is_constant || !weights || !weights.IsTensor())
+                    throw InputError("asr.fixed/invalid_input: matrix B must be constant");
+                const auto meta=weights.GetTensorTypeAndShapeInfo();
+                const auto dims=meta.GetShape();
+                if (meta.GetElementType()!=ONNX_TENSOR_ELEMENT_DATA_TYPE_INT8 || dims.size()!=2 ||
+                    dims[1]!=192 || (dims[0]!=2432 && dims[0]!=640))
+                    throw InputError("asr.fixed/invalid_input: matrix B shape");
+                const unsigned node=dims[0]==2432 ? 1 : 2;
+                for (const auto& candidate:kOpShapes) {
+                    if (candidate.projection==(node==1 ? hal::Projection::out : hal::Projection::ffn3))
+                        bound_shape=&candidate;
+                }
+                if (!bound_shape) throw InputError("asr.fixed/invalid_input: matrix node missing");
+                matrix->bind_constant(node,weights.GetTensorData<std::int8_t>(),meta.GetElementCount());
+            }
+#endif
+            *kernel=new FixedProjectionKernel(api,state_,kind_,bound_shape); return nullptr;
+        }
+#ifdef ASR_MATRIX_HOST_DEV
+        catch (const InputError& e) { return api.CreateStatus(ORT_INVALID_ARGUMENT,e.what()); }
+        catch (const std::invalid_argument& e) { return api.CreateStatus(ORT_INVALID_ARGUMENT,e.what()); }
+#endif
         catch (...) { return api.CreateStatus(ORT_FAIL,"asr.fixed/resource: kernel creation failed"); }
     }
     std::shared_ptr<SharedState> state_;
