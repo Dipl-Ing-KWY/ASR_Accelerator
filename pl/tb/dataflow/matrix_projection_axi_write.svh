@@ -6,8 +6,8 @@ wire [71:0] c_cmd;
 wire [63:0] wr_data;
 wire [7:0] wr_keep,c_sts;
 integer remaining,b_delay,write_bytes,aw_count,b_count,writes,short_cmds,status_count;
-logic [31:0] write_addr,private_c[6144];
-bit [6143:0] seen;
+logic [31:0] write_addr;
+bit [3071:0] seen_beats;
 logic bvalid;
 wire awready=rstn && remaining==0 && b_delay==0 && !bvalid;
 wire wready=rstn && remaining!=0;
@@ -20,7 +20,7 @@ always @(posedge clk) begin
     if(!rstn || start) begin
         remaining<=0;b_delay<=0;bvalid<=0;write_bytes<=0;aw_count<=0;b_count<=0;
         writes<=0;short_cmds<=0;status_count<=0;write_addr<=0;
-        seen<='0;
+        seen_beats='0;
     end else begin
         if(c_cmd_valid && c_cmd_ready) begin
             writes<=writes+1;
@@ -39,10 +39,10 @@ always @(posedge clk) begin
         end
         if(ip.m_axi_s2mm_wvalid && wready) begin
             if(ip.m_axi_s2mm_wstrb!==8'hff || ip.m_axi_s2mm_wlast!==(remaining==8) ||
-               seen[write_addr/4]) $fatal(1,"physical W");
-            private_c[write_addr/4]<=ip.m_axi_s2mm_wdata[31:0];
-            private_c[write_addr/4+1]<=ip.m_axi_s2mm_wdata[63:32];
-            seen[write_addr/4 +: 2]<=2'b11;
+               seen_beats[write_addr[14:3]]) $fatal(1,"physical W");
+            if(ip.m_axi_s2mm_wdata !== {gold[write_addr[14:2]+1],gold[write_addr[14:2]]})
+                $fatal(1,"private C physical WDATA mismatch offset %d",write_addr);
+            seen_beats[write_addr[14:3]]=1;
             write_addr<=write_addr+8;remaining<=remaining-8;write_bytes<=write_bytes+8;
             if(remaining==8) b_delay<=write_bytes==24568 ? 32 : 1;
         end

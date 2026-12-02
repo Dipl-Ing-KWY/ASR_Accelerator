@@ -13,7 +13,43 @@
     "scripts/verification/xsim_matrix_projection_input.tcl": "4e1521b32eac69820c8cde945f0141d3ab7f6fbb50f951b25da3e87e32c26e46"
   },
   "cloud_run": "Verilator functional pin stub plus separate behavioral PS-boundary regression",
-  "vendor_xsim_full": "pending",
+  "vendor_xsim_full": "passed on Windows with bc903cc and Windows online scoreboard edits",
   "BOARD": "unverified",
-  "deployable": false
+  "deployable": false,
+  "windows_full_c": {
+    "tool": "Vivado 2025.2 build 6299465, Win64",
+    "ip": "DataMover 5.1 Rev.37",
+    "original_xelab_exit": -1073740940,
+    "original_log_sha256": "c7107708cf68f22a2be12b29ee9af4091a324b201d663f7ba5d04fa0a61ee516",
+    "win_log_sha256": "cc2208b740ee5a96139b4d002325c3189ea999277a3cddb1c4a79e232851b78a",
+    "sim_log_sha256": "1d4e34b623ac7a0a6c9766c51448df7c1fd82bc98e9282679f8dfa9e1ce91bd9",
+    "scoreboard_sha256": "34929c482fa9de610796883afe7daf9dcb6f9890e58e6dc586f9c1c522a81a9b",
+    "bench_sha256": "3e7e92f89e4d59a715b974470248df34e2e0412530a1d468263a783f8ab315cd",
+    "exit": 0,
+    "passed": 1,
+    "end_ns": 2621300,
+    "projection_order": [
+      "OUT",
+      "FFN3"
+    ],
+    "input_cycles": [
+      152217,
+      54819
+    ],
+    "full_cycles": [
+      152283,
+      54885
+    ],
+    "per_projection": {
+      "aw": 576,
+      "b": 576,
+      "cmd": 390,
+      "sts": 390,
+      "short_cmd": 12,
+      "c_bytes": 24576,
+      "matched_words": 6144,
+      "delayed_last_b_cycles": 32
+    },
+    "third_job": "REAL_IP_LATE_B_QUARANTINED bytes=24576 B=576; no DONE after B"
+  }
 }
