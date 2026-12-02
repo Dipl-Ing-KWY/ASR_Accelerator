@@ -1,0 +1,6 @@
+command: make -C /home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/linux-xlnx O=/home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/kernel-output ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- M=/home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/module W=1 asr_projection_exec.o
+make: Entering directory '/home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/linux-xlnx'
+make[1]: Entering directory '/home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/kernel-output'
+  CC [M]  /home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/module/asr_projection_exec.o
+make[1]: Leaving directory '/home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/kernel-output'
+make: Leaving directory '/home/runner/work/ASR_Accelerator/ASR_Accelerator/build/btt19-kbuild/gha-46889897530-1/linux-xlnx'

@@ -1,0 +1,65 @@
+{
+  "tasks": [
+    "V05-02",
+    "V05-03"
+  ],
+  "source_commit": "04f4348026194554def6f2353891b8220a27c704",
+  "plan_commit": "c526b718f12aa8c671750997cce2efaadfa0e0b5",
+  "plan_blob": "719894262695c5c7b9c244522f5846c251c9aa59",
+  "driver_blob": "70838aba1f52b6173d45df869a6b3df4935c2a66",
+  "navigator_kernel_commit": "31626ef92ff11f9d3dee01926720572666fcc65a",
+  "navigator_input_config_sha256": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+  "results": {
+    "bash_syntax": "PASS",
+    "logical_slot_accounting": "PASS",
+    "arm32_object": "PASS",
+    "target_module": "BLOCKED",
+    "board": "BLOCKED",
+    "performance": "NOT_RUN",
+    "generated_profile_identity": "PASS"
+  },
+  "run_command": "bash scripts/verification/run_btt19_kbuild_object.sh <run-id>",
+  "deferred_tests": [
+    {
+      "scenario": "Target module MODPOST and module identity",
+      "reason": "Exact PetaLinux Module.symvers required",
+      "tracking_issue": 22
+    },
+    {
+      "scenario": "Group DMA, physical IRQ/Decode, fault isolation, normal stop and same-fd recovery",
+      "reason": "Navigator unavailable",
+      "tracking_issues": [
+        3,
+        22
+      ]
+    },
+    {
+      "scenario": "Actual FCLK0 and trace-off 100 MHz CPU_ONLY / HYBRID and shared/exact staging pairings, CMA and RSS/PSS",
+      "reason": "Navigator unavailable",
+      "tracking_issues": [
+        20,
+        22
+      ]
+    }
+  ],
+  "ci": {
+    "run_id": 46889897530,
+    "attempt": 1,
+    "conclusion": "success",
+    "compiler": "arm-linux-gnueabihf-gcc 13.3.0",
+    "kernel_release": "6.12.40-xilinx-g31626ef92ff1",
+    "olddefconfig_sha256": "eca88d6e21c5189b5a857bc5b9d73a9a684a7153c7354dae19a499d04fb279ae",
+    "group_profile_sha256": "e143bd5ff9a477f00268be577cb0a0778a0198e1b4076dd7618084f295e245bb",
+    "control_profile_sha256": "9ae6e2f944cfdfaa902ed1bebef0aee3b9aa212f5a9e5cf27fd32708e9ea279d",
+    "object_sha256": "abfb2b03eab5f16e839077c7fcb6a46eee3ea410178621662b690960731417da"
+  },
+  "raw_sha256": {
+    "build_hashes.sha256": "522c13c6aa4cf7a5e3196177a3c7d133990bcf7de58398fe9f797bdde6879889",
+    "build_identity.txt": "d96b7f4ad20182906bb4120826e85a7762a9dc020477503a8fada1402d78470d",
+    "kbuild.log": "02d29e522b6eb148fc78940501aa5a5ff4ee88c7d3ae9b36c2e9922f024e2bfb",
+    "navigator-kernel.config.gz": "772c2175de831c8202683e17d5f1bf25c2441ea5057ad00c63d0e606b1b909b6",
+    "slot-accounting.json": "3ddc60220e31275957c70c8e1f7137535988119551b438479359a15710b57f9c",
+    "run.log.gz": "53dbb007ed4eda3b44788c5f7e62a61298da0123e568e332839b972a8cfa8aed"
+  },
+  "decompressed_run_log_sha256": "887951e934408233d9f41c1af81e978d259ef4e70c8c206d4a0547266a9ed51a"
+}

@@ -1,0 +1,25 @@
+--- a/ps/pl_hal/job_planner.cc
++++ b/ps/pl_hal/job_planner.cc
+@@ -102,13 +102,21 @@
+             const Phase &phase = p.phases[first + pi];
+             if (!phase.is_a) continue;
+             const std::size_t base = static_cast<std::size_t>(w.tx_offset) + phase.offset;
+-            std::fill(tx.begin() + base, tx.begin() + base + phase.payload, inputs.za);
++            // Write each A panel byte once: valid input bytes are copied directly,
++            // and only the padded K/M lanes receive the dynamic zero point.
+             for (std::uint32_t row = 0; row < w.m_valid; ++row) {
+                 const std::size_t row_base = base + row * p.tile_k;
+                 std::memcpy(tx.data() + row_base,
+                             inputs.a + (w.m0 + row) * p.k + phase.k0,
+                             phase.k_valid);
++                if (phase.k_valid < p.tile_k)
++                    std::fill(tx.begin() + row_base + phase.k_valid,
++                              tx.begin() + row_base + p.tile_k, inputs.za);
+             }
++            const std::size_t valid_rows_bytes = static_cast<std::size_t>(w.m_valid) * p.tile_k;
++            if (valid_rows_bytes < phase.payload)
++                std::fill(tx.begin() + base + valid_rows_bytes,
++                          tx.begin() + base + phase.payload, inputs.za);
+         }
+     }
+ }

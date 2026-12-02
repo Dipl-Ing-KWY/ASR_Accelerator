@@ -1,0 +1,275 @@
+{
+  "compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "compiler_flags": [
+    "-std=c++11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-I",
+    "ps/pl_hal",
+    "-I",
+    "build\\v05-03-work\\candidate-20261202\\t5-fixture",
+    "reports\\P7-001\\20261202-v05-03-pack\\t5_oracle_bench.cc"
+  ],
+  "source_sha256": {
+    "baseline": "17399bbb62625afbe0f9abef388093b365c56333f56f63b0286f658835961445",
+    "candidate": "e8e6f013824dccd5245c453a3d4d83a5ef85feb86fc462cc4afb90b9618b214b"
+  },
+  "harness_sha256": "d4f3a54c226a7d06847c70d5ffef072d9fdc71721da3bc005ce336dd940db0bb",
+  "fixture_sha256": {
+    "p1.a.bin": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+    "p1.b.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "p1.expected.bin": "44a7a962c2cabfacf600c927d18f894dcff6222b4dcaac0187dcc95f5d271d17",
+    "hal_projection_tables.inc": "fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674"
+  },
+  "series": [
+    {
+      "iterations": 2000,
+      "median_ms": {
+        "baseline": 93.4029,
+        "candidate": 92.0613
+      },
+      "candidate_delta_percent": -1.4363579717546204,
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=93402900",
+          "elapsed_ns": 93402900
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=92061300",
+          "elapsed_ns": 92061300
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=82222600",
+          "elapsed_ns": 82222600
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=84824200",
+          "elapsed_ns": 84824200
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=90872700",
+          "elapsed_ns": 90872700
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=76434000",
+          "elapsed_ns": 76434000
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=80526400",
+          "elapsed_ns": 80526400
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=92629400",
+          "elapsed_ns": 92629400
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=99405100",
+          "elapsed_ns": 99405100
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=97267000",
+          "elapsed_ns": 97267000
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=94753300",
+          "elapsed_ns": 94753300
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=103251300",
+          "elapsed_ns": 103251300
+        },
+        {
+          "pair": 7,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=107730600",
+          "elapsed_ns": 107730600
+        },
+        {
+          "pair": 7,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=2000 alternating_A_Za=1 checksum=203436 elapsed_ns=97281800",
+          "elapsed_ns": 97281800
+        }
+      ]
+    },
+    {
+      "iterations": 8000,
+      "median_ms": {
+        "baseline": 335.99375,
+        "candidate": 369.48945
+      },
+      "candidate_delta_percent": 9.969143771275512,
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=325783400",
+          "elapsed_ns": 325783400
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=380931900",
+          "elapsed_ns": 380931900
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=371934500",
+          "elapsed_ns": 371934500
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=335263700",
+          "elapsed_ns": 335263700
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=365996400",
+          "elapsed_ns": 365996400
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=367044400",
+          "elapsed_ns": 367044400
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=366473900",
+          "elapsed_ns": 366473900
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=293805000",
+          "elapsed_ns": 293805000
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=336723800",
+          "elapsed_ns": 336723800
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=381104300",
+          "elapsed_ns": 381104300
+        },
+        {
+          "pair": 6,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=327652200",
+          "elapsed_ns": 327652200
+        },
+        {
+          "pair": 6,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=8000 alternating_A_Za=1 checksum=850427 elapsed_ns=379322100",
+          "elapsed_ns": 379322100
+        }
+      ]
+    },
+    {
+      "iterations": 16000,
+      "median_ms": {
+        "baseline": 599.2109,
+        "candidate": 667.0055
+      },
+      "candidate_delta_percent": 11.31397976905959,
+      "runs": [
+        {
+          "pair": 1,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=727324900",
+          "elapsed_ns": 727324900
+        },
+        {
+          "pair": 1,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=747500900",
+          "elapsed_ns": 747500900
+        },
+        {
+          "pair": 2,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=739165800",
+          "elapsed_ns": 739165800
+        },
+        {
+          "pair": 2,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=696602600",
+          "elapsed_ns": 696602600
+        },
+        {
+          "pair": 3,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=585999500",
+          "elapsed_ns": 585999500
+        },
+        {
+          "pair": 3,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=667005500",
+          "elapsed_ns": 667005500
+        },
+        {
+          "pair": 4,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=650847500",
+          "elapsed_ns": 650847500
+        },
+        {
+          "pair": 4,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=599210900",
+          "elapsed_ns": 599210900
+        },
+        {
+          "pair": 5,
+          "variant": "baseline",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=598290800",
+          "elapsed_ns": 598290800
+        },
+        {
+          "pair": 5,
+          "variant": "candidate",
+          "stdout": "PASS T5 oracle/lease; works=24 iterations=16000 alternating_A_Za=1 checksum=1681779 elapsed_ns=651705700",
+          "elapsed_ns": 651705700
+        }
+      ]
+    }
+  ]
+}

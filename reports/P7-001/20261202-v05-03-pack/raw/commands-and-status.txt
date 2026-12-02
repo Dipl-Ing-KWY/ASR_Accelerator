@@ -1,0 +1,37 @@
+# Actual command transcript (PowerShell; cwd D:\Github_Project\ASR_Accelerator\build\v05-03-work)
+
+Toolchain:
+$clang = 'D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe'
+$env:PATH = (Split-Path $clang) + ';' + $env:PATH
+$py = 'D:/Github_Project/ASR_Accelerator/build/host/m3_pc_venv/Scripts/python.exe'
+
+1) Baseline T5 byte + lease check. The temporary source was materialized from frozen c526b71 first:
+git show c526b718f12aa8c671750997cce2efaadfa0e0b5:ps/pl_hal/job_planner.cc | Set-Content build/v05-03-work/baseline-20261202/job_planner_base.cc
+& $clang -std=c++11 -Wall -Wextra -Werror -pedantic -I ps/pl_hal -I build/v05-03-work/candidate-20261202/t5-fixture reports/P7-001/20261201-u2-validation-final/test_t5_reusable_packet.cc build/v05-03-work/baseline-20261202/job_planner_base.cc -o build/v05-03-work/baseline-20261202/t5-base.exe
+& build/v05-03-work/baseline-20261202/t5-base.exe build/v05-03-work/candidate-20261202/t5-fixture
+Compile exit 0; run exit 0. Output: raw/t5-baseline-test.log.
+
+2) Candidate T5 exact bytes and slot reuse, while `ps/pl_hal/job_planner.cc` matched SHA-256 73e661fc275b875d700e1912505ea49baa5480733ef77378e83e192b53bf6928 (the exact diff is `raw/tested-candidate.patch`):
+& $clang -std=c++11 -Wall -Wextra -Werror -pedantic -I ps/pl_hal -I build/v05-03-work/candidate-20261202/t5-fixture reports/P7-001/20261201-u2-validation-final/test_t5_reusable_packet.cc ps/pl_hal/job_planner.cc -o reports/P7-001/20261202-v05-03-pack/build/test_t5_candidate.exe
+& reports/P7-001/20261202-v05-03-pack/build/test_t5_candidate.exe build/v05-03-work/candidate-20261202/t5-fixture
+Compile exit 0; run exit 0. Output: raw/t5-final-test.log.
+
+3) Synthetic joint M/K tail byte oracle:
+& $clang -std=c++11 -Wall -Wextra -Werror -pedantic -I ps/pl_hal -I reports/P7-001/20261202-v05-03-pack/raw reports/P7-001/20261202-v05-03-pack/raw/test_pack_mk_tail.cc ps/pl_hal/job_planner.cc -o reports/P7-001/20261202-v05-03-pack/build/test_pack_mk_tail-final.exe
+& reports/P7-001/20261202-v05-03-pack/build/test_pack_mk_tail-final.exe
+Compile exit 0; run exit 0. Output: raw/tail-final-test.log.
+
+4) U2 lease API:
+python scripts/verification/run_u2_reusable_buffer.py --cxx $clang --output-dir build/v05-03-work/candidate-20261202/lease-final --build-dir build/v05-03-work/candidate-20261202/lease-build-final
+Exit 0. Output: raw/u2-lease-final.log.
+
+5) Real Windows ORT host + independent INT64 fixtures:
+& $py scripts/verification/run_p5_001_fixed_projection_backend.py --output-dir build/v05-03-work/candidate-20261202/p5-candidate-final --cxx $clang --ort-sdk D:/Github_Project/ASR_Accelerator/build/host/p1_003_downloads/onnxruntime-win-x64-MD-Release-1.24.4
+Exit 0; `results.json` status PASS and source hash is the tested 73e661... candidate. Output: raw/p5-final-results.json and raw/p5-final-test.log.gz.
+
+6) Independent reference ledger and publication predicate:
+python reports/P7-002/20261201-u3-int8/raw/group_oracle.py reports/P7-001/20261201-u2-t5-byte-02/oracle
+python reports/P7-002/20261201-u3-int8/raw/publication_oracle.py
+Both exit 0. Output: raw/group-oracle.log and raw/publication-oracle.log.
+
+Fixture preparation reused `reports/P7-001/20261201-u2-validation-final/prepare_t5_case.py` and hash-locked U0a `input.bin`/ledger, model, capture, and T5 table. Its output was directed into `build/v05-03-work/candidate-20261202/t5-fixture`; fixture binaries are intentionally omitted from the report. The generated `fixture.json` and preparation log remain under build.

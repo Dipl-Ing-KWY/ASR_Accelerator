@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "small deterministic API test for PS buffer identity/exclusivity/alternating A-Za; full T5 independent byte oracle is separate",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.5 | packaged by Anaconda, Inc. | (main, Sep 11 2023, 13:26:23) [MSC v.1916 64 bit (AMD64)]",
+  "compile_command": [
+    "D:/Github_Project/ASR_Accelerator/build/host/llvm-mingw-20260616/llvm-mingw-20260616-ucrt-x86_64/bin/clang++.exe",
+    "-std=c++11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\v05-03-work\\ps\\pl_hal",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\v05-03-work\\ps\\ort_custom_op",
+    "-I",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\v05-03-work\\build\\v05-03-work\\candidate-20261202\\lease-build-final",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\v05-03-work\\tests\\dma\\mock\\test_u2_reusable_buffer.cc",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\v05-03-work\\ps\\pl_hal\\job_planner.cc",
+    "-o",
+    "D:\\Github_Project\\ASR_Accelerator\\build\\v05-03-work\\build\\v05-03-work\\candidate-20261202\\lease-build-final\\test_u2_reusable_buffer.exe"
+  ],
+  "compile_exit": 0,
+  "test_exit": 0,
+  "test_stdout": "PASS U2 reusable buffer exclusivity, template identity, alternating dynamic bytes\n",
+  "source_sha256": {
+    "tests\\dma\\mock\\test_u2_reusable_buffer.cc": "93f71efd4784c38fc9c3f39dffcad96fb3fdd84f449a3a798c25cc3d1550fbfd",
+    "ps\\pl_hal\\job_planner.cc": "73e661fc275b875d700e1912505ea49baa5480733ef77378e83e192b53bf6928"
+  },
+  "header_sha256": "ced00474dee07c4927328d0689825504ef25b64ea8c07f7ebdc28d993609366e",
+  "profile_fixture_sha256": "eb39bfaef5b1df29fcc8c72b73d6770fe76da601ca2d3dd9759247cbdfa9d779"
+}

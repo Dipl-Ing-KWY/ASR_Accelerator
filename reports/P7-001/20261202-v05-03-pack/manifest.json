@@ -1,0 +1,62 @@
+{
+  "task": "V05-03",
+  "source_commit": "c526b718f12aa8c671750997cce2efaadfa0e0b5",
+  "plan_blob": "719894262695c5c7b9c244522f5846c251c9aa59",
+  "baseline_planner_sha256": "17399bbb62625afbe0f9abef388093b365c56333f56f63b0286f658835961445",
+  "timed_candidate": {
+    "compiled_sha256": "e8e6f013824dccd5245c453a3d4d83a5ef85feb86fc462cc4afb90b9618b214b",
+    "compiled_line_ending": "CRLF",
+    "patched_lf_sha256": "75e090c67360849611276e9f8b9547bd6de7953e27f47607bea845ee4197de78",
+    "patch": "candidate.patch",
+    "fixture_sha256": {
+      "p1.a.bin": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+      "p1.b.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+      "p1.expected.bin": "44a7a962c2cabfacf600c927d18f894dcff6222b4dcaac0187dcc95f5d271d17",
+      "hal_projection_tables.inc": "fe917e8f2414554958a683e5c25aada9379a36e70c4627540e17ee0b40bd8674"
+    }
+  },
+  "independent_candidate": {
+    "compiled_sha256": "73e661fc275b875d700e1912505ea49baa5480733ef77378e83e192b53bf6928",
+    "patch": "raw/tested-candidate.patch",
+    "u0a_input_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132",
+    "u0a_golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487",
+    "group_ledger_sha256": "acc490a3d554515d3fb2533744d6bf57c02bf84173b82c8b21e995b1b0fb8504"
+  },
+  "results": {
+    "t5_bytes_and_reuse": "PASS",
+    "orthogonal_k_m_tail": "PASS",
+    "ort_int64_and_variable_weight_identity": "PASS",
+    "btt19_group_reference_and_publication": "PASS",
+    "host_timing_screen": "FAIL",
+    "adoption": "DISCARDED",
+    "arm32_performance": "NOT_RUN",
+    "board": "BLOCKED"
+  },
+  "deferred_tests": [
+    {
+      "scenario": "Target ARM32 pack/verify/full-op trace and same-boundary CPU_ONLY versus HYBRID",
+      "reason": "Navigator unavailable",
+      "tracking_issues": [
+        20,
+        22
+      ]
+    }
+  ],
+  "evidence_sha256": {
+    "candidate.patch": "472cae798a90a748e2b58f3f2ff29c6fe41d2beb1efad661d81ec955ba259e3e",
+    "t5_oracle_bench.cc": "d4f3a54c226a7d06847c70d5ffef072d9fdc71721da3bc005ce336dd940db0bb",
+    "raw/commands-and-status.txt": "278125abaa655397d8c3939721a1751050bc4bf7bfbf90ed2fb0c67b45f68fbc",
+    "raw/group-oracle.log": "fab8473e2a58b612192ccad5c4d74a2cd5646426ead7501e06fada4e540d19b6",
+    "raw/publication-oracle.log": "b97ed1970557f81edd287fbdcc342734d0bb8118054c6dddbf0da40257159853",
+    "raw/hal_projection_tables.inc": "991daff73542d56a15770703ddebcb5aba9e6d94cffc3006f0ddb20b07b91ec1",
+    "raw/p5-final-results.json": "bcce22f840f64264ea9a663b330406cfa203c6917944b9a1aee9ec873e3ed270",
+    "raw/t5-baseline-test.log": "7e1b251a3cc72038574f69c1f299f18d733425ba039a35feec33ce3786682ac8",
+    "raw/t5-final-test.log": "7e1b251a3cc72038574f69c1f299f18d733425ba039a35feec33ce3786682ac8",
+    "raw/tail-final-test.log": "d785cfd406df5915e2b63cce9aaa9d2ce5a38835c95c90cfaa2b99d8e84e9210",
+    "raw/test_pack_mk_tail.cc": "058ea44261d4a22050050e62240e777a5b5854ed2e54f110d0729b12b1fec666",
+    "raw/tested-candidate.patch": "0edc8ee87ea65531ead5409563d5bd74c2e573bdb7bd9660e3f210cdbaf5d836",
+    "raw/u2-lease-final.log": "0e107ca6e1631f246bb12da79ddd2f27e0dfdb75962df5e94e1f7dc33c2a1bff",
+    "raw/paired-timings.json": "24b33110f2dc2ae596abeccd0d51853856313804083f96f849f2cb2399725504",
+    "raw/p5-final-test.log.gz": "485fb5d7b2b78ce8f7f3e5dc92db437a2c3dc3843aa4ec968b3045a19bbba72a"
+  }
+}
