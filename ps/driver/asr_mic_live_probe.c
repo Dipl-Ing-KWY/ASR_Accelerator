@@ -132,19 +132,41 @@ static int arm_capture(void)
 	return 0;
 }
 
+static void trace_stop_stage(const char *stage, const char *edge, int rc)
+{
+	pr_info("ASR_MIC STOP_STAGE t_ns=%llu stage=%s edge=%s rc=%d\n",
+		ktime_get_ns(), stage, edge, rc);
+}
+
 static bool stop_dma(void)
 {
 	u32 cr, sr;
 	int rc, poll;
 
 	pr_info("ASR_MIC DMA_TERMINATE_BEGIN t_ns=%llu\n", ktime_get_ns());
-	rc = dmaengine_terminate_sync(mic.channel);
+	/* Spell out terminate_sync so a blocked provider call is distinguishable
+	 * from a blocked callback drain. Neither return alone proves stop.
+	 */
+	trace_stop_stage("provider_terminate", "begin", 0);
+	rc = dmaengine_terminate_async(mic.channel);
+	trace_stop_stage("provider_terminate", "end", rc);
+	if (!rc) {
+		trace_stop_stage("provider_drain", "begin", 0);
+		dmaengine_synchronize(mic.channel);
+		trace_stop_stage("provider_drain", "end", 0);
+	}
 	pr_info("ASR_MIC DMA_TERMINATE_END t_ns=%llu rc=%d\n", ktime_get_ns(), rc);
+	trace_stop_stage("halt_readback", "begin", 0);
 	poll = readl_poll_timeout(mic.dma + DMA_CR, cr,
 		!(cr & (DMA_RUN | DMA_RESET)) && (readl(mic.dma + DMA_SR) & DMA_HALTED),
 		100, 1000000);
+	trace_stop_stage("halt_readback", "end", poll);
+	trace_stop_stage("irq_sync", "begin", 0);
 	synchronize_irq(mic.irq);
+	trace_stop_stage("irq_sync", "end", 0);
+	trace_stop_stage("callback_drain", "begin", 0);
 	dmaengine_synchronize(mic.channel);
+	trace_stop_stage("callback_drain", "end", 0);
 	cr = readl(mic.dma + DMA_CR);
 	sr = readl(mic.dma + DMA_SR);
 	pr_info("ASR_MIC DMA_STOP t_ns=%llu rc=%d poll=%d cr=0x%08x sr=0x%08x\n",
@@ -159,6 +181,7 @@ static bool reset_capture_source(u32 mode)
 	u32 status;
 	int rc;
 
+	trace_stop_stage("source_reset", "begin", 0);
 	writel(RESET, mic.gpio + CTRL);
 	readl(mic.gpio + STATUS);
 	udelay(10);
@@ -169,6 +192,7 @@ static bool reset_capture_source(u32 mode)
 		(FIXTURE_ID | CODEC_READY | READY), 1000, 2000000);
 	pr_info("ASR_MIC SOURCE_RESET t_ns=%llu rc=%d status=0x%08x\n",
 		ktime_get_ns(), rc, status);
+	trace_stop_stage("source_reset", "end", rc);
 	return !rc;
 }
 
@@ -232,8 +256,10 @@ static void capture_worker(struct work_struct *work)
 	}
 halt:
 	if (rc) {
+		trace_stop_stage("source_abort", "begin", 0);
 		writel(mode | ABORT, mic.gpio + CTRL);
 		readl(mic.gpio + STATUS);
+		trace_stop_stage("source_abort", "end", 0);
 	}
 	safe = stop_dma();
 	if (safe && rc)
