@@ -1,9 +1,19 @@
 {
   "baseline": "c874614",
   "deployable": false,
-  "HOST": {"retirement_cases": 14, "identity_cases": 2, "log": "host.log"},
+  "HOST": {
+    "retirement_cases": 14,
+    "identity_cases": 2,
+    "log": "host.log"
+  },
   "target_module": "BLOCKED: matching configured output tree and Module.symvers unavailable",
   "DT": "disabled review source; target DTB composition deferred",
   "BOARD": "DEFERRED",
-  "PERF": "DEFERRED"
+  "PERF": "DEFERRED",
+  "offline_pack": {
+    "evidence": "offline-pack-host.log",
+    "input_guide": "offline-pack.md",
+    "dt_scope": "synthetic FIT and translated DT conflicts",
+    "target_symvers_sha256": "5ecd00489905f2c56a59cfa9ed4ee1b97ee5928b157de9a6d3b9be1e45b4ee96"
+  }
 }

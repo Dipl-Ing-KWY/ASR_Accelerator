@@ -1,0 +1,9 @@
+/tmp/tmp.2Et40TizON/archived.config: OK
+W0 HOST: 2 identity checks; 14 retirement cases with duplicate/late IRQ and next START checked
+/tmp/tmp.2Et40TizON/fit: OK
+/tmp/tmp.2Et40TizON/fit-out/base.dtb: OK
+Checked enabled direct GIC consumers and CPU-translated reg spans
+/tmp/tmp.2Et40TizON/fit: FAILED
+SPI31 already used by /bus@43c30000/consumer
+W0 MMIO overlap at /bus@43c30000/consumer, CPU address 0x43c3fff8
+HOST verified deterministic pack, extracted entry, disabled overlay, SPI31 and crossing-window rejection
