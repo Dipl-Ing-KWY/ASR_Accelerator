@@ -1,0 +1,37 @@
+{
+  "source_base": "6e37e09bb5b2f7b166a23d6a596f2a81f3794c86",
+  "plan_blob_at_start": "5f5fc749148ef91d0a49c1ec367cd3865c0056b5",
+  "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "fixture_sha256": "1a1fd148abf813a4f01223e014d696b806e428dc5a6f6453010c90a38fcc9140",
+  "capture_sha256": "fe479ea21b88e16ebbf665dc101e4892a6f6e9c790ccb666e744d8013cf438a3",
+  "golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487",
+  "sha256": {
+    "reports/P7-001/20261202-v06-00-baseline/manifest.json": "3fc8be5190ee6f0d8b1d4daea162b5138279c3ff54f8dbd61cb141e85ca76b78",
+    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "788aa6dc2279fbc605633876de9bec7fa37bfa7db75b7e09bcd0bc8fa62558d1",
+    "reports/P4-003/20261202-v06-03-raw/rtl.log": "a13473f8c0218884571119bd42fa97b9e70519c1808defef64c0f176fc6366a5",
+    "reports/P4-003/20261202-v06-03-raw/terminal.log": "a997dd58124c258ef9855e63f990e460fb4bfd4284e3450b429364d8271588d3",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "a4777c14652acd0e86d702f2349d898160866dd6594b43d0e091fb665607ccce",
+    "pl/rtl/control/matrix_w0_job_terminal.sv": "973c2ded824eb2444b62346af804eec50a7bd4de0a38dfc319d9e2256c47133d",
+    "pl/tb/control/tb_matrix_w0_job_terminal.sv": "c81b773d926161c273f751b163a041957f879ba94154a90ee06b66ffa1ce7510",
+    "pl/rtl/dataflow/matrix_raw_loader.sv": "f9f19aab594ad9aba2481e6ff907f9e90a2fd93840e9783c25abb9e4d9e30d7b",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/integration/matrix_w0_projection_input.sv": "f65a01999723c20bd5b58950d9ed69e9c1535276ee29f4f92fc59a95b75083f0",
+    "pl/rtl/compute/compute_engine_top.sv": "6666b64ff127d6a9670380f887bd21dfa1543da1c80e91bc8ae82c4be18883d5",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/tb/dataflow/tb_matrix_raw_loader.sv": "0b8b69ed2449b37c9106aa1aeae2c5600d78b8c5967fd09fa00596396700b63a",
+    "scripts/verification/run_matrix_raw_loader.py": "b31efa7814b4d492b63db210afd111fa6218e06fecefbea2f6e167e286fced60",
+    "scripts/build/synth_matrix_w0_projection_input.tcl": "ad56f643fb1cf154e54958b18b0d89f7475dacf39f8aec4a4b3f1e192209afd4",
+    "scripts/benchmark/matrix_job_baseline.py": "40e77b7072ad9f94b9b6e4a78df14f343c898cf6f64b8068308d460b984c9472"
+  },
+  "vector_trace_sha256": "91eb0f586a4d274771e762d208f80714c9a14276587645d16cfd4db05c359396",
+  "deployable": false,
+  "deployment": null,
+  "rtl_scope": "modeled read transport + production reader/loader + repository M8; terminal tested separately",
+  "deferred_tests": [
+    "new reader actual-IP integration",
+    "C writeback and whole job IRQ",
+    "dual bank and K-slice comparison",
+    "OOC BRAM/timing",
+    "route/board/performance"
+  ]
+}

@@ -1,0 +1,126 @@
+`timescale 1ns/1ps
+module tb_matrix_raw_loader;
+    bit clk,rstn,start,cancel,ack,ffn3,allow_mac;
+    bit [31:0] a_base=32'h100ff8,b_base=32'h200fe8;
+    bit [63:0] generation;
+    logic [7:0] za;
+    wire req_valid,req_ready,committed,read_fault,payload_valid,payload_ready,is_b;
+    wire [31:0] base_addr,byte_count;
+    wire [3:0] panel;
+    wire [63:0] active_generation,payload;
+    wire [7:0] active_za;
+    wire vec_valid,m_tile,done,offline;
+    wire [127:0] avec,bvec;
+    wire [11:0] vec_k;
+    wire cmd_valid,rd_ready,sts_ready;
+    wire [71:0] cmd;
+    bit cmd_ready=1,sts_valid;
+    integer left=0,addr,fd,cycles=0,vectors=0,cmds=0,loaded=0,requests=0,stalls=0;
+    logic [63:0] memory_a[0:9727],memory_b[0:58367];
+    wire rd_valid=left>0;
+    wire [63:0] rd_data=addr>=b_base ? memory_b[(addr-b_base)>>3] : memory_a[(addr-a_base)>>3];
+    wire mac_ready,tile_retire,result_valid,m8_fault;
+    wire vec_ready=allow_mac && mac_ready;
+    wire [15:0] rr,cc;
+    wire [31:0] value,result_tag;
+    wire [31:0] tag={27'd0,panel,m_tile};
+    logic [31:0] gold[0:6143];
+    integer results=0;
+    compute_engine_top #(.M_ROWS(16),.N_COLS(16),.MAX_SLICE_K(4096),.MAX_TOTAL_K(4096),
+        .DSP_MAPPING("yes"),.DSP_ROWS(12)) m8(
+        .clk_compute(clk),.rst_compute(!rstn),.cancel(cancel),
+        .tile_req_valid(vec_valid && vec_k==0),.tile_req_ready(),.tile_req_tag(tag),
+        .tile_req_slice_id(16'd0),.tile_req_first_k(1'b1),.tile_req_last_k(1'b1),
+        .tile_req_m_valid(16'd16),.tile_req_n_valid(16'd16),.tile_req_k_valid(ffn3?16'd640:16'd2432),
+        .tile_req_k0(32'd0),.tile_req_batch(32'd0),.tile_req_m0({27'd0,m_tile,4'b0}),
+        .tile_req_n0({24'd0,panel,4'b0}),.tile_req_arith_cfg(32'd0),
+        .tile_req_a_signed(1'b0),.tile_req_b_signed(1'b1),.tile_req_za(active_za),.tile_req_zb(8'd0),
+        .mac_valid(vec_valid && allow_mac),.mac_ready(mac_ready),.mac_tag(tag),
+        .mac_slice_id(16'd0),.mac_q({4'd0,vec_k}),.mac_a(avec),.mac_b(bvec),
+        .result_valid(result_valid),.result_ready(1'b1),.result_tag(result_tag),
+        .result_row(rr),.result_col(cc),.result_value(value),.result_last(),
+        .slice_rsp_valid(tile_retire),.slice_rsp_ready(1'b1),.slice_rsp_tag(),.slice_rsp_slice_id(),
+        .slice_rsp_last_k(),.fault(m8_fault),.quiescent(),.accepted_count(),.committed_count());
+    always @(posedge clk) if(rstn && generation<=2) begin
+        if(m8_fault) $fatal(1,"M8 fault");
+        if(result_valid) begin
+            if(result_tag!==tag || rr!==(results%256)/16 || cc!==results%16 ||
+                value!==gold[(16*m_tile+rr)*192+16*panel+cc]) $fatal(1,"M8 golden");
+            results<=results+1;
+        end
+    end
+    matrix_w0_projection_input dut(.rd_last(left==8),.rd_keep(8'hff),
+        .sts_keep(1'b1),.sts_last(1'b1),.sts(8'h85),.*);
+    assign req_valid=dut.req_valid;
+    assign req_ready=dut.req_ready;
+    assign is_b=dut.is_b;
+    assign read_fault=dut.read_fault;
+    assign committed=dut.committed;
+    assign payload_valid=dut.payload_valid;
+    always #5 clk=!clk;
+    always @(posedge clk) if(rstn) begin
+        cycles<=cycles+1;
+        if(req_valid && req_ready) begin
+            if(is_b!==(requests!=0) || panel!==(requests==0 ? 0 : requests-1) ||
+               active_generation!==generation) $fatal(1,"request identity");
+            requests<=requests+1;
+        end
+        if(cmd_valid && cmd_ready) begin
+            if(cmd[22:0]==0 || cmd[22:0]+cmd[43:32]>4096 || cmd[71:64]!=5 ||
+               cmd[31:23]!=9'h081) $fatal(1,"CMD");
+            addr<=cmd[63:32];left<=cmd[22:0];cmds<=cmds+1;
+        end
+        if(rd_valid && rd_ready) begin
+            left<=left-8;addr<=addr+8;loaded<=loaded+8;
+            if(left==8) sts_valid<=1;
+        end
+        if(sts_valid && sts_ready) sts_valid<=0;
+        if(vec_valid && vec_ready) begin
+            if(active_generation!==generation || active_za!==za) $fatal(1,"stale context");
+            $fdisplay(fd,"%0d %0d %0d %0d %032h %032h",generation,panel,m_tile,vec_k,avec,bvec);
+            vectors<=vectors+1;
+        end
+        if(vec_valid && !vec_ready) stalls<=stalls+1;
+        if(offline && !cancel && generation<=2) $fatal(1,"offline");
+    end
+    task run_job(input integer id,k);
+        integer t0;
+        reg [127:0] saved_a,saved_b;
+        string path;
+        @(negedge clk);
+        path=$sformatf("p%0d.a.hex",id); $readmemh(path,memory_a,0,32*k/8-1);
+        path=$sformatf("p%0d.b.hex",id); $readmemh(path,memory_b,0,192*k/8-1);
+        generation=id;ffn3=id==2;za=id==1 ? 114 : 1;
+        path=$sformatf("p%0d.c.hex",id); $readmemh(path,gold);
+        results=0;requests=0;loaded=0;cmds=0;vectors=0;stalls=0;t0=cycles;
+        start=1;allow_mac=1;@(negedge clk);start=0;
+        for(integer j=0;j<12;j++) for(integer m=0;m<2;m++) begin
+            wait(vec_valid); @(negedge clk);
+            if(j==1 && m==0) begin
+                allow_mac=0;saved_a=avec;saved_b=bvec;repeat(3) @(negedge clk);
+                if(!vec_valid || avec!==saved_a || bvec!==saved_b || vec_k!=0) $fatal(1,"stall");
+                allow_mac=1;
+            end
+            wait(vec_valid && vec_k==k-1);@(posedge clk);@(negedge clk);
+            wait(tile_retire);@(posedge clk);@(negedge clk);
+        end
+        wait(done);@(negedge clk);
+        if(requests!=13 || loaded!=224*k || vectors!=24*k || stalls<3 || results!=6144) $fatal(1,"counts");
+        $display("node=%0d cycles=%0d requests=%0d cmds=%0d bytes=%0d vectors=%0d stalls=%0d M8_results=%0d",
+            id,cycles-t0,requests,cmds,loaded,vectors,stalls,results);
+        ack=1;@(negedge clk);ack=0;
+    endtask
+    initial begin
+        fd=$fopen("vectors.txt","w"); if(!fd) $fatal(1,"trace open");
+        repeat(3) @(negedge clk);rstn=1;
+        run_job(1,2432);run_job(2,640);
+        requests=0;generation=3;cmd_ready=0;start=1;@(negedge clk);start=0;
+        wait(cmd_valid);@(negedge clk);cancel=1;@(negedge clk);cancel=0;
+        if(!offline || !read_fault || !cmd_valid || vec_valid || done) $fatal(1,"cancel");
+        cmd_ready=1;repeat(3) @(negedge clk);
+        if(cmd_valid || req_valid || committed || payload_valid) $fatal(1,"isolated");
+        $display("cancel: stalled CMD preserved, no new payload or request");
+        $fclose(fd);$finish;
+    end
+    initial #5000000 $fatal(1,"timeout");
+endmodule

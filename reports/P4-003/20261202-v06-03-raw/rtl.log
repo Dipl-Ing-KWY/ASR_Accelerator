@@ -1,0 +1,7 @@
+HOST: 12288 INT32 matched; 73728 logical M8 vectors
+node=1 cycles=133722 requests=13 cmds=146 bytes=544768 vectors=58368 stalls=26 M8_results=6144
+node=2 cycles=40342 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+cancel: stalled CMD preserved, no new payload or request
+- /workspace/ASR_Accelerator/pl/tb/dataflow/tb_matrix_raw_loader.sv:123: Verilog $finish
+node=1 6144 INT32 matched independent golden
+node=2 6144 INT32 matched independent golden

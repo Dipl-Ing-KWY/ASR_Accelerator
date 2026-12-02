@@ -1,0 +1,2 @@
+W0 terminal: delayed private C blocks IRQ; cancelled job stays isolated after ACK/late retire
+pl/tb/control/tb_matrix_w0_job_terminal.sv:27: $finish called at 160000 (1ps)

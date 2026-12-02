@@ -14,6 +14,7 @@ module matrix_w0_panel_read(
     logic status_seen;
     wire [12:0] room=13'd4096-{1'b0,addr[11:0]};
     wire [12:0] size=remaining<room ? remaining[12:0] : room;
+    wire [31:0] chunk_bytes={19'b0,size};
     wire legal=byte_count!=0 && (base_addr[2:0]|byte_count[2:0])==0 &&
                {1'b0,base_addr}+{1'b0,byte_count}<=33'h100000000;
     assign req_ready=state==IDLE && !cancel;
@@ -46,8 +47,8 @@ module matrix_w0_panel_read(
                 if(beat) received<=received+8;
                 if(sts_valid) status_seen<=1;
                 if((received==size || (beat && received+8==size)) && (status_seen || sts_valid)) begin
-                    addr<=addr+size;remaining<=remaining-size;
-                    state<=remaining==size ? COMMIT : CMD;
+                    addr<=addr+chunk_bytes;remaining<=remaining-chunk_bytes;
+                    state<=remaining==chunk_bytes ? COMMIT : CMD;
                 end
             end
             COMMIT: state<=cancel ? STOP : IDLE;

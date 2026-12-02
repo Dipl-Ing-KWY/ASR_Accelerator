@@ -196,6 +196,7 @@ git status --short
 |---|---|---|
 |V06-00|DEV_DONE（离线）；BOARD/PERF BLOCKED|[真实双投影基线](../reports/P7-001/20261202-v06-00-baseline/summary.md)|
 |V06-01|DEV_DONE（v1 开发接口冻结）|Windows 双方向实际 IP + HOST 租约，首版不可恢复隔离；部署仍关闭|
-|V06-02|开发中|[W0 页内双拍与隔离 RTL](../reports/P4-003/20261202-v06-02-w0/summary.md)，[分页连续调度 RTL 已验证](../reports/P4-003/20261202-v06-02-extent/summary.md)，真实 IP 联调待验|
-|V06-03～05|待实施|沿用上表各直接依赖|
+|V06-02|DEV_DONE（W0 离线开发范围）|[W0 页内双拍与隔离 RTL](../reports/P4-003/20261202-v06-02-w0/summary.md)，[分页连续调度 RTL 已验证](../reports/P4-003/20261202-v06-02-extent/summary.md)，真实 IP 288 B 联跑已核验，M7 接缝已冻结，整机 IRQ/停写待验|
+|V06-03|开发中|[单 B bank 真实双投影、16×16 M8 位精确](../reports/P4-003/20261202-v06-03-raw/summary.md)；OOC 与重叠筛选待验|
+|V06-04～05|待实施|沿用上表各直接依赖|
 |V06-06～08|DEV_DEFERRED|按各自依赖推进，07 需要收益证据，08 需要匹配板包与板测|
