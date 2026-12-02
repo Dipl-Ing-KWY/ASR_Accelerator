@@ -1,0 +1,34 @@
+{
+  "task": "P7-001/U0b exact dual-node CPU_CUSTOM streaming candidate",
+  "base_commit": "e6e18088acae58312605aca106722795019330d8",
+  "builder": "Ubuntu x86_64 guest VM; Navigator was not used for compilation",
+  "target": "arm-linux-gnueabihf, ARMv7 Cortex-A9 hard-float, ORT 1.24.4",
+  "compiler": "arm-cxx (GCC) 11.4.0",
+  "build_script": "reports/P7-001/20261201-u0b-int8/raw/build_u0_cpu_custom_guest.sh",
+  "build_log": "reports/P7-001/20261201-u0b-int8/raw/u0-cpucustom-arm-build-2.log",
+  "build_exit_code": 0,
+  "flags": [
+    "-mcpu=cortex-a9",
+    "-mfpu=neon",
+    "-mfloat-abi=hard",
+    "-O1",
+    "-DNDEBUG",
+    "-std=c++17",
+    "-DASR_FIXED_ORT_DECODE",
+    "-pthread",
+    "LTO from linked project static libraries (25 serial LTRANS jobs)"
+  ],
+  "test_sources": {
+    "u0_cpu_custom_main.cc": "ca934e7b80f134e35fa2385fb8bb9b209a44da7e339611aae14a732bb6f17291",
+    "u0_fixed_projection_op.cc": "a76570ce1a1fc624f1c480fc5e35a76b99dd0d676bec67f8144813d03d0edc08",
+    "u0_cpu_custom_backend.cc": "238d687c057eebee9386a40569a6d4780d9140a9adff654e6de9d8a764204862",
+    "u0_cpu_custom_backend.o": "dfdeecaccfb9eb4eedb8c57036ad87e57c3da87155bf5753913f29fe00ba3d4b"
+  },
+  "binary": {
+    "path": "build/u0b_cpu_custom/arm/asr-cpu-custom-r2",
+    "sha256": "62c502ce51237dcdbe46b0e2da665265e1ed00a36569f3123cf3c929c2866dd5",
+    "build_id": "a19e40c529ce65d0dae7c18ae1cda6f43e9ba8ac",
+    "format": "ELF 32-bit LSB pie executable, ARM, EABI5"
+  },
+  "runtime_status": "Awaiting Navigator rerun by parent; no stream or performance claim from guest build"
+}
