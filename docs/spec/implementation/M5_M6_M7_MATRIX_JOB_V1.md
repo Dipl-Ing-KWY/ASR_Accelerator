@@ -9,3 +9,9 @@ START 原子锁存；BUSY 期间拒绝修改或再次提交。M6 维护每方向
 候选为 AXI DataMover v5.1 Full，HP0 单时钟、32-bit 地址、64-bit stream/MM、固定非零 BTT、INCR、无 DRE；末拍须有正确 TLAST/TKEEP。保守按地址 4 KiB 边界分段。候选 BTT 23、burst 16，本次 Windows 生成实例已确认两方向 CMD72、STS8 与同步 CMD/STS，S2MM IBTT 关闭，两方向 SF 与状态 FIFO 启用。实例模板筛选未见 halt；运行时不得假设该端口存在。实际时钟连线、频率及停写仍待验证。须用 wrapper 与实际仿真核对正常退休、status/tag、abort 时仍在途的写响应及停写。参见 AMD [命令](https://docs.amd.com/r/en-US/pg022_axi_datamover/Command-Interface)、[读停机](https://docs.amd.com/r/en-US/pg022_axi_datamover/MM2S-Soft-Shutdown) 和[写停机](https://docs.amd.com/r/en-US/pg022_axi_datamover/S2MM-Soft-Shutdown)。
 
 寄存器候选组为 ID/BUILD/CONFIG、descriptor shadow、START/ABORT/ACK、状态/首错、完成 generation、IRQ 与按方向的命令/字节/在途计数、AXIS/M8 周期计数。ABI 号、寄存器偏移、BD 地址/IRQ/DT compatible、build/config 数值待集成分配，禁止用旧 ioctl 启动。生成与核验入口见[V06-01 报告](../../../reports/P7-002/20261202-v06-01-contract/summary.md)。
+
+### 无法证明排空时的最小合同
+
+在途命令可能等不到 AXI 响应。取消仅阻止后续命令；禁止用超时、局部复位、单个成功状态或有限静默窗口解锁映射。不能证明双向退役时置 OFFLINE，保留 DMA backing、映射和 generation，禁止复用、提交与发布。恢复授权需另有覆盖 master、互连和 IRQ 的停机见证；当前没有受验恢复入口。
+
+后续用 M5/M6 定向 mock 或联合 RTL 故意扣留最后 B 或 R，触发取消并注入旧 generation 的迟到 IRQ。断言无 DONE/成功输出、无 unmap/free、无新 START；迟到或重复 IRQ 只能处理其所属 generation。再对正常完成检查两方向已发/退役与所有数据一致，IRQ ACK 与 handler 退出后仅一次回收。独立 IP 脚本不能观察上述上层事件。

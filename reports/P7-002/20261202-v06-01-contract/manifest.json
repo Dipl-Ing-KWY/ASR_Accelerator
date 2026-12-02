@@ -6,9 +6,10 @@
     "configs/model_preparation/matrix_job_v1_candidate.json": "853d33ce998b343586298d537b7f3f9f4bf88ca818823458f727b6f0768a1b67",
     "reports/P7-002/20261202-v06-01-contract/address_reference.py": "0a9a35adeaed6eb90a4ba201bba192b4dc1c47fdb094d95b294fa28c1222514f",
     "reports/P7-002/20261202-v06-01-contract/host.log": "ca1b2924930ac75100806b5993acb48938671bd1d3aa49a80cbc860c3e2c2b30",
-    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "00033020fa9fd6cd4b5373671c4140a2120e1c28faa197b31380406b9552a283",
+    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "8373e6c2455bd3fb9ab273340dadc940dbe7a6fd9ae5e11740b2edb772ebc754",
     "scripts/build/probe_matrix_datamover.tcl": "b650d3707ce40f987dd59dcdd00962414ef9915b8902fa4efb3e09154c1400ad",
-    "scripts/verification/probe_matrix_drain.tcl": "77fb82564b7740691f3fc7ea18d001f337eae28ccac381ea81f73f81f03201d5"
+    "scripts/verification/probe_matrix_drain.tcl": "77fb82564b7740691f3fc7ea18d001f337eae28ccac381ea81f73f81f03201d5",
+    "scripts/verification/probe_matrix_read.tcl": "706f856eecc6f335e713bded744fe0f862e7d009bde1f9745e037042233a739d"
   },
   "generated_ip": {
     "provenance": "Windows coordinator supplied hashes and property/template excerpts; generation only",
@@ -42,7 +43,7 @@
     "s2mm_ibtt": false,
     "halt": "not seen in filtered template",
     "synthesis_run": false,
-    "simulation_run": false
+    "simulation_run_at_generation": false
   },
   "deployment": null,
   "deferred_tests": [
@@ -50,5 +51,23 @@
     "synthesis and route",
     "target kernel module",
     "board and paired performance"
-  ]
+  ],
+  "rtl_cases": {
+    "s2mm_delayed_b": {
+      "source_commit": "a458e49",
+      "source": "Windows coordinator report",
+      "probe_sha256": "77fb82564b7740691f3fc7ea18d001f337eae28ccac381ea81f73f81f03201d5",
+      "veo_sha256": "55700c06fe20a6352b8c6aaac209fe17653091822a00139bcd3bf88275bb684d",
+      "compile_elaborate_simulate": true,
+      "vivado_exit": 0,
+      "time_ns": 1230,
+      "passed": 1,
+      "marker": "S2MM_DELAYED_B_DRAIN_OBSERVED",
+      "scope": "single normal write, 32-cycle B delay"
+    },
+    "mm2s_read_and_cancel": {
+      "xsim": "pending",
+      "host": "Tcl emission and SV stub static elaboration only"
+    }
+  }
 }
