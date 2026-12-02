@@ -1,0 +1,31 @@
+configfs on /sys/kernel/config type configfs (rw,relatime)
+/dev/mmcblk0p1 on /run/media/mmcblk0p1 type vfat (rw,relatime,gid=6,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro)
+ls: /lib/firmware: No such file or directory
+ls: /lib/firmware/asr: No such file or directory
+drwxr-xr-x    2 root     root             0 Jan  1  1970 /sys/kernel/config/device-tree/overlays
+device     flags      name       power      status     uevent
+firmware   key        of_node    state      subsystem
+/sbin/modinfo
+/bin/tar
+/usr/bin/cmp
+28f3d269-bbbe-4f99-beb3-35bf7e8f116f
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+Alarms                                System Volume Information
+Android                               asr-lab-v1
+Audiobooks                            asr-lab-v1-cold-backup
+BOOT.BIN                              boot.scr
+DCIM                                  image.ub
+Documents                             image.ub.pre-serial-autologin
+Download                              navigator-tts-serial.tar
+LOST.DIR                              navigator-tts-serial.tgz
+Movies                                p1-003-smoke
+Music                                 voice-workbench-3cf30eb62325f275.tgz
+Notifications                         voice-workbench-6f9373f531be2d33.tgz
+Pictures                              voice-workbench-7400e332bc38a242.tgz
+Podcasts                              voice-workbench-7c105642f13e45e0.tgz
+Recordings                            voice-workbench-daba10f23ab7f6ce.tgz
+Ringtones
+

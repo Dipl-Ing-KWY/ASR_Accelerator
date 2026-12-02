@@ -4,7 +4,8 @@ module navigator_projection_core #(
     parameter bit MAC_PIPELINE = 1'b0,
     parameter bit BROADCAST_OPERANDS = 1'b0,
     parameter bit T5_PANEL_CACHE = 1'b0,
-    parameter bit CONTINUOUS_K = 1'b0
+    parameter bit CONTINUOUS_K = 1'b0,
+    parameter bit OVERLAP_LOAD = 1'b0
 ) (
     input wire logic clk_compute, rst_compute,
     input wire logic [31:0] s_axi_awaddr,
@@ -104,7 +105,8 @@ module navigator_projection_core #(
         .m7_in_keep(s_axis_tkeep), .m7_out_keep(m_axis_tkeep), .*
     );
     m7_projection_work #(.MAC_PIPELINE(MAC_PIPELINE), .BROADCAST_OPERANDS(BROADCAST_OPERANDS),
-                         .T5_PANEL_CACHE(T5_PANEL_CACHE), .CONTINUOUS_K(CONTINUOUS_K)) projection (
+                         .T5_PANEL_CACHE(T5_PANEL_CACHE), .CONTINUOUS_K(CONTINUOUS_K),
+                         .OVERLAP_LOAD(OVERLAP_LOAD)) projection (
         .cancel(cancel_req), .work_valid(work_req_valid), .work_ready(work_req_ready),
         .work_tag(work_req_tag), .work_m0(m0), .work_n0(n0), .work_m_valid(mv), .work_n_valid(nv),
         .work_k_total(total_k), .work_rsp_bytes(out_bytes), .fault(m7_fault_valid),

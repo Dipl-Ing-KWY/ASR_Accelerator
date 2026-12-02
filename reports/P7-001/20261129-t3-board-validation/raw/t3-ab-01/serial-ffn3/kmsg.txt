@@ -1,0 +1,408 @@
+6,409,409111712,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=16 block=1 shape=1 work=15 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,410,409111759,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=15 block=1 shape=1 work_id=15 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,411,409111783,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=17 in=77832 out=1024 begin_ns=409092262835 budget_ms=2000
+6,412,409112007,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=17 block=00000001 shape=00000001 work=00000010 in=77832 out=1024 irq_enable=7 ns=409092485741
+6,413,409112048,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=17 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409092527663
+6,414,409112082,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=17 active=00000011 status=00000001 ns=409092560999
+6,415,409112104,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=17 ns=409092583451
+6,416,409112129,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=17 cookie=18 ns=409092607919
+6,417,409112408,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=17 seq=49 ns=409092886691 cookie=18 valid=1 result=0 duplicate=0
+6,418,409112456,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=17 seq=50 ns=409092917873 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,419,409112515,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=17 seq=51 ns=409092993395 cookie=18 valid=1 result=0 duplicate=0
+6,420,409112563,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=17 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000011 status=00000002 in=77832 out=1024
+6,421,409138006,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=17 block=1 shape=1 work=16 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,422,409138052,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=16 block=1 shape=1 work_id=16 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,423,409138078,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=18 in=77832 out=1024 begin_ns=409118556677 budget_ms=2000
+6,424,409138315,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=18 block=00000001 shape=00000001 work=00000011 in=77832 out=1024 irq_enable=7 ns=409118793995
+6,425,409138356,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=18 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409118835239
+6,426,409138389,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=18 active=00000012 status=00000001 ns=409118868809
+6,427,409138411,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=18 ns=409118890541
+6,428,409138435,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=18 cookie=19 ns=409118914283
+6,429,409138713,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=18 seq=52 ns=409119191123 cookie=19 valid=1 result=0 duplicate=0
+6,430,409138760,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=18 seq=53 ns=409119222329 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,431,409138820,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=18 seq=54 ns=409119298379 cookie=19 valid=1 result=0 duplicate=0
+6,432,409138867,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=18 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000012 status=00000002 in=77832 out=1024
+6,433,409164345,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=18 block=1 shape=1 work=17 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,434,409164392,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=17 block=1 shape=1 work_id=17 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,435,409164417,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=19 in=77832 out=1024 begin_ns=409144896138 budget_ms=2000
+6,436,409164642,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=19 block=00000001 shape=00000001 work=00000012 in=77832 out=1024 irq_enable=7 ns=409145120796
+6,437,409164682,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=19 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409145161350
+6,438,409164716,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=19 active=00000013 status=00000001 ns=409145195142
+6,439,409164738,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=19 ns=409145217240
+6,440,409164762,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=19 cookie=20 ns=409145241642
+6,441,409165042,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=19 seq=55 ns=409145520120 cookie=20 valid=1 result=0 duplicate=0
+6,442,409165090,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=19 seq=56 ns=409145550780 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,443,409165149,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=19 seq=57 ns=409145627808 cookie=20 valid=1 result=0 duplicate=0
+6,444,409165198,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=19 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000013 status=00000002 in=77832 out=1024
+6,445,409190648,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=19 block=1 shape=1 work=18 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,446,409190694,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=18 block=1 shape=1 work_id=18 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,447,409190719,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=20 in=77832 out=1024 begin_ns=409171198524 budget_ms=2000
+6,448,409190941,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=20 block=00000001 shape=00000001 work=00000013 in=77832 out=1024 irq_enable=7 ns=409171419696
+6,449,409190982,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=20 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409171461522
+6,450,409191015,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=20 active=00000014 status=00000001 ns=409171494012
+6,451,409191038,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=20 ns=409171516956
+6,452,409191062,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=20 cookie=21 ns=409171540992
+6,453,409191341,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=20 seq=58 ns=409171818990 cookie=21 valid=1 result=0 duplicate=0
+6,454,409191389,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=20 seq=59 ns=409171850454 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,455,409191449,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=20 seq=60 ns=409171927638 cookie=21 valid=1 result=0 duplicate=0
+6,456,409191497,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=20 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000014 status=00000002 in=77832 out=1024
+6,457,409216893,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=20 block=1 shape=1 work=19 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,458,409216940,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=19 block=1 shape=1 work_id=19 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,459,409216965,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=21 in=77832 out=1024 begin_ns=409197444456 budget_ms=2000
+6,460,409217186,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=21 block=00000001 shape=00000001 work=00000014 in=77832 out=1024 irq_enable=7 ns=409197664260
+6,461,409217226,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=21 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409197704592
+6,462,409217258,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=21 active=00000015 status=00000001 ns=409197737424
+6,463,409217280,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=21 ns=409197759906
+6,464,409217305,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=21 cookie=22 ns=409197783858
+6,465,409217584,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=21 seq=61 ns=409198062606 cookie=22 valid=1 result=0 duplicate=0
+6,466,409217631,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=21 seq=62 ns=409198092846 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,467,409217690,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=21 seq=63 ns=409198168800 cookie=22 valid=1 result=0 duplicate=0
+6,468,409217738,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=21 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000015 status=00000002 in=77832 out=1024
+6,469,409243165,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=21 block=1 shape=1 work=20 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,470,409243212,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=20 block=1 shape=1 work_id=20 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,471,409243237,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=22 in=77832 out=1024 begin_ns=409223716746 budget_ms=2000
+6,472,409243463,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=22 block=00000001 shape=00000001 work=00000015 in=77832 out=1024 irq_enable=7 ns=409223941524
+6,473,409243506,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=22 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409223984652
+6,474,409243539,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=22 active=00000016 status=00000001 ns=409224018150
+6,475,409243560,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=22 ns=409224039258
+6,476,409243584,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=22 cookie=23 ns=409224063552
+6,477,409243863,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=22 seq=64 ns=409224340740 cookie=23 valid=1 result=0 duplicate=0
+6,478,409243910,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=22 seq=65 ns=409224372744 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,479,409243971,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=22 seq=66 ns=409224448998 cookie=23 valid=1 result=0 duplicate=0
+6,480,409244019,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=22 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000016 status=00000002 in=77832 out=1024
+6,481,409269486,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=22 block=1 shape=1 work=21 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,482,409269555,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=21 block=1 shape=1 work_id=21 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,483,409269581,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=23 in=77832 out=1024 begin_ns=409250060227 budget_ms=2000
+6,484,409269834,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=23 block=00000001 shape=00000001 work=00000016 in=77832 out=1024 irq_enable=7 ns=409250312371
+6,485,409269876,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=23 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409250354983
+6,486,409269908,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=23 active=00000017 status=00000001 ns=409250387563
+6,487,409269930,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=23 ns=409250409175
+6,488,409269954,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=23 cookie=24 ns=409250433097
+6,489,409270234,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=23 seq=67 ns=409250712505 cookie=24 valid=1 result=0 duplicate=0
+6,490,409270282,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=23 seq=68 ns=409250744311 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,491,409270341,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=23 seq=69 ns=409250818981 cookie=24 valid=1 result=0 duplicate=0
+6,492,409270390,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=23 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000017 status=00000002 in=77832 out=1024
+6,493,409295664,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=23 block=1 shape=1 work=22 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,494,409295711,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=22 block=1 shape=1 work_id=22 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,495,409295735,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CASE epoch=1 tag=24 in=77832 out=1024 begin_ns=409276214287 budget_ms=2000
+6,496,409295954,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out CONFIG epoch=1 tag=24 block=00000001 shape=00000001 work=00000017 in=77832 out=1024 irq_enable=7 ns=409276432633
+6,497,409295995,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out ARM epoch=1 tag=24 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409276473913
+6,498,409296028,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out START epoch=1 tag=24 active=00000018 status=00000001 ns=409276507141
+6,499,409296050,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_BEGIN epoch=1 tag=24 ns=409276529215
+6,500,409296074,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out TX_ISSUE epoch=1 tag=24 cookie=25 ns=409276552873
+6,501,409296352,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=TX epoch=1 tag=24 seq=70 ns=409276830145 cookie=25 valid=1 result=0 duplicate=0
+6,502,409296398,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=PL epoch=1 tag=24 seq=71 ns=409276861441 irq=00000001 status=00000002 error=00000000 in=77832 out=1024
+6,503,409296458,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out EVENT kind=RX epoch=1 tag=24 seq=72 ns=409276936147 cookie=25 valid=1 result=0 duplicate=0
+6,504,409296505,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out COMPLETE epoch=1 tag=24 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000018 status=00000002 in=77832 out=1024
+6,505,409321777,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out WORK_COMPLETE projection=out epoch=1 tag=24 block=1 shape=1 work=23 in=77832 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,506,409321823,-;ASR_P6_002_FULL_REPLAY T3_serial_out WORK projection=out index=23 block=1 shape=1 work_id=23 in=77832 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,507,409323323,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out STOP tx_cr=00010002 tx_sr=00000001 rx_cr=00017002 rx_sr=00000001 terminate_tx=0 terminate_rx=0
+6,508,409323381,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out RESET before=f6001000 asserted=f6001001 released=f6001000
+6,509,409323408,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_out RESET_STATE ip=4d365359 abi=80000001 build=f6000010 config=f6000310 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+6,510,409323454,-;ASR_P6_002_FULL_REPLAY T3_serial_out AGGREGATE projection=out works=24 bytes=24576 sha256=8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6 golden_sha256=8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6 golden=1 pass=1
+6,511,409323997,-;ASR_P6_002_FULL_REPLAY T3_serial_out FINAL_STOP projection=out works=24 mm2s_halted=1 s2mm_halted=1 callbacks_drained=1 irq_drained=1 m6_reset=1 buffers_freed=1 channels_released=1 firmware_released=1 pass=1
+6,512,409324023,-;ASR_P6_002_FULL_REPLAY T3_serial_out PASS
+14,513,409335471,-;ASR_FULL_REPLAY_END T3_serial_out
+14,514,409641354,-;ASR_FULL_REPLAY_BEGIN T3_serial_ffn3
+6,515,409654984,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 DT consumer=/asr-projection-replay@43c00000 tx=/dma@40400000/1/0 rx=/dma@40400000/1/1 names=0,1 compatible=1 resource_ret=0 start=0x40400000 end=0x4040ffff addrwidth=0/32 lengthwidth=0/17 sg=0
+6,516,409655098,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 DT child=/dma@40400000/dma-channel-s2mm tx=0 rx=1 width=0/64 dre=0
+6,517,409655150,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 DT child=/dma@40400000/dma-channel-mm2s tx=1 rx=0 width=0/64 dre=0
+6,518,409800070,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 VECTOR firmware=asr/navigator_16x16_projection_full_replay_v1.bin bytes=2457984 sha256=be91dc143589a837f4fd23f03531213f88f51ef8ff1024f2f9d164c7d421a27d sha256_impl=kernel_private:09ad1c8a9821eb3f620867c350765943e5b3f97d34f5e1c073dea7e9e2e0ad9c manifest_sha256=d4afa7c038084c2c2b71b955e566345b5a9cbb35e16668cfb4b65be5bdc4dbde validation_sha256=b94aa39fdf99cc5b2cfef78b76529754bcd2bdc40fa2745a90f69e53a5996b6a control_profile_sha256=e9c505a00c6edbe8a43b251d030d64b0fae527521fb2683147b4be75cc8940a8 projection=ffn3 array_side=16 tx_bytes_out=77832 tx_bytes_ffn3=20488 tile_bytes=1024 works=24
+6,519,409803110,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 RESET_STATE ip=4d365359 abi=80000001 build=f6000010 config=f6000310 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+6,520,409803165,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 IDENTITY fixture=f6001000 ip=4d365359 abi=80000001 build=f6000010 config=f6000310 reset_state=1
+6,521,409805851,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 READY tx_cr=00017002 tx_sr=00000001 rx_cr=00017002 rx_sr=00000001
+6,522,409805894,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=1 in=20488 out=1024 begin_ns=409786372596 budget_ms=2000
+6,523,409806039,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=1 block=00000002 shape=00000001 work=00000000 in=20488 out=1024 irq_enable=7 ns=409786517298
+6,524,409806080,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=1 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409786559466
+6,525,409806113,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=1 active=00000001 status=00000001 ns=409786592892
+6,526,409806135,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=1 ns=409786614780
+6,527,409806161,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=1 cookie=2 ns=409786639788
+6,528,409806266,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=1 seq=1 ns=409786727022 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,529,409806306,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=1 seq=2 ns=409786785318 cookie=2 valid=1 result=0 duplicate=0
+6,530,409806360,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=1 seq=3 ns=409786837920 cookie=2 valid=1 result=0 duplicate=0
+6,531,409806408,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=1 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000001 status=00000002 in=20488 out=1024
+6,532,409830636,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=1 block=2 shape=1 work=0 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,533,409830685,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=0 block=2 shape=1 work_id=0 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,534,409830709,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=2 in=20488 out=1024 begin_ns=409811188572 budget_ms=2000
+6,535,409830852,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=2 block=00000002 shape=00000001 work=00000001 in=20488 out=1024 irq_enable=7 ns=409811331306
+6,536,409830893,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=2 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409811372040
+6,537,409830926,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=2 active=00000002 status=00000001 ns=409811405118
+6,538,409830947,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=2 ns=409811426412
+6,539,409830971,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=2 cookie=3 ns=409811450448
+6,540,409831051,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=2 seq=4 ns=409811529024 cookie=3 valid=1 result=0 duplicate=0
+6,541,409831098,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=2 seq=5 ns=409811560956 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,542,409831158,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=2 seq=6 ns=409811636868 cookie=3 valid=1 result=0 duplicate=0
+6,543,409831206,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=2 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000002 status=00000002 in=20488 out=1024
+6,544,409854728,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=2 block=2 shape=1 work=1 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,545,409854774,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=1 block=2 shape=1 work_id=1 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,546,409854798,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=3 in=20488 out=1024 begin_ns=409835277726 budget_ms=2000
+6,547,409854940,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=3 block=00000002 shape=00000001 work=00000002 in=20488 out=1024 irq_enable=7 ns=409835418660
+6,548,409854979,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=3 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409835457786
+6,549,409855010,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=3 active=00000003 status=00000001 ns=409835489424
+6,550,409855031,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=3 ns=409835510652
+6,551,409855056,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=3 cookie=4 ns=409835535276
+6,552,409855136,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=3 seq=7 ns=409835614164 cookie=4 valid=1 result=0 duplicate=0
+6,553,409855179,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=3 seq=8 ns=409835643618 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,554,409855238,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=3 seq=9 ns=409835716374 cookie=4 valid=1 result=0 duplicate=0
+6,555,409855285,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=3 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000003 status=00000002 in=20488 out=1024
+6,556,409878885,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=3 block=2 shape=1 work=2 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,557,409878931,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=2 block=2 shape=1 work_id=2 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,558,409878955,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=4 in=20488 out=1024 begin_ns=409859434555 budget_ms=2000
+6,559,409879097,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=4 block=00000002 shape=00000001 work=00000003 in=20488 out=1024 irq_enable=7 ns=409859575333
+6,560,409879135,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=4 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409859614123
+6,561,409879167,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=4 active=00000004 status=00000001 ns=409859646853
+6,562,409879189,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=4 ns=409859668471
+6,563,409879213,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=4 cookie=5 ns=409859692159
+6,564,409879293,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=4 seq=10 ns=409859771377 cookie=5 valid=1 result=0 duplicate=0
+6,565,409879339,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=4 seq=11 ns=409859802049 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,566,409879397,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=4 seq=12 ns=409859875951 cookie=5 valid=1 result=0 duplicate=0
+6,567,409879445,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=4 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000004 status=00000002 in=20488 out=1024
+6,568,409903063,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=4 block=2 shape=1 work=3 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,569,409903110,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=3 block=2 shape=1 work_id=3 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,570,409903134,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=5 in=20488 out=1024 begin_ns=409883613943 budget_ms=2000
+6,571,409903277,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=5 block=00000002 shape=00000001 work=00000004 in=20488 out=1024 irq_enable=7 ns=409883756173
+6,572,409903315,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=5 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409883794369
+6,573,409903347,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=5 active=00000005 status=00000001 ns=409883826529
+6,574,409903369,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=5 ns=409883848021
+6,575,409903393,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=5 cookie=6 ns=409883872315
+6,576,409903472,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=5 seq=13 ns=409883950843 cookie=6 valid=1 result=0 duplicate=0
+6,577,409903517,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=5 seq=14 ns=409883980579 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,578,409903575,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=5 seq=15 ns=409884053827 cookie=6 valid=1 result=0 duplicate=0
+6,579,409903623,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=5 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000005 status=00000002 in=20488 out=1024
+6,580,409927212,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=5 block=2 shape=1 work=4 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,581,409927257,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=4 block=2 shape=1 work_id=4 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,582,409927281,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=6 in=20488 out=1024 begin_ns=409907760613 budget_ms=2000
+6,583,409927421,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=6 block=00000002 shape=00000001 work=00000005 in=20488 out=1024 irq_enable=7 ns=409907900263
+6,584,409927459,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=6 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409907938573
+6,585,409927491,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=6 active=00000006 status=00000001 ns=409907970697
+6,586,409927513,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=6 ns=409907992087
+6,587,409927537,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=6 cookie=7 ns=409908016441
+6,588,409927616,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=6 seq=16 ns=409908094879 cookie=7 valid=1 result=0 duplicate=0
+6,589,409927661,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=6 seq=17 ns=409908124555 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,590,409927719,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=6 seq=18 ns=409908197737 cookie=7 valid=1 result=0 duplicate=0
+6,591,409927767,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=6 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000006 status=00000002 in=20488 out=1024
+6,592,409951341,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=6 block=2 shape=1 work=5 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,593,409951388,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=5 block=2 shape=1 work_id=5 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,594,409951413,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=7 in=20488 out=1024 begin_ns=409931892487 budget_ms=2000
+6,595,409951555,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=7 block=00000002 shape=00000001 work=00000006 in=20488 out=1024 irq_enable=7 ns=409932033883
+6,596,409951594,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=7 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409932072943
+6,597,409951625,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=7 active=00000007 status=00000001 ns=409932104881
+6,598,409951647,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=7 ns=409932126601
+6,599,409951672,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=7 cookie=8 ns=409932150991
+6,600,409951752,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=7 seq=19 ns=409932230143 cookie=8 valid=1 result=0 duplicate=0
+6,601,409951797,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=7 seq=20 ns=409932260545 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,602,409951855,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=7 seq=21 ns=409932333451 cookie=8 valid=1 result=0 duplicate=0
+6,603,409951904,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=7 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000007 status=00000002 in=20488 out=1024
+6,604,409975404,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=7 block=2 shape=1 work=6 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,605,409975449,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=6 block=2 shape=1 work_id=6 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,606,409975474,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=8 in=20488 out=1024 begin_ns=409955953544 budget_ms=2000
+6,607,409975618,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=8 block=00000002 shape=00000001 work=00000007 in=20488 out=1024 irq_enable=7 ns=409956096542
+6,608,409975657,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=8 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409956136094
+6,609,409975690,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=8 active=00000008 status=00000001 ns=409956169070
+6,610,409975711,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=8 ns=409956190916
+6,611,409975736,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=8 cookie=9 ns=409956215378
+6,612,409975816,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=8 seq=22 ns=409956294548 cookie=9 valid=1 result=0 duplicate=0
+6,613,409975862,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=8 seq=23 ns=409956325544 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,614,409975921,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=8 seq=24 ns=409956399266 cookie=9 valid=1 result=0 duplicate=0
+6,615,409975969,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=8 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000008 status=00000002 in=20488 out=1024
+6,616,409999498,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=8 block=2 shape=1 work=7 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,617,409999564,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=7 block=2 shape=1 work_id=7 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,618,409999590,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=9 in=20488 out=1024 begin_ns=409980069902 budget_ms=2000
+6,619,409999731,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=9 block=00000002 shape=00000001 work=00000008 in=20488 out=1024 irq_enable=7 ns=409980210146
+6,620,409999770,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=9 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=409980249020
+6,621,409999802,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=9 active=00000009 status=00000001 ns=409980281276
+6,622,409999824,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=9 ns=409980302978
+6,623,409999847,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=9 cookie=10 ns=409980326690
+6,624,409999928,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=9 seq=25 ns=409980406394 cookie=10 valid=1 result=0 duplicate=0
+6,625,409999975,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=9 seq=26 ns=409980436808 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,626,410000033,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=9 seq=27 ns=409980511760 cookie=10 valid=1 result=0 duplicate=0
+6,627,410000081,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=9 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000009 status=00000002 in=20488 out=1024
+6,628,410023687,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=9 block=2 shape=1 work=8 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,629,410023733,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=8 block=2 shape=1 work_id=8 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,630,410023758,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=10 in=20488 out=1024 begin_ns=410004236966 budget_ms=2000
+6,631,410023900,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=10 block=00000002 shape=00000001 work=00000009 in=20488 out=1024 irq_enable=7 ns=410004378614
+6,632,410023939,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=10 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410004418388
+6,633,410023972,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=10 active=0000000a status=00000001 ns=410004451568
+6,634,410023994,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=10 ns=410004473906
+6,635,410024019,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=10 cookie=11 ns=410004497894
+6,636,410024099,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=10 seq=28 ns=410004577394 cookie=11 valid=1 result=0 duplicate=0
+6,637,410024145,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=10 seq=29 ns=410004607442 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,638,410024203,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=10 seq=30 ns=410004681344 cookie=11 valid=1 result=0 duplicate=0
+6,639,410024250,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=10 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=0000000a status=00000002 in=20488 out=1024
+6,640,410047801,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=10 block=2 shape=1 work=9 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,641,410047847,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=9 block=2 shape=1 work_id=9 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,642,410047872,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=11 in=20488 out=1024 begin_ns=410028351482 budget_ms=2000
+6,643,410048014,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=11 block=00000002 shape=00000001 work=0000000a in=20488 out=1024 irq_enable=7 ns=410028492800
+6,644,410048052,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=11 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410028531074
+6,645,410048084,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=11 active=0000000b status=00000001 ns=410028563288
+6,646,410048106,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=11 ns=410028585086
+6,647,410048129,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=11 cookie=12 ns=410028608750
+6,648,410048209,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=11 seq=31 ns=410028687908 cookie=12 valid=1 result=0 duplicate=0
+6,649,410048256,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=11 seq=32 ns=410028719336 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,650,410048314,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=11 seq=33 ns=410028792842 cookie=12 valid=1 result=0 duplicate=0
+6,651,410048361,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=11 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=0000000b status=00000002 in=20488 out=1024
+6,652,410071930,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=11 block=2 shape=1 work=10 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,653,410071976,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=10 block=2 shape=1 work_id=10 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,654,410072000,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=12 in=20488 out=1024 begin_ns=410052479229 budget_ms=2000
+6,655,410072139,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=12 block=00000002 shape=00000001 work=0000000b in=20488 out=1024 irq_enable=7 ns=410052618483
+6,656,410072178,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=12 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410052656949
+6,657,410072209,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=12 active=0000000c status=00000001 ns=410052688743
+6,658,410072231,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=12 ns=410052710643
+6,659,410072255,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=12 cookie=13 ns=410052734691
+6,660,410072335,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=12 seq=34 ns=410052813597 cookie=13 valid=1 result=0 duplicate=0
+6,661,410072379,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=12 seq=35 ns=410052843213 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,662,410072437,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=12 seq=36 ns=410052915495 cookie=13 valid=1 result=0 duplicate=0
+6,663,410072484,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=12 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=0000000c status=00000002 in=20488 out=1024
+6,664,410096136,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=12 block=2 shape=1 work=11 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,665,410096182,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=11 block=2 shape=1 work_id=11 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,666,410096208,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=13 in=20488 out=1024 begin_ns=410076687105 budget_ms=2000
+6,667,410096352,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=13 block=00000002 shape=00000001 work=0000000c in=20488 out=1024 irq_enable=7 ns=410076830679
+6,668,410096390,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=13 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410076869475
+6,669,410096424,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=13 active=0000000d status=00000001 ns=410076903159
+6,670,410096446,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=13 ns=410076925509
+6,671,410096470,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=13 cookie=14 ns=410076949713
+6,672,410096551,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=13 seq=37 ns=410077029315 cookie=14 valid=1 result=0 duplicate=0
+6,673,410096598,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=13 seq=38 ns=410077061031 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,674,410096656,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=13 seq=39 ns=410077134513 cookie=14 valid=1 result=0 duplicate=0
+6,675,410096704,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=13 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=0000000d status=00000002 in=20488 out=1024
+6,676,410120287,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=13 block=2 shape=1 work=12 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,677,410120333,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=12 block=2 shape=1 work_id=12 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,678,410120357,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=14 in=20488 out=1024 begin_ns=410100836811 budget_ms=2000
+6,679,410120498,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=14 block=00000002 shape=00000001 work=0000000d in=20488 out=1024 irq_enable=7 ns=410100976227
+6,680,410120538,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=14 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410101016631
+6,681,410120570,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=14 active=0000000e status=00000001 ns=410101049355
+6,682,410120592,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=14 ns=410101071453
+6,683,410120616,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=14 cookie=15 ns=410101095327
+6,684,410120696,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=14 seq=40 ns=410101174275 cookie=15 valid=1 result=0 duplicate=0
+6,685,410120742,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=14 seq=41 ns=410101205577 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,686,410120801,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=14 seq=42 ns=410101279185 cookie=15 valid=1 result=0 duplicate=0
+6,687,410120849,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=14 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=0000000e status=00000002 in=20488 out=1024
+6,688,410144443,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=14 block=2 shape=1 work=13 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,689,410144489,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=13 block=2 shape=1 work_id=13 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,690,410144513,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=15 in=20488 out=1024 begin_ns=410124992985 budget_ms=2000
+6,691,410144656,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=15 block=00000002 shape=00000001 work=0000000e in=20488 out=1024 irq_enable=7 ns=410125134573
+6,692,410144694,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=15 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410125173081
+6,693,410144725,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=15 active=0000000f status=00000001 ns=410125204761
+6,694,410144747,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=15 ns=410125226847
+6,695,410144772,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=15 cookie=16 ns=410125250925
+6,696,410144852,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=15 seq=43 ns=410125330575 cookie=16 valid=1 result=0 duplicate=0
+6,697,410144898,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=15 seq=44 ns=410125361601 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,698,410144956,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=15 seq=45 ns=410125434915 cookie=16 valid=1 result=0 duplicate=0
+6,699,410145004,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=15 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=0000000f status=00000002 in=20488 out=1024
+6,700,410168497,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=15 block=2 shape=1 work=14 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,701,410168542,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=14 block=2 shape=1 work_id=14 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,702,410168567,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=16 in=20488 out=1024 begin_ns=410149046542 budget_ms=2000
+6,703,410168710,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=16 block=00000002 shape=00000001 work=0000000f in=20488 out=1024 irq_enable=7 ns=410149188946
+6,704,410168749,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=16 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410149227772
+6,705,410168781,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=16 active=00000010 status=00000001 ns=410149260202
+6,706,410168803,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=16 ns=410149282666
+6,707,410168828,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=16 cookie=17 ns=410149307080
+6,708,410168906,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=16 seq=46 ns=410149384444 cookie=17 valid=1 result=0 duplicate=0
+6,709,410168952,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=16 seq=47 ns=410149415770 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,710,410169010,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=16 seq=48 ns=410149488856 cookie=17 valid=1 result=0 duplicate=0
+6,711,410169058,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=16 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000010 status=00000002 in=20488 out=1024
+6,712,410192600,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=16 block=2 shape=1 work=15 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,713,410192646,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=15 block=2 shape=1 work_id=15 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,714,410192670,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=17 in=20488 out=1024 begin_ns=410173149808 budget_ms=2000
+6,715,410192810,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=17 block=00000002 shape=00000001 work=00000010 in=20488 out=1024 irq_enable=7 ns=410173288318
+6,716,410192849,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=17 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410173327678
+6,717,410192881,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=17 active=00000011 status=00000001 ns=410173360786
+6,718,410192904,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=17 ns=410173383130
+6,719,410192928,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=17 cookie=18 ns=410173407580
+6,720,410193008,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=17 seq=49 ns=410173485658 cookie=18 valid=1 result=0 duplicate=0
+6,721,410193054,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=17 seq=50 ns=410173516630 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,722,410193113,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=17 seq=51 ns=410173591162 cookie=18 valid=1 result=0 duplicate=0
+6,723,410193160,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=17 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000011 status=00000002 in=20488 out=1024
+6,724,410216751,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=17 block=2 shape=1 work=16 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,725,410216797,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=16 block=2 shape=1 work_id=16 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,726,410216821,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=18 in=20488 out=1024 begin_ns=410197300798 budget_ms=2000
+6,727,410216961,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=18 block=00000002 shape=00000001 work=00000011 in=20488 out=1024 irq_enable=7 ns=410197439860
+6,728,410216999,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=18 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410197478632
+6,729,410217033,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=18 active=00000012 status=00000001 ns=410197512718
+6,730,410217056,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=18 ns=410197535566
+6,731,410217081,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=18 cookie=19 ns=410197560040
+6,732,410217160,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=18 seq=52 ns=410197638958 cookie=19 valid=1 result=0 duplicate=0
+6,733,410217205,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=18 seq=53 ns=410197669492 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,734,410217263,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=18 seq=54 ns=410197741702 cookie=19 valid=1 result=0 duplicate=0
+6,735,410217311,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=18 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000012 status=00000002 in=20488 out=1024
+6,736,410240930,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=18 block=2 shape=1 work=17 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,737,410240974,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=17 block=2 shape=1 work_id=17 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,738,410241000,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=19 in=20488 out=1024 begin_ns=410221479160 budget_ms=2000
+6,739,410241139,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=19 block=00000002 shape=00000001 work=00000012 in=20488 out=1024 irq_enable=7 ns=410221617922
+6,740,410241177,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=19 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410221656532
+6,741,410241210,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=19 active=00000013 status=00000001 ns=410221689454
+6,742,410241233,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=19 ns=410221712128
+6,743,410241257,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=19 cookie=20 ns=410221735912
+6,744,410241336,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=19 seq=55 ns=410221814716 cookie=20 valid=1 result=0 duplicate=0
+6,745,410241381,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=19 seq=56 ns=410221844890 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,746,410241440,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=19 seq=57 ns=410221917946 cookie=20 valid=1 result=0 duplicate=0
+6,747,410241487,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=19 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000013 status=00000002 in=20488 out=1024
+6,748,410265086,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=19 block=2 shape=1 work=18 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,749,410265131,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=18 block=2 shape=1 work_id=18 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,750,410265156,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=20 in=20488 out=1024 begin_ns=410245635419 budget_ms=2000
+6,751,410265297,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=20 block=00000002 shape=00000001 work=00000013 in=20488 out=1024 irq_enable=7 ns=410245776275
+6,752,410265336,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=20 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410245814939
+6,753,410265370,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=20 active=00000014 status=00000001 ns=410245849319
+6,754,410265392,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=20 ns=410245871603
+6,755,410265417,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=20 cookie=21 ns=410245895927
+6,756,410265496,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=20 seq=58 ns=410245975013 cookie=21 valid=1 result=0 duplicate=0
+6,757,410265541,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=20 seq=59 ns=410246005085 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,758,410265600,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=20 seq=60 ns=410246078093 cookie=21 valid=1 result=0 duplicate=0
+6,759,410265648,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=20 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000014 status=00000002 in=20488 out=1024
+6,760,410289157,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=20 block=2 shape=1 work=19 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,761,410289203,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=19 block=2 shape=1 work_id=19 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,762,410289227,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=21 in=20488 out=1024 begin_ns=410269706849 budget_ms=2000
+6,763,410289366,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=21 block=00000002 shape=00000001 work=00000014 in=20488 out=1024 irq_enable=7 ns=410269845047
+6,764,410289405,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=21 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410269884311
+6,765,410289438,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=21 active=00000015 status=00000001 ns=410269917659
+6,766,410289459,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=21 ns=410269938947
+6,767,410289484,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=21 cookie=22 ns=410269963757
+6,768,410289589,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=21 seq=61 ns=410270056313 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,769,410289625,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=21 seq=62 ns=410270104193 cookie=22 valid=1 result=0 duplicate=0
+6,770,410289656,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=21 seq=63 ns=410270135537 cookie=22 valid=1 result=0 duplicate=0
+6,771,410289993,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=21 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000015 status=00000002 in=20488 out=1024
+6,772,410313490,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=21 block=2 shape=1 work=20 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,773,410313534,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=20 block=2 shape=1 work_id=20 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,774,410313559,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=22 in=20488 out=1024 begin_ns=410294038667 budget_ms=2000
+6,775,410313698,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=22 block=00000002 shape=00000001 work=00000015 in=20488 out=1024 irq_enable=7 ns=410294176817
+6,776,410313736,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=22 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410294214749
+6,777,410313770,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=22 active=00000016 status=00000001 ns=410294248991
+6,778,410313792,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=22 ns=410294271185
+6,779,410313816,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=22 cookie=23 ns=410294295371
+6,780,410313895,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=22 seq=64 ns=410294373473 cookie=23 valid=1 result=0 duplicate=0
+6,781,410313941,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=22 seq=65 ns=410294404085 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,782,410313999,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=22 seq=66 ns=410294477345 cookie=23 valid=1 result=0 duplicate=0
+6,783,410314047,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=22 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000016 status=00000002 in=20488 out=1024
+6,784,410337624,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=22 block=2 shape=1 work=21 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,785,410337669,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=21 block=2 shape=1 work_id=21 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,786,410337694,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=23 in=20488 out=1024 begin_ns=410318173487 budget_ms=2000
+6,787,410337833,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=23 block=00000002 shape=00000001 work=00000016 in=20488 out=1024 irq_enable=7 ns=410318312195
+6,788,410337872,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=23 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410318351363
+6,789,410337905,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=23 active=00000017 status=00000001 ns=410318384555
+6,790,410337928,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=23 ns=410318407409
+6,791,410337952,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=23 cookie=24 ns=410318431463
+6,792,410338033,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=23 seq=67 ns=410318510699 cookie=24 valid=1 result=0 duplicate=0
+6,793,410338078,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=23 seq=68 ns=410318540861 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,794,410338137,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=23 seq=69 ns=410318615135 cookie=24 valid=1 result=0 duplicate=0
+6,795,410338184,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=23 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000017 status=00000002 in=20488 out=1024
+6,796,410361720,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=23 block=2 shape=1 work=22 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,797,410361766,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=22 block=2 shape=1 work_id=22 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,798,410361790,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CASE epoch=1 tag=24 in=20488 out=1024 begin_ns=410342269853 budget_ms=2000
+6,799,410361928,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 CONFIG epoch=1 tag=24 block=00000002 shape=00000001 work=00000017 in=20488 out=1024 irq_enable=7 ns=410342406581
+6,800,410361966,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 ARM epoch=1 tag=24 cr=00017003 sr=00000000 addr=3f0a0008 btt=1056 expected_addr=3f0a0008 expected_btt=1056 ns=410342445437
+6,801,410361999,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 START epoch=1 tag=24 active=00000018 status=00000001 ns=410342478263
+6,802,410362021,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_BEGIN epoch=1 tag=24 ns=410342500655
+6,803,410362046,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 TX_ISSUE epoch=1 tag=24 cookie=25 ns=410342525219
+6,804,410362125,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=TX epoch=1 tag=24 seq=70 ns=410342603303 cookie=25 valid=1 result=0 duplicate=0
+6,805,410362170,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=PL epoch=1 tag=24 seq=71 ns=410342633639 irq=00000001 status=00000002 error=00000000 in=20488 out=1024
+6,806,410362228,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 EVENT kind=RX epoch=1 tag=24 seq=72 ns=410342706659 cookie=25 valid=1 result=0 duplicate=0
+6,807,410362276,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 COMPLETE epoch=1 tag=24 tx_sr=00000002 rx_sr=00000002 actual=1024 irq=00000001 irq_state=00000002 irq_tag=00000018 status=00000002 in=20488 out=1024
+6,808,410385879,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 WORK_COMPLETE projection=ffn3 epoch=1 tag=24 block=2 shape=1 work=23 in=20488 out=1024 actual=1024 armed=1 start=1 tx=1 rx=1 m6=1 golden=1 guards=1 pass=1
+6,809,410385924,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 WORK projection=ffn3 index=23 block=2 shape=1 work_id=23 in=20488 out=1024 tx=1 rx=1 m6=1 golden=1 guards=1 aggregate=1 pass=1
+6,810,410387439,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 STOP tx_cr=00010002 tx_sr=00000001 rx_cr=00017002 rx_sr=00000001 terminate_tx=0 terminate_rx=0
+6,811,410387495,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 RESET before=f6001000 asserted=f6001001 released=f6001000
+6,812,410387523,-;ASR_P6_002_FULL_REPLAY_TRACE T3_serial_ffn3 RESET_STATE ip=4d365359 abi=80000001 build=f6000010 config=f6000310 status=00000000 irq=00000000 enable=00000000 block=00000000 shape=00000000 work=00000000 host=00000000 expect_in=00000000 expect_out=00000000 active=00000000 in=00000000 out=00000000 error=00000000 hi_before=00000000 lo=00000000 hi_after=00000000
+6,813,410387570,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 AGGREGATE projection=ffn3 works=24 bytes=24576 sha256=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb golden_sha256=7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb golden=1 pass=1
+6,814,410388137,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 FINAL_STOP projection=ffn3 works=24 mm2s_halted=1 s2mm_halted=1 callbacks_drained=1 irq_drained=1 m6_reset=1 buffers_freed=1 channels_released=1 firmware_released=1 pass=1
+6,815,410388164,-;ASR_P6_002_FULL_REPLAY T3_serial_ffn3 PASS
+14,816,410399444,-;ASR_FULL_REPLAY_END T3_serial_ffn3

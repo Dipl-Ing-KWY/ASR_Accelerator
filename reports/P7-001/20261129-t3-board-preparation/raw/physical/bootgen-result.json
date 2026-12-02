@@ -1,0 +1,13 @@
+{
+  "command": [
+    "bootgen",
+    "-arch",
+    "zynq",
+    "-image",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t3\\build\\t3-board-candidate/candidate.bif",
+    "-process_bitstream",
+    "bin"
+  ],
+  "bin_sha256": "04AED241621CB9C13F2697AD2A67845859EFC59C13C6F109815F77810DC6C712",
+  "bit_sha256": "BF68921AF9B11BC482ADBDAA89BA1F0B397DAA2478DE74679443A0C1B2F8BD5E"
+}
