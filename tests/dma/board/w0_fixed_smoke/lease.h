@@ -24,7 +24,9 @@ static inline int smoke_reserve(struct smoke_lease *s, unsigned char *arena,
 		{1, dma, A_BYTES}, {2, dma + A_BYTES, B_BYTES},
 		{3, dma + A_BYTES + B_BYTES, C_BYTES}
 	};
-	if (!arena || !a || !b || !asr_matrix_begin(&s->owner, &desc, spans, &s->job))
+	/* Both W0 DataMover address spaces decode the low 1 GiB only. */
+	if (dma > 0x40000000ULL - ARENA_BYTES || !arena || !a || !b ||
+	    !asr_matrix_begin(&s->owner, &desc, spans, &s->job))
 		return 0;
 	s->arena = arena;
 	memcpy(arena, a, A_BYTES);

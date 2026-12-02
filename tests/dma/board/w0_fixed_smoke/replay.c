@@ -49,7 +49,12 @@ int main(int argc, char **argv)
 	unsigned char a[A_BYTES], panel[B_BYTES], gold[C_BYTES];
 	const struct asr_w0_retire_ops ops = {quiesce, acquire, release};
 	assert(argc == 4);
+	/* Check the last legal byte and first aligned crossing without touching hardware. */
+	struct trial edge = {0};
+
 	load(argv[1], a, A_BYTES); load(argv[2], panel, B_BYTES); load(argv[3], gold, C_BYTES);
+	assert(!smoke_reserve(&edge.s, edge.arena, 0x40000000ULL-ARENA_BYTES+8, a, panel));
+	assert(smoke_reserve(&edge.s, edge.arena, 0x40000000ULL-ARENA_BYTES, a, panel));
 	for (unsigned scenario = 0; scenario < 4; ++scenario) {
 		struct trial t = {.gold=gold, .backing=1, .device=1, .module=1};
 		struct asr_w0_terminal irq = {1,2,0,2,A_BYTES+B_BYTES,C_BYTES,0,0};

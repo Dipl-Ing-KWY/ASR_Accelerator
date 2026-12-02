@@ -1,0 +1,2 @@
+# Explicit external review build only. No init routine, bus match or START.
+obj-m := coherent.o

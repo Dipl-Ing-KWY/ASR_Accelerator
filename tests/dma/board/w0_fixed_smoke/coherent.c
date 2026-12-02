@@ -97,3 +97,6 @@ int w0_smoke_finish(struct smoke_completion *c, const struct asr_w0_terminal *ir
 	/* Publish only the comparison verdict. Timeout passes a NULL snapshot. */
 	return asr_w0_finish(&c->b->lease.owner, &c->b->lease.job, irq, &ops, c);
 }
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Offline fixed FFN3 coherent lease review object");
