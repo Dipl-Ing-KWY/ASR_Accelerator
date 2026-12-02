@@ -6,13 +6,47 @@
     "configs/model_preparation/matrix_job_v1_candidate.json": "853d33ce998b343586298d537b7f3f9f4bf88ca818823458f727b6f0768a1b67",
     "reports/P7-002/20261202-v06-01-contract/address_reference.py": "0a9a35adeaed6eb90a4ba201bba192b4dc1c47fdb094d95b294fa28c1222514f",
     "reports/P7-002/20261202-v06-01-contract/host.log": "ca1b2924930ac75100806b5993acb48938671bd1d3aa49a80cbc860c3e2c2b30",
-    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "5492a19d7830d5342d7288179b4172c2d06c78f4e92fa4621c21c2a93c57bd6b",
-    "scripts/build/probe_matrix_datamover.tcl": "b650d3707ce40f987dd59dcdd00962414ef9915b8902fa4efb3e09154c1400ad"
+    "docs/spec/implementation/M5_M6_M7_MATRIX_JOB_V1.md": "00033020fa9fd6cd4b5373671c4140a2120e1c28faa197b31380406b9552a283",
+    "scripts/build/probe_matrix_datamover.tcl": "b650d3707ce40f987dd59dcdd00962414ef9915b8902fa4efb3e09154c1400ad",
+    "scripts/verification/probe_matrix_drain.tcl": "77fb82564b7740691f3fc7ea18d001f337eae28ccac381ea81f73f81f03201d5"
   },
-  "generated_ip": null,
+  "generated_ip": {
+    "provenance": "Windows coordinator supplied hashes and property/template excerpts; generation only",
+    "vivado": "2025.2 build 6299465",
+    "base": "75e7c64",
+    "exit_code": 0,
+    "part": "xc7z020clg400-2",
+    "ip": "AXI DataMover 5.1 Rev.37 Up-to-date",
+    "sha256": {
+      "matrix_mover.xci": "6737f63d335455875062b01c5d5f47ebb4e955fb55204311dad88ae7120589ce",
+      "matrix_mover.veo": "55700c06fe20a6352b8c6aaac209fe17653091822a00139bcd3bf88275bb684d",
+      "generated-properties.txt": "7a4fa8da532848b428583066724bba3339f3d652ab194c28c2839e3c1494b037",
+      "ip-status.txt": "88d3d463bbc803de6c3efc39fa7493606dd62dd76d446b0545cdffe658efd845"
+    },
+    "both_directions": {
+      "mode": "Full",
+      "addr_bits": 32,
+      "mm_bits": 64,
+      "stream_bits": 64,
+      "dre": 0,
+      "burst_beats": 16,
+      "btt_bits": 23,
+      "stsfifo": true,
+      "sf": true,
+      "async_cmdsts": false,
+      "cmd_bits": 72,
+      "sts_bits": 8,
+      "sts_keep_bits": 1,
+      "data_keep_bits": 8
+    },
+    "s2mm_ibtt": false,
+    "halt": "not seen in filtered template",
+    "synthesis_run": false,
+    "simulation_run": false
+  },
   "deployment": null,
   "deferred_tests": [
-    "Vivado IP generation and shutdown simulation",
+    "actual IP bounded drain, fault handling and end-to-end quiescence",
     "synthesis and route",
     "target kernel module",
     "board and paired performance"

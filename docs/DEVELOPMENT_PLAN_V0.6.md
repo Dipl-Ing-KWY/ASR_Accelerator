@@ -195,6 +195,6 @@ git status --short
 |任务|状态|证据或前置条件|
 |---|---|---|
 |V06-00|DEV_DONE（离线）；BOARD/PERF BLOCKED|[真实双投影基线](../reports/P7-001/20261202-v06-00-baseline/summary.md)|
-|V06-01|BLOCKED（硬件合同冻结）|需 Vivado 2025.2 实际生成的独立 DataMover 配置、端口与生命周期证据|
+|V06-01|BLOCKED（硬件合同冻结）|Windows Vivado 已生成并记录实例配置；实际 IP 排空、故障隔离与生命周期仍待核验|
 |V06-02～05|BLOCKED|01 尚未冻结；沿用上表各直接依赖|
 |V06-06～08|DEV_DEFERRED|按各自依赖推进，07 需要收益证据，08 需要匹配板包与板测|
