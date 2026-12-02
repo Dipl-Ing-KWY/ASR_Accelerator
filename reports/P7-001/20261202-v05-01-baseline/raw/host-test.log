@@ -1,0 +1,55 @@
+D:\Github_Project\ASR_Accelerator\build\host\llvm-mingw-20260616\llvm-mingw-20260616-ucrt-x86_64\bin\clang++.exe -DASR_FIXED_ORT_DECODE -DFST_NO_DYNAMIC_LINKING -DNOMINMAX -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -Dkiss_fft_scalar=float -ID:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/kaldi_decoder-src -ID:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/json-src/include -ID:/Github_Project/ASR_Accelerator/build/v05-work/ps/app/runtime -ID:/Github_Project/ASR_Accelerator/build/v05-work/ps/app/audio -ID:/Github_Project/ASR_Accelerator/build/v05-work/ps/include -ID:/Github_Project/ASR_Accelerator/build/host/m4_stdin_stream_win03/src/sherpa-onnx-d795ccd164bd2360ffda6c3431b1316e2c898be2 -ID:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/kaldi_native_fbank-src -ID:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/kissfft-src -ID:/Github_Project/ASR_Accelerator/build/host/m4_stdin_stream_win03/kaldifst/kaldifst-1.8.0 -ID:/Github_Project/ASR_Accelerator/build/host/m4_stdin_stream_win03/openfst/openfst-1.8.5-2026-04-11/src/include -ID:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/eigen-src -ID:/Github_Project/ASR_Accelerator/build/host/m4_stdin_stream_win03/sbpe/simple-sentencepiece-0.7 -isystem D:/Github_Project/ASR_Accelerator/build/host/m4_stdin_stream_win03/sdk/onnxruntime-win-x64-MD-Release-1.24.4/include -D_USE_MATH_DEFINES -fsized-deallocation -O1 -DNDEBUG -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -std=c++17 -o D:\Github_Project\ASR_Accelerator\build\v05-01\host\sherpa_adapter.obj -c D:\Github_Project\ASR_Accelerator\build\v05-work/ps/app/runtime/sherpa_adapter.cc
+D:\Github_Project\ASR_Accelerator\build\host\llvm-mingw-20260616\llvm-mingw-20260616-ucrt-x86_64\bin\clang++.exe -DNOMINMAX -DSHERPA_ONNX_ENABLE_DIRECTML=0 -DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=0 -DSHERPA_ONNX_ENABLE_TTS=0 -ID:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/kaldi_decoder-src -ID:/Github_Project/ASR_Accelerator/build/host/p1_win/obj/_deps/json-src/include -ID:/Github_Project/ASR_Accelerator/build/v05-work/ps/pl_hal -ID:/Github_Project/ASR_Accelerator/build/host/m4_stdin_stream_win03/generated -ID:/Github_Project/ASR_Accelerator/build/v05-work/ps/app/runtime -ID:/Github_Project/ASR_Accelerator/build/v05-work/ps/app/audio -ID:/Github_Project/ASR_Accelerator/build/v05-work/ps/include -D_USE_MATH_DEFINES -fsized-deallocation -O1 -DNDEBUG -flto=thin -fvisibility=hidden -fvisibility-inlines-hidden -std=c++17 -o D:\Github_Project\ASR_Accelerator\build\v05-01\host\sherpa_file_main.obj -c D:\Github_Project\ASR_Accelerator\build\v05-work/ps/app/runtime/sherpa_file_main.cc
+D:\Github_Project\ASR_Accelerator\build\host\llvm-mingw-20260616\llvm-mingw-20260616-ucrt-x86_64\bin\clang++.exe -D_USE_MATH_DEFINES -fsized-deallocation -O1 -DNDEBUG -flto=thin -static D:\Github_Project\ASR_Accelerator\build\v05-01\host\sherpa_adapter.obj D:\Github_Project\ASR_Accelerator\build\v05-01\host\sherpa_file_main.obj CMakeFiles/asr-sherpa-file.dir/D_/Github_Project/ASR_Accelerator/ps/pl_hal/host_projection_backend.cc.obj CMakeFiles/asr-sherpa-file.dir/asr-sherpa-file.rc.obj -o D:\Github_Project\ASR_Accelerator\build\v05-01\host\asr-sherpa-file.exe -Wl,--out-implib,D:\Github_Project\ASR_Accelerator\build\v05-01\host\libasr-sherpa-file.dll.a -Wl,--major-image-version,0,--minor-image-version,0  lib/libasr-sherpa-fixed-decode.a  lib/libsherpa-onnx-core.a  lib/libkaldi-native-fbank-core.a  lib/libkissfft-float.a  lib/libkaldi-decoder-core.a  lib/libsherpa-onnx-kaldifst-core.a  lib/libssentencepiece_core.a  D:/Github_Project/ASR_Accelerator/build/host/m4_stdin_stream_win03/sdk/onnxruntime-win-x64-MD-Release-1.24.4/lib/onnxruntime.lib  lib/libsherpa-onnx-fstfar.a  lib/libsherpa-onnx-fst.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+{
+  "trace-0-threads-None": {
+    "exit": 0,
+    "config": [],
+    "stdout_sha256": "4668aaea42edb235b05a6bf0188ffd463be5fa2d7dff6bd71415ae0ac54047cc"
+  },
+  "trace-0-threads-1": {
+    "exit": 0,
+    "config": [
+      "ASR_ORT_CONFIG intra_op_threads=1 fixed_backend=0"
+    ],
+    "stdout_sha256": "4668aaea42edb235b05a6bf0188ffd463be5fa2d7dff6bd71415ae0ac54047cc"
+  },
+  "trace-0-threads-2": {
+    "exit": 0,
+    "config": [
+      "ASR_ORT_CONFIG intra_op_threads=2 fixed_backend=0"
+    ],
+    "stdout_sha256": "4668aaea42edb235b05a6bf0188ffd463be5fa2d7dff6bd71415ae0ac54047cc"
+  },
+  "trace-0-threads-3": {
+    "exit": 1,
+    "config": [],
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "trace-1-threads-None": {
+    "exit": 0,
+    "config": [
+      "ASR_ORT_CONFIG intra_op_threads=1 fixed_backend=0"
+    ],
+    "stdout_sha256": "4668aaea42edb235b05a6bf0188ffd463be5fa2d7dff6bd71415ae0ac54047cc"
+  },
+  "trace-1-threads-1": {
+    "exit": 0,
+    "config": [
+      "ASR_ORT_CONFIG intra_op_threads=1 fixed_backend=0"
+    ],
+    "stdout_sha256": "4668aaea42edb235b05a6bf0188ffd463be5fa2d7dff6bd71415ae0ac54047cc"
+  },
+  "trace-1-threads-2": {
+    "exit": 0,
+    "config": [
+      "ASR_ORT_CONFIG intra_op_threads=2 fixed_backend=0"
+    ],
+    "stdout_sha256": "4668aaea42edb235b05a6bf0188ffd463be5fa2d7dff6bd71415ae0ac54047cc"
+  },
+  "trace-1-threads-3": {
+    "exit": 1,
+    "config": [],
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

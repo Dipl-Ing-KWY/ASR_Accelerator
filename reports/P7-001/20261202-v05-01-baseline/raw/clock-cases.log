@@ -1,0 +1,33 @@
+FCLK0 ctrl=0x00101200 gate=0x0 pll=IO pll_ctrl=0x36000 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=18 div1=1
+FCLK0 actual_hz=99999999 nominal_hz=100000000
+DMA assigned_fclk0_hz=100000000 btt_bits=17
+rounded100 exit=0 expected=0
+FCLK0 ctrl=0x00600600 gate=0x0 pll=IO pll_ctrl=0x36000 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=6 div1=6
+FCLK0 actual_hz=49999999 nominal_hz=100000000
+FCLK0 rate mismatch
+fifty exit=1 expected=1
+FCLK0 ctrl=0x00101200 gate=0x0 pll=IO pll_ctrl=0x36000 lock_status=0x0 ps_hz=33333333 fbdiv=54 div0=18 div1=1
+FCLK0 clock source, divider or gate is invalid
+unlocked exit=1 expected=1
+FCLK0 ctrl=0x00101200 gate=0x0 pll=IO pll_ctrl=0x36010 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=18 div1=1
+FCLK0 clock source, divider or gate is invalid
+bypassed exit=1 expected=1
+FCLK0 ctrl=0x00101200 gate=0x0 pll=IO pll_ctrl=0x36001 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=18 div1=1
+FCLK0 clock source, divider or gate is invalid
+reset exit=1 expected=1
+FCLK0 ctrl=0x00101200 gate=0x1 pll=IO pll_ctrl=0x36000 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=18 div1=1
+FCLK0 clock source, divider or gate is invalid
+gated exit=1 expected=1
+FCLK0 clock source, divider or gate is invalid
+FCLK0 ctrl=0x00100000 gate=0x0 pll=IO pll_ctrl=0x36000 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=0 div1=1
+zero_divider exit=1 expected=1
+Navigator HP0 DMA provider is not bound
+unbound exit=1 expected=1
+FCLK0 ctrl=0x00101200 gate=0x0 pll=IO pll_ctrl=0x36000 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=18 div1=1
+FCLK0 actual_hz=99999999 nominal_hz=100000000
+missing_dt exit=1 expected=1
+blank_register exit=1 expected=1
+FCLK0 ctrl=0x00101200 gate=0x0 pll=IO pll_ctrl=0x36000 lock_status=0x3f ps_hz=33333333 fbdiv=54 div0=18 div1=1
+FCLK0 actual_hz=99999999 nominal_hz=100000000
+DMA assigned_fclk0_hz=100000000 btt_bits=17
+wrong_index exit=1 expected=1

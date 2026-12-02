@@ -1,0 +1,107 @@
+{
+  "task": "V05-01",
+  "status": "IN_PROGRESS",
+  "deployable": false,
+  "source_commit": "a8032cfbe080ceba8645d3e12966170f2e3483f0",
+  "plan_git_blob": "ccb5153b2663b3730bb3c77425b5a014303c7b5f",
+  "baseline_manifest": {
+    "t5_fixture": "0xf6051000",
+    "m6_abi": "0x80000002",
+    "m6_build": "0xf6050001",
+    "m6_config": "0xf6050301",
+    "profile_config_sha256": "77b253ead37c8d7f18253c2bad1d5f6310e2241f6e6a44564aa4d041f350cc9e",
+    "array": [
+      16,
+      16
+    ],
+    "tile_k": 64,
+    "int8": "U8 A and S8 B, INT32 result",
+    "nominal_fclk_hz": 100000000,
+    "actual_fclk_hz": null,
+    "dma_btt_bits": 17,
+    "axis_bytes": 8,
+    "spi": {
+      "mm2s": 29,
+      "s2mm": 30,
+      "m6": 31
+    },
+    "tx_rx_bytes_per_decode": [
+      1278336,
+      49152
+    ],
+    "fixture": "U0a independent INT64 48-work fixture",
+    "tx_fixture_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132",
+    "golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487",
+    "linux_fclk_100_dts_sha256": "030f18e5afae46964855d2ac76184d45a954359e00680ca6b9d800a8ba6be972",
+    "linux_fclk_100_dtbo_sha256": "1b0538b882b0af8e6fbe3785d3b167b53e3c56f4257b9a23cd0ef27db1323b74",
+    "board_deployment": null
+  },
+  "tested_file_sha256": {
+    "ps/app/runtime/sherpa_adapter.cc": "e3f137cc4cde532bf2e0b245746873715a5787cb3093963a2bf22a1892a33408",
+    "ps/driver/dts/navigator-m6-joint-test.dtso.in": "7f9849c6af1708092ad98a1d101fdbac0385baa36cd4a15bd9e5fb29bc497850",
+    "scripts/model_preparation/generate_navigator_m6_joint_config.py": "a832574dc7b2f060f459b5a3820697db6322ce05136403ad196499e49c356447",
+    "scripts/verification/profile_ort_cpu_wall.py": "b474c6754fc379ae91bded718d45a31bd0dbaa30f256d50d09c621bffe43801c",
+    "tests/dma/board/check_navigator_t5_fclk100.sh": "f89245f311ba4a5b99b5107b96290f69a882807072a3bf596e5bfe478fe6cee6",
+    "tests/dma/board/run_p6_002_full_projection.sh": "68820a48b306792903c0044f7081436706f69432e98b182c2cc84672387326a8"
+  },
+  "profile": {
+    "source": "P1-004 Navigator ARM32 original model, ORT 1.24.4, intra=2 inter=1",
+    "trace": "reports/P1-004/20261122-navigator-b1/profile/ort-intra2_2018-03-09_13-29-59.json",
+    "trace_sha256": "a0490fc241ebb6cfb1d7467fc4bb9e41bcfdef352e0baff370b14ff70a792144",
+    "ledger_json_sha256": "15edcf0e43f1a29745e1b4d4fc4c0e800c9150b925edd777e90d7ed917aef45f",
+    "current_end_to_end_critical_path": "TBD"
+  },
+  "verification": {
+    "HOST_FUNCTIONAL": "PASS: clock DT generation/decode, eleven mocked clock cases, Windows trace-thread replay",
+    "ARM32_BUILD": "PASS: changed adapter object only; complete runtime link NOT_RUN",
+    "RTL": "PASS: independent steady T5 joint replay, 48 works and 12,288 INT32",
+    "SYNTH": "NOT_RUN",
+    "ROUTE": "NOT_RUN",
+    "BOARD": "BLOCKED: no accessible Navigator or matched deployment",
+    "PERF": "BLOCKED: CPU_ONLY/CPU_CUSTOM/T5 HYBRID trace-off pairing requires board",
+    "QUALITY": "NOT_RUN"
+  },
+  "runtime_probe_artifact_sha256": {
+    "windows_exe": "698ef3c30085648919104165bc56d0bd0a4f4931428fa019c59d73914627eae3",
+    "windows_input_f32le": "01ff703d9fe09d439ec8959ffbdc5e70d254ba89c5f2a3815e31a7dca8d24ec9",
+    "arm_object": "a5c29d6d81c8249c23c5efc8ee6eaf93125d1241dcc14915c8b202bacc665937"
+  },
+  "raw_sha256": {
+    "arm-test.log": "49e1af2aa9e6034b5df40d513293bc1ae5c7efd1cbd6dbcfaa49023151b0fef4",
+    "clock-cases.log": "2f2f3afc398ca511f9489f89a452dd0b8965317ad0601e2ff15bcc2aa5263daf",
+    "clock-cases.sh": "a07c00be0c0c12cbf623a3324e582176e6f075d4c9cba1997a731a52973b2c5a",
+    "host-test.log": "ac6058f5e0fb3fe3d0500f3448049cb8edcb9072acad1613b44baf1e00c79894",
+    "ort-cpu-wall.json.gz": "5e422994519bd2d304a8faa798606407aa551f22c2e6c04562bed8a476307187",
+    "t5-xelab.log": "b3feb4f626447304d793aa1afb4925718ee7b658d5cee6a7ad9e7f628a92e4ad",
+    "t5-xsim-manifest.json": "bbaacafc9c0f2aa7acf152a39549fdea0941cc95438990622379600214ebe7d1",
+    "t5-xsim.log": "d2b2705d03125fba42dd92314ea288c36f4f053a80005c4950b6488abe48e7d2",
+    "t5-xvlog.log": "fcae25ec41fd4aad4b7d0d8bc8b8f754d8b219189fb24586b4c33c58f85b9097"
+  },
+  "issues": [
+    20,
+    10,
+    11
+  ],
+  "deferred_tests": [
+    {
+      "ids": [
+        "T-CTRL-02",
+        "T-DMA-01",
+        "T-INTEG-01"
+      ],
+      "scenario": "Clock and overlay cold boot, repeated load/reboot, long duration; #10 qualification",
+      "status": "NOT_RUN"
+    },
+    {
+      "ids": [
+        "T-E2E-01",
+        "T-E2E-02",
+        "T-PERF-01",
+        "BENCH-001..006"
+      ],
+      "scenario": "Formal multi-audio/thread/IRQ/recovery and end-to-end/real MIC qualification",
+      "status": "NOT_RUN"
+    }
+  ],
+  "raw_text_normalization": "UTF-8 LF; trailing whitespace trimmed. Original local run logs retained under build/."
+}

@@ -61,11 +61,12 @@ class SherpaBackend final : public InferenceBackend {
         config.model_config.tokens = tokens_path_;
         config.model_config.provider_config.provider = "cpu";
         config.model_config.num_threads = 1;
-        if (std::getenv("ASR_PROFILE_STREAM")) {
-          if (const char* threads = std::getenv("ASR_CPU_BENCH_THREADS")) {
-            if (!std::strcmp(threads, "2")) config.model_config.num_threads = 2;
-            else if (std::strcmp(threads, "1")) return false;
-          }
+        const char* threads = std::getenv("ASR_CPU_BENCH_THREADS");
+        if (threads) {
+          if (!std::strcmp(threads, "2")) config.model_config.num_threads = 2;
+          else if (std::strcmp(threads, "1")) return false;
+        }
+        if (threads || std::getenv("ASR_PROFILE_STREAM")) {
           std::fprintf(stderr, "ASR_ORT_CONFIG intra_op_threads=%d fixed_backend=%u\n",
                        config.model_config.num_threads, projection_backend_ ? 1U : 0U);
         }

@@ -1,0 +1,53 @@
+{
+  "task": "V05-02",
+  "status": "IN_PROGRESS",
+  "review": "ARCHITECTURE_AND_TECHNICAL_REVIEW_COMPLETE; PRODUCTION_FREEZE_PENDING_V05-01",
+  "deployable": false,
+  "source_commit": "a8032cfbe080ceba8645d3e12966170f2e3483f0",
+  "plan_git_blob": "ccb5153b2663b3730bb3c77425b5a014303c7b5f",
+  "public_contract_git_blob": "ac674b693bcf129907f35a3a7897f3054009ae14",
+  "historical_btt19_contract_git_blob": "a31deba3668f074f950d7c7dd93a89b034da7cb4",
+  "historical_evidence": {
+    "r3_generator": "9d73a45",
+    "r3_rtl": "bc0781f",
+    "r3_manifest_sha256": "2b8d2294891209ecc12953144e7e561cc15da4036235d9695c68ac7f92447cd2",
+    "r3_control_profile_sha256": "9ae6e2f944cfdfaa902ed1bebef0aee3b9aa212f5a9e5cf27fd32708e9ea279d",
+    "r3_group_profile_sha256": "e143bd5ff9a477f00268be577cb0a0778a0198e1b4076dd7618084f295e245bb",
+    "xilinx_provider_source_sha256": "62ee5ecbe3b0a13b23ba19e40bffe3dae3ac927c732bd0a325d01b3673ed8e0b",
+    "verification": "reports/P7-002/20261202-u3-btt19-verify/summary.md",
+    "ooc": "reports/P7-002/20261202-u3-btt19-ooc/summary.md"
+  },
+  "verification": {
+    "HOST_FUNCTIONAL": "NOT_RUN: production path absent; historical publication oracle limitation reproduced on host",
+    "RTL": "NOT_RUN",
+    "SYNTH": "NOT_RUN",
+    "ROUTE": "NOT_RUN",
+    "BOARD": "NOT_RUN",
+    "PERF": "NOT_RUN",
+    "QUALITY": "NOT_RUN"
+  },
+  "issues": [
+    22,
+    20,
+    3
+  ],
+  "deferred_tests": [
+    {
+      "ids": [
+        "T-DMA-01",
+        "T-DMA-02",
+        "T-DMA-04",
+        "T-CTRL-01",
+        "T-CTRL-02",
+        "T-DATA-01",
+        "T-DATA-02",
+        "T-COMPUTE-02",
+        "T-INTEG-01",
+        "T-RUNTIME-02",
+        "T-RUNTIME-03"
+      ],
+      "scenario": "Full IRQ/completion permutation and illegal field matrix, stall/backpressure, late events, all cancellation phases and same-fd recovery; after core V05-02 tests",
+      "status": "NOT_RUN"
+    }
+  ]
+}

@@ -18,6 +18,11 @@ case ${ASR_FULL_REPLAY_ARRAY_SIDE:-8} in
     16) works=24; btt=17 ;;
     *) exit 2 ;;
 esac
+case ${ASR_FULL_REPLAY_T5_FCLK100:-0} in
+    0) ;;
+    1) test "$btt" -eq 17 || exit 2 ;;
+    *) exit 2 ;;
+esac
 grep -qx operating /sys/class/fpga_manager/fpga0/state
 grep -qx applied /sys/kernel/config/device-tree/overlays/asr-projection-joint/status
 [ "$(basename "$(readlink /sys/bus/platform/devices/40400000.dma/driver)")" = xilinx-vdma ]
@@ -29,6 +34,9 @@ dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 mod="$dir/asr_projection_full_replay.ko"
 [ "$(modinfo -F name "$mod")" = asr_projection_full_replay ]
 mkdir -- "$out"
+if [ "${ASR_FULL_REPLAY_T5_FCLK100:-0}" = 1 ]; then
+    sh "$dir/check_navigator_t5_fclk100.sh" > "$out/fclk0-before.log" 2>&1
+fi
 read -r old_printk rest </proc/sys/kernel/printk
 collector=
 cleanup() {
@@ -87,6 +95,9 @@ if [ "$rc" = 0 ] &&
     grep -Fxq "ASR_P6_002_FULL_REPLAY $run_id PASS" "$out/full.log"; then
     rmmod asr_projection_full_replay
     [ ! -d /sys/module/asr_projection_full_replay ]
+    if [ "${ASR_FULL_REPLAY_T5_FCLK100:-0}" = 1 ]; then
+        sh "$dir/check_navigator_t5_fclk100.sh" > "$out/fclk0-after.log" 2>&1
+    fi
     echo "PASS: $projection safe unload"
 else
     echo "FAIL: $projection result=$value. Module state preserved." >&2

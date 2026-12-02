@@ -13,7 +13,7 @@
                 reg = <$DMA_BASE $WINDOW_BYTES>;
                 interrupt-parent = <&intc>;
                 clocks = <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>, <&clkc $FCLK_INDEX>;
-                clock-names = "m_axi_mm2s_aclk", "m_axi_s2mm_aclk", "s_axi_lite_aclk";
+                clock-names = "m_axi_mm2s_aclk", "m_axi_s2mm_aclk", "s_axi_lite_aclk";$FCLK_ASSIGNMENT
                 #dma-cells = <1>;
                 xlnx,addrwidth = <32>;
                 xlnx,sg-length-width = <$BTT_BITS>;

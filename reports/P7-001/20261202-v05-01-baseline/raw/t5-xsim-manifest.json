@@ -1,0 +1,55 @@
+{
+  "test": "T5 steady joint replay (Vivado XSim 2025.2)",
+  "compiled_checkout": "67d6fb43106c9834177ffddaca436fcc656913f2",
+  "matches_develop_source": "a8032cfbe080ceba8645d3e12966170f2e3483f0",
+  "sources_in_compile_order": {
+    "generated/p1006_reference_constants.sv": "995a50ccd9e7f138eb268b1e379738f4f3cb7d162ce4744fec52448945323c4f",
+    "generated/m6_control_params_pkg.sv": "cbc7826f0306b6f104f0868b70e97a069f6842aa0bc70fa86255ab21a1fd439b",
+    "generated/m6_t5_cache_rom.sv": "8f9ba1cc7ed118afa27d898ff0539a0ae7e55ca70bcea534b310fd805f02f4b9",
+    "pl/rtl/control/accelerator_control_top.sv": "292f6d361b7bad789aa7ae506e0a8261f57c2f65c196916d6b5d777da7b4cf73",
+    "pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl/rtl/control/control_counters.sv": "adb78400b7c8bfde3669d00a5bef77feb1cb5ace221609052adce84de9338dc8",
+    "pl/rtl/control/event_irq.sv": "ce2e33dc1337242dc83f5a5b0e57fa8b28364a5506b450ea26c61dac21f245a2",
+    "pl/rtl/control/register_file.sv": "0bdb6bce8abc742d2efa589673da4c1099e4ed1bf457964d65c83a15c95efd59",
+    "pl/rtl/control/work_sequencer.sv": "0b761fcb04f9ac4e53fe42f72ea21135de412df41fb74fdedf84cf184dd09c14",
+    "pl/rtl/control/work_validator.sv": "125d88c41563d965bc394efd184c455a807d86e3dca872b930c51020b7811862",
+    "pl/rtl/dataflow/axis_tx_packer.sv": "d9c4e51c110cf950529586e98816ac0269c2df7d2967a23a90b95e1a023b9b46",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/dataflow/m7_projection_feed.sv": "481f547d3a0989180f4f1781539b769d517294e19a7d450b9f15a8206d158a91",
+    "pl/rtl/dataflow/m7_projection_feed_overlap.sv": "e5f8478d54ce6f39b053f2542336e75f128cb62298794584a31be5b0df385293",
+    "pl/rtl/dataflow/m7_projection_work.sv": "fb0cf692d75800d4cb631f322cc27ed6e5996e8be24b3aaf13d242176dde4946",
+    "pl/rtl/dataflow/operand_reader.sv": "974a6ff9fa4d6bda37d6d4c8c4ff1c63debdfc9f77b64f1a0850176e39538539",
+    "pl/rtl/dataflow/result_store.sv": "3bf6f9242b5b44805d09de517da7b125601105f8824d72424247678315a1eee4",
+    "pl/rtl/dataflow/tile_ram.sv": "f4f7e872e52124438a3609623d7211f0f896c649b30dbe0738aba0fc078838f5",
+    "pl/rtl/compute/compute_engine_top.sv": "6666b64ff127d6a9670380f887bd21dfa1543da1c80e91bc8ae82c4be18883d5",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv": "185722b2cc6a93fdabdef44f10d609c39f7b952b2beb8a1967b53a2725fab1bb",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/integration/navigator_projection_core.sv": "12ff831b694182e6ef9359ed974c35201a94e11b46fdc488243afbfefb5ad118",
+    "pl/tb/integration/tb_t5_projection_m6.sv": "dbc320f9dd9c2a4c1724394974ff9cbd76afe1a165e9c7142e710abcdd555931"
+  },
+  "oracle_fixture": {
+    "oracle_ledger_sha256": "817dc2e6ed89bf4940c14723941d5ba639398893ca748e2a919337463c1b4232",
+    "input_sha256": "ccfe2b85f94f8248a55e5154ba9cef44398d4ecc7c253c47509f2848e10c5132",
+    "golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487"
+  },
+  "prepared_text_sha256": {
+    "packet.hex": "d0773224e565d0ffa401efff1907e6548aa909a572382dc3cbb48e92e2dc557e",
+    "golden.hex": "6169209c1c1769fce53110a71a64b48c7cebebc37a1e8100a871bc7e8d3dddf9",
+    "schedule.txt": "3f69d5e172cfc650f378b6b7ebbca164a13175bf478fbe6b6fa0553aeb0e6c34"
+  },
+  "commands": [
+    "xvlog -sv -f filelist.f",
+    "xelab tb_t5_projection_m6 -s v05_t5_m6_r3 -timescale 1ns/1ps --mt off",
+    "xsim v05_t5_m6_r3 --runall --testplusarg packet=packet.hex --testplusarg gold=golden.hex --testplusarg schedule=schedule.txt"
+  ],
+  "exits": {
+    "xvlog": 0,
+    "xelab": 0,
+    "xsim": 0
+  },
+  "works": 48,
+  "int32_values": 12288,
+  "tx_bytes": 1278336,
+  "rx_bytes": 49152,
+  "m6_cycles": 183504
+}

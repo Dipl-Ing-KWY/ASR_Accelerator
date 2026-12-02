@@ -20,7 +20,11 @@ def main():
     mode.add_argument("--projection-replay-16x16", action="store_true")
     mode.add_argument("--projection-pointwise-conv1", action="store_true")
     mode.add_argument("--projection-t5-panel", action="store_true")
+    parser.add_argument("--t5-fclk100", action="store_true",
+                        help="assign 100 MHz to FCLK0 when Linux binds the T5 DMA")
     args = parser.parse_args()
+    if args.t5_fclk100 and not args.projection_t5_panel:
+        parser.error("--t5-fclk100 requires --projection-t5-panel")
     source = PROFILE.read_bytes()
     profile = json.loads(source)
     if profile["deployable"] is not False:
@@ -65,6 +69,13 @@ def main():
                                   else "asr,navigator-m6-joint-v1"))
     overlay_filename = ('navigator-projection-replay.dtso' if replay
                         else 'navigator-m6-joint-test.dtso')
+    if args.t5_fclk100:
+        dts_values["FCLK_ASSIGNMENT"] = (
+            f"\n                assigned-clocks = <&clkc {dts_values['FCLK_INDEX']}>;"
+            "\n                assigned-clock-rates = <100000000>;"
+        )
+    else:
+        dts_values["FCLK_ASSIGNMENT"] = ""
     overlay = Template(OVERLAY.read_text(encoding="ascii")).substitute(dts_values)
     for filename, content in (
         ("m6_joint_board.tcl", "\n".join(tcl)),
