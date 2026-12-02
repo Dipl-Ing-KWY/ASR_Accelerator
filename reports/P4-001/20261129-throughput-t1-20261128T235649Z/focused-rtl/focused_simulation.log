@@ -1,0 +1,8 @@
+PASS oracle K=1 tag=71000001
+PASS oracle K=63 tag=7100003f
+PASS oracle K=64 tag=71000040
+PASS oracle K=65 split 64+1
+PASS cancel edge all-PE hold and immediate fresh tag
+PASS bad MAC due edge all-PE hold and fault flush
+PASS reset recovery after fault; oracle_results=96
+pl/tb/compute/tb_m8_throughput_t1.sv:201: $finish called at 4056000 (1ps)

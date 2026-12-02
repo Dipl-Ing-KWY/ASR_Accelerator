@@ -51,6 +51,8 @@ module m8_w4_broadcast_array #(
     parameter integer M_ROWS = 16,
     parameter integer N_COLS = 16,
     parameter integer ACC_WIDTH = 32,
+    parameter integer CTRL_BANK_ROWS = 4,
+    parameter integer CTRL_BANK_COLS = 8,
     parameter DSP_MAPPING = "no",
     parameter integer DSP_ROWS = -1,
     parameter bit PAIR_DSP = 1'b0,
@@ -64,7 +66,12 @@ module m8_w4_broadcast_array #(
     input wire logic [N_COLS-1:0] col_mask,
     output logic [M_ROWS*N_COLS*ACC_WIDTH-1:0] accumulators
 );
-    logic product_valid, accum_valid;
+    logic product_valid;
+    localparam integer BANK_ROWS = (CTRL_BANK_ROWS > 0) ? CTRL_BANK_ROWS : 4;
+    localparam integer BANK_COLS = (CTRL_BANK_COLS > 0) ? CTRL_BANK_COLS : 8;
+    localparam integer ROW_BANKS = (M_ROWS + BANK_ROWS - 1) / BANK_ROWS;
+    localparam integer COL_BANKS = (N_COLS + BANK_COLS - 1) / BANK_COLS;
+    wire [M_ROWS*N_COLS*13-1:0] contribution_bus;
     localparam bit PREPACK_WEIGHTS = PAIR_DSP && REGISTER_CONTRIBUTION;
     wire signed [17:0] pair_weights [0:((N_COLS+1)/2)-1];
     if (PREPACK_WEIGHTS) begin : register_pairs
@@ -82,13 +89,6 @@ module m8_w4_broadcast_array #(
     end
     always_ff @(posedge clk)
         product_valid <= in_valid && !rst_compute && !clear_acc && !flush;
-    if (REGISTER_CONTRIBUTION) begin : contribution_valid_stage
-        always_ff @(posedge clk)
-            accum_valid <= product_valid && !rst_compute && !clear_acc && !flush;
-    end else begin : direct_contribution_valid
-        assign accum_valid = product_valid;
-    end
-
     for (genvar m = 0; m < M_ROWS; ++m) begin : rows
         localparam bit MAP_ROW_TO_DSP = (DSP_ROWS < 0) ? (DSP_MAPPING == "yes") : (m < DSP_ROWS);
         localparam PE_USE_DSP = MAP_ROW_TO_DSP ? "yes" : "no";
@@ -114,13 +114,97 @@ module m8_w4_broadcast_array #(
                 always_ff @(posedge clk) product <= a * b;
                 assign contributions[n] = product;
             end
-            localparam ACC_USE_DSP = PAIR_ROW && (n % 2 != 0 || n+1 < N_COLS) ? "no" : PE_USE_DSP;
+            // Keep the registered contribution stage inside its accumulator
+            // bank so each bank owns its local valid and data alignment.
+            assign contribution_bus[(m*N_COLS+n)*13 +: 13] = contributions[n];
+        end
+    end
+
+    // Each physical control bank owns at most CTRL_BANK_ROWS x CTRL_BANK_COLS
+    // accumulator CEs. This keeps the final valid/mask/flush decode local to
+    // the registers it controls while preserving same-edge flush suppression.
+    for (genvar rb = 0; rb < ROW_BANKS; ++rb) begin : row_banks
+        for (genvar cb = 0; cb < COL_BANKS; ++cb) begin : col_banks
+            wire [BANK_ROWS-1:0] bank_row_mask;
+            wire [BANK_COLS-1:0] bank_col_mask;
+            wire [BANK_ROWS*BANK_COLS*13-1:0] bank_contributions;
+            wire [BANK_ROWS*BANK_COLS*ACC_WIDTH-1:0] bank_accumulators;
+            for (genvar lr = 0; lr < BANK_ROWS; ++lr) begin : local_rows
+                localparam integer GR = rb*BANK_ROWS + lr;
+                if (GR < M_ROWS) assign bank_row_mask[lr] = row_mask[GR];
+                else assign bank_row_mask[lr] = 1'b0;
+                for (genvar lc = 0; lc < BANK_COLS; ++lc) begin : local_cols
+                    localparam integer GC = cb*BANK_COLS + lc;
+                    localparam integer LI = lr*BANK_COLS + lc;
+                    if (GR < M_ROWS && GC < N_COLS) begin : in_range
+                        assign bank_contributions[LI*13 +: 13] = contribution_bus[(GR*N_COLS+GC)*13 +: 13];
+                        assign accumulators[(GR*N_COLS+GC)*ACC_WIDTH +: ACC_WIDTH] =
+                            bank_accumulators[LI*ACC_WIDTH +: ACC_WIDTH];
+                    end else begin : out_of_range
+                        assign bank_contributions[LI*13 +: 13] = '0;
+                    end
+                end
+            end
+            for (genvar lc = 0; lc < BANK_COLS; ++lc) begin : local_col_masks
+                localparam integer GC = cb*BANK_COLS + lc;
+                if (GC < N_COLS) assign bank_col_mask[lc] = col_mask[GC];
+                else assign bank_col_mask[lc] = 1'b0;
+            end
+            (* keep_hierarchy = "yes" *) m8_w4_accum_bank #(.M_ROWS(BANK_ROWS), .N_COLS(BANK_COLS), .ACC_WIDTH(ACC_WIDTH),
+                               .REGISTER_CONTRIBUTION(REGISTER_CONTRIBUTION),
+                               .ROW_BASE(rb*BANK_ROWS), .COL_BASE(cb*BANK_COLS),
+                               .DSP_MAPPING(DSP_MAPPING), .DSP_ROWS(DSP_ROWS), .PAIR_DSP(PAIR_DSP),
+                               .TOTAL_ROWS(M_ROWS), .TOTAL_COLS(N_COLS)) bank_inst (
+                .clk(clk), .rst_compute(rst_compute), .clear_acc(clear_acc), .flush(flush),
+                .product_valid(product_valid),
+                .row_mask(bank_row_mask), .col_mask(bank_col_mask),
+                .contributions(bank_contributions), .accumulators(bank_accumulators)
+            );
+        end
+    end
+endmodule
+
+module m8_w4_accum_bank #(
+    parameter integer M_ROWS = 4,
+    parameter integer N_COLS = 8,
+    parameter integer ACC_WIDTH = 32,
+    parameter bit REGISTER_CONTRIBUTION = 1'b0,
+    parameter integer ROW_BASE = 0,
+    parameter integer COL_BASE = 0,
+    parameter DSP_MAPPING = "no",
+    parameter integer DSP_ROWS = -1,
+    parameter bit PAIR_DSP = 1'b0,
+    parameter integer TOTAL_ROWS = M_ROWS,
+    parameter integer TOTAL_COLS = N_COLS
+) (
+    input wire logic clk, rst_compute, clear_acc, flush,
+    input wire logic product_valid,
+    input wire logic [M_ROWS-1:0] row_mask,
+    input wire logic [N_COLS-1:0] col_mask,
+    input wire logic [M_ROWS*N_COLS*13-1:0] contributions,
+    output wire logic [M_ROWS*N_COLS*ACC_WIDTH-1:0] accumulators
+);
+    (* keep = "true" *) logic accum_valid;
+    if (REGISTER_CONTRIBUTION) begin : contribution_valid_stage
+        always_ff @(posedge clk)
+            accum_valid <= product_valid && !rst_compute && !clear_acc && !flush;
+    end else begin : direct_contribution_valid
+        assign accum_valid = product_valid;
+    end
+    for (genvar m = 0; m < M_ROWS; ++m) begin : rows
+        for (genvar n = 0; n < N_COLS; ++n) begin : cols
             logic signed [12:0] contribution;
             if (REGISTER_CONTRIBUTION) begin : contribution_stage
-                always_ff @(posedge clk) contribution <= contributions[n];
+                always_ff @(posedge clk) contribution <= $signed(contributions[(m*N_COLS+n)*13 +: 13]);
             end else begin : direct_contribution
-                assign contribution = contributions[n];
+                assign contribution = $signed(contributions[(m*N_COLS+n)*13 +: 13]);
             end
+            localparam integer GLOBAL_ROW = ROW_BASE + m;
+            localparam integer GLOBAL_COL = COL_BASE + n;
+            localparam bit MAP_ROW_TO_DSP = (DSP_ROWS < 0) ? (DSP_MAPPING == "yes") : (GLOBAL_ROW < DSP_ROWS);
+            localparam bit PAIR_ROW = PAIR_DSP && MAP_ROW_TO_DSP;
+            localparam PE_USE_DSP = MAP_ROW_TO_DSP ? "yes" : "no";
+            localparam ACC_USE_DSP = PAIR_ROW && (GLOBAL_COL % 2 != 0 || GLOBAL_COL+1 < TOTAL_COLS) ? "no" : PE_USE_DSP;
             (* use_dsp = ACC_USE_DSP *) logic signed [ACC_WIDTH-1:0] acc;
             always_ff @(posedge clk) begin
                 if (rst_compute || clear_acc) acc <= '0;

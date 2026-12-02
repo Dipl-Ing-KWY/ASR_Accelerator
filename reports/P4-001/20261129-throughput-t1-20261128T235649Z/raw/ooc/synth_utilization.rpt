@@ -1,0 +1,47 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 01:13:23 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t1/reports/P4-001/20261129-throughput-t1-20261128T235649Z/raw/ooc/synth_utilization.rpt
+| Design       : compute_engine_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------+-----------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                 Instance                |               Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------------+-----------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| compute_engine_top                      |                             (top) |      26911 |      26911 |       0 |    0 | 25383 |      0 |      0 |        192 |
+|   (compute_engine_top)                  |                             (top) |        437 |        437 |       0 |    0 |   598 |      0 |      0 |          0 |
+|   narrow_weights.array_inst             |             m8_w4_broadcast_array |      26474 |      26474 |       0 |    0 | 24785 |      0 |      0 |        192 |
+|     (narrow_weights.array_inst)         |             m8_w4_broadcast_array |       8926 |       8926 |       0 |    0 |  1729 |      0 |      0 |          0 |
+|     row_banks[0].col_banks[0].bank_inst |                  m8_w4_accum_bank |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[0].col_banks[1].bank_inst |  m8_w4_accum_bank__parameterized0 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[0].col_banks[2].bank_inst |  m8_w4_accum_bank__parameterized1 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[0].col_banks[3].bank_inst |  m8_w4_accum_bank__parameterized2 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[1].col_banks[0].bank_inst |  m8_w4_accum_bank__parameterized3 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[1].col_banks[1].bank_inst |  m8_w4_accum_bank__parameterized4 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[1].col_banks[2].bank_inst |  m8_w4_accum_bank__parameterized5 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[1].col_banks[3].bank_inst |  m8_w4_accum_bank__parameterized6 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[2].col_banks[0].bank_inst |  m8_w4_accum_bank__parameterized7 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[2].col_banks[1].bank_inst |  m8_w4_accum_bank__parameterized8 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[2].col_banks[2].bank_inst |  m8_w4_accum_bank__parameterized9 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[2].col_banks[3].bank_inst | m8_w4_accum_bank__parameterized10 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[3].col_banks[0].bank_inst | m8_w4_accum_bank__parameterized11 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[3].col_banks[1].bank_inst | m8_w4_accum_bank__parameterized12 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[3].col_banks[2].bank_inst | m8_w4_accum_bank__parameterized13 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
+|     row_banks[3].col_banks[3].bank_inst | m8_w4_accum_bank__parameterized14 |       1058 |       1058 |       0 |    0 |  1441 |      0 |      0 |          0 |
++-----------------------------------------+-----------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

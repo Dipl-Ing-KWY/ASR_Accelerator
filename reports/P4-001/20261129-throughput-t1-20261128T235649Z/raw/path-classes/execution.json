@@ -1,0 +1,36 @@
+{
+  "source_commit": "2838ebaa742d2a1c91987a1045095b5e01eaa205",
+  "command": [
+    "D:\\Github_Project\\ASR_Accelerator\\build\\vivado25-host\\2025.2\\Vivado\\bin\\unwrapped\\win64.o\\vivado.exe",
+    "-mode",
+    "batch",
+    "-source",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\reports\\P4-005\\20261125-projection-core-ooc\\raw\\native-env.tcl",
+    "-journal",
+    "vivado.jou",
+    "-log",
+    "vivado.log",
+    "-tclargs",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\reports\\P4-001\\20261129-throughput-t1-20261128T235649Z\\raw\\path_classes.tcl",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\build\\throughput-t1-ooc\\m8_routed.dcp",
+    "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\reports\\P4-001\\20261129-throughput-t1-20261128T235649Z\\raw\\path-classes"
+  ],
+  "source_sha256": [
+    {
+      "Algorithm": "SHA256",
+      "Hash": "689586091E4BBB5FBDA13D21F5BCC895A10A70806FF6F78F6CA016767B0C905F",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\compute_engine_top.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "515941F22E0CD0F6ABE9089985420DBD05E91EFACFCACC30DC6E8BFDECD77F47",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\m8_w4_broadcast_array.sv"
+    },
+    {
+      "Algorithm": "SHA256",
+      "Hash": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+      "Path": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\pl\\rtl\\compute\\systolic_array.sv"
+    }
+  ],
+  "cwd": "D:\\Github_Project\\ASR_Accelerator-throughput-20261128T235649Z-t1\\build\\throughput-path-classes"
+}

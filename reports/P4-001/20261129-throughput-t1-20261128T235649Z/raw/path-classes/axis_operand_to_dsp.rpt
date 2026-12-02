@@ -1,0 +1,116 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 01:26:57 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 3 -from [get_ports -quiet {mac_a* mac_b*}] -to [get_cells -hier -quiet -filter {REF_NAME == DSP48E1}] -file D:/Github_Project/ASR_Accelerator-throughput-20261128T235649Z-t1/reports/P4-001/20261129-throughput-t1-20261128T235649Z/raw/path-classes/axis_operand_to_dsp.rpt
+| Design       : compute_engine_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 mac_b[248]
+                            (input port)
+  Destination:            narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg/A[15]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        8.150ns  (logic 0.128ns (1.571%)  route 8.022ns (98.429%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.748ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  mac_b[248] (IN)
+                         net (fo=20, unset)           0.787     0.787    narrow_weights.array_inst/rows[3].cols[30].pair_multiply.prepacked.mul/mac_b[0]
+    SLICE_X97Y142        LUT4 (Prop_lut4_I1_O)        0.128     0.915 r  narrow_weights.array_inst/rows[3].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg_i_4/O
+                         net (fo=12, routed)          7.235     8.150    narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg_0[6]
+    DSP48_X3Y22          DSP48E1                                      r  narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg/A[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25736, unset)        0.748     0.748    narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/clk_compute
+    DSP48_X3Y22          DSP48E1                                      r  narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+
+Slack:                    inf
+  Source:                 mac_b[227]
+                            (input port)
+  Destination:            narrow_weights.array_inst/rows[8].cols[28].pair_multiply.prepacked.mul/product_stage.lane_source_reg/A[13]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        7.425ns  (logic 0.105ns (1.414%)  route 7.320ns (98.586%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.748ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  mac_b[227] (IN)
+                         net (fo=141, unset)          0.787     0.787    narrow_weights.array_inst/rows[3].cols[28].pair_multiply.prepacked.mul/A[3]
+    SLICE_X13Y40         LUT2 (Prop_lut2_I1_O)        0.105     0.892 r  narrow_weights.array_inst/rows[3].cols[28].pair_multiply.prepacked.mul/product_stage.lane_source_reg_i_6__1/O
+                         net (fo=12, routed)          6.533     7.425    narrow_weights.array_inst/rows[8].cols[28].pair_multiply.prepacked.mul/A[4]
+    DSP48_X3Y40          DSP48E1                                      r  narrow_weights.array_inst/rows[8].cols[28].pair_multiply.prepacked.mul/product_stage.lane_source_reg/A[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25736, unset)        0.748     0.748    narrow_weights.array_inst/rows[8].cols[28].pair_multiply.prepacked.mul/clk_compute
+    DSP48_X3Y40          DSP48E1                                      r  narrow_weights.array_inst/rows[8].cols[28].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+
+Slack:                    inf
+  Source:                 mac_b[249]
+                            (input port)
+  Destination:            narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg/A[14]
+                            (rising edge-triggered cell DSP48E1 clocked by compute  {rise@0.000ns fall@3.125ns period=6.250ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        7.178ns  (logic 0.105ns (1.463%)  route 7.073ns (98.537%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.748ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  mac_b[249] (IN)
+                         net (fo=19, unset)           0.787     0.787    narrow_weights.array_inst/rows[3].cols[30].pair_multiply.prepacked.mul/mac_b[1]
+    SLICE_X97Y142        LUT3 (Prop_lut3_I2_O)        0.105     0.892 r  narrow_weights.array_inst/rows[3].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg_i_5/O
+                         net (fo=12, routed)          6.286     7.178    narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg_0[5]
+    DSP48_X3Y22          DSP48E1                                      r  narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg/A[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock compute rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk_compute (IN)
+                         net (fo=25736, unset)        0.748     0.748    narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/clk_compute
+    DSP48_X3Y22          DSP48E1                                      r  narrow_weights.array_inst/rows[7].cols[30].pair_multiply.prepacked.mul/product_stage.lane_source_reg/CLK
+
+
+
+
