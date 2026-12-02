@@ -19,3 +19,7 @@ UAPI 32 B，仅 32 位字段，按声明顺序；OUT=1、FFN3=2，Za 高位清�
 在途命令可能等不到 AXI 响应。取消仅阻止后续命令；禁止用超时、局部复位、单个成功状态或有限静默窗口解锁映射。不能证明双向退役时置 OFFLINE，保留 DMA backing、映射和 generation，禁止复用、提交与发布。恢复授权需另有覆盖 master、互连和 IRQ 的停机见证；当前没有受验恢复入口。
 
 后续用 M5/M6 定向 mock 或联合 RTL 故意扣留最后 B 或 R，触发取消并注入旧 generation 的迟到 IRQ。断言无 DONE/成功输出、无 unmap/free、无新 START；迟到或重复 IRQ 只能处理其所属 generation。再对正常完成检查两方向已发/退役与所有数据一致，IRQ ACK 与 handler 退出后仅一次回收。独立 IP 脚本不能观察上述上层事件。
+
+### W0 原始矩阵装载接缝（开发 v1）
+
+单 FCLK0 域。M7 在 req_valid/req_ready 边沿授权 M6 读取一段已由 M5 验证的 DMA range，携带 active_generation、A/B 类别、panel 和完整 extent；M7 锁定该上下文直到 committed 或 fault，每次只允许一个请求。先送 32 行 raw A，再送 Bpanel-v1 的 j=0..11。M6 按 4 KiB 页拆 CMD，每次一条，payload_valid/ready 接受 8 B 小端数据，数据按 extent 顺序无 header，命令 TLAST 在 M6 校验。最后数据及所有成功状态接受后的下一阶段给一次 committed。M7 此后方可供数，B 保持到两个 M tile 分别退休。vec_valid/ready 停顿时保持 A/B、q、panel、m、Za 与 generation。最后向量接受后等待独立 tile_retire；调用者不得在最后向量同拍提前退休。cancel 广播至两侧，停止新请求，已置 VALID 的 CMD 保持至接受；fault 或不确定退役进入隔离，局部复位不授权回收。loader done 只表示输入侧所有 tile 已退休，job IRQ 必须另等 C 写回和 M5 完成条件。

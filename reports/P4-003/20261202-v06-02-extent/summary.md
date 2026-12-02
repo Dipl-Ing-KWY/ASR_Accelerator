@@ -13,3 +13,5 @@ Windows 交接包含两个 RTL、同一 TB、AXI memory slave include、生成 b
 V06-03 的 M7 loader 仍需明确独立读流目的、panel/驻留标记与反压/取消；本次内部串行 copy 叶无向 M7 交付的端口。故未以此冻结 M7 seam，未启动 03。整 job IRQ、故障隔离与 BD/M5 联调和实板停写仍待实施或验证。
 
 8bb5521 Windows 实际 IP 联跑：编译与展开成功，100 us timeout，exit 1，passed=0。3000 ns 首条读命令已接收，ARVALID=1、ar_count=0、nr=X、bvalid=X。修复测试存储器全状态同步复位，显式共享 ARREADY 并将声明置于实例连接之前。HOST 用占位端口注入 X 后复位，再驱动首笔 AR：ar_count=1、RVALID=1。各改动的独立因果与实际 IP 完整结果需 Windows 复跑。
+
+修复后 Windows 实测：已核对三文件变更，Vivado/XSim 2025.2 Rev.37 exit 0、passed=1。EXTENT_288_DONE cmds=5/5 sts=5/5 bytes=288/288 cycles_since_start=276 idle=187；REAL_IP_EXTENT_RETIRED AR=7 AW=5 R=288 W=288。解压子目录曾跳过补丁的重复 timeout 属旧输入。只签收实际 IP + 仿真 AXI slave 的该 288 B 链路；不计入板端吞吐。

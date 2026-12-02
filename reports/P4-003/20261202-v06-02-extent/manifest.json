@@ -37,7 +37,31 @@
     },
     "repair": "synchronous slave reset, declare nets before binding, shared explicit ARREADY",
     "host_check": "stub: injected unknown nr/bvalid reset to zero, first AR accepted, RVALID asserted",
-    "fixed_xsim": "pending"
+    "fixed_xsim": {
+      "snapshot": "6e37e09",
+      "provenance": "Windows coordinator, three applied files verified",
+      "exit": 0,
+      "passed": 1,
+      "cmds": [
+        5,
+        5
+      ],
+      "sts": [
+        5,
+        5
+      ],
+      "bytes": [
+        288,
+        288
+      ],
+      "cycles": 276,
+      "idle": 187,
+      "ar": 7,
+      "aw": 5,
+      "r_bytes": 288,
+      "w_bytes": 288,
+      "excluded": "duplicate timeout used old files after git apply skipped paths"
+    }
   },
   "deferred_tests": [
     "M7 loader seam",
