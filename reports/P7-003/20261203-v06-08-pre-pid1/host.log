@@ -1,0 +1,22 @@
+archive_verified=True
+inner_hash_count=25
+resolved_config_sha256=6fe50c79f6ec5d64d30f89e0c7990d3e176bfdf62f9d9ba2bb3dac0053ff7fcb
+startup_functions=36
+linked_initcall_symbols=500
+config_initramfs_force_present=False
+ddrc_read_word=e5944020
+ddrc_write_word=e5834020
+runtime_status=blocked_unproven
+> python -B tests/dma/board/test_w0_pre_pid1_audit.py -v
+test_absent_selectors_are_unknown_not_false (__main__.PrePid1AuditTests.test_absent_selectors_are_unknown_not_false) ... ok
+test_ddrc_pm_path_and_cpuidle_are_checked_as_linked_code (__main__.PrePid1AuditTests.test_ddrc_pm_path_and_cpuidle_are_checked_as_linked_code) ... ok
+test_exact_pinned_evidence_and_resolved_config (__main__.PrePid1AuditTests.test_exact_pinned_evidence_and_resolved_config) ... ok
+test_exact_source_gap_keeps_arbitration_unproven (__main__.PrePid1AuditTests.test_exact_source_gap_keeps_arbitration_unproven) ... ok
+test_linked_elf_failure_paths_are_reported_without_runtime_claim (__main__.PrePid1AuditTests.test_linked_elf_failure_paths_are_reported_without_runtime_claim) ... ok
+test_linked_platform_facts_are_not_mistaken_for_runtime_population (__main__.PrePid1AuditTests.test_linked_platform_facts_are_not_mistaken_for_runtime_population) ... ok
+test_same_size_archive_mutation_fails_closed (__main__.PrePid1AuditTests.test_same_size_archive_mutation_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.145s
+
+OK
