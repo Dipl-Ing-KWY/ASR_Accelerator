@@ -1,0 +1,49 @@
+{
+  "task_id": "P7-003",
+  "gate": "V06-08 fixed FFN3 allocation-only lifetime",
+  "baseline": "7d7af3a3a0afab8496580926467b1048ba520a14",
+  "target_revision": "31626ef92ff11f9d3dee01926720572666fcc65a",
+  "evidence_sha256": {
+    "kernel-review.tar": "cc6d2e214ee1d4be85f76a7f8890270b43d54bbd9a62ec2ca827058851db286a",
+    "arm-of-review.tar": "41e9eda172f193eb2982545121974d59f2cebf67e2830e9294d3cf0f98a6bfb4",
+    "effective-maintenance.dtb": "95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1",
+    "archived_production_config": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486"
+  },
+  "private_config": "Previous resolved private configuration unavailable. Repository recipe describes intended replacement build only.",
+  "deployable": false,
+  "kernel_owner": "BLOCKED on replacement config and boot witness",
+  "verification": {
+    "host_policy": {
+      "source": "tests/dma/board/w0_fixed_smoke/owner_policy.h",
+      "fixture": "tests/dma/board/w0_fixed_smoke/owner_policy_test.c",
+      "compiler": "MinGW GCC 6.3.0",
+      "flags": "-std=c11 -O2 -Wall -Wextra -Werror",
+      "exit": 0,
+      "independent_cases": 68,
+      "log": "host-policy.log"
+    },
+    "dtb": {
+      "tool": "Vivado 2025.2 dtc.exe 1.7.0+",
+      "command": "dtc -q -I dtb -O dts effective-maintenance.dtb",
+      "exit": 0,
+      "log": "dt-audit.log"
+    },
+    "existing_ffn3_replay": {
+      "command": "bash scripts/verification/run_w0_fixed_smoke.sh",
+      "exit": 0,
+      "golden_words": 6144,
+      "compiler": "MinGW GCC 6.3.0 with the previously documented host UAPI type shim",
+      "log": "host-replay.log"
+    }
+  },
+  "roles": {
+    "dispatch": "collaboration.spawn_agent named roles",
+    "asr_implement": "gpt-6-luna high",
+    "asr_verify": "gpt-6-luna high"
+  },
+  "deferred_tests": [
+    "replacement private resolved configuration and effective boot witness",
+    "actual authorized DDR mapping, cache attributes and physically constrained allocator pool",
+    "ARM build and disabled IRQ plus DMA allocation lifetime verification"
+  ]
+}

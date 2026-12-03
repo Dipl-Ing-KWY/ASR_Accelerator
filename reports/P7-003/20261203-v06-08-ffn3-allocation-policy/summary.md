@@ -1,0 +1,26 @@
+# V06-08 fixed FFN3 allocation-only policy
+
+The supplied ARM/OF code supports specifying a busless, never-bound DMA device as a candidate. The Linux owner remains gated on a replacement kernel and runtime evidence. This slice implements and tests only the host admission and lifetime policy. It adds no kernel, boot or deployment entry point.
+
+## Address and lifetime evidence
+
+- The verified maintenance DTB has `memory@0` covering `[0,0x40000000)`, an initrd reservation `[0x2f12c000,0x2ffff514)`, and a disabled W0 node on SPI31, level high. It contains no `dma-ranges`, `dma-coherent` or IOMMU binding. The routed [build script](../../../scripts/build/build_navigator_w0.tcl#L123) assigns both movers the zero-based HP0 DDR/LOWOCM segment. Matching numerical bounds support testing identity translation, while authorized DDR must also exclude reserved and aliased memory. [DT checks](dt-audit.log)
+- Target `drivers/of/device.c:93–173` installs `dma_range_map` and the bus limit only after a successful range lookup. The forced legacy path can succeed without either. A future adapter must install one explicit CPU-physical to HP0 range with a terminating empty entry and independently validate the backing span. Its range and coherent/streaming masks and bus limit must agree with the confirmed aperture. The hardware DMA mask and the tighter accessible range describe separate limits.
+- Target `drivers/base/core.c:4324–4360` creates a root device without attaching a platform bus or populating an OF node. A candidate built-in owner could configure and hold this registered device for the boot lifetime without matching a driver or registering an exit path. Device release still frees the range map (`:2545–2564`). Any pre-seal unregister must follow a valid coherent free, IRQ release and DMA teardown, and must leave the range map to device release. The earlier probe/unbind findings still apply to platform-bound alternatives. [Previous source review](../20261203-v06-08-ffn3-lifetime-source/summary.md)
+- ARM `arch_setup_dma_ops()` can preserve an existing coherent flag (`arch/arm/mm/dma-mapping.c:1761–1784`). Require the effective noncoherent direct path with the expected cache attributes and without IOMMU, bounce or unrelated reserved-pool substitution. The mapping helpers use a zero-terminated map and return an error for an unmapped physical address. `of_dma_configure(..., true)`, an in-range DMA number and a matching DT hash each leave parts of this proof open.
+- ARM CMA allocation (`arch/arm/mm/dma-mapping.c:391–423, 572–595`) can produce a CPU allocation before converting its physical address to the DMA handle. The corresponding free reconstructs a page from the handle (`:605–623`). A non-null allocation paired with an untranslatable handle cannot use ordinary rollback in this design. The policy requires a verified pool constrained to translatable DDR before allocation. An unexpected non-null allocation with unusable addressing must be retained for investigation without reuse or automatic cleanup.
+
+## Target gate
+
+The recovered DTB establishes the supplied JTAG image's tree. It describes no dedicated W0 DMA pool. The prior private audit `.config` was lost at guest shutdown. The archived production config and the [static build recipe](../../../tests/dma/board/w0_static_audit/build.sh) describe the intended rebuild inputs. A future replacement must bind the resolved private config, kernel, effective boot DT, PS DDR/OCM map and complete allocator-pool containment to the same boot. If the pool requires a DT change, audit the replacement tree and bind its new hash before changing the host policy. The replacement must demonstrate the initially disabled, exclusive IRQ and document that teardown, reprobe and reconfiguration paths cannot release a sealed owner. The boot witness and allocation-only ARM build remain deferred. The VM stayed off.
+
+The future kernel adapter must stay allocation-only pending separate authorization. ASR START, memory mapping, PL MMIO and IRQ enable are outside this slice. The default remains legacy and deployment remains gated.
+
+## Host verification
+
+The host policy uses synthetic witness inputs and a caller-serialized one-shot lease. Preflight pins the verified pool bounds. The 167,936-byte arena occupies exactly 41 pages at the candidate 4 KiB page size, which a future ARM build must verify. A valid allocation can be released before seal while the owner device, DMA configuration and disabled IRQ remain pinned. Seal closes the rollback path. An invalid non-null result enters terminal OFFLINE and retains the arena and owner resources. These transitions exercise the proposed admission and retention rules without calling the kernel.
+
+- All 68 independent C cases passed. They exercise witness identity, mask and range validation, pool and reservation containment, single-result recording, rollback, seal and invalid-handle quarantine. [Host policy log](host-policy.log)
+- The existing FFN3 replay matched all 6,144 golden output words. Its test-only MinGW shim supplies fixed-width Linux UAPI types and an unused empty ioctl header. [Replay log](host-replay.log)
+
+The named implementation and verification roles ran separately at GPT-6 Luna High through the local session's role dispatcher. The source review used only the supplied evidence and repository inputs.

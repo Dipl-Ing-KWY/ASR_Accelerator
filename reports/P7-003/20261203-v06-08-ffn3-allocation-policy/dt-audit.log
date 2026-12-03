@@ -1,0 +1,6 @@
+dtc -q -I dtb -O dts effective-maintenance.dtb
+effective-maintenance.dtb SHA-256 95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1
+disabled_w0_spi31=True
+memory_0_to_1GiB=True
+initrd_memreserve=True
+no_explicit_dma_mapping=True

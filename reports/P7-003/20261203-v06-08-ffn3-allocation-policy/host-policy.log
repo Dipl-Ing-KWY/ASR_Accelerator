@@ -1,0 +1,72 @@
+gcc -std=c11 -O2 -Wall -Wextra -Werror tests/dma/board/w0_fixed_smoke/owner_policy_test.c -o build/host/w0-target-arm-of-review/owner-policy-test.exe
+compile_exit=0
+PASS valid pinned witness
+PASS valid fixed arena
+PASS zero DMA address is valid
+PASS missing witness
+PASS wrong kernel revision
+PASS private config not reviewed
+PASS boot config not witnessed
+PASS production config cannot stand in for private config
+PASS boot and private config mismatch
+PASS unrecognized effective DT
+PASS device registration missing
+PASS device can bind
+PASS device teardown not excluded
+PASS DMA configuration not bound to HP0
+PASS DMA ops lifetime not pinned
+PASS pool not reserved before allocation
+PASS pool not exclusive to W0
+PASS pool remains available to general allocators
+PASS allocator fallback can escape pool
+PASS exclusive IRQ action not reserved
+PASS IRQ action is not initially disabled
+PASS IRQ cookie lifetime not pinned
+PASS malformed private config hash
+PASS zero config digest rejected
+PASS DMA mask truncates configured mapping
+PASS coherent mask truncates configured mapping
+PASS bus limit truncates configured mapping
+PASS bus limit must match HP0 aperture
+PASS wrong HP0 aperture extent
+PASS offset HP0 translation rejected
+PASS pool intersects pinned memreserve
+PASS known boot reservation missing
+PASS reserved range array overflow
+PASS pool crosses HP0 boundary
+PASS null allocation rejected
+PASS wrong requested arena size
+PASS unexpected allocation extent
+PASS unaligned DMA handle
+PASS unaligned CPU physical address
+PASS DMA_MAPPING_ERROR and overflow handle rejected
+PASS arena crossing the reserved pool end
+PASS arena in reserved physical memory
+PASS DMA handle does not translate to allocation
+PASS first owner begins allocation lease
+PASS second owner is rejected
+PASS valid allocation recorded exactly once
+PASS duplicate allocation result rejected
+PASS preseal cleanup refused after START
+PASS preseal cleanup refused after IRQ arm
+PASS valid pre-start allocation can be rolled back
+PASS rollback releases arena but keeps permanent owner refs
+PASS NULL allocation result recorded
+PASS second allocation after NULL rejected
+PASS NULL allocation permits safe preseal rollback
+PASS lease snapshots validated pool witness
+PASS caller witness mutation does not replace lease pool
+PASS sealed lease rejects rollback before OFFLINE
+PASS lease begins before seal
+PASS allocation required before seal
+PASS valid allocation can be sealed
+PASS sealed lease enters OFFLINE
+PASS OFFLINE retains all owner resources
+PASS OFFLINE cannot be released by preseal rollback
+PASS OFFLINE remains terminal
+PASS invalid nonnull CMA result quarantined
+PASS CMA invalid handle retains arena and permanent refs
+PASS invalid CMA result cannot be replaced
+PASS invalid CMA result has no rollback escape
+PASS all 68 independent owner policy cases
+test_exit=0
