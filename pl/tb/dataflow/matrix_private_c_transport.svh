@@ -58,7 +58,8 @@ end
 
 // Mutually exclusive bins indexed by accepted {read beat, MAC vector, write beat}.
 // Window includes each edge after START through the first observed job DONE.
-integer activity[8], sampled, read_stall, mac_stall, write_stall, status_wait;
+integer activity[8], activity_total, sampled, read_stall, mac_stall, write_stall, status_wait;
+integer profile_start;
 bit measuring;
 wire [2:0] accepted = {rd_valid && rd_ready, vec_valid && vec_ready, wv && data_accept};
 always @(posedge clk) begin
@@ -77,14 +78,17 @@ always @(posedge clk) begin
         if(c_offline || cancel) measuring<=0;
         else if(job_done) begin
             measuring<=0;
+            activity_total=0;
+            for(integer i=0;i<8;i++) activity_total+=activity[i];
             if(activity[4]+activity[5]+activity[6]+activity[7]!=loaded/8 ||
                activity[2]+activity[3]+activity[6]+activity[7]!=vectors ||
                activity[1]+activity[3]+activity[5]+activity[7]!=write_bytes/8 ||
-               activity.sum()!=sampled || sampled!=cycles-profile_start ||
+               activity_total!=sampled || sampled!=cycles-profile_start ||
                write_stall==0 || status_wait<31 || mac_stall!=stalls) $fatal(1,"event ledger");
-            $display("W0_EVENTS node=%0d sampled=%0d bins_000_to_111=%p stalls_R_M_W=%0d,%0d,%0d status_wait=%0d",generation,sampled,activity,read_stall,mac_stall,write_stall,status_wait);
+            $display("W0_EVENTS node=%0d sampled=%0d bins_000_to_111=%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d stalls_R_M_W=%0d,%0d,%0d status_wait=%0d",
+                ffn3 ? 2 : 1,sampled,activity[0],activity[1],activity[2],activity[3],
+                activity[4],activity[5],activity[6],activity[7],read_stall,mac_stall,write_stall,status_wait);
         end
     end
 end
-integer profile_start;
 always @(posedge clk) if(start) profile_start<=cycles;

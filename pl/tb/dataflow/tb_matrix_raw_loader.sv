@@ -75,6 +75,7 @@ module tb_matrix_raw_loader;
         if(m8_fault) $fatal(1,"M8 fault");
         if(result_valid && c_ready) begin
             if(result_tag!==tag || rr!==(results%256)/16 || cc!==results%16 ||
+                (^value === 1'bx) ||
                 value!==gold[(16*m_tile+rr)*192+16*panel+cc]) $fatal(1,"M8 golden");
             results<=results+1;
         end
@@ -106,6 +107,11 @@ module tb_matrix_raw_loader;
         if(cmd_valid && cmd_ready) begin
             if(cmd[22:0]==0 || cmd[22:0]+cmd[43:32]>4096 || cmd[71:64]!=5 ||
                cmd[31:23]!=9'h081) $fatal(1,"CMD");
+`ifdef MATRIX_FFN3_HOST_REPLAY
+            if(!((cmd[63:32]>=a_base && cmd[63:32]-a_base+cmd[22:0]<=20480) ||
+                 (cmd[63:32]>=b_base && cmd[63:32]-b_base+cmd[22:0]<=122880)))
+                $fatal(1,"read outside FFN3 descriptor spans");
+`endif
             cmds<=cmds+1;
 `ifndef MATRIX_ACTUAL_IP
             addr<=cmd[63:32];left<=cmd[22:0];
@@ -129,23 +135,44 @@ module tb_matrix_raw_loader;
         if(vec_valid && !vec_ready) stalls<=stalls+1;
         if(offline && !cancel && generation<=2) $fatal(1,"offline");
     end
+`ifdef MATRIX_ACTUAL_IP
+    `define MATRIX_FIXTURE(file) {fixture_root,file}
+`else
+    `define MATRIX_FIXTURE(file) file
+`endif
     task run_job(input integer id,k);
         integer t0;
         reg [127:0] saved_a,saved_b;
-        string path;
         @(negedge clk);
-        path=$sformatf("p%0d.a.hex",id); $readmemh({fixture_root,path},memory_a,0,32*k/8-1);
-        path=$sformatf("p%0d.b.hex",id); $readmemh({fixture_root,path},memory_b,0,192*k/8-1);
-`ifdef MATRIX_PS_BOUNDARY
+        if (id==2) begin
+            $readmemh(`MATRIX_FIXTURE("p2.a.hex"),memory_a,0,32*k/8-1);
+            $readmemh(`MATRIX_FIXTURE("p2.b.hex"),memory_b,0,192*k/8-1);
+            $readmemh(`MATRIX_FIXTURE("p2.c.hex"),gold);
+        end else begin
+            $readmemh(`MATRIX_FIXTURE("p1.a.hex"),memory_a,0,32*k/8-1);
+            $readmemh(`MATRIX_FIXTURE("p1.b.hex"),memory_b,0,192*k/8-1);
+            $readmemh(`MATRIX_FIXTURE("p1.c.hex"),gold);
+        end
+`ifdef MATRIX_FFN3_HOST_REPLAY
+        generation={host_descriptor[2],host_descriptor[1]};
+        ffn3=host_descriptor[0]==2;
+        a_base=host_descriptor[3];b_base=host_descriptor[4];C_BASE=host_descriptor[5];
+        za=host_descriptor[6][7:0];
+        if(!ffn3 || host_descriptor[6]>255 || generation!=1) $fatal(1,"HOST FFN3 descriptor");
+`elsif MATRIX_PS_BOUNDARY
         drive_admitted(id,id,id==1 ? 114 : 1);
 `else
         generation=id;ffn3=id==2;za=id==1 ? 114 : 1;
 `endif
-        path=$sformatf("p%0d.c.hex",id); $readmemh({fixture_root,path},gold);
         results=0;requests=0;loaded=0;cmds=0;vectors=0;stalls=0;t0=cycles;
         start=1;allow_mac=1;@(negedge clk);start=0;
 `ifdef MATRIX_MMIO
-        program_job(id);mm_write(16,1);mm_write(16,1,2);mm_write(32,99,2);
+`ifdef MATRIX_FFN3_HOST_REPLAY
+        for(integer i=0;i<7;i++) mm_write(28+4*i,host_descriptor[i]);
+`else
+        program_job(id);
+`endif
+        mm_write(16,1);mm_write(16,1,2);mm_write(32,99,2);
         mm_expect(20,1);mm_expect(32,generation);
 `endif
         for(integer j=0;j<12;j++) for(integer m=0;m<2;m++) begin
@@ -181,11 +208,17 @@ module tb_matrix_raw_loader;
 `ifdef MATRIX_MMIO
         wait(irq);mm_expect(20,2);mm_expect(24,0);mm_expect(64,224*k);mm_expect(68,24576);
         mm_expect(72,0);mm_expect(76,0);mm_expect(80,24*k);mm_expect(60,writes);
-        mm_write(16,4);mm_expect(20,0);mm_write(16,4,2);
+`ifdef MATRIX_FFN3_HOST_REPLAY
+        export_ffn3_terminal();
+`else
+        mm_write(16,4);
+`endif
+        mm_expect(20,0);mm_write(16,4,2);
         if(irq) $fatal(1,"duplicate IRQ");
 `endif
         ack=1;@(negedge clk);ack=0;
     endtask
+`undef MATRIX_FIXTURE
     initial begin
         fd=$fopen("vectors.txt","w"); if(!fd) $fatal(1,"trace open");
         repeat(24) @(negedge clk);rstn=1;
@@ -194,6 +227,18 @@ module tb_matrix_raw_loader;
         mm_expect(0,32'h4d4a5631);mm_expect(4,32'hf6060001);
         mm_expect(8,32'hf6064001);mm_expect(12,1);mm_write(0,0,2);
 `endif
+`ifdef MATRIX_FFN3_HOST_REPLAY
+        mm_expect(20,0);mm_expect(24,0);mm_expect(72,0);mm_expect(76,0);
+        if(irq!==0) $fatal(1,"IRQ high before submission");
+        $readmemh("descriptor.hex",host_descriptor);
+        run_job(2,640);
+        mm_write(16,1,2);mm_expect(20,3);mm_expect(24,1);
+        if(irq!==1 || job_done || cmd_valid || cv || write_bytes!=24576 || writes!=390)
+            $fatal(1,"stale generation started a transaction");
+        mm_write(16,4);mm_expect(20,3);
+        if(irq!==0) $fatal(1,"stale generation ACK did not deassert IRQ");
+        $display("FFN3 RTL stale generation rejected before any new transfer");
+`else
         run_job(1,2432);run_job(2,640);
 `ifdef MATRIX_ACTUAL_IP
         if (physical_bytes!=688128 || bursts==0 || outstanding!=0) $fatal(1,"physical read accounting");
@@ -256,6 +301,7 @@ module tb_matrix_raw_loader;
         if(!c_offline || job_done || cv || wv) $fatal(1,"cancelled C published");
 `endif
         $display("cancel: stalled CMD preserved, no new payload or request");
+`endif
 `endif
 `endif
         passed=1;$fclose(fd);$finish;
