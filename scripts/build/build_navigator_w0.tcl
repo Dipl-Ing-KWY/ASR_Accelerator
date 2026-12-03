@@ -1,6 +1,6 @@
-# Offline experimental build. No bitstream, XSA export, hardware manager or boot packaging.
-if {$argc!=3 || [lindex $argv 0] ne "W0_ROUTE_ONLY"} {
-    error "usage: W0_ROUTE_ONLY <new-output-directory> <verified-matrix_mover.xci>"
+# Offline experimental route or PS handoff; neither mode packages boot media.
+if {$argc!=3 || [lindex $argv 0] ni {W0_ROUTE_ONLY W0_PS_HANDOFF}} {
+    error "usage: W0_ROUTE_ONLY|W0_PS_HANDOFF <new-output-directory> <verified-matrix_mover.xci>"
 }
 if {![string match "2025.2*" [version -short]]} {error "Vivado 2025.2 required"}
 set root [file normalize [file join [file dirname [info script]] ../..]]
@@ -179,6 +179,11 @@ generate_target all [get_ips es8388_smoke_clock]
 set_property top navigator_audio_mic_top [current_fileset]
 set_property verilog_define {NAVIGATOR_PLAYBACK NAVIGATOR_W0_EXPERIMENT} [current_fileset]
 update_compile_order -fileset sources_1
+if {[lindex $argv 0] eq "W0_PS_HANDOFF"} {
+    audit_owners
+    write_hw_platform -fixed -file [file join $out w0_100mhz.xsa]
+    return
+}
 synth_design -top navigator_audio_mic_top -part xc7z020clg400-2
 read_xdc -unmanaged [file join $root pl constraints navigator_audio_tx_cdc.xdc]
 opt_design

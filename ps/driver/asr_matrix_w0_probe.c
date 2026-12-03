@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /* Isolated review build. No START, cdev, userspace mapping or DMA allocation. */
+#include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/irq.h>
@@ -39,6 +41,27 @@ static bool asr_w0_spi_conflicts(struct device_node *self, struct device_node *g
 	return false;
 }
 
+/* FSBL owns rate programming. Observe the established CCF state before MMIO. */
+static int asr_w0_check_clock(void)
+{
+	struct of_phandle_args spec = { .args_count = 1, .args = { 15 } };
+	struct clk *clk;
+	unsigned long hz;
+	bool running;
+
+	spec.np = of_find_compatible_node(NULL, NULL, "xlnx,ps7-clkc");
+	if (!spec.np)
+		return -ENODEV;
+	clk = of_clk_get_from_provider(&spec);
+	of_node_put(spec.np);
+	if (IS_ERR_OR_NULL(clk))
+		return clk ? PTR_ERR(clk) : -ENODEV;
+	hz = clk_get_rate(clk);
+	running = __clk_is_enabled(clk);
+	clk_put(clk);
+	return running && (hz == 99999999 || hz == 100000000) ? 0 : -ERANGE;
+}
+
 static int asr_w0_probe(struct platform_device *pdev)
 {
 	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
@@ -67,6 +90,9 @@ static int asr_w0_probe(struct platform_device *pdev)
 		return irq;
 	if (irq_get_trigger_type(irq) != IRQ_TYPE_LEVEL_HIGH)
 		return -EINVAL;
+	err = asr_w0_check_clock();
+	if (err)
+		return err;
 	regs = devm_ioremap_resource(&pdev->dev, res);
 	if (IS_ERR(regs))
 		return PTR_ERR(regs);

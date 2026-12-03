@@ -6,6 +6,7 @@ case "${1:-}" in
     [ "$#" -eq 1 ]
     [ "$(uname -r)" = 6.12.40-xilinx-g31626ef92ff1 ]
     [ "$(uname -m)" = armv7l ]
+    sh "$(dirname "$0")/check_navigator_t5_fclk100.sh" --w0-clock-only >&2
     grep -qx operating /sys/class/fpga_manager/fpga0/state
     echo 'd57a6e4324b7855b431cfc431ff3dd4c15be83819893bcd167eda7145c6b7c8e  /sys/firmware/fdt' | sha256sum -c - >&2
     overlays=/sys/kernel/config/device-tree/overlays

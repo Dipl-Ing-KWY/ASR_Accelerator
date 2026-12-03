@@ -2,14 +2,19 @@
 # Read-only Navigator clock gate after applying the overlay and binding the DMA provider.
 set -eu
 
+# --w0-clock-only has no DMA/PL dependency. Returns only the PS clock check.
+clock_only=0
 expected_btt=17
 if [ "$#" -ne 0 ]; then
-    test "$#" -eq 1 && [ "$1" = --btt19 ] || exit 2
-    expected_btt=19
+    test "$#" -eq 1 || exit 2
+    case "$1" in
+        --w0-clock-only) clock_only=1 ;;
+        --btt19) expected_btt=19 ;;
+        *) exit 2 ;;
+    esac
 fi
 dma=/sys/bus/platform/devices/40400000.dma
-driver=$(readlink "$dma/driver") || driver=
-if [ "${driver##*/}" != xilinx-vdma ]; then
+if [ "$clock_only" -eq 0 ] && [ "$(basename "$(readlink "$dma/driver")")" != xilinx-vdma ]; then
     echo "Navigator HP0 DMA provider is not bound" >&2
     exit 1
 fi
@@ -58,6 +63,11 @@ case "$hz" in
     *) echo "FCLK0 rate mismatch" >&2; exit 1 ;;
 esac
 
+if [ "$clock_only" -eq 1 ]; then
+    [ "$ps_hz" -eq 33333333 ] && [ "$fbdiv" -eq 54 ] &&
+        [ $((ctrl & 0x03f03f30)) -eq $((0x00300600)) ] || exit 1
+    exit 0
+fi
 assigned_hz=$(read_dt_cell "$dma/of_node/assigned-clock-rates") || exit 1
 btt_bits=$(read_dt_cell "$dma/of_node/xlnx,sg-length-width") || exit 1
 assigned_clock=$(od -An -tu1 -N9 "$dma/of_node/assigned-clocks") || exit 1
