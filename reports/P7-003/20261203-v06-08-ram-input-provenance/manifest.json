@@ -1,0 +1,263 @@
+{
+  "boot_qualified": false,
+  "final_selection": {
+    "effective_linux_fdt": null,
+    "external_staging_manifest": null,
+    "fsbl_and_ps_initialization": null,
+    "initrd": null,
+    "input_linux_dtb": null,
+    "kernel": null,
+    "maintenance_pid1": null,
+    "manual_command_sequence": null,
+    "replacement_fit": null,
+    "routed_handoff": null,
+    "selected_fit_configuration": null,
+    "uboot": null,
+    "volatile_environment": null
+  },
+  "prospective_addresses": {
+    "fdt_copies_and_final": null,
+    "final_uboot_lmb_reservations": null,
+    "fit_staging": null,
+    "fsbl_and_handoff": null,
+    "initrd_staging_and_relocation": null,
+    "kernel_output_and_bss": null,
+    "linux_early_reservations": null,
+    "loados_writes_before_payload_fdt_reservations": null,
+    "pre_lmb_writes": null,
+    "uboot_entry": null,
+    "uboot_relocation_heap_stack_tables": null,
+    "uboot_staging": null,
+    "wrapper_linked_to_physical": null,
+    "wrapper_self_copy": null,
+    "wrapper_stack_and_heap": null,
+    "wrapper_translation_table": null,
+    "zimage_load": null
+  },
+  "status": "BLOCKED",
+  "verified_inputs": {
+    "architectural_hp0_ddr_decode": {
+      "authority": "AMD UG585 v1.15 Table 1, system-level Address Map",
+      "ddr_half_open": [
+        1048576,
+        1073741824
+      ],
+      "excluded_ocm_aliases_half_open": [
+        [
+          0,
+          1048576
+        ],
+        [
+          4294705152,
+          4294967296
+        ]
+      ],
+      "replacement_runtime_witnessed": false,
+      "scope": "design address type, independent of low remap"
+    },
+    "handoff": {
+      "boot_qualified": false,
+      "reuse_proposals": {
+        "fsbl": {
+          "bytes": 367248,
+          "entry": 0,
+          "load_extents_half_open": [
+            {
+              "end": 66988,
+              "file_bytes": 66988,
+              "memory_bytes": 66988,
+              "start": 0
+            },
+            {
+              "end": 115936,
+              "file_bytes": 16400,
+              "memory_bytes": 34016,
+              "start": 81920
+            },
+            {
+              "end": 4294956032,
+              "file_bytes": 0,
+              "memory_bytes": 54272,
+              "start": 4294901760
+            }
+          ],
+          "sha256": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f"
+        },
+        "ps_initialization_source": {
+          "elf_link_review": {
+            "debug_source_name_present_in_fsbl": true,
+            "exact_source_to_elf_link_proven": false,
+            "linker_map_present": false,
+            "matching_symbol_sizes": {
+              "ps7_clock_init_data_1_0": 140,
+              "ps7_config": 324,
+              "ps7_ddr_init_data_1_0": 1292,
+              "ps7_debug_1_0": 40,
+              "ps7_init": 232,
+              "ps7_mio_init_data_1_0": 428,
+              "ps7_post_config": 64
+            },
+            "object_present": true,
+            "object_sha256": "e8c0f92e2ac55bf009921f1b6ec031939a7bbb48d4ec9862b87f69164f4d67f0"
+          },
+          "matches_embedded_routed_xsa": true,
+          "sha256": "de789ae3b9cdbb49b4f01c5ae413517699a8925f4a757837a6e6d8919d414c48"
+        },
+        "routed_xsa": {
+          "bytes": 310793,
+          "embedded_ps7_init_c_sha256": "de789ae3b9cdbb49b4f01c5ae413517699a8925f4a757837a6e6d8919d414c48",
+          "hwh_sha256": "8ca49ab7e31fd8568a188c9b5a3820530d21594fe2f3cab79a60868b2100a997",
+          "ps_parameters": {
+            "PCW_DDR_RAM_BASEADDR": "0x00100000",
+            "PCW_DDR_RAM_HIGHADDR": "0x3FFFFFFF",
+            "PCW_USE_HIGH_OCM": "0"
+          },
+          "runtime_mapping_witnessed": false,
+          "sha256": "dffd3a9d382a19a38050f6553e7fb47186f64d4fde031571d8d53556d15504a1",
+          "w0_mover_routes": [
+            {
+              "ADDRESSBLOCK": "HP0_DDR_LOWOCM",
+              "BASEVALUE": "0x00000000",
+              "HIGHVALUE": "0x3FFFFFFF",
+              "MASTERBUSINTERFACE": "M_AXI_MM2S",
+              "SLAVEBUSINTERFACE": "S_AXI_HP0"
+            },
+            {
+              "ADDRESSBLOCK": "HP0_DDR_LOWOCM",
+              "BASEVALUE": "0x00000000",
+              "HIGHVALUE": "0x3FFFFFFF",
+              "MASTERBUSINTERFACE": "M_AXI_S2MM",
+              "SLAVEBUSINTERFACE": "S_AXI_HP0"
+            }
+          ]
+        }
+      },
+      "selection": {
+        "fsbl": null,
+        "handoff_xsa": null,
+        "ps_initialization": null
+      },
+      "selection_status": "REUSE_PROPOSAL_ONLY"
+    },
+    "historical_payloads": {
+      "historical_kernel": {
+        "bytes": 5345008,
+        "node": "kernel",
+        "selected": false,
+        "sha256": "fa3fe00edffa11d9d007430c1282bc5fae1c8e0fb905a8ff95610485d8257cd8"
+      },
+      "initrd": {
+        "base_inittab_sha256": "7f21524e6caeab79462038dc9e592bdaa324bdb8a6ba64e0807cad76cae6c42d",
+        "bytes": 15545620,
+        "gzip_member_inflated_bytes": [
+          29632000,
+          1536
+        ],
+        "inert_proven": false,
+        "node": "ramdisk",
+        "reusable_as_is": false,
+        "selected": false,
+        "sha256": "fad2178aaf1ea7540d273c76bb0888ba765f1753fbcb19b7a8f2ac5075333bcd",
+        "startup_entries": {
+          "etc/inittab": {
+            "init_entries": [
+              "id:5:initdefault:",
+              "si::sysinit:/etc/init.d/rcS",
+              "PS0:12345:respawn:/usr/sbin/ttyrun ttyPS0 /sbin/agetty --autologin root 115200 ttyPS0 vt102"
+            ],
+            "mode": "0o100644",
+            "sha256": "9b8cfde48c8cabacda4fd938b0b8ba9b64279cde9051975740eb3467de30cdb7"
+          },
+          "etc/rcS.d/S03mountall.sh": {
+            "mode": "0o120777",
+            "sha256": "9456298219d03f3c9677caf703bde2ed9f9a395eec658fb032d15de4f5b881d1",
+            "symlink": "../init.d/mountall.sh"
+          },
+          "etc/rcS.d/S04udev": {
+            "mode": "0o120777",
+            "sha256": "ad835699a25c5f34f0fd9dc99008d9d60771d4c9a1a728b047e15d8a33fdb532",
+            "symlink": "../init.d/udev"
+          },
+          "etc/rcS.d/S06modutils.sh": {
+            "mode": "0o120777",
+            "sha256": "35764a15839c9462e627cfcf552d00b04e1c181ce93c6eef539090d680ba182a",
+            "symlink": "../init.d/modutils.sh"
+          },
+          "init": {
+            "mode": "0o120777",
+            "sha256": "cadb8688009d5594acdf21564a7ac45aa93d7ef7d87c303615c3f73f0ab34278",
+            "symlink": "/sbin/init"
+          }
+        }
+      },
+      "input_linux_dtb": {
+        "bytes": 14256,
+        "device_status": {
+          "/axi/dma-controller@f8003000": "okay (implicit)",
+          "/axi/mmc@e0100000": "okay",
+          "/matrix@43c40000": "disabled"
+        },
+        "historical_bootargs": "console=ttyPS0,115200 earlycon root=/dev/ram0 rw",
+        "historical_fdt_header_reservations_half_open": [
+          [
+            789757952,
+            805303572
+          ]
+        ],
+        "inert_proven": false,
+        "is_effective_linux_fdt": false,
+        "node": "fdt",
+        "reusable_as_is": false,
+        "selected": false,
+        "sha256": "95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1",
+        "standalone_copy_matches_inline": true
+      },
+      "source_fit": {
+        "bytes": 20906812,
+        "configuration": "audit",
+        "sha256": "0840239c81aa13f5cf8a86e43fccd54a498347127a6d51f62b143144c5a56808"
+      }
+    },
+    "prior_uboot_review": {
+      "archive_sha256": "6a68f0aec11cf425c567f121c12814d6a2058fd2dfaae40c1e68b04197971a67",
+      "flat_candidate": {
+        "appended_control_dtb_matches_flat": true,
+        "boot_qualified": false,
+        "control_dtb_sha256": "be6f90025ee0de5a50e5753ad45c640feecb0827cf468c2d17b2a195688f9537",
+        "linked_entry": 67108864,
+        "linked_symbols": {
+          "__bss_end": 67452520,
+          "__bss_start": 67401208,
+          "_end": 67432584,
+          "_start": 67108864
+        },
+        "prospective_load_address": null,
+        "runtime_relocation": null,
+        "sha256": "3e8f72478bf7c82d993b59759e9997295d06001d833074051215038b049405b4",
+        "size": 337848
+      },
+      "report_lf_sha256": "1ed40b8c33ce6c1ea56b90303b7f7f27424e7aa172b7f77122e3aadd6c0344a5"
+    },
+    "replacement_linux": {
+      "archive_sha256": "26aaf2a8f37ff27d57b6f60dddf9368b21cf7778236777239cd3e415e74df8b0",
+      "members": {
+        "Image": {
+          "bytes": 13879136,
+          "sha256": "9688e816a7464d08ee1c5c7ae9946450b76859207a544a7813e8abc25203c6c0"
+        },
+        "maintenance.config.resolved": {
+          "bytes": 161481,
+          "sha256": "6fe50c79f6ec5d64d30f89e0c7990d3e176bfdf62f9d9ba2bb3dac0053ff7fcb"
+        },
+        "zImage": {
+          "bytes": 5340368,
+          "sha256": "88616c07df080da9d1e742945b6c1142302480687a98b9e3b9142207880363e8"
+        },
+        "zImage-wrapper.disassembly.txt": {
+          "bytes": 224452,
+          "sha256": "132ad2a8ae159796b7d84d78a139780e3fa66172060400420afb8ad7470ef74c"
+        }
+      }
+    }
+  }
+}

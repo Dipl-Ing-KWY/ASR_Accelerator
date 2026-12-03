@@ -1,0 +1,20 @@
+manifest_reproduced=True
+status=BLOCKED
+boot_qualified=False
+unselected_inputs=13
+unset_prospective_addresses=17
+> python -B tests/dma/board/test_w0_maintenance_inputs.py -v
+test_exact_fsbl_xsa_and_ps_initialization_are_only_reuse_proposals (__main__.MaintenanceInputProvenanceTests.test_exact_fsbl_xsa_and_ps_initialization_are_only_reuse_proposals) ... ok
+test_fsbl_hash_mutation_fails_closed (__main__.MaintenanceInputProvenanceTests.test_fsbl_hash_mutation_fails_closed) ... ok
+test_historical_fit_payloads_are_hash_bound_but_unselected (__main__.MaintenanceInputProvenanceTests.test_historical_fit_payloads_are_hash_bound_but_unselected) ... ok
+test_historical_kernel_is_not_the_pinned_replacement_kernel (__main__.MaintenanceInputProvenanceTests.test_historical_kernel_is_not_the_pinned_replacement_kernel) ... ok
+test_manifest_keeps_every_prospective_selection_and_address_unset (__main__.MaintenanceInputProvenanceTests.test_manifest_keeps_every_prospective_selection_and_address_unset) ... ok
+test_mutated_historical_fit_is_rejected (__main__.MaintenanceInputProvenanceTests.test_mutated_historical_fit_is_rejected) ... ok
+test_mutated_standalone_dt_is_rejected (__main__.MaintenanceInputProvenanceTests.test_mutated_standalone_dt_is_rejected) ... ok
+test_recovered_historical_files_are_not_silently_admitted_as_final_choices (__main__.MaintenanceInputProvenanceTests.test_recovered_historical_files_are_not_silently_admitted_as_final_choices) ... ok
+test_xsa_or_ps_initialization_mismatch_fails_closed (__main__.MaintenanceInputProvenanceTests.test_xsa_or_ps_initialization_mismatch_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.735s
+
+OK
