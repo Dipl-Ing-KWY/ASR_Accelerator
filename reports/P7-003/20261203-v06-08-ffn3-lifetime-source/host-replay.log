@@ -1,0 +1,8 @@
+0363431c8eb7883c2de71ef0fceb720e2470cfb2
+bash scripts/verification/run_w0_fixed_smoke.sh (MinGW with host-only fixed-width UAPI type shim)
+HOST: 12288 INT32 matched; 73728 logical M8 vectors
+reports/P7-001/20261201-u2-t5-byte-02/p2.a.bin: OK
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.FsO57woUHn/p2.bpanel.i8: OK
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.FsO57woUHn/p2.c.i32le: OK
+FFN3 HOST: 6144 Golden words; normal publish once; withheld B, missing IRQ exit and corrupt C quarantined; all retries denied
+exit=0

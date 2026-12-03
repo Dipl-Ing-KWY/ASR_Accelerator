@@ -1,0 +1,55 @@
+{
+  "task_id": "P7-003",
+  "gate": "V06-08 fixed FFN3 allocation-only lifetime",
+  "status": "BLOCKED",
+  "deployable": false,
+  "asr_source_commit": "0363431c8eb7883c2de71ef0fceb720e2470cfb2",
+  "target_release": "6.12.40-xilinx-g31626ef92ff1",
+  "target_revision": "31626ef92ff11f9d3dee01926720572666fcc65a",
+  "kernel_review_archive_sha256": "cc6d2e214ee1d4be85f76a7f8890270b43d54bbd9a62ec2ca827058851db286a",
+  "archived_target_config_sha256": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+  "extraction": "build/host/w0-target-kernel-review",
+  "target_archive_members": [
+    "drivers/base/dd.c",
+    "drivers/base/devres.c",
+    "drivers/of/platform.c",
+    "drivers/of/overlay.c",
+    "kernel/dma/mapping.c",
+    "kernel/dma/direct.c",
+    "kernel/irq/manage.c",
+    "include/linux/device/driver.h",
+    "include/linux/dma-mapping.h"
+  ],
+  "host": {
+    "command": "bash scripts/verification/run_w0_fixed_smoke.sh",
+    "exit": 0,
+    "toolchain": "Git Bash, MinGW GCC 6.3.0, Python 3.11.5",
+    "host_include_shim": {
+      "linux/types.h": "#include <stdint.h>\ntypedef uint32_t __u32;\ntypedef uint64_t __u64;",
+      "linux/ioctl.h": "empty, unused by replay",
+      "cc_flag": "-I <local host shim directory>"
+    },
+    "cases": 4,
+    "golden_ffn3_words": 6144,
+    "modeled_publications": 1,
+    "modeled_quarantines": 3,
+    "log": "host-replay.log"
+  },
+  "checked_repo_files": {
+    "ps/driver/dts/navigator-w0-review.dtso": "cef72d4fbec333cf9ed4393b243e945b942737456172d1c706274c3a0cda76f8",
+    "scripts/build/build_navigator_w0.tcl": "ece2c8bf16eefd32723025d4c01d47d673588b046a20d5b84bea8d2f00d5d477",
+    "tests/dma/board/w0_static_audit/owner.c": "2ab25624bb4aa1dabc6df7982229a2107de7bc79c5aec9705e956ccf4560c91a",
+    "tests/dma/board/w0_fixed_smoke/coherent.c": "e089280a2c8d29d03e1550a756b8ca1f282645ed3d560037026e8937f1ecd6e9"
+  },
+  "independent_review": {
+    "asr_implement": "gpt-6-luna high",
+    "asr_verify": "gpt-6-luna high",
+    "result": "Both independently identified absent ARM/OF DMA backend and target HP0 identity evidence."
+  },
+  "deferred_tests": [
+    "implement and verify permanent DMA/IRQ owner on pinned target",
+    "ARM compilation of allocation-only owner",
+    "target release and board gates"
+  ],
+  "vm": "Already OFF per operator. No VM operations in this slice."
+}
