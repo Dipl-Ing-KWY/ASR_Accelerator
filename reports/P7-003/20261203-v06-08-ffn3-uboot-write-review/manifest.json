@@ -1,0 +1,22 @@
+{
+  "task": "P7-003 V06-08",
+  "baseline_commit": "75ebe92a77019b50b6678a7b01498de79d5b0d34",
+  "scope": "offline U-Boot config review",
+  "status": "BLOCKED_PENDING_PINNED_KCONFIG_AND_BINARY",
+  "deployable": false,
+  "inputs": {
+    "uboot_revision": "a09d2660433d3d1ade6a14a82b21a13c2bbb3821",
+    "archive_sha256": "ce9ebb41c4c1bd93248745deea3cb61ade3a19c7d2e0a3bfc64b549c24371122",
+    "rebuild_script_sha256": "d28c0fe4573da54dacd41e8dcf8ef8dbdc37082a56e82a9a21c22552022b294",
+    "archived_config_sha256": "7589a38492c7a5d029d514c58f7ade3c27b5c109ae30ef9f33daf451a98fbf5e"
+  },
+  "review_seed_sha256": "76c2009e509fffbfb9e9f4715ac32fa809e31dfcf78d79887f1edc9f2b2d4955",
+  "reproduction": "summary.md",
+  "host_results": "host-nomedia.log",
+  "deferred_tests": [
+    "pinned source Kconfig selector audit and actual olddefconfig",
+    "replacement ELF command/backend inspection and binary pairing",
+    "exact boot-input and physical interval validation",
+    "boot, board performance and release validation"
+  ]
+}

@@ -1,0 +1,30 @@
+> python -B scripts/verification/verify_uboot_review_archive.py ../target-linux-evidence/uboot-offline-review-02/evidence.tar.gz
+status=PASS
+archive_sha256=ce9ebb41c4c1bd93248745deea3cb61ade3a19c7d2e0a3bfc64b549c24371122
+verified_members=12
+u-boot.config_sha256=7589a38492c7a5d029d514c58f7ade3c27b5c109ae30ef9f33daf451a98fbf5e
+> python -B scripts/verification/w0_uboot_nomedia_config.py prepare build/host/w0-uboot-review-02/artifacts/u-boot.config build/host/w0-uboot-nomedia-evidence.seed
+{
+  "baseline_sha256": "7589a38492c7a5d029d514c58f7ade3c27b5c109ae30ef9f33daf451a98fbf5e",
+  "boot_qualified": false,
+  "candidate_sha256": "76c2009e509fffbfb9e9f4715ac32fa809e31dfcf78d79887f1edc9f2b2d4955",
+  "output": "build\\host\\w0-uboot-nomedia-evidence.seed",
+  "status": "CANDIDATE_SEED_ONLY"
+}
+> python -B scripts/verification/w0_uboot_nomedia_config.py validate build/host/w0-uboot-review-02/artifacts/u-boot.config --baseline build/host/w0-uboot-review-02/artifacts/u-boot.config
+BLOCKED: required-off symbols are missing or active: ['CONFIG_CMD_EXT4_WRITE', 'CONFIG_CMD_FRU', 'CONFIG_CMD_FS_GENERIC', 'CONFIG_CMD_I2C', 'CONFIG_CMD_ZYNQ', 'CONFIG_DM_I2C', 'CONFIG_EXT4_WRITE', 'CONFIG_FAT_WRITE', 'CONFIG_I2C', 'CONFIG_I2C_EEPROM', 'CONFIG_I2C_MUX', 'CONFIG_I2C_MUX_PCA954x', 'CONFIG_NVMEM', 'CONFIG_SYS_I2C_CADENCE']
+exit=2
+> python -B tests/dma/board/test_w0_uboot_nomedia_config.py -v
+test_baseline_comparison_rejects_an_unreviewed_new_active_symbol (__main__.UbootNoMediaConfigTests.test_baseline_comparison_rejects_an_unreviewed_new_active_symbol) ... ok
+test_each_flagged_surface_fails_closed_when_enabled (__main__.UbootNoMediaConfigTests.test_each_flagged_surface_fails_closed_when_enabled) ... ok
+test_hidden_off_symbol_is_allowed_but_malformed_present_value_is_rejected (__main__.UbootNoMediaConfigTests.test_hidden_off_symbol_is_allowed_but_malformed_present_value_is_rejected) ... ok
+test_manual_boot_requirement_and_inherited_media_forbidden_remain_enforced (__main__.UbootNoMediaConfigTests.test_manual_boot_requirement_and_inherited_media_forbidden_remain_enforced) ... ok
+test_pinned_real_config_is_negative_and_emits_candidate_seed (__main__.UbootNoMediaConfigTests.test_pinned_real_config_is_negative_and_emits_candidate_seed) ... ok
+test_prepare_requires_exact_pinned_source_bytes (__main__.UbootNoMediaConfigTests.test_prepare_requires_exact_pinned_source_bytes) ... ok
+test_synthetic_resolved_manual_ram_config_passes_review_gate (__main__.UbootNoMediaConfigTests.test_synthetic_resolved_manual_ram_config_passes_review_gate) ... ok
+test_validate_cli_requires_verified_baseline_and_rejects_reenabled_surface (__main__.UbootNoMediaConfigTests.test_validate_cli_requires_verified_baseline_and_rejects_reenabled_surface) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.432s
+
+OK
