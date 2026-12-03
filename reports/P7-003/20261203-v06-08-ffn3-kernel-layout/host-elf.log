@@ -1,0 +1,13 @@
+python -B tests/dma/board/test_w0_elf_load_evidence.py -v
+test_available_target_vmlinux_matches_hashed_readelf_capture (__main__.W0ElfEvidenceTests.test_available_target_vmlinux_matches_hashed_readelf_capture) ... ok
+test_available_wrapper_footprint_and_scratch_symbols_match_capture (__main__.W0ElfEvidenceTests.test_available_wrapper_footprint_and_scratch_symbols_match_capture) ... ok
+test_cli_fails_closed_on_archive_or_config_identity_mismatch (__main__.W0ElfEvidenceTests.test_cli_fails_closed_on_archive_or_config_identity_mismatch) ... ok
+test_cli_verifies_exact_archive_and_config_and_emits_report (__main__.W0ElfEvidenceTests.test_cli_verifies_exact_archive_and_config_and_emits_report) ... ok
+test_rejects_non_arm_and_truncated_load_bytes (__main__.W0ElfEvidenceTests.test_rejects_non_arm_and_truncated_load_bytes) ... ok
+test_synthetic_arm_load_and_symbols_are_linked_ranges (__main__.W0ElfEvidenceTests.test_synthetic_arm_load_and_symbols_are_linked_ranges) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.642s
+
+OK
+exit=0

@@ -1,0 +1,29 @@
+archive size 24971569 and SHA-256 verified
+COMPLETE: REVIEW_ONLY evidence verified
+./Image: OK
+./SCOPE.txt: OK
+./System.map: OK
+./build.log: OK
+./config-seed.digest: OK
+./image-sizes.txt: OK
+./layout-sources.sha256: OK
+./maintenance.config.no-media-input: OK
+./maintenance.config.resolved: OK
+./maintenance.config.seed: OK
+./olddefconfig.log: OK
+./recipe-inputs.sha256: OK
+./resolved-config.digest: OK
+./staged-audit-sources.sha256: OK
+./toolchain.txt: OK
+./vmlinux: OK
+./vmlinux.lds: OK
+./vmlinux.nm.txt: OK
+./vmlinux.readelf.txt: OK
+./zImage: OK
+./zImage-wrapper.disassembly.txt: OK
+./zImage-wrapper.elf: OK
+./zImage-wrapper.elf.nm.txt: OK
+./zImage-wrapper.elf.readelf.txt: OK
+./zImage-wrapper.lds: OK
+6fe50c79f6ec5d64d30f89e0c7990d3e176bfdf62f9d9ba2bb3dac0053ff7fcb
+gzip payload equals Image 13879136 9688e816a7464d08ee1c5c7ae9946450b76859207a544a7813e8abc25203c6c0

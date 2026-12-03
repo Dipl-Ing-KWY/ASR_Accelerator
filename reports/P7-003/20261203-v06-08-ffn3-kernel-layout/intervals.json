@@ -1,0 +1,509 @@
+{
+  "elf_artifacts": [
+    {
+      "address_semantics": "ELF linked fields only; no runtime physical placement established",
+      "elf_type": 2,
+      "entry_linked": 0,
+      "flags": 83886592,
+      "load_segments": [
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 4120,
+          "elf_physical_field_half_open_linked_only": [
+            0,
+            5344488
+          ],
+          "file_offset": 4096,
+          "file_size": 5340368,
+          "flags": 7,
+          "linked_virtual_half_open": [
+            0,
+            5344488
+          ],
+          "memory_size": 5344488,
+          "type": "PT_LOAD"
+        }
+      ],
+      "machine": 40,
+      "member": "evidence/zImage-wrapper.elf",
+      "selected_symbols": [
+        {
+          "binding_type": 0,
+          "linked_value": 220,
+          "name": "restart",
+          "section_index": 1,
+          "size": 0
+        },
+        {
+          "binding_type": 0,
+          "linked_value": 436,
+          "name": "wont_overwrite",
+          "section_index": 1,
+          "size": 0
+        },
+        {
+          "binding_type": 0,
+          "linked_value": 2352,
+          "name": "reloc_code_end",
+          "section_index": 1,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340324,
+          "name": "_got_start",
+          "section_index": 5,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340312,
+          "name": "_etext",
+          "section_index": 5,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340311,
+          "name": "input_data_end",
+          "section_index": 4,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340360,
+          "name": "_got_end",
+          "section_index": 6,
+          "size": 0
+        },
+        {
+          "binding_type": 18,
+          "linked_value": 2440,
+          "name": "decompress_kernel",
+          "section_index": 1,
+          "size": 204
+        },
+        {
+          "binding_type": 18,
+          "linked_value": 21240,
+          "name": "fdt_check_mem_start",
+          "section_index": 1,
+          "size": 880
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 26326,
+          "name": "input_data",
+          "section_index": 4,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 157168,
+          "name": "_kernel_bss_size",
+          "section_index": 65521,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 0,
+          "name": "_start",
+          "section_index": 1,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 0,
+          "name": "_text",
+          "section_index": 1,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340368,
+          "name": "__bss_start",
+          "section_index": 8,
+          "size": 0
+        },
+        {
+          "binding_type": 17,
+          "linked_value": 5340368,
+          "name": "free_mem_end_ptr",
+          "section_index": 8,
+          "size": 4
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340307,
+          "name": "__piggy_size_addr",
+          "section_index": 4,
+          "size": 0
+        },
+        {
+          "binding_type": 17,
+          "linked_value": 5340376,
+          "name": "output_data",
+          "section_index": 8,
+          "size": 4
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340368,
+          "name": "_edata",
+          "section_index": 7,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 5340392,
+          "name": "_end",
+          "section_index": 8,
+          "size": 0
+        },
+        {
+          "binding_type": 17,
+          "linked_value": 5340372,
+          "name": "free_mem_ptr",
+          "section_index": 8,
+          "size": 4
+        }
+      ],
+      "sha256": "ab2c980f20b50c4ed0bddadfa8ae37c7a06ac8a1998655bb2fc238cd6008c6d3",
+      "size": 5354144
+    },
+    {
+      "address_semantics": "ELF linked fields only; no runtime physical placement established",
+      "elf_type": 2,
+      "entry_linked": 3221258240,
+      "flags": 83886592,
+      "load_segments": [
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3221258240,
+            3221258880
+          ],
+          "file_offset": 4096,
+          "file_size": 640,
+          "flags": 5,
+          "linked_virtual_half_open": [
+            3221258240,
+            3221258880
+          ],
+          "memory_size": 640,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3222274048,
+            3229942120
+          ],
+          "file_offset": 8192,
+          "file_size": 7668072,
+          "flags": 5,
+          "linked_virtual_half_open": [
+            3222274048,
+            3229942120
+          ],
+          "memory_size": 7668072,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3230662656,
+            3233012560
+          ],
+          "file_offset": 7680000,
+          "file_size": 2349904,
+          "flags": 6,
+          "linked_virtual_half_open": [
+            3230662656,
+            3233012560
+          ],
+          "memory_size": 2349904,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3233808384,
+            3233808416
+          ],
+          "file_offset": 10031104,
+          "file_size": 32,
+          "flags": 5,
+          "linked_virtual_half_open": [
+            4294901760,
+            4294901792
+          ],
+          "memory_size": 32,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3233808416,
+            3233808448
+          ],
+          "file_offset": 10035200,
+          "file_size": 32,
+          "flags": 5,
+          "linked_virtual_half_open": [
+            4294901760,
+            4294901792
+          ],
+          "memory_size": 32,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3233808448,
+            3233808480
+          ],
+          "file_offset": 10039296,
+          "file_size": 32,
+          "flags": 5,
+          "linked_virtual_half_open": [
+            4294901760,
+            4294901792
+          ],
+          "memory_size": 32,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3233808480,
+            3233809328
+          ],
+          "file_offset": 10043392,
+          "file_size": 848,
+          "flags": 5,
+          "linked_virtual_half_open": [
+            4294905856,
+            4294906704
+          ],
+          "memory_size": 848,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3233809344,
+            3234029964
+          ],
+          "file_offset": 10044352,
+          "file_size": 220620,
+          "flags": 5,
+          "linked_virtual_half_open": [
+            3233809344,
+            3234029964
+          ],
+          "memory_size": 220620,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 0,
+          "elf_physical_field_half_open_linked_only": [
+            3234033664,
+            3234104972
+          ],
+          "file_offset": 10268672,
+          "file_size": 71308,
+          "flags": 6,
+          "linked_virtual_half_open": [
+            3234033664,
+            3234104972
+          ],
+          "memory_size": 71308,
+          "type": "PT_LOAD"
+        },
+        {
+          "align": 4096,
+          "bss_or_zero_fill_bytes": 157168,
+          "elf_physical_field_half_open_linked_only": [
+            3234856960,
+            3235294544
+          ],
+          "file_offset": 10342400,
+          "file_size": 280416,
+          "flags": 6,
+          "linked_virtual_half_open": [
+            3234856960,
+            3235294544
+          ],
+          "memory_size": 437584,
+          "type": "PT_LOAD"
+        }
+      ],
+      "machine": 40,
+      "member": "evidence/vmlinux",
+      "selected_symbols": [
+        {
+          "binding_type": 16,
+          "linked_value": 3234856960,
+          "name": "_sdata",
+          "section_index": 23,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3235294544,
+          "name": "__bss_stop",
+          "section_index": 24,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3234018800,
+          "name": "_einittext",
+          "section_index": 15,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3222274048,
+          "name": "_stext",
+          "section_index": 2,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3230662656,
+          "name": "_etext",
+          "section_index": 3,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3235137376,
+          "name": "__bss_start",
+          "section_index": 24,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3233808384,
+          "name": "__init_begin",
+          "section_index": 11,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3221258240,
+          "name": "_text",
+          "section_index": 1,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3221241856,
+          "name": "swapper_pg_dir",
+          "section_index": 65521,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3233809344,
+          "name": "_sinittext",
+          "section_index": 15,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3235294544,
+          "name": "_end",
+          "section_index": 24,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3234856960,
+          "name": "__init_end",
+          "section_index": 23,
+          "size": 0
+        },
+        {
+          "binding_type": 16,
+          "linked_value": 3235137376,
+          "name": "_edata",
+          "section_index": 23,
+          "size": 0
+        }
+      ],
+      "sha256": "431597b3986504049ac00a3fee4e35d871a0ce1ee796819fc4dc0b8bf3c8164b",
+      "size": 13456856
+    }
+  ],
+  "input": {
+    "kind": "archive",
+    "path": "C:\\Users\\weiyi\\ASR-v06-w0-continuation\\target-linux-evidence\\kernel-080da30-attempt1\\evidence.tar.gz",
+    "sha256": "26aaf2a8f37ff27d57b6f60dddf9368b21cf7778236777239cd3e415e74df8b0",
+    "size": 24971569,
+    "status": "hash/size verified; caller must also verify COMPLETE marker"
+  },
+  "limitations": [
+    "No physical boot/load address, decompressor runtime scratch range, or exclusivity is inferred.",
+    "No assemble, image deployment, boot, DMA, or hardware operation is performed."
+  ],
+  "non_elf_artifacts": [
+    {
+      "member": "evidence/image-sizes.txt",
+      "sha256": "64d3d32e3b10cd671aabb5ad6655881780d1c9f5a4446964fb0e97d26a07597f",
+      "size": 224
+    },
+    {
+      "member": "evidence/zImage-wrapper.elf.nm.txt",
+      "sha256": "2ee681b60754cd2bc470fc0188164e3ceaf66ae6355864c9e0a6251f89ee7e26",
+      "size": 6911
+    },
+    {
+      "member": "evidence/zImage",
+      "sha256": "88616c07df080da9d1e742945b6c1142302480687a98b9e3b9142207880363e8",
+      "size": 5340368
+    },
+    {
+      "member": "evidence/System.map",
+      "sha256": "e57ca60cfb18f4d1aace4f5e0ad7d29bb4d339af8427471f32f34506e3aa2414",
+      "size": 1844051
+    },
+    {
+      "member": "evidence/Image",
+      "sha256": "9688e816a7464d08ee1c5c7ae9946450b76859207a544a7813e8abc25203c6c0",
+      "size": 13879136
+    },
+    {
+      "member": "evidence/zImage-wrapper.disassembly.txt",
+      "sha256": "132ad2a8ae159796b7d84d78a139780e3fa66172060400420afb8ad7470ef74c",
+      "size": 224452
+    },
+    {
+      "member": "evidence/zImage-wrapper.lds",
+      "sha256": "2e67935aac7524cdb82ae3efcf6a1861c410769fadecdf8c73395dbde5dbfeed",
+      "size": 3087
+    },
+    {
+      "member": "evidence/zImage-wrapper.elf.readelf.txt",
+      "sha256": "73c9a6cf739b0d73a4025891485768ca1b2cf1ccfb4504f4d52f70a8098882ec",
+      "size": 24601
+    }
+  ],
+  "resolved_config": {
+    "expected_sha256": "6fe50c79f6ec5d64d30f89e0c7990d3e176bfdf62f9d9ba2bb3dac0053ff7fcb",
+    "member": "evidence/maintenance.config.resolved",
+    "sha256": "6fe50c79f6ec5d64d30f89e0c7990d3e176bfdf62f9d9ba2bb3dac0053ff7fcb",
+    "verified": true
+  }
+}
