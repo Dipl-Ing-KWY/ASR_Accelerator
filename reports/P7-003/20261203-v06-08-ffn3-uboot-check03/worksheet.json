@@ -1,0 +1,101 @@
+{
+  "boot_qualified": false,
+  "physical_intervals": {
+    "control_fdt_staging_and_relocation": null,
+    "fdt_copies_and_final": null,
+    "final_uboot_lmb_reservations": null,
+    "fit_staging": null,
+    "initrd_staging_and_relocation": null,
+    "kernel_output_and_bss": null,
+    "linux_early_reservations": null,
+    "loados_before_linux_fdt_reservation_import": null,
+    "pre_lmb_external_staging_and_early_writes": null,
+    "uboot_relocation_heap_stack_tables": null,
+    "uboot_staging": null,
+    "wrapper_linked_to_physical": null,
+    "wrapper_self_copy": null,
+    "wrapper_stack_and_heap": null,
+    "wrapper_translation_table": null,
+    "zimage_load": null
+  },
+  "remaining_boot_inputs": {
+    "effective_linux_fdt": null,
+    "fsbl": null,
+    "input_linux_dtb": null,
+    "manual_prompt_command_sequence": null,
+    "ps_initialization_and_handoff": null,
+    "replacement_fit": null,
+    "routed_xsa_and_hp0_mapping_selection": null,
+    "selected_fit_configuration": null,
+    "selected_initrd": null,
+    "staging_and_entry_script": null,
+    "volatile_environment": null
+  },
+  "reviewed_linux": {
+    "archive_sha256": "26aaf2a8f37ff27d57b6f60dddf9368b21cf7778236777239cd3e415e74df8b0",
+    "members": {
+      "Image": {
+        "bytes": 13879136,
+        "sha256": "9688e816a7464d08ee1c5c7ae9946450b76859207a544a7813e8abc25203c6c0"
+      },
+      "maintenance.config.resolved": {
+        "bytes": 161481,
+        "sha256": "6fe50c79f6ec5d64d30f89e0c7990d3e176bfdf62f9d9ba2bb3dac0053ff7fcb"
+      },
+      "zImage": {
+        "bytes": 5340368,
+        "sha256": "88616c07df080da9d1e742945b6c1142302480687a98b9e3b9142207880363e8"
+      },
+      "zImage-wrapper.disassembly.txt": {
+        "bytes": 224452,
+        "sha256": "132ad2a8ae159796b7d84d78a139780e3fa66172060400420afb8ad7470ef74c"
+      }
+    }
+  },
+  "reviewed_uboot": {
+    "archive_sha256": "6a68f0aec11cf425c567f121c12814d6a2058fd2dfaae40c1e68b04197971a67",
+    "artifact_sha256": {
+      "blocked-symbols.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command-table.txt": "4bb9c461a12f56d11eb2e7464c0707b422ac71b6634fb6f50fecdb49d3152b04",
+      "compiler.txt": "a342ff4f36c156e99ffa5cf9e47109e838917b42eda3c6312252e0098dd778a6",
+      "control.dtb": "be6f90025ee0de5a50e5753ad45c640feecb0827cf468c2d17b2a195688f9537",
+      "identity.txt": "2b55c8a093ca15cf31786eceb1cedfe335e6a1a3bf9e3010aec7036144e819b0",
+      "kconfig.diff": "5056d47b5463c3276458a275e7efaf824fbec86ac697bf5f3fb74efd35fb5426",
+      "linked-disassembly.txt": "f3661edb908225ff740b74a752e95b55020bc46a3687c432a9351fc6ae56833e",
+      "linked-symbols.txt": "cb89f7aeb8d175552d745f288a4c5a5f04127111d9ab1eb94e3eb200878a3561",
+      "navigator-uboot-review-only.bin": "3e8f72478bf7c82d993b59759e9997295d06001d833074051215038b049405b4",
+      "resolved-status.json": "73b6c01a12bd16cd261d968d714bf9d49db91e9f1d035b223ba4b1fdc4c5cae4",
+      "resolved.diff": "51c7cad707b20dd38d06a63d10c1272264c79e24e199ec802df341b9261ee218",
+      "selector-audit.txt": "08110cd0b140d5dc3a4f0003fc8a2946b5cb4472bd59f5ba27f2ba7254b45d72",
+      "source-autoboot.c": "f06b41674adfb1bf4792616505543831a3c7e940765faeffad1c2b57982bd039",
+      "source-fs.c": "75bffc4bb6351752081d49d0f8bac8160ea0912f097fd9068bc0eae026ecf482",
+      "source-main.c": "48af6a22ed5379bd82455d241428defd9e6701dfd43c243f2dd7c04c8a400a6a",
+      "source.txt": "412ea7be448d4d46ee9406ab09189d9fa101b92d0c63fb25069f945f1573efa9",
+      "u-boot": "224316a9248333e5f17bfdf7a8d3176caa8c4150203186573c7ee8c5680e91fb",
+      "u-boot-nodtb.bin": "2a483612dd803f6da64bf64f03d195df2d1cfe4d1cf042e8d14f0b2632267b7e",
+      "u-boot.config": "ebd01a4bb62ea8daf183d849fcbf33322e42f43b9fe5718488bfd25118c6d14d",
+      "u-boot.map": "1e76c046e571cc4f9978a38f048fd0767f72c2abcdbb2e89667f9c702abfaee0",
+      "u-boot.nm.txt": "ddd6814921735659ab8349b502373ee77c8639493d524ecbb060ca6657594343",
+      "u-boot.readelf.txt": "fb77f5065fe03726145d43bb959fffea7352ca644df509f94096e2b05d66f773"
+    },
+    "flat_candidate": {
+      "appended_control_dtb_matches_flat": true,
+      "boot_qualified": false,
+      "control_dtb_sha256": "be6f90025ee0de5a50e5753ad45c640feecb0827cf468c2d17b2a195688f9537",
+      "linked_entry": 67108864,
+      "linked_symbols": {
+        "__bss_end": 67452520,
+        "__bss_start": 67401208,
+        "_end": 67432584,
+        "_start": 67108864
+      },
+      "prospective_load_address": null,
+      "runtime_relocation": null,
+      "sha256": "3e8f72478bf7c82d993b59759e9997295d06001d833074051215038b049405b4",
+      "size": 337848
+    },
+    "seed_sha256": "76c2009e509fffbfb9e9f4715ac32fa809e31dfcf78d79887f1edc9f2b2d4955",
+    "source_revision": "a09d2660433d3d1ade6a14a82b21a13c2bbb3821"
+  },
+  "status": "BLOCKED"
+}

@@ -1,0 +1,21 @@
+export_status=PASS
+inner_artifact_count=22
+flat_bytes=337848
+resolved_config_sha256=ebd01a4bb62ea8daf183d849fcbf33322e42f43b9fe5718488bfd25118c6d14d
+top_level_commands=70
+prompt_witnessed=False
+worksheet_status=BLOCKED
+unselected_inputs=11
+unset_physical_intervals=16
+> python -B tests/dma/board/test_verify_uboot_nomedia_check.py -v
+test_changed_dtb_suffix_cannot_pass_flat_pairing (__main__.UbootNoMediaExportTests.test_changed_dtb_suffix_cannot_pass_flat_pairing) ... ok
+test_command_address_must_match_the_linked_elf (__main__.UbootNoMediaExportTests.test_command_address_must_match_the_linked_elf) ... ok
+test_exact_export_passes_and_leaves_boot_inputs_unselected (__main__.UbootNoMediaExportTests.test_exact_export_passes_and_leaves_boot_inputs_unselected) ... ok
+test_reenabled_targeted_command_is_rejected_after_manifest_refresh (__main__.UbootNoMediaExportTests.test_reenabled_targeted_command_is_rejected_after_manifest_refresh) ... ok
+test_removed_required_manual_command_is_rejected (__main__.UbootNoMediaExportTests.test_removed_required_manual_command_is_rejected) ... ok
+test_resolved_diff_must_reconstruct_the_exported_config (__main__.UbootNoMediaExportTests.test_resolved_diff_must_reconstruct_the_exported_config) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.799s
+
+OK
