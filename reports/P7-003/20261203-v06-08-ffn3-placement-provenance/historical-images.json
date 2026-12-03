@@ -1,0 +1,94 @@
+{
+  "scope": "historical file-derived facts only; inflated size is not a physical extent",
+  "sha256": {
+    "fit": "0840239c81aa13f5cf8a86e43fccd54a498347127a6d51f62b143144c5a56808",
+    "uboot": "41151571b127ba3e559d709cc520e104a31a9fe5662834646a2c12ac0fc5186c",
+    "fsbl": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f",
+    "xsa": "dffd3a9d382a19a38050f6553e7fb47186f64d4fde031571d8d53556d15504a1"
+  },
+  "staging": {
+    "fit": [
+      "0x8000000",
+      "0x93f033c"
+    ],
+    "uboot": [
+      "0x4000000",
+      "0x405fbc0"
+    ]
+  },
+  "uboot_control_fdt": {
+    "start": "0x405c490",
+    "bytes": 14128,
+    "sha256": "be6f90025ee0de5a50e5753ad45c640feecb0827cf468c2d17b2a195688f9537"
+  },
+  "fit_payloads": {
+    "kernel": {
+      "fit_offset": "0xdc",
+      "bytes": 5345008,
+      "sha256": "fa3fe00edffa11d9d007430c1282bc5fae1c8e0fb905a8ff95610485d8257cd8"
+    },
+    "fdt": {
+      "fit_offset": "0x5190b8",
+      "bytes": 14256,
+      "sha256": "95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1"
+    },
+    "ramdisk": {
+      "fit_offset": "0x51c938",
+      "bytes": 15545620,
+      "sha256": "fad2178aaf1ea7540d273c76bb0888ba765f1753fbcb19b7a8f2ac5075333bcd"
+    }
+  },
+  "kernel_zimage": {
+    "zimage_offset": "0x66d6",
+    "gzip_bytes": 5318623,
+    "inflated_bytes": 13879648,
+    "inflated_sha256": "7e809d969073944bf84c84c0747a992360817be49bb9b10535f0441104a6b39f"
+  },
+  "fsbl": {
+    "entry": "0x0",
+    "load_extents": [
+      {
+        "start": "0x0",
+        "end": "0x105ac",
+        "file_bytes": 66988,
+        "memory_bytes": 66988
+      },
+      {
+        "start": "0x14000",
+        "end": "0x1c4e0",
+        "file_bytes": 16400,
+        "memory_bytes": 34016
+      },
+      {
+        "start": "0xffff0000",
+        "end": "0xffffd400",
+        "file_bytes": 0,
+        "memory_bytes": 54272
+      }
+    ]
+  },
+  "xsa": {
+    "hwh_sha256": "8ca49ab7e31fd8568a188c9b5a3820530d21594fe2f3cab79a60868b2100a997",
+    "ps_parameters": {
+      "PCW_DDR_RAM_BASEADDR": "0x00100000",
+      "PCW_DDR_RAM_HIGHADDR": "0x3FFFFFFF",
+      "PCW_USE_HIGH_OCM": "0"
+    },
+    "w0_mover_routes": [
+      {
+        "MASTERBUSINTERFACE": "M_AXI_MM2S",
+        "SLAVEBUSINTERFACE": "S_AXI_HP0",
+        "BASEVALUE": "0x00000000",
+        "HIGHVALUE": "0x3FFFFFFF",
+        "ADDRESSBLOCK": "HP0_DDR_LOWOCM"
+      },
+      {
+        "MASTERBUSINTERFACE": "M_AXI_S2MM",
+        "SLAVEBUSINTERFACE": "S_AXI_HP0",
+        "BASEVALUE": "0x00000000",
+        "HIGHVALUE": "0x3FFFFFFF",
+        "ADDRESSBLOCK": "HP0_DDR_LOWOCM"
+      }
+    ]
+  }
+}
