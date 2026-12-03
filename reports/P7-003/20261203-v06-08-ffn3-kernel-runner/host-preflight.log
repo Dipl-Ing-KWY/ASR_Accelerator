@@ -1,0 +1,16 @@
+bash tests/dma/board/test_w0_pool_kernel_review_preflight.sh
+PASS runner bash syntax
+PASS usage
+PASS wrong_revision
+PASS nested_checkout
+PASS wrong_gcc_version
+PASS wrong_gcc_target
+PASS output_inside_source
+PASS existing_output
+PASS output_in_tmp
+PASS invalid_jobs
+Linux 31626ef92ff11f9d3dee01926720572666fcc65a, ARCH=arm, GCC 13.4.0 (arm-amd-linux-gnueabi)
+Output /c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/w0-pool-preflight.iR5ZA4/out-success
+PASS preflight, no files created and no build run
+PASS valid preflight is read-only and build-free
+exit=0
