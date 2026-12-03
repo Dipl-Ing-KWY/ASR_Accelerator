@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /* Isolated review build. No START, cdev, userspace mapping or DMA allocation. */
 #include <linux/clk.h>
-#include <linux/clk-provider.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/irq.h>
@@ -10,6 +9,7 @@
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
 #include <linux/sizes.h>
+#include "asr_w0_clock_linux.h"
 #include "asr_matrix_w0_review.h"
 
 static irqreturn_t asr_w0_disabled_irq(int irq, void *data)
@@ -41,25 +41,21 @@ static bool asr_w0_spi_conflicts(struct device_node *self, struct device_node *g
 	return false;
 }
 
-/* FSBL owns rate programming. Observe the established CCF state before MMIO. */
+/* FSBL owns rate programming. Compare the live SLCR snapshot with CCF state. */
 static int asr_w0_check_clock(void)
 {
-	struct of_phandle_args spec = { .args_count = 1, .args = { 15 } };
-	struct clk *clk;
-	unsigned long hz;
-	bool running;
+	struct asr_w0_clock_snapshot snapshot = { 0 };
+	asr_w0_u32 nominal_hz;
+	int ret = asr_w0_capture_clock(&snapshot);
 
-	spec.np = of_find_compatible_node(NULL, NULL, "xlnx,ps7-clkc");
-	if (!spec.np)
-		return -ENODEV;
-	clk = of_clk_get_from_provider(&spec);
-	of_node_put(spec.np);
-	if (IS_ERR_OR_NULL(clk))
-		return clk ? PTR_ERR(clk) : -ENODEV;
-	hz = clk_get_rate(clk);
-	running = __clk_is_enabled(clk);
-	clk_put(clk);
-	return running && (hz == 99999999 || hz == 100000000) ? 0 : -ERANGE;
+	if (ret)
+		return ret;
+	nominal_hz = asr_w0_clock_nominal_hz(&snapshot);
+	pr_info("W0_CLOCK ctrl=%08x pll=%08x lock=%08x gate=%08x boot_mode=%08x ps_hz=%u nominal_hz=%u ccf_hz=%llu enabled=%d\n",
+		snapshot.fclk0_ctrl, snapshot.iopll_ctrl, snapshot.pll_status,
+		snapshot.fclk0_gate, snapshot.boot_mode, snapshot.ps_hz,
+		nominal_hz, snapshot.ccf_hz, snapshot.ccf_enabled);
+	return nominal_hz ? 0 : -ERANGE;
 }
 
 static int asr_w0_probe(struct platform_device *pdev)

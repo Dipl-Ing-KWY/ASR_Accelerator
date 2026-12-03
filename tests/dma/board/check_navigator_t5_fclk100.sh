@@ -38,6 +38,24 @@ ps_hz=$(read_dt_cell "$clkc/ps-clk-frequency") || exit 1
 ctrl=$(read_slcr 0xF8000170) || exit 1
 gate=$(read_slcr 0xF8000178) || exit 1
 status=$(read_slcr 0xF800010C) || exit 1
+if [ "$clock_only" -eq 1 ]; then
+    pll_ctrl=$(read_slcr 0xF8000108) || exit 1
+    boot_mode=$(read_slcr 0xF800025C) || exit 1
+    fbdiv=$(( (pll_ctrl >> 12) & 127 ))
+    bypass=$(( (pll_ctrl & 16) != 0 || ((pll_ctrl & 8) != 0 && (boot_mode & 16) != 0) ))
+    printf 'W0 FCLK0 ctrl=%s gate=%s pll_ctrl=%s lock_status=%s boot_mode=%s ps_hz=%s bypass=%s\n' \
+        "$ctrl" "$gate" "$pll_ctrl" "$status" "$boot_mode" "$ps_hz" "$bypass"
+    if [ "$ps_hz" -ne 33333333 ] || [ "$fbdiv" -ne 54 ] ||
+       [ $((ctrl & 0x03f03f30)) -ne $((0x00300600)) ] ||
+       [ $((pll_ctrl & 3)) -ne 0 ] || [ "$bypass" -ne 0 ] ||
+       [ $((status & 4)) -eq 0 ] || [ $((gate & 1)) -ne 0 ]; then
+        echo "W0 FCLK0 register configuration mismatch" >&2
+        exit 1
+    fi
+    printf 'W0 FCLK0 register_derived_hz=%s nominal_hz=100000000\n' "$((ps_hz * fbdiv / 6 / 3))"
+    exit 0
+fi
+
 parent=$(( (ctrl >> 4) & 3 ))
 div0=$(( (ctrl >> 8) & 63 ))
 div1=$(( (ctrl >> 20) & 63 ))
@@ -63,11 +81,6 @@ case "$hz" in
     *) echo "FCLK0 rate mismatch" >&2; exit 1 ;;
 esac
 
-if [ "$clock_only" -eq 1 ]; then
-    [ "$ps_hz" -eq 33333333 ] && [ "$fbdiv" -eq 54 ] &&
-        [ $((ctrl & 0x03f03f30)) -eq $((0x00300600)) ] || exit 1
-    exit 0
-fi
 assigned_hz=$(read_dt_cell "$dma/of_node/assigned-clock-rates") || exit 1
 btt_bits=$(read_dt_cell "$dma/of_node/xlnx,sg-length-width") || exit 1
 assigned_clock=$(od -An -tu1 -N9 "$dma/of_node/assigned-clocks") || exit 1

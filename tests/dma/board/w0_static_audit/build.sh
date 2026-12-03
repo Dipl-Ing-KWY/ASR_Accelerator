@@ -26,6 +26,7 @@ assemble() {
 case "$1" in
 kernel)
     src=$(realpath -e "$2"); config=$(realpath -e "$3"); out=$(realpath -m "$4")
+    repo=$(realpath -e "$kit/../../../..")
     rev=31626ef92ff11f9d3dee01926720572666fcc65a
     test "$(git -C "$src" rev-parse HEAD)" = "$rev"
     echo "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486  $config" | sha256sum -c -
@@ -35,7 +36,10 @@ kernel)
     mkdir "$out"; cd "$out"; mkdir src obj
     git -C "$src" archive "$rev" | tar -x -C src
     cp "$kit/owner.c" src/drivers/misc/w0_static_audit.c
-    echo 'obj-y += w0_static_audit.o' >> src/drivers/misc/Makefile
+    cp "$kit/clock_witness.c" src/drivers/misc/w0_static_clock.c
+    cp "$repo/ps/driver/asr_w0_clock.h" src/drivers/misc/asr_w0_clock.h
+    cp "$repo/ps/driver/asr_w0_clock_linux.h" src/drivers/misc/asr_w0_clock_linux.h
+    printf '%s\n' 'obj-y += w0_static_audit.o' 'obj-y += w0_static_clock.o' >> src/drivers/misc/Makefile
     cp "$config" obj/.config
     for k in MODULES OF_OVERLAY FPGA_MGR_ZYNQ_FPGA DEVMEM KEXEC; do
         src/scripts/config --file obj/.config -d "$k"
@@ -45,6 +49,7 @@ kernel)
     make "${makeargs[@]}" -j"${JOBS:-4}" zImage
     "${CROSS_COMPILE}nm" obj/vmlinux > vmlinux.nm
     grep -Eq ' [tT] w0_static_audit$' vmlinux.nm
+    grep -Eq ' [tT] w0_static_clock_audit$' vmlinux.nm
     sha256sum obj/.config obj/vmlinux obj/arch/arm/boot/zImage > kernel.sha256
     ;;
 fit)

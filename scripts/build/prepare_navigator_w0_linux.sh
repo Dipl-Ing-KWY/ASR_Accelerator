@@ -15,6 +15,7 @@ pack)
     cd "$root"
     list=(scripts/verification/check_w0_of_exports.sh scripts/verification/check_w0_linux_dt.py scripts/build/prepare_navigator_w0_linux.sh "$overlay" ps/driver/asr_matrix_w0_probe.c
           ps/driver/asr_matrix_w0_review.h ps/driver/asr_matrix_submit_v1.h ps/include/asr_matrix_job_v1.h
+          ps/driver/asr_w0_clock.h ps/driver/asr_w0_clock_linux.h
           tests/dma/mock/w0_driver_retire.c tests/dma/mock/w0_driver_lifetime.cc reports/P3-002/20261124-linux-staging/manifest.json
           reports/P7-001/20261202-v05-03-kbuild/raw/navigator-kernel.config.gz)
     mkdir "$out"
@@ -78,6 +79,7 @@ module)
     mkdir "$out"
     mkdir -p "$out/ps/driver" "$out/ps/include"
     cp "$root"/ps/driver/asr_matrix_{w0_probe.c,w0_review.h,submit_v1.h} "$out/ps/driver/"
+    cp "$root"/ps/driver/asr_w0_clock{,_linux}.h "$out/ps/driver/"
     cp "$root/ps/include/asr_matrix_job_v1.h" "$out/ps/include/"
     echo 'obj-m := asr_matrix_w0_probe.o' > "$out/ps/driver/Kbuild"
     make -C "$src" O="$kbuild" ARCH=arm CROSS_COMPILE="$CROSS_COMPILE" M="$out/ps/driver" W=1 modules

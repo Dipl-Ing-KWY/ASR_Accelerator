@@ -5,6 +5,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 out=$1
 mkdir "$out"
 cp "$root"/ps/driver/{asr_matrix_w0_probe.c,asr_matrix_w0_review.h,asr_matrix_submit_v1.h} "$out/"
+cp "$root"/ps/driver/asr_w0_clock{,_linux}.h "$out/"
 mkdir "$out/include"
 cp "$root/ps/include/asr_matrix_job_v1.h" "$out/include/"
 sed -i 's|"../include/|"include/|' "$out/asr_matrix_submit_v1.h"
