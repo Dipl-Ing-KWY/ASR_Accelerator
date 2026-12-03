@@ -1,0 +1,24 @@
+python -B tests/dma/board/test_w0_uboot_config.py -v
+test_autoboot_and_nonvolatile_backends_are_rejected (__main__.UbootConfigAuditTests.test_autoboot_and_nonvolatile_backends_are_rejected) ... ok
+test_duplicate_and_malformed_settings_are_rejected (__main__.UbootConfigAuditTests.test_duplicate_and_malformed_settings_are_rejected) ... ok
+test_interactive_write_surfaces_are_reported_separately (__main__.UbootConfigAuditTests.test_interactive_write_surfaces_are_reported_separately) ... ok
+test_missing_manual_ram_guard_fails_closed (__main__.UbootConfigAuditTests.test_missing_manual_ram_guard_fails_closed) ... ok
+test_real_archived_config_exposes_eeprom_and_filesystem_write_commands (__main__.UbootConfigAuditTests.test_real_archived_config_exposes_eeprom_and_filesystem_write_commands) ... ok
+test_synthetic_minimal_manual_ram_controls_pass_but_never_qualify_boot (__main__.UbootConfigAuditTests.test_synthetic_minimal_manual_ram_controls_pass_but_never_qualify_boot) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+exit=0
+python -B tests/dma/board/test_verify_uboot_review_archive.py -v
+test_exact_authorized_archive_passes_and_never_qualifies_boot (__main__.UbootArchiveVerifierTests.test_exact_authorized_archive_passes_and_never_qualifies_boot) ... ok
+test_inner_digest_mismatch_fails_before_pair_interpretation (__main__.UbootArchiveVerifierTests.test_inner_digest_mismatch_fails_before_pair_interpretation) ... ok
+test_manifest_consistent_but_mismatched_flat_pair_fails (__main__.UbootArchiveVerifierTests.test_manifest_consistent_but_mismatched_flat_pair_fails) ... ok
+test_manifest_consistent_elf_load_byte_mutation_fails_pairing (__main__.UbootArchiveVerifierTests.test_manifest_consistent_elf_load_byte_mutation_fails_pairing) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.427s
+
+OK
+exit=0

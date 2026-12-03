@@ -1,0 +1,14 @@
+archive_sha256=ce9ebb41c4c1bd93248745deea3cb61ade3a19c7d2e0a3bfc64b549c24371122
+COMPLETE=REVIEW_ONLY
+./compiler.txt: OK
+./control.dtb: OK
+./identity.txt: OK
+./kconfig.diff: OK
+./navigator-uboot-review-only.bin: OK
+./source.txt: OK
+./u-boot: OK
+./u-boot-nodtb.bin: OK
+./u-boot.config: OK
+./u-boot.map: OK
+./u-boot.nm.txt: OK
+./u-boot.readelf.txt: OK

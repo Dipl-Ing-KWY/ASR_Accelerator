@@ -1,0 +1,164 @@
+{
+  "archive": {
+    "archive_sha256": "ce9ebb41c4c1bd93248745deea3cb61ade3a19c7d2e0a3bfc64b549c24371122",
+    "archive_size": 1694966,
+    "artifacts": {
+      "type": "directory"
+    }
+  },
+  "artifact_sha256": {
+    "compiler.txt": "a342ff4f36c156e99ffa5cf9e47109e838917b42eda3c6312252e0098dd778a6",
+    "control.dtb": "be6f90025ee0de5a50e5753ad45c640feecb0827cf468c2d17b2a195688f9537",
+    "identity.txt": "94c9e19dc53da27a0c6783a1cfcce00e1e84b44faba7d7f40ccdbba0c24617aa",
+    "kconfig.diff": "5056d47b5463c3276458a275e7efaf824fbec86ac697bf5f3fb74efd35fb5426",
+    "navigator-uboot-review-only.bin": "df4d2968b41f9ea0166d4373d3239c80243d8eebeb1181c2f6e25d261fade169",
+    "source.txt": "412ea7be448d4d46ee9406ab09189d9fa101b92d0c63fb25069f945f1573efa9",
+    "u-boot": "a1395bc0fad309861fa7f8363137ea0f4209ce998a17a7796b652959b377df85",
+    "u-boot-nodtb.bin": "426612b876937ce3189573f654f87aa498828e4a4e22dec2394d058be1067336",
+    "u-boot.config": "7589a38492c7a5d029d514c58f7ade3c27b5c109ae30ef9f33daf451a98fbf5e",
+    "u-boot.map": "66a877f0b36dd8cdc720e5f7fb620d0052c9fcfddbe98fb27a5ef3b75a925dda",
+    "u-boot.nm.txt": "044dcee2029040f450efd5a6824c30b37fa8e9f9b88cf2b94c92c713a2c6f872",
+    "u-boot.readelf.txt": "0eccbf76643321e15fceac813ef5b5377db92037138b437aecc51bba3ffc50a5"
+  },
+  "elf": {
+    "class": "ELF32",
+    "entry_linked": 67108864,
+    "entry_linked_hex": "0x04000000",
+    "machine": "ARM",
+    "pt_load": {
+      "align": 4096,
+      "filesz": 380776,
+      "flags": 7,
+      "memsz": 380776,
+      "offset": 4096,
+      "paddr": 67108864,
+      "type": 1,
+      "vaddr": 67108864
+    },
+    "selected_symbols_linked": {
+      "__bss_end": {
+        "hex": "0x04060ea8",
+        "value": 67505832
+      },
+      "__bss_start": {
+        "hex": "0x040542f0",
+        "value": 67453680
+      },
+      "__image_copy_end": {
+        "hex": "0x040542f0",
+        "value": 67453680
+      },
+      "__image_copy_start": {
+        "hex": "0x04000000",
+        "value": 67108864
+      },
+      "__rel_dyn_end": {
+        "hex": "0x0405cf68",
+        "value": 67489640
+      },
+      "__rel_dyn_start": {
+        "hex": "0x040542f0",
+        "value": 67453680
+      },
+      "_end": {
+        "hex": "0x0405cf68",
+        "value": 67489640
+      },
+      "_image_binary_end": {
+        "hex": "0x0405cf68",
+        "value": 67489640
+      },
+      "_start": {
+        "hex": "0x04000000",
+        "value": 67108864
+      }
+    },
+    "sha256": "a1395bc0fad309861fa7f8363137ea0f4209ce998a17a7796b652959b377df85",
+    "size": 3172084,
+    "type": "ET_EXEC"
+  },
+  "elf_flat_pairing": {
+    "objcopy_gap_intervals_relative": [
+      {
+        "end_exclusive": 960,
+        "objcopy_flat_fill": "0xff",
+        "raw_elf_gap_bytes": "zero",
+        "start": 936
+      },
+      {
+        "end_exclusive": 336024,
+        "objcopy_flat_fill": "0xff",
+        "raw_elf_gap_bytes": "zero",
+        "start": 336023
+      }
+    ],
+    "pt_load_raw_sha256": "cd03109d9368e1cc4ad0aa2be14de43b9a86e286d4f38732e6444aaa353553e9",
+    "section_count": 8
+  },
+  "flat_candidate": {
+    "appended_control_dtb_size": 14128,
+    "nodtb_pairing": "allocated ELF PT_LOAD file-backed sections reconstruct nodtb; objcopy alignment holes are 0xff",
+    "nodtb_size": 380776,
+    "pairing": "flat bytes exactly equal nodtb bytes concatenated with control.dtb",
+    "sha256": "df4d2968b41f9ea0166d4373d3239c80243d8eebeb1181c2f6e25d261fade169",
+    "size": 394904
+  },
+  "historical_identity": "new flat hash differs from the previously hardware-witnessed 41151571 image; no evidence transfer",
+  "intervals": [
+    {
+      "end_exclusive": 67489640,
+      "end_exclusive_hex": "0x0405cf68",
+      "kind": "linked_elf_vaddr_paddr",
+      "name": "PT_LOAD file-backed linked image",
+      "start": 67108864,
+      "start_hex": "0x04000000"
+    },
+    {
+      "end_exclusive": 67453680,
+      "end_exclusive_hex": "0x040542f0",
+      "kind": "linked_map_image_copy",
+      "name": "U-Boot image-copy core",
+      "start": 67108864,
+      "start_hex": "0x04000000"
+    },
+    {
+      "end_exclusive": 67489640,
+      "end_exclusive_hex": "0x0405cf68",
+      "kind": "linked_map_relocation_table",
+      "name": "relocation records",
+      "start": 67453680,
+      "start_hex": "0x040542f0"
+    },
+    {
+      "end_exclusive": 67505832,
+      "end_exclusive_hex": "0x04060ea8",
+      "kind": "linked_map_bss",
+      "name": "BSS clear interval",
+      "start": 67453680,
+      "start_hex": "0x040542f0"
+    },
+    {
+      "end_exclusive": 394904,
+      "end_exclusive_hex": "0x00060698",
+      "kind": "file_offset_only",
+      "name": "flat appended control FDT",
+      "start": 380776,
+      "start_hex": "0x0005cf68"
+    }
+  ],
+  "placement": {
+    "prospective_load_address": null,
+    "reason": "ELF/map values are linked fields; no selected RAM-only boot inputs or execution establish staging/relocation",
+    "runtime_relocation": null,
+    "runtime_stack_heap_scratch": null
+  },
+  "review_limits": [
+    "No VM boot, board boot, or interactive U-Boot command was run by this verifier.",
+    "PT_LOAD PADDR and VADDR are reported as ELF linked fields and are not physical placement proof.",
+    "BSS and relocation table reuse the same linked start; this report records separate linker lifetimes and does not infer simultaneous physical occupancy.",
+    "The appended control FDT is a file offset interval only; its runtime address is unselected."
+  ],
+  "scope": "offline identity, ELF/map pairing, and linked-address intervals only",
+  "source_revision": "a09d2660433d3d1ade6a14a82b21a13c2bbb3821",
+  "status": "PASS"
+}
