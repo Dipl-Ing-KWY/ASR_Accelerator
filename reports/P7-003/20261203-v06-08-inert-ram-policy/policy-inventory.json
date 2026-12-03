@@ -1,0 +1,55 @@
+{
+  "boot_qualified": false,
+  "historical_memreserve_removed_from_proposal": [
+    [
+      789757952,
+      805303572
+    ]
+  ],
+  "newly_disabled_paths": [
+    "/axi/adc@f8007100",
+    "/axi/devcfg@f8007000",
+    "/axi/dma-controller@f8003000",
+    "/axi/efuse@f800d000",
+    "/axi/etb@f8801000",
+    "/axi/funnel@f8804000",
+    "/axi/gpio@e000a000",
+    "/axi/memory-controller@f8006000",
+    "/axi/mmc@e0100000",
+    "/axi/ptm@f889c000",
+    "/axi/ptm@f889d000",
+    "/axi/sram@fffc0000",
+    "/axi/tpiu@f8803000",
+    "/axi/watchdog@f8005000",
+    "/fpga-region",
+    "/options/u-boot",
+    "/pmu@f8891000",
+    "/replicator"
+  ],
+  "preserved_essential_paths": [
+    "/",
+    "/axi",
+    "/axi/cache-controller@f8f02000",
+    "/axi/interrupt-controller@f8f01000",
+    "/axi/serial@e0000000",
+    "/axi/slcr@f8000000",
+    "/axi/slcr@f8000000/clkc@100",
+    "/axi/slcr@f8000000/pinctrl@700",
+    "/axi/slcr@f8000000/rstc@200",
+    "/axi/timer@f8001000",
+    "/axi/timer@f8002000",
+    "/axi/timer@f8f00200",
+    "/axi/timer@f8f00600",
+    "/cpus/cpu@0",
+    "/cpus/cpu@1",
+    "/fixedregulator"
+  ],
+  "proposed_chosen": {
+    "bootargs": "console=ttyPS0,115200 earlycon rdinit=/init ip=off",
+    "stdout-path": "serial0:115200n8"
+  },
+  "reference_sha256": "95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1",
+  "selected_effective_dtb": null,
+  "selected_input_dtb": null,
+  "status": "REVIEW_PROPOSAL_ONLY"
+}

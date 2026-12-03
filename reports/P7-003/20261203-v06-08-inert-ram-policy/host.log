@@ -1,0 +1,20 @@
+reference_sha256=95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1
+proposal_status=REVIEW_PROPOSAL_ONLY
+newly_disabled_paths=18
+boot_qualified=False
+> python -B tests/dma/board/test_w0_ram_maintenance.py -v
+test_enabling_mmc_or_dma_fails_closed (__main__.W0RamMaintenancePolicyTests.test_enabling_mmc_or_dma_fails_closed) ... ok
+test_essential_interrupt_and_clock_masks_must_match (__main__.W0RamMaintenancePolicyTests.test_essential_interrupt_and_clock_masks_must_match) ... ok
+test_extra_properties_and_reserved_memory_fail_closed (__main__.W0RamMaintenancePolicyTests.test_extra_properties_and_reserved_memory_fail_closed) ... ok
+test_missing_essential_uart_or_clock_fails_closed (__main__.W0RamMaintenancePolicyTests.test_missing_essential_uart_or_clock_fails_closed) ... ok
+test_reference_dt_is_rejected_as_it_keeps_boot_devices_active (__main__.W0RamMaintenancePolicyTests.test_reference_dt_is_rejected_as_it_keeps_boot_devices_active) ... ok
+test_stale_initrd_bootargs_and_reservation_fail_closed (__main__.W0RamMaintenancePolicyTests.test_stale_initrd_bootargs_and_reservation_fail_closed) ... ok
+test_synthetic_minimal_policy_candidate_passes (__main__.W0RamMaintenancePolicyTests.test_synthetic_minimal_policy_candidate_passes) ... ok
+test_unknown_compatible_device_fails_closed (__main__.W0RamMaintenancePolicyTests.test_unknown_compatible_device_fails_closed) ... ok
+test_pid1_is_armv7_eabi_single_attempt_then_pause (__main__.W0RamMaintenanceSourceTests.test_pid1_is_armv7_eabi_single_attempt_then_pause) ... ok
+test_pinned_kernel_config_matches_initrd_and_abi_assumptions (__main__.W0RamMaintenanceSourceTests.test_pinned_kernel_config_matches_initrd_and_abi_assumptions) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.468s
+
+OK
