@@ -1,0 +1,11 @@
+python -B scripts/verification/test_w0_boot_worksheet.py -v
+test_default_old_fit_kernel_does_not_bind_replacement_zimage (__main__.W0BootWorksheetTests.test_default_old_fit_kernel_does_not_bind_replacement_zimage) ... ok
+test_hash_mismatch_fails_closed (__main__.W0BootWorksheetTests.test_hash_mismatch_fails_closed) ... ok
+test_missing_proposed_pairs_leave_all_physical_intervals_null (__main__.W0BootWorksheetTests.test_missing_proposed_pairs_leave_all_physical_intervals_null) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
+exit=0
+Actual pinned inputs reproduced: BLOCKED, FIT mismatch, 12 null physical intervals

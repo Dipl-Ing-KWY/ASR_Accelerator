@@ -1,0 +1,73 @@
+{
+  "historical": {
+    "file_sha256": {
+      "W0-CLOCK100-NO-MEDIA-AUDIT.ub": "0840239c81aa13f5cf8a86e43fccd54a498347127a6d51f62b143144c5a56808",
+      "asr-clock100-jtag-ram.tcl": "a2f2471c6c6369a94b1bdf7e4518b2634cf233c7bf5b84db4a986236abb8de30",
+      "navigator-uboot-final.bin": "41151571b127ba3e559d709cc520e104a31a9fe5662834646a2c12ac0fc5186c",
+      "phase2-20261203T143627034Z-uart.log": "6a95902db323b44355456f0bcd537076a20dbff34cfd861c1ec4841c54338979",
+      "resume-verified-ram.tcl": "5b8511163d44450daefac50304df133092724c3fd3538a9a85a5d405c8bf0c3d"
+    },
+    "fit_matches_replacement_kernel": false,
+    "selected_payloads": {
+      "fdt": {
+        "bytes": 14256,
+        "node": "fdt",
+        "sha256": "95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1"
+      },
+      "kernel": {
+        "bytes": 5345008,
+        "node": "kernel",
+        "sha256": "fa3fe00edffa11d9d007430c1282bc5fae1c8e0fb905a8ff95610485d8257cd8"
+      },
+      "ramdisk": {
+        "bytes": 15545620,
+        "node": "ramdisk",
+        "sha256": "fad2178aaf1ea7540d273c76bb0888ba765f1753fbcb19b7a8f2ac5075333bcd"
+      }
+    }
+  },
+  "prospective": {
+    "kernel_archive_sha256": "26aaf2a8f37ff27d57b6f60dddf9368b21cf7778236777239cd3e415e74df8b0",
+    "kernel_members": {
+      "Image": {
+        "bytes": 13879136,
+        "sha256": "9688e816a7464d08ee1c5c7ae9946450b76859207a544a7813e8abc25203c6c0"
+      },
+      "maintenance.config.resolved": {
+        "bytes": 161481,
+        "sha256": "6fe50c79f6ec5d64d30f89e0c7990d3e176bfdf62f9d9ba2bb3dac0053ff7fcb"
+      },
+      "zImage": {
+        "bytes": 5340368,
+        "sha256": "88616c07df080da9d1e742945b6c1142302480687a98b9e3b9142207880363e8"
+      },
+      "zImage-wrapper.disassembly.txt": {
+        "bytes": 224452,
+        "sha256": "132ad2a8ae159796b7d84d78a139780e3fa66172060400420afb8ad7470ef74c"
+      }
+    },
+    "missing_pairs": {
+      "boot_script_and_environment": "Historical commands only; replacement staging, limits and entry context not approved.",
+      "effective_dtb": "Historical inline DT and observed fixups do not identify replacement effective bytes.",
+      "fit_configuration": "No exact FIT selects the replacement zImage.",
+      "initrd": "Historical inline bytes are recoverable; no replacement selection is bound.",
+      "uboot_elf_and_map": "No verified ELF/map pair for the historical no-media binary.",
+      "xsa_and_route": "Historical handoff and route are design evidence only; replacement artifact selection unbound."
+    },
+    "physical_intervals": {
+      "fdt_copies_and_final": null,
+      "fit_staging": null,
+      "initrd_staging_and_relocation": null,
+      "kernel_output_and_bss": null,
+      "linux_early_reservations": null,
+      "uboot_relocation_heap_stack_tables": null,
+      "uboot_staging": null,
+      "wrapper_linked_to_physical": null,
+      "wrapper_self_copy": null,
+      "wrapper_stack_and_heap": null,
+      "wrapper_translation_table": null,
+      "zimage_load": null
+    }
+  },
+  "status": "BLOCKED"
+}
