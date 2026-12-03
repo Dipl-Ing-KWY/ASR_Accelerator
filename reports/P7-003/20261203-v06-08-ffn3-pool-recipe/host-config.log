@@ -1,0 +1,14 @@
+python -B tests/dma/board/test_w0_pool_config_recipe.py
+test_cma_and_debug_mutations_fail_closed (__main__.W0PoolConfigRecipeTests.test_cma_and_debug_mutations_fail_closed) ... ok
+test_duplicate_or_malformed_assignments_are_rejected (__main__.W0PoolConfigRecipeTests.test_duplicate_or_malformed_assignments_are_rejected) ... ok
+test_kernel_command_line_cannot_override_cma (__main__.W0PoolConfigRecipeTests.test_kernel_command_line_cannot_override_cma) ... ok
+test_required_4k_and_noncoherent_direct_path_are_locked (__main__.W0PoolConfigRecipeTests.test_required_4k_and_noncoherent_direct_path_are_locked) ... ok
+test_seed_matches_pinned_archive_and_is_explicitly_unresolved (__main__.W0PoolConfigRecipeTests.test_seed_matches_pinned_archive_and_is_explicitly_unresolved) ... ok
+test_seed_output_is_create_only_and_archive_hash_is_checked (__main__.W0PoolConfigRecipeTests.test_seed_output_is_create_only_and_archive_hash_is_checked) ... ok
+test_valid_resolved_shape_is_accepted_by_independent_policy (__main__.W0PoolConfigRecipeTests.test_valid_resolved_shape_is_accepted_by_independent_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.713s
+
+OK
+exit=0

@@ -1,0 +1,15 @@
+python -B tests/dma/board/test_w0_pool_dt_recipe.py
+test_allowlist_and_page_geometry_are_checked (__main__.W0PoolDtRecipeTests.test_allowlist_and_page_geometry_are_checked) ... ok
+test_memreserve_initrd_and_bootloader_overlap_are_rejected (__main__.W0PoolDtRecipeTests.test_memreserve_initrd_and_bootloader_overlap_are_rejected) ... ok
+test_missing_mapping_and_pool_placement_witness_fails_without_outputs (__main__.W0PoolDtRecipeTests.test_missing_mapping_and_pool_placement_witness_fails_without_outputs) ... ok
+test_parser_records_initrd_and_rejects_dynamic_reserved_pool_and_cma (__main__.W0PoolDtRecipeTests.test_parser_records_initrd_and_rejects_dynamic_reserved_pool_and_cma) ... ok
+test_strict_input_hash_and_bootloader_witness_coverage_fail_closed (__main__.W0PoolDtRecipeTests.test_strict_input_hash_and_bootloader_witness_coverage_fail_closed) ... ok
+test_synthetic_positive_is_only_diagnostic_and_non_deployable (__main__.W0PoolDtRecipeTests.test_synthetic_positive_is_only_diagnostic_and_non_deployable) ... ok
+test_wrong_seed_hash_and_out_of_checkout_evidence_fail_closed (__main__.W0PoolDtRecipeTests.test_wrong_seed_hash_and_out_of_checkout_evidence_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.259s
+
+OK
+PASS structural precheck; physical placement remains UNVERIFIED_ASSERTION_ONLY; deployable=false
+exit=0

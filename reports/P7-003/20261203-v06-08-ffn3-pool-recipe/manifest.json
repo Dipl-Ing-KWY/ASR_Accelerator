@@ -1,0 +1,48 @@
+{
+  "task_id": "P7-003",
+  "gate": "V06-08 fixed FFN3 maintenance-only replacement recipe",
+  "baseline": "18f4ddb7afb8e8d37e40954a6d26ae29c32980ab",
+  "target_revision": "31626ef92ff11f9d3dee01926720572666fcc65a",
+  "deployable": false,
+  "physical_placement": "BLOCKED on independently witnessed DDR-only placement and boot occupancy",
+  "target_build": "not run",
+  "input_sha256": {
+    "kernel-review.tar": "cc6d2e214ee1d4be85f76a7f8890270b43d54bbd9a62ec2ca827058851db286a",
+    "arm-of-review.tar": "41e9eda172f193eb2982545121974d59f2cebf67e2830e9294d3cf0f98a6bfb4",
+    "effective-maintenance.dtb": "95509c013d5af06c7eb60ebec5a783a7eb55aea05c08127da1ac4acf3139dbf1",
+    "routed_tcl_raw_windows_worktree": "ece2c8bf16eefd32723025d4c01d47d673588b046a20d5b84bea8d2f00d5d477",
+    "routed_tcl_normalized_lf": "b1c135f5d42504c14ebc609841fc48e89aa71c96521cc51b0f2a6f07b7fbf874",
+    "archived_production_config_decompressed": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+    "generated_private_config_seed": "452d1b0dcd7a7006973ac562b408534dbb8fc955671cfc715c5b51045ef17bd4"
+  },
+  "tests": {
+    "private_config_host": {
+      "command": "python -B tests/dma/board/test_w0_pool_config_recipe.py",
+      "cases": 7,
+      "exit": 0,
+      "log": "host-config.log"
+    },
+    "placement_host": {
+      "command": "python -B tests/dma/board/test_w0_pool_dt_recipe.py",
+      "cases": 7,
+      "exit": 0,
+      "log": "host-dt.log"
+    },
+    "real_pins_without_placement": {
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "output_created": false,
+      "log": "real-input-blocked.log"
+    }
+  },
+  "roles": {
+    "dispatch": "collaboration.spawn_agent named roles",
+    "asr_implement": "gpt-6-luna high",
+    "asr_verify": "gpt-6-luna high"
+  },
+  "deferred": [
+    "authorized offline target Kconfig resolution and target build",
+    "independent DDR-only identity map plus complete bootloader and replacement image bounds",
+    "selected exclusive pool attachment and no-fallback allocator source and runtime proof"
+  ]
+}

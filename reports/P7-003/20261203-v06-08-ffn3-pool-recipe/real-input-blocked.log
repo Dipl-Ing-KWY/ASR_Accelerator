@@ -1,0 +1,4 @@
+validate_w0_pool_dt.py with the hash-pinned effective DT, real private seed and no placement assertions
+BLOCKED: explicit HP0 DDR allowlist and bootloader exclusion evidence are required
+exit=2
+output_created=False
