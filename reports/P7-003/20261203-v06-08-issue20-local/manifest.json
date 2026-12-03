@@ -1,0 +1,122 @@
+{
+  "task_id": "P7-003",
+  "phase": "V06-08",
+  "issue": 20,
+  "baseline": "53485130c43c486eb6fe822a2183c7a4763d5684",
+  "source_commit": "ca313f1eb7613f963ac8ab0ab59218a91fb3385e",
+  "spec_identity": {
+    "plan_git_blob": "f29c0ccc0eb00403a9c0b82475b379fdf29f9731",
+    "matrix_job_v1_git_blob": "de8e7a44a2b7de87a31839a65b5959a9a2fc31e5",
+    "disabled_overlay_git_blob": "43d500be14c873463c62ccb9d25eee07edaa5fea"
+  },
+  "target": {
+    "revision": "31626ef92ff11f9d3dee01926720572666fcc65a",
+    "release": "6.12.40-xilinx-g31626ef92ff1",
+    "config_sha256": "486ed2baa718eca6aa3ed18e50c7ec1fbe84956615f3b6592d55ad5429bd9486",
+    "module_symvers_sha256": "5ecd00489905f2c56a59cfa9ed4ee1b97ee5928b157de9a6d3b9be1e45b4ee96",
+    "archived_disabled_base_dtb_sha256": "464e60a0a169f22c28b32b4929050de2456044b10d018c0f030da4d889e92707"
+  },
+  "deployable": false,
+  "status": {
+    "clock_local": "DEV_DONE",
+    "production_clock": "BLOCKED",
+    "ffn3_kernel_owner": "BLOCKED",
+    "performance": "DEFERRED",
+    "V06_07": "DEV_DEFERRED",
+    "release": "BLOCKED"
+  },
+  "environment": {
+    "host": "Windows PowerShell and Git Bash",
+    "compiler": "MinGW GCC 6.3.0",
+    "python": "Python 3.11.5",
+    "dtc": "Vivado 2025.2 dtc v1.7.0+",
+    "normal_exec": "Windows runtime provisioning unavailable, approved local PowerShell used"
+  },
+  "agent_roles": {
+    "supervisor_requested": "gpt-6.2-sol medium",
+    "supervisor_runtime_identity": "independent query unavailable",
+    "dispatch": "collaboration.spawn_agent named roles",
+    "asr_implement": "gpt-6-luna high",
+    "asr_verify": "gpt-6-luna high"
+  },
+  "supplied_clock_evidence": {
+    "original_sd_ctrl": "00600600",
+    "original_sd_restored_verified": true,
+    "jtag_fsbl": {
+      "ctrl": "00300600",
+      "pll": "00036008",
+      "lock": "0000003f",
+      "gate": "00000000",
+      "mode": "00000000"
+    },
+    "no_media_linux": {
+      "ctrl": "00300600",
+      "pll": "00036000",
+      "lock": "0000003f",
+      "gate": "00000000",
+      "ps_hz": 33333333,
+      "ccf_hz": 99999999,
+      "running": 1,
+      "bypass": 0,
+      "pl_mmio": false,
+      "asr_dma": false
+    }
+  },
+  "tests": {
+    "clock": {
+      "command": "bash scripts/verification/test_w0_clock100.sh",
+      "exit": 0,
+      "shell_cases": 14,
+      "legacy_cases": 2,
+      "c_classifier_cases": 17,
+      "fsbl_formats": [
+        "XSA",
+        "ELF",
+        "BOOT"
+      ],
+      "log": "host-clock.log",
+      "oracle": "tests/dma/board/w0_clock_predicate_test.c at source_commit"
+    },
+    "pack_stage": {
+      "commands": [
+        "bash scripts/build/prepare_navigator_w0_linux.sh pack NEW_DIR",
+        "bash scripts/build/stage_w0_static_owner.sh NEW_DIR"
+      ],
+      "exit": 0,
+      "review_tar_sha256": "e377a82efa6d01c2d348b65c78211805507a34d2d81160fa890d50def84e4809",
+      "log": "host-stage.log"
+    },
+    "overlay": {
+      "commands": [
+        "dtc -@ -I dts -O dtb -o OUT ps/driver/dts/navigator-w0-review.dtso",
+        "dtc -I dtb -O dts OUT"
+      ],
+      "exit": 0,
+      "sha256": "13852e8bac5c37ef19204a7e72e5bcbe7bbd82abc8438ff466b878a6ad470adc",
+      "log": "overlay-host.log"
+    },
+    "full_pack": {
+      "command": "bash scripts/verification/test_w0_linux_pack.sh",
+      "exit": 1,
+      "scope": "archive hash, two identities and 14 C retirement cases passed on MinGW retry; C++ thread support unavailable",
+      "log": "host-pack.log"
+    },
+    "ffn3": {
+      "command": "bash scripts/verification/run_w0_fixed_smoke.sh",
+      "retry_exit": 0,
+      "scope": "host replay with a fixed-width Linux UAPI type shim; 6144 words, one publication and three quarantine cases",
+      "log": "host-fixed-ffn3.log",
+      "a_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+      "bpanel_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+      "c_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb"
+    }
+  },
+  "deferred_tests": [
+    "target module Kbuild/MODPOST and private kernel build",
+    "exact FIT/DT composition and target production DT consumer audit",
+    "production SD cold boot and calibrated FCLK0 measurement",
+    "pinned driver-core lifetime audit and permanent DMA/IRQ owner kernel tests",
+    "real W0 DMA, IRQ retirement, cache visibility and fault isolation",
+    "board paired performance, V06-07 enablement and release qualification"
+  ]
+}

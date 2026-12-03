@@ -1,0 +1,22 @@
+ca313f1eb7613f963ac8ab0ab59218a91fb3385e
+bash scripts/verification/run_w0_fixed_smoke.sh
+HOST: 12288 INT32 matched; 73728 logical M8 vectors
+reports/P7-001/20261201-u2-t5-byte-02/p2.a.bin: OK
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.CP3gR2hA9E/p2.bpanel.i8: OK
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.CP3gR2hA9E/p2.c.i32le: OK
+In file included from tests/dma/board/w0_fixed_smoke/../../../../ps/driver/asr_matrix_submit_v1.h:3:0,
+                 from tests/dma/board/w0_fixed_smoke/../../../../ps/driver/asr_matrix_w0_review.h:5,
+                 from tests/dma/board/w0_fixed_smoke/lease.h:6,
+                 from tests/dma/board/w0_fixed_smoke/replay.c:8:
+c:\users\weiyi\asr-v06-w0-continuation\checkout\ps\include\asr_matrix_job_v1.h:4:25: fatal error: linux/ioctl.h: No such file or directory
+ #include <linux/ioctl.h>
+                         ^
+compilation terminated.
+exit=1
+retry with fixed-width Linux UAPI type shim and empty ioctl.h for MinGW host fixture
+HOST: 12288 INT32 matched; 73728 logical M8 vectors
+reports/P7-001/20261201-u2-t5-byte-02/p2.a.bin: OK
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.IwPsAIr7fP/p2.bpanel.i8: OK
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.IwPsAIr7fP/p2.c.i32le: OK
+FFN3 HOST: 6144 Golden words; normal publish once; withheld B, missing IRQ exit and corrupt C quarantined; all retries denied
+retry exit=0

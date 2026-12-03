@@ -1,0 +1,11 @@
+ca313f1eb7613f963ac8ab0ab59218a91fb3385e
+bash -n on the changed Bash build entries and sh -n on the clock-only checker
+prepare_navigator_w0_linux.sh pack twice, compare bytes, verify checksum, inspect header entries
+w0-review.tar.gz: OK
+e377a82efa6d01c2d348b65c78211805507a34d2d81160fa890d50def84e4809 *w0-review.tar.gz
+ps/driver/asr_w0_clock.h
+ps/driver/asr_w0_clock_linux.h
+stage_w0_static_owner.sh and confirm identical headers and builtin driver
+	.driver = { .suppress_bind_attrs = true, .name = "asr-matrix-w0-review", .of_match_table = asr_w0_matches },
+builtin_platform_driver(asr_w0_driver);
+exit=0

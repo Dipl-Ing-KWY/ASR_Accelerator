@@ -1,0 +1,47 @@
+ca313f1eb7613f963ac8ab0ab59218a91fb3385e
+bash scripts/verification/test_w0_clock100.sh
+PASS three pinned 6x3 IO-PLL init entries xsa d1e4d13e5d3a2bb0d45c8ed957ba33430bf0400d69f969f8bf9488790695c9ef
+unexpected PS7 FCLK0 init entries [(66076464, 6292992), (66076464, 6292992), (66076464, 6292992)]
+table offsets ['0x40', '0x50', '0x60']
+PASS three pinned 6x3 IO-PLL init entries elf 4a257415f018d95df4c9119233322666705979328fa8d1e38da7932420468752
+table offsets ['0x40', '0x50', '0x60']
+unexpected PS7 FCLK0 init entries [(66076464, 6292992), (66076464, 6292992), (66076464, 6292992)]
+table offsets ['0x100', '0x110', '0x120']
+PASS three pinned 6x3 IO-PLL init entries boot 42a8ef6ac1bd0ab43b189b3b990510fb68c2d35b1b73ad070198b34bdf94dca5
+table offsets ['0x100', '0x110', '0x120']
+unexpected PS7 FCLK0 init entries [(66076464, 6292992), (66076464, 6292992), (66076464, 6292992)]
+PASS fsbl_qual_mode exit=0
+PASS linux_late_init_witness exit=0
+PASS wrong_source exit=1
+PASS wrong_dividers_same_rate exit=1
+PASS restored_sd_50mhz exit=1
+PASS forced_bypass exit=1
+PASS effective_strap_bypass exit=1
+PASS force_control_strap_clear exit=0
+PASS wrong_feedback_divider exit=1
+PASS unlocked_pll exit=1
+PASS closed_gate exit=1
+PASS pll_reset exit=1
+PASS pll_powerdown exit=1
+PASS missing_boot_mode exit=1
+PASS legacy default T5 check
+PASS legacy BTT19 check
+HOST: source/ELF/BOOT and fail-closed live clock checks passed
+PASS Linux late-init witness nominal=99999999
+PASS qualified mode with strap clear nominal=99999999
+PASS wrong source with same CCF rate nominal=0
+PASS noncanonical source encoding 1 nominal=0
+PASS wrong dividers with same CCF rate nominal=0
+PASS restored SD 50 MHz dividers nominal=0
+PASS effective bypass from latched strap nominal=0
+PASS forced PLL bypass nominal=0
+PASS QUAL clear uses FORCE bit nominal=99999999
+PASS unlocked IO PLL nominal=0
+PASS closed FCLK0 gate nominal=0
+PASS IO PLL held in reset nominal=0
+PASS IO PLL powered down nominal=0
+PASS wrong IO PLL feedback divider nominal=0
+PASS wrong PS reference nominal=0
+PASS CCF clock disabled nominal=0
+PASS CCF and register-derived rates disagree nominal=0
+exit=0

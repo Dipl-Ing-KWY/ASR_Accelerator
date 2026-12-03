@@ -1,0 +1,34 @@
+dtc --version
+Version: DTC v1.7.0+
+dtc -@ -I dts -O dtb -o build/host/w0-local-tmp/w0-overlay.dtbo ps/driver/dts/navigator-w0-review.dtso
+compile exit=0
+dtc -I dtb -O dts build/host/w0-local-tmp/w0-overlay.dtbo
+/dts-v1/;
+
+/ {
+
+	fragment@0 {
+		target-path = "/";
+
+		__overlay__ {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			matrix@43c40000 {
+				compatible = "asr,matrix-job-v1";
+				reg = <0x43c40000 0x10000>;
+				interrupt-parent = <0xffffffff>;
+				interrupts = <0x00 0x1f 0x04>;
+				status = "disabled";
+			};
+		};
+	};
+
+	__fixups__ {
+		intc = "/fragment@0/__overlay__/matrix@43c40000:interrupt-parent:0";
+	};
+};
+<stdout>: Warning (interrupts_property): /fragment@0/__overlay__/matrix@43c40000:interrupt-parent: Invalid phandle
+<stdout>: Warning (interrupts_property): /fragment@0/__overlay__/matrix@43c40000: Missing interrupt-parent
+decode exit=0
+dtbo sha256=13852e8bac5c37ef19204a7e72e5bcbe7bbd82abc8438ff466b878a6ad470adc

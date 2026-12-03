@@ -1,0 +1,124 @@
+bash scripts/verification/test_w0_linux_pack.sh
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.ZCgaL72Xsv/archived.config: OK
+In file included from tests/dma/mock/../../../ps/driver/asr_matrix_submit_v1.h:3:0,
+                 from tests/dma/mock/../../../ps/driver/asr_matrix_w0_review.h:5,
+                 from tests/dma/mock/w0_driver_retire.c:5:
+tests/dma/mock/../../../ps/driver/../include/asr_matrix_job_v1.h:4:25: fatal error: linux/ioctl.h: No such file or directory
+ #include <linux/ioctl.h>
+                         ^
+compilation terminated.
+exit=1
+retry with fixed-width Linux UAPI type shim and empty ioctl.h for MinGW host fixture
+/c/Users/weiyi/ASR-v06-w0-continuation/checkout/build/host/w0-local-tmp/tmp.c1JxQqfgbm/archived.config: OK
+W0 HOST: 2 identity checks; 14 retirement cases with duplicate/late IRQ and next START checked
+tests/dma/mock/w0_driver_lifetime.cc:22:24: error: field 'waiting' has incomplete type 'std::promise<void>'
+     std::promise<void> waiting;
+                        ^~~~~~~
+In file included from tests/dma/mock/w0_driver_lifetime.cc:5:0:
+c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\future:124:11: note: declaration of 'class std::promise<void>'
+     class promise;
+           ^~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:23:10: error: 'thread' in namespace 'std' does not name a type
+     std::thread &handler;
+          ^~~~~~
+tests/dma/mock/w0_driver_lifetime.cc: In static member function 'static int retirement::sync_irq(void*)':
+tests/dma/mock/w0_driver_lifetime.cc:36:15: error: 'struct irq_barrier' has no member named 'handler'
+         r.irq.handler.join();
+               ^~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc: At global scope:
+tests/dma/mock/w0_driver_lifetime.cc:55:10: error: 'mutex' in namespace 'std' does not name a type
+     std::mutex process_lock;
+          ^~~~~
+tests/dma/mock/w0_driver_lifetime.cc: In member function 'bool device_anchor::begin(unsigned int)':
+tests/dma/mock/w0_driver_lifetime.cc:64:25: error: 'mutex' is not a member of 'std'
+         std::lock_guard<std::mutex> guard(process_lock);
+                         ^~~
+tests/dma/mock/w0_driver_lifetime.cc:64:35: error: template argument 1 is invalid
+         std::lock_guard<std::mutex> guard(process_lock);
+                                   ^
+tests/dma/mock/w0_driver_lifetime.cc:64:43: error: 'process_lock' was not declared in this scope
+         std::lock_guard<std::mutex> guard(process_lock);
+                                           ^~~~~~~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:64:37: error: unused variable 'guard' [-Werror=unused-variable]
+         std::lock_guard<std::mutex> guard(process_lock);
+                                     ^~~~~
+tests/dma/mock/w0_driver_lifetime.cc: In member function 'void device_anchor::detach(bool)':
+tests/dma/mock/w0_driver_lifetime.cc:72:25: error: 'mutex' is not a member of 'std'
+         std::lock_guard<std::mutex> guard(process_lock);
+                         ^~~
+tests/dma/mock/w0_driver_lifetime.cc:72:35: error: template argument 1 is invalid
+         std::lock_guard<std::mutex> guard(process_lock);
+                                   ^
+tests/dma/mock/w0_driver_lifetime.cc:72:43: error: 'process_lock' was not declared in this scope
+         std::lock_guard<std::mutex> guard(process_lock);
+                                           ^~~~~~~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:72:37: error: unused variable 'guard' [-Werror=unused-variable]
+         std::lock_guard<std::mutex> guard(process_lock);
+                                     ^~~~~
+tests/dma/mock/w0_driver_lifetime.cc: In member function 'bool device_anchor::finish(const asr_w0_terminal*, irq_barrier&)':
+tests/dma/mock/w0_driver_lifetime.cc:77:25: error: 'mutex' is not a member of 'std'
+         std::lock_guard<std::mutex> guard(process_lock);
+                         ^~~
+tests/dma/mock/w0_driver_lifetime.cc:77:35: error: template argument 1 is invalid
+         std::lock_guard<std::mutex> guard(process_lock);
+                                   ^
+tests/dma/mock/w0_driver_lifetime.cc:77:43: error: 'process_lock' was not declared in this scope
+         std::lock_guard<std::mutex> guard(process_lock);
+                                           ^~~~~~~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:77:37: error: unused variable 'guard' [-Werror=unused-variable]
+         std::lock_guard<std::mutex> guard(process_lock);
+                                     ^~~~~
+tests/dma/mock/w0_driver_lifetime.cc: In function 'void exercise(outcome)':
+tests/dma/mock/w0_driver_lifetime.cc:90:24: error: aggregate 'std::promise<void> allow_response' has incomplete type and cannot be defined
+     std::promise<void> allow_response;
+                        ^~~~~~~~~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:92:5: error: 'thread' is not a member of 'std'
+     std::thread handler([&]{
+     ^~~
+tests/dma/mock/w0_driver_lifetime.cc:98:6: error: expected primary-expression before ')' token
+     });
+      ^
+tests/dma/mock/w0_driver_lifetime.cc:99:25: error: 'handler' was not declared in this scope
+     irq_barrier irq{{}, handler, test != outcome::cache_failure};
+                         ^~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:103:5: error: 'thread' is not a member of 'std'
+     std::thread worker;
+     ^~~
+tests/dma/mock/w0_driver_lifetime.cc:106:9: error: 'worker' was not declared in this scope
+         worker = std::thread([&]{ retired = anchor.finish(&terminal, irq); });
+         ^~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:106:18: error: 'thread' is not a member of 'std'
+         worker = std::thread([&]{ retired = anchor.finish(&terminal, irq); });
+                  ^~~
+tests/dma/mock/w0_driver_lifetime.cc:117:24: error: aggregate 'std::promise<void> go' has incomplete type and cannot be defined
+     std::promise<void> go, close_started, unbind_started;
+                        ^~
+tests/dma/mock/w0_driver_lifetime.cc:117:28: error: aggregate 'std::promise<void> close_started' has incomplete type and cannot be defined
+     std::promise<void> go, close_started, unbind_started;
+                            ^~~~~~~~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:117:43: error: aggregate 'std::promise<void> unbind_started' has incomplete type and cannot be defined
+     std::promise<void> go, close_started, unbind_started;
+                                           ^~~~~~~~~~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:119:5: error: 'thread' is not a member of 'std'
+     std::thread close([&]{ start.wait(); close_started.set_value(); anchor.detach(true); });
+     ^~~
+tests/dma/mock/w0_driver_lifetime.cc:119:91: error: expected primary-expression before ')' token
+     std::thread close([&]{ start.wait(); close_started.set_value(); anchor.detach(true); });
+                                                                                           ^
+tests/dma/mock/w0_driver_lifetime.cc:120:5: error: 'thread' is not a member of 'std'
+     std::thread unbind([&]{ start.wait(); unbind_started.set_value(); anchor.detach(false); });
+     ^~~
+tests/dma/mock/w0_driver_lifetime.cc:120:94: error: expected primary-expression before ')' token
+     std::thread unbind([&]{ start.wait(); unbind_started.set_value(); anchor.detach(false); });
+                                                                                              ^
+tests/dma/mock/w0_driver_lifetime.cc:126:9: error: 'worker' was not declared in this scope
+         worker.join(); // finish joined the handler before the CPU copy
+         ^~~~~~
+tests/dma/mock/w0_driver_lifetime.cc:128:5: error: 'close' was not declared in this scope
+     close.join();
+     ^~~~~
+tests/dma/mock/w0_driver_lifetime.cc:129:5: error: 'unbind' was not declared in this scope
+     unbind.join();
+     ^~~~~~
+cc1plus.exe: all warnings being treated as errors
+retry exit=1
