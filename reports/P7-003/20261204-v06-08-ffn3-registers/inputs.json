@@ -1,0 +1,25 @@
+{
+  "scope": "same C core with injected HOST backend, no Linux device or hardware",
+  "host_compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "arm_core": {
+    "compiler": "arm-amd-linux-gnueabi-gcc.exe (GCC) 13.4.0",
+    "sha256": "e29431f73ba5181b85ad7bf5bdc09ae282137ccdb8ac08e6acd4496ed295cb2b",
+    "scope": "freestanding C with installed Linux UAPI headers, no configured kernel build"
+  },
+  "arm_backing": {
+    "compiler": "arm-amd-linux-gnueabi-gcc.exe (GCC) 13.4.0",
+    "sha256": "d33a0f9ca48926abba3501eb891835d95ec15f12bc1dc33b602af81ad6d3910e",
+    "scope": "freestanding C with installed Linux UAPI headers, no configured kernel build"
+  },
+  "rtl_contract": {
+    "descriptor.hex": "28b9e1d26367fe085b212a1fdb501b0bfb5c3faf3bbea7c2290b0f0e92c45bd4",
+    "identity.txt": "b7e28e677f8af7d98d5ef0b3e7c621262833cd9ca9f7444af8e4322420468a36",
+    "terminal.txt": "f0f19900c6e4a4ac1a842bd664a13447295218421286d1406a59f529b2260ee5",
+    "ack.txt": "e9dfedd5a4aa883d52ea525a118e469a97a07c0796dc9ecda42a6e2fd333a457"
+  },
+  "arm_registers": {
+    "compiler": "arm-amd-linux-gnueabi-gcc.exe (GCC) 13.4.0",
+    "sha256": "d29cf8147da53a5160d582877ff83d57ffa5b144760cb25693594d1bf5a83fde",
+    "scope": "freestanding C with installed Linux UAPI headers, no configured kernel build"
+  }
+}

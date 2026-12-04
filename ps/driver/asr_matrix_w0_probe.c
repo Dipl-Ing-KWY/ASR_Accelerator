@@ -11,6 +11,7 @@
 #include <linux/sizes.h>
 #include "asr_w0_clock_linux.h"
 #include "asr_matrix_w0_review.h"
+#include "asr_matrix_w0_regmap.h"
 
 static irqreturn_t asr_w0_disabled_irq(int irq, void *data)
 {
@@ -92,11 +93,15 @@ static int asr_w0_probe(struct platform_device *pdev)
 	regs = devm_ioremap_resource(&pdev->dev, res);
 	if (IS_ERR(regs))
 		return PTR_ERR(regs);
-	if (!asr_w0_identity_ok(readl(regs), readl(regs + 4),
-				readl(regs + 8), readl(regs + 12)))
+	if (!asr_w0_identity_ok(readl(regs + ASR_W0_REG_ID),
+				readl(regs + ASR_W0_REG_BUILD),
+				readl(regs + ASR_W0_REG_CONFIG),
+				readl(regs + ASR_W0_REG_ABI)))
 		return -ENODEV;
-	if (readl(regs + 20) || readl(regs + 24) ||
-	    readl(regs + 72) || readl(regs + 76))
+	if (readl(regs + ASR_W0_REG_STATUS) != ASR_W0_STATUS_READY ||
+	    readl(regs + ASR_W0_REG_ERROR) ||
+	    readl(regs + ASR_W0_REG_RD_PENDING) ||
+	    readl(regs + ASR_W0_REG_WR_PENDING))
 		return -EBUSY;
 	/* Exclusive ownership probe only. The line stays disabled throughout. */
 	return devm_request_irq(&pdev->dev, irq, asr_w0_disabled_irq,

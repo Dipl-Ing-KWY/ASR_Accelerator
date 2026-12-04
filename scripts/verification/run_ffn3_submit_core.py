@@ -1,10 +1,11 @@
-"""Run the W0 FFN3 submit core or its dedicated-backing integration on HOST."""
+"""Run the W0 FFN3 submit core, backing or register integration on HOST."""
 
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,6 +13,8 @@ CORE = "ps/driver/asr_matrix_w0_submit_core.c"
 TEST = "tests/dma/board/w0_fixed_smoke/submit_core_test.c"
 BACKING = "ps/driver/asr_matrix_w0_backing.c"
 BACKING_TEST = "tests/dma/board/w0_fixed_smoke/backing_test.c"
+REGISTERS = "ps/driver/asr_matrix_w0_regs.c"
+REGISTER_TEST = "tests/dma/board/w0_fixed_smoke/register_test.c"
 FLAGS = ["-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "-Ips/driver"]
 
 
@@ -34,6 +37,71 @@ def host_headers(out):
         " | ((unsigned)(type)<<8) | (unsigned)(nr))\n")
     (linux / "errno.h").write_text("#pragma once\n#include <errno.h>\n")
     return ["-I" + str(linux.parent)]
+
+
+def verify_register_contract(receipt):
+    header = (ROOT / "ps/driver/asr_matrix_w0_regmap.h").read_text()
+    rtl = (ROOT / "pl/rtl/integration/matrix_w0_mmio.sv").read_text()
+    tb = (ROOT / "pl/tb/dataflow/matrix_mmio_driver.svh").read_text()
+    defs = {name: int(number) for name, number in
+            re.findall(r"^#define ASR_W0_(\w+)\s+(\d+)u$", header, re.M)}
+    fields = ("32'h4d4a5631", "32'hf6060001", "32'hf6064001", "1",
+              "state", "error_code", "node", "generation[31:0]", "generation[63:32]",
+              "a_base", "b_base", "c_base", "za_word")
+    keys = ("ID", "BUILD", "CONFIG", "ABI", "STATUS", "ERROR", "NODE", "GEN_LO",
+            "GEN_HI", "A", "B", "C", "ZA")
+    reads = dict(re.findall(r"^\s*(\d+):\s+reg_rdata=(.*?);", rtl, re.M))
+    for key, field in zip(keys, fields):
+        if reads.get(str(defs["REG_" + key])) != field:
+            raise ValueError(f"W0 RTL read-map mismatch for {key}")
+    for key, field in zip(keys[6:], fields[6:]):
+        if not re.search(rf"^\s*{defs['REG_' + key]}:\s+{re.escape(field)}<=reg_wdata;", rtl, re.M):
+            raise ValueError(f"W0 RTL shadow-map mismatch for {key}")
+    compact = re.sub(r"\s+", "", rtl)
+    clauses = (
+        f"wirectrl=wr_addr=={defs['REG_CONTROL']}&&wr_strb==15;",
+        f"reg_wdata=={defs['CMD_START']}&&state==READY",
+        f"wireack=wr_commit&&ctrl&&reg_wdata=={defs['CMD_ACK']}&&state==COMPLETE;",
+        f"READY={defs['STATUS_READY']},BUSY=1,COMPLETE={defs['STATUS_COMPLETE']}",
+        "elseif(ack)beginstate<=READY;irq<=0;end",
+        "reg_rdata=count[(rd_addr-56)>>2];",
+        "count[2]==(ffn3?143360:544768)&&count[3]==24576&&count[4]==0&&count[5]==0",
+    )
+    if not all(clause in compact for clause in clauses):
+        raise ValueError("W0 RTL START, ACK or retirement contract changed")
+    for index, key in enumerate(("RD_BYTES", "WR_BYTES", "RD_PENDING", "WR_PENDING"), 2):
+        if defs["REG_" + key] != 56 + 4 * index:
+            raise ValueError(f"W0 RTL counter-map mismatch for {key}")
+    terminal_order = ("STATUS", "ERROR", "NODE", "GEN_LO", "GEN_HI",
+                      "RD_BYTES", "WR_BYTES", "RD_PENDING", "WR_PENDING")
+    exporter = tb.split("task export_ffn3_terminal;", 1)[1].split("endtask", 1)[0]
+    reads = re.findall(r"\bmm_read\((\d+),", exporter)
+    expected = [str(defs["REG_" + key]) for key in (*terminal_order, "STATUS")]
+    if reads != expected or f"mm_write({defs['REG_CONTROL']},{defs['CMD_ACK']})" not in exporter:
+        raise ValueError("W0 XSim receipt exporter differs from the register map")
+    print("PASS W0 C offsets match RTL decode, shadow writes, START/ACK and XSim terminal export")
+    if not receipt:
+        return "RTL and exporter checked; receipt files not supplied"
+    evidence = ROOT / "reports/P7-003/20261204-v06-08-ffn3-runtime-replay"
+    pinned = dict(line.split("=", 1) for line in (evidence / "replay.manifest").read_text().splitlines())
+    hashes = {
+        "descriptor.hex": json.loads((evidence / "inputs.json").read_text())["rtl_descriptors"][0],
+        "identity.txt": pinned["identity_sha256"],
+        "terminal.txt": pinned["terminal0_sha256"],
+        "ack.txt": pinned["ack0_sha256"],
+    }
+    for name, expected_hash in hashes.items():
+        if hashlib.sha256((receipt / name).read_bytes()).hexdigest() != expected_hash:
+            raise ValueError(f"prior XSim receipt mismatch: {name}")
+    terminal = list(map(int, (receipt / "terminal.txt").read_text().split()))
+    ack = list(map(int, (receipt / "ack.txt").read_text().split()))
+    descriptor = [int(word, 16) for word in (receipt / "descriptor.hex").read_text().split()]
+    if (terminal != [descriptor[1] | (descriptor[2] << 32), defs["STATUS_COMPLETE"], 0,
+                     descriptor[0], 143360, 24576, 0, 0]
+            or ack != [1, 0, defs["STATUS_READY"]]):
+        raise ValueError("XSim receipt does not match the fixed terminal and ACK contract")
+    print("PASS archived XSim generation-1 descriptor, identity, terminal and ACK fingerprints")
+    return hashes
 
 
 def arm_compile(cc, out, source, label):
@@ -64,14 +132,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("cc", "out", "arm-cc"):
         parser.add_argument("--" + arg, type=lambda s: Path(s).resolve(), required=arg != "arm-cc")
-    parser.add_argument("--backing", action="store_true", help="run the dedicated backing integration")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--backing", action="store_true", help="run the dedicated backing integration")
+    modes.add_argument("--registers", action="store_true", help="run the ordered register integration")
+    parser.add_argument("--xsim-receipt", type=Path, help="existing generation-1 XSim output directory")
     args = parser.parse_args()
+    if args.xsim_receipt and not args.registers:
+        parser.error("--xsim-receipt requires --registers")
     out = args.out
     if ROOT / "build" not in out.parents or out.exists():
         parser.error("--out must be a fresh directory beneath checkout build/")
     out.mkdir(parents=True)
     host = out / ("w0-submit-core.exe" if os.name == "nt" else "w0-submit-core")
-    test_sources = (BACKING, BACKING_TEST) if args.backing else (TEST,)
+    contract = verify_register_contract(args.xsim_receipt) if args.registers else None
+    test_sources = ((BACKING, REGISTERS, REGISTER_TEST) if args.registers else
+                    (BACKING, BACKING_TEST) if args.backing else (TEST,))
     run(args.cc, *FLAGS, *host_headers(out), CORE, *test_sources, "-o", host)
     log = run(host, capture=True)
     (out / "host.log").write_text(log + "\n", encoding="utf-8")
@@ -81,9 +156,13 @@ def main():
         "host_compiler": run(args.cc, "--version", capture=True).splitlines()[0],
         "arm_core": arm_compile(args.arm_cc, out, CORE, "submit-core") if args.arm_cc else "not requested",
     }
-    if args.backing:
+    if args.backing or args.registers:
         evidence["arm_backing"] = (arm_compile(args.arm_cc, out, BACKING, "backing")
                                    if args.arm_cc else "not requested")
+    if args.registers:
+        evidence["rtl_contract"] = contract
+        evidence["arm_registers"] = (arm_compile(args.arm_cc, out, REGISTERS, "registers")
+                                     if args.arm_cc else "not requested")
     (out / "inputs.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
 

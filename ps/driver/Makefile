@@ -10,4 +10,4 @@ obj-m += asr_matrix_w0_probe.o
 endif
 
 # Explicit Kbuild object target for offline review. No module links this core.
-targets += asr_matrix_w0_submit_core.o asr_matrix_w0_backing.o
+targets += asr_matrix_w0_submit_core.o asr_matrix_w0_backing.o asr_matrix_w0_regs.o
