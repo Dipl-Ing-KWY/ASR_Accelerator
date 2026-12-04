@@ -1,5 +1,7 @@
 # Non-submitting SMP observer build
 
+The exact artifacts now have a [guarded one-entry run](linux-resource-launch.md). The build record below remains the artifact provenance.
+
 Komma's saved cold verification passed all seven groups in one connection. I verified the two file hashes and reran only the saved-evidence parser. CPU0 is still reported halted at `0xe3c8` with the pinned PL configured and no Linux, SD or DMA in that session. The seven results are pre-Linux observations.
 
 | File in `build/w0-board-batch-cold-20261204-234059825` | SHA-256 |

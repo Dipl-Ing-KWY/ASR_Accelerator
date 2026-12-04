@@ -64,17 +64,22 @@ def verify_stage(run, stage, exit_code):
               "launch": "OBSERVED_CPU0_RESUME_REQUESTED"}[stage]
     if exit_code != 0 or log.splitlines().count(marker) != 1 or "BLOCKED:" in log:
         raise ValueError(f"{stage} lacks zero exit and its unique terminal marker")
+    verify_readbacks(run, PAYLOADS)
+
+
+def verify_readbacks(run, payloads):
+    log = text(run / "xsdb.log")
     expected_lines = [f"PA_READBACK address={address} bytes={count} sha256={digest}"
-                      for address, count, digest in PAYLOADS.values()]
+                      for address, count, digest in payloads.values()]
     if [line for line in log.splitlines() if line.startswith("PA_READBACK ")] != expected_lines:
         raise ValueError(f"{stage} readback receipts do not match all three pinned payloads")
-    for name, (_, count, digest) in PAYLOADS.items():
+    for name, (_, count, digest) in payloads.items():
         file = run / "readback" / name
         if file.stat().st_size != count or sha(file) != digest:
             raise ValueError(f"saved PA readback does not match: {name}")
 
 
-def deadline_wait(child, log, *, total, idle=None, peer=None):
+def deadline_wait(child, log, *, total, idle=None, peer=None, ready=None):
     start = progress = time.monotonic()
     size = 0
     while True:
@@ -89,6 +94,8 @@ def deadline_wait(child, log, *, total, idle=None, peer=None):
             return status
         if peer is not None and peer.poll() is not None:
             raise RuntimeError("receive-only UART exited while XSDB was active")
+        if ready is not None and ready():
+            return None
         time.sleep(0.2)
 
 

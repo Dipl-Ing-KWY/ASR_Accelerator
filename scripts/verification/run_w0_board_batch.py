@@ -49,8 +49,9 @@ def expand(requested):
     return [group for group in COLD if group in selected | {"session"}]
 
 
-def verify_live_inputs():
-    if SMP_LAUNCH_LOCK.exists():
+def verify_live_inputs(*, owned_smp_run=None):
+    if SMP_LAUNCH_LOCK.exists() and (owned_smp_run is None or
+                                    SMP_LAUNCH_LOCK.read_text(encoding="ascii").strip() != owned_smp_run):
         raise ValueError("a separate SMP launch has an active or unresolved lock")
     if not XSDB.is_file() or sha(XSDB_SOURCE) != XSDB_SOURCE_SHA256:
         raise ValueError("reviewed installed XSDB unavailable")
@@ -72,11 +73,12 @@ def child_command(args, selected):
     return windows_command(XSDB, TCL, selected)
 
 
-def windows_command(launcher, script, selected):
+def windows_command(launcher, script, selected, *, consent=CONSENT):
     shell = os.environ["ComSpec"]
     if any(re.search(r'["%&|<>^!\r\n]', str(path)) for path in (shell, launcher, script)):
         raise ValueError("unsupported Windows command path")
-    return f'"{shell}" /d /s /c ""{launcher}" "{script}" {CONSENT} {" ".join(selected)}"'
+    arguments = " ".join((consent, *selected))
+    return f'"{shell}" /d /s /c ""{launcher}" "{script}" {arguments}"'
 
 
 def decode_cold(log, selected, code, timeout):
