@@ -49,9 +49,13 @@ def main():
                             required=option != "arm-cxx")
     parser.add_argument("--linux-one", action="store_true",
                         help="cross-link the real fd transport and one-job Linux entry point")
+    parser.add_argument("--static-one", action="store_true",
+                        help="link the one-job CLI without a target dynamic loader")
     args = parser.parse_args()
     if args.linux_one and not args.arm_cxx:
         parser.error("--linux-one requires --arm-cxx")
+    if args.static_one and not args.linux_one:
+        parser.error("--static-one requires --linux-one")
     out = args.out
     if ROOT / "build" not in out.parents or out.exists():
         parser.error("--out must be a fresh directory beneath checkout build/")
@@ -104,14 +108,19 @@ def main():
         if args.linux_one:
             program = out / "w0-ffn3-one"
             command(args.arm_cxx, *flags, "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard",
+                    *(["-static"] if args.static_one else []),
                     *SOURCES[:2], "ps/pl_hal/linux_ffn3_fd.cc",
                     "tests/dma/board/w0_fixed_smoke/linux_one_job.cc", "-o", program)
-            attributes = command(readelf, "-h", "-A", program, capture=True)
+            attributes = command(readelf, "-h", "-A", "-lW", "-d", program, capture=True)
             if not all(item in attributes for item in
                        ("ELF32", "Version5 EABI", "Tag_CPU_arch: v7", "Tag_ABI_VFP_args: VFP registers")):
                 raise ValueError("unexpected Linux one-job ELF ABI")
+            interpreter = any(line.strip().startswith("INTERP ") for line in attributes.splitlines())
+            if args.static_one and (interpreter or "There is no dynamic section" not in attributes):
+                raise ValueError("static one-job CLI depends on the target dynamic loader")
             (out / "w0-ffn3-one.elf.txt").write_text(attributes + "\n", encoding="utf-8")
-            evidence["arm_linux_one_job"] = {"sha256": sha256(program), "execution": "deferred"}
+            evidence["arm_linux_one_job"] = {"sha256": sha256(program), "execution": "deferred",
+                                             "interpreter": interpreter}
             print("PASS Cortex-A9 link: real Linux fd, MatrixPort, and one-job CLI; execution deferred")
     (out / "inputs.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
