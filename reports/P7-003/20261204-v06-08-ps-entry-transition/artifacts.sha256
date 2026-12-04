@@ -1,0 +1,6 @@
+a634f2c1e363461b382f8e0c6d81b64b1bb0dca8db6c2cd4d10971917aebbf01  scripts/verification/w0_ps_entry_transition.tcl
+84c34c910c1a1aba832d27e12d2203340f3d4c179af2f78b577c07342256255f  tests/dma/board/test_w0_ps_entry_transition.py
+a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f  build/w0-ram-board-preflight/identity/clock-only-fsbl.elf
+8103e2439574b66796d94212c83f56402f258c9c13b96e1d7f9dd7af6f428a60  build/w0-ram-board-preflight/fsbl-context-only.20261204-202026.log
+fb7fe9f632d2fe3b5e4666fe27644994bb2e4f49a36cb06ac55045d31f534bf9  build/w0-ram-board-preflight/fsbl-readonly-cp15.20261204-202052.log
+34f40bf1853c4395a5d5512f6399865143f5184d0fface1012f83141b8b5cde3  build/w0-ram-board-preflight/fsbl-cpu1-sample-only.20261204-203611.log
