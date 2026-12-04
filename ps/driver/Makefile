@@ -8,3 +8,6 @@ obj-m += asr_projection_exec.o
 ifeq ($(ASR_W0_REVIEW),1)
 obj-m += asr_matrix_w0_probe.o
 endif
+
+# Explicit Kbuild object target for offline review. No module links this core.
+targets += asr_matrix_w0_submit_core.o
