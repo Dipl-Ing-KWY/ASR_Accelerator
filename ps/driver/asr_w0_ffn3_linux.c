@@ -363,6 +363,15 @@ static long w0_ioctl(struct file *file, unsigned int cmd, unsigned long value)
 		} else {
 			ret = asr_matrix_w0_linux_owner_submit(&w0.owner, cmd,
 					sizeof(request), &request, &w0.done);
+			if (!ret) {
+				const struct asr_w0_terminal *t = &w0.done.terminal;
+
+				/* Dispatch returned only after ACK, IRQ synchronization,
+				 * coherent CPU acquire and publication of this generation. */
+				pr_info("ASR_W0_JOB_RETIRED gen=%llu node=%u status=%u error=%u rd=%u wr=%u rd_pending=%u wr_pending=%u irq_quiesced=1 cpu_acquired=1\n",
+					(unsigned long long)t->generation, t->node, t->status, t->error,
+					t->rd_bytes, t->wr_bytes, t->rd_pending, t->wr_pending);
+			}
 			/* A may be reused only after a new successful stage. */
 			w0.session.a_staged = 0;
 		}
@@ -424,6 +433,14 @@ static int __init w0_boot_init(void)
 	ret = misc_register(&w0_misc);
 	if (ret)
 		asr_matrix_w0_linux_owner_quarantine(&w0.owner);
+	else
+		pr_info("ASR_W0_OWNER_READY fdt=%*phN virq=%d hwirq=63 pool_phys=%llx alloc=%llu dma_a=%llx dma_b=%llx dma_c=%llx\n",
+			32, cfg.expected_fdt_sha256, w0.owner.irq,
+			(unsigned long long)w0.owner.lease.allocation.phys,
+			(unsigned long long)w0.owner.lease.allocation.allocated_bytes,
+			(unsigned long long)w0.owner.lease.spans[0].dma,
+			(unsigned long long)w0.owner.lease.spans[1].dma,
+			(unsigned long long)w0.owner.lease.spans[2].dma);
 	return ret;
 }
 late_initcall(w0_boot_init);

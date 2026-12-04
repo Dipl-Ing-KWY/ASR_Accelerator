@@ -33,7 +33,6 @@ struct asr_matrix_w0_linux_config {
 	u8 expected_fdt_sha256[32];
 	phys_addr_t regs_phys;
 	resource_size_t regs_bytes;
-	int expected_irq;
 	phys_addr_t pool_phys;
 	dma_addr_t pool_dma;
 	u64 pool_bytes;

@@ -14,6 +14,7 @@
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/irq.h>
+#include <linux/irqdomain.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_fdt.h>
@@ -157,6 +158,7 @@ static int asr_w0_mmio_irq_nodes_ok(const struct asr_matrix_w0_linux_config *cfg
 {
 	struct of_phandle_args spec = { 0 };
 	struct device_node *node = NULL, *gic;
+	struct irq_data *irq_data;
 	int mapped, ret;
 
 	ret = of_address_to_resource(cfg->w0_node, 0, mmio);
@@ -181,8 +183,12 @@ static int asr_w0_mmio_irq_nodes_ok(const struct asr_matrix_w0_linux_config *cfg
 	}
 	of_node_put(spec.np);
 	mapped = irq_of_parse_and_map(cfg->w0_node, 0);
-	if (!mapped || mapped != cfg->expected_irq ||
-	    irq_get_trigger_type(mapped) != IRQ_TYPE_LEVEL_HIGH) {
+	irq_data = mapped ? irq_get_irq_data(mapped) : NULL;
+	/* A Linux virq is local to this boot. Check the actual domain and INTID. */
+	if (!irq_data || !irq_data->domain ||
+	    irq_domain_get_of_node(irq_data->domain) != gic || irqd_to_hwirq(irq_data) != 63 ||
+	    irq_get_trigger_type(mapped) != IRQ_TYPE_LEVEL_HIGH ||
+	    !irqd_irq_disabled(irq_data) || irq_has_action(mapped)) {
 		of_node_put(gic);
 		return -EINVAL;
 	}
@@ -225,7 +231,6 @@ static int asr_w0_boot_config_ok(struct asr_matrix_w0_linux_owner *owner,
 	if (!cfg || cfg->experimental_enable != 1 ||
 	    cfg->boot_identity_attested != 1 || cfg->placement_attested != 1 ||
 	    cfg->exclusive_irq_attested != 1 || cfg->no_iommu_attested != 1 ||
-	    !cfg->expected_irq ||
 	    cfg->regs_phys == 0 || cfg->pool_phys == 0 || cfg->pool_dma == 0 ||
 	    !cfg->pool_bytes ||
 	    cfg->pool_bytes < ASR_MATRIX_W0_ALLOC_BYTES ||
