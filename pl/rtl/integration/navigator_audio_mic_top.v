@@ -154,8 +154,18 @@ module navigator_audio_mic_top #(
         .dac_unmuted(dac_unmuted)
     );
 `ifdef NAVIGATOR_PLAYBACK
+`ifdef NAVIGATOR_W0_EXPERIMENT
+    wire tx_axi_reset;
+    navigator_w0_tx_reset tx_reset_distribution (
+        .clk(audio_clk),
+        .reset_request(audio_rst || !lock_sync[1]),
+        .reset_out(tx_axi_reset)
+    );
+`else
+    wire tx_axi_reset = audio_rst || !lock_sync[1];
+`endif
     navigator_audio_tx tx (
-        .axi_clk(audio_clk), .axi_reset(audio_rst || !lock_sync[1]),
+        .axi_clk(audio_clk), .axi_reset(tx_axi_reset),
         .bclk(adc_bclk), .lrck(aud_lrc), .control(tx_control), .status(tx_status),
         .codec_ready(audio_status[0]), .codec_busy(codec_busy), .codec_fault(codec_fault),
         .dac_unmuted(dac_unmuted), .dac_play(dac_play), .dac_data(aud_dacdat),

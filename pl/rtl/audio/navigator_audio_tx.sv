@@ -119,4 +119,21 @@ module navigator_audio_tx (
     );
 endmodule
 
+// W0 playback reset distribution stage. The request is generated only after
+// the complete existing audio lock synchronizer. Assertion remains
+// asynchronous (including when audio_clk is stopped); release is registered
+// on the first local audio_clk edge after the request is removed.
+module navigator_w0_tx_reset (
+    input  wire clk,
+    input  wire reset_request,
+    output logic reset_out = 1'b1
+);
+    always_ff @(posedge clk or posedge reset_request) begin
+        if (reset_request)
+            reset_out <= 1'b1;
+        else
+            reset_out <= 1'b0;
+    end
+endmodule
+
 `default_nettype wire
