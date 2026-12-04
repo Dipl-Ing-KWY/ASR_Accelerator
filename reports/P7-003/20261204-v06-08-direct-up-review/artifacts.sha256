@@ -1,0 +1,10 @@
+34f40bf1853c4395a5d5512f6399865143f5184d0fface1012f83141b8b5cde3  build/w0-ram-board-preflight/fsbl-cpu1-sample-only.20261204-203611.log
+cb728f7ed5889b3abdd99822c5085e7562219f556d0b195f9fe4529885f02779  build/ffn3-builtin-ram-linux-02/evidence/vmlinux
+38de5b5762b556345233b6a65ba27ca067a5fde192d8bfdf6e8b116820f2becc  build/ffn3-builtin-ram-linux-02/evidence/Image
+5222d7bec9bfa4b102cbe220db12a32ec6633bf25ff522f2ff14a8e9790f3776  build/ffn3-builtin-ram-linux-02/evidence/zImage-wrapper.elf
+5a7e323641847a2da5a2b66321e261d86af4f75311204cc116d3f3c881006cf3  scripts/verification/stage_w0_direct_up_review.py
+8c32ac1a8d4fea42bcff0e81152853803222ee8bb3a04e9918d480b1eb3bec59  build/w0-direct-up-review/zImage
+ab42831ba0f4c736b220cb507e00dcd1471deb6402be1eb67293e5bd9d2e6f7f  build/w0-direct-up-review/initrd.cpio.gz
+ae3f919d5399659d38a574dd918ec8a060e2f0997702f1ff1ab3dafcca801a16  build/w0-direct-up-review/direct-up.dts
+2940b2d82fff83d55ecf5f9a15dd17d4e519fef5b8726c2404effc550bd2fe97  build/w0-direct-up-review/direct-up.dtb
+fdbe4d8d6a7618e47b6af2a42aeb637c840d762222f383f1b37cc2340332b3df  build/w0-direct-up-review/manifest.json

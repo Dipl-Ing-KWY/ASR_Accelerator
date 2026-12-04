@@ -25,24 +25,25 @@ def config_seed(stock):
     return stock.replace(OLD_OVERLAY, NEW_OVERLAY, 1)
 
 
-def dts_lines(node, depth=0):
+def dts_lines(node, depth=0, *, apply_policy=True):
     name = node.name if depth else "/"
     if not re.fullmatch(r"[/a-zA-Z0-9,._+@#?*-]+", name):
         raise ValueError(f"unsupported DTS node name: {name}")
     indent = "\t" * depth
     yield f"{indent}{name} {{"
     props = dict(node.props)
-    if node.path == "/chosen":
-        props = CHOSEN
-    elif node.path not in ESSENTIAL and "compatible" in props:
-        props["status"] = b"disabled\0"
+    if apply_policy:
+        if node.path == "/chosen":
+            props = CHOSEN
+        elif node.path not in ESSENTIAL and "compatible" in props:
+            props["status"] = b"disabled\0"
     for key, value in props.items():
         if not re.fullmatch(r"[a-zA-Z0-9,._+#?*-]+", key):
             raise ValueError(f"unsupported DTS property name: {key}")
         encoded = " = [" + value.hex(" ") + "]" if value else ""
         yield f"{indent}\t{key}{encoded};"
     for child in node.children:
-        yield from dts_lines(child, depth + 1)
+        yield from dts_lines(child, depth + 1, apply_policy=apply_policy)
     yield f"{indent}}};"
 
 
