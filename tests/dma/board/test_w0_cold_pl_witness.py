@@ -35,6 +35,7 @@ proc targets {set filter expression} {
     switch $expression {
         {name =~ "*xc7z020*"} {set ::target PL}
         {name =~ "*Cortex-A9*#0"} {set ::target CPU0}
+        {name == "APU"} {set ::target APU}
         default {error {unknown target}}
     }
 }
@@ -50,8 +51,9 @@ proc fpga {args} {
     if {$::change_pc} {set ::registers(pc) 0}
 }
 set no_new_done 0
-proc state {} {return {Stopped: (Breakpoint)}}
-proc stop {} {lappend ::seen stop}
+set running 0
+proc state {} {return [expr {$::running ? "Running" : "Stopped: (Breakpoint)"}]}
+proc stop {} {lappend ::seen stop; set ::running 0}
 proc dow {name} {
     if {$::target ne "CPU0" || $name ne "fsbl"} {error {unexpected download}}
     lappend ::seen download
@@ -97,12 +99,22 @@ proc rrd {flag name args} {
     }
     return [format {%s: %08x} $name $::registers($name)]
 }
+set w0mapped 0
+proc memmap {args} {
+    if {$args eq {-addr 0x43c40000 -size 0x64 -flags 1 -alignment 4}} {set ::w0mapped 1; return}
+    if {$args eq {-addr 0x43c40000 -clear} && $::w0mapped} {set ::w0mapped 0; return}
+    error {unapproved map}
+}
 proc mrd {args} {
+    if {$::target eq "APU"} {
+        if {$args ne {-address-space AP0 0xf800025c 1}} {error {unexpected prehalt read}}
+        return [format {f800025c: %08x} $::memory(0xf800025c)]
+    }
     if {$::target ne "CPU0" || [lindex $args end] != 1} {error {not one CPU0 word}}
     set address [lindex $args end-1]
     set mode [lrange $args 0 end-2]
     if {$address >= 0x43c40000 && $address < 0x43c50000} {
-        if {$mode ne {}} {error {wrong AXI memory context}}
+        if {$mode ne {} || !$::w0mapped} {error {wrong AXI memory context}}
         lappend ::seen [format {read %x} $address]
     }
     set value [expr {$address == 0xf800700c ? $::done : $::memory($address)}]
@@ -138,7 +150,7 @@ class ColdWitnessTest(unittest.TestCase):
         return str(path)
 
     def test_prepare_stops_before_pcfg_load(self):
-        self.assertEqual(self.stage("--prepare")[:2], (0, ("stop", "download", "continue e34c")))
+        self.assertEqual(self.stage("--prepare")[:2], (0, ("download", "continue e34c")))
 
     def test_post_program_reaches_branch_and_checks_release(self):
         self.assertEqual(self.stage("--program")[:2], (0, ("program", "step e34c", "step e350",

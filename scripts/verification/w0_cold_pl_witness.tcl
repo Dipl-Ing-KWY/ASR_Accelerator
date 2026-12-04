@@ -121,14 +121,18 @@ proc w0cold::checkpoint {} {
 
 proc w0cold::prepare {elf} {
     fabric_state {FPGA is not configured}
+    targets -set -filter {name == "APU"}
+    expect 0xf800025c 0 -address-space AP0
+    puts {OBSERVED_COLD_UNCONFIGURED_JTAG}
     cpu
-    expect 0xf800025c 0 -address-space PA
+    limit
+    if {![regexp {^Stopped(?:: \(.*\))?$} [state]]} {stop}
+    if {![regexp {^Stopped(?:: \(.*\))?$} [state]]} {error {initial CPU0 stop unconfirmed}}
+    puts {OBSERVED_COLD_CPU0_STOPPED}
     empty_breakpoints
     limit
-    stop
-    if {![regexp {^Stopped(?:: \(.*\))?$} [state]]} {error {initial CPU0 stop unconfirmed}}
-    limit
     dow $elf
+    puts {OBSERVED_COLD_FSBL_DOWNLOADED}
     until 0xe34c
     checkpoint
     puts {OBSERVED_COLD_PC_BEFORE_PCFG_DONE pc=0000e34c}
@@ -184,13 +188,16 @@ proc w0cold::witness {program_log} {
     mapping
     ps_state 1
     expect 0x000150f0 0x43c00c02 -address-space PA
-    foreach {address value} {0x43c40000 0x4d4a5631 0x43c40004 0xf6060002 0x43c40008 0xf6064001
-                             0x43c4000c 1 0x43c40014 0 0x43c40018 0 0x43c40048 0
-                             0x43c4004c 0 0x43c40060 0x00010000} {
-        puts "W0_READ_BEGIN $address"
-        flush stdout
-        expect $address $value
-    }
+    memmap -addr 0x43c40000 -size 0x64 -flags 1 -alignment 4
+    try {
+        foreach {address value} {0x43c40000 0x4d4a5631 0x43c40004 0xf6060002 0x43c40008 0xf6064001
+                                 0x43c4000c 1 0x43c40014 0 0x43c40018 0 0x43c40048 0
+                                 0x43c4004c 0 0x43c40060 0x00010000} {
+            puts "W0_READ_BEGIN $address"
+            flush stdout
+            expect $address $value
+        }
+    } finally {memmap -addr 0x43c40000 -clear}
     halted 0xe3c8
     puts {OBSERVED_COLD_W0_IDENTITY_IDLE no_dma_no_admission}
 }
