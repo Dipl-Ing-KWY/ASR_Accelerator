@@ -1,0 +1,10 @@
+038b34db0de12974f38bf804da9024fa184b1c42b951f5de8a081591068d2f42  build/w0-ram-board-preflight/ps-entry.preflight.20261204-212131443.log
+a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f  build/w0-ram-board-preflight/identity/clock-only-fsbl.elf
+8c32ac1a8d4fea42bcff0e81152853803222ee8bb3a04e9918d480b1eb3bec59  build/w0-smp-diag-review-03/zImage
+1867774484b19fe1b21a9a1a99130108c92b756beb196ee56fe4bab6117e3e74  build/w0-smp-diag-review-03/direct-smp-diag.dtb
+bb2b5d42ae6fab7e04bbaeb9428b3a79b28d164ea52e98e15784ce991177f344  build/w0-smp-diag-review-03/initrd.cpio.gz
+e2b7cde9c620166db2228efae9c561b87d7235fb50e6c53dfba0db757dc00ca9  build/w0-smp-diag-review-03/init.arm
+9e00e285a09774ee4d789a3d906aca686d0b5b0581787021d552e962a383d452  build/w0-smp-diag-review-03/manifest.json
+796fadf42f39dc68452e82ca2932ccb315224f5f5f67089e57d7c1e2b7ad9c37  scripts/verification/w0_smp_readonly_2025_2.tcl
+8b4528e91e670b1a6dee022e6de185355596240b0c5f780bcb086fc21e9f827d  scripts/verification/stage_w0_smp_diag.py
+4e5e6752af8660baa55fa1cc5c37e752c9f1854fc5f9dcf66f9bd37a7eac81c8  tests/dma/board/w0_smp_diag/init.c

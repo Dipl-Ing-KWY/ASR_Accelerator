@@ -38,7 +38,7 @@ def cells(*values):
     return struct.pack(f">{len(values)}I", *values)
 
 
-def smp_tree(base):
+def smp_tree(base, initrd_size=INITRD_SIZE):
     root, reserved = parse_fdt(base)
     if reserved or root.props.get("#address-cells") != cells(1) or root.props.get("#size-cells") != cells(1):
         raise ValueError("unexpected base DT memory encoding or reservations")
@@ -59,7 +59,9 @@ def smp_tree(base):
     memory.name = f"memory@{RAM[0]:x}"
     memory.props["reg"] = cells(RAM[0], RAM[1] - RAM[0])
     chosen["linux,initrd-start"] = cells(INITRD)
-    chosen["linux,initrd-end"] = cells(INITRD + INITRD_SIZE)
+    if not 0 < initrd_size <= 0x10000:
+        raise ValueError("SMP review initrd size is outside its bounded staging slot")
+    chosen["linux,initrd-end"] = cells(INITRD + initrd_size)
     return root
 
 
@@ -82,11 +84,12 @@ def secondary_entry(config, symbols):
     return RAM[0] + linked["secondary_startup"] - LINK_PAGE_OFFSET
 
 
-def verify_layout(base, actual, cpu1_entry, occupied=()):
+def verify_layout(base, actual, cpu1_entry, occupied=(), *, initrd_size=INITRD_SIZE):
     tree, reserved = parse_fdt(actual)
-    if reserved or _inventory(tree) != _inventory(smp_tree(base)):
+    if reserved or _inventory(tree) != _inventory(smp_tree(base, initrd_size)):
         raise ValueError("unexpected effective SMP DT property, device or reservation")
-    layout = bounds(ZIMAGE, FDT, len(actual), INITRD, (*FSBL_LOAD, BOOTROM_RESERVED, *occupied))
+    layout = bounds(ZIMAGE, FDT, len(actual), INITRD, (*FSBL_LOAD, BOOTROM_RESERVED, *occupied),
+                    initrd_size=initrd_size)
     payloads = {name: extent for name, extent in layout["intervals"].items()
                 if not name.startswith("occupied_")}
     if layout["computed_output"] != RAM[0] + 0x8000 or any(

@@ -21,7 +21,7 @@ def interval(base, length):
     return base, base + length
 
 
-def bounds(zimage, fdt, fdt_bytes, initrd, occupied=()):
+def bounds(zimage, fdt, fdt_bytes, initrd, occupied=(), *, initrd_size=INITRD_SIZE):
     """Use the reviewed single memory bank [0,1 GiB); prove only arithmetic."""
     if zimage % 4096 or fdt % 8 or initrd % 4096:
         raise ValueError("unaligned zImage, FDT or initrd")
@@ -43,7 +43,7 @@ def bounds(zimage, fdt, fdt_bytes, initrd, occupied=()):
         "kernel_output_and_bss": interval(d, KERNEL_EXTENT),
         "zimage_stack_workspace_guard": interval(zimage, WRAPPER_GUARD),
         "effective_fdt": interval(fdt, fdt_bytes),
-        "initrd": interval(initrd, INITRD_SIZE),
+        "initrd": interval(initrd, initrd_size),
     }
     for name, (start, end) in ranges.items():
         if not DDR[0] <= start < end <= DDR[1]:
