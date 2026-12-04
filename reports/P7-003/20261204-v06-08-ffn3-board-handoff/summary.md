@@ -1,5 +1,7 @@
 # Direct SMP result and next fixed W0 FFN3 gate
 
+The reviewed [cold PL sequence](cold-pl.md) defines the exact `0xe34c` checkpoint and the conditional handoff through `ps7_post_config`. It is host-tested and awaits Komma’s first live cold checkpoint.
+
 **Same-boot SMP and PS clock-register checks passed. FFN3 remains blocked at admission.** The current diagnostic Linux stays in place. Komma’s first physical boundary for the next stage is a separately coordinated cold power-off of the RAM-only diagnostic with the original SD still removed, before any PL configuration. The PID 1 has no shell or shutdown interface. No PL operation belongs in the live diagnostic session.
 
 ## Completed SMP evidence
