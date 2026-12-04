@@ -236,18 +236,20 @@ def resources(out, requested, bundle, uart):
     if "dma" in requested:
         results["dma"] = item("SKIP", "unsupported by this non-submitting entry point")
     enabled = set(requested) - {"dma"}
+    console_layout = None
     if enabled:
         try:
-            uart_review(capture, out / "smp-parser.log")
+            text = raw.decode("utf-8").replace("\r\n", "\n")
+            witness = live_resources.smp_witness(text)
+            console_layout = "known-printk-interleaving" if witness.group("mmio") is not None else "contiguous"
             results["resource-smp"] = item("PASS", "both CPUs executed in this UART capture")
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
+        except ValueError as error:
             results["resource-smp"] = item("FAIL", str(error))
         enabled.discard("resource-smp")
     if enabled and results["resource-smp"]["status"] == "PASS":
         try:
-            text = raw.decode("utf-8").replace("\r", "")
             digest = live_resources.bound_fdt(bundle)
-            fields, iomem = live_resources.within_boot(text, digest)
+            fields, iomem = live_resources.within_boot(text, digest, witness)
             results["resource-fdt"] = item("PASS", "same-boot raw FDT hash and owner absence")
         except (OSError, ValueError, KeyError) as error:
             results["resource-fdt"] = item("FAIL", str(error))
@@ -268,7 +270,7 @@ def resources(out, requested, bundle, uart):
     for name in enabled:
         results[name] = item("SKIP", "same-boot prerequisite failed")
     return {"mode": "resources", "state": "COMPLETE", "positive_attestation": False,
-            "raw_sha256": resource.sha256(raw), "checks": results}
+            "raw_sha256": resource.sha256(raw), "console_layout": console_layout, "checks": results}
 
 
 def main():

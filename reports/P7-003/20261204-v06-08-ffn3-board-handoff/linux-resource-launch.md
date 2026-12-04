@@ -1,5 +1,7 @@
 # One guarded W0 SMP resource boot
 
+**Already executed.** The current RAM Linux session and its read-only results are recorded in the [saved console review](linux-resource-console.md). This launch procedure is retained as provenance for that run.
+
 **Komma only, after reviewing the diff.** Use the current cold session with the pinned PL configuration in place, CPU0 halted at `0xe3c8`, JTAG selected and SD absent. Confirm the same uninterrupted custody as the saved cold release and seven-group batch, the exact FSBL as the only executed payload, no competing owner, debugger, PCAP request or other masters, and exclusive use of `[0x08000000,0x10000000)`. A history gap or prior pending debugger request stops this procedure. The worker does not reset or program PL and makes no debugger change to CPU1. Linux handles the normal secondary-core release.
 
 ```powershell
