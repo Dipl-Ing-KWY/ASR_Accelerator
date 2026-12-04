@@ -8,7 +8,7 @@ set payloads {
 }
 
 proc hash_file {path expected} {
-    set actual [string trim [exec python -B -c {import hashlib,sys; print(hashlib.file_digest(open(sys.argv[1], 'rb'), 'sha256').hexdigest())} $path]]
+    set actual [string trim [exec D:/Python/python.exe -I -B -c {import hashlib,sys; print(hashlib.file_digest(open(sys.argv[1], 'rb'), 'sha256').hexdigest())} $path]]
     if {$actual ne $expected} {error "SHA256 mismatch: $path"}
 }
 
