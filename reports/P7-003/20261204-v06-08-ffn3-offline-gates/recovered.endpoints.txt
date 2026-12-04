@@ -1,0 +1,25 @@
+CHECKPOINT C:/Users/weiyi/ASR-v06-w0-continuation/checkout/build/w0-dual-gate/near-slack/w0_routed.dcp
+PART xc7z020clg400-2
+PS7_IRQ_PIN ps_bd/ps7/inst/PS7_i/IRQF2P[2]
+PS7_IRQ_NETS {ps_bd/ps7/inst/IRQ_F2P[2]}
+PS7_IRQ_SEGMENTS engine/control/irq engine/irq irq ps_bd/joint_irq {ps_bd/accel_irq/In2[0]} {ps_bd/accel_irq_dout[2]} {ps_bd/ps7/IRQ_F2P[2]} {ps_bd/ps7/inst/IRQ_F2P[2]} engine/control/bus/irq
+PS7_IRQ_LEAF_DRIVERS engine/control/irq_reg/Q
+W0_IRQ_REGISTER_CANDIDATES engine/control/irq_reg/Q
+W0_IRQ_REGISTER_Q engine/control/irq_reg/Q
+IRQ_SEGMENT engine/control/irq nodes=19
+IRQ_SEGMENT engine/irq nodes=19
+IRQ_SEGMENT irq nodes=19
+IRQ_SEGMENT ps_bd/joint_irq nodes=19
+IRQ_SEGMENT ps_bd/accel_irq/In2[0] nodes=19
+IRQ_SEGMENT ps_bd/accel_irq_dout[2] nodes=19
+IRQ_SEGMENT ps_bd/ps7/IRQ_F2P[2] nodes=19
+IRQ_SEGMENT ps_bd/ps7/inst/IRQ_F2P[2] nodes=19
+IRQ_SEGMENT engine/control/bus/irq nodes=19
+IRQ_CLOCK name=clk_fpga_0 period_ns=10.000 source_pins=ps_bd/ps7/inst/PS7_i/FCLKCLK[0]
+PS7_FCLK_CLK0_PIN {ps_bd/ps7/inst/PS7_i/FCLKCLK[0]}
+PS7_FCLK_CLK0_CLOCKS clk_fpga_0
+W0_FCLK0_REGISTER_COUNT 9070
+HP_ENDPOINT SAXIHP0ARVALID pin=ps_bd/ps7/inst/PS7_i/SAXIHP0ARVALID startpoints=ps_bd/data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_ar/gen_arbiter.m_valid_i_reg_inv/C {ps_bd/data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_ar/gen_arbiter.m_target_hot_i_reg[0]/C}
+HP_ENDPOINT SAXIHP0AWVALID pin=ps_bd/ps7/inst/PS7_i/SAXIHP0AWVALID startpoints=ps_bd/data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_aw/gen_arbiter.m_valid_i_reg_inv/C {ps_bd/data_axi/xbar/inst/gen_samd.crossbar_samd/splitter_aw_mi/m_ready_d_reg[1]/C} {ps_bd/data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_aw/gen_arbiter.m_target_hot_i_reg[0]/C}
+HP_ENDPOINT SAXIHP1ARVALID pin=ps_bd/ps7/inst/PS7_i/SAXIHP1ARVALID startpoints=ps_bd/audio_data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_ar/gen_arbiter.m_valid_i_reg_inv/C {ps_bd/audio_data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_ar/gen_arbiter.m_target_hot_i_reg[0]/C}
+HP_ENDPOINT SAXIHP1AWVALID pin=ps_bd/ps7/inst/PS7_i/SAXIHP1AWVALID startpoints=ps_bd/audio_data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_aw/gen_arbiter.m_valid_i_reg_inv/C {ps_bd/audio_data_axi/xbar/inst/gen_samd.crossbar_samd/splitter_aw_mi/m_ready_d_reg[1]/C} {ps_bd/audio_data_axi/xbar/inst/gen_samd.crossbar_samd/addr_arbiter_aw/gen_arbiter.m_target_hot_i_reg[0]/C}
