@@ -1,0 +1,11 @@
+d3f6aba9aba1cd22926dee432c66e14329da948d442539576d67ea34dc0d1f1d  scripts/verification/w0_fsbl_cpu1_sample_only.tcl
+da681880ae48e9c06cbc48eb3b24e6b255fcbc1fcfaca5adbdce9e6753c7059d  scripts/verification/w0_direct_ram_bounds.py
+8103e2439574b66796d94212c83f56402f258c9c13b96e1d7f9dd7af6f428a60  build/w0-ram-board-preflight/fsbl-context-only.20261204-202026.log
+fb7fe9f632d2fe3b5e4666fe27644994bb2e4f49a36cb06ac55045d31f534bf9  build/w0-ram-board-preflight/fsbl-readonly-cp15.20261204-202052.log
+a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f  build/w0-ram-board-preflight/identity/clock-only-fsbl.elf
+8c32ac1a8d4fea42bcff0e81152853803222ee8bb3a04e9918d480b1eb3bec59  build/ffn3-builtin-ram-linux-02/evidence/zImage
+5222d7bec9bfa4b102cbe220db12a32ec6633bf25ff522f2ff14a8e9790f3776  build/ffn3-builtin-ram-linux-02/evidence/zImage-wrapper.elf
+fb8271134023bd9e6b79b12f29f721b61850a6c5bd34db0e64ba1d1dfd564a14  build/ffn3-builtin-ram-linux-02/evidence/zImage-wrapper.disassembly
+cf909cc3e8f153fd7750df76b3f6e9158ae28260d638b6fa28d87a903fa0511a  build/ffn3-builtin-ram-linux-02/fit-review/fdt.payload
+ab42831ba0f4c736b220cb507e00dcd1471deb6402be1eb67293e5bd9d2e6f7f  build/ffn3-builtin-ram-linux-02/fit-review/ramdisk.payload
+83563087d0467f4a964b6752cc8ded3f34ed32973eae6526242552d75ca05fad  build/ffn3-builtin-ram-linux-02/fit-review/review.itb
