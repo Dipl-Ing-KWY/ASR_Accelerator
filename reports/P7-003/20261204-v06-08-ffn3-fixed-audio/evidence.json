@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "mode": "offline sherpa audio, single FFN3 graph rewrite, injected test MatrixPort",
+  "assets": {
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "test_wavs/1.wav": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d"
+  },
+  "normalized_audio_sha256": "732d63891d961f0c1efa728a871f70f3e097e5c5c7c2b107a9662c97df725972",
+  "normalized_audio_bytes": 329796,
+  "audio_facts": {
+    "path": "test_wavs/1.wav",
+    "bytes": 164976,
+    "file_sha256": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+    "sha256": "2d1fb391687eb76c3d87de132d9840f8209cb977c09659be75a0da16aba99442",
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "frame_count": 82449,
+    "duration_seconds": 5.1530625,
+    "sample_normalization": "signed_int16 / 32768.0 -> float32",
+    "pcm_payload_sha256": "2d1fb391687eb76c3d87de132d9840f8209cb977c09659be75a0da16aba99442",
+    "normalized_waveform_sha256": "732d63891d961f0c1efa728a871f70f3e097e5c5c7c2b107a9662c97df725972"
+  },
+  "derived_model_sha256": "206097c02794c8a597ef325aab332589485692e88a397abd5c3eb46a6a264bf4",
+  "baseline": {
+    "transcript": "重点呢想谈三个问题首先呢就是这一轮全球金融动荡的表现",
+    "decode_calls": 8
+  },
+  "ffn3": {
+    "transcript": "重点呢想谈三个问题首先呢就是这一轮全球金融动荡的表现",
+    "decode_calls": 8
+  },
+  "dispatch_records": [
+    "ffn3_dispatch=1 source=xsim-witness A_sha256=f87ef71421c27e3f1f4de7e50b48cfaa0729fabf3b7c0e366d7c47f5f63f425f Za=2 C_sha256=b8a774e5978f907f85d847d94610453a8b094ebc63320b8a5e0f79e9f2e59412 terminal_valid=1 ack=1 acquired=1 published=1 int32=6144",
+    "ffn3_dispatch=2 source=host-int8-reference A_sha256=dcaffda9af210194e74d9ddaf502033f955b47ff829b83c96ebda9c215719cb0 Za=6 C_sha256=39c87bfcec07b62ad6751f0dcfaf8406488fe0cefad3055f6f87fc0b3ab68a8e terminal_valid=1 ack=1 acquired=1 published=1 int32=6144",
+    "ffn3_dispatch=3 source=host-int8-reference A_sha256=cc495aec375f8b1bfd5d152719cf020f83a7420b904ef24927f31fc478528948 Za=7 C_sha256=0d9a81187b03d94ba499f69b5cc712d95653f0dee67a0980a6b36954b051f87f terminal_valid=1 ack=1 acquired=1 published=1 int32=6144",
+    "ffn3_dispatch=4 source=host-int8-reference A_sha256=cc0452750653bf384d8f1faf08f1460962d078bfea7f8fb9d0614e0263d190d6 Za=6 C_sha256=2675cb5d8bda52655a53ab2c7e3e5d15765f855f10e996e0ac40c677b5981169 terminal_valid=1 ack=1 acquired=1 published=1 int32=6144",
+    "ffn3_dispatch=5 source=host-int8-reference A_sha256=26bbb87b23ffb56a629fc3e8a414bc81ee1dca0f8787b08ccd53ad3e9bac2114 Za=8 C_sha256=ef7e2a0f91b39d61c648c801d5fc663a2789c7db10342567e935cf125d010141 terminal_valid=1 ack=1 acquired=1 published=1 int32=6144",
+    "ffn3_dispatch=6 source=host-int8-reference A_sha256=abed6994957ae16863131194947515d5a8d855775a109adf179145613d872fae Za=5 C_sha256=8333c7297e74881723706080bd2c921f5aeb9ff2fb65d0edca4d907ca7d46150 terminal_valid=1 ack=1 acquired=1 published=1 int32=6144",
+    "ffn3_dispatch=7 source=host-int8-reference A_sha256=28779d041b14ef61f6f7762f8a496637c92643cfc8290984f5082010a99915b8 Za=6 C_sha256=9f85dcc3f3ca3fc56aa3f036297a7fc45fb87797aea1c012b19e5b2246a22177 terminal_valid=1 ack=1 acquired=1 published=1 int32=6144",
+    "ffn3_dispatch=8 source=host-int8-reference A_sha256=d77ec49f203588f2c74f6299f56d95cdda9330c839bfadae0f09cb74ab4dbe28 Za=6 C_sha256=a171a554044cfc259a5d2122978dc52d343bce69c1b0ca8196c1ab585562f38b terminal_valid=1 ack=1 acquired=1 published=1 int32=6144"
+  ],
+  "dispatch_summary": "ffn3_b_installs=1 xsim_witness=1 host_reference=7 cpu_fallback=0 physical_dma=0",
+  "witness_directory": "build/ffn3-runtime-repro/fixture",
+  "witness_files": {
+    "a0.bin": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "a1.bin": "f87ef71421c27e3f1f4de7e50b48cfaa0729fabf3b7c0e366d7c47f5f63f425f",
+    "ack0.txt": "e9dfedd5a4aa883d52ea525a118e469a97a07c0796dc9ecda42a6e2fd333a457",
+    "ack1.txt": "e9dfedd5a4aa883d52ea525a118e469a97a07c0796dc9ecda42a6e2fd333a457",
+    "b.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "clock.txt": "9658cd8805551a2c6595e11678ab2a3ea61dea7d3177ddfce2baf02aa6dfe2fc",
+    "ffn3.onnx": "638423b43e0412250e567f0f2a4161f1988620c6787d9da74f17125c354485b4",
+    "gold0.i32le": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+    "gold1.i32le": "b8a774e5978f907f85d847d94610453a8b094ebc63320b8a5e0f79e9f2e59412",
+    "identity.txt": "b7e28e677f8af7d98d5ef0b3e7c621262833cd9ca9f7444af8e4322420468a36",
+    "replay.manifest": "e8215555816d036502341336fcb9705c683d428932b6a38b325c1ad7e61ad639",
+    "sim-c0.i32le": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+    "sim-c1.i32le": "b8a774e5978f907f85d847d94610453a8b094ebc63320b8a5e0f79e9f2e59412",
+    "terminal0.txt": "f0f19900c6e4a4ac1a842bd664a13447295218421286d1406a59f529b2260ee5",
+    "terminal1.txt": "7ebfbc6c3b6f86561846f3e47e06f9d761ad3f3df9ae4d28bee452133244c18f"
+  },
+  "tool_hashes": {
+    "ffn3_audio_smoke.exe": "a40dacb43e138cf8a052d43346e3d65e5b70a81edc9376540c41887c040d5883",
+    "clang++.exe": "a8b7a614eeadd9105f814be3701a7f312cda4cea51751b75b408c16100c94e85",
+    "onnxruntime.lib": "4b8482a2b5cc3b825e468a13672e65e1e2b771c669cc6f29bb90cea3a87e16b0",
+    "onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a",
+    "libsherpa-onnx-core.a": "5ef429b9916461616fd0f050baec9a24b578c6343828d437533a536bcbc5e063",
+    "libkaldi-native-fbank-core.a": "b752e212b6f8cd8f70b6e1990f561daf2acc381865f154e68da541bb47a136ff",
+    "libkissfft-float.a": "d008cf6a8263d1c252ac0217ba6bba15d478a6716480c7fae14a02bfa0e81ccd",
+    "libkaldi-decoder-core.a": "be8286eda52500b161a9525074dd2695596a9b8a361fcf86c5d578b94e71cd16",
+    "libsherpa-onnx-kaldifst-core.a": "591d523d1bf26c3b98fb28bb2b1cb5d6d3f6f7324a9fde222383f94425d61a50",
+    "libssentencepiece_core.a": "d5d20e1ba792aa62fbfbbe8a616d75c13884435ab77caac057cca96eba40e972",
+    "libsherpa-onnx-fstfar.a": "c7e002ce8dfcce8f7e8f913790017079156ba7ebde27a2e6034c51074698f114",
+    "libsherpa-onnx-fst.a": "887a10b992b774201be52bbad38a42d1d1d40d5ce789807e237388aa33c03b57"
+  },
+  "deployable": false,
+  "physical_dma": false
+}
