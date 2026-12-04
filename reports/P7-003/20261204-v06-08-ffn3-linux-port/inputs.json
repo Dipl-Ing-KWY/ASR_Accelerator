@@ -1,0 +1,17 @@
+{
+  "scope": "injected HOST session; no real ioctl, kernel open or DMA",
+  "fixtures": {
+    "p2.a.bin": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "p2.b.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3"
+  },
+  "host_compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "arm_linux_user_objects": {
+    "target": "arm-amd-linux-gnueabi",
+    "compiler": "arm-amd-linux-gnueabi-g++.exe (GCC) 13.4.0",
+    "sha256": {
+      "linux_ffn3_matrix_port.arm.o": "e795b75cc6faa6f03928a33ad91f53b6e695d6da5d3242b962bc1fec052fb6ec",
+      "matrix_job_backend.arm.o": "a453f5e9863d8d90d62315f3fa3745280bf6af59ad092e98b909652d3c2edbf8",
+      "test_linux_ffn3_matrix_port.arm.o": "3a125c02646406da7d91f5657bc01e816d1dec7fbaa22c1c28edd3f55254f7f6"
+    }
+  }
+}
