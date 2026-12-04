@@ -16,19 +16,22 @@ usage() {
     cat <<'EOF'
 Usage: build_w0_ffn3_builtin_review.sh \
   --kernel-git DIR --config-gz FILE --repo-root DIR --output DIR \
-  --cross-compile PREFIX [--jobs 1|2]
+  --cross-compile PREFIX [--jobs 1|2] [--ram-review --review-dtb FILE]
 
-Builds only vmlinux in a fresh private output directory. The source is made
-from the pinned git archive; the supplied compressed board config is verified
-against its pinned uncompressed SHA-256, copied unchanged, and checked after
-olddefconfig. No kernel image, module, DTB, FIT, or deployment is produced.
+Builds in a fresh private output directory from the pinned source and stock
+board config. The default mode links vmlinux only and requires an unchanged
+resolved config. RAM review mode makes the CONFIG_OF_OVERLAY seed change,
+accepts only the reviewed dependent removals, and exports the built-in ELF,
+zImage, wrapper ELF/symbol map and hash-pinned disabled DTB. It creates no FIT
+or deployment image and never supplies a positive owner attestation.
 EOF
 }
 
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 2; }
 log() { printf '[ffn3-kbuild] %s\n' "$*"; }
 
-kernel_git= config_gz= repo_root= output= cross_compile= jobs=2
+kernel_git= config_gz= repo_root= output= cross_compile= review_dtb= jobs=2
+ram_review=0
 while (($#)); do
     case "$1" in
         --kernel-git) (($# >= 2)) || die 'missing --kernel-git value'; kernel_git=$2; shift 2 ;;
@@ -36,6 +39,8 @@ while (($#)); do
         --repo-root) (($# >= 2)) || die 'missing --repo-root value'; repo_root=$2; shift 2 ;;
         --output) (($# >= 2)) || die 'missing --output value'; output=$2; shift 2 ;;
         --cross-compile) (($# >= 2)) || die 'missing --cross-compile value'; cross_compile=$2; shift 2 ;;
+        --ram-review) ram_review=1; shift ;;
+        --review-dtb) (($# >= 2)) || die 'missing --review-dtb value'; review_dtb=$2; shift 2 ;;
         --jobs) (($# >= 2)) || die 'missing --jobs value'; jobs=$2; shift 2 ;;
         -h|--help) usage; exit 0 ;;
         *) die "unknown argument: $1" ;;
@@ -43,6 +48,14 @@ while (($#)); do
 done
 
 [[ -n $kernel_git && -n $config_gz && -n $repo_root && -n $output && -n $cross_compile ]] || { usage >&2; exit 2; }
+if ((ram_review)); then
+    [[ -n $review_dtb && -f $review_dtb ]] || die 'RAM review requires the exact disabled review DTB'
+    actual_dtb=$(sha256sum "$review_dtb" | awk '{print $1}')
+    [[ $actual_dtb == cf909cc3e8f153fd7750df76b3f6e9158ae28260d638b6fa28d87a903fa0511a ]] ||
+        die "review DTB hash mismatch: $actual_dtb"
+elif [[ -n $review_dtb ]]; then
+    die '--review-dtb requires --ram-review'
+fi
 [[ $jobs =~ ^[12]$ ]] || die "jobs must be 1 or 2 (requested: $jobs)"
 [[ -d $kernel_git/.git ]] || die "kernel source must be a git checkout: $kernel_git"
 [[ -f $config_gz ]] || die "missing board config archive: $config_gz"
@@ -69,6 +82,9 @@ output=$(cd "$output" && pwd -P)
 repo_root=$(cd "$repo_root" && pwd -P)
 kernel_git=$(cd "$kernel_git" && pwd -P)
 config_gz=$(cd "$(dirname "$config_gz")" && printf '%s/%s\n' "$PWD" "$(basename "$config_gz")")
+if ((ram_review)); then
+    review_dtb=$(cd "$(dirname "$review_dtb")" && printf '%s/%s\n' "$PWD" "$(basename "$review_dtb")")
+fi
 
 readonly source_dir="$output/linux"
 readonly build_dir="$output/out"
@@ -98,7 +114,20 @@ log 'verifying and installing unchanged board config'
 gzip -cd "$config_gz" > "$evidence_dir/board.config"
 config_hash=$(sha256sum "$evidence_dir/board.config" | awk '{print $1}')
 [[ $config_hash == "$CONFIG_SHA256" ]] || die "board config SHA-256 mismatch: $config_hash"
-cp "$evidence_dir/board.config" "$build_dir/.config"
+if ((ram_review)); then
+    [[ $(grep -c '^CONFIG_OF_OVERLAY=y$' "$evidence_dir/board.config") == 1 ]] ||
+        die 'stock board config must contain exactly one CONFIG_OF_OVERLAY=y'
+    sed 's/^CONFIG_OF_OVERLAY=y$/# CONFIG_OF_OVERLAY is not set/' \
+        "$evidence_dir/board.config" > "$evidence_dir/private-overlay-off.config.seed"
+    seed_hash=$(sha256sum "$evidence_dir/private-overlay-off.config.seed" | awk '{print $1}')
+    [[ $seed_hash == a15fb8cf514dc28258cf47017121768a8fed1b053abaed28f104a230dbdf4386 ]] ||
+        die "private overlay-off seed hash mismatch: $seed_hash"
+    cp "$evidence_dir/private-overlay-off.config.seed" "$build_dir/.config"
+    printf 'CONFIG_OF_OVERLAY=y\n' > "$evidence_dir/config.delta.requested"
+    printf '# CONFIG_OF_OVERLAY is not set\n' >> "$evidence_dir/config.delta.requested"
+else
+    cp "$evidence_dir/board.config" "$build_dir/.config"
+fi
 cp "$build_dir/.config" "$evidence_dir/config.before"
 
 log 'staging the actual repository owner sources, without changing defaults'
@@ -133,15 +162,40 @@ normalize_config() {
 }
 normalize_config "$evidence_dir/config.before" > "$evidence_dir/config.before.semantic"
 normalize_config "$build_dir/.config" > "$evidence_dir/config.after.semantic"
-if ! diff -u "$evidence_dir/config.before.semantic" "$evidence_dir/config.after.semantic" > "$evidence_dir/config.semantic.diff"; then
-    die "olddefconfig changed board config semantics; see $evidence_dir/config.semantic.diff"
+if ((ram_review)); then
+    normalize_config "$evidence_dir/board.config" > "$evidence_dir/config.stock.semantic"
+    diff -u "$evidence_dir/config.stock.semantic" "$evidence_dir/config.after.semantic" \
+        > "$evidence_dir/config.semantic.diff" || [[ $? == 1 ]]
+    comm -23 "$evidence_dir/config.stock.semantic" "$evidence_dir/config.after.semantic" \
+        > "$evidence_dir/config.removed.semantic"
+    comm -13 "$evidence_dir/config.stock.semantic" "$evidence_dir/config.after.semantic" \
+        > "$evidence_dir/config.added.semantic"
+    expected_removed=$(printf '%s\n' CONFIG_OF_CONFIGFS=y CONFIG_OF_DYNAMIC=y \
+        CONFIG_OF_OVERLAY=y CONFIG_OF_RESOLVE=y CONFIG_SPI_DYNAMIC=y)
+    [[ $(cat "$evidence_dir/config.removed.semantic") == "$expected_removed" &&
+       $(cat "$evidence_dir/config.added.semantic") == '# CONFIG_OF_OVERLAY is not set' ]] ||
+        die "olddefconfig differed from the reviewed overlay dependency delta; inspect $evidence_dir/config.semantic.diff"
+    grep -A 9 -E '^config (OF_CONFIGFS|OF_DYNAMIC|OF_OVERLAY|OF_RESOLVE|SPI_DYNAMIC)$' \
+        "$source_dir/drivers/of/Kconfig" "$source_dir/drivers/spi/Kconfig" \
+        > "$evidence_dir/overlay-dependencies.kconfig"
+    grep -qx '# CONFIG_OF_OVERLAY is not set' "$build_dir/.config" ||
+        die 'RAM review resolved config did not disable CONFIG_OF_OVERLAY'
+else
+    if ! diff -u "$evidence_dir/config.before.semantic" "$evidence_dir/config.after.semantic" > "$evidence_dir/config.semantic.diff"; then
+        die "olddefconfig changed board config semantics; see $evidence_dir/config.semantic.diff"
+    fi
 fi
 cp "$build_dir/.config" "$evidence_dir/config.resolved"
 resolved_hash=$(sha256sum "$build_dir/.config" | awk '{print $1}')
 grep -E '^(CONFIG_(MODULES|OF_OVERLAY|OF_RESERVED_MEM|DMA_DECLARE_COHERENT|IOMMU_SUPPORT|OF_IRQ|OF_ADDRESS)=|# CONFIG_(MODULES|OF_OVERLAY|OF_RESERVED_MEM|DMA_DECLARE_COHERENT|IOMMU_SUPPORT|OF_IRQ|OF_ADDRESS) is not set$)' \
     "$build_dir/.config" | LC_ALL=C sort > "$evidence_dir/baseline-guards.config"
 grep -qx 'CONFIG_MODULES=y' "$evidence_dir/baseline-guards.config" || die 'board baseline must retain CONFIG_MODULES=y'
-grep -qx 'CONFIG_OF_OVERLAY=y' "$evidence_dir/baseline-guards.config" || die 'board baseline must retain CONFIG_OF_OVERLAY=y'
+if ((ram_review)); then
+    grep -qx '# CONFIG_OF_OVERLAY is not set' "$evidence_dir/baseline-guards.config" ||
+        die 'RAM review must retain its explicit overlay-off delta'
+else
+    grep -qx 'CONFIG_OF_OVERLAY=y' "$evidence_dir/baseline-guards.config" || die 'board baseline must retain CONFIG_OF_OVERLAY=y'
+fi
 
 # Fail if the board config or this source has already opted into the owner.
 # This task produces compile/link evidence only; admission must stay disabled.
@@ -165,13 +219,17 @@ make -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
     "$driver/asr_matrix_w0_linux_owner.o" "$driver/asr_w0_ffn3_linux.o" \
     2>&1 | tee "$evidence_dir/owner-compile.log"
 
-log "building vmlinux only, jobs=$jobs"
+log "building vmlinux, jobs=$jobs, ram_review=$ram_review"
 make -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
     LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_ATTEST_DIR= \
     -j"$jobs" vmlinux 2>&1 | tee "$evidence_dir/vmlinux.log"
 
 [[ -s $build_dir/vmlinux ]] || die 'vmlinux was not produced'
 cmp "$build_dir/.config" "$evidence_dir/config.resolved" || die 'config changed during the link'
+if ((ram_review)); then
+    cp "$build_dir/vmlinux" "$evidence_dir/vmlinux"
+    cp "$build_dir/System.map" "$evidence_dir/System.map"
+fi
 readelf_tool="${cross_compile}readelf"
 "$readelf_tool" -hW "$build_dir/vmlinux" > "$evidence_dir/vmlinux.header"
 grep -Eq 'Machine:[[:space:]]+ARM[[:space:]]*$' "$evidence_dir/vmlinux.header" ||
@@ -208,11 +266,51 @@ objdump_tool="${cross_compile}objdump"
 "$objdump_tool" -d --disassemble=asr_matrix_w0_linux_overlays_enabled "$build_dir/vmlinux" \
     > "$evidence_dir/owner-overlay-guard.dis"
 
+if ((ram_review)); then
+    cp "$review_dtb" "$evidence_dir/disabled-review.dtb"
+    [[ $(sha256sum "$evidence_dir/disabled-review.dtb" | awk '{print $1}') == \
+        cf909cc3e8f153fd7750df76b3f6e9158ae28260d638b6fa28d87a903fa0511a ]] ||
+        die 'staged disabled DTB changed'
+
+    log "building zImage for RAM review, jobs=$jobs"
+    make -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
+        LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_ATTEST_DIR= \
+        -j"$jobs" zImage 2>&1 | tee "$evidence_dir/zimage.log"
+    compressed="$build_dir/arch/arm/boot/compressed/vmlinux"
+    zimage="$build_dir/arch/arm/boot/zImage"
+    [[ -s $zimage && -s $compressed ]] || die 'zImage wrapper outputs are missing'
+    cp "$zimage" "$evidence_dir/zImage"
+    cp "$build_dir/arch/arm/boot/Image" "$evidence_dir/Image"
+    cp "$compressed" "$evidence_dir/zImage-wrapper.elf"
+    "$readelf_tool" -hW "$compressed" > "$evidence_dir/zImage-wrapper.header"
+    "$readelf_tool" -lW "$compressed" > "$evidence_dir/zImage-wrapper.program-headers"
+    "$nm_tool" -n "$compressed" > "$evidence_dir/zImage-wrapper.symbols"
+    "$objdump_tool" -d "$compressed" > "$evidence_dir/zImage-wrapper.disassembly"
+    if [[ -s $build_dir/arch/arm/boot/compressed/vmlinux.map ]]; then
+        cp "$build_dir/arch/arm/boot/compressed/vmlinux.map" \
+            "$evidence_dir/zImage-wrapper.link-map"
+        wrapper_map_kind=linker
+    else
+        cp "$evidence_dir/zImage-wrapper.symbols" "$evidence_dir/zImage-wrapper.link-map"
+        wrapper_map_kind=nm-symbol-table
+        log 'compressed wrapper linker map unavailable; exported exact ELF and nm symbol table'
+    fi
+    {
+        printf 'zImage_sha256=%s\n' "$(sha256sum "$evidence_dir/zImage" | awk '{print $1}')"
+        printf 'zImage_wrapper_sha256=%s\n' "$(sha256sum "$evidence_dir/zImage-wrapper.elf" | awk '{print $1}')"
+        printf 'zImage_wrapper_map_kind=%s\n' "$wrapper_map_kind"
+        printf 'zImage_wrapper_map_sha256=%s\n' "$(sha256sum "$evidence_dir/zImage-wrapper.link-map" | awk '{print $1}')"
+        printf 'disabled_dtb_sha256=%s\n' "$(sha256sum "$evidence_dir/disabled-review.dtb" | awk '{print $1}')"
+        printf 'fit_assembled=0\nowner_attestation=absent\nowner_admission=disabled\n'
+    } > "$evidence_dir/ram-review-artifacts.txt"
+fi
+
 {
     printf 'source_revision=%s\nsource_tree=%s\n' "$actual_rev" "$actual_tree"
     printf 'board_config_sha256=%s\nresolved_config_sha256=%s\n' "$config_hash" "$resolved_hash"
     printf 'kernelrelease=%s\n' "$release"
-    printf 'build_target=vmlinux\njobs=%s\n' "$jobs"
+    if ((ram_review)); then build_target=vmlinux+zImage; else build_target=vmlinux; fi
+    printf 'build_target=%s\njobs=%s\n' "$build_target" "$jobs"
     printf 'prepared_input=%s\n' "$prepared"
     printf 'gcc=%s\ngcc_target=%s\n' "$gcc_version" "$gcc_target"
     printf 'ASR_W0_ATTEST_DIR=\n'
@@ -226,5 +324,16 @@ objdump_tool="${cross_compile}objdump"
     printf 'admission=not_enabled_by_runner\nboot_or_runtime=not_performed\n'
 } > "$evidence_dir/manifest.txt"
 
+if ((ram_review)); then
+    {
+        printf 'mode=non_admitting_ram_review\n'
+        printf 'private_seed_sha256=%s\n' \
+            "$(sha256sum "$evidence_dir/private-overlay-off.config.seed" | awk '{print $1}')"
+        printf 'resolved_config_delta=CONFIG_OF_OVERLAY:y->n\n'
+        printf 'resolved_config_sha256=%s\n' "$resolved_hash"
+        printf 'admission=disabled\nattestation=absent\nfit_assembled=0\nboot_or_runtime=not_performed\n'
+    } > "$evidence_dir/ram-review-manifest.txt"
+fi
+
 log "PASS: built-in owner symbols linked; evidence=$evidence_dir"
-log "vmlinux remains at $build_dir/vmlinux (not copied into evidence bundle)"
+log "vmlinux remains at $build_dir/vmlinux"

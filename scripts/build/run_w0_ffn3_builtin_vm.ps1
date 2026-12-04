@@ -1,5 +1,8 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9][a-z0-9-]{0,40}$')][string]$RunId,
+    [switch]$RamReview,
+    [string]$ReviewDtb = 'build/w0-ram-board-preflight/linux-review/disabled-review.dtb',
+    [string]$RamInitElf = 'build/w0-ram-linux-candidate/init.arm',
     [string]$VBox = 'D:/VirtualBox/VBoxManage.exe',
     [string]$SSHDirectory = 'D:/Github_Project/ASR_Accelerator/build/board/navigator_linux_vm'
 )
@@ -30,7 +33,23 @@ if ((Get-BuildVMState) -ne 'poweroff') { throw 'Existing VM is in use or is not 
 if (Get-Process -Name vivado -ErrorAction SilentlyContinue) { throw 'Wait for Vivado to exit' }
 $out = (New-Item -ItemType Directory -Path "$repo/build/ffn3-builtin-$RunId").FullName
 $payload = "$out/inputs.tar"
-& tar.exe -cf $payload -C $repo $runner $cfg ps/driver ps/include
+$inputPaths = @($runner, $cfg, 'ps/driver', 'ps/include')
+$reviewDtbRelative = $null
+if ($RamReview) {
+    $ramInitPath = (Resolve-Path -LiteralPath (Join-Path $repo $RamInitElf)).Path
+    $reviewDtbPath = (Resolve-Path -LiteralPath (Join-Path $repo $ReviewDtb)).Path
+    $repoPrefix = $repo.TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+    if (-not $reviewDtbPath.StartsWith($repoPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Review DTB must be inside this isolated checkout'
+    }
+    $reviewDtbHash = (Get-FileHash -LiteralPath $reviewDtbPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($reviewDtbHash -ne 'cf909cc3e8f153fd7750df76b3f6e9158ae28260d638b6fa28d87a903fa0511a') {
+        throw "Unexpected review DTB hash: $reviewDtbHash"
+    }
+    $reviewDtbRelative = [IO.Path]::GetRelativePath($repo, $reviewDtbPath).Replace('\', '/')
+    $inputPaths += $reviewDtbRelative
+}
+& tar.exe -cf $payload -C $repo @inputPaths
 if ($LASTEXITCODE) { throw 'Could not archive scoped review inputs' }
 & git.exe -C $repo rev-parse HEAD | Set-Content -LiteralPath "$out/source-base.txt"
 Get-FileHash -LiteralPath $payload | Select-Object -ExpandProperty Hash |
@@ -75,6 +94,9 @@ printf 'Prepared input: %s\n' "${ASR_W0_PREPARED:-none matching}"
         "cat prepared-candidates.txt; " + ($choosePrepared -replace "`r", '') + "`n" +
         "bash 'inputs/$runner' --kernel-git '$kernelSource' --config-gz 'inputs/$cfg' " +
         "--repo-root inputs --output review --cross-compile '$sdk' --jobs 2"
+    if ($RamReview) {
+        $build += " --ram-review --review-dtb 'inputs/$reviewDtbRelative'"
+    }
     & ssh.exe -p 22422 @sshOptions $remote $build 2>&1 |
         Tee-Object -FilePath "$out/build.log"
     $buildStatus = $LASTEXITCODE
@@ -87,6 +109,37 @@ printf 'Prepared input: %s\n' "${ASR_W0_PREPARED:-none matching}"
     }
     if ($buildStatus) { throw "Guest build failed with exit $buildStatus" }
     if (-not (Test-Path -LiteralPath "$out/evidence.tar.gz")) { throw 'Missing guest evidence archive' }
+    if ($RamReview) {
+        # Use the U-Boot tools already installed on this same local VM, then
+        # allow the existing finally block to request graceful shutdown.
+        & tar.exe -xf "$out/evidence.tar.gz" -C $out
+        if ($LASTEXITCODE) { throw 'Could not extract kernel evidence' }
+        $zsha = (Select-String '^zImage_sha256=([0-9a-f]{64})$' "$out/evidence/ram-review-artifacts.txt").Matches[0].Groups[1].Value
+        $ub = Join-Path $repo '../target-linux-evidence/uboot-nomedia-check-03'
+        $fit = "$out/fit-review"
+        & python -B "$repo/scripts/verification/stage_w0_ram_linux_fit.py" --kernel "$out/evidence/zImage" `
+            --kernel-sha256 $zsha --dtb "$out/evidence/disabled-review.dtb" `
+            --reference "$repo/../target-linux-evidence/effective-maintenance.dtb" --init $ramInitPath `
+            --uboot "$ub/evidence.tar.gz" --uboot-inputs "$ub/inputs" --output $fit
+        if ($LASTEXITCODE) { throw 'Review FIT staging failed' }
+        & scp.exe -P 22422 @sshOptions "$fit/review.itb" "$($remote):$guest/review.itb"
+        if ($LASTEXITCODE) { throw 'Could not stage FIT for independent U-Boot tool verification' }
+        $verify = "set -eu; cd '$guest'; dumpimage -l review.itb; " +
+            'for n in 0 1 2; do dumpimage -T flat_dt -p "$n" -o "fit-payload-$n" review.itb >/dev/null; done; ' +
+            'sha256sum review.itb fit-payload-0 fit-payload-1 fit-payload-2'
+        $receipt = & ssh.exe -p 22422 @sshOptions $remote $verify
+        if ($LASTEXITCODE) { throw 'Independent U-Boot FIT inspection failed' }
+        $receipt | Set-Content -LiteralPath "$out/fit-dumpimage.log"
+        $files = @('review.itb', 'kernel.payload', 'ramdisk.payload', 'fdt.payload')
+        $labels = @('review.itb', 'fit-payload-0', 'fit-payload-1', 'fit-payload-2')
+        for ($i = 0; $i -lt $files.Count; $i++) {
+            $sha = (Get-FileHash -LiteralPath "$fit/$($files[$i])" -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($receipt -cnotcontains "$sha  $($labels[$i])") {
+                throw "Independent FIT extraction hash mismatch for $($files[$i])"
+            }
+        }
+        'PASS review FIT and three extracted payload hashes' | Tee-Object -FilePath "$out/fit-verified.txt"
+    }
 }
 finally {
     if ((Get-BuildVMState) -eq 'running') {
