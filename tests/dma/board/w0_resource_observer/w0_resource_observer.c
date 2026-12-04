@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /* One diagnostic snapshot. No W0 mapping, IRQ action, or pool attachment. */
+#include <linux/interrupt.h>
 #include <linux/irq.h>
 #include <linux/module.h>
 #include <linux/of_address.h>
@@ -71,4 +72,5 @@ out:
 	return ret;
 }
 module_init(w0_observe);
+MODULE_DESCRIPTION("ASR W0 non-submitting Linux resource observer");
 MODULE_LICENSE("GPL");

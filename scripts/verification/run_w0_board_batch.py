@@ -12,6 +12,7 @@ import sys
 
 from run_w0_smp_retry import LOCK as SMP_LAUNCH_LOCK
 from run_w0_smp_retry import ROOT, XSDB, XSDB_SOURCE, XSDB_SOURCE_SHA256, open_child, record, sha, verify_stage
+import check_w0_resource_boot as live_resources
 import stage_w0_resource_review as resource
 from w0_boot_worksheet import verified_bytes
 
@@ -20,13 +21,15 @@ HERE = Path(__file__).resolve().parent
 TCL = HERE / "w0_board_readonly.tcl"
 LIVE_LOCK = ROOT / "build/w0-board-batch.active"
 COLD = ("session", "boot", "release", "clock", "identity", "idle", "irq-source")
-EVIDENCE = ("smp", "ps-clock", "cold-pl", "resource-dt", "linux-ccf", "linux-irq", "linux-pool", "dma")
+EVIDENCE = ("smp", "ps-clock", "cold-pl", "current-cold", "resource-dt", "linux-ccf", "linux-irq", "linux-pool", "dma")
+RESOURCES = (*live_resources.GROUPS, "dma")
 CONSENT = "--confirm-exclusive-cold-jtag-sd-absent"
 HANDOFF = ROOT / "reports/P7-003/20261204-v06-08-ffn3-board-handoff"
 SMP_RUN = ROOT / "build/w0-smp-detached/20261204-223634-0a86563e0771"
 COLD_LOG = resource.BOARD / "cold-pl.ap0-identity-idle.20261204-232606071.log"
 COLD_TCL = resource.BOARD / "w0-ap0-identity-idle.tcl"
 CLOCK_LOG = resource.BOARD / "smp-linux-clock.20261204-223718204.log"
+CURRENT_COLD = ROOT / "build/w0-board-batch-cold-20261204-234059825"
 OBSERVATION = ROOT / "build/w0-resource-review-01/resource-review.dtb"
 SCENARIOS = ("pass", "idle-mismatch", "clock-mismatch", "release-mismatch", "transport-error", "timeout")
 
@@ -130,6 +133,16 @@ def cold(args, out, requested):
             "timeout": expired, "raw_sha256": sha(log) if complete else None, "checks": results}
 
 
+def uart_review(uart, log_path):
+    with log_path.open("wb") as log:
+        # ReviewLog keeps the existing entry point strictly file-only.
+        proc = subprocess.run([shutil.which("pwsh") or "powershell", "-NoProfile", "-File",
+                               str(HERE / "capture_w0_smp_uart.ps1"), "-ReviewLog", str(uart)],
+                              stdout=log, stderr=subprocess.STDOUT, timeout=15)
+    if proc.returncode:
+        raise ValueError("saved UART parser refused the boot witness")
+
+
 def evidence(out, requested):
     manifest = {ROOT / path: digest for digest, path in
                 (line.split(None, 1) for line in (HANDOFF / "artifacts.sha256").read_text().splitlines())}
@@ -147,13 +160,7 @@ def evidence(out, requested):
         if (result.get("status"), result.get("uart_exit"), result.get("uart_sha256")) != ("PASS", 0, manifest[uart]):
             raise ValueError("saved SMP result or UART link differs")
         verify_stage(SMP_RUN, "launch", result.get("xsdb_exit"))
-        with (out / "smp-parser.log").open("wb") as log:
-            # ReviewLog keeps the existing entry point strictly file-only.
-            proc = subprocess.run([shutil.which("pwsh") or "powershell", "-NoProfile", "-File",
-                                   str(HERE / "capture_w0_smp_uart.ps1"), "-ReviewLog", str(uart)],
-                                  stdout=log, stderr=subprocess.STDOUT, timeout=15)
-        if proc.returncode:
-            raise ValueError("saved UART parser refused the boot witness")
+        uart_review(uart, out / "smp-parser.log")
         return "historical SMP boot, both CPUs executed"
 
     def clock():
@@ -186,7 +193,23 @@ def evidence(out, requested):
                         len(verified_bytes(initrd, resource.INPUTS[initrd])))
         return "offline DT only, SPI31 level-high and no-map 0ffc0000-0fffffff"
 
-    checks = {"smp": smp, "ps-clock": clock, "cold-pl": pl, "resource-dt": dt}
+    def current_cold():
+        receipt_hash = "3d8d7767d0624defe9f4e90155603a7991a115bab86760a278024bf256195afd"
+        raw_hash = "6151a8d20b9c753927bd5e315bd0cd8800622da8f4e103d03991cebe5cff3354"
+        metadata = verified_bytes(CURRENT_COLD / "receipt.json", receipt_hash)
+        (out / "current-cold-receipt.json").write_bytes(metadata)
+        receipt = json.loads(metadata)
+        raw = verified_bytes(CURRENT_COLD / "raw.log", raw_hash)
+        log = out / "current-cold.log"
+        log.write_bytes(raw)
+        checks, complete = decode_cold(log, COLD, receipt.get("child_exit"), receipt.get("timeout"))
+        if (receipt.get("positive_attestation") is not False or receipt.get("raw_sha256") != raw_hash
+                or not complete or checks != receipt.get("checks")
+                or any(result["status"] != "PASS" for result in checks.values())):
+            raise ValueError("current cold batch receipt differs")
+        return "actual one-connection cold batch, all seven groups passed"
+
+    checks = {"smp": smp, "ps-clock": clock, "cold-pl": pl, "current-cold": current_cold, "resource-dt": dt}
     results = {}
     for name in EVIDENCE:
         if name not in requested:
@@ -203,22 +226,73 @@ def evidence(out, requested):
     return {"mode": "evidence", "state": "COMPLETE", "positive_attestation": False, "checks": results}
 
 
+def resources(out, requested, bundle, uart):
+    raw = uart.read_bytes()
+    capture = out / "resource-uart.log"
+    capture.write_bytes(raw)
+    results = {name: item("SKIP", "unselected") for name in RESOURCES}
+    if "dma" in requested:
+        results["dma"] = item("SKIP", "unsupported by this non-submitting entry point")
+    enabled = set(requested) - {"dma"}
+    if enabled:
+        try:
+            uart_review(capture, out / "smp-parser.log")
+            results["resource-smp"] = item("PASS", "both CPUs executed in this UART capture")
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            results["resource-smp"] = item("FAIL", str(error))
+        enabled.discard("resource-smp")
+    if enabled and results["resource-smp"]["status"] == "PASS":
+        try:
+            text = raw.decode("utf-8").replace("\r", "")
+            digest = live_resources.bound_fdt(bundle)
+            fields, iomem = live_resources.within_boot(text, digest)
+            results["resource-fdt"] = item("PASS", "same-boot raw FDT hash and owner absence")
+        except (OSError, ValueError, KeyError) as error:
+            results["resource-fdt"] = item("FAIL", str(error))
+        enabled.discard("resource-fdt")
+        if results["resource-fdt"]["status"] == "PASS":
+            checks = {"linux-ccf": (live_resources.check_clock, (fields,)),
+                      "linux-irq": (live_resources.check_irq, (fields,)),
+                      "linux-pool": (live_resources.check_pool, (text, fields, iomem))}
+            for name in RESOURCES:
+                if name in enabled:
+                    check, params = checks[name]
+                    try:
+                        check(*params)
+                        results[name] = item("PASS", "same-boot observation consistent")
+                    except ValueError as error:
+                        results[name] = item("FAIL", str(error))
+            enabled.clear()
+    for name in enabled:
+        results[name] = item("SKIP", "same-boot prerequisite failed")
+    return {"mode": "resources", "state": "COMPLETE", "positive_attestation": False,
+            "raw_sha256": resource.sha256(raw), "checks": results}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("cold", "evidence", "fixture"))
+    parser.add_argument("mode", choices=("cold", "evidence", "fixture", "resources"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--group", action="append", help="repeat to select named groups")
     parser.add_argument(CONSENT, action="store_true", dest="confirm")
     parser.add_argument("--scenario", choices=SCENARIOS)
     parser.add_argument("--fixture-timeout", type=float)
+    parser.add_argument("--resource-bundle", type=Path)
+    parser.add_argument("--uart-log", type=Path)
     args = parser.parse_args()
-    groups = EVIDENCE if args.mode == "evidence" else COLD
+    groups = {"evidence": EVIDENCE, "resources": RESOURCES}.get(args.mode, COLD)
     requested = args.group or list(groups)
     if set(requested) - set(groups) or len(requested) != len(set(requested)):
         parser.error(f"choose unique groups from {', '.join(groups)}")
     if args.confirm != (args.mode == "cold") or (args.mode != "fixture" and
                                                  (args.scenario or args.fixture_timeout is not None)):
         parser.error("explicit custody is required only for cold mode; fixture options are fixture-only")
+    if args.mode == "resources":
+        if not all(path and path.resolve().is_relative_to(ROOT / "build")
+                   for path in (args.resource_bundle, args.uart_log)):
+            parser.error("resources requires --resource-bundle and --uart-log inside this checkout's build")
+    elif args.resource_bundle or args.uart_log:
+        parser.error("resource inputs require resources mode")
     args.scenario = args.scenario or "pass"
     args.timeout = args.fixture_timeout if args.fixture_timeout is not None else 35
     if not 0 < args.timeout <= 35:
@@ -231,7 +305,10 @@ def main():
     except OSError as error:
         parser.exit(2, f"BLOCKED: {error}\n")
     try:
-        receipt = evidence(out, requested) if args.mode == "evidence" else cold(args, out, requested)
+        if args.mode == "resources":
+            receipt = resources(out, requested, args.resource_bundle, args.uart_log)
+        else:
+            receipt = evidence(out, requested) if args.mode == "evidence" else cold(args, out, requested)
     except (OSError, ValueError, KeyError) as error:
         receipt = {"mode": args.mode, "state": "INCOMPLETE", "positive_attestation": False,
                    "checks": {"runner": item("FAIL", str(error)), **{

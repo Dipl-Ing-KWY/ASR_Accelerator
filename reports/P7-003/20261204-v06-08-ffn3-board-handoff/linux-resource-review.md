@@ -1,5 +1,7 @@
 # Non-submitting SMP Linux resource observation
 
+**Later build result.** The exact module and final inert RAM artifacts are now staged. See the [observer build and same-boot handoff](linux-resource-boot.md). The text below records the earlier design gate.
+
 **The cold AP0 milestone passed. The Linux observation is blocked on the exact module build interface.** Root's [AP0 procedure](ap0-id.md) progressed from one ID to all nine read-only checks with an unforced APU/AP0 word path and a temporary `0x64`-byte read-only map. Verified `cold-pl.ap0-identity-idle.20261204-232606071.log` SHA-256 `f604638cea9de4b33459bab71796e8ee4e8642fe1c7cfae0dd088c6c3c47358a` and the reference `w0-ap0-identity-idle.tcl` SHA-256 `14c3f336712e441763d704dc7abba9087fffa1ad2c879593c251fac3b2ae219b`, both in `build/w0-ram-board-preflight`. The values at offsets `00 04 08 0c 14 18 48 4c 60` were `4d4a5631 f6060002 f6064001 00000001 00000000 00000000 00000000 00000000 00010000`. CPU0 stayed halted at `0xe3c8` with no Linux, SD or DMA in this session. This supplies pre-Linux identity and idle evidence.
 
 ## Verified offline artifacts

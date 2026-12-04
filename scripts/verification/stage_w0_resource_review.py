@@ -53,7 +53,7 @@ def route_ranges(hwh):
         raise ValueError("routed W0 aperture differs")
 
 
-def review_tree(base):
+def review_tree(base, initrd_size=None):
     tree, memreserve = parse_fdt(base)
     nodes = _inventory(tree)
     mmio = child(tree, "matrix@43c40000")
@@ -85,12 +85,14 @@ def review_tree(base):
                   "reg": cells(POOL[0], POOL[1] - POOL[0])}
     reserved.children.append(pool)
     tree.children.append(reserved)
+    if initrd_size is not None:
+        child(tree, "chosen").props["linux,initrd-end"] = cells(INITRD + initrd_size)
     return tree
 
 
 def verify(base, actual, initrd_size, pool=POOL):
     tree, memreserve = parse_fdt(actual)
-    if memreserve or _inventory(tree) != _inventory(review_tree(base)):
+    if memreserve or _inventory(tree) != _inventory(review_tree(base, initrd_size)):
         raise ValueError("unexpected observation DT delta")
     if (pool[1] - pool[0] != 0x40000 or pool[0] % 0x40000 or
             any(not start <= pool[0] < pool[1] <= end for start, end in (DDR, RAM, HP0))):

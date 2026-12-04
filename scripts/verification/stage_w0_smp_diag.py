@@ -19,12 +19,12 @@ ROOT = Path(__file__).resolve().parents[2]
 INIT_SOURCE = ROOT / "tests/dma/board/w0_smp_diag/init.c"
 
 
-def build_pid1(prefix, out):
+def build_pid1(prefix, out, *, sources=(INIT_SOURCE,), options=()):
     dest = out / "init.arm"
     subprocess.run([prefix + "gcc", "-marm", "-mcpu=cortex-a9", "-Os", "-Wall", "-Wextra", "-Werror",
                     "-ffreestanding", "-fno-builtin", "-fno-stack-protector", "-fno-unwind-tables",
                     "-fno-asynchronous-unwind-tables", "-nostdlib", "-static", "-no-pie",
-                    "-Wl,--build-id=none,-e,_start,-z,noexecstack", "-o", str(dest), str(INIT_SOURCE)],
+                    "-Wl,--build-id=none,-e,_start,-z,noexecstack", *options, "-o", str(dest), *map(str, sources)],
                    check=True)
     evidence = subprocess.check_output([prefix + "readelf", "-hlWd", str(dest)], text=True)
     (out / "init.readelf.txt").write_text(evidence, encoding="ascii")
