@@ -161,7 +161,7 @@ static int w0_open(struct inode *inode, struct file *file)
 	if (!capable(CAP_SYS_RAWIO))
 		return -EPERM;
 	mutex_lock(&w0_file_lock);
-	if (!asr_matrix_w0_ffn3_can_open(&w0.session))
+	if (!asr_w0_ffn3_can_open(&w0.session))
 		ret = -EBUSY;
 	else if (!asr_matrix_w0_linux_owner_ready(&w0.owner))
 		ret = -ENODEV;
@@ -212,8 +212,8 @@ static ssize_t w0_write(struct file *file, const char __user *data,
 		goto quarantine;
 	}
 	if (slot == ASR_W0_FFN3_B_HANDLE) {
-		if (asr_w0_linux_sha256(destination, ASR_W0_FFN3_B_SIZE, digest) ||
-		    memcmp(digest, expected_b, sizeof(digest))) {
+		asr_w0_linux_sha256(destination, ASR_W0_FFN3_B_SIZE, digest);
+		if (memcmp(digest, expected_b, sizeof(digest))) {
 			ret = -EINVAL;
 			goto quarantine;
 		}
@@ -395,13 +395,25 @@ static struct miscdevice w0_misc = {
 	.fops = &w0_fops, .mode = 0600,
 };
 
+/* Stock Navigator has OF_OVERLAY=y. Keep its Kconfig intact and reject
+ * binding in the owner before any MMIO, pool or IRQ acquisition. */
+bool asr_matrix_w0_linux_overlays_enabled(void)
+{
+	return IS_ENABLED(CONFIG_OF_OVERLAY);
+}
+
+static struct asr_matrix_w0_linux_config w0_boot_config __initdata = ASR_W0_BOARD_CONFIG;
+
 static int __init w0_boot_init(void)
 {
-	struct asr_matrix_w0_linux_config cfg = ASR_W0_BOARD_CONFIG;
+	struct asr_matrix_w0_linux_config cfg;
 	int ret;
 
-	if (cfg.experimental_enable != 1)
+	/* A link-only image has a zero seed. Keep the actual endpoint path
+	 * in the built-in object so an offline link also checks its symbols. */
+	if (READ_ONCE(w0_boot_config.experimental_enable) != 1)
 		return 0;
+	cfg = w0_boot_config;
 	cfg.w0_node = of_find_node_by_path(ASR_W0_BOARD_NODE_PATH);
 	cfg.pool_node = of_find_node_by_path(ASR_W0_BOARD_POOL_PATH);
 	ret = asr_matrix_w0_linux_owner_init(&w0.owner, &cfg, &handles_ops, &w0);

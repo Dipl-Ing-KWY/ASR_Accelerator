@@ -94,6 +94,9 @@ struct asr_matrix_w0_linux_owner {
 	int initialized;
 };
 
+/* The boot binding owns the policy for whether the attested tree can change. */
+bool asr_matrix_w0_linux_overlays_enabled(void);
+
 /*
  * Explicit experimental boot-time constructor. It fails unless exact FDT,
  * enabled DT nodes, fixed resource identities, exclusive IRQ and dedicated

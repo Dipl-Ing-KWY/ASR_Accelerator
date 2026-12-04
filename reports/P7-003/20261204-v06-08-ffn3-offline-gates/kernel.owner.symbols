@@ -1,0 +1,8 @@
+c0b218a4 t w0_boot_init
+c083b5e4 d w0_fops
+c046789c t w0_ioctl
+c046937c T asr_matrix_w0_linux_owner_init
+c0469a3c T asr_matrix_w0_linux_owner_submit
+c0469c78 T asr_matrix_w0_dispatch
+c046ae24 T asr_matrix_w0_backing_provision
+c046bd5c T asr_matrix_w0_regs_start_if_live

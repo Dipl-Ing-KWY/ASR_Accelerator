@@ -38,9 +38,6 @@
 #ifndef CONFIG_OF_RESERVED_MEM
 #error "ASR W0 requires OF reserved-memory support"
 #endif
-#ifdef CONFIG_OF_OVERLAY
-#error "ASR W0 requires OF_OVERLAY disabled until permanent-owner authority is proven"
-#endif
 
 /*
  * Do not use dma_alloc_coherent(): pinned 31626ef9 dma_alloc_attrs() falls
@@ -221,6 +218,10 @@ static int asr_w0_boot_config_ok(struct asr_matrix_w0_linux_owner *owner,
 	struct resource mmio;
 	int irq, ret;
 
+	/* Preserve the stock config for a link-only build. An overlay-capable
+	 * kernel cannot satisfy this owner's immutable-tree admission. */
+	if (asr_matrix_w0_linux_overlays_enabled())
+		return -EOPNOTSUPP;
 	if (!cfg || cfg->experimental_enable != 1 ||
 	    cfg->boot_identity_attested != 1 || cfg->placement_attested != 1 ||
 	    cfg->exclusive_irq_attested != 1 || cfg->no_iommu_attested != 1 ||
