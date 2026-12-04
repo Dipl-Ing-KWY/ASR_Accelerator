@@ -88,9 +88,9 @@ proc ps_quiet {} {
     }
 }
 
-proc before_tail {} {
+proc before_tail {{expected_cpsr 0x4000005f}} {
     halted 0xe3c8
-    expect_reg cpsr 0x4000005f
+    expect_reg cpsr $expected_cpsr
     expect_reg sp 0xffff5ff0
     set controls [rrd -no-bits cp15 1]
     if {[reg_value $controls sctlr] != 0x08c51879 || [reg_value $controls actlr] != 0x47 ||

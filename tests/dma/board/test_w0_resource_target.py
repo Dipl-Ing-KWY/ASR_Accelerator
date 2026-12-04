@@ -23,6 +23,7 @@ class ResourceTclTest(unittest.TestCase):
         self.run = Path(directory.name)
         self.tcl = tkinter.Tcl()
         self.tcl.eval(MOCK)
+        self.tcl.setvar("registers(cpsr)", 0x8000005F)
         self.tcl.eval(r"""
             set w0_resource_launch_fixture 1
             set calls {}
@@ -106,6 +107,12 @@ class ResourceTclTest(unittest.TestCase):
         except tkinter.TclError as error:
             return self.tcl.getvar("calls"), str(error)
         return self.tcl.getvar("calls"), None
+
+    def test_cpsr_drift_stops_before_writes(self):
+        self.tcl.setvar("registers(cpsr)", 0x4000005F)
+        calls, error = self.launch()
+        self.assertIn("cpsr differs", error)
+        self.assertEqual(calls, ("connect",))
 
     def test_exact_run42_transfer_geometry(self):
         for start, count, chunks, last in ((0x0A100000, 5070032, 155, ("0x0a5d0000", "w", 5940, 23760)),

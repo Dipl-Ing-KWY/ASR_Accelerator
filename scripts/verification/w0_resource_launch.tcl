@@ -41,7 +41,8 @@ proc w0resource::cold_gate {} {
 }
 
 proc w0resource::tail {} {
-    before_tail
+    # Exact resource-session N/Z/C/V flags after the observed PL post-config path.
+    before_tail 0x8000005f
     check_run_deadline
     rwr cpsr 0x400001df
     foreach next {0xe3cc 0xe3d0 0xe3d4 0xe3d8 0xe3dc 0xe3e0 0xe3e4} {

@@ -28,6 +28,8 @@ TAIL_MARKER = "OBSERVED_CPU0_ONLY_TAIL_DONE pc=0000e3e4 cpu1_reset_clock_unchang
 RESUME_MARKER = "OBSERVED_CPU0_RESUME_REQUESTED"
 RELEASE = retry.ROOT / "build/w0-ram-board-preflight/cold-release-readonly.20261204-231022630.log"
 PINS = {
+    RELEASE.parent / "resource-cold-state-only.20261205-001030515.log":
+        "2bec522927235ac7675714b7737cf8e8452cb4fe46d4b004f74b6d41b826d6c8",
     RELEASE: "a91d22839d0f3f02df982bd718be50432dd1473aa126a7dfb78485525a2f4ddc",
     RELEASE.parent / "pl/w0-run26-review.bit": "7445626b2862c291bc3069688743cd9f1011f3e0c569e70b2c7aa1f8389b09e4",
     batch.CURRENT_COLD / "receipt.json": "3d8d7767d0624defe9f4e90155603a7991a115bab86760a278024bf256195afd",
@@ -44,7 +46,7 @@ def verify_local(owned=None):
     for path, digest in PINS.items():
         if retry.sha(path) != digest:
             raise ValueError(f"cold-session evidence differs: {path.name}")
-    for path, digest in ((TCL, "c821fc77f9e052b1a2462a736cbcd8054b035bc7e33c0fa11042a74d4e713626"),
+    for path, digest in ((TCL, "be48adea337222efba0bf404b1ef9c06d2dff9f80f02f400cfe4ffc0b252afea"),
                          (HERE / "w0_board_readonly.tcl", "3717b4e072988583d7fa7ffeb2561b719216785c1e257f2077cb3c051ce902a5")):
         normalized = path.read_bytes().replace(b"\r\n", b"\n")
         if batch.resource.sha256(normalized) != digest:
