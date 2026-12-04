@@ -73,7 +73,9 @@ proc mrd {args} {
     set address [lindex $args end-1]
     set size [lindex $args end]
     set options [lrange $args 0 end-2]
-    if {$options eq {-address-space PA -size b -bin}} {
+    if {[lrange $options 0 2] eq {-address-space PA -size} && [lindex $options 4] eq "-bin"} {
+        set width [lindex $options 3]
+        if {$width eq "w"} {set size [expr {$size * 4}]}
         set bytes $::ram([scan $address %llx])
         if {$::corrupt} {return [string replace $bytes 0 0 x]}
         return [string range $bytes 0 [expr {$size - 1}]]
@@ -84,9 +86,12 @@ proc mrd {args} {
     return [format {%08x: %08x} $address $::words($address)]
 }
 proc mwr {args} {
-    if {[lrange $args 0 5] ne {-address-space PA -size b -bin -file}} {error {not a PA byte write}}
-    lassign [lrange $args 6 end] path address count
-    lappend ::calls [format {mwr %08x %d} $address $count]
+    if {[lrange $args 0 2] ne {-address-space PA -size} ||
+        [lrange $args 4 5] ne {-bin -file}} {error {not a raw PA write}}
+    lassign [lrange $args 6 end] path address units
+    set width [lindex $args 3]
+    set count [expr {$width eq "w" ? $units * 4 : $units}]
+    lappend ::calls [format {mwr %08x %s %d} $address $width $units]
     set file [open $path rb]
     set ::ram([scan $address %llx]) [read $file]
     close $file
@@ -122,7 +127,10 @@ class StagedLaunchTest(unittest.TestCase):
                            ("initrd.cpio.gz", 0x0B010000)):
             data = name.encode("ascii") + b"\x00\xff"
             (bundle / name).write_bytes(data)
-            self.tcl.setvar(f"ram({addr})", data)
+            bulk = len(data) & ~3
+            self.tcl.setvar(f"ram({addr})", data[:bulk])
+            if bulk < len(data):
+                self.tcl.setvar(f"ram({addr + bulk})", data[bulk:])
             payloads.extend((name, hex(addr), str(len(data)), hashlib.sha256(data).hexdigest()))
         self.tcl.setvar("payloads", " ".join(payloads))
 
@@ -162,10 +170,54 @@ class StagedLaunchTest(unittest.TestCase):
         self.assertEqual(self.stage(f"--cpu0-tail {CUSTODY}"),
                          (1, ["rwr cpsr 400001df", "step e3c8", "step e3cc"]))
 
-    def test_exact_three_pa_byte_writes_no_resume(self):
+    def test_exact_pa_word_writes_and_byte_tail_no_resume(self):
         self.tail_done()
         self.assertEqual(self.stage(f"--load {CUSTODY}"),
-                         (0, ["mwr 0a100000 8", "mwr 0b000000 21", "mwr 0b010000 16"]))
+                         (0, ["mwr 0a100000 w 2", "mwr 0b000000 w 5", "mwr 0b000014 b 1",
+                              "mwr 0b010000 w 4"]))
+
+    def test_exact_run34_chunk_boundaries(self):
+        cases = [(0x0A100000, 5070032, 155, ("0x0a5d0000", "w", 5940, 23760)),
+                 (0x0B000000, 14557, 2, ("0x0b0038dc", "b", 1, 1)),
+                 (0x0B010000, 1321, 2, ("0x0b010528", "b", 1, 1))]
+        for start, count, chunks, last in cases:
+            with self.subTest(start=start):
+                raw = self.tcl.call("transfer_chunks", start, count)
+                plan = list(zip(raw[::4], raw[1::4], raw[2::4], raw[3::4]))
+                self.assertEqual((len(plan), plan[-1]), (chunks, last))
+                address = start
+                for addr, width, units, size in plan:
+                    self.assertEqual(int(addr, 16), address)
+                    self.assertEqual(size, units * (4 if width == "w" else 1))
+                    self.assertLessEqual(size, 32768)
+                    address += size
+                self.assertEqual(address, start + count)
+
+    def test_binary_bytes_across_chunk_boundary_and_three_byte_tail(self):
+        source = self.root / "build/cross.bin"
+        data = bytes(range(256)) * 128 + b"\x00\xff\x80"
+        source.write_bytes(data)
+        digest = hashlib.sha256(data).hexdigest()
+        self.tcl.call("write_chunks", "0x0a100000", len(data), str(source), str(self.root))
+        recovered = self.root / "readback.bin"
+        self.tcl.call("readback", "0x0a100000", len(data), str(recovered), digest)
+        self.assertEqual(recovered.read_bytes(), data)
+        self.assertEqual(self.tcl.splitlist(self.tcl.eval("set calls")),
+                         ("mwr 0a100000 w 8192", "mwr 0a108000 b 3"))
+
+    def test_expired_or_aborted_worker_guard(self):
+        self.tcl.eval("unset w0_smp_launch_fixture")
+        try:
+            self.tcl.setvar("env(W0_SMP_RUN_DIR)", str(self.root))
+            self.tcl.setvar("env(W0_SMP_DEADLINE_MS)", "0")
+            with self.assertRaisesRegex(tkinter.TclError, "expired or aborted"):
+                self.tcl.call("check_run_deadline")
+            self.tcl.setvar("env(W0_SMP_DEADLINE_MS)", "99999999999999")
+            (self.root / "abort").touch()
+            with self.assertRaisesRegex(tkinter.TclError, "expired or aborted"):
+                self.tcl.call("check_run_deadline")
+        finally:
+            self.tcl.eval("unset env(W0_SMP_RUN_DIR) env(W0_SMP_DEADLINE_MS)")
 
     def test_launch_rechecks_bytes_then_sets_entry_and_resumes_once(self):
         self.tail_done()

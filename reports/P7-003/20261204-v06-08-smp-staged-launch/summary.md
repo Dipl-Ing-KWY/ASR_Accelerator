@@ -1,5 +1,7 @@
 # One staged direct SMP diagnostic launch
 
+The live preflight and CPU0 tail passed. The first bulk load stalled. Use the [detached retry procedure](retry.md) for all subsequent load and launch actions. The postboot clock command below remains applicable.
+
 **Komma’s next command is `--qualify --sd-absent` from the existing CPU0 halt.** The real read-only preflight at 21:35 passed on board `210512180081`, part `23727093`. It recorded SCU control `3`, config `0x511`, filter `[0x00100000,0xffe00000]`, JTAG latch zero and CPU0 halted at `0xe3c8` with nominal 100 MHz FCLK0. That log does not report watchdog/PCAP/PL330 quiescence. It does not by itself establish exclusive cold-session custody. [Bound artifacts](artifacts.sha256)
 
 ## What qualifies the write stages

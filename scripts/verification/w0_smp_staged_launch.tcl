@@ -140,7 +140,7 @@ proc checked_payloads {} {
     set ready {}
     set prev_end 0x08000000
     foreach {name addr count digest} $payloads {
-        if {$addr < $prev_end || $count <= 0 || $addr + $count > 0x10000000} {
+        if {$addr < $prev_end || $addr % 4 || $count <= 0 || $addr + $count > 0x10000000} {
             error {payload interval is outside or overlaps the pinned DDR staging ranges}
         }
         set prev_end [expr {$addr + $count}]
@@ -152,15 +152,64 @@ proc checked_payloads {} {
     return $ready
 }
 
+proc transfer_chunks {addr count} {
+    if {$addr % 4 || $count <= 0} {error {unaligned PA transfer or empty payload}}
+    set chunks {}
+    set bulk [expr {$count & ~3}]
+    for {set offset 0} {$offset < $bulk} {incr offset $size} {
+        set size [expr {min(32768, $bulk - $offset)}]
+        lappend chunks [format 0x%08x [expr {$addr + $offset}]] w [expr {$size / 4}] $size
+    }
+    if {$count > $bulk} {
+        set tail [expr {$count - $bulk}]
+        lappend chunks [format 0x%08x [expr {$addr + $bulk}]] b $tail $tail
+    }
+    return $chunks
+}
+
+proc check_run_deadline {} {
+    global env
+    if {[info exists ::w0_smp_launch_fixture]} {return}
+    if {![info exists env(W0_SMP_RUN_DIR)] || ![info exists env(W0_SMP_DEADLINE_MS)] ||
+        [file exists [file join $env(W0_SMP_RUN_DIR) abort]] ||
+        [clock milliseconds] >= $env(W0_SMP_DEADLINE_MS)} {
+        error {detached run expired or aborted; no further target action}
+    }
+}
+
+proc chunk_log {kind address width units size} {
+    puts [format {PA_CHUNK %s address=%s width=%s count=%d bytes=%d} $kind $address $width $units $size]
+    flush stdout
+}
+
+proc write_chunks {addr count source output} {
+    set input [open $source rb]
+    set chunk [file join $output current-write.chunk]
+    try {
+        foreach {address width units size} [transfer_chunks $addr $count] {
+            set data [read $input $size]
+            if {[string length $data] != $size} {error {short local input chunk}}
+            set file [open $chunk wb]
+            try {puts -nonewline $file $data} finally {close $file}
+            check_run_deadline
+            chunk_log write_begin $address $width $units $size
+            mwr -address-space PA -size $width -bin -file $chunk $address $units
+            chunk_log write_done $address $width $units $size
+        }
+    } finally {close $input}
+}
+
 proc readback {addr count path digest} {
     set output [open $path {WRONLY CREAT EXCL}]
     fconfigure $output -translation binary -encoding binary
     try {
-        for {set offset 0} {$offset < $count} {incr offset $size} {
-            set size [expr {min(16384, $count - $offset)}]
-            set bytes [mrd -address-space PA -size b -bin [format 0x%08x [expr {$addr + $offset}]] $size]
-            if {[string length $bytes] != $size} {error "short target readback at offset $offset"}
+        foreach {address width units size} [transfer_chunks $addr $count] {
+            check_run_deadline
+            chunk_log read_begin $address $width $units $size
+            set bytes [mrd -address-space PA -size $width -bin $address $units]
+            if {[string length $bytes] != $size} {error "short target readback at $address"}
             puts -nonewline $output $bytes
+            chunk_log read_done $address $width $units $size
         }
     } finally {close $output}
     hash_file $path $digest
@@ -168,22 +217,29 @@ proc readback {addr count path digest} {
 }
 
 proc transfer {ready write} {
-    global root
-    set output [file join $root build "w0-smp-pa-[clock milliseconds]-[pid]"]
+    global root env
+    check_run_deadline
+    if {[info exists env(W0_SMP_RUN_DIR)] && ![info exists ::w0_smp_launch_fixture]} {
+        set output [file join $env(W0_SMP_RUN_DIR) readback]
+    } else {
+        set output [file join $root build "w0-smp-pa-[clock milliseconds]-[pid]"]
+    }
     if {[file exists $output]} {error {unexpected existing readback directory}}
     file mkdir $output
     puts "READBACK_DIRECTORY $output"
     foreach {name addr count digest source} $ready {
-        if {$write} {mwr -address-space PA -size b -bin -file $source $addr $count}
+        if {$write} {write_chunks $addr $count $source $output}
         readback $addr $count [file join $output $name] $digest
     }
 }
 
 proc launch {} {
     # Set SVC mode first so final register reads are made in the entry bank.
+    check_run_deadline
     rwr cpsr 0x400001d3
     expect_reg cpsr 0x400001d3
     foreach {name value} {r0 0 r1 0xffffffff r2 0x0b000000 pc 0x0a100000} {
+        check_run_deadline
         rwr $name $value
         expect_reg $name $value
     }
@@ -191,7 +247,9 @@ proc launch {} {
     expect_reg cpsr 0x400001d3
     clear_debug_boundary
     puts {SMP_LINUX_ENTRY_ARM_SVC cpu0_only pc=0a100000 r0=00000000 r1=ffffffff r2=0b000000}
+    check_run_deadline
     con
+    puts {OBSERVED_CPU0_RESUME_REQUESTED}
 }
 
 proc main {arguments} {
@@ -206,7 +264,14 @@ proc main {arguments} {
     if {$arguments ne $allowed} {error {missing exact stage authorization}}
     hash_file [file join $root build w0-ram-board-preflight smp-preflight-2025-2.20261204-213520187.log] \
         cd27904b25b84ed2f4bf4adba3b4f969e87b639368e971e38c262f360e9f565b
-    if {$stage in {--load --launch}} {set ready [checked_payloads]}
+    if {$stage in {--load --launch}} {
+        check_run_deadline
+        hash_file [file join $root build w0-ram-board-preflight smp-staged.cpu0-tail.20261204-221008614.log] \
+            d4fe2c41aa97faa24f5e3ea83ccbb85f2d9182d4c9ab423b365d02c628227ec0
+        set ready [checked_payloads]
+        puts "XSDB_CLIENT_PID [pid]"
+        flush stdout
+    }
     connect
     try {
         set chain [jtag targets]

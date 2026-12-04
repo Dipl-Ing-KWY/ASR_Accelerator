@@ -1,10 +1,16 @@
-param([string]$ReviewLog)
+param(
+    [string]$ReviewLog,
+    [ValidateRange(1,240)][int]$CaptureSeconds = 60,
+    [string]$CapturePath
+)
 $ErrorActionPreference = 'Stop'
 
 function Receive-SmpUart {
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $stamp = Get-Date -Format yyyyMMdd-HHmmssfff
-$path = Join-Path $root "build/w0-ram-board-preflight/smp-diag-uart.$stamp.log"
+$path = if ($CapturePath) { $CapturePath } else {
+    Join-Path $root "build/w0-ram-board-preflight/smp-diag-uart.$stamp.log"
+}
 $port = [IO.Ports.SerialPort]::new('COM6', 115200, [IO.Ports.Parity]::None, 8, [IO.Ports.StopBits]::One)
 $port.Handshake = [IO.Ports.Handshake]::None
 $port.DtrEnable = $false
@@ -16,7 +22,7 @@ try {
     Write-Host "RECEIVE_ONLY_READY $path"
     $deadline = [Diagnostics.Stopwatch]::StartNew()
     $buffer = [byte[]]::new(1024)
-    while ($deadline.Elapsed.TotalSeconds -lt 60 -and $output.Length -lt 262144) {
+    while ($deadline.Elapsed.TotalSeconds -lt $CaptureSeconds -and $output.Length -lt 262144) {
         try {
             $size = $port.Read($buffer, 0, [Math]::Min($buffer.Length, 262144 - $output.Length))
         } catch [TimeoutException] {
