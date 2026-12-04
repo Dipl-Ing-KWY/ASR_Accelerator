@@ -1,5 +1,7 @@
 # Cold W0 PL sequence
 
+**Historical procedure.** Komma already completed the cold preparation and programmed the bitstream once. Preserve that session at CPU0 `0xe3c8`. The only proposed next operation is the [single AP0 ID observation](ap0-id.md).
+
 **Komma’s first step is the independently coordinated cold power-off of the running RAM diagnostic.** Retain SD absence and JTAG selection. The following three stages require one exclusive cold session, board `210512180081` and part `23727093`, with no intervening boot, reset, debugger or new configuration.
 
 The pinned ELF calls `ps7_init` at `0xe0c8`. Across all 15 linked initialization tables, the only DEVCFG address is the peripheral `0xf8007000` mask-write of `0x20000000` to zero, which selects the PL POR timer and leaves the programming-reset bit 30 alone. On the successful JTAG path `InitPcap` calls `XDcfg_CfgInitialize`, which unlocks DEVCFG at `0xf8007034` (`0x2f64`). The store at `0x2f4c` is to the driver instance and does not clear INT_STS. The fabric-reset routine that toggles PROG_B is a different path. These instructions show no deliberate erase on the selected success path. They do not prove that the configured fabric and its status survive clock initialization and board-specific startup. Select the CPU0 halt `0xe34c` **after** initialization and **before** the load from INT_STS. [AMD DEVCFG control](https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-XDCFG_CTRL_OFFSET-Details)
