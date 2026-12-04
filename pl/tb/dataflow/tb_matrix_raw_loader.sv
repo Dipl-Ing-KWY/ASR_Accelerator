@@ -158,7 +158,8 @@ module tb_matrix_raw_loader;
         ffn3=host_descriptor[0]==2;
         a_base=host_descriptor[3];b_base=host_descriptor[4];C_BASE=host_descriptor[5];
         za=host_descriptor[6][7:0];
-        if(!ffn3 || host_descriptor[6]>255 || generation!=1) $fatal(1,"HOST FFN3 descriptor");
+        if(!ffn3 || !((generation==1 && za==1) || (generation==2 && za==2)) ||
+           host_descriptor[6]>255) $fatal(1,"HOST FFN3 descriptor");
 `elsif MATRIX_PS_BOUNDARY
         drive_admitted(id,id,id==1 ? 114 : 1);
 `else
@@ -228,6 +229,7 @@ module tb_matrix_raw_loader;
         mm_expect(8,32'hf6064001);mm_expect(12,1);mm_write(0,0,2);
 `endif
 `ifdef MATRIX_FFN3_HOST_REPLAY
+        export_ffn3_identity();
         mm_expect(20,0);mm_expect(24,0);mm_expect(72,0);mm_expect(76,0);
         if(irq!==0) $fatal(1,"IRQ high before submission");
         $readmemh("descriptor.hex",host_descriptor);

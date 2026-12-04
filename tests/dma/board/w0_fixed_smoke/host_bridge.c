@@ -129,10 +129,10 @@ static int parse_u64_fields(const char *path, unsigned long long *values,
 }
 
 static int admit_ffn3(struct asr_matrix_owner *owner,
-		      struct asr_matrix_dma_job *job)
+		      struct asr_matrix_dma_job *job, uint32_t generation, uint32_t za)
 {
 	const struct asr_matrix_job_v1 descriptor = {
-		1u, 2u, FFN3_GENERATION, 0u, 1u, 2u, 3u, FFN3_ZA
+		1u, 2u, generation, 0u, 1u, 2u, 3u, za
 	};
 	const struct asr_matrix_span spans[3] = {
 		{1u, FFN3_A_DMA, A_BYTES},
@@ -151,7 +151,7 @@ static int admit_ffn3(struct asr_matrix_owner *owner,
 }
 
 static int prepare(const char *dir, const char *a_path, const char *b_path,
-		   const char *bad_case)
+		   const char *bad_case, uint32_t generation, uint32_t za)
 {
 	char descriptor_path[1024], guard_path[1024];
 	struct asr_w0_clock_snapshot clock = expected_clock();
@@ -184,7 +184,7 @@ static int prepare(const char *dir, const char *a_path, const char *b_path,
 			bad_case ? bad_case : "unexpected");
 		return 1;
 	}
-	if (!admit_ffn3(&owner, &job)) {
+	if (!admit_ffn3(&owner, &job, generation, za)) {
 		fprintf(stderr, "PS ownership/aperture admission rejected\n");
 		return 1;
 	}
@@ -320,7 +320,7 @@ static void publish_and_drop_refs(void *opaque)
 
 static int retire(const char *terminal_path, const char *ack_path,
 		  const char *c_path, const char *gold_path,
-		  const char *published_path)
+		  const char *published_path, uint32_t generation, uint32_t za)
 {
 	const struct asr_w0_retire_ops ops = {
 		quiesce_irq, acquire_c, publish_and_drop_refs
@@ -338,7 +338,7 @@ static int retire(const char *terminal_path, const char *ack_path,
 		fprintf(stderr, "invalid terminal or publication path already exists\n");
 		return 1;
 	}
-	if (!admit_ffn3(&owner, &job)) {
+	if (!admit_ffn3(&owner, &job, generation, za)) {
 		fprintf(stderr, "PS ownership admission rejected FFN3 descriptor\n");
 		return 1;
 	}
@@ -390,10 +390,16 @@ static int retire(const char *terminal_path, const char *ack_path,
 int main(int argc, char **argv)
 {
 	if ((argc == 5 || argc == 6) && !strcmp(argv[1], "prepare"))
-		return prepare(argv[2], argv[3], argv[4], argc == 6 ? argv[5] : NULL);
+		return prepare(argv[2], argv[3], argv[4], argc == 6 ? argv[5] : NULL,
+			       FFN3_GENERATION, FFN3_ZA);
+	if (argc == 5 && !strcmp(argv[1], "prepare-second"))
+		return prepare(argv[2], argv[3], argv[4], NULL, 2u, 2u);
 	if (argc == 7 && !strcmp(argv[1], "retire"))
-		return retire(argv[2], argv[3], argv[4], argv[5], argv[6]);
-	fprintf(stderr, "usage: %s prepare OUTDIR A.bin Bpanel.i8 | "
-		"retire TERMINAL ACK SIM-C GOLD-C PUBLISHED-C\n", argv[0]);
+		return retire(argv[2], argv[3], argv[4], argv[5], argv[6],
+			      FFN3_GENERATION, FFN3_ZA);
+	if (argc == 7 && !strcmp(argv[1], "retire-second"))
+		return retire(argv[2], argv[3], argv[4], argv[5], argv[6], 2u, 2u);
+	fprintf(stderr, "usage: %s prepare|prepare-second OUTDIR A.bin Bpanel.i8 | "
+		"retire|retire-second TERMINAL ACK SIM-C GOLD-C PUBLISHED-C\n", argv[0]);
 	return 2;
 }

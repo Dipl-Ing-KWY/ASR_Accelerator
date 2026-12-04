@@ -31,6 +31,14 @@ endtask
 
 `ifdef MATRIX_FFN3_HOST_REPLAY
 logic [31:0] host_descriptor[0:6];
+task export_ffn3_identity;
+    logic [31:0] id,build_id,config_id,abi;
+    integer identity_fd;
+    mm_read(0,id);mm_read(4,build_id);mm_read(8,config_id);mm_read(12,abi);
+    identity_fd=$fopen("identity.txt","w");if(!identity_fd) $fatal(1,"identity output");
+    $fdisplay(identity_fd,"%08x %08x %08x %08x",id,build_id,config_id,abi);
+    $fclose(identity_fd);
+endtask
 task export_ffn3_terminal;
     logic [31:0] status,error_code,node,gen_lo,gen_hi,rd_bytes,wr_bytes,rd_pending,wr_pending;
     integer terminal_fd,ack_fd,c_fd;
