@@ -201,7 +201,7 @@ public:
     void set_good_attestation() {
         attestation.contract_version = 1;
         attestation.identity = 0x4d4a5631;
-        attestation.build = 0xf6060001;
+        attestation.build = 0xf6060002;
         attestation.config = 0xf6064001;
         attestation.abi = 1;
         attestation.clock.fclk0_ctrl = 0x00300600;
@@ -274,6 +274,8 @@ void test_disabled_and_attestation() {
     bad.contract_version++;
     expect_rejected_without_allocation(bad);
     bad = good.attestation; bad.identity++;
+    expect_rejected_without_allocation(bad);
+    bad = good.attestation; bad.build = 0xf6060001;
     expect_rejected_without_allocation(bad);
     bad = good.attestation; bad.abi++;
     expect_rejected_without_allocation(bad);

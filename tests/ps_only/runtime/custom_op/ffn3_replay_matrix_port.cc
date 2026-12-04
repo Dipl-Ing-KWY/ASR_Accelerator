@@ -125,7 +125,10 @@ ReplayManifest load_replay_manifest(const std::filesystem::path& fixture_dir) {
     std::uint32_t id_word=0, build=0, config=0, abi=0;
     require(bool(ids >> std::hex >> id_word >> build >> config >> abi), "replay: malformed XSim identity");
     std::string extra; require(!(ids >> extra), "replay: extra XSim identity fields");
-    require(asr_w0_identity_ok(id_word,build,config,abi), "replay: XSim identity/ABI guard failed");
+    // This offline-only transport still supports archived pre-witness receipts.
+    require(asr_w0_identity_ok(id_word,build,config,abi) ||
+            asr_w0_irq_source_identity_ok(id_word,build,config,abi),
+            "replay: XSim identity/ABI guard failed");
 
     const auto clock = read_kv(safe_child(m.root,required(m.fields,"clock_file")));
     const auto clock_bytes=read_file(safe_child(m.root,required(m.fields,"clock_file")));

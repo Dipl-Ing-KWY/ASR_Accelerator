@@ -10,7 +10,7 @@
  * Injected register/OS hooks. read32/write32 use byte offsets from
  * asr_matrix_w0_regmap.h and return zero on success. clock_snapshot obtains
  * the current PS clock witness; wait_irq returns zero after a bounded wait;
- * irq_asserted returns exactly one when the shared line is asserted;
+ * read32 also samples the RTL IRQ source after actual interrupt delivery;
  * synchronize_irq returns exactly one only after the actual OS handler has
  * exited. validate_tokens must revalidate this job's pinned opaque handles,
  * their owner/generation binding, and the permanent owner identity. It must
@@ -27,7 +27,6 @@ struct asr_matrix_w0_regs_io {
 	int (*write32)(void *ctx, __u32 offset, __u32 value);
 	int (*clock_snapshot)(void *ctx, struct asr_w0_clock_snapshot *snapshot);
 	int (*wait_irq)(void *ctx);
-	int (*irq_asserted)(void *ctx);
 	int (*synchronize_irq)(void *ctx);
 	int (*validate_tokens)(void *ctx,
 		const struct asr_matrix_job_v1 *request,

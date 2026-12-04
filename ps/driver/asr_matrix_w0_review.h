@@ -3,11 +3,27 @@
 #define ASR_MATRIX_W0_REVIEW_H
 
 #include "asr_matrix_submit_v1.h"
+#include "asr_matrix_w0_regmap.h"
 
 static inline int asr_w0_identity_ok(__u32 id, __u32 build, __u32 config, __u32 abi)
 {
 	return id == 0x4d4a5631 && build == 0xf6060001 &&
 	       config == 0xf6064001 && abi == 1;
+}
+
+/* The old identity is retained for the historical read-only probe. */
+static inline int asr_w0_irq_source_identity_ok(__u32 id, __u32 build,
+					       __u32 config, __u32 abi)
+{
+	return build == ASR_W0_BUILD_IRQ_SOURCE_V1 &&
+	       asr_w0_identity_ok(id, 0xf6060001u, config, abi);
+}
+
+static inline int asr_w0_irq_source_level(__u32 value)
+{
+	if ((value & ~ASR_W0_IRQ_SOURCE_ASSERTED) != ASR_W0_IRQ_SOURCE_V1)
+		return -1;
+	return value & ASR_W0_IRQ_SOURCE_ASSERTED;
 }
 
 /* Device snapshot taken at the IRQ, before ACK changes DONE to READY. */

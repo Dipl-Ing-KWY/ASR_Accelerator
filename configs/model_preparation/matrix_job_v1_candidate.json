@@ -24,7 +24,7 @@
   "interface": "frozen-development-v1",
   "abi": 1,
   "id": "0x4d4a5631",
-  "build": "0xf6060001",
+  "build": "0xf6060002",
   "config": "0xf6064001",
   "compatible": "asr,matrix-job-v1",
   "bd": {
@@ -57,6 +57,7 @@
     "M8_FIRE": 80,
     "CYCLES": 84,
     "RD_STALL": 88,
-    "WR_STALL": 92
+    "WR_STALL": 92,
+    "IRQ_SOURCE": 96
   }
 }

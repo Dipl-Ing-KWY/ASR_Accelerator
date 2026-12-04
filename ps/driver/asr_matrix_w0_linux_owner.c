@@ -166,7 +166,7 @@ static int asr_w0_mmio_irq_nodes_ok(const struct asr_matrix_w0_linux_config *cfg
 	if (ret)
 		return ret;
 	if (mmio->start != cfg->regs_phys || resource_size(mmio) != cfg->regs_bytes ||
-	    cfg->regs_bytes < 0x50)
+	    cfg->regs_bytes < ASR_W0_REG_IRQ_SOURCE + sizeof(u32))
 		return -ERANGE;
 	ret = of_irq_parse_one(cfg->w0_node, 0, &spec);
 	if (ret)
@@ -337,12 +337,14 @@ static int asr_w0_live_identity(void *ctx, u32 *id, u32 *build, u32 *config,
 	if (!owner->mmio || !id || !build || !config || !abi || !clock ||
 	    asr_w0_backing_attached(owner) != owner)
 		return -ENODEV;
+	ret = asr_w0_capture_clock(clock);
+	if (ret || asr_w0_clock_nominal_hz(clock) != 99999999u)
+		return ret ? ret : -ERANGE;
 	*id = readl(owner->mmio + ASR_W0_REG_ID);
 	*build = readl(owner->mmio + ASR_W0_REG_BUILD);
 	*config = readl(owner->mmio + ASR_W0_REG_CONFIG);
 	*abi = readl(owner->mmio + ASR_W0_REG_ABI);
-	ret = asr_w0_capture_clock(clock);
-	return ret;
+	return 0;
 }
 
 static int asr_w0_regs_read(void *ctx, u32 offset, u32 *value)
@@ -386,21 +388,11 @@ static int asr_w0_regs_wait_irq(void *ctx)
 	done = wait_for_completion_timeout(&owner->irq_completion,
 					  msecs_to_jiffies(ASR_W0_IRQ_WAIT_MS));
 	if (done)
-		return 0;
+		return atomic_read(&owner->irq_seen) &&
+			atomic_read(&owner->irq_disabled) ? 0 : -EIO;
 	if (atomic_cmpxchg(&owner->irq_disabled, 0, 1) == 0)
 		disable_irq_nosync(owner->irq);
 	return -ETIMEDOUT;
-}
-
-static int asr_w0_regs_irq_asserted(void *ctx)
-{
-	struct asr_matrix_w0_linux_owner *owner = ctx;
-	bool asserted;
-
-	/* GIC line-level state is mandatory. Unsupported irqchip state is failure. */
-	if (irq_get_irqchip_state(owner->irq, IRQCHIP_STATE_LINE_LEVEL, &asserted))
-		return -1;
-	return asserted ? 1 : 0;
 }
 
 static int asr_w0_regs_synchronize_irq(void *ctx)
@@ -408,7 +400,7 @@ static int asr_w0_regs_synchronize_irq(void *ctx)
 	struct asr_matrix_w0_linux_owner *owner = ctx;
 
 	synchronize_irq(owner->irq);
-	return 1;
+	return atomic_read(&owner->irq_seen) && atomic_read(&owner->irq_disabled);
 }
 
 static int asr_w0_regs_validate_tokens(void *ctx,
@@ -529,7 +521,6 @@ static int asr_w0_regs_init(struct asr_matrix_w0_linux_owner *owner)
 		.write32 = asr_w0_regs_write,
 		.clock_snapshot = asr_w0_regs_clock,
 		.wait_irq = asr_w0_regs_wait_irq,
-		.irq_asserted = asr_w0_regs_irq_asserted,
 		.synchronize_irq = asr_w0_regs_synchronize_irq,
 		.validate_tokens = asr_w0_regs_validate_tokens,
 	};
@@ -719,14 +710,15 @@ int asr_matrix_w0_linux_owner_init(struct asr_matrix_w0_linux_owner *owner,
 			      resource_size(&owner->mmio_resource));
 	if (!owner->mmio)
 		return -ENOMEM;
-	if (!asr_w0_identity_ok(readl(owner->mmio + ASR_W0_REG_ID),
+	if (!asr_w0_irq_source_identity_ok(readl(owner->mmio + ASR_W0_REG_ID),
 				readl(owner->mmio + ASR_W0_REG_BUILD),
 				readl(owner->mmio + ASR_W0_REG_CONFIG),
 				readl(owner->mmio + ASR_W0_REG_ABI)) ||
 	    readl(owner->mmio + ASR_W0_REG_STATUS) != ASR_W0_STATUS_READY ||
 	    readl(owner->mmio + ASR_W0_REG_ERROR) ||
 	    readl(owner->mmio + ASR_W0_REG_RD_PENDING) ||
-	    readl(owner->mmio + ASR_W0_REG_WR_PENDING))
+	    readl(owner->mmio + ASR_W0_REG_WR_PENDING) ||
+	    asr_w0_irq_source_level(readl(owner->mmio + ASR_W0_REG_IRQ_SOURCE)) != 0)
 		return -ENODEV;
 	owner->pool_dev = root_device_register("asr-matrix-w0-permanent");
 	if (IS_ERR(owner->pool_dev)) {
@@ -750,7 +742,7 @@ int asr_matrix_w0_linux_owner_init(struct asr_matrix_w0_linux_owner *owner,
 	owner->irq_registered = 1;
 	irq_set_status_flags(owner->irq, IRQ_DISABLE_UNLAZY);
 	if (irq_get_trigger_type(owner->irq) != IRQ_TYPE_LEVEL_HIGH ||
-	    asr_w0_regs_irq_asserted(owner) != 0)
+	    asr_w0_irq_source_level(readl(owner->mmio + ASR_W0_REG_IRQ_SOURCE)) != 0)
 		return -EBUSY;
 	owner->core.bound_ops = &asr_w0_submit_ops;
 	owner->core.bound_ctx = owner;

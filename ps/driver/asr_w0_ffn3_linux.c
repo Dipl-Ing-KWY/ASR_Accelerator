@@ -276,10 +276,11 @@ static int w0_query(void __user *arg)
 	q.build = readl(mmio + ASR_W0_REG_BUILD);
 	q.config = readl(mmio + ASR_W0_REG_CONFIG);
 	q.abi = readl(mmio + ASR_W0_REG_ABI);
-	if (!asr_w0_identity_ok(q.id, q.build, q.config, q.abi) ||
+	if (!asr_w0_irq_source_identity_ok(q.id, q.build, q.config, q.abi) ||
 	    readl(mmio + ASR_W0_REG_STATUS) != ASR_W0_STATUS_READY ||
 	    readl(mmio + ASR_W0_REG_ERROR) ||
-	    readl(mmio + ASR_W0_REG_RD_PENDING) || readl(mmio + ASR_W0_REG_WR_PENDING))
+	    readl(mmio + ASR_W0_REG_RD_PENDING) || readl(mmio + ASR_W0_REG_WR_PENDING) ||
+	    asr_w0_irq_source_level(readl(mmio + ASR_W0_REG_IRQ_SOURCE)) != 0)
 		return -ENODEV;
 	q.version = ASR_W0_FFN3_CONTRACT;
 	q.flags = ASR_W0_CAP_EXCLUSIVE_IRQ | ASR_W0_CAP_IDLE | ASR_W0_CAP_IRQ_DISABLED |

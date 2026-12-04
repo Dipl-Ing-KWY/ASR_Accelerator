@@ -208,6 +208,7 @@ module tb_matrix_raw_loader;
 `endif
 `ifdef MATRIX_MMIO
         wait(irq);mm_expect(20,2);mm_expect(24,0);mm_expect(64,224*k);mm_expect(68,24576);
+        mm_expect(96,{16'h0001,15'b0,irq});
         mm_expect(72,0);mm_expect(76,0);mm_expect(80,24*k);mm_expect(60,writes);
 `ifdef MATRIX_FFN3_HOST_REPLAY
         export_ffn3_terminal();
@@ -225,8 +226,10 @@ module tb_matrix_raw_loader;
         repeat(24) @(negedge clk);rstn=1;
         repeat(24) @(negedge clk);
 `ifdef MATRIX_MMIO
-        mm_expect(0,32'h4d4a5631);mm_expect(4,32'hf6060001);
+        mm_expect(0,32'h4d4a5631);mm_expect(4,32'hf6060002);
         mm_expect(8,32'hf6064001);mm_expect(12,1);mm_write(0,0,2);
+        mm_expect(96,{16'h0001,15'b0,irq});mm_write(96,32'hffffffff,2);
+        mm_expect(96,{16'h0001,15'b0,irq});
 `endif
 `ifdef MATRIX_FFN3_HOST_REPLAY
         export_ffn3_identity();
@@ -237,8 +240,10 @@ module tb_matrix_raw_loader;
         mm_write(16,1,2);mm_expect(20,3);mm_expect(24,1);
         if(irq!==1 || job_done || cmd_valid || cv || write_bytes!=24576 || writes!=390)
             $fatal(1,"stale generation started a transaction");
+        mm_expect(96,{16'h0001,15'b0,irq});
         mm_write(16,4);mm_expect(20,3);
         if(irq!==0) $fatal(1,"stale generation ACK did not deassert IRQ");
+        mm_expect(96,{16'h0001,15'b0,irq});
         $display("FFN3 RTL stale generation rejected before any new transfer");
 `else
         run_job(1,2432);run_job(2,640);

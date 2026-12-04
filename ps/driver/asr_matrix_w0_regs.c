@@ -12,7 +12,7 @@
 static int asr_matrix_w0_regs_complete_io(const struct asr_matrix_w0_regs_io *io)
 {
 	return io && io->read32 && io->write32 && io->clock_snapshot &&
-		io->wait_irq && io->irq_asserted && io->synchronize_irq &&
+		io->wait_irq && io->synchronize_irq &&
 		io->validate_tokens;
 }
 
@@ -42,7 +42,7 @@ static int asr_matrix_w0_regs_identity(struct asr_matrix_w0_regs *p)
 		p->io.read32(p->io.ctx, ASR_W0_REG_BUILD, &build) ||
 		p->io.read32(p->io.ctx, ASR_W0_REG_CONFIG, &config) ||
 		p->io.read32(p->io.ctx, ASR_W0_REG_ABI, &abi) ||
-		!asr_w0_identity_ok(id, build, config, abi))
+		!asr_w0_irq_source_identity_ok(id, build, config, abi))
 		return 0;
 	return 1;
 }
@@ -53,6 +53,15 @@ static int asr_matrix_w0_regs_clock_ok(struct asr_matrix_w0_regs *p)
 
 	return !p->io.clock_snapshot(p->io.ctx, &snapshot) &&
 		asr_w0_clock_nominal_hz(&snapshot) == 99999999u;
+}
+
+static int asr_matrix_w0_regs_irq_level(struct asr_matrix_w0_regs *p)
+{
+	__u32 value;
+
+	if (p->io.read32(p->io.ctx, ASR_W0_REG_IRQ_SOURCE, &value))
+		return -1;
+	return asr_w0_irq_source_level(value);
 }
 
 static int asr_matrix_w0_regs_job_ok(struct asr_matrix_w0_regs *p,
@@ -98,7 +107,7 @@ static int asr_matrix_w0_regs_ready(struct asr_matrix_w0_regs *p)
 		p->io.read32(p->io.ctx, ASR_W0_REG_RD_PENDING, &rd_pending) ||
 		p->io.read32(p->io.ctx, ASR_W0_REG_WR_PENDING, &wr_pending))
 		return 0;
-	irq = p->io.irq_asserted(p->io.ctx);
+	irq = asr_matrix_w0_regs_irq_level(p);
 	return status == ASR_W0_STATUS_READY && !error && !rd_pending &&
 		!wr_pending && irq == 0;
 }
@@ -189,7 +198,7 @@ int asr_matrix_w0_regs_wait_terminal(void *ctx,
 			p->state = ASR_W0_REGS_FAULT;
 		return -EIO;
 	}
-	irq = p->io.irq_asserted(p->io.ctx);
+	irq = asr_matrix_w0_regs_irq_level(p);
 	if (irq != 1 || !asr_matrix_w0_regs_terminal_read(p, &t) ||
 		t.generation != job->generation || t.node != 2 || t.error ||
 		t.rd_bytes != ASR_W0_FFN3_READ_BYTES ||
@@ -221,7 +230,7 @@ static int asr_matrix_w0_regs_post_ack_ready(struct asr_matrix_w0_regs *p)
 		!p->io.read32(p->io.ctx, ASR_W0_REG_RD_PENDING, &rd_pending) &&
 		!p->io.read32(p->io.ctx, ASR_W0_REG_WR_PENDING, &wr_pending) &&
 		status == ASR_W0_STATUS_READY && !error && !rd_pending && !wr_pending &&
-		p->io.irq_asserted(p->io.ctx) == 0;
+		asr_matrix_w0_regs_irq_level(p) == 0;
 }
 
 int asr_matrix_w0_regs_ack_and_quiesce_irq(void *ctx)
@@ -230,10 +239,10 @@ int asr_matrix_w0_regs_ack_and_quiesce_irq(void *ctx)
 	struct asr_w0_terminal current = { 0 };
 
 	if (!p || p->state != ASR_W0_REGS_TERMINAL ||
-		p->io.irq_asserted(p->io.ctx) != 1 ||
+		asr_matrix_w0_regs_irq_level(p) != 1 ||
 		!asr_matrix_w0_regs_terminal_read(p, &current) ||
 		!asr_matrix_w0_regs_same_terminal(&current, &p->terminal) ||
-		p->io.irq_asserted(p->io.ctx) != 1 ||
+		asr_matrix_w0_regs_irq_level(p) != 1 ||
 		p->io.validate_tokens(p->io.ctx, &p->request, &p->job) != 1 ||
 		!asr_matrix_w0_regs_job_ok(p, &p->request, &p->job) ||
 		p->io.write32(p->io.ctx, ASR_W0_REG_CONTROL, ASR_W0_CMD_ACK) ||

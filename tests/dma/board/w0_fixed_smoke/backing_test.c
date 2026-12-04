@@ -248,7 +248,7 @@ static int live_identity(void *ctx, __u32 *id, __u32 *build, __u32 *config,
 			 __u32 *abi, struct asr_w0_clock_snapshot *clock)
 {
 	(void)ctx;
-	*id = 0x4d4a5631; *build = 0xf6060001; *config = 0xf6064001; *abi = 1;
+	*id = 0x4d4a5631; *build = ASR_W0_BUILD_IRQ_SOURCE_V1; *config = 0xf6064001; *abi = 1;
 	*clock = (struct asr_w0_clock_snapshot){
 		.fclk0_ctrl = 0x00300600, .iopll_ctrl = 0x00036000,
 		.pll_status = 0x3f, .ps_hz = 33333333, .ccf_hz = 99999999,

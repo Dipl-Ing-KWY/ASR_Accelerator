@@ -132,7 +132,7 @@ static int live(void *ctx, __u32 *id, __u32 *build, __u32 *config, __u32 *abi,
 
 	event(f, 'V');
 	*id = 0x4d4a5631;
-	*build = 0xf6060001;
+	*build = ASR_W0_BUILD_IRQ_SOURCE_V1;
 	*config = 0xf6064001;
 	*abi = f->fault == WRONG_IDENTITY ? 2 : 1;
 	*clock = (struct asr_w0_clock_snapshot){

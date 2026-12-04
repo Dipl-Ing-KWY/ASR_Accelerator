@@ -34,7 +34,7 @@ static int asr_matrix_w0_live_ok(const struct asr_matrix_w0_submit_ops *ops,
 
 	if (ops->live_clock_identity(ctx, &id, &build, &config, &abi, &clock))
 		return 0;
-	return asr_w0_identity_ok(id, build, config, abi) &&
+	return asr_w0_irq_source_identity_ok(id, build, config, abi) &&
 		asr_w0_clock_nominal_hz(&clock) == 99999999u;
 }
 

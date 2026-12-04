@@ -25,7 +25,9 @@ static _Alignas(SYNTH_PAGE) unsigned char synthetic_pool[SYNTH_POOL_SIZE];
 enum fault_case { FAULT_NONE, FAULT_BAD_CLOCK, FAULT_BAD_ABI,
 	FAULT_BAD_BACKING, FAULT_BAD_GENERATION, FAULT_IRQ_DROPS,
 	FAULT_SYNC_UNQUIESCED, FAULT_LATE_CLOCK, FAULT_LATE_TOKEN,
-	FAULT_LATE_BACKING, FAULT_ACK_ISOLATED };
+	FAULT_LATE_BACKING, FAULT_ACK_ISOLATED, FAULT_OLD_BUILD,
+	FAULT_IRQ_BAD_VERSION, FAULT_NO_DELIVERY, FAULT_IRQ_AFTER_ACK,
+	FAULT_IRQ_AFTER_SYNC };
 
 struct fixture {
 	struct asr_matrix_w0_backing_lease lease;
@@ -38,7 +40,7 @@ struct fixture {
 	unsigned int attached, quarantine_calls, starts, publications;
 	unsigned int locks, drains, acks, cache_acquires, quarantines;
 	unsigned int writes[16], write_values[16], write_count;
-	unsigned int reads[32], read_count;
+	unsigned int reads[64], read_count;
 	unsigned int retire_events[8], retire_count;
 	unsigned int clock_calls, token_calls;
 	unsigned int status, error, node, generation_lo, generation_hi;
@@ -152,7 +154,7 @@ static int read32(void *ctx, __u32 offset, __u32 *value)
 		f->reads[f->read_count++] = offset;
 	switch (offset) {
 	case 0: *value = 0x4d4a5631u; break;
-	case 4: *value = 0xf6060001u; break;
+	case 4: *value = f->fault == FAULT_OLD_BUILD ? 0xf6060001u : 0xf6060002u; break;
 	case 8: *value = f->fault == FAULT_BAD_ABI ? 0xf6064000u : 0xf6064001u; break;
 	case 12: *value = 1; break;
 	case 20: *value = f->status; break;
@@ -168,6 +170,10 @@ static int read32(void *ctx, __u32 offset, __u32 *value)
 	case 68: *value = f->wr_bytes; break;
 	case 72: *value = f->rd_pending; break;
 	case 76: *value = f->wr_pending; break;
+	case 96:
+		*value = (f->fault == FAULT_IRQ_BAD_VERSION ? 0x00020000u :
+			  0x00010000u) | (unsigned int)f->irq;
+		break;
 	default: return -1;
 	}
 	return 0;
@@ -197,7 +203,7 @@ static int write32(void *ctx, __u32 offset, __u32 value)
 			++f->acks;
 			retire_event(f, 2); /* ACK write after DMA drain */
 			f->status = f->fault == FAULT_ACK_ISOLATED ? 3u : 0u;
-			f->irq = 0;
+			f->irq = f->fault == FAULT_IRQ_AFTER_ACK;
 		} else return -1;
 		break;
 	case 28: f->node = value; break;
@@ -242,15 +248,16 @@ static int wait_irq(void *ctx)
 		f->irq = 0;
 	if (f->fault == FAULT_BAD_GENERATION)
 		f->generation_lo = 8;
-	return 0;
+	return f->fault == FAULT_NO_DELIVERY ? -1 : 0;
 }
 
-static int irq_asserted(void *ctx) { return ((struct fixture *)ctx)->irq; }
 static int synchronize_irq(void *ctx)
 {
 	struct fixture *f = ctx;
 	retire_event(f, 3); /* real OS handler-exit hook, simulated here */
-	return f->fault == FAULT_SYNC_UNQUIESCED ? 0 : f->irq == 0;
+	if (f->fault == FAULT_IRQ_AFTER_SYNC)
+		f->irq = 1;
+	return f->fault != FAULT_SYNC_UNQUIESCED;
 }
 
 static int validate_tokens(void *ctx, const struct asr_matrix_job_v1 *req,
@@ -313,7 +320,7 @@ static int live_identity(void *ctx, __u32 *id, __u32 *build, __u32 *config,
 		__u32 *abi, struct asr_w0_clock_snapshot *clock)
 {
 	(void)ctx;
-	*id = 0x4d4a5631; *build = 0xf6060001;
+	*id = 0x4d4a5631; *build = 0xf6060002;
 	*config = 0xf6064001;
 	*abi = 1;
 	*clock = (struct asr_w0_clock_snapshot){
@@ -336,7 +343,7 @@ static int wait_terminal(void *ctx, const struct asr_matrix_dma_job *job,
 {
 	struct fixture *f = ctx;
 	static const unsigned int expected[] =
-		{0, 4, 8, 12, 20, 24, 28, 32, 36, 64, 68, 72, 76, 20};
+		{96, 0, 4, 8, 12, 20, 24, 28, 32, 36, 64, 68, 72, 76, 20};
 	unsigned int i;
 	int ret = asr_matrix_w0_regs_wait_terminal(&f->regs, job, terminal);
 	if (!ret) {
@@ -423,7 +430,7 @@ static void setup(struct fixture *f, enum fault_case fault)
 	f->io = (struct asr_matrix_w0_regs_io){
 		.ctx = f, .read32 = read32, .write32 = write32,
 		.clock_snapshot = clock_snapshot, .wait_irq = wait_irq,
-		.irq_asserted = irq_asserted, .synchronize_irq = synchronize_irq,
+		.synchronize_irq = synchronize_irq,
 		.validate_tokens = validate_tokens,
 	};
 	check(asr_matrix_w0_backing_provision(&backing_ops, f, &f->lease, &f->core) == 1,
@@ -481,7 +488,9 @@ static void rejection_and_retirement_failures(void)
 	static const enum fault_case cases[] = { FAULT_BAD_CLOCK, FAULT_BAD_ABI,
 		FAULT_BAD_BACKING, FAULT_BAD_GENERATION, FAULT_IRQ_DROPS,
 		FAULT_SYNC_UNQUIESCED, FAULT_LATE_CLOCK, FAULT_LATE_TOKEN,
-		FAULT_LATE_BACKING, FAULT_ACK_ISOLATED };
+		FAULT_LATE_BACKING, FAULT_ACK_ISOLATED, FAULT_OLD_BUILD,
+		FAULT_IRQ_BAD_VERSION, FAULT_NO_DELIVERY, FAULT_IRQ_AFTER_ACK,
+		FAULT_IRQ_AFTER_SYNC };
 	unsigned int i;
 	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
 		struct fixture f;
@@ -494,7 +503,8 @@ static void rejection_and_retirement_failures(void)
 		check(ret != 0 && !f.publications,
 	      "fault path unexpectedly published C");
 		if (cases[i] == FAULT_BAD_CLOCK || cases[i] == FAULT_BAD_ABI ||
-	    cases[i] == FAULT_BAD_BACKING) {
+		    cases[i] == FAULT_BAD_BACKING || cases[i] == FAULT_OLD_BUILD ||
+		    cases[i] == FAULT_IRQ_BAD_VERSION) {
 			if (f.starts || f.acks) {
 				fprintf(stderr, "precondition fault=%u starts=%u acks=%u writes=%u\n",
 					(unsigned int)cases[i], f.starts, f.acks, f.write_count);
@@ -507,7 +517,9 @@ static void rejection_and_retirement_failures(void)
 		else
 			check(f.starts == 1 &&
 			      f.acks == ((cases[i] == FAULT_SYNC_UNQUIESCED ||
-					  cases[i] == FAULT_ACK_ISOLATED) ? 1u : 0u),
+					  cases[i] == FAULT_ACK_ISOLATED ||
+					  cases[i] == FAULT_IRQ_AFTER_ACK ||
+					  cases[i] == FAULT_IRQ_AFTER_SYNC) ? 1u : 0u),
 			      "terminal/IRQ mismatch ACK sequence differed from expected boundary");
 		if (cases[i] == FAULT_BAD_BACKING) {
 			check(f.core.owner.state == ASR_MATRIX_IDLE && !f.core.refs.opaque[0] &&
@@ -543,6 +555,6 @@ int main(void)
 	positive_transaction();
 	rejection_and_retirement_failures();
 	absent_backend_stays_unavailable();
-	puts("PASS W0 register HOST: exact shadow/START/terminal/ACK transaction; 10 fail-closed clock/ABI/backing/generation/IRQ/quiescence, late-drift, and ACK-state cases; no physical backend");
+	puts("PASS W0 register HOST: ordered IRQ source samples and separate delivery/handler exit; 15 fail-closed cases; no physical backend");
 	return 0;
 }

@@ -91,7 +91,7 @@ module matrix_w0_mmio(
         reg_rdata=0;rd_resp=0;
         case(rd_addr)
         0: reg_rdata=32'h4d4a5631;
-        4: reg_rdata=32'hf6060001;
+        4: reg_rdata=32'hf6060002;
         8: reg_rdata=32'hf6064001;
         12: reg_rdata=1;
         20: reg_rdata=state;
@@ -103,6 +103,7 @@ module matrix_w0_mmio(
         44: reg_rdata=b_base;
         48: reg_rdata=c_base;
         52: reg_rdata=za_word;
+        96: reg_rdata={16'h0001,15'b0,irq};
         default: if(rd_addr>=56 && rd_addr<=92 && rd_addr[1:0]==0)
             reg_rdata=count[(rd_addr-56)>>2];
             else rd_resp=2;

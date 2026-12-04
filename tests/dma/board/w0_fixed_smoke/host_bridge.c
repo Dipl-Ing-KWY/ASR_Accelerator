@@ -158,7 +158,7 @@ static int prepare(const char *dir, const char *a_path, const char *b_path,
 	struct asr_matrix_owner owner = {ASR_MATRIX_IDLE, 0};
 	struct asr_matrix_dma_job job;
 	uint32_t words[7];
-	uint32_t id = 0x4d4a5631u, build = 0xf6060001u;
+	uint32_t id = 0x4d4a5631u, build = ASR_W0_BUILD_IRQ_SOURCE_V1;
 	uint32_t config = 0xf6064001u, abi = 1u;
 	FILE *descriptor, *guard;
 	unsigned int i;
@@ -179,7 +179,7 @@ static int prepare(const char *dir, const char *a_path, const char *b_path,
 			bad_case ? bad_case : "unexpected");
 		return 1;
 	}
-	if (!asr_w0_identity_ok(id, build, config, abi)) {
+	if (!asr_w0_irq_source_identity_ok(id, build, config, abi)) {
 		fprintf(stderr, "HOST ABI identity rejected (%s)\n",
 			bad_case ? bad_case : "unexpected");
 		return 1;
@@ -225,10 +225,10 @@ static int prepare(const char *dir, const char *a_path, const char *b_path,
 	}
 	if (fprintf(guard,
 		    "SYNTHETIC_HOST_FIXTURE_ONLY\n"
-		    "identity=4d4a5631 build=f6060001 config=f6064001 abi=00000001\n"
+		    "identity=%08x build=%08x config=%08x abi=%08x\n"
 		    "ctrl=00300600 pll=00036000 lock=0000003f gate=00000000 "
 		    "boot_mode=00000000 ps_hz=33333333 nominal_hz=99999999 "
-		    "ccf_hz=99999999 enabled=1\n") < 0 || fclose(guard))
+		    "ccf_hz=99999999 enabled=1\n", id, build, config, abi) < 0 || fclose(guard))
 		return 1;
 	printf("HOST descriptor prepared: FFN3 shadow order node/gen_lo/gen_hi/A/B/C/Za; "
 	       "synthetic clock+ABI guard PASS (not board evidence)\n");

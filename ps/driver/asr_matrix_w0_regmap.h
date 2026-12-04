@@ -2,7 +2,7 @@
 #ifndef ASR_MATRIX_W0_REGMAP_H
 #define ASR_MATRIX_W0_REGMAP_H
 
-/* Byte offsets in matrix_w0_mmio.sv. No IRQ register exists in this block. */
+/* Byte offsets in matrix_w0_mmio.sv. IRQ_SOURCE is read-only. */
 #define ASR_W0_REG_ID          0u
 #define ASR_W0_REG_BUILD       4u
 #define ASR_W0_REG_CONFIG      8u
@@ -21,6 +21,11 @@
 #define ASR_W0_REG_WR_BYTES   68u
 #define ASR_W0_REG_RD_PENDING 72u
 #define ASR_W0_REG_WR_PENDING 76u
+#define ASR_W0_REG_IRQ_SOURCE 96u
+
+#define ASR_W0_BUILD_IRQ_SOURCE_V1 0xf6060002u
+#define ASR_W0_IRQ_SOURCE_V1       0x00010000u
+#define ASR_W0_IRQ_SOURCE_ASSERTED 1u
 
 #define ASR_W0_CMD_START        1u
 #define ASR_W0_CMD_ACK          4u

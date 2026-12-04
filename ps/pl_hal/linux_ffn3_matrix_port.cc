@@ -30,7 +30,7 @@ std::uint64_t generation(const asr_matrix_job_v1& descriptor)
 bool valid_attestation(const W0KernelAttestation& value)
 {
     return value.contract_version == kContractVersion &&
-           asr_w0_identity_ok(value.identity, value.build, value.config, value.abi) &&
+           asr_w0_irq_source_identity_ok(value.identity, value.build, value.config, value.abi) &&
            asr_w0_clock_nominal_hz(&value.clock) == 99999999u &&
            value.exclusive_irq && value.owner_idle && value.irq_disabled &&
            value.permanently_owned_backing &&

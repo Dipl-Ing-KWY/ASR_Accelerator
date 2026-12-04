@@ -50,16 +50,16 @@ def verify_register_contract(receipt):
     tb = (ROOT / "pl/tb/dataflow/matrix_mmio_driver.svh").read_text()
     defs = {name: int(number) for name, number in
             re.findall(r"^#define ASR_W0_(\w+)\s+(\d+)u$", header, re.M)}
-    fields = ("32'h4d4a5631", "32'hf6060001", "32'hf6064001", "1",
+    fields = ("32'h4d4a5631", "32'hf6060002", "32'hf6064001", "1",
               "state", "error_code", "node", "generation[31:0]", "generation[63:32]",
-              "a_base", "b_base", "c_base", "za_word")
+              "a_base", "b_base", "c_base", "za_word", "{16'h0001,15'b0,irq}")
     keys = ("ID", "BUILD", "CONFIG", "ABI", "STATUS", "ERROR", "NODE", "GEN_LO",
-            "GEN_HI", "A", "B", "C", "ZA")
+            "GEN_HI", "A", "B", "C", "ZA", "IRQ_SOURCE")
     reads = dict(re.findall(r"^\s*(\d+):\s+reg_rdata=(.*?);", rtl, re.M))
     for key, field in zip(keys, fields):
         if reads.get(str(defs["REG_" + key])) != field:
             raise ValueError(f"W0 RTL read-map mismatch for {key}")
-    for key, field in zip(keys[6:], fields[6:]):
+    for key, field in zip(keys[6:-1], fields[6:-1]):
         if not re.search(rf"^\s*{defs['REG_' + key]}:\s+{re.escape(field)}<=reg_wdata;", rtl, re.M):
             raise ValueError(f"W0 RTL shadow-map mismatch for {key}")
     compact = re.sub(r"\s+", "", rtl)
@@ -84,7 +84,11 @@ def verify_register_contract(receipt):
     expected = [str(defs["REG_" + key]) for key in (*terminal_order, "STATUS")]
     if reads != expected or f"mm_write({defs['REG_CONTROL']},{defs['CMD_ACK']})" not in exporter:
         raise ValueError("W0 XSim receipt exporter differs from the register map")
-    print("PASS W0 C offsets match RTL decode, shadow writes, START/ACK and XSim terminal export")
+    profile = json.loads((ROOT / "configs/model_preparation/matrix_job_v1_candidate.json").read_text())
+    if (profile["build"] != "0xf6060002" or
+            profile["register_offsets"]["IRQ_SOURCE"] != defs["REG_IRQ_SOURCE"]):
+        raise ValueError("W0 profile lacks the IRQ source revision")
+    print("PASS W0 C offsets match RTL IRQ source, shadow writes, START/ACK and XSim terminal export")
     if not receipt:
         return "RTL and exporter checked; receipt files not supplied"
     evidence = ROOT / "reports/P7-003/20261204-v06-08-ffn3-runtime-replay"
@@ -105,7 +109,7 @@ def verify_register_contract(receipt):
                      descriptor[0], 143360, 24576, 0, 0]
             or ack != [1, 0, defs["STATUS_READY"]]):
         raise ValueError("XSim receipt does not match the fixed terminal and ACK contract")
-    print("PASS archived XSim generation-1 descriptor, identity, terminal and ACK fingerprints")
+    print("PASS archived pre-witness XSim generation-1 descriptor, identity, terminal and ACK fingerprints")
     return hashes
 
 
