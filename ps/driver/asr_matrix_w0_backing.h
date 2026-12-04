@@ -38,6 +38,9 @@ struct asr_matrix_w0_backing_witness {
 	int placement_attested;
 	int permanent_owner_attested;
 	int no_iommu;
+	/* A newly declared, empty, owner-private bitmap can establish its CPU
+	 * base from its first proven dedicated allocation at offset zero. */
+	int fresh_private_pool;
 	__u64 pool_phys;
 	__u64 pool_dma;
 	__u64 pool_bytes;

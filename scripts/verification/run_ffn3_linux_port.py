@@ -47,7 +47,11 @@ def main():
     for option in ("cxx", "out", "arm-cxx"):
         parser.add_argument("--" + option, type=lambda s: Path(s).resolve(),
                             required=option != "arm-cxx")
+    parser.add_argument("--linux-one", action="store_true",
+                        help="cross-link the real fd transport and one-job Linux entry point")
     args = parser.parse_args()
+    if args.linux_one and not args.arm_cxx:
+        parser.error("--linux-one requires --arm-cxx")
     out = args.out
     if ROOT / "build" not in out.parents or out.exists():
         parser.error("--out must be a fresh directory beneath checkout build/")
@@ -97,6 +101,18 @@ def main():
             "sha256": objects,
         }
         print(f"PASS {target}: 3 Cortex-A9 hard-float userspace objects compiled; execution deferred")
+        if args.linux_one:
+            program = out / "w0-ffn3-one"
+            command(args.arm_cxx, *flags, "-mcpu=cortex-a9", "-mfpu=neon", "-mfloat-abi=hard",
+                    *SOURCES[:2], "ps/pl_hal/linux_ffn3_fd.cc",
+                    "tests/dma/board/w0_fixed_smoke/linux_one_job.cc", "-o", program)
+            attributes = command(readelf, "-h", "-A", program, capture=True)
+            if not all(item in attributes for item in
+                       ("ELF32", "Version5 EABI", "Tag_CPU_arch: v7", "Tag_ABI_VFP_args: VFP registers")):
+                raise ValueError("unexpected Linux one-job ELF ABI")
+            (out / "w0-ffn3-one.elf.txt").write_text(attributes + "\n", encoding="utf-8")
+            evidence["arm_linux_one_job"] = {"sha256": sha256(program), "execution": "deferred"}
+            print("PASS Cortex-A9 link: real Linux fd, MatrixPort, and one-job CLI; execution deferred")
     (out / "inputs.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
 

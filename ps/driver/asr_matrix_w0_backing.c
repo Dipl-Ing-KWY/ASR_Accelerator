@@ -59,7 +59,8 @@ static int asr_matrix_w0_witness_valid(
 {
 	__u64 pool_end, map_end, map_dma_end, map_offset, translated_dma;
 
-	if (!w || !w->resolved_node || !w->pool_identity || !w->pool_cpu_base ||
+	if (!w || !w->resolved_node || !w->pool_identity ||
+		(!w->pool_cpu_base && w->fresh_private_pool != 1) ||
 		w->resolved != 1 || w->enabled != 1 || w->exclusive != 1 ||
 		w->placement_attested != 1 || w->no_iommu != 1 ||
 		!asr_matrix_w0_name_equal(w->expected_name,
@@ -103,7 +104,7 @@ static int asr_matrix_w0_allocation_valid(
 	unsigned int i, j;
 	__UINTPTR_TYPE__ cpu_base, cpu_end, expected_cpu;
 
-	if (!a || a->pool_identity != w->pool_identity || !a->cpu ||
+	if (!a || a->pool_identity != w->pool_identity || !a->cpu || !w->pool_cpu_base ||
 		a->requested_bytes != ASR_MATRIX_W0_ARENA_BYTES ||
 		a->allocated_bytes != ASR_MATRIX_W0_ALLOC_BYTES ||
 		a->pool_offset < w->pool_bitmap_offset ||
@@ -223,8 +224,11 @@ int asr_matrix_w0_backing_provision(
 		return -1;
 	}
 	lease->allocation = allocation;
+	if (!lease->witness.pool_cpu_base && witness.fresh_private_pool == 1 &&
+	    !allocation.pool_offset)
+		lease->witness.pool_cpu_base = allocation.cpu;
 	if (ops->attached_pool_identity(ctx) != witness.pool_identity ||
-		!asr_matrix_w0_allocation_valid(&witness, &allocation)) {
+		!asr_matrix_w0_allocation_valid(&lease->witness, &allocation)) {
 		asr_matrix_w0_quarantine(ops, ctx, lease);
 		return -1;
 	}

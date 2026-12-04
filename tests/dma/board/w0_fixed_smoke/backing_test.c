@@ -22,6 +22,7 @@ static _Alignas(SYNTH_PAGE) unsigned char synthetic_pool[SYNTH_POOL_SIZE];
 
 enum reject_case {
 	ACCEPT,
+	ACCEPT_FRESH_POOL,
 	DISABLED_NODE,
 	ATTACH_ZERO_NO_IDENTITY,
 	ATTACH_WRONG_IDENTITY,
@@ -34,6 +35,7 @@ enum reject_case {
 	BAD_NODE_NAME,
 	BAD_EXCLUSIVITY,
 	BAD_PLACEMENT_ATTESTATION,
+	FRESH_POOL_NONZERO_OFFSET,
 };
 
 struct fixture {
@@ -92,6 +94,11 @@ static int resolve_attested(void *ctx, struct asr_matrix_w0_backing_witness *w)
 	++f->resolved;
 	witness_good(f, w);
 	switch (f->reject) {
+	case ACCEPT_FRESH_POOL:
+	case FRESH_POOL_NONZERO_OFFSET:
+		w->pool_cpu_base = NULL;
+		w->fresh_private_pool = 1;
+		break;
 	case DISABLED_NODE: w->enabled = 0; break;
 	case OUT_OF_RANGE_LAST_BYTE: w->pool_bytes = 0x000ff000ULL; break;
 	case BAD_BITMAP_GRANULARITY: w->pool_bitmap_offset = 1; break;
@@ -153,6 +160,12 @@ static int allocate_dedicated(void *ctx, const void *pool, __u64 bytes,
 	a->allocated_bytes = SYNTH_ORDER_BYTES;
 	a->phys = SYNTH_POOL_PHYS + SYNTH_POOL_OFF;
 	a->dma = SYNTH_POOL_DMA + SYNTH_POOL_OFF;
+	if (f->reject == ACCEPT_FRESH_POOL) {
+		a->pool_offset = 0;
+		a->cpu = synthetic_pool;
+		a->phys = SYNTH_POOL_PHYS;
+		a->dma = SYNTH_POOL_DMA;
+	}
 	if (f->reject == WRONG_TRANSLATED_OFFSET)
 		a->dma += SYNTH_PAGE;
 	if (f->reject == OUT_OF_RANGE_LAST_BYTE) {
@@ -332,14 +345,15 @@ static int provision(struct fixture *f)
 	return asr_matrix_w0_backing_provision(&provision_ops, f, &f->lease, &f->core);
 }
 
-static void positive_integration(void)
+static void positive_integration(enum reject_case profile)
 {
 	struct fixture f;
 	struct asr_matrix_job_v1 req = request();
 	struct asr_matrix_w0_result result;
-	setup(&f, ACCEPT);
+	setup(&f, profile);
 	check(provision(&f) == 1, "valid named dedicated pool rejected");
 	check(f.lease.state == ASR_MATRIX_W0_BACKING_SEALED &&
+	      f.lease.witness.pool_cpu_base == synthetic_pool &&
 	      f.lease.allocation.allocated_bytes == SYNTH_ORDER_BYTES &&
 	      f.lease.spans[0].bytes == 20480 && f.lease.spans[1].bytes == 122880 &&
 	      f.lease.spans[2].bytes == 24576,
@@ -367,7 +381,7 @@ static void rejected_provider_cases(void)
 		ATTACH_CHANGED_AFTER_ALLOC,
 		ALLOCATOR_FAILURE, OUT_OF_RANGE_LAST_BYTE, WRONG_TRANSLATED_OFFSET,
 		BAD_BITMAP_GRANULARITY, BAD_ALLOCATION_ORDER, BAD_NODE_NAME,
-		BAD_EXCLUSIVITY, BAD_PLACEMENT_ATTESTATION,
+		BAD_EXCLUSIVITY, BAD_PLACEMENT_ATTESTATION, FRESH_POOL_NONZERO_OFFSET,
 	};
 	unsigned int i;
 	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
@@ -393,7 +407,8 @@ static void rejected_provider_cases(void)
 		if (cases[i] != ATTACH_ZERO_NO_IDENTITY && cases[i] != ATTACH_WRONG_IDENTITY &&
 		    cases[i] != ATTACH_CHANGED_AFTER_ALLOC &&
 		    cases[i] != ALLOCATOR_FAILURE && cases[i] != OUT_OF_RANGE_LAST_BYTE &&
-		    cases[i] != WRONG_TRANSLATED_OFFSET && cases[i] != BAD_BITMAP_GRANULARITY)
+		    cases[i] != WRONG_TRANSLATED_OFFSET && cases[i] != BAD_BITMAP_GRANULARITY &&
+		    cases[i] != FRESH_POOL_NONZERO_OFFSET)
 			check(!f.lease.allocation.cpu,
 			      "pre-allocation rejection unexpectedly allocated backing");
 		if (cases[i] == DISABLED_NODE || cases[i] == BAD_NODE_NAME ||
@@ -423,9 +438,10 @@ static void rejected_provider_cases(void)
 
 int main(void)
 {
-	positive_integration();
+	positive_integration(ACCEPT);
+	positive_integration(ACCEPT_FRESH_POOL);
 	rejected_provider_cases();
 	puts("PASS W0 fixed backing HOST: synthetic dedicated pool provision and real submit-core transaction; "
-	     "12 fail-closed provider cases; no fallback operation exists, no START or C publication on reject");
+	     "13 fail-closed provider cases including fresh-pool offset; no fallback operation exists, no START or C publication on reject");
 	return 0;
 }

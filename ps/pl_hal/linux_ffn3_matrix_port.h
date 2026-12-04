@@ -83,6 +83,10 @@ public:
 std::unique_ptr<MatrixPort> make_linux_ffn3_matrix_port(
     std::unique_ptr<W0KernelSession> session, bool explicit_enable = false);
 
+// Linux-only implementation in linux_ffn3_fd.cc. Opens the dedicated device
+// only after explicit enablement. Legacy/runtime factories do not call it.
+std::unique_ptr<MatrixPort> make_linux_ffn3_fd_port(bool explicit_enable = false);
+
 } // namespace hal
 } // namespace asr
 

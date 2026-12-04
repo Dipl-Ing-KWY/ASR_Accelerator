@@ -15,7 +15,9 @@ BACKING = "ps/driver/asr_matrix_w0_backing.c"
 BACKING_TEST = "tests/dma/board/w0_fixed_smoke/backing_test.c"
 REGISTERS = "ps/driver/asr_matrix_w0_regs.c"
 REGISTER_TEST = "tests/dma/board/w0_fixed_smoke/register_test.c"
-FLAGS = ["-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "-Ips/driver"]
+SESSION_TEST = "tests/dma/board/w0_fixed_smoke/linux_session_test.c"
+SHA = "ps/driver/asr_w0_linux_sha256.c"
+FLAGS = ["-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "-Ips/driver", "-Ips/include"]
 
 
 def run(*args, capture=False):
@@ -34,7 +36,10 @@ def host_headers(out):
         "typedef uint32_t __u32;\ntypedef uint64_t __u64;\n")
     (linux / "ioctl.h").write_text(
         "#pragma once\n#define _IOW(type,nr,arg) (0x40000000u | ((unsigned)sizeof(arg)<<16)"
-        " | ((unsigned)(type)<<8) | (unsigned)(nr))\n")
+        " | ((unsigned)(type)<<8) | (unsigned)(nr))\n"
+        "#define _IOR(type,nr,arg) (0x80000000u | ((unsigned)sizeof(arg)<<16)"
+        " | ((unsigned)(type)<<8) | (unsigned)(nr))\n"
+        "#define _IO(type,nr) (((unsigned)(type)<<8) | (unsigned)(nr))\n")
     (linux / "errno.h").write_text("#pragma once\n#include <errno.h>\n")
     return ["-I" + str(linux.parent)]
 
@@ -135,6 +140,7 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--backing", action="store_true", help="run the dedicated backing integration")
     modes.add_argument("--registers", action="store_true", help="run the ordered register integration")
+    modes.add_argument("--linux-session", action="store_true", help="run Linux session and UAPI checks")
     parser.add_argument("--xsim-receipt", type=Path, help="existing generation-1 XSim output directory")
     args = parser.parse_args()
     if args.xsim_receipt and not args.registers:
@@ -146,7 +152,8 @@ def main():
     host = out / ("w0-submit-core.exe" if os.name == "nt" else "w0-submit-core")
     contract = verify_register_contract(args.xsim_receipt) if args.registers else None
     test_sources = ((BACKING, REGISTERS, REGISTER_TEST) if args.registers else
-                    (BACKING, BACKING_TEST) if args.backing else (TEST,))
+                    (BACKING, BACKING_TEST) if args.backing else
+                    (SHA, SESSION_TEST) if args.linux_session else (TEST,))
     run(args.cc, *FLAGS, *host_headers(out), CORE, *test_sources, "-o", host)
     log = run(host, capture=True)
     (out / "host.log").write_text(log + "\n", encoding="utf-8")
@@ -163,6 +170,8 @@ def main():
         evidence["rtl_contract"] = contract
         evidence["arm_registers"] = (arm_compile(args.arm_cc, out, REGISTERS, "registers")
                                      if args.arm_cc else "not requested")
+    if args.linux_session and args.arm_cc:
+        evidence["arm_sha256"] = arm_compile(args.arm_cc, out, SHA, "sha256")
     (out / "inputs.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
 
