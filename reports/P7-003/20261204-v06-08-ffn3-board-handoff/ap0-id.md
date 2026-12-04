@@ -1,5 +1,7 @@
 # One read-only W0 transport observation
 
+**Completed by Komma.** The nine-word result and next offline gate are recorded in the [SMP Linux resource review](linux-resource-review.md).
+
 Keep the current volatile PL configuration and CPU0 halted at `0xe3c8`. The existing cold logs establish the pre-read state. No W0 register value has been observed. Komma may make one APU/AP0 ID read after independently confirming exclusive ownership of the same powered session, JTAG selected, SD absent and no residual command in flight. If the session or board state has changed, stop here.
 
 | Actual receipt in `build/w0-ram-board-preflight/` | Observation | SHA-256 |
