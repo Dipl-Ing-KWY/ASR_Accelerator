@@ -69,6 +69,7 @@ class OneJobEvidenceTest(unittest.TestCase):
                 target.verify_pending(raw.replace(old, new), expected)
         with tempfile.TemporaryDirectory(dir=ROOT / "build") as directory:
             run = Path(directory)
+            (run / "request.json").write_text(json.dumps({"stage": "owner-one-job"}), encoding="ascii")
             lock = run / "active"
             lock.write_text(run.name, encoding="ascii")
             (run / "uart.raw.log").write_bytes(raw)

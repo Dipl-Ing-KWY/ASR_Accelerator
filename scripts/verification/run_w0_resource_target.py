@@ -86,7 +86,10 @@ def worker(run, owner=None):
         raise ValueError("worker does not own the active marker")
     with (run / "worker.pid").open("x", encoding="ascii") as file:
         file.write(f"{os.getpid()}\n")
+    diagnostic = owner is not None and owner.diagnostic
     status = {"status": "RUNNING", "positive_attestation": None if owner else False, "runner_pid": os.getpid()}
+    if diagnostic:
+        status.update(profile=owner.request["stage"], job_permit=False, run=run.name)
     retry.record(run, "state.json", status)
     child = uart = None
     granted = False
@@ -100,7 +103,7 @@ def worker(run, owner=None):
         raw_uart = run / "uart.raw.log"
         uart_log = run / "uart.log"
         uart_started = time.monotonic()
-        uart_options = ["-OneJobRun", run.name] if owner else []
+        uart_options = ["-OneJobRun", run.name] if owner and not diagnostic else []
         uart = retry.open_child(["pwsh", "-NoProfile", "-File", str(retry.UART), "-CaptureSeconds",
                                  str(capture_seconds), "-CapturePath", str(raw_uart), *uart_options], uart_log)
         status["uart_pid"] = uart.pid
@@ -121,6 +124,8 @@ def worker(run, owner=None):
                                ready=lambda: WAIT_MARKER in retry.text(xsdb_log).splitlines()) is not None:
             raise RuntimeError("XSDB exited before the independent PA gate")
         require_readback(run, payloads)
+        if diagnostic:
+            owner.verify_pre_entry(run)
         if (uart.poll() is not None or child.poll() is not None or
                 time.monotonic() - target_started >= TARGET_SECONDS or (run / "abort").exists()):
             raise RuntimeError("expired receiver or target before CPU0 entry")

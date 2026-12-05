@@ -38,3 +38,28 @@ D:/Python/python.exe -B scripts/verification/compare_w0_smp_links.py --objdump $
 ```
 
 The exact diff is saved as `build/w0-owner-smp-offline-review/delta.json` (SHA-256 `363f6d0d79c02bbd558db41386f8ac166fe8cb5d10b2d07a31da17d512142fb7`). The SHA-256 inventory of both original run directories and the active fence is beside it in `preserved-snapshots.sha256` (SHA-256 `8b054839ac9ba5421c63195da1caa9def31fc89996aa78d5eb4d681c85dc9d87`). Those originals were read only. `D:/Python/python.exe -B tests/dma/board/test_w0_smp_link_comparison.py -v` passed three tests covering exact readbacks and compiled sites, a branch-opcode change, and the saved observer pass and owner refusal. Physical IRQ delivery, DMA, Golden and application acceptance were never exercised.
+
+## Executable diagnostic-only profile
+
+Prepared and tested offline. Root can invoke this command **only after independent readiness, user availability, and a fresh exclusive cold JTAG/no-SD session** with the established FSBL/PL release at CPU0 `0xe3c8`. Root must resolve the currently failed live session and fence separately beforehand. The launcher refuses an occupied fence and never clears its own fence.
+
+```powershell
+D:/Python/python.exe -B scripts/verification/run_w0_one_job_target.py --confirm-fresh-exclusive-owner-smp-diagnostic-no-sd
+```
+
+The profile takes no artifact overrides. It pins the failed run's owner review SHA `22c230f709639c8395145f4a5ea4c761b4d29d5fda0dd4f24b2061954d2f12a8` and independently repeats the hash and interval checks for the same zImage, DTB and initrd. Before stepping CPU0, it checks the existing halted context, low identity section, OCM mapping and CPU-view SCU predicates. Installed Vivado 2025.2's `targets -target-properties` returns the inventory without selecting a target. Require one CPU0 and one CPU1 under the same parent, CPU0 current and suspended, CPU1 noncurrent and unsuspended with exact inventory reason `Running`. A malformed, missing, duplicate or ambiguous inventory stops entry. `Running` permits continuation under the cold custody checks and provides no evidence of CPU1 execution. The CPU1 running bit in SLCR_REBOOT_STATUS is also ineligible as execution evidence because CPU0 sets it after releasing CPU1 reset and clock-stop.
+
+With CPU0 still halted, use one unforced `mrd -value 0x00000000 3` in its default translated memory space. No PA/AP0 alternate, mapping override, high OCM read or CPU1 selection is attempted. The host independently extracts the first three little-endian words from the executable PT_LOAD linked at zero in `identity/clock-only-fsbl.elf` (SHA-256 `a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f`). Tcl requires `ea000049 ea000025 ea00002b` in one sample. The host requires exactly one valid vector and CPU1 record in order before allowing Linux entry, alongside the normal cold/clock and full three-file PA readback evidence. A debugger fault, ambiguous response, mismatch or timeout stops without a retry.
+
+The detached run opens only the receive-only UART path. It creates no job-ready file and the confirmation CLI rejects its profile even if the kernel prints the normal prompt. The boot-entry grant covers CPU0 entry only. With the exact unchanged initrd the prompt still exists on the target, so root must keep exclusive console custody and provide no input. The receiver's 330-second bound covers the existing boot budget and the PID 1 confirmation window. A PASS requires an exact single Linux boot with both cores online, both affinity checks, the owner clock and resource evidence, and PID 1 closing the prompt without a job. `result.json` reports `DIAGNOSTIC_PASS`, `job_permit=false`, `job_submitted=false`, exact payload hashes and both capture hashes. The standard job launcher still requires its separate explicit confirmation.
+
+If CPU1 fails or evidence is ambiguous, keep the fence and raw logs. Any post-failure vector observation is a separate root decision using a proven physical address view. If both cores pass, keep this boot diagnostic-only. A later one-job acceptance requires separate authorization and an independently ready cold session. This increment prepares no alternative kernel or control boot.
+
+```powershell
+D:/Python/python.exe -B tests/dma/board/test_w0_owner_smp_diagnostic.py -v
+D:/Python/python.exe -B tests/dma/board/test_w0_one_job_evidence.py -v
+D:/Python/python.exe -B tests/dma/board/test_w0_resource_target.py -v
+D:/Python/python.exe -B tests/dma/board/test_w0_smp_retry_runner.py -v
+```
+
+Offline results were 11 diagnostic, 5 one-job, 11 resource-target and 4 detached-runner tests passed. Every file in the prior two-run and active-fence SHA-256 inventory still matched. Installed XSDB source and the pinned FSBL ELF were read locally. The diagnostic has not been run on the board.

@@ -6,11 +6,13 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import time
 import uuid
 
+from elf_load_evidence import parse_elf
 import check_w0_one_job as checker
 import review_w0_one_job_owner as review
 import run_w0_resource_target as resource
@@ -20,6 +22,17 @@ retry = resource.retry
 TCL = resource.HERE / "w0_owner_launch.tcl"
 CONSENT = "--confirm-fresh-exclusive-owner-cold-jtag-no-sd"
 FDT = "reference-one-job.dtb"
+DIAG_STAGE = "owner-smp-diagnostic-no-job"
+DIAG_CONSENT = "--confirm-fresh-exclusive-owner-smp-diagnostic-no-sd"
+DIAG_TCL = resource.HERE / "w0_owner_smp_diagnostic.tcl"
+DIAG_LINK = retry.ROOT / "build/w0-owner-link-root-02/verified/evidence"
+DIAG_REVIEW_SHA = "22c230f709639c8395145f4a5ea4c761b4d29d5fda0dd4f24b2061954d2f12a8"
+FSBL = resource.batch.resource.BOARD / "identity/clock-only-fsbl.elf"
+FSBL_SHA = "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f"
+VECTOR = (0xea000049, 0xea000025, 0xea00002b)
+DIAG_CPU1 = "OWNER_DIAG_CPU1 inventory=Running selected=0 suspended=0 execution_unproven=1"
+DIAG_VECTOR = "OWNER_DIAG_VECTOR cpu0_va=00000000 words=ea000049,ea000025,ea00002b"
+NO_PERMIT_FILES = ("owner-confirm.lock", "owner-permit.tmp", "owner-send-once", "owner-ready.json")
 
 
 def matching_sha(path, expected):
@@ -40,6 +53,8 @@ def verify_pending(raw, expected):
 
 
 class Owner:
+    diagnostic = False
+
     def __init__(self, request):
         directory = Path(request["link"]).resolve()
         if not directory.is_relative_to(retry.ROOT / "build"):
@@ -116,7 +131,86 @@ class Owner:
         return 0
 
 
+def exact_fsbl_vector(path):
+    matching_sha(path, FSBL_SHA)
+    data = path.read_bytes()
+    segments = parse_elf(data, path.name)["load_segments"]
+    fits = [seg for seg in segments if seg["linked_virtual_half_open"][0] == 0
+            and seg["elf_physical_field_half_open_linked_only"][0] == 0
+            and seg["file_size"] >= 12 and seg["flags"] & 1]
+    if len(fits) != 1 or struct.unpack_from("<III", data, fits[0]["file_offset"]) != VECTOR:
+        raise ValueError("pinned FSBL ELF reset vector does not agree")
+
+
+def verify_diagnostic_console(raw, expected):
+    text = decode(raw)
+    if "CPU1: failed to come online" in text:
+        raise ValueError("CPU1 timed out before CPU1 online; diagnostic only, no retry")
+    if any(token in text for token in (checker.RETIRED, checker.GOLDEN, checker.EXIT, "ASR_W0_RESOURCE_ONLY")):
+        raise ValueError("unexpected job or resource-only evidence in diagnostic capture")
+    # The exact staged PID 1 times out at the prompt with no input. Keep the
+    # original bytes and validate the existing owner/SMP checks on the prefix.
+    stop = checker.once(text, r"^ASR_W0_ONE_STOPPED no_retry$\n")
+    prefix = text[:stop.start()]
+    _, virq = checker.ready(prefix, *expected)
+    if not prefix.endswith(checker.PROMPT + "\n"):
+        raise ValueError("diagnostic requires one owner SMP witness and an unconfirmed prompt")
+    if text[stop.end():].strip():
+        raise ValueError("unexpected console output after the closed diagnostic prompt")
+    return virq
+
+
+class Diagnostic(Owner):
+    diagnostic = True
+
+    def __init__(self, request):
+        if request != diagnostic_request():
+            raise ValueError("diagnostic requires the exact prior owner link and deny-by-default permit")
+        super().__init__(request)
+        matching_sha(DIAG_TCL, "b93bcccc70adfe7e0ee41810655a75230b133b6dcec2edcc6e304b097ede6004")
+        exact_fsbl_vector(FSBL)
+
+    def command(self):
+        return resource.batch.windows_command(retry.XSDB, DIAG_TCL, [], consent=DIAG_CONSENT)
+
+    def verify_pre_entry(self, run):
+        if any((run / name).exists() for name in NO_PERMIT_FILES):
+            raise ValueError("diagnostic rejects all job permit files")
+        lines = retry.text(run / "xsdb.log").splitlines()
+        markers = ("W0_CLOCK_NOMINAL_HZ 99999999", "W0_BATCH irq-source PASS checked",
+                   DIAG_CPU1, DIAG_VECTOR, resource.TAIL_MARKER)
+        observed = [line for line in lines if line in markers or
+                    line.startswith(("OWNER_DIAG_", "W0_CLOCK_NOMINAL_HZ "))]
+        if observed != list(markers):
+            raise ValueError("missing, duplicate or out-of-order owner diagnostic pre-entry evidence")
+
+    def finish(self, run, uart, status, deadline):
+        status["uart_exit"] = retry.deadline_wait(uart, run / "uart.log", total=deadline - time.monotonic() + 5)
+        raw = (run / "uart.raw.log").read_bytes()
+        status["uart_sha256"] = review.review.sha256(raw)
+        self.verify_pre_entry(run)
+        virq = verify_diagnostic_console(raw, self.expected)
+        if (status["uart_exit"] or retry.text(run / "uart.log").splitlines().count(
+                f'OBSERVED_SMP_UART_ONLY sha256={status["uart_sha256"]}') != 1):
+            raise ValueError("diagnostic receiver closure/hash did not pass")
+        status.update(status="DIAGNOSTIC_PASS", run=run.name, cpu_online="0-1", affinity_iterations=[4096, 4096],
+                      hwirq=63, virq=virq, nominal_hz=99999999, ccf_hz=99999999,
+                      vector_words=[f"{word:08x}" for word in VECTOR],
+                      cpu1_debug_inventory="Running", job_submitted=False,
+                      review_sha256=DIAG_REVIEW_SHA, xsdb_sha256=retry.sha(run / "xsdb.log"),
+                      payloads=self.payloads)
+        retry.record(run, "result.json", status)
+        return 0
+
+
+def diagnostic_request():
+    return {"stage": DIAG_STAGE, "link": str(DIAG_LINK), "review_sha256": DIAG_REVIEW_SHA,
+            "job_permit": False}
+
+
 def confirm(run, ready_sha):
+    if json.loads((run / "request.json").read_bytes()).get("stage") != "owner-one-job":
+        raise ValueError("job permits are forbidden for this run profile")
     if (retry.LOCK.read_text(encoding="ascii").strip() != run.name
             or (run / "abort").exists() or (run / "result.json").exists()):
         raise ValueError("run has no live confirmation boundary")
@@ -142,7 +236,8 @@ def confirm(run, ready_sha):
 def launch(request):
     if os.name != "nt":
         raise ValueError("the detached launcher expects Windows")
-    resource.verify_local(owner=Owner(request))
+    profile = Diagnostic if request["stage"] == DIAG_STAGE else Owner
+    resource.verify_local(owner=profile(request))
     retry.BASE.mkdir(parents=True, exist_ok=True)
     name = time.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:12]
     with retry.LOCK.open("x", encoding="ascii") as file:
@@ -164,6 +259,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument(CONSENT, dest="start", action="store_true")
+    modes.add_argument(DIAG_CONSENT, dest="diagnose", action="store_true")
     modes.add_argument("--confirm-one-job")
     modes.add_argument("--worker", help=argparse.SUPPRESS)
     parser.add_argument("--link", type=Path)
@@ -171,6 +267,11 @@ def main():
     parser.add_argument("--ready-sha256")
     args = parser.parse_args()
     try:
+        if args.diagnose:
+            if args.link is not None or args.review_sha256 or args.ready_sha256:
+                raise ValueError("diagnostic accepts no replacement inputs or permit")
+            launch(diagnostic_request())
+            return 0
         if args.start:
             if args.link is None:
                 raise ValueError("private owner link evidence is required")
@@ -182,11 +283,12 @@ def main():
             raise ValueError("invalid owner run ID")
         run = retry.BASE / name
         request = json.loads((run / "request.json").read_bytes())
-        if request["stage"] != "owner-one-job":
+        if request["stage"] not in ("owner-one-job", DIAG_STAGE):
             raise ValueError("wrong detached request")
         if args.worker:
             try:
-                owner = Owner(request)
+                profile = Diagnostic if request["stage"] == DIAG_STAGE else Owner
+                owner = profile(request)
             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
                 retry.record(run, "result.json", {"status": "BLOCKED", "reason": str(error)})
                 return 2
