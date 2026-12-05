@@ -31,7 +31,7 @@ PAYLOADS = {
 }
 XSDB_SOURCE_SHA256 = "0b5f6b92455330b3ef2491984f327f49d2e49dea79bd5387c8ed14249247ff09"
 TCL_SHA256 = "cc39adf212b945422ffd16238fab0bc8283e68140952c08b6ec66bb0a9ed9211"
-UART_SHA256 = "0608299c6cb87d6bf5ef8f37478a075f27977e7dca323c620e8653e705599916"
+UART_SHA256 = "067bd2fc24343843f60fb4ccf941eb2771751ffcdae2bf057a1549f76d832112"
 
 
 def sha(path):
@@ -72,7 +72,7 @@ def verify_readbacks(run, payloads):
     expected_lines = [f"PA_READBACK address={address} bytes={count} sha256={digest}"
                       for address, count, digest in payloads.values()]
     if [line for line in log.splitlines() if line.startswith("PA_READBACK ")] != expected_lines:
-        raise ValueError(f"{stage} readback receipts do not match all three pinned payloads")
+        raise ValueError(f"PA readback receipts do not match all three pinned payloads")
     for name, (_, count, digest) in payloads.items():
         file = run / "readback" / name
         if file.stat().st_size != count or sha(file) != digest:

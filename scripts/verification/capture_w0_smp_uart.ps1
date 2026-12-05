@@ -1,7 +1,8 @@
 param(
     [string]$ReviewLog,
-    [ValidateRange(1,240)][int]$CaptureSeconds = 60,
-    [string]$CapturePath
+    [ValidateRange(1,330)][int]$CaptureSeconds = 60,
+    [string]$CapturePath,
+    [string]$OneJobRun
 )
 $ErrorActionPreference = 'Stop'
 
@@ -16,6 +17,16 @@ $port.Handshake = [IO.Ports.Handshake]::None
 $port.DtrEnable = $false
 $port.RtsEnable = $false
 $port.ReadTimeout = 100
+$sent = $false
+if ($OneJobRun) {
+    if ($OneJobRun -cnotmatch '^\d{8}-\d{6}-[0-9a-f]{12}$' -or
+        (Split-Path (Split-Path $path -Parent) -Leaf) -cne $OneJobRun) { throw 'Invalid owner run' }
+    $runDir = Split-Path $path -Parent
+    $permit = Join-Path $runDir 'owner-send-once'
+    $abort = Join-Path $runDir 'abort'
+    $done = Join-Path $runDir 'owner-capture-done'
+    $port.WriteTimeout = 1000
+}
 $output = [IO.File]::Open($path, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::Read)
 try {
     $port.Open()
@@ -23,6 +34,17 @@ try {
     $deadline = [Diagnostics.Stopwatch]::StartNew()
     $buffer = [byte[]]::new(1024)
     while ($deadline.Elapsed.TotalSeconds -lt $CaptureSeconds -and $output.Length -lt 262144) {
+        if ($OneJobRun -and ((Test-Path -LiteralPath $abort) -or
+            ($sent -and (Test-Path -LiteralPath $done)))) { break }
+        if ($OneJobRun -and !$sent -and (Test-Path -LiteralPath $permit)) {
+            $permitText = [IO.File]::ReadAllText($permit)
+            if ($permitText -cnotmatch "\A$OneJobRun ([0-9]{10})`n\z") { throw 'Invalid one-shot UART permit' }
+            if ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -ge [long]$Matches[1] -or
+                (Test-Path -LiteralPath $abort)) { throw 'Expired or aborted one-shot UART permit' }
+            $sent = $true
+            $port.Write("RUN W0 FFN3 ONCE`n")
+            Write-Host "OWNER_UART_TOKEN_SENT $OneJobRun"
+        }
         try {
             $size = $port.Read($buffer, 0, [Math]::Min($buffer.Length, 262144 - $output.Length))
         } catch [TimeoutException] {
@@ -39,6 +61,10 @@ return $path
 }
 
 $path = if ($ReviewLog) { (Resolve-Path -LiteralPath $ReviewLog).Path } else { Receive-SmpUart }
+if ($OneJobRun) {
+    Write-Host "OWNER_UART_CLOSED sha256=$((Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant())"
+    return
+}
 $log = [IO.File]::ReadAllText($path).Replace("`r", '')
 $expected = @(
     'ASR_SMP_DIAG_BEGIN v=1'

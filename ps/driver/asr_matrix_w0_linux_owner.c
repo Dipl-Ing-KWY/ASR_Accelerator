@@ -683,6 +683,8 @@ int asr_matrix_w0_linux_owner_init(struct asr_matrix_w0_linux_owner *owner,
 	const struct asr_matrix_w0_linux_config *config,
 	const struct asr_matrix_w0_linux_handle_ops *handle_ops, void *handle_ctx)
 {
+	struct asr_w0_clock_snapshot clock;
+	u32 id, build, config_id, abi;
 	int ret;
 
 	if (!owner || !config || !handle_ops || !handle_ctx || owner->initialized ||
@@ -750,6 +752,12 @@ int asr_matrix_w0_linux_owner_init(struct asr_matrix_w0_linux_owner *owner,
 	if (irq_get_trigger_type(owner->irq) != IRQ_TYPE_LEVEL_HIGH ||
 	    asr_w0_irq_source_level(readl(owner->mmio + ASR_W0_REG_IRQ_SOURCE)) != 0)
 		return -EBUSY;
+	ret = asr_w0_live_identity(owner, &id, &build, &config_id, &abi, &clock);
+	if (ret || !asr_w0_irq_source_identity_ok(id, build, config_id, abi))
+		return ret ? ret : -ENODEV;
+	pr_info("ASR_W0_OWNER_CLOCK nominal_hz=%u ccf_hz=%lu id=%08x build=%08x config=%08x abi=%u\n",
+		asr_w0_clock_nominal_hz(&clock), (unsigned long)clock.ccf_hz,
+		id, build, config_id, abi);
 	owner->core.bound_ops = &asr_w0_submit_ops;
 	owner->core.bound_ctx = owner;
 	owner->core.owner.state = ASR_MATRIX_IDLE;

@@ -38,7 +38,7 @@ PINS = {
 ADDRESSES = {"zImage": "0a100000", "resource-observe.dtb": "0b000000", "initrd.cpio.gz": "0b010000"}
 
 
-def verify_local(owned=None):
+def verify_local(owned=None, *, owner=None):
     retry.verify_local_tools()
     batch.verify_live_inputs(owned_smp_run=owned)
     if batch.LIVE_LOCK.exists():
@@ -51,6 +51,8 @@ def verify_local(owned=None):
         normalized = path.read_bytes().replace(b"\r\n", b"\n")
         if batch.resource.sha256(normalized) != digest:
             raise ValueError(f"reviewed Tcl hash mismatch: {path.name}")
+    if owner:
+        return owner.payloads
     observation.bound_fdt(BUNDLE)
     entries = json.loads((BUNDLE / "manifest.json").read_bytes())["artifacts"]
     return {name: (addr, entries[name]["bytes"], entries[name]["sha256"]) for name, addr in ADDRESSES.items()}
@@ -79,25 +81,28 @@ def require_readback(run, payloads, *, after_resume=False):
     retry.verify_readbacks(run, payloads)
 
 
-def worker(run):
+def worker(run, owner=None):
     if retry.LOCK.read_text(encoding="ascii").strip() != run.name:
         raise ValueError("worker does not own the active marker")
     with (run / "worker.pid").open("x", encoding="ascii") as file:
         file.write(f"{os.getpid()}\n")
-    status = {"status": "RUNNING", "positive_attestation": False, "runner_pid": os.getpid()}
+    status = {"status": "RUNNING", "positive_attestation": None if owner else False, "runner_pid": os.getpid()}
     retry.record(run, "state.json", status)
     child = uart = None
     granted = False
     try:
-        payloads = verify_local(run.name)
+        payloads = verify_local(run.name, owner=owner)
+        source = owner.sources if owner else {name: BUNDLE / name for name in payloads}
+        capture_seconds = 330 if owner else CAPTURE_SECONDS
         (run / "inputs").mkdir()
         for name in payloads:
-            shutil.copyfile(BUNDLE / name, run / "inputs" / name)
+            shutil.copyfile(source[name], run / "inputs" / name)
         raw_uart = run / "uart.raw.log"
         uart_log = run / "uart.log"
         uart_started = time.monotonic()
+        uart_options = ["-OneJobRun", run.name] if owner else []
         uart = retry.open_child(["pwsh", "-NoProfile", "-File", str(retry.UART), "-CaptureSeconds",
-                                 str(CAPTURE_SECONDS), "-CapturePath", str(raw_uart)], uart_log)
+                                 str(capture_seconds), "-CapturePath", str(raw_uart), *uart_options], uart_log)
         status["uart_pid"] = uart.pid
         retry.record(run, "state.json", status)
         if retry.deadline_wait(uart, uart_log, total=10, ready=lambda: retry.text(uart_log).splitlines().count(
@@ -107,7 +112,9 @@ def worker(run):
         env = dict(os.environ, W0_SMP_RUN_DIR=run.as_posix(),
                    W0_SMP_DEADLINE_MS=str(int((time.time() + TARGET_SECONDS) * 1000)))
         xsdb_log = run / "xsdb.log"
-        child = retry.open_child(command(), xsdb_log, env=env)
+        if owner:
+            env.update(owner.stage_transfers(run, payloads))
+        child = retry.open_child(owner.command() if owner else command(), xsdb_log, env=env)
         status["xsdb_wrapper_pid"] = child.pid
         retry.record(run, "state.json", status)
         if retry.deadline_wait(child, xsdb_log, total=TARGET_SECONDS, idle=retry.IDLE_SECONDS, peer=uart,
@@ -129,6 +136,8 @@ def worker(run):
         if status["xsdb_exit"] != 0:
             raise RuntimeError("XSDB exited without a clean CPU0 resume")
         require_readback(run, payloads, after_resume=True)
+        if owner:
+            return owner.finish(run, uart, status, uart_started + capture_seconds)
         status["uart_exit"] = retry.deadline_wait(uart, uart_log,
             total=uart_started + CAPTURE_SECONDS + 5 - time.monotonic())
         status["uart_sha256"] = retry.sha(raw_uart)

@@ -23,7 +23,9 @@ board config. The default mode links vmlinux only and requires an unchanged
 resolved config. RAM review mode makes the CONFIG_OF_OVERLAY seed change,
 accepts only the reviewed dependent removals, and exports the built-in ELF,
 zImage, wrapper ELF/symbol map and hash-pinned disabled DTB. It creates no FIT
-or deployment image and never supplies a positive owner attestation.
+or deployment image. The default supplies no owner attestation.
+A separately reviewed one-job link requires --owner-attestation FILE and
+--owner-attestation-sha256 HASH with the exact one-job DTB.
 EOF
 }
 
@@ -32,6 +34,8 @@ log() { printf '[ffn3-kbuild] %s\n' "$*"; }
 
 kernel_git= config_gz= repo_root= output= cross_compile= review_dtb= jobs=2
 ram_review=0
+attestation= approved_hash= private_attest_dir= owner_link=0
+dtb_pin=cf909cc3e8f153fd7750df76b3f6e9158ae28260d638b6fa28d87a903fa0511a
 while (($#)); do
     case "$1" in
         --kernel-git) (($# >= 2)) || die 'missing --kernel-git value'; kernel_git=$2; shift 2 ;;
@@ -40,6 +44,8 @@ while (($#)); do
         --output) (($# >= 2)) || die 'missing --output value'; output=$2; shift 2 ;;
         --cross-compile) (($# >= 2)) || die 'missing --cross-compile value'; cross_compile=$2; shift 2 ;;
         --ram-review) ram_review=1; shift ;;
+        --owner-attestation) (($# >= 2)) || die 'missing attestation'; attestation=$2; shift 2 ;;
+        --owner-attestation-sha256) (($# >= 2)) || die 'missing attestation hash'; approved_hash=$2; shift 2 ;;
         --review-dtb) (($# >= 2)) || die 'missing --review-dtb value'; review_dtb=$2; shift 2 ;;
         --jobs) (($# >= 2)) || die 'missing --jobs value'; jobs=$2; shift 2 ;;
         -h|--help) usage; exit 0 ;;
@@ -48,10 +54,18 @@ while (($#)); do
 done
 
 [[ -n $kernel_git && -n $config_gz && -n $repo_root && -n $output && -n $cross_compile ]] || { usage >&2; exit 2; }
+if [[ -n $attestation || -n $approved_hash ]]; then
+    ((ram_review)) && [[ -f $attestation && $approved_hash =~ ^[0-9a-f]{64}$ ]] ||
+        die 'owner link requires RAM review, an independent header and its approved hash'
+    [[ $(sha256sum "$attestation" | awk '{print $1}') == "$approved_hash" ]] ||
+        die 'owner attestation hash mismatch'
+    owner_link=1
+    dtb_pin=3635087ccd9447e08e8ed7ee7356ead5a9fc7cb470b812149ca3ffc59e853fd5
+fi
 if ((ram_review)); then
-    [[ -n $review_dtb && -f $review_dtb ]] || die 'RAM review requires the exact disabled review DTB'
+    [[ -n $review_dtb && -f $review_dtb ]] || die 'RAM review requires the exact review DTB'
     actual_dtb=$(sha256sum "$review_dtb" | awk '{print $1}')
-    [[ $actual_dtb == cf909cc3e8f153fd7750df76b3f6e9158ae28260d638b6fa28d87a903fa0511a ]] ||
+    [[ $actual_dtb == "$dtb_pin" ]] ||
         die "review DTB hash mismatch: $actual_dtb"
 elif [[ -n $review_dtb ]]; then
     die '--review-dtb requires --ram-review'
@@ -151,7 +165,7 @@ printf '\n# Local FFN3 source headers (private source copy)\nccflags-y += -I$(sr
 
 log 'resolving board config with olddefconfig'
 make -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
-    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_ATTEST_DIR= \
+    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_REVIEW= ASR_W0_ATTEST_DIR= \
     olddefconfig 2>&1 | tee "$evidence_dir/olddefconfig.log"
 
 # Compare active settings and explicit unset settings, ignoring comments and
@@ -187,6 +201,18 @@ else
 fi
 cp "$build_dir/.config" "$evidence_dir/config.resolved"
 resolved_hash=$(sha256sum "$build_dir/.config" | awk '{print $1}')
+if ((owner_link)); then
+    [[ $resolved_hash == a2cdfe0daec6e61832838f328c70ea1e4ece276c0bf61347b98e50b98f804bd8 ]] ||
+        die 'one-job resolved config differs from the prior review link'
+    private_attest_dir="$output/private-attestation"
+    mkdir "$private_attest_dir"
+    cp "$attestation" "$private_attest_dir/asr_w0_boot_attestation.h"
+    [[ $(sha256sum "$private_attest_dir/asr_w0_boot_attestation.h" | awk '{print $1}') == "$approved_hash" ]] ||
+        die 'private header changed while staging'
+    for name in kernel/dma/coherent.c kernel/dma/mapping.c drivers/of/of_reserved_mem.c include/linux/dma-direct.h; do
+        cp "$source_dir/$name" "$evidence_dir/pinned-${name//\//-}"
+    done
+fi
 grep -E '^(CONFIG_(MODULES|OF_OVERLAY|OF_RESERVED_MEM|DMA_DECLARE_COHERENT|IOMMU_SUPPORT|OF_IRQ|OF_ADDRESS)=|# CONFIG_(MODULES|OF_OVERLAY|OF_RESERVED_MEM|DMA_DECLARE_COHERENT|IOMMU_SUPPORT|OF_IRQ|OF_ADDRESS) is not set$)' \
     "$build_dir/.config" | LC_ALL=C sort > "$evidence_dir/baseline-guards.config"
 grep -qx 'CONFIG_MODULES=y' "$evidence_dir/baseline-guards.config" || die 'board baseline must retain CONFIG_MODULES=y'
@@ -207,7 +233,7 @@ if ! grep -Eq '^# CONFIG_ASR_W0_FFN3 is not set$|^CONFIG_ASR_W0_FFN3=n$' "$build
 fi
 
 release=$(make -s -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
-    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_ATTEST_DIR= kernelrelease)
+    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_REVIEW= ASR_W0_ATTEST_DIR= kernelrelease)
 printf '%s\n' "$release" > "$evidence_dir/kernelrelease.txt"
 [[ $release == 6.12.40-xilinx-g31626ef92ff1 ]] || die "unexpected kernelrelease: $release"
 
@@ -215,13 +241,13 @@ sed -n '/^static int gic_irq_get_irqchip_state(/,/^}/p' "$source_dir/drivers/irq
     > "$evidence_dir/pinned-gic-state.c.txt"
 driver=drivers/misc/asr_w0_ffn3_review/ps/driver
 make -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
-    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_ATTEST_DIR= -j"$jobs" \
+    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_REVIEW= ASR_W0_ATTEST_DIR="$private_attest_dir" -j"$jobs" \
     "$driver/asr_matrix_w0_linux_owner.o" "$driver/asr_w0_ffn3_linux.o" \
     2>&1 | tee "$evidence_dir/owner-compile.log"
 
 log "building vmlinux, jobs=$jobs, ram_review=$ram_review"
 make -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
-    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_ATTEST_DIR= \
+    LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_REVIEW= ASR_W0_ATTEST_DIR="$private_attest_dir" \
     -j"$jobs" vmlinux 2>&1 | tee "$evidence_dir/vmlinux.log"
 
 [[ -s $build_dir/vmlinux ]] || die 'vmlinux was not produced'
@@ -267,14 +293,16 @@ objdump_tool="${cross_compile}objdump"
     > "$evidence_dir/owner-overlay-guard.dis"
 
 if ((ram_review)); then
-    cp "$review_dtb" "$evidence_dir/disabled-review.dtb"
-    [[ $(sha256sum "$evidence_dir/disabled-review.dtb" | awk '{print $1}') == \
-        cf909cc3e8f153fd7750df76b3f6e9158ae28260d638b6fa28d87a903fa0511a ]] ||
-        die 'staged disabled DTB changed'
+    dtb_name=disabled-review.dtb
+    if ((owner_link)); then dtb_name=reference-one-job.dtb; fi
+    cp "$review_dtb" "$evidence_dir/$dtb_name"
+    [[ $(sha256sum "$evidence_dir/$dtb_name" | awk '{print $1}') == \
+        "$dtb_pin" ]] ||
+        die 'staged review DTB changed'
 
     log "building zImage for RAM review, jobs=$jobs"
     make -C "$source_dir" O="$build_dir" ARCH=arm CROSS_COMPILE="$cross_compile" \
-        LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_ATTEST_DIR= \
+        LOCALVERSION="-g${PINNED_REV:0:12}" ASR_W0_LINUX=1 ASR_W0_REVIEW= ASR_W0_ATTEST_DIR="$private_attest_dir" \
         -j"$jobs" zImage 2>&1 | tee "$evidence_dir/zimage.log"
     compressed="$build_dir/arch/arm/boot/compressed/vmlinux"
     zimage="$build_dir/arch/arm/boot/zImage"
@@ -300,8 +328,17 @@ if ((ram_review)); then
         printf 'zImage_wrapper_sha256=%s\n' "$(sha256sum "$evidence_dir/zImage-wrapper.elf" | awk '{print $1}')"
         printf 'zImage_wrapper_map_kind=%s\n' "$wrapper_map_kind"
         printf 'zImage_wrapper_map_sha256=%s\n' "$(sha256sum "$evidence_dir/zImage-wrapper.link-map" | awk '{print $1}')"
-        printf 'disabled_dtb_sha256=%s\n' "$(sha256sum "$evidence_dir/disabled-review.dtb" | awk '{print $1}')"
-        printf 'fit_assembled=0\nowner_attestation=absent\nowner_admission=disabled\n'
+        if ((owner_link)); then
+            printf 'review_dtb_sha256=%s\n' "$dtb_pin"
+        else
+            printf 'disabled_dtb_sha256=%s\n' "$dtb_pin"
+        fi
+        printf 'fit_assembled=0\n'
+        if ((owner_link)); then
+            printf 'owner_attestation_sha256=%s\nowner_admission=unobserved\n' "$approved_hash"
+        else
+            printf 'owner_attestation=absent\nowner_admission=disabled\n'
+        fi
     } > "$evidence_dir/ram-review-artifacts.txt"
 fi
 
@@ -313,7 +350,11 @@ fi
     printf 'build_target=%s\njobs=%s\n' "$build_target" "$jobs"
     printf 'prepared_input=%s\n' "$prepared"
     printf 'gcc=%s\ngcc_target=%s\n' "$gcc_version" "$gcc_target"
-    printf 'ASR_W0_ATTEST_DIR=\n'
+    if ((owner_link)); then
+        printf 'owner_attestation_sha256=%s\n' "$approved_hash"
+    else
+        printf 'ASR_W0_ATTEST_DIR=\n'
+    fi
     printf 'repo_inputs_manifest_sha256=%s\n' "$(awk '{print $1}' "$evidence_dir/repo-inputs.manifest.sha256")"
     printf 'resolved_config_sha256=%s\n' "$resolved_hash"
     printf 'baseline_guards_sha256=%s\n' "$(sha256sum "$evidence_dir/baseline-guards.config" | awk '{print $1}')"
@@ -321,10 +362,14 @@ fi
     printf 'System.map_sha256=%s\n' "$(sha256sum "$evidence_dir/System.map" | awk '{print $1}')"
     printf 'owner_symbols_sha256=%s\n' "$(sha256sum "$evidence_dir/owner.symbols" | awk '{print $1}')"
     printf 'owner_symbols=%s\n' "$(wc -l < "$evidence_dir/owner.symbols" | tr -d ' ')"
-    printf 'admission=not_enabled_by_runner\nboot_or_runtime=not_performed\n'
+    if ((owner_link)); then
+        printf 'owner_runtime=unobserved\nboot_or_runtime=not_performed\n'
+    else
+        printf 'admission=not_enabled_by_runner\nboot_or_runtime=not_performed\n'
+    fi
 } > "$evidence_dir/manifest.txt"
 
-if ((ram_review)); then
+if ((ram_review && !owner_link)); then
     {
         printf 'mode=non_admitting_ram_review\n'
         printf 'private_seed_sha256=%s\n' \

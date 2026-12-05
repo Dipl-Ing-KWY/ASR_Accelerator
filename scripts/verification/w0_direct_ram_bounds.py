@@ -21,7 +21,9 @@ def interval(base, length):
     return base, base + length
 
 
-def bounds(zimage, fdt, fdt_bytes, initrd, occupied=(), *, initrd_size=INITRD_SIZE):
+def bounds(zimage, fdt, fdt_bytes, initrd, occupied=(), *, initrd_size=INITRD_SIZE,
+           image_size=IMAGE_SIZE, kernel_extent=KERNEL_EXTENT,
+           zimage_size=ZIMAGE_SIZE, wrapper_guard=WRAPPER_GUARD):
     """Use the reviewed single memory bank [0,1 GiB); prove only arithmetic."""
     if zimage % 4096 or fdt % 8 or initrd % 4096:
         raise ValueError("unaligned zImage, FDT or initrd")
@@ -35,13 +37,13 @@ def bounds(zimage, fdt, fdt_bytes, initrd, occupied=(), *, initrd_size=INITRD_SI
     d = bank_base + 0x8000
     # Restrict to the branch where the inflated Image ends no later than
     # PC-relative wont_overwrite, and then separately prove full BSS disjoint.
-    if d + IMAGE_SIZE > zimage + 0x1B4:
+    if d + image_size > zimage + 0x1B4:
         raise ValueError("outside the reviewed no-self-copy branch")
     table = (d - 0x4000) & ~0x3FFF
     ranges = {
         "kernel_tables": interval(table, 0x4000),
-        "kernel_output_and_bss": interval(d, KERNEL_EXTENT),
-        "zimage_stack_workspace_guard": interval(zimage, WRAPPER_GUARD),
+        "kernel_output_and_bss": interval(d, kernel_extent),
+        "zimage_stack_workspace_guard": interval(zimage, wrapper_guard),
         "effective_fdt": interval(fdt, fdt_bytes),
         "initrd": interval(initrd, initrd_size),
     }
@@ -56,7 +58,7 @@ def bounds(zimage, fdt, fdt_bytes, initrd, occupied=(), *, initrd_size=INITRD_SI
         if max(a[0], b[0]) < min(a[1], b[1]):
             raise ValueError(f"overlap: {name} and {other}")
     return {"status": "ARITHMETIC_ONLY_PLACEMENT_UNQUALIFIED", "intervals": ranges,
-            "zimage_file_bytes": ZIMAGE_SIZE, "computed_output": d}
+            "zimage_file_bytes": zimage_size, "computed_output": d}
 
 
 def main():
